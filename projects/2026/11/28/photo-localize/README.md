@@ -153,3 +153,28 @@ How to run them:
 - Both scripts write `geo/0/`, which `sfm_compare.py` reads.
 
 Tests: `python -m unittest discover -s tests`.
+
+## Read and set aside: geo-sleuth (2026-11-29)
+
+[geo-sleuth](https://github.com/Oldcircle/geo-sleuth) (MIT, read at ef9ba3a) is an agent skill for
+finding where an unknown photo was taken: OCR, reverse image search, a candidate board, CLIP over
+satellite tiles, DINOv2+SIFT against street view, sun and skyline geometry, and a hand-clicked
+camera resection (pose.py). Its problem is "which city or street", ours is "which metre and degree"
+for photos that already carry GPS, so the skill as a whole does not fit. Not adopted as a dependency:
+
+- It calls public Overpass instances, Google satellite tiles, Google Street View's undocumented
+  coverage layer, and uploads the photo to Baidu and Yandex for reverse search. Our photos are
+  private and we use only our own Overpass.
+- pose.py is a 7-parameter Levenberg-Marquardt resection on 4+ clicked points; photo_solve already
+  solves the same pose automatically against PLATEAU geometry.
+
+Ideas worth taking, since the licence allows it:
+
+- Control-point coordinate error does not show in the reprojection residual (all points shifting
+  together moves the camera with them), so pose.py propagates it with a Monte Carlo over a stated
+  per-point sigma and reports a 95% radius. Our anchors report residuals only.
+- Leave-one-out per point, and judging a candidate camera only by the minimum chi-square increase
+  over all single-point removals (robust delta chi2 > 9), so one wrong point cannot reject the truth.
+  This is the test to run where SfM and photo_solve disagree (018, 025).
+- Before excluding a place because something is not in the frame, compute whether it would be in
+  frame, large enough and unoccluded (geo.py frame).
