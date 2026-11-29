@@ -7,7 +7,7 @@ looking, and refused rather than guessed when a gate does not pass.
                   for the whole box (OVERPASS_URL; tiles made before are not made again).
    sky.json       which sky photo_place reads: clear blue or overcast white, whichever finds more (night only when
                   neither does); refused here when none finds 2 % of the picture.
-   trees/         world_model/tree_mask.py, run with --vision-python: where trees stand. PLATEAU holds none, so a
+   trees/         plateau_inf/tree_mask.py, run with --vision-python: where trees stand. PLATEAU holds none, so a
                   crown against the sky says only that the roofline is no higher than it.
    upright.json   geo/upright.py: the pitch and roll the picture's upright lines (walls, windows) give, when the
                   focal length is known. Enough lines agreeing, place searches 2 degrees of pitch and 1.5 of roll
@@ -19,12 +19,12 @@ looking, and refused rather than guessed when a gate does not pass.
                   more away fits within 1 % (alone).
 4. target.json    the PLATEAU building the coarse camera sees most of (by its visible pixels), after the box around
                   the place found is built (a fix that was far off leaves the camera at the first box's edge).
-5. masks/         world_model/sam_mask.py, run with --vision-python: SAM's three masks of that building, prompted by
+5. masks/         plateau_inf/sam_mask.py, run with --vision-python: SAM's three masks of that building, prompted by
                   its middle and box as the coarse camera draws it.
-6. solve.json     world_model/silhouette_pose.py from the coarse camera. Gates: the best start's median miss of the
+6. solve.json     plateau_inf/silhouette_pose.py from the coarse camera. Gates: the best start's median miss of the
                   building's upper outline, three of five starts reaching the same camera, and the camera within the
                   GPS radius of the EXIF position.
-   overlay.jpg    the building and its neighbours drawn through the camera found (world_model/truth_view.py).
+   overlay.jpg    the building and its neighbours drawn through the camera found (plateau_inf/truth_view.py).
 
 Each step writes its files and is skipped when they are there, so a run that stopped goes on from where it stopped.
 Exit status 0 with "solved", or 1 with the gate that refused."""
@@ -122,12 +122,12 @@ COARSE_GRID = 8.0
 
 
 def step_trees(photo, work, vision_python):
-    """The masks of the photo's trees and sky (world_model/tree_mask.py), made once."""
+    """The masks of the photo's trees and sky (plateau_inf/tree_mask.py), made once."""
     f = work / "trees" / "tree.png"
     if not f.with_name("sky.png").exists():
         if not vision_python:
             raise SystemExit("the tree mask needs --vision-python=<a python with torch and transformers>")
-        subprocess.run([vision_python, "-m", "world_model.tree_mask", f"--photo={photo}", f"--out={f.parent}"],
+        subprocess.run([vision_python, "-m", "plateau_inf.tree_mask", f"--photo={photo}", f"--out={f.parent}"],
                        check=True, cwd=Path(__file__).resolve().parents[1])
     return f
 
@@ -234,7 +234,7 @@ def step_target(cam, ex, work, radius=250.0, scale=0.125, veil=None):
     if f.exists():
         return _json(f)
     from buildings.plateau_building import area_triangles, building_triangles, _store_entries
-    from world_model.silhouette_pose import scene_depth, visible
+    from plateau_inf.silhouette_pose import scene_depth, visible
     origin = (ex["lon"], ex["lat"])
     kx, ky = 111320 * math.cos(math.radians(ex["lat"])), 110950
     R = np.asarray(cam["Rw"]); eye = np.asarray(cam["eye"])
@@ -275,7 +275,7 @@ def step_masks(photo, target, work, vision_python):
         if not vision_python:
             raise SystemExit("SAM needs --vision-python=<a python with torch and transformers>")
         p, b = target["prompt"]["point"], target["prompt"]["box"]
-        subprocess.run([vision_python, "-m", "world_model.sam_mask", f"--photo={photo}", f"--point={p[0]},{p[1]}",
+        subprocess.run([vision_python, "-m", "plateau_inf.sam_mask", f"--photo={photo}", f"--point={p[0]},{p[1]}",
                         f"--box={','.join(str(v) for v in b)}", f"--out={out}"], check=True,
                        cwd=Path(__file__).resolve().parents[1])
     return sorted(out.glob("mask_*.png"))
@@ -304,7 +304,7 @@ def judge(alone, best, runs, radius):
 def step_solve(cam, ex, target, mask_paths, place, work):
     from PIL import Image
     from buildings.plateau_building import area_triangles, building_triangles
-    from world_model.silhouette_pose import solve
+    from plateau_inf.silhouette_pose import solve
     origin = (ex["lon"], ex["lat"])
     tgt = building_triangles([target["gml_id"]], origin)[target["gml_id"]]
     scene = area_triangles(origin, cam["eye"][:2], 400.0)
@@ -352,7 +352,7 @@ def main(argv):
         print("refused: the place found shows no building clear of the trees"); raise SystemExit(1)
     masks = step_masks(photo, target, work, opts.get("vision-python")); took("masks")
     out, tgt = step_solve(cam, ex, target, masks, place, work); took("solve")
-    from world_model.truth_view import draw
+    from plateau_inf.truth_view import draw
     photo_entry = {"file": photo.name, "camera": out["camera"], "width": ex["width"], "height": ex["height"]}
     draw(photo_entry, {"target": tgt}, photo.parent, work / "overlay.jpg")
     print(out["verdict"], json.dumps(out["gates"]))

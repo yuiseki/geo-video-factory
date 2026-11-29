@@ -7,7 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from world_model import surface_atlas as sa  # noqa: E402
+from plateau_inf import surface_atlas as sa  # noqa: E402
 
 PTS = np.array([[0, 10, 50.5], [0, 10, 52.9], [0, 10, 60.0]])   # ground 50: 0.5 m, 2.9 m and 10 m up
 

@@ -8,8 +8,8 @@ from PIL import Image
 
 from support import import_pipeline
 
-tv = import_pipeline("world_model.truth_view")
-cp = import_pipeline("world_model.corner_pose")
+tv = import_pipeline("plateau_inf.truth_view")
+cp = import_pipeline("plateau_inf.corner_pose")
 
 
 class Grid(unittest.TestCase):

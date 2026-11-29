@@ -3,6 +3,10 @@ source = packages/pipeline
 omit =
     packages/pipeline/tests/*
     # Blender scripts: they run inside Blender (blender -b -P ...) and import bpy, which CI does not have
+    packages/pipeline/plateau_inf/orbit_render.py
+    packages/pipeline/plateau_inf/path_render.py
+    packages/pipeline/plateau_inf/pp_scene.py
+    # their old paths (world_model is the old name of plateau_inf) only run the files above
     packages/pipeline/world_model/orbit_render.py
     packages/pipeline/world_model/path_render.py
     packages/pipeline/world_model/pp_scene.py

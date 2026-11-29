@@ -1,7 +1,7 @@
 #!/bin/bash
 # av_sfm.sh <image dir> <work dir>: AliceVision's incremental SfM (the engine under Meshroom) on the same terms as
 # colmap_sfm.py: SIFT up to 8,192 features, exhaustive pairs, then the model exported as COLMAP text and put on the
-# photos' GPS with colmap_sfm.py --georef (world_model.sim3.from_positions; PY is a python with numpy, scipy and Pillow). AV_ROOT is the unpacked release
+# photos' GPS with colmap_sfm.py --georef (plateau_inf.sim3.from_positions; PY is a python with numpy, scipy and Pillow). AV_ROOT is the unpacked release
 # (the directory with bin/, lib/, share/aliceVision/). Run it under the host's memory and CPU limits.
 set -euo pipefail
 img=$(realpath "$1"); w=$2; mkdir -p "$w"; w=$(realpath "$w")

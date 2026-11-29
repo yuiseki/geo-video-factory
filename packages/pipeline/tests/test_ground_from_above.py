@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from world_model import ground_from_above as ga
+from plateau_inf import ground_from_above as ga
 
 
 class Pieces(unittest.TestCase):

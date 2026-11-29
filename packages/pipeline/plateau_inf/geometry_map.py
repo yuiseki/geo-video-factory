@@ -1,4 +1,4 @@
-"""python -m world_model.geometry_map <tris.npz> <work_dir> <name=osm_way_id>...
+"""python -m plateau_inf.geometry_map <tris.npz> <work_dir> <name=osm_way_id>...
 The prior of the world model: which PLATEAU triangles belong to each named building.
 Footprints come from OpenStreetMap ways (read once from OVERPASS_URL and cached in <work_dir>), triangles
 are assigned by their centroid, and the result is drawn from above so that the assignment can be checked
@@ -50,7 +50,7 @@ def main(argv):
     if not cache.exists():
         q = "[out:json][timeout:40];way(id:%s);out tags geom;" % ",".join(names.values())
         req = urllib.request.Request(OVERPASS, urllib.parse.urlencode({"data": q}).encode(),
-                                     {"User-Agent": "geo-video-factory world_model"})
+                                     {"User-Agent": "geo-video-factory plateau_inf"})
         cache.write_bytes(urllib.request.urlopen(req, timeout=50).read())
     ways = {str(e["id"]): e for e in json.loads(cache.read_text())["elements"]}
     cen = tris.mean(axis=1)

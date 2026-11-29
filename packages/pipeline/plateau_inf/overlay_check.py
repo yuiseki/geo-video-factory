@@ -1,4 +1,4 @@
-"""python -m world_model.overlay_check <cams.json> <scene tris.npz> <out.jpg> [--columns=3] <key>...
+"""python -m plateau_inf.overlay_check <cams.json> <scene tris.npz> <out.jpg> [--columns=3] <key>...
 
 Draw the outlines of the geometry prior over the photos, as each camera in
 cams.json sees it, and tile them. This is the check that a pose is right: the
@@ -14,7 +14,7 @@ from PIL import Image
 
 from photos import photo_guard
 from photos.photo_store import camera_photo  # a camera names its photo by ref, or by path
-from world_model import surface_atlas as sa
+from plateau_inf import surface_atlas as sa
 
 
 def edges(depth, jump=0.08):

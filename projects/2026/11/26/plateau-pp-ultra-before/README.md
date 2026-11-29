@@ -1,6 +1,6 @@
 # PLATEAU++ ultra: before
 
-世界モデル (`packages/pipeline/world_model/`) の今の出力を、渋谷以外も含めた 8 か所で記録するプロジェクトです。
+世界モデル (`packages/pipeline/plateau_inf/`) の今の出力を、渋谷以外も含めた 8 か所で記録するプロジェクトです。
 改善の試行錯誤は `projects/2026/11/26/plateau-pp-ultra-after/` で行い、ここの出力と並べて比べます。
 ここでは何も改善しません。
 
@@ -30,7 +30,7 @@ python projects/2026/11/26/plateau-pp-ultra-before/sheet.py
 
 1. PLATEAU++ v0.1.0 を、版付きの共有キャッシュから使う (`plateau_pp.cached`)。
 2. 地面の高さは、PLATEAU++ の面があれば中心から 150 m 以内の面の下から 2%、無ければ `areas.json` の `ground_z`、それも無ければ地理院の DEM (10 m 格子) に楕円体高との差 36.7 m を足したもの。DEM は斜面で 3〜5 m ずれる (渋谷、上野)。
-3. `world_model/pp_scene.py` で昼と夜の場面を作る。渋谷は CC0 のアトラス 5 つと地面を、ほかの 6 か所は `atlas_before.py` で作ったアトラスを重ねる。
+3. `plateau_inf/pp_scene.py` で昼と夜の場面を作る。渋谷は CC0 のアトラス 5 つと地面を、ほかの 6 か所は `atlas_before.py` で作ったアトラスを重ねる。
 4. `render_views.py` で 3 つの視点から描く。上空から斜め (300 m 離れて 250 m 上)、屋上の高さ (90 m 離れて 45 m 上)、歩く人の目の高さ (1.6 m) です。目の高さの地点は、中心から 80 m 以内で、指定の方向にいちばん遠くまで見通せる所を当たり判定で選ぶ。
 5. `sheet.py` が `out/sheet_day.jpg` と `out/sheet_night.jpg` にまとめる。
 

@@ -1,7 +1,7 @@
 """python -m buildings.plateau_building <lon> <lat> <gml_id>...
 One PLATEAU building's own triangles, by gml_id, from the PLATEAU++ tile store (pp_tiles.store()), in the
 east-north-up frame at lon, lat (plateau_mesh.enu_frame). Run as a module it lists each building's roof levels from
-the top, with the corners at each: the corners to pick in a photo when placing it (world_model/corner_pose.py).
+the top, with the corners at each: the corners to pick in a photo when placing it (plateau_inf/corner_pose.py).
 
 A building is taken by the feature id every vertex carries (_BATCHID), not by the triangles that fall inside its
 footprint: a neighbour's wall or a lower wing standing within the outline is not this building."""

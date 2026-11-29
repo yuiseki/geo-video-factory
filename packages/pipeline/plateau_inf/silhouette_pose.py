@@ -1,8 +1,8 @@
-"""python -m world_model.silhouette_pose prompt <camera_truth.json>
-   python -m world_model.sam_mask <camera_truth.json>          (with torch and transformers)
-   python -m world_model.silhouette_pose keep <camera_truth.json>
-   python -m world_model.silhouette_pose <camera_truth.json> [<ref>]
-A camera pulled onto a building's outline as SAM cut it out of the photo (world_model/sam_mask.py), deterministically.
+"""python -m plateau_inf.silhouette_pose prompt <camera_truth.json>
+   python -m plateau_inf.sam_mask <camera_truth.json>          (with torch and transformers)
+   python -m plateau_inf.silhouette_pose keep <camera_truth.json>
+   python -m plateau_inf.silhouette_pose <camera_truth.json> [<ref>]
+A camera pulled onto a building's outline as SAM cut it out of the photo (plateau_inf/sam_mask.py), deterministically.
 
 The target's PLATEAU model is drawn through the camera (hidden where nearer buildings stand in front); every pixel
 of its outline in the upper half of the building carries the 3D point behind it, and is matched to the nearest point
@@ -27,7 +27,7 @@ from scipy.optimize import least_squares
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation as Rot
 
-from world_model import surface_atlas as sa
+from plateau_inf import surface_atlas as sa
 
 UPPER = 0.5                                        # outline above this share of the building's height is used
 STEP = np.array([3, 3, 3, 5, 5, 5], float)         # degrees (camera x, y, z) and metres per step at most

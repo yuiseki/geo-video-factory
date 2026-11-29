@@ -1,5 +1,5 @@
-"""python -m world_model.truth_view grid <photo> <out.jpg> [--width=1224] [--crop=u,v,r]
-   python -m world_model.truth_view draw <camera_truth.json> <out_dir>
+"""python -m plateau_inf.truth_view grid <photo> <out.jpg> [--width=1224] [--crop=u,v,r]
+   python -m plateau_inf.truth_view draw <camera_truth.json> <out_dir>
 The pictures a person places a photo with, and checks a kept camera by (camera_truth/README.md).
 
 grid: the photo under a pixel grid labelled in full-resolution pixels, for reading off where a roof corner is;
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from world_model.corner_pose import project
+from plateau_inf.corner_pose import project
 
 Image.MAX_IMAGE_PIXELS = None
 COLOURS = [(255, 0, 0), (0, 120, 255), (0, 200, 0), (255, 160, 0), (200, 0, 200)]

@@ -8,7 +8,7 @@ from unittest import mock
 
 from support import import_pipeline
 
-oc = import_pipeline("world_model.osm_crosswalks")
+oc = import_pipeline("plateau_inf.osm_crosswalks")
 
 ELEMENTS = [
     {"type": "node", "id": 1, "lon": 139.0, "lat": 35.0},

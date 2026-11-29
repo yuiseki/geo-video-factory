@@ -7,7 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from world_model import build_atlas as ba  # noqa: E402
+from plateau_inf import build_atlas as ba  # noqa: E402
 
 
 def tri(x):

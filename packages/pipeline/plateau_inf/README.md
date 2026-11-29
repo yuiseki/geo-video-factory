@@ -1,10 +1,18 @@
-# world_model: 写真から建物の見た目を逆算する
+# plateau_inf: PLATEAU Infinite
 
-PLATEAU は現実を粗く形にしたもの、写真は現実を 2 次元で観測したもの、と置く。形は PLATEAU をそのまま信じ、
-面ごとの見た目 (テクスチャ) を未知数にして、姿勢の分かった写真から読み戻す。時間は層 (昼、夕、夜) に分けて別々に解く。
+PLATEAU Infinite は、PLATEAU++ (`buildings/plateau_pp.py`) を前提に、CC0 の写真や利用者が撮った写真を当てて、
+建物をより高い解像度で、より現実らしくしたもの。形は PLATEAU++ をそのまま信じ、面ごとの見た目 (テクスチャ) を
+未知数にして、姿勢の分かった写真から読み戻す。時間は層 (昼、夕、夜、季節) に分けて別々に解く。
 
-Python の道具は packages/pipeline から `python -m world_model.<名前> ...` で動かす。Blender の道具 (orbit_render、
-pp_scene、path_render) は `blender -b ... -P world_model/<名前>.py -- ...` で、自分で packages/pipeline を読み込む。
+- カメラの姿勢は、素朴な SfM、PLATEAU++ の建物の輪郭に合わせる位置合わせ、センサーのログ、看板の OCR、
+  Overpass、Nominatim、SAM などを総動員して解く。
+- 新しい写真が来るたびに更新されうる。季節や夜などの時系列を持つこともある。
+- 以前は `world_model` と呼んでいた。`world_model` は互換のための別名として残してあり、`import world_model.x`、
+  `python -m world_model.x`、Blender に渡していた `world_model/pp_scene.py` などのパスは、ここのファイルを動かす。
+  新しいコードは `plateau_inf` を使う。
+
+Python の道具は packages/pipeline から `python -m plateau_inf.<名前> ...` で動かす。Blender の道具 (orbit_render、
+pp_scene、path_render) は `blender -b ... -P plateau_inf/<名前>.py -- ...` で、自分で packages/pipeline を読み込む。
 
 ```
 geometry_map.py   OSM の建物ポリゴン → PLATEAU の三角形 (buildings.npz)

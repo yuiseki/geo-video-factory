@@ -14,10 +14,10 @@ Each `*.json` holds the photos of one place. For every photo it keeps:
 - the camera the picks give (`camera`: `eye`, `Rw` world to camera, `params` fx fy cx cy) and the largest pixel
   miss (`residual_px_max`).
 
-`python -m world_model.corner_pose <file.json>` solves every photo again from its picks;
-`python -m world_model.truth_view draw <file.json> <out_dir>` draws the buildings over every photo through its kept
+`python -m plateau_inf.corner_pose <file.json>` solves every photo again from its picks;
+`python -m plateau_inf.truth_view draw <file.json> <out_dir>` draws the buildings over every photo through its kept
 camera; `python -m buildings.plateau_building <lon> <lat> <gml_id>` lists a building's roof corners to pick and
-`python -m world_model.truth_view grid <photo> <out.jpg> [--crop=u,v,r]` lays a pixel grid over a photo to pick them on;
+`python -m plateau_inf.truth_view grid <photo> <out.jpg> [--crop=u,v,r]` lays a pixel grid over a photo to pick them on;
 `tests/test_corner_pose.py` checks that each kept camera is still what its picks give and that each kept photo is
 the one its pixels were picked in. Only CC0 and public-domain photos are kept here.
 
@@ -28,8 +28,8 @@ the one its pixels were picked in. Only CC0 and public-domain photos are kept he
 2. Pick the corners and edges in the photo on `truth_view grid` (a downscaled copy, then `--crop` at full
    resolution) and write them as a photo entry: `ref`, `file`, `sha256`, size, licence, `buildings`, `points`,
    `lines`, `fx` (or `null` with `eye_z`) and a `guess_eye` near where it was taken.
-3. `python -m world_model.corner_pose keep <file.json> <photo.json>` solves it and writes it in, then
-   `python -m world_model.truth_view draw <file.json> <out_dir>` draws it. Look before keeping it: a camera inside a
+3. `python -m plateau_inf.corner_pose keep <file.json> <photo.json>` solves it and writes it in, then
+   `python -m plateau_inf.truth_view draw <file.json> <out_dir>` draws it. Look before keeping it: a camera inside a
    building or floating above the street is a wrong fit even with small misses. Few corners cannot tell a long lens
    far away from a short one close by; take the focal length from EXIF, or give `eye_z`.
 4. Put the photo under `photos/` and commit the file with it.
@@ -37,15 +37,15 @@ the one its pixels were picked in. Only CC0 and public-domain photos are kept he
 ## The silhouette camera (deterministic)
 
 Picking pixels by hand is the one step a person does differently each time. `silhouette` gives each photo a second
-camera that no one picks: SAM cuts the target building out of the photo, and `world_model.silhouette_pose` pulls the
+camera that no one picks: SAM cuts the target building out of the photo, and `plateau_inf.silhouette_pose` pulls the
 building's PLATEAU outline onto SAM's outline (upper half only: people, cars and trees hide the foot), from five
 fixed starts around the hand camera, keeping the one that misses least.
 
-1. `python -m world_model.silhouette_pose prompt <file.json>` writes SAM's prompt (the target's middle and box as
+1. `python -m plateau_inf.silhouette_pose prompt <file.json>` writes SAM's prompt (the target's middle and box as
    the hand camera draws it).
-2. `python -m world_model.sam_mask <file.json>`, from an environment with torch and transformers, writes SAM's three
+2. `python -m plateau_inf.sam_mask <file.json>`, from an environment with torch and transformers, writes SAM's three
    masks under `masks/` (the same photo and prompt give byte-identical masks).
-3. `python -m world_model.silhouette_pose keep <file.json>` writes the camera found, its median miss in pixels and
+3. `python -m plateau_inf.silhouette_pose keep <file.json>` writes the camera found, its median miss in pixels and
    each start's miss (`inf`: the start lost the building, a failure that shows).
 
 `tests/test_silhouette_pose.py` checks the kept silhouette cameras are what the masks give (when the PLATEAU++ tile
@@ -70,7 +70,7 @@ skyline search still finds each place (in under 5 minutes).
 The steps, each kept in the work directory and skipped when its file is there:
 
 1. EXIF (place, lens) and the sky by colour. A fix from the network rather than GPS is searched out to 500 m.
-2. Trees and sky by segmentation (`world_model.tree_mask`, the model `openmmlab/upernet-convnext-small`, MIT, trained
+2. Trees and sky by segmentation (`plateau_inf.tree_mask`, the model `openmmlab/upernet-convnext-small`, MIT, trained
    on ADE20K): `tree.png`, `sky.png` and their shares. Trees are a veil: roofline bins they cover say nothing.
 3. Which sky to read. The colour reading is sharp at the roofline and stays, unless the segmentation saw at least
    1.5 times as much sky (sky behind bare branches, which colour takes for one patch at the top); then `sky.png` is

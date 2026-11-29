@@ -1,6 +1,6 @@
 """Street lamps for a scene as a lamps.json: {"source", "bbox", "lamps": [{"lnglat", "from", "osm", "heading"}]}.
 
-    OVERPASS_URL=<your Overpass> python -m world_model.osm_street_lamps w,s,e,n     prints the file's path
+    OVERPASS_URL=<your Overpass> python -m plateau_inf.osm_street_lamps w,s,e,n     prints the file's path
 
 OSM maps few street lamps in Japanese cities (highway=street_lamp nodes), and buildings/street_lights.py needs
 PLATEAU's LOD3 sidewalks, which few places have. So the lamps OSM maps are kept ("from": "osm"), and every road
@@ -9,7 +9,7 @@ that would be lit gets lamps every `spacing` metres along it, on alternate kerbs
 spacing/2 of a mapped one or of another road lamp is dropped. A one-way way (one carriageway of a dual road) is lit
 from its left kerb only, the outer one where traffic keeps left, so no lamp stands in the median.
 The width is OSM's width, else lanes x 3 m, else CLASS_WIDTH by the road's class. Tunnels, footways and service
-roads get none. A lamp that falls inside a building is the scene builder's to drop (world_model/pp_scene.py casts
+roads get none. A lamp that falls inside a building is the scene builder's to drop (plateau_inf/pp_scene.py casts
 a ray up from it). One file per box in the shared cache (shared_cache: osm-street-lamps/).
 OSM comes only from the Overpass named by OVERPASS_URL: the public servers are shared and are never called.
 """

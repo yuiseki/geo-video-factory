@@ -1,4 +1,4 @@
-"""python -m world_model.contact_sheet <out.jpg> <columns> <frame>... -- tile frames into one image for a quick look."""
+"""python -m plateau_inf.contact_sheet <out.jpg> <columns> <frame>... -- tile frames into one image for a quick look."""
 import sys
 from PIL import Image
 

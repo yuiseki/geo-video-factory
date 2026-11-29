@@ -253,7 +253,7 @@ def overlay(full, edges, best, bins=BINS, width=1600, tris=None):
     an edge is solid where it is seen and faint where a nearer wall hides it; without, far edges are fainter."""
     depth = None
     if tris is not None:
-        from world_model.surface_atlas import depth_buffer
+        from plateau_inf.surface_atlas import depth_buffer
         depth = depth_buffer(tris, cam_entry("", full.size, best), scale=width / full.size[0])
     return draw_overlay(full, edges, best, camera(best["heading"], best["pitch"], best["roll"]), bins, width=width,
                         depth=depth)

@@ -8,8 +8,8 @@ import numpy as np
 
 from support import import_pipeline
 
-spz = import_pipeline("world_model.silhouette_pose")
-sa = import_pipeline("world_model.surface_atlas")
+spz = import_pipeline("plateau_inf.silhouette_pose")
+sa = import_pipeline("plateau_inf.surface_atlas")
 
 TRUTH = Path(__file__).resolve().parents[1] / "camera_truth"
 

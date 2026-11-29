@@ -101,7 +101,7 @@ two components taking the larger one's pose).
 | Tool | Version, licence | How GPS enters | Script |
 |---|---|---|---|
 | visloc-rs | f692931 | priors in bundle adjustment | `unordered_sfm_demo` (above) |
-| COLMAP | pycolmap 4.2.1, BSD-3-Clause | Sim(3) afterwards (`world_model.sim3`) | `colmap_sfm.py` |
+| COLMAP | pycolmap 4.2.1, BSD-3-Clause | Sim(3) afterwards (`plateau_inf.sim3`) | `colmap_sfm.py` |
 | OpenSfM | 1d1f9a3 (last commit with green CI), BSD-2-Clause | priors in bundle adjustment | docker build of the repository |
 | AliceVision (Meshroom's engine) | 3.3.0 release binaries, MPL-2.0 | Sim(3) afterwards | `av_sfm.sh`, `av_intrinsics.py` |
 | openMVG | v2.1, MPL-2.0 | priors in bundle adjustment | `omvg_sfm.sh`, `omvg_tools.py` |

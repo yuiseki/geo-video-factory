@@ -8,7 +8,7 @@ Tesla FSD v15 の **Reality View**（車載マルチカメラ映像から条件�
 
 ## 1. 解きたい問題と、既存の `world_model` との違い
 
-現行の [packages/pipeline/world_model](../../../../../packages/pipeline/world_model/README.md) は、PLATEAU の三角形メッシュを固定し、姿勢を合わせた多数の実写真から面ごとのテクスチャ（`atlas.png`）を逆算して Blender で描く**明示的幾何＋逆問題**のパイプラインです。幾何の正確さと実写看板の忠実度が高い反面、次の限界があります。
+現行の [packages/pipeline/plateau_inf](../../../../../packages/pipeline/plateau_inf/README.md) は、PLATEAU の三角形メッシュを固定し、姿勢を合わせた多数の実写真から面ごとのテクスチャ（`atlas.png`）を逆算して Blender で描く**明示的幾何＋逆問題**のパイプラインです。幾何の正確さと実写看板の忠実度が高い反面、次の限界があります。
 
 1. **未観測面の穴 (`seen.png == 0`)**: 写真が写していない裏通り・高所・遮蔽物の裏が、単調な頂点色や灰色の面のまま残る。
 2. **浅い視線角の引き伸ばし (`min_cos = 0.12`)**: 交差点から横の通りへ入った瞬間など、浅い角度でしか写っていない壁の数画素が何メートルにも引き伸ばされて斜めの縞になる。

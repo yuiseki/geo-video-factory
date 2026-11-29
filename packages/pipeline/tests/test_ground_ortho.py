@@ -1,6 +1,6 @@
 import unittest
 
-from world_model import ground_ortho as go
+from plateau_inf import ground_ortho as go
 
 
 class Tiles(unittest.TestCase):

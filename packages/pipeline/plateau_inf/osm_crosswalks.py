@@ -1,6 +1,6 @@
 """OpenStreetMap crossings as a crosswalks.json: {"source", "crosswalks": [{"name", "osm", "width", "line"}]}.
 
-    OVERPASS_URL=<your Overpass> python -m world_model.osm_crosswalks w,s,e,n     prints the file's path
+    OVERPASS_URL=<your Overpass> python -m plateau_inf.osm_crosswalks w,s,e,n     prints the file's path
 
 Ways tagged footway=crossing whose crossing is marked (zebra, marked, traffic_signals, uncontrolled, or
 crossing:markings set and not "no") become a line from their first to their last node, with OSM's width or

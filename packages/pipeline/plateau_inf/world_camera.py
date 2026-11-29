@@ -1,4 +1,4 @@
-"""python -m world_model.world_camera <shots module or shots.py> <scene tris.npz>
+"""python -m plateau_inf.world_camera <shots module or shots.py> <scene tris.npz>
 Camera moves as a few keys (eye, target, lens, roll) and the frames between them. With arguments, prints for
 every shot how close the camera comes to a building, so that a move through a wall is caught before rendering.
 
@@ -78,7 +78,7 @@ def load_shots(spec):
 
 
 def main(argv):
-    from world_model import sim3
+    from plateau_inf import sim3
     shots = load_shots(argv[0])
     tris = np.load(argv[1])["tris"].astype(float)
     surf, _ = sim3.sample_surface(tris[np.linalg.norm(tris.mean(axis=1)[:, :2], axis=1) < 400], spacing=1.0)

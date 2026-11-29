@@ -269,5 +269,5 @@ def texel_quality(weights, texel):
 
 
 # the fusion half lives in view_fusion.py; the old names still work from here
-from world_model.view_fusion import (  # noqa: E402,F401
+from plateau_inf.view_fusion import (  # noqa: E402,F401
     TopK, exposure_gains, fuse, fuse_by_face, smooth_labels, view_agreement, view_clusters)

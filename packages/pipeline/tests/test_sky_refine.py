@@ -7,8 +7,8 @@ import numpy as np
 
 from support import import_pipeline
 
-sr = import_pipeline("world_model.sky_refine")
-sa = import_pipeline("world_model.surface_atlas")
+sr = import_pipeline("plateau_inf.sky_refine")
+sa = import_pipeline("plateau_inf.surface_atlas")
 
 
 def box(x0, y0, x1, y1, h):

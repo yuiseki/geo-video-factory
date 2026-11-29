@@ -37,7 +37,7 @@ class Overlay(unittest.TestCase):
 
 class Hidden(unittest.TestCase):
     def test_an_edge_behind_a_wall_is_faint_where_the_wall_hides_it_and_plain_beside_it(self):
-        sa = import_pipeline("world_model.surface_atlas")
+        sa = import_pipeline("plateau_inf.surface_atlas")
         full = Image.new("RGB", (400, 300), (0, 0, 0))
         best = {"east": 0.0, "north": 0.0, "up": 0.0, "hfov": 90.0}
         c = [[-20.0, 40, -20], [20.0, 40, -20], [20.0, 40, 20], [-20.0, 40, 20]]

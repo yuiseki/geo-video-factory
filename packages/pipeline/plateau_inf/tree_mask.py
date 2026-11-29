@@ -1,4 +1,4 @@
-"""python -m world_model.tree_mask --photo=<photo> --out=<dir> [--model=openmmlab/upernet-convnext-small]
+"""python -m plateau_inf.tree_mask --photo=<photo> --out=<dir> [--model=openmmlab/upernet-convnext-small]
 The trees of a photo as a mask: <out>/tree.png (white where a tree, a plant or a palm stands, at the width the
 model worked at), the sky the same way (<out>/sky.png) and <out>/tree.json with the share of each. PLATEAU holds no trees, so where a crown stands against the sky the photo's
 skyline is not a roofline; geo/photo_place reads this mask as its veil. The sky mask is for the photos whose sky a

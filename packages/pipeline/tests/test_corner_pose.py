@@ -8,7 +8,7 @@ import numpy as np
 
 from support import import_pipeline
 
-cp = import_pipeline("world_model.corner_pose")
+cp = import_pipeline("plateau_inf.corner_pose")
 
 TRUTH = Path(__file__).resolve().parents[1] / "camera_truth"
 

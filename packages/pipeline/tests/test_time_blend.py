@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from world_model import time_blend as tb
+from plateau_inf import time_blend as tb
 
 
 class Weight(unittest.TestCase):

@@ -7,7 +7,7 @@ import numpy as np
 
 from support import import_pipeline
 
-shell = import_pipeline("world_model.atlas_shell")
+shell = import_pipeline("plateau_inf.atlas_shell")
 
 
 class PushOut(unittest.TestCase):

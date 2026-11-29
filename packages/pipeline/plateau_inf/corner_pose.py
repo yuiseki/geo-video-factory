@@ -1,5 +1,5 @@
-"""python -m world_model.corner_pose <camera_truth.json> [<ref>]
-   python -m world_model.corner_pose keep <camera_truth.json> <photo.json>
+"""python -m plateau_inf.corner_pose <camera_truth.json> [<ref>]
+   python -m plateau_inf.corner_pose keep <camera_truth.json> <photo.json>
 A camera from building corners and edges picked in one photo: the place and turn (and, when the photo does not say
 it, the focal length) that put each picked roof corner on its pixel and each picked edge through its pixel.
 

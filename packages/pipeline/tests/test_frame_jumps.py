@@ -1,6 +1,6 @@
 import unittest
 
-from world_model import frame_jumps as fc
+from plateau_inf import frame_jumps as fc
 
 
 class FrameCheck(unittest.TestCase):

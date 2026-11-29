@@ -1,4 +1,4 @@
-"""python -m world_model.sfm_to_world <sparse model dir> <images dir> <scene tris.npz> <out_dir> <anchor cams.json>... [--radius=450]
+"""python -m plateau_inf.sfm_to_world <sparse model dir> <images dir> <scene tris.npz> <out_dir> <anchor cams.json>... [--radius=450]
        [--min-track=3] [--trim=3.0] [--min-points=40] [--gps=<json {image: [lon, lat]}> --origin=lon,lat [--eye=1.5] [--gps-sigma=15]]
 
 Every photo of an SfM model as a camera in the city model's metric frame.
@@ -26,7 +26,7 @@ import pycolmap
 from scipy.spatial import cKDTree
 
 from photos.photo_store import ref_of_file
-from world_model import sim3
+from plateau_inf import sim3
 def intrinsics(cam):
     p = list(cam.params)
     model = cam.model.name

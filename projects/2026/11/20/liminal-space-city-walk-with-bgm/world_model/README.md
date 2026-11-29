@@ -1,7 +1,7 @@
 # world_model (渋谷): 無人の渋谷の世界モデルのショットと編集
 
 世界モデルの道具 (写真から建物の見た目を逆算する、Blender で描く、フレームをつなぐ) は
-`packages/pipeline/world_model/` にある。手法と分かったことはそちらの README.md。ここには渋谷のものだけを置く。
+`packages/pipeline/plateau_inf/` にある。手法と分かったことはそちらの README.md。ここには渋谷のものだけを置く。
 
 ```
 magic_shots.py              渋谷のカメラワーク (見上げて回る、ドリーズーム、ビルに飛び込んで出る、周回 ...)
@@ -12,10 +12,10 @@ photo_sources.tsv      v0.2 の映像の壁と地面に入りうる写真の出�
 描き方 (packages/pipeline から):
 
 ```
-blender -b --factory-startup -P world_model/pp_scene.py -- <out.blend> <PLATEAU++ manifest.json> --atlas=... --ground=...
-bash world_model/render_shot_wd.sh <scene.blend> <out dir> <この magic_shots.py> <shot> <first> <last>
-python -m world_model.world_camera <この magic_shots.py> <scene tris.npz>      # 壁に近づきすぎるショットを探す
-WORLD=... FLYOUT=... MACOUT=... bash world_model/render_edit.sh <edit.json> <out dir>
+blender -b --factory-startup -P plateau_inf/pp_scene.py -- <out.blend> <PLATEAU++ manifest.json> --atlas=... --ground=...
+bash plateau_inf/render_shot_wd.sh <scene.blend> <out dir> <この magic_shots.py> <shot> <first> <last>
+python -m plateau_inf.world_camera <この magic_shots.py> <scene tris.npz>      # 壁に近づきすぎるショットを探す
+WORLD=... FLYOUT=... MACOUT=... bash plateau_inf/render_edit.sh <edit.json> <out dir>
 ```
 
 座標は (139.7005, 35.6595) を原点とする東、北、上のメートル、高さは PLATEAU の楕円体高 (交差点の地面 52.8)。

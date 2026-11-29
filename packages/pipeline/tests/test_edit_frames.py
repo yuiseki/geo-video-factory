@@ -1,6 +1,6 @@
 import unittest
 
-from world_model import edit_frames as ef
+from plateau_inf import edit_frames as ef
 
 
 class Schedule(unittest.TestCase):

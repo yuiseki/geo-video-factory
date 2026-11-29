@@ -21,7 +21,7 @@ import placement_eval as pe
 from buildings import glb_spatial as gs
 from buildings.plateau_mesh import enu_frame
 from buildings.blender_geo import crosswalk_stripes
-from world_model.osm_crosswalks import crosswalks_file
+from plateau_inf.osm_crosswalks import crosswalks_file
 from photos import photo_store
 
 ORIGIN = (139.7005, 35.6595)

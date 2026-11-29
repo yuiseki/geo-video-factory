@@ -12,7 +12,7 @@ window lights at --windows); without it, the first image of each material is dra
 
 --atlas-fade makes an atlas as opaque as its texels were well seen (quality.png from build_atlas: photo pixels across
 a texel, smoothstep 0.15..0.6) instead of showing every texel seen at all (seen.png > 0.05).
---atlas-min-views=N (with --atlas-fade) also hides texels fewer than N photos saw (world_model/atlas_views.py).
+--atlas-min-views=N (with --atlas-fade) also hides texels fewer than N photos saw (plateau_inf/atlas_views.py).
 
 --origin moves the local frame away from the Shibuya crossing (the default) and --ground-z gives that place's
 ground on the ellipsoid, which the road plane under everything and --water start from.
@@ -43,7 +43,7 @@ from mathutils import Matrix
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))     # packages/pipeline
 from buildings import blender_geo as bg  # noqa: E402
 from buildings import glb_local  # noqa: E402
-from world_model import atlas_views  # noqa: E402
+from plateau_inf import atlas_views  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 opts = dict((a[2:].split("=", 1) + [""])[:2] for a in argv if a.startswith("--"))   # --flag or --key=value
@@ -178,7 +178,7 @@ for path in [p for p in opts.get("atlas", "").split(",") if p]:
         obj.name = "atlas-" + Path(path).parent.name
         # off the faces it paints by 0.15 m, the copies of a vertex at one place moving together (atlas_shell):
         # pushed out face by face, walls and roofs parted at every edge and the building below showed through
-        from world_model.atlas_shell import push_out
+        from plateau_inf.atlas_shell import push_out
         me = obj.data
         co = [tuple(vx.co) for vx in me.vertices]
         moved = push_out(co, [tuple(poly.vertices) for poly in me.polygons], 0.15)
@@ -247,8 +247,8 @@ for path in [p for p in opts.get("ground", "").split(",") if p]:
 bpy.ops.mesh.primitive_plane_add(size=6000, location=(cx, cy, GROUND_Z - 0.25))
 if "streets" in opts:
     # --streets: aged asphalt (grain, mottling, repairs, tyre tracks; wet at night) instead of one flat colour, and the
-    # zebra bars of every marked crossing of a crosswalks.json (world_model/osm_crosswalks.py) in worn paint
-    from world_model import ground_materials
+    # zebra bars of every marked crossing of a crosswalks.json (plateau_inf/osm_crosswalks.py) in worn paint
+    from plateau_inf import ground_materials
     night = dim < 0.5
     # gain, glow, wetness: by day as blender_projection.py; at night darker than its sign-lit crossing, to sit with
     # the PLATEAU++ photos dimmed by --dim
@@ -275,7 +275,7 @@ else:
     bpy.context.object.data.materials.append(road)
 
 if "lamps" in opts:
-    # --lamps: a pole, an arm and a head for every lamp of a lamps.json (world_model/osm_street_lamps.py) within
+    # --lamps: a pole, an arm and a head for every lamp of a lamps.json (plateau_inf/osm_street_lamps.py) within
     # --lamp-radius of --centre and not under a roof (a ray up hits nothing); at night (--dim below 0.5) each head
     # glows and a spot light under it lights the road (the asphalt of --streets is a Principled BSDF, so it pools)
     from mathutils import Vector

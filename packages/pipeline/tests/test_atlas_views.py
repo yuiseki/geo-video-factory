@@ -7,7 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from world_model import atlas_views as av  # noqa: E402
+from plateau_inf import atlas_views as av  # noqa: E402
 
 
 class SeenLevel(unittest.TestCase):

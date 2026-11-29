@@ -130,7 +130,7 @@ class Trees(unittest.TestCase):
             self.assertEqual(f, Path(d) / "trees" / "tree.png")
             self.assertEqual(ps.step_trees("p.jpg", Path(d), "vpython"), f)
         self.assertEqual(len(ran), 1)
-        self.assertEqual(ran[0][:3], ["vpython", "-m", "world_model.tree_mask"])
+        self.assertEqual(ran[0][:3], ["vpython", "-m", "plateau_inf.tree_mask"])
         self.assertIn("--photo=p.jpg", ran[0])
 
     def test_without_a_vision_python_it_stops(self):
@@ -214,7 +214,7 @@ class Kept(unittest.TestCase):
         import json
         from PIL import Image
         from buildings.plateau_building import area_triangles, building_triangles
-        from world_model.silhouette_pose import solve
+        from plateau_inf.silhouette_pose import solve
         doc = json.loads(SOLVED.read_text())
         for p in doc["photos"]:
             with self.subTest(photo=p["file"]):

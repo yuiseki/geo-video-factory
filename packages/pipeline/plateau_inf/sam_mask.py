@@ -1,5 +1,5 @@
-"""python -m world_model.sam_mask <camera_truth.json> [--model=facebook/sam-vit-base]
-   python -m world_model.sam_mask --photo=<photo> --point=u,v --box=x0,y0,x1,y1 --out=<dir> [--model=...]
+"""python -m plateau_inf.sam_mask <camera_truth.json> [--model=facebook/sam-vit-base]
+   python -m plateau_inf.sam_mask --photo=<photo> --point=u,v --box=x0,y0,x1,y1 --out=<dir> [--model=...]
 SAM's masks of each kept photo's target building, from the prompt silhouette_pose wrote (photo["silhouette"]
 ["prompt"]: a point in the building and its box, in full-resolution pixels), written as PNGs beside the photo
 (masks/<photo stem>_<k>.png, all three SAM gives) and listed in the file. SAM runs with no sampling, on the CPU,

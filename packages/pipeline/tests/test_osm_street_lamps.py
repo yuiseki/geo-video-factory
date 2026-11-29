@@ -9,7 +9,7 @@ from unittest import mock
 
 from support import import_pipeline
 
-sl = import_pipeline("world_model.osm_street_lamps")
+sl = import_pipeline("plateau_inf.osm_street_lamps")
 
 O = (139.0, 35.0)
 KX = 111320.0 * math.cos(math.radians(35.0))

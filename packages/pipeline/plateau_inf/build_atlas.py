@@ -1,4 +1,4 @@
-"""python -m world_model.build_atlas <work_dir> <building> <scene tris.npz> <out_dir> [--texel=0.05] [--width=4096] [--keep=6] [--fuse=face|median] [--few=3] [--patch=metres] [--agree=colour distance] [--smooth=0.7] [--expose=0] [--fill=mean] [--split=metres] [--changing=colour distance] [--eras=k] [--era=0] [--people-band=metres] [--ground-z=<the building's lowest point>] [--without=<buildings.npz>:<name>,...]
+"""python -m plateau_inf.build_atlas <work_dir> <building> <scene tris.npz> <out_dir> [--texel=0.05] [--width=4096] [--keep=6] [--fuse=face|median] [--few=3] [--patch=metres] [--agree=colour distance] [--smooth=0.7] [--expose=0] [--fill=mean] [--split=metres] [--changing=colour distance] [--eras=k] [--era=0] [--people-band=metres] [--ground-z=<the building's lowest point>] [--without=<buildings.npz>:<name>,...]
        [--people-masks=<dir>|cache] [--edge-margin=<photo pixels>] [--tidy[=texels]]
        [--only=<word in the camera key>,...] [--skip=<word in the camera key>,...] <cams.json>...
 The texture of one building, read back from every placed photo, and the building as an OBJ that uses it.
@@ -26,8 +26,8 @@ from PIL import Image
 import shared_cache
 from photos import photo_guard, photo_use
 from photos.photo_store import camera_photo  # a camera names its photo by ref, or by path
-from world_model import atlas_views
-from world_model import surface_atlas as sa
+from plateau_inf import atlas_views
+from plateau_inf import surface_atlas as sa
 
 Image.MAX_IMAGE_PIXELS = None
 UNSEEN = (128, 128, 128)

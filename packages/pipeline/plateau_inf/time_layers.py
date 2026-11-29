@@ -1,4 +1,4 @@
-"""python -m world_model.time_layers <cams.json> <out_dir> [--scene=tris.npz] [--day=0.42] [--night=0.22]
+"""python -m plateau_inf.time_layers <cams.json> <out_dir> [--scene=tris.npz] [--day=0.42] [--night=0.22]
 
 Split posed photos into time layers by how bright the sky is: day, dusk,
 night. With --scene the sky is the pixels where the posed camera sees no
@@ -47,7 +47,7 @@ def main(argv):
                 im.draft("RGB", (640, 640))
                 b = sky_brightness(np.asarray(im.convert("RGB")))
             else:
-                from world_model import surface_atlas as sa
+                from plateau_inf import surface_atlas as sa
                 sky = ~np.isfinite(sa.depth_buffer(tris, cam, scale=480 / cam["width"]))
                 sky[sky.shape[0] * 2 // 3:] = False   # below the horizon "no geometry" is the ground
                 b = masked_brightness(np.asarray(im.convert("RGB").resize(sky.shape[::-1])), sky)

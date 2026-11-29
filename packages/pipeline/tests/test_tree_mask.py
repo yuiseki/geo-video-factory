@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from world_model import tree_mask as tm
+from plateau_inf import tree_mask as tm
 
 LABELS = {0: "wall", 2: "sky", 4: "tree", 9: "grass", 17: "plant, flora, plant life", 72: "palm, palm tree",
           66: "flower", 1: "building, edifice"}

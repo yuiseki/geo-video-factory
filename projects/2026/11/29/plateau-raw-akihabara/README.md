@@ -8,7 +8,7 @@ Run from the repository root with packages/pipeline's Python and blender on PATH
 
     python packages/pipeline/buildings/plateau_3d.py https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13-bldg-lod2-texture-2025/tileset.json \
       --bbox 139.768634 35.697437 139.774166 35.701943 --out projects/2026/11/29/plateau-raw-akihabara/work/plateau_raw
-    blender -b --factory-startup -P packages/pipeline/world_model/pp_scene.py -- \
+    blender -b --factory-startup -P packages/pipeline/plateau_inf/pp_scene.py -- \
       projects/2026/11/29/plateau-raw-akihabara/work/raw.blend projects/2026/11/29/plateau-raw-akihabara/work/plateau_raw/manifest.json \
       --origin=139.7714,35.69969 --centre=0,0 --radius=400 --ground-z=39.96
     blender -b projects/2026/11/29/plateau-raw-akihabara/work/raw.blend -P projects/2026/11/29/plateau-raw-akihabara/camera_views.py -- \

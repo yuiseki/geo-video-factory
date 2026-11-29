@@ -5,7 +5,7 @@
 
 SIFT on every image (long side 1600 px, up to 8,192 features, one camera per image from its EXIF), exhaustive
 matching, incremental mapping. Every model it makes is put into metres east, north, up with
-world_model.sim3.from_positions (the cameras' mean up is the world's up; scale, heading and shift from the GPS
+plateau_inf.sim3.from_positions (the cameras' mean up is the world's up; scale, heading and shift from the GPS
 fixes, horizontal least squares; the eye at 1.6 m) and written as a COLMAP text model with enu_origin.txt in
 <work dir>/geo/<k>/, so sfm_compare.py reads it like visloc-rs's output. <work dir>/models.json gives the images
 per model and the seconds each stage took.
@@ -30,7 +30,7 @@ def sphere_enu(lon, lat, origin):
 def georeference(sfm, gps, eye_z=EYE):
     """{name: {R, C}} in metres east, north, up, from {name: (R_sfm, C_sfm)} and {name: (east, north)} GPS."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "packages" / "pipeline"))
-    from world_model import sim3
+    from plateau_inf import sim3
     names = [k for k in sfm if k in gps]
     sim = sim3.from_positions([sfm[k][0] for k in names], [sfm[k][1] for k in names],
                               [gps[k] for k in names], eye_z)

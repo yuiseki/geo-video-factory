@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from world_model import world_camera as cp
+from plateau_inf import world_camera as cp
 
 
 class Sample(unittest.TestCase):

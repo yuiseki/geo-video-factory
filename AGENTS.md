@@ -50,7 +50,7 @@ projects/YYYY/MM/DD/<slug>/     個々の動画の作業場所
 - 台本、調査メモ、ショット JSON、素材の出典の記録 (`credits.json` など)、概要欄、制作の判断のメモをここに置く。レンダラーはテンプレートを `flyover/` などの下にコピーして使う。
 - 画像、動画、音声は `.gitignore` で除外している。写真、地図、立ち絵は他者の著作物か個人の写真で、書き出した動画は大きいため。代わりに、取得元、作者、ライセンス、撮影地点を文字のファイルに残し、取り直せるようにする。
 - 書き出し (`out/`)、`node_modules/`、大きな元データ (PLATEAU の CityGML など) は置いても commit しない。
-- 試行錯誤も含めて、作業はリポジトリの中で行う。作り直すのに手間のかかる途中のデータ (SfM の結果、世界モデル、人を消した写真、Blender の場面) は、プロジェクトの `work/` に置き、プロジェクトの `.gitignore` で無視する。`out/` は使い捨て、取り直せる共有の材料はリポジトリの `tmp/.cache/`。`~/Workspaces/tmp/` のようなリポジトリの外を作業場所にしない。
+- 試行錯誤も含めて、作業はリポジトリの中で行う。作り直すのに手間のかかる途中のデータ (SfM の結果、PLATEAU Infinite の途中の結果、人を消した写真、Blender の場面) は、プロジェクトの `work/` に置き、プロジェクトの `.gitignore` で無視する。`out/` は使い捨て、取り直せる共有の材料はリポジトリの `tmp/.cache/`。`~/Workspaces/tmp/` のようなリポジトリの外を作業場所にしない。
 - ほかのプロジェクトを参照するときは、リポジトリのルートからのパス (`projects/2026/11/11/moyashi/flyover/`) で書く。
 - 機械固有のパス、配布先、資格情報を書かない。資源制限のコマンドは「ホストの規則に従う」と書く。
 
@@ -105,6 +105,10 @@ PLATEAU++ は次の優先順位で、カメラに収まる範囲の全建物を�
 - PLATEAU++ v0.1.0 からは、屋根の写真、壁の色、窓、色調の補正を GLB に焼き込む。どの glTF の描画系でも同じに見え、レンダラーは焼き込み済みの GLB (`asset.extras.plateau_pp_bake`) を補正せずに描く。見た目が変わる修正をしたら `plateau_pp.PLATEAU_PP_VERSION` を上げる。
 - 実在しえない建物 (床面積 1 m² で高さ 150 m の針、塔の高さで押し出された複合施設、巨大な板) は `buildings/plausibility.py` が PLATEAU から外し、空いた所は補完が埋める。外した建物は manifest の `removed_buildings` に残る。新しい罠に会ったら、プロジェクトで直さず plausibility にテストと規則を足す。
 - 補完の形状は今の実装では地理院の建物外形を使い、高さに OSM の `building:levels` を優先し、無ければ `height` を使う。
+
+## PLATEAU Infinite
+
+PLATEAU Infinite (`packages/pipeline/plateau_inf/`、旧名 `world_model`) は、PLATEAU++ を前提に、CC0 の写真や利用者が撮った写真を当てて、建物をより高い解像度で現実らしくしたもの。カメラの姿勢は SfM、PLATEAU++ の輪郭合わせ、センサーのログ、看板の OCR、Overpass、Nominatim、SAM を総動員して解き、建物ごとに見た目を写真から読み戻す。新しい写真で随時更新されうること、季節や夜などの時系列を持ちうることが前提。手法と分かったことは `packages/pipeline/plateau_inf/README.md`。
 
 ## 進め方の原則
 

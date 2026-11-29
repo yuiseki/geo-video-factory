@@ -17,12 +17,12 @@ under the host's resource limits):
              -> work/<name>/sfm/sparse/<k>
     anchors  geo/photo_place.py on up to --anchors geotagged photos within 300 m, those of the largest SfM model first
              (the skyline search: today's only way to place a photo on the city without SfM)
-    world    world_model/sfm_to_world.py with every anchor -> work/<name>/world/cams.json; when SfM joined fewer than 10
+    world    plateau_inf/sfm_to_world.py with every anchor -> work/<name>/world/cams.json; when SfM joined fewer than 10
              photos, the photos placed one by one are the cameras instead, but those placed at a cost below
              --min-cost (0: none; no roofline read, see photo_place --min-sky) are left out, and with --alone those
              whose place the photo does not decide (geo/photo_place.alone: a place 10 m away fits as well)
-    layers   world_model/time_layers.py -> work/<name>/world/layers/cams_<day|dusk|night>.json
-    atlas    world_model/build_atlas.py for one building group, "around": every PLATEAU++ triangle within --radius=120 m,
+    layers   plateau_inf/time_layers.py -> work/<name>/world/layers/cams_<day|dusk|night>.json
+    atlas    plateau_inf/build_atlas.py for one building group, "around": every PLATEAU++ triangle within --radius=120 m,
              with the options of Shibuya's CC0 "around" atlas (0.1 m texels, 6 photos per texel, --split=25
              --changing=45; the per-building options with --eras=2 ran out of 20 GB on 30,000 triangles), for day
              and night -> work/<name>/atlas_<day|night>/
@@ -225,7 +225,7 @@ def step_world(name, area, opts):
         print(f"SfM models {summary}: {len(cams)} photos placed one by one are the cameras")
         drop_registration(w)
         return
-    subprocess.run([sys.executable, "-m", "world_model.sfm_to_world", str(largest_model(w)), str(w / "images"),
+    subprocess.run([sys.executable, "-m", "plateau_inf.sfm_to_world", str(largest_model(w)), str(w / "images"),
                     str(w / "tris.npz"), str(w / "world"), *anchors], check=True, cwd=PIPE)
     drop_registration(w)
 
@@ -255,7 +255,7 @@ def step_layers(name, area, opts):
             (layers / f"cams_{t}.json").write_text("{}\n")
         print("no photo placed: empty layers")
         return
-    subprocess.run([sys.executable, "-m", "world_model.time_layers", str(w / "world" / "cams.json"),
+    subprocess.run([sys.executable, "-m", "plateau_inf.time_layers", str(w / "world" / "cams.json"),
                     str(w / "world" / "layers"), f"--scene={w / 'tris.npz'}"], check=True, cwd=PIPE)
 
 
@@ -276,7 +276,7 @@ def step_atlas(name, area, opts):
         if not cams.exists() or not json.loads(cams.read_text()):
             print(f"no {layer} photos: no {layer} atlas")
             continue
-        subprocess.run([sys.executable, "-u", "-m", "world_model.build_atlas", str(group), "around", str(w / "tris.npz"),
+        subprocess.run([sys.executable, "-u", "-m", "plateau_inf.build_atlas", str(group), "around", str(w / "tris.npz"),
                         str(w / f"atlas_{layer}"), f"--texel={opts.get('texel', 0.1)}", "--width=8192", "--keep=6",
                         "--patch=3", "--agree=25", "--smooth=2", "--fill=mean", "--split=25", "--changing=45", *band, str(cams)],
                        check=True, cwd=PIPE)

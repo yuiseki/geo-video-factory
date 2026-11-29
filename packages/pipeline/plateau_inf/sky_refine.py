@@ -1,6 +1,6 @@
 """An SfM model near its place on the city model, moved as a whole until its photos' skylines lie on the roofline.
 
-    python -m world_model.sky_refine <cams.json> <scene tris.npz> <out cams.json> [--photos=16] [--radius=300] [--wide] [--full-turn]
+    python -m plateau_inf.sky_refine <cams.json> <scene tris.npz> <out cams.json> [--photos=16] [--radius=300] [--wide] [--full-turn]
 
 sfm_to_world lays the SfM points on the city model's surfaces, which leaves the model's scale and place loose when
 the points are few or on one street (the station front of Minowa: scale 1.7 or 2.2, the outlines of the towers off).

@@ -1,6 +1,6 @@
 import unittest
 
-from world_model import fill_frames as ff
+from plateau_inf import fill_frames as ff
 
 
 class Plan(unittest.TestCase):
