@@ -68,8 +68,13 @@ def publish(building, layer, params=None, observations=None):
     params = {"top": 3, **(params or {})}
     obs = observations if observations is not None else building.observations(layer)
     fused = fuse([read_observation(o["dir"]) for o in obs], top=params["top"])
+    return building.publish(layer, [o["id"] for o in obs], params, face_files(fused))
+
+
+def face_files(fused) -> dict:
+    """{face_<k>.png (RGBA), face_<k>_q.png (quality 0..255)} of a fusion, as PNG bytes."""
     files = {}
     for k, f in sorted(fused.items()):
         files[f"face_{k}.png"] = _png(np.dstack([f["rgb"], f["alpha"]]), "RGBA")
         files[f"face_{k}_q.png"] = _png((f["quality"] * 255).round().astype(np.uint8), "L")
-    return building.publish(layer, [o["id"] for o in obs], params, files)
+    return files
