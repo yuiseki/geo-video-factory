@@ -17,6 +17,7 @@ pp_scene、path_render) は `blender -b ... -P plateau_inf/<名前>.py -- ...` �
 ```
 cutout.py         建物 1 棟の面を写真 1 枚から切り抜く (深度バッファで手前の物を除き、SAM の建物マスクと人のマスクで絞る)。store の観測 1 件になる
 building_fuse.py  建物の観測を面ごとに 1 枚へ合成する (テクセルごとに良く見えた写真から上位 3 枚の中央値)。store の版として残す
+building_model.py 合成した面を 1 枚のアトラスに詰め、テクスチャつき OBJ にする。写真の無い面とテクセルは塗りつぶしの色
 store.py          建物ごとのキャッシュ (tmp/.cache/plateau-inf/)。写真の切り抜き (観測) は足すだけ、合成結果は層ごとの版と current
 geometry_map.py   OSM の建物ポリゴン → PLATEAU の三角形 (buildings.npz)
 sfm_to_world.py   SfM モデル (縮尺も向きも不定) → PLATEAU のメートル座標のカメラ (cams.json)
