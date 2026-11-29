@@ -56,5 +56,6 @@ PLATEAU から取ったままのタイルと地理院タイルは、共有キャ
 - テクスチャ最適化と疑似外観: [materials.md](references/materials.md)
 - 写真の面と推定の面の明るさをそろえる (光、PLATEAU 写真の補正、測り方): [tone.md](references/tone.md)
 - カメラ被覆と受入検証: [validation.md](references/validation.md)
+- 読んで見送った類似プロジェクトと、取り入れる考え方: [related-work.md](references/related-work.md)
 
 必要な資料だけを読む。実装前に architecture、灰色・白い建物を直す場合は materials、暗すぎる・明るすぎる面を直す場合は tone、補完を作る場合は fallback-data、書き出し前は validation を参照する。
