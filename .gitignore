@@ -57,5 +57,3 @@ projects/trials/**/*
 # Python virtual environments
 .venv/
 
-# raw GNSS logs (GnssLogger); they hold where the owner was, never commit
-_gnss-log/
