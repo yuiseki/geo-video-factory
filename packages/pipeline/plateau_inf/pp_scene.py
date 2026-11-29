@@ -6,6 +6,7 @@ usage: blender -b --factory-startup -P pp_scene.py -- <out.blend> <PLATEAU++ man
            [--water=<metres above the crossing>] [--water-colour=r,g,b] [--water-roughness=0.03] [--ripple=0.04]
            [--origin=lon,lat] [--ground-z=52.8] [--baked-look] [--windows=0] [--atlas-fade] [--atlas-min-views=1] [--streets=<crosswalks.json>]
            [--lamps=<lamps.json>] [--lamp-radius=250] [--lamp-watts=1500]
+           [--trees=<trees.json>] [--tree-radius=250] [--season=summer|spring|autumn|winter]
 
 --baked-look draws PLATEAU++ v0.1.0 as it was baked (unlit_baked: base colour as wired, window pattern x wall colour,
 window lights at --windows); without it, the first image of each material is drawn, as before v0.1.0.
@@ -332,6 +333,15 @@ if "lamps" in opts:
             sc.collection.objects.link(light)                # a spot points down its -Z: down, unrotated
         placed += 1
     print("street lamps", placed)
+
+if "trees" in opts:
+    # --trees: OSM's trees (plateau_inf/osm_street_trees.py) drawn from code within --tree-radius of --centre, not
+    # under a roof, with the leaves of --season (plateau_inf/scene_trees.py)
+    from plateau_inf import scene_trees
+    season = opts.get("season", "summer")
+    placed = scene_trees.plant(sc, json.loads(Path(opts["trees"]).read_text())["trees"], ORIGIN, (cx, cy),
+                               float(opts.get("tree-radius", 250)), GROUND_Z, season, bg.local_meters)
+    print("street trees", placed, "season", season)
 
 if "water" in opts:
     # a still lake over the streets: hides the bottom metres of the walls, where removed people and cars

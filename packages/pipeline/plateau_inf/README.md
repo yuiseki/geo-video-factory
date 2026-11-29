@@ -33,6 +33,9 @@ orbit_render.py   Blender で周回、または交差点に立って見回す。
 contact_sheet.py  書き出したフレームの一覧
 world_camera.py   数個のキー (目、注視点、レンズ、回転) からカメラの動きを作り、建物との距離を検査する
 pp_scene.py       PLATEAU++ (PLATEAU の写真テクスチャつき建物と補完の建物) にアトラスと地面を重ねた .blend を作る
+osm_street_trees.py  OSM の木 (natural=tree、tree_row) の場所、属、大きさ、樹形 (trees.json、tmp/.cache/osm-street-trees/)
+tree_shape.py     街路樹をコードから描く (幹、枝、葉の塊。樹形 5 種) と、季節ごとの葉の色
+scene_trees.py    pp_scene.py --trees: trees.json の木を、木ごとに決まった形、向き、大きさで植える
 path_render.py    保存した .blend を開き、ショットの定義 (プロジェクトの shots.py) の 1 ショットを描く
 render_shot_wd.sh path_render.py を見張りつきで回す。25 秒フレームが出なければ止めて残りを描き直す
 time_blend.py     同じ動きを昼と夜で描いた 2 本を、動きの途中で時間が変わる 1 本にする
@@ -133,9 +136,20 @@ test_photo_guard。
 - 地図 (MapLibre) の最後のカメラを Blender に換算して継ぐ (渋谷のプロジェクトの magic_shots.maplibre_eye) と、縮尺が
   合わなかった。描き比べて地図側のズームを合わせた (18.7 で計算したものに 19.3)。理由は確かめていない。
 
+### 街路樹
+
+- 木はコードから描く (`tree_shape.py`)。外の素材 (Fab の Quixel Megaplants、Valley の植物カタログ) は、単体での
+  再配布の禁止とライセンスの不在で入れなかった (`.agents/skills/geo-video-3d-buildings/references/related-work.md`)。
+- 東京の OSM の木は、属や種はよく付いているのに高さはほぼ付いていない。秋葉原の周りの 595 本では、属があるのは
+  163 本、高さは 0 本。大きさと樹形は属ごとの表 (`osm_street_trees.SIZE`、`FORM`) で決め、OSM に高さや樹冠の
+  直径があればそちらを使う。何も付いていない木は丸い落葉の広葉樹として描き、`guessed` を立てる。
+- イチョウは OSM で broadleaved とも needleleaved とも付けられている。針葉の常緑樹の円錐にしないよう、属の樹形を先に見る。
+- 秋葉原の中央通りの範囲 (半径 250 m) に立つのは 34 本だけで、通りの先と端に見える程度。街路樹の多い通りで
+  効き目を見るのは、まだこれから。
+
 ## 出典
 
-- 建物の形: PLATEAU (国土交通省)、建物の対応付け: OpenStreetMap contributors
+- 建物の形: PLATEAU (国土交通省)、建物の対応付け、街路樹の場所と樹種: OpenStreetMap contributors
 - 地面: 国土地理院 シームレス空中写真
 - 写真: 個々の作者とライセンスは各プロジェクトの取得記録 (manifest) に従う。テクスチャに使った写真は
   build_atlas.py の report.json の `photos` に、取った画素数つきで残る。
