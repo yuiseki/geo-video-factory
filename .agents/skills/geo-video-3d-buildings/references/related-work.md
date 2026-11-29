@@ -16,3 +16,12 @@
 - 同じ機位の before と after を、変更のたびに必ず出す (`tools/still.mjs`、検査用の固定機位 `shots/check-views.json`)。making-of の結論も「AI に言葉で変更を説明させず、同じコマの比較画像を出させる」。
 - 看板の権利の扱い。実在の看板を避けるため、架空の店名と広告を生成して貼る (`tools/make_signs.py`)。写り込んだ看板の除去義務がある素材 (購入した 3D スキャンなど) を絵に使う場合の、差し替えの選択肢になる。
 - 絵の難点の記録。湿った路面は鏡のようになって最も嘘っぽい。均一な壁は樹脂の模型に見え、ガラスのわずかな傾き、壁の汚れ、屋上の設備、空の色に合わせた霞で直った。物理的な太陽の下では、壁の反射率 0.72 は白飛びする。
+
+## 街路樹のモデル: Quixel Megaplants と Valley (2026-11-30)
+
+- [Quixel Megaplants](https://www.fab.com/sellers/Quixel%20Megaplants) (Fab、2025-11 出品): 木のモデルではなく、Unreal Engine の Procedural Vegetation Editor 向けの植物のレシピ。出品者自身が Experimental と書いている。ライセンスは Fab Standard License で、Unreal の外で使うこと、組み込んだ作品を商用で配ることは許されるが、素材を単体で再配布することは禁じられている ("Resell or redistribute the asset for free on a standalone basis")。一覧は JavaScript で描かれ、樹種と形式は読めなかった。
+- [Valley の植物カタログ](https://valley.kogus.dev/catalog/): ブラウザの 3D の草原と、草花 28 種を 2 体ずつ生成した GLB。英国の牧草地の草で、木は無い。カタログとトップページにライセンスの記載が無い。
+
+どちらも使わない。このリポジトリの描画系には Unreal が無く、レシピを外へ持ち出せるか分からない。PLATEAU Infinite の建物や場面を再配布できる形に保つには、単体の再配布を禁じる素材も、ライセンスの無い素材も入れられない。
+
+代わりに、木はコードから生成する (`packages/pipeline/plateau_inf/tree_shape.py`)。置き場所と樹種は OSM の `natural=tree` と `natural=tree_row` から読む (`osm_street_trees.py`)。Valley から取り入れる考え方は、参照種の形態から種ごとに数個体を生成して並べる作り方で、植え込みや草地を足すときに使える。
