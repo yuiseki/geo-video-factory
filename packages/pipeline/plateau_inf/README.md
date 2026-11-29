@@ -15,6 +15,7 @@ Python の道具は packages/pipeline から `python -m plateau_inf.<名前> ...
 pp_scene、path_render) は `blender -b ... -P plateau_inf/<名前>.py -- ...` で、自分で packages/pipeline を読み込む。
 
 ```
+store.py          建物ごとのキャッシュ (tmp/.cache/plateau-inf/)。写真の切り抜き (観測) は足すだけ、合成結果は層ごとの版と current
 geometry_map.py   OSM の建物ポリゴン → PLATEAU の三角形 (buildings.npz)
 sfm_to_world.py   SfM モデル (縮尺も向きも不定) → PLATEAU のメートル座標のカメラ (cams.json)
 overlay_check.py  PLATEAU の輪郭を写真に重ねて、姿勢を目で確かめる

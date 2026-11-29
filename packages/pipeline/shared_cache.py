@@ -6,6 +6,8 @@ The root is $GEO_VIDEO_CACHE, or tmp/.cache at the top of this repository (tmp/ 
                    Independent of the box and the seed: texture resizing and PLATEAU++ work on copies.
     plateau-pp/    finished PLATEAU++ builds, v<version>/<key>/ (buildings.plateau_pp.cached): the recipe's version
                    decides the content, so this is the one place where a directory carries a version.
+    plateau-inf/   PLATEAU Infinite, v<version>/<namespace>/buildings/<id>/ (plateau_inf.store): per building, the
+                   photos' cut-outs (added, never rewritten) and the fused results by revision and time layer.
     gsi/           GSI tiles by kind/z/x/y (building footprints, DEM, photo), as buildings.gsi_footprints
                    lays them out. An empty file records 'no tile here'.
 
