@@ -15,6 +15,7 @@ Python の道具は packages/pipeline から `python -m plateau_inf.<名前> ...
 pp_scene、path_render) は `blender -b ... -P plateau_inf/<名前>.py -- ...` で、自分で packages/pipeline を読み込む。
 
 ```
+cutout.py         建物 1 棟の面を写真 1 枚から切り抜く (深度バッファで手前の物を除き、SAM の建物マスクと人のマスクで絞る)。store の観測 1 件になる
 store.py          建物ごとのキャッシュ (tmp/.cache/plateau-inf/)。写真の切り抜き (観測) は足すだけ、合成結果は層ごとの版と current
 geometry_map.py   OSM の建物ポリゴン → PLATEAU の三角形 (buildings.npz)
 sfm_to_world.py   SfM モデル (縮尺も向きも不定) → PLATEAU のメートル座標のカメラ (cams.json)
