@@ -27,6 +27,7 @@
 
 - **元画像の EXIF を使う**: 写真共有サービスなどから撮影日や位置を探すときは、縮小版（EXIF が削られやすい）ではなく元画像の EXIF を確認する。
 - **GPS の限界**: EXIF の GPS は撮影地点の概略であり、被写体の位置やカメラの向きを保証しない。地図と実際の橋・建物の位置関係を照合し、特定できないものを事実として断定表示しない。
+- **EXIF の方位はカメラの向きではないことがある**: Pixel 7 の `GPSImgDirection` は端末の上端の方位で、横持ちの写真ではカメラの向きと約 90 度違う (2026-11-29、看板と GNSS ログと SfM で確認、`projects/2026/11/28/photo-localize/README.md`)。カメラの向きは写真の中身 (看板、SfM) かセンサーのログの回転から出す。
 - **`photo_geo.py` の利用**:
   - `exif_coordinates(path)` で EXIF GPS を `[経度, 緯度]` に変換する（欠損や範囲外はエラー）。
   - `linked_photo(src, caption, position, credit=..., subject=..., bridge=...)` で `photo_marker` を生成する。`at` が撮影地点、`cameraAt` / `cameraLabel` が写っているランドマーク（歴史的なキー名であり `cameraAt` は撮影地点ではない）。不要な「撮影地点（EXIF）」ラベルは付けない。

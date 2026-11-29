@@ -8,7 +8,7 @@ ignores (next to the catalogue that uses it, one photo per line, sorted), the ph
     python -m photos.gyazo_photos reread <gyazo.json>      every row again from its stored original's EXIF
 
 collect asks the gyazo CLI for every capture the query finds, keeps the public ones that carry the tag, reads place,
-time, compass heading and focal length from each original image's own EXIF (gyazo get returns none for a photo just
+time, EXIF heading and focal length from each original image's own EXIF (gyazo get returns none for a photo just
 uploaded), stores each photo once and adds new rows to the file.
 """
 from __future__ import annotations
@@ -44,7 +44,7 @@ def record(item: dict, creator: str) -> dict | None:
             "coordinates": [lon, lat] if lat is not None and lon is not None else None,
             "date": local.date().isoformat() if local else None,
             "time_of_day": classify_time_of_day("", hour=local.hour) if local else "unknown",
-            "heading": _number((meta.get("exif") or {}).get("GPS Image Direction")),      # compass, degrees
+            "heading": _number((meta.get("exif") or {}).get("GPS Image Direction")),      # degrees; Pixel: top edge, not camera
             "focal_35mm": _number((meta.get("exif") or {}).get("Focal Length in 35mm Film"))}
 
 

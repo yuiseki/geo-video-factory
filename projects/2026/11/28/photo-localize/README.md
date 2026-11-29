@@ -154,6 +154,53 @@ How to run them:
 
 Tests: `python -m unittest discover -s tests`.
 
+## What a Pixel's EXIF heading is, and three tools that were right (2026-11-29)
+
+176 CC0 photos along Akihabara's Chuo-dori, one Pixel 7, 33 minutes, with Google's GnssLogger app
+recording the phone's sensors over the same time (rotation vector, orientation, pressure, fixes).
+
+The EXIF heading (`GPSImgDirection`) of a Pixel 7 is not where the camera looks. It is the azimuth of the
+phone's top edge:
+
+- It matched the logger's `OrientationDeg` yaw (Android's azimuth) with a median difference of 2 deg,
+  and the top edge's azimuth from the logged rotation within 12 deg.
+- Held in landscape, as almost every photo was, the top edge points to one side, so the heading is about
+  90 deg off the camera, to the left or the right depending on how the phone is turned.
+- The camera's own direction is the phone's -Z axis taken through the logged rotation (the `FOP`
+  quaternion, matched to each photo's EXIF time with subseconds).
+
+Two checks that do not use either heading agree with the logged camera axis, not with the EXIF heading:
+
+- Shop signs. tesseract read every photo (`-l jpn+eng --psm 11`, words at confidence 60 or more),
+  and the lines were matched against the names of OSM features within 400 m. For the 33 matches more
+  than 35 m away, 0 fell within 40 deg of the EXIF heading (median 89 deg off). With the logged camera axis
+  one store (the 愛三電機 building) was predicted in 68 photos from GPS, the camera's
+  direction and pitch, the lens's field and the building's OSM outline. All 12 photos whose OCR read the
+  store's name were among them; the 26 predicted from the EXIF heading held none. Taking out photos
+  whose every sight line to the building crosses another OSM building left 64, and the 4 removed show
+  other shopfronts.
+- SfM. Each tool's model, put on the photos' GPS, against the logged camera axis:
+
+| Tool | Time | Registered (components) | Yaw vs logged camera, median | Pitch vs logged camera, median | Position vs EXIF GPS, median |
+|---|---|---|---|---|---|
+| COLMAP | 20 min | 31 + 108 | 5.5 / 6.5 deg | -10.6 / -0.6 deg | 2.8 / 1.7 m |
+| OpenSfM | 14 min | 109 + 29 + 8 | 6.8 / 4.8 / 8.6 deg | about 0 deg | 1.4 to 2.4 m |
+| openMVG | 3 min | 108 | 8.2 deg | -0.6 deg | 6.5 m |
+
+- Every model sits about +5 deg from the logged axis, the same for all three tools, and 2 to 4 deg after
+  that constant is removed. The constant is probably the logger's reference north rather than the tools.
+- Against the EXIF heading the same COLMAP model looked turned by 90 to 170 deg and split into two groups
+  about 90 deg apart. Both were the heading's portrait and landscape meanings, not the model.
+- So do not use a Pixel's EXIF heading as the camera's direction: not as a prior for SfM or
+  `geo.photo_place --heading`, and not to judge a model's heading. Use the photos (signs, SfM) or a sensor
+  log's rotation.
+
+tesseract 5.5.0 (Apache-2.0, with the jpn, jpn_vert and eng data) read the 176 full-size photos in
+90 seconds, 12 at a time. It misses most signs it should read (the store's large sign is visible in far more
+photos than the 12), and whole-scene OCR returns a lot of noise from windows and patterns, so a match is
+strong evidence and a miss is none. Gyazo's own OCR is limited to paying accounts and stays out of the
+pipeline.
+
 ## Read and set aside: geo-sleuth (2026-11-29)
 
 [geo-sleuth](https://github.com/Oldcircle/geo-sleuth) (MIT, read at ef9ba3a) is an agent skill for
