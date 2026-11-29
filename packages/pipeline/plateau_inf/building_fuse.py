@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import io
 import re
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -47,7 +48,8 @@ def fuse(views, top=3) -> dict:
         best = np.take_along_axis(rgb, order[..., None], 0)
         best[best_q < 0] = np.nan
         seen = (best_q >= 0).any(axis=0)
-        with np.errstate(all="ignore"):
+        with warnings.catch_warnings():                                  # unseen texels are all-NaN
+            warnings.simplefilter("ignore", RuntimeWarning)
             med = np.nanmedian(best, axis=0)
         colour = np.where(seen[..., None], np.nan_to_num(med), 0).round().astype(np.uint8)
         out[k] = {"rgb": colour, "alpha": np.where(seen, 255, 0).astype(np.uint8),
