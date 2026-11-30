@@ -77,6 +77,15 @@ class Owners(unittest.TestCase):
         right = res["rgb"][:, 20:].astype(float)
         self.assertLess(np.abs(right - base[:, 20:]).mean(), 3.0)       # the dark photo brought up to the other
 
+    def test_a_sharp_photo_of_the_wrong_building_owns_nothing_the_others_agree_on(self):
+        # a photo placed a few metres off shows the glass tower behind where the wall is: it sees the face best,
+        # but the other two agree with each other and not with it
+        wall = sign()
+        tower = np.zeros_like(wall); tower[..., 2] = 200; tower[::4] = (20, 60, 90)
+        wrong = wall.copy(); wrong[:25] = tower[:25]
+        res = of.fuse([{0: view(wrong, 0.95)}, {0: view(wall, 0.6)}, {0: view(sign(shift=1), 0.55)}], block=2)[0]
+        self.assertFalse((res["owner"][:25] == 0).any())
+
     def test_a_texel_no_photo_saw_stays_transparent(self):
         alpha = np.zeros((10, 10)); alpha[:5] = 255
         res = of.fuse([{0: view(np.full((10, 10, 3), 90), 0.9, alpha)}], block=2)[0]

@@ -7,10 +7,14 @@
 
 The median of the best views (building_fuse) blurs and doubles a sign when the poses are a few texels apart. Here
 the face is cut into blocks of `block` texels, each block takes one photo (its label), and the labelling minimises
-    sum of (1 - quality) x 100 over the blocks  +  smooth x the photos' disagreement on both sides of every seam
+    sum over the blocks of (1 - quality) x 100 + consistency x the photo's distance from the others' median
+    +  smooth x the photos' disagreement on both sides of every seam
 (the seam cost of graphcut textures, Kwatra et al. 2003; the idea of one owner per texel with graph-cut seams is
 dashsplat's ground atlas, related-work.md). A seam then runs where the photos agree (plain wall), round a sign
-rather than through it. A block a photo saw less than half of is forbidden to it. Exposure differences are taken
+rather than through it. The median term keeps a sharp photo of the wrong building (a pose a few metres off,
+showing the tower behind the wall) from owning what the other photos agree on: one owner per texel otherwise lets
+a single bad photo through where a median would have outvoted it. A block a photo saw less than half of is
+forbidden to it. Exposure differences are taken
 out by one gain per photo and channel, fitted where the photos overlap: colours are scaled, never mixed.
 Texels of the owner's block that the owner did not see take the best photo that did.
 
@@ -143,7 +147,25 @@ def _blocks(a, block, fill):
         H // block, W // block, block * block, *a.shape[2:])
 
 
-def fuse(views, block=4, smooth=2.0, iterations=2):
+def _consensus_cost(rgb, seen, size):
+    """Per photo and texel: how far its blurred grey is from the median of all photos' blurred grey there. The blur
+    (size texels) forgives a pose a few texels off; a photo of the wrong building is still far from the others."""
+    from scipy.ndimage import uniform_filter
+    gray = rgb.mean(-1)
+    low = []
+    for g, s in zip(gray, seen):
+        w = uniform_filter(s.astype(np.float32), size, mode="constant")
+        v = uniform_filter(np.where(s, g, 0).astype(np.float32), size, mode="constant")
+        low.append(np.where(s & (w > 0.2), v / np.maximum(w, 1e-6), np.nan))
+    low = np.stack(low)
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        med = np.nanmedian(low, 0)
+    return np.abs(low - med[None])
+
+
+def fuse(views, block=4, smooth=2.0, iterations=2, consistency=1.0, blur=25):
     faces = sorted({k for v in views for k in v})
     out = {}
     for k in faces:
@@ -157,7 +179,12 @@ def fuse(views, block=4, smooth=2.0, iterations=2):
             continue
         cover = np.stack([_blocks(s.astype(float), block, 0).mean(-1) for s in seen])
         qual = np.stack([_blocks(x, block, 0).sum(-1) for x in q]) / np.maximum(cover * block * block, 1)
-        data = np.where(cover >= 0.5, 100.0 * (1 - np.clip(qual, 0, 1)), FORBIDDEN)
+        dev = _consensus_cost(rgb, seen, blur)
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            dev_b = np.nan_to_num(np.stack([np.nanmean(_blocks(d, block, np.nan), -1) for d in dev]), nan=0.0)
+        data = np.where(cover >= 0.5, 100.0 * (1 - np.clip(qual, 0, 1)) + consistency * dev_b, FORBIDDEN)
         nobody = (data >= FORBIDDEN).all(0)
         data[:, nobody] = np.where(cover[:, nobody] > 0, 100.0 * (1 - np.clip(qual[:, nobody], 0, 1)), FORBIDDEN)
         data[:, (data >= FORBIDDEN).all(0)] = 0.0
