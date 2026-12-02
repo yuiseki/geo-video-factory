@@ -39,8 +39,22 @@
 | `curve` | `path: "fly"` の軌道曲線パラメータ（既定 `1.42`） |
 | `tint` | 地形を暗くする量 (0〜1)。`chapter` を置くと自動で 0.55 |
 | `overlays` | 重ね物の配列 |
+| `vfxIn` | 前のショットからこのショットへのシェーダーのトランジション。下の「ショット間のトランジション」 |
 
 bearing は近い向きに回る (350 度 → 10 度は 20 度だけ回る)。
+
+### ショット間のトランジション (`vfxIn`)
+
+```json
+{ "duration": 3, "vfxIn": { "type": "tile", "duration": 1, "params": { "shape": "hex", "count": 10 } }, "from": ..., "to": ... }
+```
+
+- 前のショットの最後のフレームを止めて持ち、このショットの頭の `duration` 秒 (既定 0.8) で、動いている新しいショットの地図へ混ぜる。新しいショットのカメラは遷移の間も動く。
+- `type`: `crossfade`、`crosszoom`、`distort-fade`、`glitch`、`glitch-slide`、`lens-distortion`、`pixel-scan`、`pixel-stretch`、`slit-scan`、`swipe`、`tile`、`zoom`、`zoom-blur`。`params` はそれぞれの部品の引数 (例: `tile` の `shape`、`count`、`direction`、`swipe` の `direction`)。`ease` は `smoothstep` (既定) か `linear`。
+- 仕組み: [maplibre-vfx-jump](https://github.com/yutannihilation/maplibre-vfx-jump) の `JumpEffect` と [@vfx-js/transitions](https://www.npmjs.com/package/@vfx-js/transitions) (どちらも MIT)。プラグインの `vfxJumpTo()` は実時間で進むので使わず、フレームごとに進み具合と VFX-JS の時計 (`setTime`) をタイムラインから与える。どの worker が描いても同じ画になる。
+- 前のフレームを混ぜ続ける部品 (`datamosh`、`pixelsort`、`jpeg-glitch`) は、worker ごとに描く範囲が違うと再現できないので、書き出しの前に止める。
+- 混ざるのは地図の canvas (地図の上の線や範囲も含む) だけ。DOM の重ね物 (字幕、章、写真パネル) は境目で切り替わる。地図に付いた重ね物 (`at` を持つ地名や写真マーカー) は、止めた古い画の上に新しい地名が浮かないよう、遷移が終わってから出始める。
+- 最初のショットには付けられない。遷移はショットの長さに収める。章ごとに別に書き出して結合する境目 (`chapter_pipeline.py` の xfade) には効かない。
 
 ## 重ね物の共通キー
 

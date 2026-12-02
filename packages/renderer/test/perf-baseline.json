@@ -66,5 +66,9 @@
   "terrain-mt-omuroyama": {
     "frames": 160,
     "msPerFrame": 62.1
+  },
+  "vfx-transitions": {
+    "frames": 55,
+    "msPerFrame": 88.5
   }
 }

@@ -8,11 +8,14 @@ import type { MapLibreMap } from './map-types.js';
 import { preloadChoroplethLabels } from './choropleth-dom.js';
 import { configureOverlayRenderer, drawOverlays, setOverlayTime } from './overlays.js';
 import { addPlateauBuildings, type PlateauBuildingsLayer } from './plateau-buildings.js';
+import { vfxInAt } from '../vfx-in.js';
+import { createShotVfx, type ShotVfx } from './shot-vfx.js';
 
 let map: MapLibreMap;
 let spec: ShotSpec;
 let overlayEl: HTMLElement;
 let buildings: PlateauBuildingsLayer | undefined;
+let shotVfx: ShotVfx | undefined;
 
 function settle(timeoutMs = 40000): Promise<'idle' | 'timeout'> {
   return new Promise((resolve) => {
@@ -85,12 +88,15 @@ async function init(s: ShotSpec): Promise<'idle' | 'timeout'> {
   if (spec.plateauBuildings) {
     buildings = await addPlateauBuildings(map as unknown as maplibregl.Map, spec.plateauBuildings);
   }
+  // the decoration layer has no map to transition
+  if (spec.layer !== 'overlay' && spec.shots.some((shot) => shot.vfxIn)) {
+    const real = map as unknown as maplibregl.Map;
+    shotVfx = await createShotVfx(real.getCanvas(), real.getContainer());
+  }
   return settle();
 }
 
-async function frame(sec: number): Promise<'idle' | 'timeout'> {
-  setOverlayTime(sec);
-  const { index, t } = locate(spec.shots, sec);
+function jumpToShot(index: number, t: number): void {
   const shot = spec.shots[index]!;
   const cam = cameraAt(shotCameraKeys(shot), t, shot.ease ?? 'inOut', {
     path: shot.path,
@@ -99,9 +105,28 @@ async function frame(sec: number): Promise<'idle' | 'timeout'> {
     height: spec.height,
   });
   map.jumpTo({ ...cam, zoom: cam.zoom + (spec.zoomOffset ?? 0) });
+}
+
+async function frame(sec: number): Promise<'idle' | 'timeout'> {
+  setOverlayTime(sec);
+  const { index, t } = locate(spec.shots, sec);
+  const shot = spec.shots[index]!;
+  const vfxIn = shotVfx ? vfxInAt(spec.shots, sec) : null;
+  if (shotVfx && vfxIn && !shotVfx.holds(vfxIn.index)) {
+    // the previous shot's last frame, once per transition in each worker
+    const prev = spec.shots[vfxIn.prevIndex]!;
+    jumpToShot(vfxIn.prevIndex, 1);
+    buildings?.update(sec - vfxIn.x * vfxIn.duration);
+    drawOverlays(vfxIn.prevIndex, prev, 1, 'map');
+    await settle();
+    await shotVfx.hold(vfxIn.index, shot.vfxIn!, vfxIn.duration);
+  }
+  jumpToShot(index, t);
   buildings?.update(sec);
   drawOverlays(index, shot, t, 'map');
   const result = await settle();
+  if (vfxIn) await shotVfx!.mix(vfxIn.x, sec);
+  else shotVfx?.clear();
   drawOverlays(index, shot, t, 'dom');
   await Promise.all([...overlayEl.querySelectorAll('img')].map((image) => image.decode().catch(() => console.error('panel image failed: ' + image.src))));
   return result;

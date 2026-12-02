@@ -361,6 +361,22 @@ export interface Shot {
   overlays?: Overlay[];
   digest?: boolean;
   transition?: boolean;
+  /** A shader transition from the end of the previous shot into this one (src/vfx-in.ts). */
+  vfxIn?: VfxIn;
+}
+
+/** Stateless presets of @vfx-js/transitions, in kebab case (src/vfx-in.ts VFX_IN_PRESETS). */
+export type VfxInPreset =
+  | 'crossfade' | 'crosszoom' | 'distort-fade' | 'glitch' | 'glitch-slide' | 'lens-distortion' | 'pixel-scan'
+  | 'pixel-stretch' | 'slit-scan' | 'swipe' | 'tile' | 'zoom' | 'zoom-blur';
+
+export interface VfxIn {
+  type: VfxInPreset;
+  /** Seconds from the start of the shot; defaults to 0.8. */
+  duration?: number;
+  /** The preset's own parameters, e.g. { "shape": "hex", "count": 14 } for tile. */
+  params?: Record<string, unknown>;
+  ease?: 'smoothstep' | 'linear';
 }
 
 export interface BgmConfig {

@@ -27,6 +27,7 @@ import {
   transparentEncodeArgs,
 } from './ffmpeg-args.js';
 import { freshFrames } from './output-dir.js';
+import { validateVfxIn } from './vfx-in.js';
 
 const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -170,6 +171,11 @@ async function main(): Promise<void> {
 
   const projectRoot = resolveProjectRoot(specPath, opt('project'));
   const spec = JSON.parse(fs.readFileSync(specPath, 'utf8')) as ShotSpec;
+  const vfxErrors = validateVfxIn(spec.shots);
+  if (vfxErrors.length) {
+    for (const e of vfxErrors) console.error(e);
+    process.exit(2);
+  }
   const designWidth = spec.width ?? 1920;
   const [w, h] = parseSize(opt('size', `${spec.width ?? 1920}x${spec.height ?? 1080}`) ?? '1920x1080');
   // supersampling renders larger (same framing, finer tiles) and scales down when encoding

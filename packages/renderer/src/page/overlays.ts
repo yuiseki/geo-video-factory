@@ -5,6 +5,7 @@ import { ease, easeOutBack, fadeAlpha, phase, sliceLine, typeCount } from '../li
 import { countValue } from '../counter.js';
 import type { LngLat, Overlay, Shot } from '../types.js';
 import { clamp01, el, esc, type Inn, outCubic, ov, type Phase, scale } from './overlay-dom.js';
+import { afterVfxIn } from '../vfx-in.js';
 import { drawChart, drawPanel, drawPhotoMarker, drawReaction, rollingDigits } from './overlay-widgets.js';
 
 export { configureOverlayRenderer, setOverlayTime } from './overlay-dom.js';
@@ -77,7 +78,7 @@ export function drawOverlays(si: number, shot: Shot, t: number, pass: 'map' | 'd
         }
       }
     } else {
-      drawMotion(o, phase(o.show, t, shot.duration ?? 0), t, a, (v) => {
+      drawMotion(o, afterVfxIn(shot, o, phase(o.show, t, shot.duration ?? 0)), t, a, (v) => {
         tint = Math.max(tint, v);
       });
     }
