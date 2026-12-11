@@ -1,5 +1,5 @@
 #!/bin/bash
-# PLATEAU++ for the whole map-type thumbnail range (analysis/thumbmap-boxes.txt, 20 boxes), one box after another.
+# PLATEAU++ for the whole map-type thumbnail range (analysis/thumbmap-boxes.txt, 28 boxes), one box after another.
 # The box dirs it prints go to work/thumbmap-manifests.txt, for analysis/viewshed_map.py --manifests.
 # Env: PY (python with the pipeline deps), OVERPASS_URL (self-hosted), GEO_VIDEO_CACHE (optional),
 # LIMIT (the host's resource-limit wrapper, e.g. a systemd-run scope; may be empty).

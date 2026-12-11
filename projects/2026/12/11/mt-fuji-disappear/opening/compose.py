@@ -1,0 +1,198 @@
+"""Compose the 30-second opening (opening.md) into out/opening/opening.mp4, 1280x720, 30 fps, H.264 + MP3.
+
+    <pipeline venv python> opening/compose.py maps     # the three map layers and their label positions (simple_map.py)
+    <pipeline venv python> opening/compose.py overlays # HTML overlays (labels, subtitles, card) shot transparent
+    <pipeline venv python> opening/compose.py video    # every frame, then ffmpeg with the narration
+
+Inputs: opening/timeline.json; the renders out/opening-eye-a/frames and out/opening-eye-b/frames (shots/opening-eye-*.json);
+work/opening-narration/frag_*.wav. Map: the viewshed of work/viewshed and work/viewshed-terrain, the same as thumbnail mapB.
+
+The map part: the pink (where the summit is in sight without buildings) spreads in a circle from the slope during
+line 4; during line 5 a second circle from the slope replaces it with the map with buildings, as if the buildings
+went up from there. Only the drawing is animated: each pixel is either the "without" or the "with" map.
+"""
+import json
+import math
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+P = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(P / 'thumbnail'))
+import make_maps as mm  # noqa: E402
+
+T = json.loads((P / 'opening/timeline.json').read_text())
+O = P / 'out/opening'
+W, H, FPS = 1280, 720, 30
+BBOX = '139.70,35.685,139.86,35.785'
+LIMIT = ['systemd-run', '--user', '--scope', '-q', '-p', 'MemoryMax=8G', '-p', 'MemorySwapMax=0', '-p', 'CPUQuota=400%', '--']
+PY = sys.executable
+
+
+def maps() -> None:
+    for name, mode, extra in (('V-base', 'with', ['--alpha=0']), ('V-without', 'without', ['--alpha=0.5', '--edge']),
+                              ('V-with', 'with', ['--alpha=0.5', '--edge'])):
+        subprocess.run(LIMIT + [PY, str(P / 'thumbnail/simple_map.py'), f'--name={name}', f'--bbox={BBOX}', f'--size={W}x{H}',
+                                f'--mode={mode}'] + extra, check=True, cwd=P)
+
+
+SUB = """<div style="position:absolute;left:0;right:0;bottom:72px;text-align:center">
+<span style="display:inline-block;max-width:1100px;font-size:38px;font-weight:900;color:#fff;line-height:1.3;
+ padding:4px 18px;border-radius:8px;background:rgba(16,22,34,0.55);word-break:keep-all">{}</span></div>"""
+TAG = '<div class="tag" style="left:{}px;top:{}px;font-size:{}px">{}</div>'
+
+
+def page(body: str) -> str:
+    return mm.CSS.replace('background: #fff;', 'background: transparent;') + mm.NODOT + body + '</body></html>'
+
+
+def overlays() -> None:
+    O.mkdir(parents=True, exist_ok=True)
+    pages = {}
+    pages['eye-a'] = page(
+        '<div class="kick" style="left:24px;top:22px;font-size:34px;background:rgba(16,22,34,0.75);color:#fff">日暮里富士見坂の上から</div>'
+        + TAG.format(24, 84, 20, '計算図 (地形と 3D 都市モデル)')
+        )
+    lab = mm.labels('V-with', 0, 0, ['足立区', '荒川区', '台東区', '墨田区', '北区', '文京区', '豊島区', '葛飾区'],
+                    ['日暮里', '北千住', '池袋'], 34, 22)
+    for k, (text, bg, fg) in {'map-without': ('建物なし', '#fff', '#14203a'), 'map-with': ('建物あり', '#14203a', '#fff')}.items():
+        pages[k] = page(lab
+                        + f'<div class="kick" style="left:20px;top:20px;font-size:40px;background:{bg};color:{fg};border:4px solid #14203a">{text}</div>'
+                        + f'<div class="leg" style="left:20px;top:96px"><span class="sw" style="background:{mm.MAGENTA_A};border:3px solid #8f0050"></span>富士山が見える場所</div>'
+                        + f'<div class="credit" style="left:12px;bottom:6px;top:auto;font-size:13px">{mm.CREDIT}</div>')
+    pages['card'] = page('<div class="abs" style="left:0;top:250px;width:1280px;height:220px;background:rgba(16,22,34,0.82)"></div>'
+                         '<div class="h" style="left:0;top:296px;width:1280px;text-align:center;font-size:84px;color:#fff">'
+                         + mm.headline(['どのビルが、', '富士山を隠した？'], '富士山', '#ff5fae').replace('<br>', '') + '</div>')
+    for line in T['lines']:
+        pages[f"sub-{line['id']}"] = page(SUB.format(mm.headline([line['text']], '\0', '#fff')))
+    for k, html in pages.items():
+        (O / f'{k}.html').write_text(html)
+    script = """import { createRequire } from 'node:module';
+import path from 'node:path';
+const require = createRequire(path.resolve('../../../../../packages/renderer/package.json'));
+const { chromium } = require('playwright');
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+for (const k of process.argv.slice(2)) {
+  await page.goto('file://' + path.resolve(`out/opening/${k}.html`), { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: `out/opening/${k}.png`, omitBackground: true });
+}
+await browser.close();
+"""
+    (O / 'shoot.mjs').write_text(script)
+    subprocess.run(['node', str(O / 'shoot.mjs'), *pages], check=True, cwd=P)
+
+
+def ease(x: float) -> float:
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def rgb(path: Path) -> np.ndarray:
+    return np.asarray(Image.open(path).convert('RGB'), np.float32)
+
+
+def rgba(path: Path) -> np.ndarray:
+    return np.asarray(Image.open(path).convert('RGBA'), np.float32) / 255.0
+
+
+def over(img: np.ndarray, ov: np.ndarray, a: float = 1.0) -> np.ndarray:
+    al = ov[..., 3:4] * a
+    return img * (1 - al) + ov[..., :3] * 255 * al
+
+
+def zoom(img: np.ndarray, s: float, cx: float, cy: float) -> np.ndarray:
+    """Scale by s about (cx, cy) in pixels and crop back to the frame: a slow push-in on a fixed camera."""
+    if s <= 1.0001:
+        return img
+    im = Image.fromarray(img.astype(np.uint8))
+    w, h = W / s, H / s
+    x0, y0 = cx - (cx / W) * w, cy - (cy / H) * h
+    return np.asarray(im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h)), np.float32)
+
+
+def frame_at(frames: Path, t: float) -> np.ndarray:
+    n = len(list(frames.glob('*.jpg')))
+    return rgb(frames / f'{min(n - 1, max(0, round(t * FPS))):05d}.jpg')
+
+
+def video() -> None:
+    a, mp, b, x = T['eye_a'], T['map'], T['eye_b'], T['crossfade']
+    fa, fb = P / 'out/opening-eye-a/frames', P / 'out/opening-eye-b/frames'
+    base, wo, wi = (rgb(P / f'out/thumbnail/map-V-{k}.png') for k in ('base', 'without', 'with'))
+    eye = json.loads((P / 'out/thumbnail/map-V-with.json').read_text())['eye']['日暮里富士見坂']
+    yy, xx = np.mgrid[0:H, 0:W]
+    dist = np.hypot(xx - eye[0], yy - eye[1])
+    rmax = float(dist.max()) + 40
+    L = {line['id']: line for line in T['lines']}
+    ov = {k: rgba(O / f'{k}.png') for k in ['eye-a', 'map-without', 'map-with', 'card'] + [f'sub-{i}' for i in L]}
+    spread = (L['004']['start'] + 0.2, L['004']['start'] + 2.6)
+    shrink = (mp['with'][0], mp['with'][0] + 2.4)
+    feather = 60.0
+    O.mkdir(parents=True, exist_ok=True)
+    total = round(T['duration'] * FPS)
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+                           '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', str(O / 'video.mp4')], stdin=subprocess.PIPE)
+    for f in range(total):
+        t = f / FPS
+
+        def eye_a() -> np.ndarray:
+            img = zoom(frame_at(fa, t), 1 + 0.06 * t / a['duration'], W * 0.47, H * 0.40)
+            img = over(img, ov['eye-a'], 1 - ease((t - (a['duration'] - x - 0.6)) / 0.5))
+            return img
+
+        def map_() -> np.ndarray:
+            r1 = rmax * ease((t - spread[0]) / (spread[1] - spread[0]))
+            m1 = np.clip((r1 - dist) / feather + 0.5, 0, 1)[..., None] if r1 > 0 else 0.0
+            img = base * (1 - m1) + wo * m1
+            r2 = rmax * ease((t - shrink[0]) / (shrink[1] - shrink[0]))
+            if r2 > 0:
+                m2 = np.clip((r2 - dist) / feather + 0.5, 0, 1)[..., None]
+                img = img * (1 - m2) + wi * m2
+            k = ease((t - shrink[0]) / 0.4)
+            img = over(img, ov['map-without'], 1 - k)
+            return over(img, ov['map-with'], k)
+
+        def eye_b() -> np.ndarray:
+            tb = t - b['start']
+            img = zoom(frame_at(fb, tb), 1 + 0.03 * tb / b['duration'], W * 0.47, H * 0.40)
+            return over(img, ov['card'], ease((t - b['card']) / 0.3))
+
+        if t < mp['start']:
+            img = eye_a()
+        elif t < mp['start'] + x:
+            k = (t - mp['start']) / x
+            img = eye_a() * (1 - k) + map_() * k
+        elif t < b['start']:
+            img = map_()
+        elif t < b['start'] + x:
+            k = (t - b['start']) / x
+            img = map_() * (1 - k) + eye_b() * k
+        else:
+            img = eye_b()
+        for i, line in L.items():
+            if line['start'] - 0.1 <= t <= line['end'] + 0.25:
+                img = over(img, ov[f'sub-{i}'])
+        ff.stdin.write(np.clip(img, 0, 255).astype(np.uint8).tobytes())
+    ff.stdin.close()
+    ff.wait()
+    # narration: each line at its start
+    n = P / 'work/opening-narration'
+    ins, filt = [], []
+    for k, line in enumerate(T['lines']):
+        ins += ['-i', str(n / f"frag_{line['id']}.wav")]
+        ms = round(line['start'] * 1000)
+        filt.append(f'[{k}:a]aresample=48000,adelay={ms}|{ms}[a{k}]')
+    mix = ''.join(f'[a{k}]' for k in range(len(T['lines']))) + f'amix=inputs={len(T["lines"])}:normalize=0,apad,atrim=0:{T["duration"]}[aout]'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(O / 'video.mp4'), *ins, '-filter_complex', ';'.join(filt + [mix]),
+                    '-map', '0:v', '-map', '[aout]', '-c:v', 'copy', '-c:a', 'libmp3lame', '-b:a', '192k', '-shortest', str(O / 'opening.mp4')],
+                   check=True)
+    print('written', O / 'opening.mp4', f'{T["duration"]} s')
+
+
+if __name__ == '__main__':
+    {'maps': maps, 'overlays': overlays, 'video': video}[sys.argv[1]]()

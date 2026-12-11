@@ -106,53 +106,58 @@ def fuji_dir(name: str) -> tuple[float, float, float, float]:
 
 NODOT = '<style>.nodot::before { display: none; }</style>'
 
-# A: side by side, the same window, scale and orientation on both sides
-wards_a = ['足立区', '荒川区', '台東区', '墨田区', '北区', '文京区']
-st_a = ['日暮里', '北千住']
-A = CSS + NODOT + f"""
-<div class="abs" style="left:0;top:0;width:1280px;height:180px;background:#14203a"></div>
-<img class="abs" src="fuji-card.png" style="left:24px;top:20px;width:320px;height:141px;border-radius:8px">
-<div class="tag" style="left:30px;top:134px">計算図</div>
-<div class="h" style="left:374px;top:10px;width:892px;font-size:80px;line-height:1.0;color:#fff">{headline(["富士山、", "東京のどこで見える？"], "富士山", "#ff5fae")}</div>
-<img class="abs" src="map-A-without.png" style="left:0;top:180px">
-<img class="abs" src="map-A-with.png" style="left:644px;top:180px">
-<div class="abs" style="left:636px;top:180px;width:8px;height:540px;background:#14203a"></div>
-<div class="abs" style="left:0;top:180px">{labels('A-without', 0, 0, wards_a, st_a, 30, 20)}</div>
-<div class="abs" style="left:644px;top:180px">{labels('A-with', 0, 0, wards_a, st_a, 30, 20)}</div>
-<div class="kick" style="left:16px;top:196px;font-size:40px;background:#fff;border:4px solid #14203a">建物なし</div>
-<div class="kick" style="left:660px;top:196px;font-size:40px;background:#14203a;color:#fff">建物あり</div>
-<div class="credit" style="left:12px;top:694px">{CREDIT}</div>
-"""
+def main() -> None:
+    # A: side by side, the same window, scale and orientation on both sides
+    wards_a = ['足立区', '荒川区', '台東区', '墨田区', '北区', '文京区']
+    st_a = ['日暮里', '北千住']
+    A = CSS + NODOT + f"""
+    <div class="abs" style="left:0;top:0;width:1280px;height:180px;background:#14203a"></div>
+    <img class="abs" src="fuji-card.png" style="left:24px;top:20px;width:320px;height:141px;border-radius:8px">
+    <div class="tag" style="left:30px;top:134px">計算図</div>
+    <div class="h" style="left:374px;top:10px;width:892px;font-size:80px;line-height:1.0;color:#fff">{headline(["富士山、", "東京のどこで見える？"], "富士山", "#ff5fae")}</div>
+    <img class="abs" src="map-A-without.png" style="left:0;top:180px">
+    <img class="abs" src="map-A-with.png" style="left:644px;top:180px">
+    <div class="abs" style="left:636px;top:180px;width:8px;height:540px;background:#14203a"></div>
+    <div class="abs" style="left:0;top:180px">{labels('A-without', 0, 0, wards_a, st_a, 30, 20)}</div>
+    <div class="abs" style="left:644px;top:180px">{labels('A-with', 0, 0, wards_a, st_a, 30, 20)}</div>
+    <div class="kick" style="left:16px;top:196px;font-size:40px;background:#fff;border:4px solid #14203a">建物なし</div>
+    <div class="kick" style="left:660px;top:196px;font-size:40px;background:#14203a;color:#fff">建物あり</div>
+    <div class="credit" style="left:12px;top:694px">{CREDIT}</div>
+    """
 
-# B: one big difference map
-x, y, ux, uy = fuji_dir('B')
-B = CSS + NODOT + f"""
-<img class="abs" src="map-B.png" style="left:0;top:0">
-<div class="abs" style="left:0;top:0;width:860px;height:250px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.75) 70%,rgba(255,255,255,0))"></div>
-{labels('B', 0, 0, ['足立区', '荒川区', '台東区', '墨田区', '北区', '文京区', '豊島区', '葛飾区'], ['日暮里', '北千住', '池袋'], 34, 22)}
-<svg class="abs" style="left:0;top:0" width="1280" height="720"><line x1="{x}" y1="{y}" x2="{x + ux * 1400}" y2="{y + uy * 1400}"
- stroke="#14203a" stroke-width="5" stroke-dasharray="14 10"/></svg>
-<div class="abs" style="left:14px;top:500px;width:262px;padding:8px;background:#14203a;border-radius:10px">
-  <img src="fuji-card.png" style="display:block;width:246px;height:108px;border-radius:6px">
-  <div style="color:#fff;font-weight:900;font-size:22px;margin-top:4px">↙ 富士山は 100km 先</div></div>
-<div class="h" style="left:24px;top:18px;width:860px;font-size:76px">{headline(["富士山、", "東京のどこで見える？"], "富士山", "#e6007e")}</div>
-<div class="leg" style="left:900px;top:20px"><span class="sw" style="background:{MAGENTA_A};border:3px solid #8f0050"></span>今も見える</div>
-<div class="leg" style="left:900px;top:78px"><span class="sw" style="background:{AMBER_A};border:3px solid #9e6900"></span>建物がなければ見える</div>
-<div class="credit" style="left:12px;top:694px">{CREDIT}</div>
-"""
+    # B: one big difference map
+    x, y, ux, uy = fuji_dir('B')
+    B = CSS + NODOT + f"""
+    <img class="abs" src="map-B.png" style="left:0;top:0">
+    <div class="abs" style="left:0;top:0;width:860px;height:250px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.75) 70%,rgba(255,255,255,0))"></div>
+    {labels('B', 0, 0, ['足立区', '荒川区', '台東区', '墨田区', '北区', '文京区', '豊島区', '葛飾区'], ['日暮里', '北千住', '池袋'], 34, 22)}
+    <svg class="abs" style="left:0;top:0" width="1280" height="720"><line x1="{x}" y1="{y}" x2="{x + ux * 1400}" y2="{y + uy * 1400}"
+     stroke="#14203a" stroke-width="5" stroke-dasharray="14 10"/></svg>
+    <div class="abs" style="left:14px;top:500px;width:262px;padding:8px;background:#14203a;border-radius:10px">
+      <img src="fuji-card.png" style="display:block;width:246px;height:108px;border-radius:6px">
+      <div style="color:#fff;font-weight:900;font-size:22px;margin-top:4px">↙ 富士山は 100km 先</div></div>
+    <div class="h" style="left:24px;top:18px;width:860px;font-size:76px">{headline(["富士山、", "東京のどこで見える？"], "富士山", "#e6007e")}</div>
+    <div class="leg" style="left:900px;top:20px"><span class="sw" style="background:{MAGENTA_A};border:3px solid #8f0050"></span>今も見える</div>
+    <div class="leg" style="left:900px;top:78px"><span class="sw" style="background:{AMBER_A};border:3px solid #9e6900"></span>建物がなければ見える</div>
+    <div class="credit" style="left:12px;top:694px">{CREDIT}</div>
+    """
 
-# C: the computed Fuji on top, today's map below
-C = CSS + NODOT + f"""
-<div class="abs" style="left:0;top:0;width:1280px;height:260px;overflow:hidden">
-  <img class="abs" src="fuji-band.png" style="left:0;top:-44px;width:1280px;height:304px"></div>
-<div class="tag" style="left:1080px;top:226px">計算図</div>
-<div class="h" style="left:24px;top:22px;font-size:72px;color:#fff;-webkit-text-stroke:3px rgba(20,32,58,0.9);paint-order:stroke fill">この富士山、<br><span style="color:#ff5fae">東京のどこで見える？</span></div>
-<img class="abs" src="map-C.png" style="left:0;top:260px">
-<div class="abs" style="left:0;top:260px">{labels('C', 0, 0, ['足立区', '荒川区', '北区', '葛飾区'], ['日暮里', '北千住', '王子'], 34, 22, tree=False)}</div>
-<div class="leg" style="left:24px;top:600px"><span class="sw" style="background:rgba(230,0,126,0.6);border:3px solid #8f0050"></span>富士山が見える場所</div>
-<div class="credit" style="left:12px;top:694px">{CREDIT}</div>
-"""
+    # C: the computed Fuji on top, today's map below
+    C = CSS + NODOT + f"""
+    <div class="abs" style="left:0;top:0;width:1280px;height:260px;overflow:hidden">
+      <img class="abs" src="fuji-band.png" style="left:0;top:-44px;width:1280px;height:304px"></div>
+    <div class="tag" style="left:1080px;top:226px">計算図</div>
+    <div class="h" style="left:24px;top:22px;font-size:72px;color:#fff;-webkit-text-stroke:3px rgba(20,32,58,0.9);paint-order:stroke fill">この富士山、<br><span style="color:#ff5fae">東京のどこで見える？</span></div>
+    <img class="abs" src="map-C.png" style="left:0;top:260px">
+    <div class="abs" style="left:0;top:260px">{labels('C', 0, 0, ['足立区', '荒川区', '北区', '葛飾区'], ['日暮里', '北千住', '王子'], 34, 22, tree=False)}</div>
+    <div class="leg" style="left:24px;top:600px"><span class="sw" style="background:rgba(230,0,126,0.6);border:3px solid #8f0050"></span>富士山が見える場所</div>
+    <div class="credit" style="left:12px;top:694px">{CREDIT}</div>
+    """
 
-for k, html in (('mapA', A), ('mapB', B), ('mapC', C)):
-    (OUT / f'{k}.html').write_text(html + '</body></html>')
-print('written mapA.html, mapB.html, mapC.html')
+    for k, html in (('mapA', A), ('mapB', B), ('mapC', C)):
+        (OUT / f'{k}.html').write_text(html + '</body></html>')
+    print('written mapA.html, mapB.html, mapC.html')
+
+
+if __name__ == '__main__':
+    main()
