@@ -82,7 +82,7 @@ A = CSS + NODOT + f"""
 <div class="abs" style="left:0;top:0;width:1280px;height:180px;background:#14203a"></div>
 <img class="abs" src="fuji-card.png" style="left:24px;top:20px;width:320px;height:141px;border-radius:8px">
 <div class="tag" style="left:30px;top:134px">計算図</div>
-<div class="h" style="left:372px;top:34px;font-size:96px;color:#fff">富士山が<span style="color:#ff5fae">見える場所</span></div>
+<div class="h" style="left:380px;top:12px;font-size:78px;color:#fff">富士山、<span style="color:#ff5fae">東京の</span><br>どこで見える？</div>
 <img class="abs" src="map-A-without.png" style="left:0;top:180px">
 <img class="abs" src="map-A-with.png" style="left:644px;top:180px">
 <div class="abs" style="left:636px;top:180px;width:8px;height:540px;background:#14203a"></div>
