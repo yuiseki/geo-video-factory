@@ -2,6 +2,7 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { registerImageOverlay, registerMapProtocols } from '../src/page/map-protocols.js';
 import { gsiToTerrarium, terrariumRGB } from '../src/lib.js';
+import { demCurvatureDrops } from '../src/earth.js';
 
 type Handler = (params: { url: string }, abort: AbortController) => Promise<{ data: ArrayBuffer }>;
 const handlers = new Map<string, Handler>();
@@ -142,4 +143,20 @@ test('perf budget: converting a 256x256 elevation tile takes well under 200 ms',
   for (let i = 0; i < 10; i++) await run('gsidem', 'gsidem://h/dem');
   const per = (performance.now() - t0) / 10;
   assert.ok(per < 200, `${per.toFixed(0)} ms per tile`);
+});
+
+test('gsidem with a curvature origin lowers each pixel by the drop seen from there, 404 tiles too', async () => {
+  const origin: [number, number] = [139.767368, 35.729886];
+  handlers.clear();
+  registerMapProtocols(((name: string, h: Handler) => { handlers.set(name, h); }) as never, { curvature: { origin, k: 0.13 } });
+  stubFetch({ 'dem_png/11/1813/806': { ok: true, pixels: tileOf([0, 1, 0, 255]) } });
+  const out = read(await run('gsidem', 'gsidem://cyberjapandata.gsi.go.jp/xyz/dem_png/11/1813/806.png'));
+  const drops = demCurvatureDrops(11, 1813, 806, 256, origin, 0.13);
+  const decode = (i: number) => out[i]! * 256 + out[i + 1]! + out[i + 2]! / 256 - 32768;
+  assert.ok(Math.abs(decode(0) - (2.56 - drops[0]!)) < 0.01, `first pixel ${decode(0)} vs ${2.56 - drops[0]!}`);
+  const last = 256 * 256 - 1;
+  assert.ok(Math.abs(decode(last * 4) - (2.56 - drops[last]!)) < 0.01);
+  const missing = read(await run('gsidem', 'gsidem://cyberjapandata.gsi.go.jp/xyz/dem_png/11/1813/807.png'));
+  const missingDrop = demCurvatureDrops(11, 1813, 807, 256, origin, 0.13)[0]!;
+  assert.ok(Math.abs(missing[0]! * 256 + missing[1]! + missing[2]! / 256 - 32768 + missingDrop) < 0.01);
 });

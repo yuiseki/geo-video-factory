@@ -199,6 +199,10 @@ export function sliceLine(coords: LngLat[], frac: number): LngLat[] {
 /** A shot's camera keys: explicit `keys`, or a two-key move from `from` to `to` (either may stand in for the other). */
 export function shotCameraKeys(shot: Shot): CameraKey[] {
   if (shot.keys) return shot.keys;
+  if (shot.eye && !shot.from && !shot.to) {
+    const pose = { center: shot.eye.at, zoom: 16, pitch: Math.min(shot.eye.pitch, 85), bearing: shot.eye.bearing };
+    return [{ t: 0, ...pose }, { t: 1, ...pose }];
+  }
   const from = shot.from ?? shot.to!;
   const to = shot.to ?? shot.from!;
   return [{ t: 0, ...from }, { t: 1, ...to }];
@@ -382,12 +386,3 @@ export function reactionAt(segs: ReactionSegment[], t: number): { seg: ReactionS
   return null;
 }
 
-/**
- * A draw distance in metres as a MapLibre depth (pixels at this zoom and latitude, 512 px tiles), for
- * `transform.overrideNearFarZ`. MapLibre ends the view where its flat horizon meets the ground, under 2 km for an
- * eye at street level, so a far mountain needs the far plane pushed out.
- */
-export function farZPixels(distanceM: number, zoom: number, latDeg: number): number {
-  const circumference = 40075016.686 * Math.cos((latDeg * Math.PI) / 180);
-  return (distanceM * 512 * 2 ** zoom) / circumference;
-}

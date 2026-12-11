@@ -1,14 +1,15 @@
 import { test } from 'node:test';
+import { curvatureDropM, demCurvatureDrops, farZPixels } from '../src/earth.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  farZPixels,
   gsiToTerrarium,
   demSourceSpec,
   ease,
   cameraAt,
+  shotCameraKeys,
   sliceLine,
   locate,
   fadeAlpha,
@@ -237,4 +238,37 @@ test('farZPixels turns a draw distance in metres into MapLibre pixels at the cam
   assert.ok(Math.abs(farZPixels(1000, 11, 0) / farZPixels(1000, 10, 0) - 2) < 1e-9);
   // at 60 degrees a metre covers twice the pixels of the equator
   assert.ok(Math.abs(farZPixels(1000, 10, 60) / farZPixels(1000, 10, 0) - 2) < 1e-9);
+});
+
+test('curvatureDropM: d^2/2R lowered by refraction k', () => {
+  assert.ok(Math.abs(curvatureDropM(102660, 0) - 827.1) < 0.5);
+  assert.ok(Math.abs(curvatureDropM(102660, 0.13) - 827.1 * 0.87) < 0.5);
+  assert.equal(curvatureDropM(0, 0.13), 0);
+});
+
+test('demCurvatureDrops: per-pixel drop of a DEM tile, zero under the origin and growing with distance', () => {
+  // the z14 tile holding Fujimizaka, 4x4 samples
+  const origin: [number, number] = [139.767368, 35.729886];
+  const z = 14;
+  const n = 2 ** z;
+  const x = Math.floor(((origin[0] + 180) / 360) * n);
+  const latR = (origin[1] * Math.PI) / 180;
+  const y = Math.floor(((1 - Math.log(Math.tan(latR) + 1 / Math.cos(latR)) / Math.PI) / 2) * n);
+  const drops = demCurvatureDrops(z, x, y, 4, origin, 0);
+  assert.equal(drops.length, 16);
+  assert.ok(Math.max(...drops) < 0.7, 'within one z14 tile (corners up to about 2.8 km away) the drop stays under 0.7 m');
+  // the z11 tile (about 20 km) holding Mt Fuji, about 100 km away: some 600 to 1100 m
+  const fx = Math.floor(((138.7274 + 180) / 360) * 2048);
+  const fl = (35.3606 * Math.PI) / 180;
+  const fy = Math.floor(((1 - Math.log(Math.tan(fl) + 1 / Math.cos(fl)) / Math.PI) / 2) * 2048);
+  const far = demCurvatureDrops(11, fx, fy, 4, origin, 0);
+  assert.ok(Math.min(...far) > 600 && Math.max(...far) < 1100, `far drops ${Math.min(...far)}..${Math.max(...far)}`);
+});
+
+test('shotCameraKeys: an eye shot starts the map over the eye (the page then places the camera at it)', () => {
+  const keys = shotCameraKeys({ eye: { at: [139.76, 35.72], altitude: 22, bearing: 247, pitch: 91 } });
+  assert.equal(keys.length, 2);
+  assert.deepEqual(keys[0]!.center, [139.76, 35.72]);
+  assert.equal(keys[0]!.bearing, 247);
+  assert.ok((keys[0]!.pitch ?? 0) <= 85);
 });

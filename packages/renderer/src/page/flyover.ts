@@ -1,6 +1,7 @@
 // Browser entry point: coordinates map setup and deterministic frame rendering.
 import * as maplibregl from 'maplibre-gl';
-import { cameraAt, farZPixels, locate, shotCameraKeys } from '../lib.js';
+import { cameraAt, locate, shotCameraKeys } from '../lib.js';
+import { farZPixels } from '../earth.js';
 import type { Shot, ShotSpec } from '../types.js';
 import { buildMapStyle } from './map-style.js';
 import { registerMapProtocols } from './map-protocols.js';
@@ -52,7 +53,7 @@ async function init(s: ShotSpec): Promise<'idle' | 'timeout'> {
     stage.style.background = 'transparent';
     mapEl.style.visibility = 'hidden';
   }
-  registerMapProtocols();
+  registerMapProtocols(undefined, { curvature: spec.earthCurvature });
   const style = buildMapStyle(spec);
   document.getElementById('credit')!.textContent = [...style.credits, ...(spec.credits ?? [])].join('\n');
   const { credits: _credits, ...mapStyle } = style;
@@ -64,7 +65,9 @@ async function init(s: ShotSpec): Promise<'idle' | 'timeout'> {
     zoom: first.zoom + (spec.zoomOffset ?? 0),
     pitch: first.pitch,
     bearing: first.bearing,
-    maxPitch: 85,
+    maxPitch: spec.maxPitch ?? 85,
+    // an eye camera sets the centre's own elevation; clamping it to the ground would move the eye
+    centerClampedToGround: !spec.shots.some((shot) => shot.eye),
     interactive: false,
     fadeDuration: 0,
     attributionControl: false,
@@ -98,6 +101,13 @@ async function init(s: ShotSpec): Promise<'idle' | 'timeout'> {
 
 function jumpToShot(index: number, t: number): void {
   const shot = spec.shots[index]!;
+  if (shot.eye) {
+    const real = map as unknown as maplibregl.Map;
+    const e = shot.eye;
+    real.jumpTo(real.calculateCameraOptionsFromCameraLngLatAltRotation(e.at, e.altitude, e.bearing, e.pitch));
+    if (spec.drawDistanceM) extendDrawDistance(spec.drawDistanceM);
+    return;
+  }
   const cam = cameraAt(shotCameraKeys(shot), t, shot.ease ?? 'inOut', {
     path: shot.path,
     curve: shot.curve,

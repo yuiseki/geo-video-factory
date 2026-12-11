@@ -347,8 +347,19 @@ export type Overlay =
   | SubtitleOverlay
   | ReactionOverlay;
 
+/** A camera placed at an eye: position, altitude above sea level in metres, and the direction it looks. */
+export interface EyeCamera {
+  at: [number, number];
+  altitude: number;
+  bearing: number;
+  /** 90 looks level, below 90 down. */
+  pitch: number;
+}
+
 export interface Shot {
   duration?: number;
+  /** A still camera at an eye, instead of from/to/keys. */
+  eye?: EyeCamera;
   from?: CameraPose;
   to?: CameraPose;
   keys?: CameraKey[];
@@ -488,6 +499,10 @@ export interface ShotSpec {
   fov?: number;
   /** Draw terrain and buildings out to this many metres from the camera (MapLibre stops near its own flat horizon). */
   drawDistanceM?: number;
+  /** Lower the terrain by the earth's curvature as seen from `origin` [lng, lat] (refraction k, default 0.13). */
+  earthCurvature?: { origin: [number, number]; k?: number };
+  /** Largest camera pitch in degrees (MapLibre allows up to 180); 85 by default. */
+  maxPitch?: number;
   projection?: 'mercator' | 'globe' | 'vertical-perspective' | { type: string };
   base?: string;
   dem?: 'gsi' | 'mapterhorn' | string;

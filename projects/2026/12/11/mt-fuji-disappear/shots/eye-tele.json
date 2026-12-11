@@ -1,0 +1,50 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 1,
+  "base": "seamlessphoto",
+  "world": false,
+  "dem": "gsi",
+  "hillshade": false,
+  "fov": 6.0,
+  "maxPitch": 120,
+  "drawDistanceM": 120000,
+  "earthCurvature": {
+    "origin": [
+      139.767368,
+      35.729886
+    ],
+    "k": 0.13
+  },
+  "sky": {
+    "sky-color": "#6f9fd6",
+    "horizon-color": "#dfe9f3",
+    "fog-color": "#dfe9f3",
+    "sky-horizon-blend": 0.5,
+    "horizon-fog-blend": 0.1,
+    "fog-ground-blend": 1
+  },
+  "credits": [
+    "地形: 地理院タイル (標高)、地球の丸みと屈折 k=0.13 で補正",
+    "建物: 国土交通省 PLATEAU (東京都 2025)、OpenStreetMap、地理院タイル"
+  ],
+  "shots": [
+    {
+      "duration": 1,
+      "eye": {
+        "at": [
+          139.767368,
+          35.729886
+        ],
+        "altitude": 21.83,
+        "bearing": 246.95,
+        "pitch": 91.2
+      }
+    }
+  ],
+  "plateauBuildings": {
+    "manifest": "assets/plateau-pp/manifest.json",
+    "heightOffset": -35.44,
+    "workers": 3
+  }
+}

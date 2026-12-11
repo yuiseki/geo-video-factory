@@ -1,12 +1,26 @@
 import * as maplibregl from 'maplibre-gl';
 import { gsiToTerrarium, terrariumRGB } from '../lib.js';
+import { demCurvatureDrops } from '../earth.js';
 import { clearNoDataPixels, imageTileRect, parseImgTileUrl } from './tile-math.js';
 
 type AddProtocol = typeof maplibregl.addProtocol;
 
-function registerGsiDem(add: AddProtocol): void {
+/** Lower the terrain by the earth's curvature as an eye at `origin` sees it (refraction coefficient k). */
+export interface MapProtocolOptions {
+  curvature?: { origin: [number, number]; k?: number };
+}
+
+function curvatureDrops(url: string, options: MapProtocolOptions): number[] | null {
+  const c = options.curvature;
+  const m = /\/(\d+)\/(\d+)\/(\d+)\.png$/.exec(url);
+  if (!c || !m) return null;
+  return demCurvatureDrops(Number(m[1]), Number(m[2]), Number(m[3]), 256, c.origin, c.k ?? 0.13);
+}
+
+function registerGsiDem(add: AddProtocol, options: MapProtocolOptions): void {
   add('gsidem', async (params, abort) => {
     const url = params.url.replace('gsidem://', 'https://');
+    const drops = curvatureDrops(url, options);
     const res = await fetch(url, { signal: abort.signal });
     const canvas = new OffscreenCanvas(256, 256);
     const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
@@ -16,16 +30,24 @@ function registerGsiDem(add: AddProtocol): void {
       ctx.drawImage(bmp, 0, 0);
       const src = ctx.getImageData(0, 0, 256, 256).data;
       for (let i = 0; i < src.length; i += 4) {
-        const [r, g, b] = terrariumRGB(gsiToTerrarium(src[i]!, src[i + 1]!, src[i + 2]!));
+        const h = gsiToTerrarium(src[i]!, src[i + 1]!, src[i + 2]!) - (drops ? drops[i >> 2]! : 0);
+        const [r, g, b] = terrariumRGB(h);
         out.data[i] = r;
         out.data[i + 1] = g;
         out.data[i + 2] = b;
         out.data[i + 3] = 255;
       }
     } else {
-      // 404 = outside the tiled area: flat 0 m
+      // 404 = outside the tiled area: flat 0 m (below the eye's horizon when curvature is on)
       for (let i = 0; i < out.data.length; i += 4) {
-        out.data[i] = 128;
+        if (drops) {
+          const [r, g, b] = terrariumRGB(-drops[i >> 2]!);
+          out.data[i] = r;
+          out.data[i + 1] = g;
+          out.data[i + 2] = b;
+        } else {
+          out.data[i] = 128;
+        }
         out.data[i + 3] = 255;
       }
     }
@@ -78,8 +100,8 @@ function registerImageTiles(add: AddProtocol): void {
 }
 
 /** `add` is injectable so the handlers can be exercised without a browser. */
-export function registerMapProtocols(add: AddProtocol = maplibregl.addProtocol): void {
-  registerGsiDem(add);
+export function registerMapProtocols(add: AddProtocol = maplibregl.addProtocol, options: MapProtocolOptions = {}): void {
+  registerGsiDem(add, options);
   registerClearBlack(add);
   registerImageTiles(add);
 }
