@@ -279,6 +279,7 @@ export async function addPlateauBuildings(
     renderingMode: '3d',
     onAdd: (_map, gl) => {
       renderer = new THREE.WebGLRenderer({ canvas: map.getCanvas(), context: gl, antialias: true });
+      renderer.localClippingEnabled = true; // focus groups that rise are cut at the ground
       renderer.autoClear = false;
       usePhotoNeutralOutput(renderer);
     },

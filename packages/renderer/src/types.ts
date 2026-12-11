@@ -488,7 +488,7 @@ export interface PlateauBuildingsConfig {
   /** Building opacity (0..1) or [seconds, 0..1] keyframes. Defaults to 1 (opaque). */
   opacity?: number | [number, number][];
   /** Single buildings by id made see-through, tinted or hidden over time (page/building-focus.ts). */
-  focus?: { ids: string[]; opacity?: number | [number, number][]; color?: string }[];
+  focus?: { ids: string[]; opacity?: number | [number, number][]; color?: string; rise?: [number, number][] }[];
 }
 
 export interface ShotSpec {
