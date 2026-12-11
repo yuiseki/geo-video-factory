@@ -1,6 +1,10 @@
 """Where on the ground in north-east Tokyo the summit of Mt Fuji is in sight, for the map-type thumbnail (a trial).
 
     python analysis/viewshed_map.py [--res=4] [--out=work/viewshed] [--no-buildings] [--manifests=<list>] [--dsm=w,s,e,n]
+        [--map=w,s,e,n]
+
+--map: the area whose centre sets the one direction toward Fuji (default MAP below). Give the slope's own area when
+the grid is far from north-east Tokyo, or the direction is off by up to about 10 deg.
 
 --manifests: a file listing PLATEAU++ box directories (work/thumbmap-manifests.txt, from work/build_thumbmap.sh):
 read every building of those boxes, PLATEAU and filled-in, and take the boxes' union as the covered area. Without
@@ -128,6 +132,9 @@ def main() -> None:
     global DSM
     if o.get('dsm'):
         DSM = tuple(float(v) for v in o['dsm'].split(','))
+    global MAP
+    if o.get('map'):
+        MAP = tuple(float(v) for v in o['map'].split(','))
     x0, y0 = TO_PLANE.transform(DSM[0], DSM[1])
     x1, y1 = TO_PLANE.transform(DSM[2], DSM[3])
     nx, ny = int((x1 - x0) / res), int((y1 - y0) / res)
@@ -155,6 +162,16 @@ def main() -> None:
         return [((x - x0) / res, (y1 - y) / res) for x, y in c]
     if o.get('manifests'):
         files, boxes = manifest_tiles(PROJECT / o['manifests'])
+        # only the tiles whose centre is near the grid (tiles are a few hundred metres across)
+        to_ll = Transformer.from_crs('EPSG:4978', 'EPSG:4979', always_xy=True)
+        pad = 0.01
+        near = []
+        for f in files:
+            lo, la, _ = to_ll.transform(*f[1])
+            if DSM[0] - pad <= lo <= DSM[2] + pad and DSM[1] - pad <= la <= DSM[3] + pad:
+                near.append(f)
+        files = near
+        boxes = [b for b in boxes if b[2] >= DSM[0] and b[0] <= DSM[2] and b[3] >= DSM[1] and b[1] <= DSM[3]]
         print(f'{len(files)} PLATEAU++ tiles (PLATEAU and filled-in) from {len(boxes)} boxes')
     else:
         files, boxes = tiles_in(DSM), None
