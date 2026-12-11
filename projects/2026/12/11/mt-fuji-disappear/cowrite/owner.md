@@ -110,3 +110,4 @@ co-write を始める前 (2026-12-11〜12) の言葉も、この動画の判断�
   - CC BY の写真は、2026-11-27 の作者の決め (映像に貼る写真は CC0 と PD だけ) により探す対象から外した。
 - 写真の権利の方針の変更 (2026-12-12): 「この判断を撤回します。CC BY まで含めます。絶対にアウトなのは CC SA 系と CC NC 系です。また、ホームページなどの写真も出典を明記すれば引用の範囲内で使えると考えます。」
   - AI が geo-video-materials のスキル (SKILL.md、rights-and-audit.md、registration-only-photos.md)、photo-capture.md、photos.md を直した。アトラスを塗るコード (photo_use.check_paint) はまだ CC0 と PD だけを通す。
+- 「あった https://en.monumen.to/spots/6084?locale=ja https://en.monumen.to/spots/15878 しかもこれCC0っっぽい」 → AI が確かめた: 2 件とも CC0 の欄が無く CC0 ではない。6084 の 2016-08-24 の文字起こしに貼り紙の文があり、貼り紙は 2016 年 8 月にはあった (photos.md)。

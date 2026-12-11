@@ -31,3 +31,12 @@ https://commons.wikimedia.org/wiki/Category:Fujimi-zaka の下位カテゴリ。
 - Shin-Fujimi-zaka: 1 枚 (BY-SA)。
 - 東京の外: Fujimisaka, Kataseyama, Fujisawa (CC0 2)、Kariba Fujimi-zaka (横浜、CC BY 4.0)。
 - 2013 年より前に日暮里富士見坂から富士山を写した写真は、Commons の検索 (「日暮里 富士見坂」「Fujimizaka Nippori」) では見つからなかった。
+
+## 日暮里富士見坂の標識 (Monumento、持ち主が示した、2026-12-12 に確かめた)
+
+Monumento (みんなでつくる案内板データベース、運営 Machiquest) の投稿 2 件。
+
+- https://ja.monumen.to/spots/6084 : 投稿者 hanacoco、2016-08-24。標識の文字起こしに「（追記）都心にいくつかある富士見坂のうち、最近まで地上から富士山が見える坂でした。」がある。貼り紙は 2016 年 8 月にはもう貼られていた。同じ写真に「関東の富士見100景」の板 (平成 16 年 11 月、国土交通省関東地方整備局) も写る。
+- https://ja.monumen.to/spots/15878 : 投稿者 ryota_n、2023-03-21。OCR の文字起こしに、本文と貼り紙の両方がある。
+- ライセンス: どちらも CC0 ではない。Monumento は 2023 年 4 月から投稿ごとに CC0 を選べるようにし、CC0 の投稿にはページに「Cc License 'CC0'」の欄が出る (例 https://ja.monumen.to/spots/17444)。この 2 件には、その欄が無い。CC0 を選ばない投稿の写真は、撮影者に著作権がある (https://ja.monumen.to/aboutcc0)。
+- 使い方: 映像には、著作権法 32 条の引用の要件を満たすときだけ、出典 (Monumento、投稿者、URL) を書いて使える。ただし CC0 の写真 01 の切り出しで標識が読めるので、映像は 01 を使い、Monumento は「2016 年にはもう貼り紙があった」という事実の出典にする。
