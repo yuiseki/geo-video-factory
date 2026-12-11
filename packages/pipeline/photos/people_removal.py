@@ -11,7 +11,8 @@ Two stages, each run in the environment that has its model:
    - "poster" and "signboard" are kept out of the sign prompt; they matched car wraps.
 2. fill (ComfyUI's venv: torch + spandrel): LaMa (big-lama.pt) at up to MAX_SIDE (1024) px, fully
    convolutional, then composited back into the full-size photo through the soft mask so untouched
-   pixels stay original. LaMa does not invent objects; large holes come out smooth and soft.
+   pixels stay original. LaMa does not add objects, but it can erase real ones (it painted
+   half of a real advertisement as a plain wall); large holes come out smooth and soft.
    (The comfyui-inpaint-nodes LaMa node resizes to 256 px, which is why it is bypassed.)
 
 CLI:

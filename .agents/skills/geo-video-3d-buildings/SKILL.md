@@ -55,7 +55,8 @@ PLATEAU から取ったままのタイルと地理院タイルは、共有キャ
 - PLATEAU の無い街を地理院の全建物で建てる (高さの較正、屋根、影、立ち上がり、夜): [city-proxy.md](references/city-proxy.md)
 - テクスチャ最適化と疑似外観: [materials.md](references/materials.md)
 - 写真の面と推定の面の明るさをそろえる (光、PLATEAU 写真の補正、測り方): [tone.md](references/tone.md)
-- カメラ被覆と受入検証: [validation.md](references/validation.md)
+- カメラ被覆と受入検証、写真から読み戻した見た目の比べ方: [validation.md](references/validation.md)
+- 建物と街を写真から読み戻すための撮り方 (足もとの路面、人の後ろ、高い視点の正解): [photo-capture.md](references/photo-capture.md)
 - 読んで見送った類似プロジェクトと、取り入れる考え方: [related-work.md](references/related-work.md)
 
 必要な資料だけを読む。実装前に architecture、灰色・白い建物を直す場合は materials、暗すぎる・明るすぎる面を直す場合は tone、補完を作る場合は fallback-data、書き出し前は validation を参照する。
