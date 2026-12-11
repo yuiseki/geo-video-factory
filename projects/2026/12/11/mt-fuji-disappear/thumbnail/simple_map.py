@@ -172,6 +172,13 @@ def main() -> None:
             x, y = to_screen(lo, la)
             if 0 <= x < W and 0 <= y < H:
                 labels[kind][k] = [round(float(x), 1), round(float(y), 1)]
+    labels['slopes'] = {}  # other 富士見坂 (thumbnail/slopes.json, approximate positions), not the eye point
+    for sl in json.loads((P / 'thumbnail/slopes.json').read_text())['slopes']:
+        if sl['name'] in PLACES['eye']:
+            continue
+        x, y = to_screen(*sl['at'])
+        if 0 <= x < W and 0 <= y < H:
+            labels['slopes'][sl['name']] = [round(float(x), 1), round(float(y), 1)]
     fx, fy = to_screen(138.727363, 35.360626)
     labels['fuji'] = [float(fx), float(fy)]
     (P / f'out/thumbnail/map-{name}.json').write_text(json.dumps(labels, ensure_ascii=False))

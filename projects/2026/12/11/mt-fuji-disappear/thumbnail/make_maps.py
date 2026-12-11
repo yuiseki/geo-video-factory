@@ -30,6 +30,8 @@ body { width: 1280px; height: 720px; overflow: hidden; position: relative; backg
   border: 2px solid #fff; margin-right: 6px; vertical-align: middle; }
 .eye { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #ffd84a; border: 5px solid #1d2533;
   transform: translate(-50%, -50%); }
+.slope { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff6c8;
+  border: 3px solid rgba(29, 37, 51, 0.7); transform: translate(-50%, -50%); }
 .kick { position: absolute; font-weight: 900; padding: 4px 16px; border-radius: 6px; }
 .credit { position: absolute; font-size: 13px; color: #fff; background: rgba(16,22,34,0.72); padding: 2px 8px;
   border-radius: 4px; }
@@ -68,9 +70,12 @@ def headline(lines: list[str], accent: str, color: str) -> str:
     return '<span style="word-break:keep-all;overflow-wrap:anywhere">' + '<br>'.join(out) + '</span>'
 
 
-def labels(name: str, dx: float = 0, dy: float = 0, wards=(), stations=(), size=34, ssize=22, eye=True, tree=True) -> str:
+def labels(name: str, dx: float = 0, dy: float = 0, wards=(), stations=(), size=34, ssize=22, eye=True, tree=True, slopes=True) -> str:
     j = json.loads((OUT / f'map-{name}.json').read_text())
     html = []
+    if slopes:  # other 富士見坂, small and pale, unnamed (positions approximate)
+        for x, y in j.get('slopes', {}).values():
+            html.append(f'<div class="slope" style="left:{x + dx}px;top:{y + dy}px"></div>')
     for w in wards:
         if w in j['wards']:
             x, y = j['wards'][w]
