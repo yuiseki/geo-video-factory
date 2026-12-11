@@ -1,9 +1,11 @@
-"""Timeline of the opening from the measured narration (work/opening-narration, opening.md's six lines).
+"""Timeline of the opening from the measured narration (work/opening-narration, the eight lines of opening.md).
 
     python opening/timeline.py   # writes opening/timeline.json
 
-Pauses after each line are chosen here: a long one after "ビルの壁です" so the wall lands, and after the map lines
-so the colours can change. Everything else (cuts, rises, see-through) is placed against the line times.
+Parts: the photo of the slope's sign (lines 1-2), eye level at the top of the slope (lines 3-5: Fuji, the buildings
+sprout, they turn see-through), the map (lines 6-7), eye level again with the buildings in colour and the question
+card (line 8). The pauses after each line are chosen here; the longest follows "ビルの壁" so the wall lands.
+Times of eye_a and eye_b's events are in the shot's own seconds (from its start).
 """
 import json
 import subprocess
@@ -11,7 +13,8 @@ from pathlib import Path
 
 P = Path(__file__).resolve().parent.parent
 N = P / 'work/opening-narration'
-START, PAUSES, TAIL = 0.3, [0.6, 1.2, 0.6, 0.8, 1.0], 1.8
+START, PAUSES, TAIL = 0.2, [0.4, 0.6, 0.3, 0.7, 0.4, 0.3, 0.5], 1.2
+X = 0.3  # crossfade between parts
 
 
 def dur(p: Path) -> float:
@@ -25,27 +28,32 @@ for i, f in enumerate(frags):
     d = dur(N / f"frag_{f['id']}.wav")
     lines.append({'id': f['id'], 'text': f['text'], 'start': round(t, 3), 'end': round(t + d, 3)})
     t += d + (PAUSES[i] if i < len(PAUSES) else 0)
-end = round(lines[-1]['end'] + TAIL, 3)
 L = lines
-x = 0.3  # crossfade length between the eye-level shots and the map
+end = round(L[-1]['end'] + TAIL, 3)
+r = lambda v: round(v, 3)  # noqa: E731
+
+a0 = r(L[2]['start'] - 0.2)          # eye-a starts (crossfade from the photo ends here)
+a1 = r(L[5]['start'] - 0.2)          # the map starts
+b0 = r(L[7]['start'] - 0.3)          # eye-b starts
 timeline = {
     'lines': lines,
     'duration': end,
-    # eye-a: cuts 1-3. The hiding buildings sprout during line 2 (in waves, the 5 red ones last, so the wall is
-    # whole on "壁です"), and turn see-through during line 3.
+    'crossfade': X,
+    # the sign: the first quote on line 1, the pasted note on line 2
+    'photo': {'end': r(a0 + X), 'quote1': r(L[0]['start'] + 1.6), 'quote2': r(L[1]['start'] + 0.6)},
+    # eye-a: Fuji in view (the hiding buildings sunk), they sprout during line 4, turn see-through during line 5
     'eye_a': {
-        'duration': round(L[3]['start'] - 0.2 + x, 3),
-        'rise': [round(L[1]['start'] + 0.1, 3), round(L[1]['end'] - 0.4, 3)],
-        'through': [round(L[2]['start'] + 0.3, 3), round(L[2]['end'] - 0.3, 3)],
+        'start': r(a0 - X),
+        'duration': r(a1 + X - (a0 - X)),
+        'rise': [r(L[3]['start'] - 0.1 - (a0 - X)), r(L[3]['end'] + 0.3 - (a0 - X))],
+        'through': [r(L[4]['start'] - 0.2 - (a0 - X)), r(L[4]['start'] + 1.3 - (a0 - X))],
         'through_opacity': 0.12,
     },
-    # the map, cuts 4-5: without buildings during line 4, with buildings from the middle of the pause after it
-    'map': {'start': round(L[3]['start'] - 0.2, 3), 'end': round(L[5]['start'] - 0.3 + x, 3),
-            'with': [round(L[4]['start'] - 0.5, 3), round(L[4]['start'] + 0.7, 3)]},
-    # eye-b: cut 6, the hiding buildings in colour, then the question card
-    'eye_b': {'start': round(L[5]['start'] - 0.3, 3), 'duration': round(end - (L[5]['start'] - 0.3), 3),
-              'card': round(L[5]['end'] + 0.1, 3)},
-    'crossfade': x,
+    # the map: without buildings on line 6, with buildings from just before line 7
+    'map': {'start': a1, 'end': r(b0 + X), 'spread': [r(L[5]['start'] + 0.2), r(L[5]['start'] + 2.6)],
+            'with': [r(L[6]['start'] - 0.4), r(L[6]['start'] + 2.0)]},
+    # eye-b: the hiding buildings in colour, then the question card
+    'eye_b': {'start': b0, 'duration': r(end - b0), 'card': r(L[7]['end'] + 0.1)},
 }
 (P / 'opening/timeline.json').write_text(json.dumps(timeline, ensure_ascii=False, indent=1))
-print(json.dumps(timeline, ensure_ascii=False))
+print(json.dumps({k: v for k, v in timeline.items() if k != 'lines'}, ensure_ascii=False))

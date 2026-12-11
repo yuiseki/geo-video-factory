@@ -4,7 +4,7 @@
     <pipeline venv python> opening/compose.py overlays # HTML overlays (labels, subtitles, card) shot transparent
     <pipeline venv python> opening/compose.py video    # every frame, then ffmpeg with the narration
 
-Inputs: opening/timeline.json; the renders out/opening-eye-a/frames and out/opening-eye-b/frames (shots/opening-eye-*.json);
+Inputs: opening/timeline.json; the photo assets/commons/...01.jpg (photos.md); the renders out/opening-eye-a/frames and out/opening-eye-b/frames (shots/opening-eye-*.json);
 work/opening-narration/frag_*.wav. Map: the viewshed of work/viewshed and work/viewshed-terrain, the same as thumbnail mapB.
 
 The map part: the pink (where the summit is in sight without buildings) spreads in a circle from the slope during
@@ -52,6 +52,17 @@ def page(body: str) -> str:
 def overlays() -> None:
     O.mkdir(parents=True, exist_ok=True)
     pages = {}
+    pages['photo'] = page(
+        '<div class="kick" style="left:24px;top:22px;font-size:34px;background:rgba(16,22,34,0.75);color:#fff">日暮里富士見坂 (荒川区西日暮里)</div>'
+        + '<div class="credit" style="left:12px;bottom:6px;top:auto;font-size:13px">写真: Higa4 (Wikimedia Commons、CC0)、2021 年 12 月</div>')
+    quote = ('<div class="abs" style="left:36px;top:{top}px;width:600px;padding:16px 22px;border-radius:10px;'
+             'background:rgba(16,22,34,0.82);color:#fff;border-left:10px solid {bar}">'
+             '<div style="font-size:20px;font-weight:700;opacity:0.85">{who}</div>'
+             '<div style="font-size:38px;font-weight:900;line-height:1.3;word-break:keep-all">{text}</div></div>')
+    pages['quote1'] = page(quote.format(top=150, bar='#9fc3ea', who='標識 (荒川区教育委員会)',
+                                        text=mm.headline(['「現在でも富士山を', '望むことができる坂」'], '\0', '#fff')))
+    pages['quote2'] = page(quote.format(top=330, bar='#ff5fae', who='横に貼り足された紙',
+                                        text=mm.headline(['「最近まで地上から', '富士山が見える坂でした」'], '\0', '#fff')))
     pages['eye-a'] = page(
         '<div class="kick" style="left:24px;top:22px;font-size:34px;background:rgba(16,22,34,0.75);color:#fff">日暮里富士見坂の上から</div>'
         + TAG.format(24, 84, 20, '計算図 (地形と 3D 都市モデル)')
@@ -121,7 +132,9 @@ def frame_at(frames: Path, t: float) -> np.ndarray:
 
 
 def video() -> None:
-    a, mp, b, x = T['eye_a'], T['map'], T['eye_b'], T['crossfade']
+    a, mp, b, x, ph = T['eye_a'], T['map'], T['eye_b'], T['crossfade'], T['photo']
+    photo = Image.open(P / 'assets/commons/Nippori-Fujimi-zaka_(Nishi-Nippori,_Arakawa)_01.jpg').convert('RGB')
+    photo = photo.resize((W, round(W * photo.height / photo.width)), Image.LANCZOS)  # 1280x960
     fa, fb = P / 'out/opening-eye-a/frames', P / 'out/opening-eye-b/frames'
     base, wo, wi = (rgb(P / f'out/thumbnail/map-V-{k}.png') for k in ('base', 'without', 'with'))
     eye = json.loads((P / 'out/thumbnail/map-V-with.json').read_text())['eye']['日暮里富士見坂']
@@ -129,9 +142,8 @@ def video() -> None:
     dist = np.hypot(xx - eye[0], yy - eye[1])
     rmax = float(dist.max()) + 40
     L = {line['id']: line for line in T['lines']}
-    ov = {k: rgba(O / f'{k}.png') for k in ['eye-a', 'map-without', 'map-with', 'card'] + [f'sub-{i}' for i in L]}
-    spread = (L['004']['start'] + 0.2, L['004']['start'] + 2.6)
-    shrink = (mp['with'][0], mp['with'][0] + 2.4)
+    ov = {k: rgba(O / f'{k}.png') for k in ['photo', 'quote1', 'quote2', 'eye-a', 'map-without', 'map-with', 'card'] + [f'sub-{i}' for i in L]}
+    spread, shrink = mp['spread'], mp['with']
     feather = 60.0
     O.mkdir(parents=True, exist_ok=True)
     total = round(T['duration'] * FPS)
@@ -140,9 +152,23 @@ def video() -> None:
     for f in range(total):
         t = f / FPS
 
+        def photo_() -> np.ndarray:
+            # a gentle push down the slope (not toward the sign: the panels under it carry others' pictures)
+            e = ease(t / ph['end'])
+            s = 1 + 0.07 * e
+            w, h = W / s, H / s
+            cx, cy = 640 + (520 - 640) * e, 470
+            x0 = min(max(cx - w / 2, 0), W - w)
+            y0 = min(max(cy - h / 2, 0), photo.height - h)
+            img = np.asarray(photo.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h)), np.float32)
+            img = over(img, ov['photo'])
+            img = over(img, ov['quote1'], ease((t - ph['quote1']) / 0.35))
+            return over(img, ov['quote2'], ease((t - ph['quote2']) / 0.35))
+
         def eye_a() -> np.ndarray:
-            img = zoom(frame_at(fa, t), 1 + 0.06 * t / a['duration'], W * 0.47, H * 0.40)
-            img = over(img, ov['eye-a'], 1 - ease((t - (a['duration'] - x - 0.6)) / 0.5))
+            ta = t - a['start']
+            img = zoom(frame_at(fa, ta), 1 + 0.06 * ta / a['duration'], W * 0.47, H * 0.40)
+            img = over(img, ov['eye-a'], 1 - ease((ta - (a['duration'] - x - 0.6)) / 0.5))
             return img
 
         def map_() -> np.ndarray:
@@ -162,7 +188,12 @@ def video() -> None:
             img = zoom(frame_at(fb, tb), 1 + 0.03 * tb / b['duration'], W * 0.47, H * 0.40)
             return over(img, ov['card'], ease((t - b['card']) / 0.3))
 
-        if t < mp['start']:
+        if t < a['start']:
+            img = photo_()
+        elif t < ph['end']:
+            k = (t - a['start']) / x
+            img = photo_() * (1 - k) + eye_a() * k
+        elif t < mp['start']:
             img = eye_a()
         elif t < mp['start'] + x:
             k = (t - mp['start']) / x
@@ -180,13 +211,17 @@ def video() -> None:
         ff.stdin.write(np.clip(img, 0, 255).astype(np.uint8).tobytes())
     ff.stdin.close()
     ff.wait()
-    # narration: each line at its start
+    mux()
+
+
+def mux() -> None:
+    """Narration: each line at its start, over out/opening/video.mp4."""
     n = P / 'work/opening-narration'
     ins, filt = [], []
     for k, line in enumerate(T['lines']):
         ins += ['-i', str(n / f"frag_{line['id']}.wav")]
         ms = round(line['start'] * 1000)
-        filt.append(f'[{k}:a]aresample=48000,adelay={ms}|{ms}[a{k}]')
+        filt.append(f'[{k + 1}:a]aresample=48000,adelay={ms}|{ms}[a{k}]')
     mix = ''.join(f'[a{k}]' for k in range(len(T['lines']))) + f'amix=inputs={len(T["lines"])}:normalize=0,apad,atrim=0:{T["duration"]}[aout]'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(O / 'video.mp4'), *ins, '-filter_complex', ';'.join(filt + [mix]),
                     '-map', '0:v', '-map', '[aout]', '-c:v', 'copy', '-c:a', 'libmp3lame', '-b:a', '192k', '-shortest', str(O / 'opening.mp4')],
@@ -195,4 +230,4 @@ def video() -> None:
 
 
 if __name__ == '__main__':
-    {'maps': maps, 'overlays': overlays, 'video': video}[sys.argv[1]]()
+    {'maps': maps, 'overlays': overlays, 'video': video, 'mux': mux}[sys.argv[1]]()
