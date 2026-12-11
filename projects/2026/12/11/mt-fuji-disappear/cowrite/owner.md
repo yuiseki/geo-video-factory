@@ -108,3 +108,5 @@ co-write を始める前 (2026-12-11〜12) の言葉も、この動画の判断�
 - 冒頭の札と字幕の二重: C (両方残す)。「この看板の詳細を撮影したCC0 or CC BY素材ってないんですかね？」
   - AI が Commons を検索したが、標識を寄って撮った写真は無かった。代わりに CC0 の写真 01 の原寸から標識を切り出すと、本文も貼り紙も読めた (`../out/cowrite/sign-crop-01.jpg`)。貼り紙は標識の横ではなく、標識の板の上、本文の左に縦長に貼ってあった。
   - CC BY の写真は、2026-11-27 の作者の決め (映像に貼る写真は CC0 と PD だけ) により探す対象から外した。
+- 写真の権利の方針の変更 (2026-12-12): 「この判断を撤回します。CC BY まで含めます。絶対にアウトなのは CC SA 系と CC NC 系です。また、ホームページなどの写真も出典を明記すれば引用の範囲内で使えると考えます。」
+  - AI が geo-video-materials のスキル (SKILL.md、rights-and-audit.md、registration-only-photos.md)、photo-capture.md、photos.md を直した。アトラスを塗るコード (photo_use.check_paint) はまだ CC0 と PD だけを通す。
