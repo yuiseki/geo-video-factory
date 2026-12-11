@@ -1,4 +1,5 @@
-"""Three thumbnails (1280x720 JPG under 2 MB) from out/thumbnail/{a,b,c}-hero.png (thumbnail/compose.py).
+"""Thumbnails (1280x720 JPG under 2 MB). a, b, c from out/thumbnail/{a,b,c}-hero.png (thumbnail/compose.py);
+d (S4, the map of Tokyo's 富士見坂) from out/thumb-map/frames/00001.jpg (shots/thumb-fujimizaka-map.json).
 
     python thumbnail/make.py      # writes out/thumbnail/{a,b,c}.html, then node thumbnail/shoot.mjs shoots them
 """
@@ -26,7 +27,7 @@ body { width: 1280px; height: 720px; overflow: hidden; background: #0b111a; posi
 </style></head><body>
 <img class="hero" src="HERO">
 BODY
-<div class="credit">建物: PLATEAU (国土交通省)、富士山: 地理院タイルの標高からの計算図</div>
+<div class="credit">CREDIT</div>
 </body></html>"""
 
 CASES = {
@@ -49,7 +50,19 @@ CASES = {
 <div class="kick" style="left: 664px; top: 24px; background: #7fe3ff">ビルを消すと…</div>
 <div class="h" style="left: 32px; top: 452px; font-size: 100px">「<span class="y">ビル</span>」を消したら、<br>富士山は戻る？</div>
 """),
+    'd': ('../thumb-map/frames/00001.jpg', """
+<style>.hero { transform-origin: 900px 300px; transform: scale(1.13); }</style>
+<div class="scrim" style="background: linear-gradient(90deg, rgba(5,10,20,0.88) 0%, rgba(5,10,20,0.6) 24%, rgba(5,10,20,0) 44%)"></div>
+<div class="kick" style="left: 40px; top: 36px">富士山まで 100km</div>
+<div class="h" style="left: 30px; top: 104px; font-size: 86px">「<span class="y">富士見坂</span>」は、<br>1つじゃない？</div>
+<div class="tag" style="left: 730px; top: 34px; border-color: #ffd84a">富士山 ▼</div>
+<div class="tag" style="left: 40px; top: 620px">○ 富士見坂と呼ばれる坂 (位置は概略)</div>
+"""),
 }
+CREDITS = {
+    'd': '写真と標高: 地理院タイル、坂の位置: © OpenStreetMap contributors、地理院の住所検索',
+}
+DEFAULT_CREDIT = '建物: PLATEAU (国土交通省)、富士山: 地理院タイルの標高からの計算図'
 for k, (hero, body) in CASES.items():
-    (OUT / f'{k}.html').write_text(BASE.replace('HERO', hero).replace('BODY', body))
+    (OUT / f'{k}.html').write_text(BASE.replace('HERO', hero).replace('BODY', body).replace('CREDIT', CREDITS.get(k, DEFAULT_CREDIT)))
 print('written', ', '.join(f'{k}.html' for k in CASES))

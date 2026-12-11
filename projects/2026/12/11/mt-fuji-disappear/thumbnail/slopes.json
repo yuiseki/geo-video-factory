@@ -1,0 +1,25 @@
+{
+  "about": "Slopes called 富士見坂 in Tokyo, for the S4 thumbnail map. Positions are approximate. 'osm' points are the centre of the named way in OpenStreetMap (self-hosted Overpass, 2026-12-11). 'gsi' points are the chome centre from the GSI address search for the address given in Wikipedia's 富士見坂 page (2026-12-11), which lacks sources. 'mlit' are the points of 関東の富士見百景 53 東京富士見坂 (MLIT Kanto). Not a verified list and not a count.",
+  "fuji": [138.727363, 35.360626],
+  "slopes": [
+    {"name": "日暮里富士見坂", "src": "osm", "at": [139.76723, 35.72984]},
+    {"name": "岡本三丁目の坂", "src": "gsi", "at": [139.615067, 35.625919]},
+    {"name": "富士見坂 (平河町)", "src": "gsi", "at": [139.740097, 35.680374]},
+    {"name": "富士見坂 (富士見二丁目)", "src": "gsi", "at": [139.743057, 35.698128]},
+    {"name": "富士見坂 (神田小川町)", "src": "osm", "at": [139.76107, 35.69632]},
+    {"name": "大横丁坂", "src": "osm", "at": [139.72569, 35.65824]},
+    {"name": "新富士見坂", "src": "gsi", "at": [139.734375, 35.650887]},
+    {"name": "青木坂", "src": "gsi", "at": [139.725723, 35.648895]},
+    {"name": "富士見坂 (本郷)", "src": "gsi", "at": [139.759644, 35.704651]},
+    {"name": "護国寺富士見坂", "src": "gsi", "at": [139.727295, 35.72279]},
+    {"name": "御殿坂 (白山)", "src": "gsi", "at": [139.748322, 35.717381]},
+    {"name": "藤坂", "src": "gsi", "at": [139.738403, 35.715515]},
+    {"name": "富士見坂 (目白台)", "src": "gsi", "at": [139.722275, 35.713928]},
+    {"name": "八幡坂", "src": "gsi", "at": [139.698349, 35.61412]},
+    {"name": "宮益坂", "src": "osm", "at": [139.7039, 35.6599]},
+    {"name": "南郭坂", "src": "gsi", "at": [139.709564, 35.653313]},
+    {"name": "富士見坂 (田園調布)", "src": "osm", "at": [139.66987, 35.58715]},
+    {"name": "ふじみ坂 (足立区新田)", "src": "gsi", "at": [139.748642, 35.771393]},
+    {"name": "富士見坂 (目黒駅周辺)", "src": "osm", "at": [139.7134, 35.6363]}
+  ]
+}
