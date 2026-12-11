@@ -1,6 +1,10 @@
 """Where on the ground in north-east Tokyo the summit of Mt Fuji is in sight, for the map-type thumbnail (a trial).
 
-    python analysis/viewshed_map.py [--res=4] [--out=work/viewshed] [--no-buildings]
+    python analysis/viewshed_map.py [--res=4] [--out=work/viewshed] [--no-buildings] [--manifests=<list>] [--dsm=w,s,e,n]
+
+--manifests: a file listing PLATEAU++ box directories (work/thumbmap-manifests.txt, from work/build_thumbmap.sh):
+read every building of those boxes, PLATEAU and filled-in, and take the boxes' union as the covered area. Without
+it, only the PLATEAU tiles that happen to be in the shared cache are read (the first trial).
 
 --no-buildings: the same with the terrain alone (every cell an observer, no building an obstacle), for the
 comparison with a city without buildings. The 'unknown' mask stays the one of the run with buildings.
@@ -71,13 +75,33 @@ def tiles_in(bbox: tuple[float, float, float, float]) -> list[str]:
     return out
 
 
-def hulls(meta_path: str) -> list[tuple[np.ndarray, float]]:
-    """(hull in plane metres, top orthometric height) per building of one cached tile."""
+def manifest_tiles(listing: Path) -> tuple[list[tuple[str, list, list]], list[list[float]]]:
+    """(glb path, rtc, ids) of every tile, PLATEAU and filled-in, of the boxes listed (one box directory per line),
+    each tile once; and the boxes' bboxes."""
+    seen, tiles, boxes = set(), [], []
+    for line in listing.read_text().split():
+        box = Path(line)
+        m = json.loads((box / 'manifest.json').read_text())
+        boxes.append(m['bbox_degrees'])
+        for t in m['tiles']:
+            glb = str((box / t['glb']).resolve())
+            if glb in seen or not t.get('ids'):
+                continue
+            seen.add(glb)
+            tiles.append((glb, t['rtc'], t['ids']))
+    return tiles, boxes
+
+
+def hulls(item) -> list[tuple[np.ndarray, float]]:
+    """(hull in plane metres, top orthometric height) per building of one tile: a cached tile's meta path, or a
+    (glb path, rtc, ids) tuple from manifest_tiles."""
     from shapely.geometry import MultiPoint
-    meta = json.loads(Path(meta_path).read_text())
-    payload = (Path(meta_path).parent.parent.parent / meta['glb']).read_bytes() if not Path(meta['glb']).is_absolute() \
-        else Path(meta['glb']).read_bytes()
-    pts = _feature_ecef_points(payload, meta['rtc'], meta['ids'])
+    if isinstance(item, str):
+        meta = json.loads(Path(item).read_text())
+        glb, rtc, ids = Path(item).parent.parent.parent / meta['glb'], meta['rtc'], meta['ids']
+    else:
+        glb, rtc, ids = item
+    pts = _feature_ecef_points(Path(glb).read_bytes(), rtc, ids)
     ecef2ll = Transformer.from_crs('EPSG:4978', 'EPSG:4979', always_xy=True)
     out = []
     for verts in pts.values():
@@ -101,6 +125,9 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
 
     # grid on the plane, covering DSM
+    global DSM
+    if o.get('dsm'):
+        DSM = tuple(float(v) for v in o['dsm'].split(','))
     x0, y0 = TO_PLANE.transform(DSM[0], DSM[1])
     x1, y1 = TO_PLANE.transform(DSM[2], DSM[3])
     nx, ny = int((x1 - x0) / res), int((y1 - y0) / res)
@@ -126,8 +153,12 @@ def main() -> None:
 
     def to_px(c):
         return [((x - x0) / res, (y1 - y) / res) for x, y in c]
-    files = tiles_in(DSM)
-    print(f'{len(files)} cached PLATEAU tiles')
+    if o.get('manifests'):
+        files, boxes = manifest_tiles(PROJECT / o['manifests'])
+        print(f'{len(files)} PLATEAU++ tiles (PLATEAU and filled-in) from {len(boxes)} boxes')
+    else:
+        files, boxes = tiles_in(DSM), None
+        print(f'{len(files)} cached PLATEAU tiles')
     with Pool(4) as pool:
         parts = pool.map(hulls, files, chunksize=4)
     blds = [b for p in parts for b in p]
@@ -142,8 +173,8 @@ def main() -> None:
     # covered = inside the footprint of some cached tile (its region)
     cov = Image.new('L', (nx, ny), 0)
     cdraw = ImageDraw.Draw(cov)
-    for f in files:
-        r = [math.degrees(v) for v in json.loads(Path(f).read_text())['region'][:4]]
+    for f in (boxes if boxes else files):
+        r = f if boxes else [math.degrees(v) for v in json.loads(Path(f).read_text())['region'][:4]]
         xa, ya = TO_PLANE.transform(r[0], r[1])
         xb, yb = TO_PLANE.transform(r[2], r[3])
         cdraw.polygon(to_px([(xa, ya), (xb, ya), (xb, yb), (xa, yb)]), fill=1)
