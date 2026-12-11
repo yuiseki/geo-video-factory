@@ -63,7 +63,7 @@ ffmpeg -hide_banner -nostdin -n -i episode_voice_only.mp4 -stream_loop -1 -i bgm
 [m][v2]sidechaincompress=threshold=0.04:ratio=8:attack=15:release=350[mc];\
 [mc][v1]amix=inputs=2:weights=1 1:normalize=0[s];\
 [s]loudnorm=I=-14:TP=-1.5:LRA=11[out]" \
-  -map 0:v -map "[out]" -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart episode_with_bgm.mp4
+  -map 0:v -map "[out]" -c:v copy -c:a libmp3lame -b:a 192k -ar 48000 -shortest -movflags +faststart episode_with_bgm.mp4
 ```
 
 ### パラメータの調整目安

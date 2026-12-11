@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loudnormSecondPass, mp4EncodeArgs, parseLoudnormJson, stillsSheetArgs, transparentEncodeArgs } from '../src/ffmpeg-args.js';
+import { loudnormSecondPass, MP3_AUDIO_ARGS, mp4EncodeArgs, parseLoudnormJson, stillsSheetArgs, transparentEncodeArgs } from '../src/ffmpeg-args.js';
 
 test('mp4EncodeArgs: h264 high profile, yuv420p, keyframe every 2 s, faststart, output last', () => {
   const a = mp4EncodeArgs(30, 'out.mp4');
@@ -68,4 +68,8 @@ test('mp4EncodeArgs puts the downscale filter before the codec options when give
 test('transparentEncodeArgs: qtrle with alpha, with the same optional downscale', () => {
   assert.deepEqual(transparentEncodeArgs('o.mov'), ['-c:v', 'qtrle', '-pix_fmt', 'argb', 'o.mov']);
   assert.deepEqual(transparentEncodeArgs('o.mov', 'scale=1:1'), ['-vf', 'scale=1:1', '-c:v', 'qtrle', '-pix_fmt', 'argb', 'o.mov']);
+});
+
+test('MP3_AUDIO_ARGS: libmp3lame 192k 48 kHz stereo, because the VS Code player cannot play AAC', () => {
+  assert.deepEqual(MP3_AUDIO_ARGS, ['-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000', '-ac', '2']);
 });

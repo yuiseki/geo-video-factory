@@ -18,7 +18,7 @@ def _probe_json(
     fps='24/1',
     v_codec='h264',
     pix_fmt='yuv420p',
-    a_codec='aac',
+    a_codec='mp3',
     sample_rate='48000',
     channels=2,
 ):
@@ -46,6 +46,11 @@ def _probe_json(
 
 
 class FfmpegOpsTests(unittest.TestCase):
+    def test_every_encoded_audio_is_mp3_because_the_vscode_player_cannot_play_aac(self):
+        self.assertEqual(ffmpeg_ops.MP3_AUDIO_ARGS, ['-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000'])
+        for preset in ffmpeg_ops.EXPORT_PRESETS.values():
+            self.assertEqual(preset['audio_codec'], 'libmp3lame')
+
     def test_ensure_safe_output_path_rejects_same_source_and_existing_file(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -109,7 +114,7 @@ class FfmpegOpsTests(unittest.TestCase):
             self.assertIn('-t', cmd_re)
             self.assertIn('libx264', cmd_re)
             self.assertIn('yuv420p', cmd_re)
-            self.assertIn('aac', cmd_re)
+            self.assertIn('libmp3lame', cmd_re)
 
             with self.assertRaises(ValueError):
                 ffmpeg_ops.build_trim_command(src, out, start=-1.0, end=5.0)

@@ -19,7 +19,7 @@ def _sample_ffprobe_json(
     avg_frame_rate='24/1',
     v_codec='h264',
     pix_fmt='yuv420p',
-    a_codec='aac',
+    a_codec='mp3',
     sample_rate='48000',
     channels=2,
     size='10485760',
@@ -89,7 +89,7 @@ class VideoQaTests(unittest.TestCase):
         self.assertTrue(meta['vfr_suspected'])
         self.assertEqual(meta['video_codec'], 'h264')
         self.assertEqual(meta['pix_fmt'], 'yuv420p')
-        self.assertEqual(meta['audio_codec'], 'aac')
+        self.assertEqual(meta['audio_codec'], 'mp3')
         self.assertEqual(meta['channels'], 2)
 
     def test_measure_loudness_parses_stderr_json_and_handles_missing(self):
@@ -120,7 +120,7 @@ class VideoQaTests(unittest.TestCase):
             'vfr_suspected': False,
             'video_codec': 'h264',
             'pix_fmt': 'yuv420p',
-            'audio_codec': 'aac',
+            'audio_codec': 'mp3',
             'channels': 2,
         }
         loud = {'lufs': -14.1, 'tp': -1.2, 'lra': 7.0}
@@ -138,7 +138,7 @@ class VideoQaTests(unittest.TestCase):
             'vfr_suspected': True,
             'video_codec': 'h264',
             'pix_fmt': 'yuv444p',
-            'audio_codec': 'aac',
+            'audio_codec': 'mp3',
             'channels': 2,
         }
         loud = {'lufs': -23.0, 'tp': 0.2, 'lra': 10.0}
@@ -258,7 +258,7 @@ class VideoQaTests(unittest.TestCase):
                 'vfr_suspected': False,
                 'video_codec': 'h264',
                 'pix_fmt': 'yuv420p',
-                'audio_codec': 'aac',
+                'audio_codec': 'mp3',
                 'channels': 2,
             }
             with patch.object(video_qa, 'probe_media', return_value=ok_meta), \
@@ -284,7 +284,7 @@ class VideoQaTests(unittest.TestCase):
             ok_meta = {
                 'duration': 60.0, 'size_bytes': 10_000_000, 'width': 1920, 'height': 1080,
                 'fps': 24.0, 'vfr_suspected': False, 'video_codec': 'h264',
-                'pix_fmt': 'yuv420p', 'audio_codec': 'aac', 'channels': 2,
+                'pix_fmt': 'yuv420p', 'audio_codec': 'mp3', 'channels': 2,
             }
             fake_sb = {'outputs': [str(sb)], 'keyframes': 12, 'timeline': 'TIMELINE', 'timestamps': [0.0]}
             video_inspect = import_pipeline('video.video_inspect')

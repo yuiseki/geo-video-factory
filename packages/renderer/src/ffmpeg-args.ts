@@ -25,6 +25,10 @@ export function transparentEncodeArgs(out: string, vf?: string | null): string[]
   return [...(vf ? ['-vf', vf] : []), '-c:v', 'qtrle', '-pix_fmt', 'argb', out];
 }
 
+// MP3, not AAC: the VS Code video player plays H.264+MP3 mp4 but not H.264+AAC (measured 2026-12-11).
+// YouTube accepts MP3 in MP4.
+export const MP3_AUDIO_ARGS = ['-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000', '-ac', '2'];
+
 export function mp4EncodeArgs(fps: number, mp4: string, vf?: string | null): string[] {
   return [
     ...(vf ? ['-vf', vf] : []),

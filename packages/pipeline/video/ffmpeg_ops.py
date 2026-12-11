@@ -20,16 +20,19 @@ import tempfile
 from typing import Any
 
 FFMPEG_BASE = ['ffmpeg', '-hide_banner', '-nostdin']
-H264_AAC_ARGS = [
+# Audio is MP3, not AAC: the VS Code video player plays H.264+MP3 mp4 but not H.264+AAC
+# (measured 2026-12-11). YouTube accepts MP3 in MP4, so uploads are unaffected.
+MP3_AUDIO_ARGS = ['-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000']
+H264_MP3_ARGS = [
     '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p',
-    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart',
+    *MP3_AUDIO_ARGS, '-movflags', '+faststart',
 ]
 EXPORT_PRESETS: dict[str, dict[str, Any]] = {
     'youtube_1080p': {'width': 1920, 'height': 1080, 'video_codec': 'libx264', 'crf': 18,
-                      'preset': 'medium', 'pix_fmt': 'yuv420p', 'audio_codec': 'aac',
+                      'preset': 'medium', 'pix_fmt': 'yuv420p', 'audio_codec': 'libmp3lame',
                       'audio_bitrate': '192k', 'sample_rate': 48000},
     'shorts_9x16': {'width': 1080, 'height': 1920, 'video_codec': 'libx264', 'crf': 18,
-                    'preset': 'medium', 'pix_fmt': 'yuv420p', 'audio_codec': 'aac',
+                    'preset': 'medium', 'pix_fmt': 'yuv420p', 'audio_codec': 'libmp3lame',
                     'audio_bitrate': '192k', 'sample_rate': 48000},
 }
 
@@ -121,7 +124,7 @@ def build_trim_command(
         cmd += ['-to', f'{end - start:g}' if start > 0 else f'{end:g}']
     elif duration is not None:
         cmd += ['-t', f'{duration:g}']
-    cmd += ['-c', 'copy', '-avoid_negative_ts', 'make_zero'] if lossless else list(H264_AAC_ARGS)
+    cmd += ['-c', 'copy', '-avoid_negative_ts', 'make_zero'] if lossless else list(H264_MP3_ARGS)
     return [*cmd, str(out)]
 
 
@@ -136,7 +139,7 @@ def build_concat_command(
         raise ValueError('concat requires at least 2 input files')
     ensure_safe_output_path(inputs, out, overwrite=overwrite)
     cmd = [*FFMPEG_BASE, _overwrite_flag(overwrite), '-f', 'concat', '-safe', '0', '-i', str(list_path)]
-    cmd += ['-c', 'copy', '-movflags', '+faststart'] if lossless else list(H264_AAC_ARGS)
+    cmd += ['-c', 'copy', '-movflags', '+faststart'] if lossless else list(H264_MP3_ARGS)
     return [*cmd, str(out)]
 
 
@@ -162,7 +165,7 @@ def build_reframe_command(
             f'[bgb][fgs]overlay=(W-w)/2:(H-h)/2[vout]'
         )
         cmd += ['-filter_complex', fc, '-map', '[vout]', '-map', '0:a?']
-    return [*cmd, *H264_AAC_ARGS, str(out)]
+    return [*cmd, *H264_MP3_ARGS, str(out)]
 
 
 def build_loudnorm_pass1_command(
@@ -197,7 +200,7 @@ def build_loudnorm_pass2_command(
     )
     return [
         *FFMPEG_BASE, _overwrite_flag(overwrite), '-i', str(src), '-map', '0:v?', '-map', '0:a:0',
-        '-c:v', 'copy', '-af', af, '-c:a', 'aac', '-b:a', audio_bitrate, '-ar', '48000',
+        '-c:v', 'copy', '-af', af, '-c:a', 'libmp3lame', '-b:a', audio_bitrate, '-ar', '48000',
         '-movflags', '+faststart', str(out),
     ]
 
@@ -246,7 +249,7 @@ def build_duck_bgm_command(
     return [
         *FFMPEG_BASE, _overwrite_flag(overwrite), '-i', str(voice_video), '-stream_loop', '-1', '-i', str(bgm_audio),
         '-filter_complex', fc, '-map', '0:v', '-map', '[out]', '-c:v', 'copy',
-        '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', str(out),
+        *MP3_AUDIO_ARGS, '-shortest', '-movflags', '+faststart', str(out),
     ]
 
 

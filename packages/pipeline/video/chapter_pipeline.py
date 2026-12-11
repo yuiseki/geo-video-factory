@@ -154,7 +154,7 @@ def card(
             '-i', str(image), '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000',
             '-t', str(seconds), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
             '-crf', '18', '-maxrate', '20M', '-bufsize', '40M', '-profile:v', 'high', '-level:v', '4.1',
-            '-g', str(fps * 2), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', str(video),
+            '-g', str(fps * 2), '-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000', '-ac', '2', str(video),
         ]
     )
 
@@ -312,7 +312,7 @@ def main() -> None:
     run(
         [
             'ffmpeg', '-nostdin', '-v', 'error', '-n', '-f', 'concat', '-safe', '0', '-i', str(concat),
-            '-map', '0:v:0', '-map', '0:a:0', '-c:v', 'copy', '-af', filt, '-c:a', 'aac', '-b:a', '192k',
+            '-map', '0:v:0', '-map', '0:a:0', '-c:v', 'copy', '-af', filt, '-c:a', 'libmp3lame', '-b:a', '192k',
             '-ar', '48000', '-ac', '2', '-movflags', '+faststart', str(result),
         ]
     )

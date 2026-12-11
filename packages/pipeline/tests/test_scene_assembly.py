@@ -270,7 +270,7 @@ class EndToEndTests(unittest.TestCase):
 
     def test_audio_is_the_mastered_music(self):
         audio = self.stream("audio")
-        self.assertEqual((audio["codec_name"], audio["sample_rate"], audio["channels"]), ("aac", "48000", 2))
+        self.assertEqual((audio["codec_name"], audio["sample_rate"], audio["channels"]), ("mp3", "48000", 2))
         self.assertEqual(len(self.probe["streams"]), 2)
 
     def test_work_directory_keeps_every_intermediate_file(self):

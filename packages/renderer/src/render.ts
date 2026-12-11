@@ -19,6 +19,7 @@ import {
   downscaleFilter,
   loudnormSecondPass,
   LOUDNORM_TARGET,
+  MP3_AUDIO_ARGS,
   mp4EncodeArgs,
   parseLoudnormJson,
   parseSupersample,
@@ -343,7 +344,7 @@ async function main(): Promise<void> {
     if (narration.wav && !partial) {
       if (args.includes('--raw-audio')) {
         ff.push('-i', narration.wav);
-        audio = ['-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2'];
+        audio = ['-map', '0:v', '-map', '1:a', ...MP3_AUDIO_ARGS];
       } else {
         const inputs = ['-i', narration.wav];
         if (spec.bgm?.src) {
@@ -358,7 +359,7 @@ async function main(): Promise<void> {
         });
         const second = loudnormSecondPass(parseLoudnormJson(m.stderr));
         ff.push(...inputs);
-        audio = ['-filter_complex', `${mixFilter(1, 2)},${second}[a]`, '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2'];
+        audio = ['-filter_complex', `${mixFilter(1, 2)},${second}[a]`, '-map', '0:v', '-map', '[a]', ...MP3_AUDIO_ARGS];
       }
     } else if (narration.wav) {
       console.error('note: --from/--to renders the picture only (no audio)');

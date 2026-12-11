@@ -30,7 +30,7 @@
 python3 packages/pipeline/video/chapter_pipeline.py projects/YYYY/MM/DD/<slug>/chapters.json --out projects/YYYY/MM/DD/<slug>/out/新しい版 --workers 3 --check-label-overlap
 ```
 
-Pillow、Noto Sans CJK、ffmpeg、ffprobe、Node.js、Playwright、VOICEVOX が必要。各章は 1920×1080・24fps・H.264/AAC stereo で統一し、結合後に全編を音量正規化する。完成物は `episode.mp4`、章の開始秒は `chapters.json`。このパイプラインは BGM を混ぜないため、`bgm` 指定があれば停止する。BGM が必要なら結合後に権利と音量を確認して別途重ねる。出力先は版ごとに分けず、同じ場所に描き直す (版は git のコミットとタグが持つ)。`--voice-cache` は既存キャッシュを章ごとに複製し、並列書き込みの衝突を避ける。実行中にタイル取得・ブラウザー・時間切れのエラーがあればログを確認し、修正して同じ出力先に再生成する。
+Pillow、Noto Sans CJK、ffmpeg、ffprobe、Node.js、Playwright、VOICEVOX が必要。各章は 1920×1080・24fps・H.264/MP3 stereo で統一し (音声を AAC にしないのは、VS Code の動画プレーヤーが H.264+AAC を再生できず H.264+MP3 を再生できるため。YouTube は MP4 内の MP3 を受け付ける)、結合後に全編を音量正規化する。完成物は `episode.mp4`、章の開始秒は `chapters.json`。このパイプラインは BGM を混ぜないため、`bgm` 指定があれば停止する。BGM が必要なら結合後に権利と音量を確認して別途重ねる。出力先は版ごとに分けず、同じ場所に描き直す (版は git のコミットとタグが持つ)。`--voice-cache` は既存キャッシュを章ごとに複製し、並列書き込みの衝突を避ける。実行中にタイル取得・ブラウザー・時間切れのエラーがあればログを確認し、修正して同じ出力先に再生成する。
 
 ## 地図、写真、利用条件
 

@@ -17,6 +17,6 @@ if [ -z "$bgm" ]; then
 else
 ffmpeg -y -loglevel error -framerate "$fps" -i "$out/frames/f%05d.jpg" -stream_loop -1 -i "$bgm" \
   -filter_complex "[1:a]atrim=0:$dur,afade=t=in:d=1.5,afade=t=out:st=$fade:d=2.5,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
-  -map 0:v -map "[a]" -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -shortest "$out/$(basename "$out").mp4"
+  -map 0:v -map "[a]" -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a libmp3lame -b:a 192k -shortest "$out/$(basename "$out").mp4"
 fi
 echo "wrote $out/$(basename "$out").mp4 ($n frames, $dur s)"

@@ -371,7 +371,7 @@ def make_clip(path: Path, colour: str, seconds: float) -> None:
             '-f', 'lavfi', '-i', f'color=c={colour}:s=160x90:r=24',
             '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000',
             '-t', str(seconds), '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p',
-            '-c:a', 'aac', '-ar', '48000', '-ac', '2', str(path),
+            '-c:a', 'libmp3lame', '-ar', '48000', '-ac', '2', str(path),
         ],
         check=True,
     )
