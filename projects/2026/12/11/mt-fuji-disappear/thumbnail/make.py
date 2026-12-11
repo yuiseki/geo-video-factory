@@ -58,8 +58,30 @@ CASES = {
 <div class="tag" style="left: 730px; top: 34px; border-color: #ffd84a">富士山 ▼</div>
 <div class="tag" style="left: 40px; top: 620px">○ 富士見坂と呼ばれる坂 (位置は概略)</div>
 """),
+    'e': ('e-hero.png', """
+<svg class="scrim" width="1280" height="720"><line x1="573" y1="415" x2="150" y2="597" stroke="#1d2533" stroke-width="5" stroke-dasharray="14 10"/><circle cx="573" cy="415" r="13" fill="#ffd84a" stroke="#1d2533" stroke-width="5"/></svg>
+<div class="kick" style="left: 24px; top: 214px; background: #e6007a; color: #fff">■ 富士山が見える場所</div>
+<div class="h" style="left: 18px; top: 266px; font-size: 78px">富士山、<span class="y">東京の</span><br>どこで見える？</div>
+<div class="tag" style="left: 596px; top: 396px">日暮里 富士見坂</div>
+<style>.credit { background: rgba(16,22,34,0.7); padding: 2px 8px; border-radius: 4px; text-shadow: none; }</style>
+<div style="position: absolute; left: 30px; top: 560px"><svg width="120" height="64" viewBox="0 0 120 64"><path d="M4 62 L48 10 L72 10 L116 62 Z" fill="#5b6b82" stroke="#1d2533" stroke-width="3"/><path d="M48 10 L72 10 L84 25 L74 21 L66 28 L58 20 L48 27 L38 22 Z" fill="#fff"/></svg></div>
+<div class="tag" style="left: 26px; top: 626px">富士山 100km</div>
+"""),
+    'e2': ('e0-hero.png', """
+<style>.hero { display: none; } .pane { position: absolute; top: 0; width: 636px; height: 720px; overflow: hidden; }
+.pane img { position: absolute; top: 0; left: -560px; }</style>
+<div class="pane" style="left: 0"><img src="e0-hero.png"></div>
+<div class="pane" style="left: 644px"><img src="e-hero.png"></div>
+<div style="position: absolute; left: 636px; top: 0; width: 8px; height: 720px; background: #1d2533"></div>
+<div class="kick" style="left: 24px; top: 22px; background: #fff">建物が無いと</div>
+<div class="kick" style="left: 668px; top: 22px; background: #fff">今</div>
+<div style="position: absolute; left: 0; top: 548px; width: 1280px; height: 172px; background: rgba(16,22,34,0.92)"></div>
+<div class="h" style="left: 0; width: 1280px; text-align: center; top: 560px; font-size: 92px">富士山が<span class="y">見える場所</span></div>
+"""),
 }
 CREDITS = {
+    'e': '地図: 地理院タイル (淡色地図)、建物: PLATEAU (国土交通省)、富士山頂が見えるかの計算図 (地面に立った目の高さ)',
+    'e2': '地図: 地理院タイル (淡色地図)、建物: PLATEAU (国土交通省)、富士山頂が見えるかの計算図 (地面に立った目の高さ)',
     'd': '写真と標高: 地理院タイル、坂の位置: © OpenStreetMap contributors、地理院の住所検索',
 }
 DEFAULT_CREDIT = '建物: PLATEAU (国土交通省)、富士山: 地理院タイルの標高からの計算図'
