@@ -365,10 +365,13 @@ export interface Shot {
   vfxIn?: VfxIn;
 }
 
-/** Stateless presets of @vfx-js/transitions, in kebab case (src/vfx-in.ts VFX_IN_PRESETS). */
+/**
+ * Stateless presets of @vfx-js/transitions, in kebab case (src/vfx-in.ts VFX_IN_PRESETS), and `circle`: the new shot
+ * opens in a circle that grows from a place on the map (params.at, [lng, lat]; the middle of the screen without it).
+ */
 export type VfxInPreset =
   | 'crossfade' | 'crosszoom' | 'distort-fade' | 'glitch' | 'glitch-slide' | 'lens-distortion' | 'pixel-scan'
-  | 'pixel-stretch' | 'slit-scan' | 'swipe' | 'tile' | 'zoom' | 'zoom-blur';
+  | 'pixel-stretch' | 'slit-scan' | 'swipe' | 'tile' | 'zoom' | 'zoom-blur' | 'circle';
 
 export interface VfxIn {
   type: VfxInPreset;

@@ -50,7 +50,8 @@ bearing は近い向きに回る (350 度 → 10 度は 20 度だけ回る)。
 ```
 
 - 前のショットの最後のフレームを止めて持ち、このショットの頭の `duration` 秒 (既定 0.8) で、動いている新しいショットの地図へ混ぜる。新しいショットのカメラは遷移の間も動く。
-- `type`: `crossfade`、`crosszoom`、`distort-fade`、`glitch`、`glitch-slide`、`lens-distortion`、`pixel-scan`、`pixel-stretch`、`slit-scan`、`swipe`、`tile`、`zoom`、`zoom-blur`。`params` はそれぞれの部品の引数 (例: `tile` の `shape`、`count`、`direction`、`swipe` の `direction`)。`ease` は `smoothstep` (既定) か `linear`。
+- `type`: `crossfade`、`crosszoom`、`distort-fade`、`glitch`、`glitch-slide`、`lens-distortion`、`pixel-scan`、`pixel-stretch`、`slit-scan`、`swipe`、`tile`、`zoom`、`zoom-blur`、`circle`。`params` はそれぞれの部品の引数 (例: `tile` の `shape`、`count`、`direction`、`swipe` の `direction`)。`ease` は `smoothstep` (既定) か `linear`。
+- `circle`: 新しいショットが、地図の上の 1 点から広がる円で現れる。`params.at` に [経度, 緯度] (省略すると画面の中央)、`params.softness` に縁のぼかし (画面の高さに対する割合、既定 0.12)。点はフレームごとに新しいショットのカメラで画面に写し直すので、カメラが動いても円の中心は地図の同じ場所に留まる。円は画面の一番遠い角を覆うまで広がる。`{ "type": "circle", "duration": 1.6, "params": { "at": [139.013, 35.32], "softness": 0.08 } }`
 - 仕組み: [maplibre-vfx-jump](https://github.com/yutannihilation/maplibre-vfx-jump) の `JumpEffect` と [@vfx-js/transitions](https://www.npmjs.com/package/@vfx-js/transitions) (どちらも MIT)。プラグインの `vfxJumpTo()` は実時間で進むので使わず、フレームごとに進み具合と VFX-JS の時計 (`setTime`) をタイムラインから与える。どの worker が描いても同じ画になる。
 - 前のフレームを混ぜ続ける部品 (`datamosh`、`pixelsort`、`jpeg-glitch`) は、worker ごとに描く範囲が違うと再現できないので、書き出しの前に止める。
 - 混ざるのは地図の canvas (地図の上の線や範囲も含む) だけ。DOM の重ね物 (字幕、章、写真パネル) は境目で切り替わる。地図に付いた重ね物 (`at` を持つ地名や写真マーカー) は、止めた古い画の上に新しい地名が浮かないよう、遷移が終わってから出始める。

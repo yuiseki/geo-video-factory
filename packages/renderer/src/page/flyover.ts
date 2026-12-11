@@ -1,14 +1,14 @@
 // Browser entry point: coordinates map setup and deterministic frame rendering.
 import * as maplibregl from 'maplibre-gl';
 import { cameraAt, locate, shotCameraKeys } from '../lib.js';
-import type { ShotSpec } from '../types.js';
+import type { Shot, ShotSpec } from '../types.js';
 import { buildMapStyle } from './map-style.js';
 import { registerMapProtocols } from './map-protocols.js';
 import type { MapLibreMap } from './map-types.js';
 import { preloadChoroplethLabels } from './choropleth-dom.js';
 import { configureOverlayRenderer, drawOverlays, setOverlayTime } from './overlays.js';
 import { addPlateauBuildings, type PlateauBuildingsLayer } from './plateau-buildings.js';
-import { vfxInAt } from '../vfx-in.js';
+import { circleUv, vfxInAt } from '../vfx-in.js';
 import { createShotVfx, type ShotVfx } from './shot-vfx.js';
 
 let map: MapLibreMap;
@@ -107,6 +107,14 @@ function jumpToShot(index: number, t: number): void {
   map.jumpTo({ ...cam, zoom: cam.zoom + (spec.zoomOffset ?? 0) });
 }
 
+/** Where a `circle` transition opens from, in shader coordinates, at the current camera. */
+function vfxCenter(shot: Shot): [number, number] | undefined {
+  const at = shot.vfxIn?.type === 'circle' ? shot.vfxIn.params?.at : undefined;
+  if (!Array.isArray(at)) return undefined;
+  const canvas = (map as unknown as maplibregl.Map).getCanvas();
+  return circleUv(map.project(at as [number, number]), canvas.clientWidth, canvas.clientHeight);
+}
+
 async function frame(sec: number): Promise<'idle' | 'timeout'> {
   setOverlayTime(sec);
   const { index, t } = locate(spec.shots, sec);
@@ -125,7 +133,7 @@ async function frame(sec: number): Promise<'idle' | 'timeout'> {
   buildings?.update(sec);
   drawOverlays(index, shot, t, 'map');
   const result = await settle();
-  if (vfxIn) await shotVfx!.mix(vfxIn.x, sec);
+  if (vfxIn) await shotVfx!.mix(vfxIn.x, sec, vfxCenter(shot));
   else shotVfx?.clear();
   drawOverlays(index, shot, t, 'dom');
   await Promise.all([...overlayEl.querySelectorAll('img')].map((image) => image.decode().catch(() => console.error('panel image failed: ' + image.src))));

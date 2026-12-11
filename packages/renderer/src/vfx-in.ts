@@ -6,7 +6,7 @@ export const VFX_IN_DEFAULT_DURATION = 0.8;
 
 export const VFX_IN_PRESETS: readonly VfxInPreset[] = [
   'crossfade', 'crosszoom', 'distort-fade', 'glitch', 'glitch-slide', 'lens-distortion', 'pixel-scan',
-  'pixel-stretch', 'slit-scan', 'swipe', 'tile', 'zoom', 'zoom-blur',
+  'pixel-stretch', 'slit-scan', 'swipe', 'tile', 'zoom', 'zoom-blur', 'circle',
 ];
 
 // These blend each frame with the ones before it. Workers render separate ranges of frames, and a frame is
@@ -55,11 +55,40 @@ export function validateVfxIn(shots: Shot[]): string[] {
     } else if (!VFX_IN_PRESETS.includes(v.type)) {
       errors.push(`${where}: unknown type "${v.type}"; use one of ${VFX_IN_PRESETS.join(', ')}`);
     }
+    if (v.type === 'circle') errors.push(...circleErrors(where, v.params ?? {}));
     const duration = v.duration ?? VFX_IN_DEFAULT_DURATION;
     if (!(duration > 0)) errors.push(`${where}: duration must be positive (got ${duration})`);
     else if (duration > (shot.duration ?? 0)) errors.push(`${where}: duration ${duration} s is longer than the shot (${shot.duration ?? 0} s)`);
   });
   return errors;
+}
+
+function circleErrors(where: string, params: Record<string, unknown>): string[] {
+  const errors: string[] = [];
+  const at = params.at;
+  if (at !== undefined) {
+    const ok = Array.isArray(at) && at.length === 2 && at.every((v) => typeof v === 'number' && Number.isFinite(v))
+      && Math.abs(at[0] as number) <= 180 && Math.abs(at[1] as number) <= 85;
+    if (!ok) errors.push(`${where}: circle params.at must be [lng, lat] (got ${JSON.stringify(at)})`);
+  }
+  if (params.softness !== undefined && !(typeof params.softness === 'number' && params.softness > 0)) {
+    errors.push(`${where}: circle params.softness must be a positive number (got ${JSON.stringify(params.softness)})`);
+  }
+  return errors;
+}
+
+/** A point on the canvas in CSS pixels as shader coordinates: 0 to 1, origin at the bottom left. */
+export function circleUv(point: { x: number; y: number }, width: number, height: number): [number, number] {
+  return [point.x / width, 1 - point.y / height];
+}
+
+/**
+ * How far the circle must grow from `center` (shader coordinates) to cover the whole screen: the distance to the
+ * farthest corner, with x stretched by the aspect ratio so the circle is round on screen.
+ */
+export function circleReach(center: [number, number], aspect: number): number {
+  const [u, v] = center;
+  return Math.max(...[[0, 0], [1, 0], [0, 1], [1, 1]].map(([cu, cv]) => Math.hypot((cu! - u) * aspect, cv! - v)));
 }
 
 type Phase = { since: number; until: number; on: boolean };

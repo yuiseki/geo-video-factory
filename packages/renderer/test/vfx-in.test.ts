@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { VFX_IN_PRESETS, afterVfxIn, vfxInAt, validateVfxIn } from '../src/vfx-in.js';
+import { VFX_IN_PRESETS, afterVfxIn, circleReach, circleUv, vfxInAt, validateVfxIn } from '../src/vfx-in.js';
 import type { Overlay, Shot } from '../src/types.js';
 
 const shots = (...list: Shot[]): Shot[] => list;
@@ -72,4 +72,26 @@ test('afterVfxIn: screen overlays and shots without a transition are left as the
   const subtitle: Overlay = { type: 'subtitle', text: 'x' };
   assert.deepEqual(afterVfxIn({ duration: 4, vfxIn: { type: 'glitch' } }, subtitle, ph), ph);
   assert.deepEqual(afterVfxIn({ duration: 4 }, { type: 'label', at: [139, 35], text: 'x' }, ph), ph);
+});
+
+test('validateVfxIn: circle opens from a place on the map, given as [lng, lat]', () => {
+  assert.deepEqual(validateVfxIn(shots({ duration: 1 }, { duration: 2, vfxIn: { type: 'circle', params: { at: [139.013, 35.32] } } })), []);
+  assert.deepEqual(validateVfxIn(shots({ duration: 1 }, { duration: 2, vfxIn: { type: 'circle' } })), [], 'without at it opens from the middle of the screen');
+  assert.match(validateVfxIn(shots({ duration: 1 }, { duration: 2, vfxIn: { type: 'circle', params: { at: [35.32, 139.013] } } }))[0]!, /lng, lat/);
+  assert.match(validateVfxIn(shots({ duration: 1 }, { duration: 2, vfxIn: { type: 'circle', params: { at: 'Hakone' } } }))[0]!, /lng, lat/);
+  assert.match(validateVfxIn(shots({ duration: 1 }, { duration: 2, vfxIn: { type: 'circle', params: { softness: 0 } } }))[0]!, /softness/);
+});
+
+test('circleUv: canvas pixels to shader coordinates, origin at the bottom left', () => {
+  assert.deepEqual(circleUv({ x: 0, y: 0 }, 200, 100), [0, 1]);
+  assert.deepEqual(circleUv({ x: 100, y: 50 }, 200, 100), [0.5, 0.5]);
+  assert.deepEqual(circleUv({ x: 200, y: 100 }, 200, 100), [1, 0]);
+});
+
+test('circleReach: the circle grows until it covers the farthest corner, in screen proportions', () => {
+  const aspect = 16 / 9;
+  assert.ok(Math.abs(circleReach([0.5, 0.5], aspect) - Math.hypot(0.5 * aspect, 0.5)) < 1e-12);
+  assert.ok(Math.abs(circleReach([0, 0], aspect) - Math.hypot(aspect, 1)) < 1e-12);
+  // a center off screen still ends with the whole screen covered
+  assert.ok(Math.abs(circleReach([1.5, 0.5], aspect) - Math.hypot(1.5 * aspect, 0.5)) < 1e-12);
 });
