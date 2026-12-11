@@ -37,5 +37,6 @@
         "bearing": 246.73
       }
     }
-  ]
+  ],
+  "drawDistanceM": 120000
 }

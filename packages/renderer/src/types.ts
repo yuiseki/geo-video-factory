@@ -486,6 +486,8 @@ export interface ShotSpec {
   fps?: number;
   /** Vertical field of view in degrees (MapLibre default is ~36.87). */
   fov?: number;
+  /** Draw terrain and buildings out to this many metres from the camera (MapLibre stops near its own flat horizon). */
+  drawDistanceM?: number;
   projection?: 'mercator' | 'globe' | 'vertical-perspective' | { type: string };
   base?: string;
   dem?: 'gsi' | 'mapterhorn' | string;

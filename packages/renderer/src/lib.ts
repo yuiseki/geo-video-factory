@@ -381,3 +381,13 @@ export function reactionAt(segs: ReactionSegment[], t: number): { seg: ReactionS
   }
   return null;
 }
+
+/**
+ * A draw distance in metres as a MapLibre depth (pixels at this zoom and latitude, 512 px tiles), for
+ * `transform.overrideNearFarZ`. MapLibre ends the view where its flat horizon meets the ground, under 2 km for an
+ * eye at street level, so a far mountain needs the far plane pushed out.
+ */
+export function farZPixels(distanceM: number, zoom: number, latDeg: number): number {
+  const circumference = 40075016.686 * Math.cos((latDeg * Math.PI) / 180);
+  return (distanceM * 512 * 2 ** zoom) / circumference;
+}

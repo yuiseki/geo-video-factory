@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
+  farZPixels,
   gsiToTerrarium,
   demSourceSpec,
   ease,
@@ -227,4 +228,13 @@ test('shotCameraKeys: explicit keys win, from/to become a two-key move, a lone e
   assert.deepEqual(shotCameraKeys({ duration: 1, from: cam(1), to: cam(5) }), [{ t: 0, ...cam(1) }, { t: 1, ...cam(5) }]);
   assert.deepEqual(shotCameraKeys({ duration: 1, to: cam(5) }), [{ t: 0, ...cam(5) }, { t: 1, ...cam(5) }]);
   assert.deepEqual(shotCameraKeys({ duration: 1, from: cam(2) }), [{ t: 0, ...cam(2) }, { t: 1, ...cam(2) }]);
+});
+
+test('farZPixels turns a draw distance in metres into MapLibre pixels at the camera zoom and latitude', () => {
+  // zoom 0 at the equator: the 512 px world spans the circumference
+  assert.ok(Math.abs(farZPixels(40075016.686, 0, 0) - 512) < 1e-6);
+  // one zoom level doubles the pixels
+  assert.ok(Math.abs(farZPixels(1000, 11, 0) / farZPixels(1000, 10, 0) - 2) < 1e-9);
+  // at 60 degrees a metre covers twice the pixels of the equator
+  assert.ok(Math.abs(farZPixels(1000, 10, 60) / farZPixels(1000, 10, 0) - 2) < 1e-9);
 });

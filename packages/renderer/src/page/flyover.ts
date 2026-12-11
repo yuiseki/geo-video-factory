@@ -1,6 +1,6 @@
 // Browser entry point: coordinates map setup and deterministic frame rendering.
 import * as maplibregl from 'maplibre-gl';
-import { cameraAt, locate, shotCameraKeys } from '../lib.js';
+import { cameraAt, farZPixels, locate, shotCameraKeys } from '../lib.js';
 import type { Shot, ShotSpec } from '../types.js';
 import { buildMapStyle } from './map-style.js';
 import { registerMapProtocols } from './map-protocols.js';
@@ -105,6 +105,22 @@ function jumpToShot(index: number, t: number): void {
     height: spec.height,
   });
   map.jumpTo({ ...cam, zoom: cam.zoom + (spec.zoomOffset ?? 0) });
+  if (spec.drawDistanceM) extendDrawDistance(spec.drawDistanceM);
+}
+
+interface DepthRangeTransform {
+  height: number;
+  zoom: number;
+  center: { lat: number };
+  overrideNearFarZ(nearZ: number, farZ: number): void;
+}
+
+/** Push the far plane out to `metres` (the tile cover follows the frustum); the near plane stays MapLibre's own. */
+function extendDrawDistance(metres: number): void {
+  // MapLibre 6 keeps the drawn transform on its internal camera (not in the public typings); overrideNearFarZ is the
+  // transform's own way to set the depth range
+  const tr = (map as unknown as { _camera: { transform: DepthRangeTransform } })._camera.transform;
+  tr.overrideNearFarZ(tr.height / 50, farZPixels(metres, tr.zoom, tr.center.lat));
 }
 
 /** Where a `circle` transition opens from, in shader coordinates, at the current camera. */
