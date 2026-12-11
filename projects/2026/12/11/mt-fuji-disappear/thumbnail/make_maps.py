@@ -1,14 +1,17 @@
 """Three map-type thumbnails (mapA side by side, mapB difference, mapC Fuji + map) from thumbnail/simple_map.py.
 
-    python thumbnail/make_maps.py && node thumbnail/shoot.mjs mapA mapB mapC
+    <pipeline venv python, with budoux> thumbnail/make_maps.py && node thumbnail/shoot.mjs mapA mapB mapC
 
 Inputs in out/thumbnail: map-A-without.png, map-A-with.png, map-B.png, map-C.png and their .json label positions,
 fuji-card.png (crop 470,250,810,400) and fuji-band.png (crop 0,230,800,420 scaled 1.6) of
 out/far-tele-ecef/frames/00000.jpg, the computed view toward Fuji.
 """
+import html
 import json
 import math
 from pathlib import Path
+
+import budoux
 
 P = Path(__file__).resolve().parent.parent
 OUT = P / 'out/thumbnail'
@@ -40,6 +43,29 @@ body { width: 1280px; height: 720px; overflow: hidden; position: relative; backg
 CREDIT = '地図: 地理院タイル (水部)、OpenStreetMap (鉄道)、建物: PLATEAU (国土交通省)、富士山と色の範囲は計算図'
 MAGENTA_A = 'rgba(230,0,126,0.55)'
 AMBER_A = 'rgba(255,170,0,0.6)'
+
+
+_PARSER = budoux.load_default_japanese_parser()
+
+
+def headline(lines: list[str], accent: str, color: str) -> str:
+    """Headline HTML: each line is split into BudouX phrases joined by <wbr>, shown with word-break: keep-all,
+    so a line that overflows wraps only between phrases. A forced break must fall on a phrase boundary of the
+    whole text. The accent word is coloured wherever it appears."""
+    whole = _PARSER.parse(''.join(lines))
+    bounds, n = set(), 0
+    for ph in whole:
+        n += len(ph)
+        bounds.add(n)
+    n = 0
+    for line in lines[:-1]:
+        n += len(line)
+        assert n in bounds, f'line break inside a phrase: {line!r} in {whole}'
+    out = []
+    for line in lines:
+        ph = [html.escape(x).replace(accent, f'<span style="color:{color}">{accent}</span>') for x in _PARSER.parse(line)]
+        out.append('<wbr>'.join(ph))
+    return '<span style="word-break:keep-all;overflow-wrap:anywhere">' + '<br>'.join(out) + '</span>'
 
 
 def labels(name: str, dx: float = 0, dy: float = 0, wards=(), stations=(), size=34, ssize=22, eye=True, tree=True) -> str:
@@ -82,7 +108,7 @@ A = CSS + NODOT + f"""
 <div class="abs" style="left:0;top:0;width:1280px;height:180px;background:#14203a"></div>
 <img class="abs" src="fuji-card.png" style="left:24px;top:20px;width:320px;height:141px;border-radius:8px">
 <div class="tag" style="left:30px;top:134px">計算図</div>
-<div class="h" style="left:380px;top:12px;font-size:78px;color:#fff">富士山、<span style="color:#ff5fae">東京の</span><br>どこで見える？</div>
+<div class="h" style="left:374px;top:10px;width:892px;font-size:80px;line-height:1.0;color:#fff">{headline(["富士山、", "東京のどこで見える？"], "富士山", "#ff5fae")}</div>
 <img class="abs" src="map-A-without.png" style="left:0;top:180px">
 <img class="abs" src="map-A-with.png" style="left:644px;top:180px">
 <div class="abs" style="left:636px;top:180px;width:8px;height:540px;background:#14203a"></div>
@@ -97,14 +123,14 @@ A = CSS + NODOT + f"""
 x, y, ux, uy = fuji_dir('B')
 B = CSS + NODOT + f"""
 <img class="abs" src="map-B.png" style="left:0;top:0">
+<div class="abs" style="left:0;top:0;width:860px;height:250px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.75) 70%,rgba(255,255,255,0))"></div>
 {labels('B', 0, 0, ['足立区', '荒川区', '台東区', '墨田区', '北区', '文京区', '豊島区', '葛飾区'], ['日暮里', '北千住', '池袋'], 34, 22)}
 <svg class="abs" style="left:0;top:0" width="1280" height="720"><line x1="{x}" y1="{y}" x2="{x + ux * 1400}" y2="{y + uy * 1400}"
  stroke="#14203a" stroke-width="5" stroke-dasharray="14 10"/></svg>
 <div class="abs" style="left:14px;top:500px;width:262px;padding:8px;background:#14203a;border-radius:10px">
   <img src="fuji-card.png" style="display:block;width:246px;height:108px;border-radius:6px">
   <div style="color:#fff;font-weight:900;font-size:22px;margin-top:4px">↙ 富士山は 100km 先</div></div>
-<div class="abs" style="left:0;top:0;width:640px;height:250px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.75) 70%,rgba(255,255,255,0))"></div>
-<div class="h" style="left:24px;top:18px;font-size:76px">富士山、<span style="color:#e6007e">東京の</span><br>どこで見える？</div>
+<div class="h" style="left:24px;top:18px;width:860px;font-size:76px">{headline(["富士山、", "東京のどこで見える？"], "富士山", "#e6007e")}</div>
 <div class="leg" style="left:900px;top:20px"><span class="sw" style="background:{MAGENTA_A};border:3px solid #8f0050"></span>今も見える</div>
 <div class="leg" style="left:900px;top:78px"><span class="sw" style="background:{AMBER_A};border:3px solid #9e6900"></span>建物がなければ見える</div>
 <div class="credit" style="left:12px;top:694px">{CREDIT}</div>
