@@ -1,6 +1,6 @@
 """What an eye at the top of Fujimizaka sees toward Mt Fuji: terrain and buildings on one grid of azimuth and elevation.
 
-    python analysis/sightline.py --eye=139.767368,35.729886 [--eye-height=1.6] [--k=0.13] [--out=work/sightline]
+    python analysis/sightline.py --eye=139.767368,35.729886 [--eye-height=1.5] [--k=0.13] [--out=work/sightline]
 
 Terrain: GSI dem_png along each azimuth out to 110 km, lowered by the earth's curvature d^2/2R and raised by
 refraction k d^2/2R. Buildings: every PLATEAU++ building (PLATEAU and filled-in) from the project's
@@ -64,7 +64,7 @@ def enu_matrix(lon: float, lat: float) -> np.ndarray:
 def main() -> None:
     o = opts()
     lon0, lat0 = (float(v) for v in o.get('eye', '139.767368,35.729886').split(','))
-    eye_h = float(o.get('eye-height', '1.6'))
+    eye_h = float(o.get('eye-height', '1.5'))   # a person about 160 cm tall
     k = float(o.get('k', '0.13'))
     out = (PROJECT / o.get('out', 'work/sightline')).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -133,6 +133,9 @@ def main() -> None:
           f'within 300 m, IQR {np.percentile(bases, 25):.2f}..{np.percentile(bases, 75):.2f})')
     origin = np.asarray(_ecef(lon0, lat0, ground + geoid + eye_h))
 
+    sk = sky[f'k{k:g}']
+    fuji_mask = (np.meshgrid(azs, els)[1] <= sk['fuji'][None, :]) & (np.meshgrid(azs, els)[1] > sk['near'][None, :])
+    cover: dict[int, np.ndarray] = {}               # building -> flat indices of the Fuji cells it covers
     ids = np.full((len(els), len(azs)), -1, dtype=np.int32)
     depth = np.full((len(els), len(azs)), np.inf)
     AZ, EL = np.meshgrid(azs, els)
@@ -158,6 +161,9 @@ def main() -> None:
         sub = (slice(rows[0], rows[-1] + 1), slice(cols[0], cols[-1] + 1))
         inside = contains_xy(hull, AZ[sub], EL[sub])
         d = float(hd.min())
+        rr, cc = np.nonzero(inside & fuji_mask[sub])
+        if len(rr):
+            cover[n] = (rr + rows[0]) * len(azs) + (cc + cols[0])
         closer = inside & (d < depth[sub])
         depth[sub][closer] = d
         ids[sub][closer] = n
@@ -170,14 +176,30 @@ def main() -> None:
     np.save(out / 'depth.npy', depth)
 
     # --- which buildings cover the part of Fuji that terrain alone leaves visible ------------------------------
-    s = sky[f'k{k:g}']
-    fuji_mask = (EL <= s['fuji'][None, :]) & (EL > s['near'][None, :])
     covered = fuji_mask & (ids >= 0)
     by = {}
     for n in ids[covered]:
         by[int(n)] = by.get(int(n), 0) + 1
     stat_of = {st['n']: st for st in stats}
     occluders = sorted(({**stat_of[n], 'fuji_cells': c} for n, c in by.items()), key=lambda r: r['distance_m'])
+    # --- greedy: remove the building that frees the most Fuji, counting a cell as freed in shares of its covers --
+    count = np.zeros(len(els) * len(azs), dtype=np.int32)
+    for cells in cover.values():
+        count[cells] += 1
+    fuji_flat = fuji_mask.ravel()
+    order = []
+    alive = dict(cover)
+    total = int(fuji_flat.sum())
+    while alive and len(order) < int(o.get('greedy', '30')):
+        def gain(cells: np.ndarray) -> float:
+            c = count[cells]
+            return float((1.0 / c[c > 0]).sum() + 10 * (c == 1).sum())
+        best = max(alive, key=lambda m: gain(alive[m]))
+        count[alive.pop(best)] -= 1
+        visible = int((fuji_flat & (count == 0)).sum())
+        order.append({**stat_of[best], 'fuji_visible_after': visible, 'fuji_visible_share': round(visible / total, 4)})
+        if visible == total:
+            break
     summary = {
         'removed': sorted(removed), 'eye': [lon0, lat0], 'eye_height_m': eye_h, 'ground_m': round(ground, 2), 'geoid_m': round(geoid, 2), 'k': k,
         'fuji_azimuth_deg': round(fuji_az, 3), 'fuji_distance_km': round(fuji_d / 1000, 2),
@@ -185,12 +207,14 @@ def main() -> None:
         'fuji_top_deg': {m: round(float(v['fuji'].max()), 3) for m, v in sky.items()},
         'fuji_cells_terrain_only': int(fuji_mask.sum()), 'fuji_cells_left_with_buildings': int((fuji_mask & (ids < 0)).sum()),
         'occluders_nearest_first': occluders,
+        'all_buildings_covering_fuji': len(cover),
+        'greedy_removal': order,
     }
     (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     np.savez(out / 'terrain.npz', azs=azs, els=els, **{f'{m}_{key}': arr for m, v in sky.items() for key, arr in v.items()})
-    print(json.dumps({k2: v for k2, v in summary.items() if k2 != 'occluders_nearest_first'}, ensure_ascii=False))
-    for r in occluders[:12]:
-        print(r)
+    print(json.dumps({k2: v for k2, v in summary.items() if k2 not in ('occluders_nearest_first', 'greedy_removal')}, ensure_ascii=False))
+    for i, r in enumerate(order, 1):
+        print(i, r['id'][:13], r['kind'], f"{r['distance_m']:.0f} m", f"h {r['height_m']} m", '->', r['fuji_visible_share'])
 
 
 if __name__ == '__main__':

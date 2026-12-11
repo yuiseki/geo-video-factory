@@ -1,7 +1,7 @@
 // Browser entry point: coordinates map setup and deterministic frame rendering.
 import * as maplibregl from 'maplibre-gl';
 import { cameraAt, locate, shotCameraKeys } from '../lib.js';
-import { farZPixels } from '../earth.js';
+import { farZPixels, floorTileZoom } from '../earth.js';
 import type { Shot, ShotSpec } from '../types.js';
 import { buildMapStyle } from './map-style.js';
 import { registerMapProtocols } from './map-protocols.js';
@@ -53,7 +53,7 @@ async function init(s: ShotSpec): Promise<'idle' | 'timeout'> {
     stage.style.background = 'transparent';
     mapEl.style.visibility = 'hidden';
   }
-  registerMapProtocols(undefined, { curvature: spec.earthCurvature });
+  registerMapProtocols(undefined, { curvature: spec.earthCurvature, synthetic: spec.syntheticPeaks, eyeCentred: spec.eyeCentred });
   const style = buildMapStyle(spec);
   document.getElementById('credit')!.textContent = [...style.credits, ...(spec.credits ?? [])].join('\n');
   const { credits: _credits, ...mapStyle } = style;
@@ -88,6 +88,25 @@ async function init(s: ShotSpec): Promise<'idle' | 'timeout'> {
   }
   configureOverlayRenderer({ map, spec, overlayEl, tintEl });
   await Promise.all([new Promise<void>((resolve) => map.once('load', resolve)), preloadChoroplethLabels(spec)]);
+  if (spec.demTileZoomFloor !== undefined) {
+    // every source: the terrain mesh is built per drawn tile (the photo's), the DEM only textures it
+    const floor = spec.demTileZoomFloor;
+    const real = map as unknown as maplibregl.Map;
+    for (const id of Object.keys(real.getStyle().sources)) {
+      const source = real.getSource(id) as unknown as { calculateTileZoom?: unknown } | undefined;
+      if (!source) continue;
+      source.calculateTileZoom = (z: number, toTile2d: number, toTileZ: number, toCenter3d: number) =>
+        floorTileZoom(z, toCenter3d, Math.hypot(toTile2d, toTileZ), floor);
+    }
+  }
+  if (spec.terrainMeshSize) {
+    // MapLibre's terrain mesh resolution is internal; set it before the first terrain tile is drawn
+    const terrain = (map as unknown as { terrain?: { meshSize: number; _meshCache: Record<string, unknown> } }).terrain;
+    if (terrain) {
+      terrain.meshSize = Math.min(250, spec.terrainMeshSize);
+      terrain._meshCache = {};
+    }
+  }
   if (spec.plateauBuildings) {
     buildings = await addPlateauBuildings(map as unknown as maplibregl.Map, spec.plateauBuildings);
   }

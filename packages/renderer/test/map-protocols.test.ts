@@ -2,7 +2,7 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { registerImageOverlay, registerMapProtocols } from '../src/page/map-protocols.js';
 import { gsiToTerrarium, terrariumRGB } from '../src/lib.js';
-import { demCurvatureDrops } from '../src/earth.js';
+import { demCurvatureDrops, eyeCentredSource, syntheticHeight, tilePixelCentres } from '../src/earth.js';
 
 type Handler = (params: { url: string }, abort: AbortController) => Promise<{ data: ArrayBuffer }>;
 const handlers = new Map<string, Handler>();
@@ -68,8 +68,8 @@ afterEach(() => { for (const [k, v] of Object.entries(saved)) g[k] = v; });
 
 const run = (name: string, url: string) => handlers.get(name)!({ url }, new AbortController());
 
-test('registers the three custom protocols', () => {
-  assert.deepEqual([...handlers.keys()].sort(), ['gsidem', 'gsiclear', 'imgtile'].sort());
+test('registers the four custom protocols', () => {
+  assert.deepEqual([...handlers.keys()].sort(), ['gsidem', 'gsiclear', 'imgtile', 'synthdem'].sort());
 });
 
 test('gsidem: fetches over https and re-encodes elevations as terrarium', async () => {
@@ -159,4 +159,34 @@ test('gsidem with a curvature origin lowers each pixel by the drop seen from the
   const missing = read(await run('gsidem', 'gsidem://cyberjapandata.gsi.go.jp/xyz/dem_png/11/1813/807.png'));
   const missingDrop = demCurvatureDrops(11, 1813, 807, 256, origin, 0.13)[0]!;
   assert.ok(Math.abs(missing[0]! * 256 + missing[1]! + missing[2]! / 256 - 32768 + missingDrop) < 0.01);
+});
+
+test('synthdem: draws the synthetic peaks into a terrarium tile without fetching anything', async () => {
+  handlers.clear();
+  const peak = { at: [0.0001, -0.0001] as [number, number], height: 1000, radiusM: 100000, shape: 'mesa' as const };
+  registerMapProtocols(((name: string, h: Handler) => { handlers.set(name, h); }) as never, { synthetic: [peak] });
+  const out = read(await run('synthdem', 'synthdem://1/1/1.png'));
+  assert.equal(fetches.length, 0);
+  // the top-left pixel of z1/1/1 sits just south-east of (0, 0), on the mesa
+  const h = out[0]! * 256 + out[1]! + out[2]! / 256 - 32768;
+  assert.ok(Math.abs(h - 1000) < 0.01, `height ${h}`);
+  const far = out[(255 * 256 + 255) * 4]! * 256 + out[(255 * 256 + 255) * 4 + 1]! - 32768;
+  assert.ok(Math.abs(far) < 0.01);
+});
+
+test('synthdem with eyeCentred: each pixel takes the height of its eye-centred source point', async () => {
+  handlers.clear();
+  const eye: [number, number] = [139.767368, 35.729886];
+  // z11 tile under the eye-centred source of a point 100 km south-west: heights vary across the tile
+  const cone = { at: [138.727363, 35.360626] as [number, number], height: 3000, radiusM: 20000 };
+  registerMapProtocols(((name: string, h: Handler) => { handlers.set(name, h); }) as never, { synthetic: [cone], eyeCentred: { origin: eye } });
+  const [z, x, y] = [11, 1813, 808];
+  const out = read(await run('synthdem', `synthdem://${z}/${x}/${y}.png`));
+  const centres = tilePixelCentres(z, x, y, 256);
+  for (const i of [0, 128 * 256 + 128, 255 * 256 + 255]) {
+    const [lng, lat] = centres[i]!;
+    const want = syntheticHeight(...eyeCentredSource(lng, lat, eye).at, [cone]);
+    const got = out[i * 4]! * 256 + out[i * 4 + 1]! + out[i * 4 + 2]! / 256 - 32768;
+    assert.ok(Math.abs(got - want) < 0.01, `pixel ${i}: ${got} vs ${want}`);
+  }
 });

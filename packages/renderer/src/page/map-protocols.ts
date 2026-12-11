@@ -1,6 +1,6 @@
 import * as maplibregl from 'maplibre-gl';
 import { gsiToTerrarium, terrariumRGB } from '../lib.js';
-import { demCurvatureDrops } from '../earth.js';
+import { curvatureDropM, demCurvatureDrops, eyeCentredSource, syntheticHeight, tilePixelCentres, type SyntheticPeak } from '../earth.js';
 import { clearNoDataPixels, imageTileRect, parseImgTileUrl } from './tile-math.js';
 
 type AddProtocol = typeof maplibregl.addProtocol;
@@ -8,6 +8,42 @@ type AddProtocol = typeof maplibregl.addProtocol;
 /** Lower the terrain by the earth's curvature as an eye at `origin` sees it (refraction coefficient k). */
 export interface MapProtocolOptions {
   curvature?: { origin: [number, number]; k?: number };
+  /** Peaks drawn by the synthdem:// tiles (DEM name 'synthetic'), for checking the renderer against geometry. */
+  synthetic?: SyntheticPeak[];
+  /** Resample the terrain around an eye so that bearings and distances from it are great-circle ones (src/earth.ts
+   * eyeCentredSource); the curvature drop then follows the same distance. */
+  eyeCentred?: { origin: [number, number] };
+}
+
+function registerSyntheticDem(add: AddProtocol, options: MapProtocolOptions): void {
+  add('synthdem', async (params) => {
+    const m = /(\d+)\/(\d+)\/(\d+)\.png$/.exec(params.url);
+    if (!m) throw new Error(`synthdem: no z/x/y in ${params.url}`);
+    const [z, x, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    const drops = curvatureDrops(`/${z}/${x}/${y}.png`, options);
+    const canvas = new OffscreenCanvas(256, 256);
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+    const out = ctx.createImageData(256, 256);
+    const eye = options.eyeCentred?.origin;
+    const k = options.curvature?.k ?? 0.13;
+    tilePixelCentres(z, x, y, 256).forEach(([lng, lat], i) => {
+      let h: number;
+      if (eye) {
+        const src = eyeCentredSource(lng, lat, eye);
+        h = syntheticHeight(src.at[0], src.at[1], options.synthetic ?? []) - (options.curvature ? curvatureDropM(src.distanceM, k) : 0);
+      } else {
+        h = syntheticHeight(lng, lat, options.synthetic ?? []) - (drops ? drops[i]! : 0);
+      }
+      const [r, g, b] = terrariumRGB(h);
+      out.data[i * 4] = r;
+      out.data[i * 4 + 1] = g;
+      out.data[i * 4 + 2] = b;
+      out.data[i * 4 + 3] = 255;
+    });
+    ctx.putImageData(out, 0, 0);
+    const blob = await canvas.convertToBlob({ type: 'image/png' });
+    return { data: await blob.arrayBuffer() };
+  });
 }
 
 function curvatureDrops(url: string, options: MapProtocolOptions): number[] | null {
@@ -102,6 +138,7 @@ function registerImageTiles(add: AddProtocol): void {
 /** `add` is injectable so the handlers can be exercised without a browser. */
 export function registerMapProtocols(add: AddProtocol = maplibregl.addProtocol, options: MapProtocolOptions = {}): void {
   registerGsiDem(add, options);
+  registerSyntheticDem(add, options);
   registerClearBlack(add);
   registerImageTiles(add);
 }

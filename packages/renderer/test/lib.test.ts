@@ -1,5 +1,5 @@
 import { test } from 'node:test';
-import { curvatureDropM, demCurvatureDrops, farZPixels } from '../src/earth.js';
+import { curvatureDropM, demCurvatureDrops, eyeCentredSource, farZPixels, floorTileZoom, gcBearingDeg, greatCircleM, rhumbBearingDeg, syntheticHeight } from '../src/earth.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -271,4 +271,40 @@ test('shotCameraKeys: an eye shot starts the map over the eye (the page then pla
   assert.deepEqual(keys[0]!.center, [139.76, 35.72]);
   assert.equal(keys[0]!.bearing, 247);
   assert.ok((keys[0]!.pitch ?? 0) <= 85);
+});
+
+test('syntheticHeight: a cone falls linearly from its summit, a mesa is flat to its rim, the ground is 0 m', () => {
+  const cone = { at: [139, 35] as [number, number], height: 3000, radiusM: 3000, shape: 'cone' as const };
+  const mesa = { at: [140, 35] as [number, number], height: 2000, radiusM: 2000, shape: 'mesa' as const };
+  assert.ok(Math.abs(syntheticHeight(139, 35, [cone, mesa]) - 3000) < 1e-6);
+  // 1500 m east of the cone's summit: half its height
+  const east = 1500 / (111194.93 * Math.cos((35 * Math.PI) / 180));
+  assert.ok(Math.abs(syntheticHeight(139 + east, 35, [cone]) - 1500) < 2);
+  assert.equal(syntheticHeight(140 + east, 35, [mesa]), 2000);
+  assert.equal(syntheticHeight(141, 35, [cone, mesa]), 0);
+});
+
+test('floorTileZoom: far tiles are not coarser than the floor, near ones keep the distance rule', () => {
+  // the camera's requested zoom 18, the centre 100 m away
+  assert.equal(floorTileZoom(18, 100, 100, 11), 18);
+  assert.ok(Math.abs(floorTileZoom(18, 100, 1600, 11) - 14) < 1e-9);
+  assert.equal(floorTileZoom(18, 100, 100000, 11), 11);
+});
+
+test('eyeCentredSource: a straight mercator line from the eye leads to the great-circle point of the same bearing and distance', () => {
+  const eye: [number, number] = [139.767368, 35.729886];
+  const fuji: [number, number] = [138.727363, 35.360626];
+  const near = eyeCentredSource(139.777, 35.733, eye);
+  // within a kilometre the warp moves a point by centimetres
+  assert.ok(greatCircleM(near.at[0], near.at[1], 139.777, 35.733) < 0.5);
+  for (const p of [fuji, [139.767368, 36.65] as [number, number], [140.87, 35.72] as [number, number]]) {
+    const { at, distanceM, bearingDeg } = eyeCentredSource(p[0], p[1], eye);
+    assert.ok(Math.abs(greatCircleM(eye[0], eye[1], at[0], at[1]) - distanceM) < 1, 'distance');
+    assert.ok(Math.abs(gcBearingDeg(eye[0], eye[1], at[0], at[1]) - bearingDeg) < 1e-6, 'bearing');
+    // the planar bearing on the mercator plane is the rhumb bearing
+    assert.ok(Math.abs(bearingDeg - rhumbBearingDeg(eye[0], eye[1], p[0], p[1])) < 1e-6, 'rhumb');
+  }
+  // Fuji: the rhumb bearing is 246.42°, the great-circle one 246.73°
+  assert.ok(Math.abs(gcBearingDeg(eye[0], eye[1], fuji[0], fuji[1]) - 246.726) < 0.01);
+  assert.ok(Math.abs(rhumbBearingDeg(eye[0], eye[1], fuji[0], fuji[1]) - 246.423) < 0.01);
 });

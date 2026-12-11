@@ -487,6 +487,8 @@ export interface PlateauBuildingsConfig {
   night?: [number, number][];
   /** Building opacity (0..1) or [seconds, 0..1] keyframes. Defaults to 1 (opaque). */
   opacity?: number | [number, number][];
+  /** Single buildings by id made see-through, tinted or hidden over time (page/building-focus.ts). */
+  focus?: { ids: string[]; opacity?: number | [number, number][]; color?: string }[];
 }
 
 export interface ShotSpec {
@@ -503,6 +505,17 @@ export interface ShotSpec {
   earthCurvature?: { origin: [number, number]; k?: number };
   /** Largest camera pitch in degrees (MapLibre allows up to 180); 85 by default. */
   maxPitch?: number;
+  /** Tiles of every source no coarser than this zoom however far (src/earth.ts floorTileZoom). The terrain mesh's own
+   * tiles ignore it (MapLibre 6 picks them with its default rule, z8 at 100 km from an eye 10 m up): it sharpens the
+   * DEM and photo textures, not the mesh. */
+  demTileZoomFloor?: number;
+  /** Resample the terrain around this eye so that great-circle bearings and distances from it are drawn true
+   * (MapLibre's straight lines are rhumb lines; src/earth.ts eyeCentredSource). Synthetic and gsidem terrain. */
+  eyeCentred?: { origin: [number, number] };
+  /** Vertices per side of MapLibre's terrain tile mesh (an internal value, 128 by default; at most 250). */
+  terrainMeshSize?: number;
+  /** Made-up peaks drawn by `dem: 'synthetic'`, to check what the renderer draws against geometry. */
+  syntheticPeaks?: { at: [number, number]; height: number; radiusM: number; shape?: 'cone' | 'mesa' }[];
   projection?: 'mercator' | 'globe' | 'vertical-perspective' | { type: string };
   base?: string;
   dem?: 'gsi' | 'mapterhorn' | string;

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { isBakedGltf, prepareBakedScene } from './baked-tiles.js';
+import { focusBuildings, updateFocus, type FocusGroup } from './building-focus.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { MercatorCoordinate, type Map as MapLibre, type CustomLayerInterface, type CustomRenderMethodInput } from 'maplibre-gl';
@@ -149,6 +150,7 @@ interface BuildingGroup {
   city: CityUniforms;
   config: PlateauBuildingsConfig;
   currentOpacity: number;
+  focus: FocusGroup[];
   totalTiles: number;
   loadedTiles: () => number;
 }
@@ -211,6 +213,7 @@ async function loadGroup(config: PlateauBuildingsConfig): Promise<BuildingGroup>
   await populatePlateauStreetScene(scene, config, center, facadeUniforms);
   let cursor = 0;
   let loadedTiles = 0;
+  const focus: FocusGroup[] = [];
   const loadWorker = async () => {
     while (cursor < manifest.tiles.length) {
       const tile = manifest.tiles[cursor++]!;
@@ -249,6 +252,7 @@ async function loadGroup(config: PlateauBuildingsConfig): Promise<BuildingGroup>
       } else {
         tuneMaterials(gltf.scene);
       }
+      if (config.focus && tile.ids?.length) focus.push(...focusBuildings(gltf.scene, tile.ids, config.focus));
       scene.add(gltf.scene);
       loadedTiles++;
     }
@@ -258,7 +262,7 @@ async function loadGroup(config: PlateauBuildingsConfig): Promise<BuildingGroup>
   } finally {
     draco.dispose();
   }
-  return { scene, localToMercator, lights, city, config, currentOpacity: 1, totalTiles: manifest.tiles.length, loadedTiles: () => loadedTiles };
+  return { scene, localToMercator, lights, city, config, currentOpacity: 1, focus, totalTiles: manifest.tiles.length, loadedTiles: () => loadedTiles };
 }
 
 export async function addPlateauBuildings(
@@ -313,6 +317,7 @@ export async function addPlateauBuildings(
         group.currentOpacity = buildingOpacity(group.config.opacity, sec);
         applyBuildingOpacity(group.scene, group.currentOpacity);
       }
+      updateFocus(group.focus, sec);
     }
     if (nightKeys) {
       const night = keyframeValue(nightKeys, sec);

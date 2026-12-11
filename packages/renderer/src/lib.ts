@@ -40,6 +40,13 @@ export const DEMS: Record<string, DemConfig> = {
     tileSize: 256,
     credit: '標高：国土地理院(地理院タイル「標高タイル」)を加工',
   },
+  // 合成の山 (spec.syntheticPeaks)。描画と幾何の突き合わせ用
+  synthetic: {
+    tiles: ['synthdem://{z}/{x}/{y}.png'],
+    maxzoom: 14,
+    tileSize: 256,
+    credit: '標高：合成 (検証用)',
+  },
   // Mapterhorn (Copernicus GLO-30 等)。全球対応、tileSize 512、Terrarium 形式
   mapterhorn: {
     tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'],
