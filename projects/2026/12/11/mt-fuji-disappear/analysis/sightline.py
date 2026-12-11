@@ -22,6 +22,7 @@ REPO = PROJECT.parents[4]
 sys.path.insert(0, str(REPO / 'packages' / 'pipeline'))
 
 import numpy as np  # noqa: E402
+from pyproj import Geod  # noqa: E402
 from shapely import contains_xy  # noqa: E402
 from shapely.geometry import MultiPoint  # noqa: E402
 
@@ -38,18 +39,18 @@ def opts() -> dict[str, str]:
 
 
 def bearing_distance(lon1: float, lat1: float, lon2: float, lat2: float) -> tuple[float, float]:
-    p1, p2, dl = math.radians(lat1), math.radians(lat2), math.radians(lon2 - lon1)
-    y = math.sin(dl) * math.cos(p2)
-    x = math.cos(p1) * math.sin(p2) - math.sin(p1) * math.cos(p2) * math.cos(dl)
-    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return (math.degrees(math.atan2(y, x)) + 360) % 360, 2 * R * math.asin(math.sqrt(a))
+    az, _, d = GEOD.inv(lon1, lat1, lon2, lat2)
+    return az % 360, d
+
+
+GEOD = Geod(ellps='WGS84')
 
 
 def destination(lon: float, lat: float, az: float, d: float) -> tuple[float, float]:
-    p1, l1, t, dr = math.radians(lat), math.radians(lon), math.radians(az), d / R
-    p2 = math.asin(math.sin(p1) * math.cos(dr) + math.cos(p1) * math.sin(dr) * math.cos(t))
-    l2 = l1 + math.atan2(math.sin(t) * math.sin(dr) * math.cos(p1), math.cos(dr) - math.sin(p1) * math.sin(p2))
-    return math.degrees(l2), math.degrees(p2)
+    """Geodesic on WGS84: buildings come in ECEF, so the terrain must use the same ellipsoid (a sphere with
+    geodetic latitudes turns the azimuth by 0.095 deg toward Fuji)."""
+    lo, la, _ = GEOD.fwd(lon, lat, az, d)
+    return float(lo), float(la)
 
 
 def enu_matrix(lon: float, lat: float) -> np.ndarray:
@@ -210,6 +211,12 @@ def main() -> None:
         'all_buildings_covering_fuji': len(cover),
         'greedy_removal': order,
     }
+    # every building's Fuji cells, for an exact minimum (analysis/min_cover.py)
+    keys = sorted(cover)
+    np.savez(out / 'cover.npz', fuji=np.flatnonzero(fuji_flat), ids=np.array([stat_of[n]['id'] for n in keys]),
+             dist=np.array([stat_of[n]['distance_m'] for n in keys]),
+             cells=np.concatenate([cover[n] for n in keys]) if keys else np.zeros(0, int),
+             starts=np.cumsum([0] + [len(cover[n]) for n in keys]))
     (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     np.savez(out / 'terrain.npz', azs=azs, els=els, **{f'{m}_{key}': arr for m, v in sky.items() for key, arr in v.items()})
     print(json.dumps({k2: v for k2, v in summary.items() if k2 not in ('occluders_nearest_first', 'greedy_removal')}, ensure_ascii=False))
