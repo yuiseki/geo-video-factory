@@ -1,0 +1,36 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 1,
+  "base": "seamlessphoto",
+  "world": false,
+  "dem": "gsi",
+  "hillshade": false,
+  "fov": 10.0,
+  "sky": {
+    "sky-color": "#6f9fd6",
+    "horizon-color": "#dfe9f3",
+    "fog-color": "#dfe9f3",
+    "sky-horizon-blend": 0.5,
+    "horizon-fog-blend": 0.1,
+    "fog-ground-blend": 1
+  },
+  "credits": [
+    "建物: 国土交通省 PLATEAU (東京都 2025)、OpenStreetMap、地理院タイル",
+    "地形: 地理院タイル (標高)"
+  ],
+  "shots": [
+    {
+      "duration": 1,
+      "from": {
+        "center": [
+          139.7671821,
+          35.7298209
+        ],
+        "zoom": 23.764,
+        "pitch": 85,
+        "bearing": 246.73
+      }
+    }
+  ]
+}
