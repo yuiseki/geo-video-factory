@@ -1,7 +1,10 @@
 """Where on the ground in north-east Tokyo the summit of Mt Fuji is in sight, for the map-type thumbnail (a trial).
 
     python analysis/viewshed_map.py [--res=4] [--out=work/viewshed] [--no-buildings] [--manifests=<list>] [--dsm=w,s,e,n]
-        [--map=w,s,e,n]
+        [--map=w,s,e,n] [--extra=<geojson>]
+
+--extra: a GeoJSON (lon/lat, path from the project dir) of extra obstacles, each polygon a prism with the property
+'height' (metres above the highest ground under it), e.g. a building that is in no data set (work/kunitachi-condo-31.geojson from analysis/kunitachi-box.py).
 
 --map: the area whose centre sets the one direction toward Fuji (default MAP below). Give the slope's own area when
 the grid is far from north-east Tokyo, or the direction is off by up to about 10 deg.
@@ -121,6 +124,30 @@ def hulls(item) -> list[tuple[np.ndarray, float]]:
     return out
 
 
+def add_extra(path: Path, dsm: np.ndarray, building: np.ndarray, ground: np.ndarray, to_px) -> tuple:
+    """Burn the polygons of a GeoJSON (lon/lat) into the DSM as extra obstacles: each one a flat-topped prism
+    'height' metres (feature property) above the highest ground under it. Its cells become building cells (not
+    observers). Kept with --no-buildings too, for terrain plus these obstacles alone."""
+    from PIL import Image, ImageDraw
+    feats = json.loads(path.read_text())['features']
+    dsm, building = dsm.copy(), building.copy()
+    for f in feats:
+        g = f['geometry']
+        rings = [g['coordinates'][0]] if g['type'] == 'Polygon' else [p[0] for p in g['coordinates']]
+        for ring in rings:
+            xs, ys = TO_PLANE.transform([c[0] for c in ring], [c[1] for c in ring])
+            m = Image.new('L', (dsm.shape[1], dsm.shape[0]), 0)
+            ImageDraw.Draw(m).polygon(to_px(list(zip(xs, ys))), fill=1)
+            mask = np.asarray(m).astype(bool)
+            if not mask.any():
+                continue
+            top = float(ground[mask].max()) + float(f['properties']['height'])
+            dsm[mask] = np.maximum(dsm[mask], top)
+            building |= mask
+            print(f"extra obstacle {f['properties'].get('name', '')}: {mask.sum()} cells, top {top:.1f} m")
+    return dsm, building
+
+
 def main() -> None:
     o = opts()
     res = float(o.get('res', '4'))
@@ -210,6 +237,8 @@ def main() -> None:
     if 'no-buildings' in o:
         building = np.zeros_like(building)
     dsm = np.where(building, np.maximum(top, ground), ground).astype(np.float32)
+    if o.get('extra'):
+        dsm, building = add_extra(PROJECT / o['extra'], dsm, building, ground, to_px)
 
     # direction and summit angle
     cx, cy = (MAP[0] + MAP[2]) / 2, (MAP[1] + MAP[3]) / 2

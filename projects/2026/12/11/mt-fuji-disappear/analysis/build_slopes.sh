@@ -4,13 +4,15 @@
 # ones are tried once more at the end. The box dirs it prints go to work/slope-manifests.txt.
 # Env: PY (python with the pipeline deps), OVERPASS_URL (self-hosted), GEO_VIDEO_CACHE (optional),
 # LIMIT (the host's resource-limit wrapper, e.g. a systemd-run scope; may be empty),
-# BOXES (optional: another box list, one W,S,E,N per line).
+# BOXES (optional: another box list, one W,S,E,N per line), MANIFESTS (optional: where the box dirs go instead of
+# work/slope-manifests.txt).
 set -e
 P=$(cd "$(dirname "$0")/.." && pwd)
 BOXES=${BOXES:-$P/analysis/slope-boxes.txt}
+MANIFESTS=${MANIFESTS:-$P/work/slope-manifests.txt}
 cd "$P/../../../../../packages/pipeline"
 PY=${PY:-python3}
-mkdir -p "$P/work"; : > "$P/work/slope-manifests.txt"
+mkdir -p "$P/work"; : > "$MANIFESTS"
 build() {
   local b=$1 t0 out dir
   t0=$(date +%s)
@@ -19,7 +21,7 @@ build() {
   echo "$out"
   dir=$(echo "$out" | grep -o '/.*boxes/[0-9a-f]*' | tail -1 || true)
   if [ -n "$dir" ] && [ -f "$dir/manifest.json" ]; then
-    echo "$dir" >> "$P/work/slope-manifests.txt"
+    echo "$dir" >> "$MANIFESTS"
     echo "== ok $b $(( $(date +%s) - t0 ))s"
   else
     echo "== FAILED $b $(( $(date +%s) - t0 ))s"
