@@ -1,4 +1,4 @@
-// Thumbnails S2, S3, S7, S8 and S8L of thumbs.md, from the backgrounds the renderer drew (shots/thumb-bg-*.json, --layer map):
+// Thumbnails S2 (and S2 at 2x and 3x), S3, S7, S8 and S8L of thumbs.md, from the backgrounds the renderer drew (shots/thumb-bg-*.json, --layer map):
 //
 //   node projects/_ideas/shibuya-complex-valley/trial/thumbs.mjs
 //
@@ -65,6 +65,22 @@ const pages = {
   s8l: `
 <img class="bg" src="${bg('dense-lines')}">
 <div class="scrim-top" style="height:260px"></div>
+<div class="headline" style="left:48px;top:26px;font-size:112px">複雑すぎる谷、<span class="accent">渋谷</span></div>
+`,
+  // S2 at 2x: buildings standing on the raised ground on the left, the same valley without them on the right
+  s2x2: `
+<div class="half" style="left:0"><img class="bg" src="${bg('buildings-x2')}" style="left:-320px"></div>
+<div class="half" style="left:640px"><img class="bg" src="${bg('valley-x2')}" style="left:-320px"></div>
+<div style="position:absolute;left:636px;top:0;width:8px;height:720px;background:#fff"></div>
+<div class="scrim-top" style="height:240px"></div>
+<div class="headline" style="left:48px;top:26px;font-size:112px">複雑すぎる谷、<span class="accent">渋谷</span></div>
+`,
+  // S2 at 3x: buildings standing on the raised ground on the left, the same valley without them on the right
+  s2x3: `
+<div class="half" style="left:0"><img class="bg" src="${bg('buildings-x3')}" style="left:-320px"></div>
+<div class="half" style="left:640px"><img class="bg" src="${bg('valley-x3')}" style="left:-320px"></div>
+<div style="position:absolute;left:636px;top:0;width:8px;height:720px;background:#fff"></div>
+<div class="scrim-top" style="height:240px"></div>
 <div class="headline" style="left:48px;top:26px;font-size:112px">複雑すぎる谷、<span class="accent">渋谷</span></div>
 `,
 };

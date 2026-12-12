@@ -1,0 +1,42 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "base": "seamlessphoto",
+  "world": false,
+  "dem": "gsi5a",
+  "exaggeration": 3,
+  "hillshade": 0.6,
+  "creditBar": false,
+  "credits": [],
+  "plateauBuildings": {
+    "manifest": "out/plateau/manifest.json",
+    "heightOffset": -39,
+    "workers": 3,
+    "opacity": 1
+  },
+  "shots": [
+    {
+      "duration": 1,
+      "from": {
+        "center": [
+          139.7016,
+          35.6585
+        ],
+        "zoom": 15.85,
+        "pitch": 70,
+        "bearing": 15
+      },
+      "to": {
+        "center": [
+          139.7016,
+          35.6585
+        ],
+        "zoom": 15.85,
+        "pitch": 70,
+        "bearing": 15
+      },
+      "overlays": []
+    }
+  ]
+}
