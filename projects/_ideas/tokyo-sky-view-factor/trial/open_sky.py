@@ -288,6 +288,11 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
                           **exits[r - 1], kind=str(kind[i]),
                           winter_sun_h_pointcloud=round(float(fsun[i]), 2), svf_pointcloud=round(float(fine[i]), 3)))
     plateau_upper(origin, picks, out, reach)
+    # the picks' skylines (FINE_M, 360 bins, degrees; bin k centred at k + 0.5 degrees clockwise from north) and
+    # the winter sun's path, for fisheyes and panoramas drawn from what was computed
+    at = {int(i): k for k, i in enumerate(top)}
+    np.savez_compressed(out / "skylines.npz", skyline=np.stack([fsky[at[i]] for i in chosen]),
+                        sun_az=np.asarray(sun_az, float), sun_el=np.asarray(sun_el, float))
     (out / "picks.json").write_text(json.dumps(picks, ensure_ascii=False, indent=1) + "\n")
     with open(out / "eyes.csv", "w", newline="") as f:
         wr = csv.writer(f)
