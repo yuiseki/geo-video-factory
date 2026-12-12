@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from section_builder import ROOT, build  # noqa: E402
 from section_ch01_03 import (  # noqa: E402
     ASHIGARA, ASHINOKO, CARD, FEAT, FUJI, GOLD, GREY, GREEN, MISHIMA, MYSTERY, ODAWARA, ORANGE, BLUE, WIDE,
-    chapter, counter, line, mid, photo, screen_tag, sticker, tag, base as BASE01)
+    RED, TERRAIN, chapter, counter, line, mid, photo, progress, screen_tag, sticker, tag, base as BASE01)
 
 # ---- route data
 NORTH = FEAT['ashigara_walk_odawara_mishima']      # walking route over the Ashigara pass (computed, approximate)
@@ -110,15 +110,8 @@ REASONS = ['理由1: 富士山の噴火', '理由2: 人と馬をまかなえる�
 
 
 def hud(n, new_at=None, mystery=True):
-    """Mystery tag plus the first n reason tags. The n-th one pops in at new_at if given."""
-    out = [MYSTERY] if mystery else []
-    for i in range(n):
-        # Right-align the stack with the mystery tag so long reasons never run off the screen edge.
-        o = screen_tag((round(1830 - (26 * len(REASONS[i]) + 40) / 2), 205 + 62 * i), REASONS[i])
-        if new_at is not None and i == n - 1:
-            o['show'] = [new_at, 1]
-        out.append(o)
-    return out
+    """Mystery tag plus the reason progress (理由 n/6). The n-th reason fills in at new_at if given."""
+    return ([MYSTERY] if mystery else []) + progress(n, new_at)
 
 
 def reason_card(n, text, stickers, xy_text=(960, 560)):
@@ -135,16 +128,16 @@ cuts = [
                   year((1000, 300), '800', caption='富士山が噴火', scale=1.6, show=[0.45, 1])] + hud(0)},
     {'frags': ['034'], 'from': dict(NORTHV, zoom=10.6, center=[139.0, 35.3]), 'to': dict(NORTHV, zoom=10.8, center=[139.01, 35.31]),
      'overlays': [line(GREEN, NORTH),
-                  tag(ASHIGARA, '× 足柄の道: 噴き出した石で塞がる', '#ff4d4d', (0, -100), show=[0.1, 1]),
+                  tag(ASHIGARA, '× 足柄の道: 噴き出した石で塞がる', RED, (0, -100), show=[0.1, 1]),
                   year((70, 120), '802', caption='足柄の道が塞がれる', show=[0.05, 1]),
                   quote('廃相模国足柄路、開筥荷途', '『日本紀略』延暦 21 年 (802 年) 5 月 19 日', xy=(70, 640), width=760, show=[0.45, 1]),
                   screen_tag((450, 960), '「筥荷途 (はこねじ)」= 箱根を越える道', show=[0.7, 1])] + hud(0)},
     {'frags': ['035'], 'from': HAKONEV, 'to': dict(HAKONEV, zoom=10.9, center=[139.0, 35.22]),
      'overlays': [poly([[139.10, 35.25], [139.02, 35.30], [138.93, 35.24], [138.93, 35.14], [139.05, 35.13], [139.10, 35.25]],
-                       '#ffffff', 0.18, outline='#ffffff'),
+                       ORANGE, 0.18, outline=ORANGE),
                   screen_tag((960, 200), '802 年の箱根の道: どこを通ったかは、分かっていない', show=[0.05, 1]),
-                  tag([138.97, 35.27], '説: 北寄りの道', GREY, (-120, -90), show=[0.45, 1]),
-                  tag([138.95, 35.15], '説: 三島の側から登る道', GREY, (-160, 90), show=[0.7, 1])] + hud(0)},
+                  tag([138.97, 35.27], '説: 北寄りの道', None, (-120, -90), show=[0.45, 1]),
+                  tag([138.95, 35.15], '説: 三島の側から登る道', None, (-160, 90), show=[0.7, 1])] + hud(0)},
     {'frags': ['036', '037'], 'from': CARDV, 'to': dict(CARDV, zoom=10.4), 'tint': CARD,
      'overlays': [year((70, 120), '803', caption='翌年の 5 月', scale=1.3),
                   quote('復足柄旧路', '『日本紀略』延暦 22 年 (803 年) 5 月 8 日', xy=(70, 420), width=700, show=[0.1, 1]),
@@ -175,7 +168,7 @@ cuts = [
                   tag(SAKAMOTO, '坂本: 馬 22 頭', GREEN, (100, -90), show=[0.2, 1]),
                   tag(NAGAKURA, '長倉: 10 頭', None, (0, -70), show=[0.35, 1]),
                   tag(OFUSA, '小総: 12 頭', None, (0, -70), show=[0.35, 1]),
-                  tag(ASHIGARA, '足柄峠', '#e9c46a', (0, -70), show=[0.05, 1]),
+                  tag(ASHIGARA, '足柄峠', TERRAIN, (0, -70), show=[0.05, 1]),
                   line(GREY, [YOKOBASHIRI, [138.90, 35.36], [138.86, 35.42]], draw=[0.72, 0.9]),
                   tag([138.86, 35.42], '甲斐の国へ', GREY, (0, -60), show=[0.75, 1]),
                   screen_tag((960, 1000), '『延喜式』の駅の馬の数 (駅の位置は概略)', show=[0.05, 1])] + hud(1)},
@@ -194,7 +187,7 @@ cuts = [
      'to': dict(WIDE, center=[139.012, 35.318], zoom=12.1, pitch=64, bearing=-40),
      'overlays': [line(GREEN, NORTH),
                   year((70, 120), '899', caption='関が置かれる'),
-                  tag(ASHIGARA, '足柄の坂に関', '#e9c46a', (0, -110), show=[0.1, 1]),
+                  tag(ASHIGARA, '足柄の坂に関', RED, (0, -110), show=[0.1, 1]),
                   screen_tag((520, 960), '信濃へ抜ける碓氷の坂にも、関', show=[0.3, 1]),
                   sticker('gatekeeper_monban', (1500, 700), 200, show=[0.55, 1]),
                   screen_tag((1100, 520), '馬や荷物を奪う盗賊の集団に備える', show=[0.6, 1])] + hud(1)},
@@ -226,16 +219,16 @@ cuts = [
     {'frags': ['053'], 'from': {'center': [139.05, 35.17], 'zoom': 10.7, 'pitch': 55, 'bearing': -20},
      'to': {'center': [139.05, 35.165], 'zoom': 10.9, 'pitch': 58, 'bearing': -25},
      'overlays': [line(ORANGE, YUSAKA),
-                  tag(HAKONE_GONGEN, '箱根権現', '#e9c46a', (-80, -90), show=[0.15, 1]),
-                  tag(IZUSAN, '伊豆山権現', '#e9c46a', (80, -90), show=[0.3, 1]),
+                  tag(HAKONE_GONGEN, '箱根権現', None, (-80, -90), show=[0.15, 1]),
+                  tag(IZUSAN, '伊豆山権現', None, (80, -90), show=[0.3, 1]),
                   screen_tag((960, 200), '鎌倉の将軍の「二所詣」', show=[0.05, 1])] + hud(2)},
     {'frags': ['054'], 'from': dict(NORTHV, center=[138.99, 35.31], zoom=11.3, pitch=60),
      'to': dict(NORTHV, center=[139.01, 35.315], zoom=11.6, pitch=62, bearing=-25),
      'overlays': [line(GREEN, NORTH),
                   screen_tag((960, 200), 'けれど、足柄の道も使われ続ける', show=[0.03, 1]),
                   year((70, 120), '1223', caption='『海道記』の作者、鎌倉へ', show=[0.15, 1]),
-                  tag(TAKENOSHITA, '竹の下に泊まる', None, (-120, -80), show=[0.3, 1]),
-                  tag(ASHIGARA, '翌日、足柄山へ', '#e9c46a', (80, -110), show=[0.45, 1]),
+                  tag(TAKENOSHITA, '竹の下に泊まる', None, (-170, -60), show=[0.3, 1]),
+                  tag(ASHIGARA, '翌日、足柄山へ', GREEN, (130, -130), show=[0.45, 1]),
                   quote('足柄山に手をたてゝのぼれば', '『海道記』(1223 年)', xy=(70, 640), width=780, show=[0.5, 1])] + hud(2)},
     {'frags': ['055'], 'from': CARDV, 'to': dict(CARDV, zoom=10.4), 'tint': CARD,
      'overlays': [year((70, 120), '1279', caption='阿仏尼、京から鎌倉へ'),
@@ -265,8 +258,8 @@ cuts = [
     {'frags': ['060'], 'chapter_start': True, 'from': HAKONEV, 'to': dict(HAKONEV, zoom=11.4),
      'overlays': [chapter('第7章', '室町と戦国: 関銭と火山', show=[0, 0.35]),
                   line(GREEN, NORTH, width=4), line(ORANGE, YUSAKA, width=14),
-                  tag(YUMOTO, '湯本: 関銭を集める', '#e9c46a', (0, -90), show=[0.4, 1]),
-                  tag(ASHIKAWA, '芦川: 関銭を集める', '#e9c46a', (-60, 90), show=[0.5, 1]),
+                  tag(YUMOTO, '湯本: 関銭を集める', RED, (0, -90), show=[0.4, 1]),
+                  tag(ASHIKAWA, '芦川: 関銭を集める', RED, (-60, 90), show=[0.5, 1]),
                   screen_tag((960, 200), '宿も増え、箱根の道はますます賑わう', show=[0.7, 1])] + hud(3)},
     {'frags': ['061'], 'from': CARDV, 'to': dict(CARDV, zoom=10.4), 'tint': CARD,
      'overlays': [sticker('mt_fuji', (660, 620), 600), sticker('volcano_eruption', (660, 520), 220, show=[0.15, 1]),
@@ -314,9 +307,9 @@ cuts = [
                   counter((70, 740), 50, '人', caption='三島から移す (後の記録)', show=[0.7, 1])] + hud(3)},
     {'frags': ['069'], 'from': LAKEV, 'to': dict(LAKEV, zoom=13.3, bearing=-35),
      'overlays': [line(ORANGE, EDO),
-                  tag(ASHINOKO, '芦ノ湖', '#4aa3ff', (-120, -40), show=[0.05, 1]),
-                  tag(BYOBU, '屏風山', '#e9c46a', (80, -80), show=[0.15, 1]),
-                  tag(SEKISHO, '箱根の関所', '#ff4d4d', (-40, -120), show=[0.3, 1]),
+                  tag(ASHINOKO, '芦ノ湖', TERRAIN, (-120, -40), show=[0.05, 1]),
+                  tag(BYOBU, '屏風山', TERRAIN, (80, -80), show=[0.15, 1]),
+                  tag(SEKISHO, '箱根の関所', RED, (-40, -120), show=[0.3, 1]),
                   year((70, 120), '1619', caption='箱根の関所が置かれる', show=[0.3, 1]),
                   screen_tag((960, 1000), '前の関を、ここへ移したという見方もある', show=[0.65, 1])] + hud(3)},
     {'frags': ['070'], 'from': LAKEV, 'to': dict(LAKEV, zoom=13.2),
@@ -325,9 +318,9 @@ cuts = [
                   screen_tag((960, 1000), '箱根で厳しく調べたのは、江戸から出ていく女性', show=[0.45, 1])] + hud(3)},
     {'frags': ['071'], 'from': dict(LAKEV, zoom=13.4, bearing=-10), 'to': dict(LAKEV, zoom=13.0, bearing=-20),
      'overlays': [line(ORANGE, EDO),
-                  tag(SEKISHO, '箱根の関所', '#ff4d4d', (-60, -110)),
-                  tag(TOMI, '遠見番所 (屏風山、位置は概略)', '#e9c46a', (160, -90), show=[0.1, 1]),
-                  tag(TOYA, '湖の南の岸の番所 (位置は概略)', '#e9c46a', (-200, 80), show=[0.4, 1]),
+                  tag(SEKISHO, '箱根の関所', RED, (-60, -110)),
+                  tag(TOMI, '遠見番所 (屏風山、位置は概略)', RED, (200, -30), show=[0.1, 1]),
+                  tag(TOYA, '湖の南の岸の番所 (位置は概略)', RED, (-200, 80), show=[0.4, 1]),
                   screen_tag((960, 200), '箱根の関所は、山ごと見張っていた', show=[0.7, 1])] + hud(3)},
     {'frags': ['072'], 'from': CARDV, 'to': dict(CARDV, zoom=10.4), 'tint': CARD,
      'overlays': [sticker('calculator_businessman', (760, 600), 420), sticker('edo_traveler_man', (1250, 620), 280, show=[0.3, 1]),
@@ -347,10 +340,10 @@ cuts = [
     {'frags': ['075'], 'from': dict(HAKONEV, center=[139.03, 35.2], zoom=11.8, bearing=-30),
      'to': dict(HAKONEV, center=[139.03, 35.195], zoom=12.1, bearing=-35),
      'overlays': [line(GOLD, FAST, width=6), line(ORANGE, EDO, width=5),
-                  line('#ff4d4d', EDO_OFF, width=12, draw=[0.1, 0.45]),
+                  line(ORANGE, EDO_OFF, width=14, draw=[0.1, 0.45]),
                   counter((70, 120), 5.27, 'km', caption='江戸の東海道が、一番早い道から外れる長さ', decimals=2, show=[0.2, 1]),
-                  tag(HAKONE_JUKU, '箱根宿', '#ff4d4d', (-140, -60), show=[0.65, 1]),
-                  tag(SEKISHO, '箱根の関所', '#ff4d4d', (120, -110), show=[0.75, 1])] + hud(3)},
+                  tag(HAKONE_JUKU, '箱根宿', ORANGE, (-140, -60), show=[0.65, 1]),
+                  tag(SEKISHO, '箱根の関所', RED, (120, -110), show=[0.75, 1])] + hud(3)},
     {'frags': ['076'], 'from': CARDV, 'to': dict(CARDV, zoom=10.4), 'tint': CARD,
      'overlays': [screen_tag((960, 200), '箱根の東の坂: 歩く体の負担を比べた研究', show=[0.02, 1]),
                   sticker('person_climbing_slope', (420, 620), 360, show=[0.1, 1]),
@@ -371,16 +364,16 @@ cuts = [
     {'frags': ['079'], 'from': {'center': [138.95, 35.33], 'zoom': 10.0, 'pitch': 55, 'bearing': -60},
      'to': {'center': [138.93, 35.34], 'zoom': 10.15, 'pitch': 57, 'bearing': -65},
      'overlays': [poly([[138.76, 35.37], [138.82, 35.43], [139.0, 35.41], [139.15, 35.34], [139.14, 35.27], [138.95, 35.27],
-                        [138.79, 35.33], [138.76, 35.37]], '#8a6a44', 0.6, show=[0.15, 1]),
-                  tag(FUJI, '富士山', '#ffffff', (0, -90)),
+                        [138.79, 35.33], [138.76, 35.37]], TERRAIN, 0.6, show=[0.15, 1]),
+                  tag(FUJI, '富士山', TERRAIN, (0, -90)),
                   year((70, 120), '1707', caption='宝永の噴火'),
-                  tag(GOTEMBA, '御殿場', None, (0, -70), show=[0.4, 1]),
-                  tag(ASHIGARA, '足柄', None, (0, -70), show=[0.45, 1]),
-                  tag(SUBASHIRI, '小山町須走: 約 2 m 積もった場所も', '#e9c46a', (-60, -110), show=[0.65, 1]),
+                  tag(GOTEMBA, '御殿場', None, (-90, -60), show=[0.4, 1]),
+                  tag(ASHIGARA, '足柄', None, (70, -60), show=[0.45, 1]),
+                  tag(SUBASHIRI, '小山町須走: 約 2 m 積もった場所も', None, (-60, -110), show=[0.65, 1]),
                   screen_tag((960, 1000), '火山灰・火山礫が厚く積もった側 (模式図)', show=[0.2, 1])] + hud(4)},
     {'frags': ['080'], 'from': dict(NORTHV, center=[139.08, 35.3], zoom=10.6, bearing=-5),
      'to': dict(NORTHV, center=[139.1, 35.29], zoom=10.8, bearing=-10),
-     'overlays': [tag(SAKAWA, '酒匂川', '#4aa3ff', (0, -90), show=[0.05, 1]),
+     'overlays': [tag(SAKAWA, '酒匂川', TERRAIN, (0, -90), show=[0.05, 1]),
                   screen_tag((960, 200), '砂や灰が川へ流れ込み、川底を押し上げる', show=[0.1, 1]),
                   year((70, 300), '1708', caption='大雨で堤防が決壊', show=[0.4, 1]),
                   year((70, 520), '1711', caption='大きな洪水', show=[0.62, 1]),
@@ -431,11 +424,11 @@ cuts = [
 ]
 
 base = dict(BASE01)
-base['credits'] = ['地理院タイル（シームレス空中写真・標高タイル）', '路線：OpenStreetMap (ODbL)',
+base['credits'] = ['路線：OpenStreetMap (ODbL)',
                    '計算: 国土地理院の標高 (20 m・40 m) と Tobler の歩行関数',
                    '駅・関所・古道の位置は概略。灰の範囲は模式図']
 
 if __name__ == '__main__':
-    name = sys.argv[1] if len(sys.argv) > 1 else 'ch04_09_v0.1'
+    name = sys.argv[1] if len(sys.argv) > 1 else 'ch04_09_v0.4'
     path, wav, total = build(name, cuts, base)
     print(path, wav, round(total, 1))

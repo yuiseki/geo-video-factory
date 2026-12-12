@@ -12,6 +12,17 @@ GREEN, ORANGE, BLUE = '#2ec4b6', '#ff6b35', '#3a86ff'
 lc = json.loads((ROOT.parent / 'tokaido-hakone-least-cost' / 'tokaido_hakone_wgs84.geojson').read_text())
 FEAT = {f['properties']['id']: f['geometry']['coordinates'] for f in lc['features']}
 GOLD, GREY = '#f7c948', '#bbbbbb'
+# One meaning per colour (owner, 2026-12-12: 色には固有の意味を持たせてください). See colors.md.
+#   GREEN / ORANGE / BLUE  the three roads: north (足柄・御殿場), middle (箱根), south (熱海・丹那)
+#   WHITE    the Tokaido before it splits into three (opening stubs)
+#   GOLD     a computed result (the fastest road)
+#   GREY     a road in a supporting role (the computed road it is compared with, a branch road)
+#   MAGENTA  the Tomei expressway
+#   TERRAIN  landforms and water: mountains, passes, the peninsula, lakes, rivers, the basin, the fault
+#   RED      what stops people on the road: barriers, checkpoints, tolls, a road closed by the eruption
+#   REASON   the mystery and the six reasons: the mystery tag, the progress tag, the reason slots and headings
+#   (no colour, the default purple)  everything else the narration points at: towns, stations, events, notes
+WHITE, MAGENTA, TERRAIN, RED, REASON = '#ffffff', '#e056fd', '#c8a27a', '#ff4d4d', '#ff8fab'
 
 ODAWARA, MISHIMA = FEAT['station_odawara'], FEAT['station_mishima']
 ASHIGARA = [139.012145, 35.319765]
@@ -72,7 +83,22 @@ def mid(coords, frac=0.5):
 
 
 three = [line(GREEN, LINES[GREEN]), line(ORANGE, LINES[ORANGE]), line(BLUE, LINES[BLUE])]
-MYSTERY = screen_tag((1700, 140), '古代の謎 ？')
+MYSTERY = dict(screen_tag((1700, 140), '古代の謎 ？'), color=REASON)
+
+# How many reasons the video gives, and how far it has got. The owner's "穴があったら埋めたくなる" bias: once viewers
+# know there are six, they want to hear all six, so the count and the empty slots stay on screen from the opening on.
+REASON_TOTAL = 6
+
+
+def progress(n, new_at=None):
+    """Tag under the mystery tag: 理由 n/6 with n filled and 6-n empty slots. If new_at is given, n-1 turns into n there."""
+    def one(k, show=None):
+        text = f'理由 {k}/{REASON_TOTAL}  ' + '●' * k + '○' * (REASON_TOTAL - k)
+        # Flush in the top-right corner (owner: 進捗は画面の一番端、隅にしてください).
+        return dict(screen_tag((1734, 30), text, show=show), color=REASON)
+    if new_at is None:
+        return [one(n)]
+    return [one(n - 1, show=[0, new_at]), one(n, show=[new_at, 1])]
 
 IRA = 'イラスト：いらすとや'
 CRED = {c['file']: c['credit_text'] for c in json.loads((ROOT / 'assets' / 'credits.json').read_text())}
@@ -129,7 +155,7 @@ cuts = [
     {'frags': ['013'], 'from': dict(WIDE, center=[139.06, 35.21], zoom=11.0, pitch=62, bearing=-40),
      'to': dict(WIDE, center=[139.03, 35.2], zoom=11.2, pitch=64, bearing=-50),
      'overlays': [line(ORANGE, LINES[ORANGE], draw=[0.1, 0.9]),
-                  tag(KAMIYAMA, '箱根山', '#e9c46a', (0, -90)),
+                  tag(KAMIYAMA, '箱根山', TERRAIN, (0, -90)),
                   counter((70, 120), 800, 'm 以上', caption='箱根駅伝のランナーが登る標高差', show=[0.3, 1]),
                   sticker('ekiden_runner_man', (1640, 820), 300)]},
     {'frags': ['014'], 'from': WIDE, 'to': dict(WIDE, zoom=10.35), 'tint': CARD,
@@ -146,18 +172,18 @@ cuts = [
      'to': {'center': [139.0, 35.0], 'zoom': 8.8, 'pitch': 45, 'bearing': -15},
      'overlays': [chapter('第2章', '道より前に、山があった', show=[0, 0.3]),
 
-                  tag([138.95, 34.85], '伊豆半島', '#e9c46a', (0, 0), show=[0.35, 1], dot=False),
+                  tag([138.95, 34.85], '伊豆半島', TERRAIN, (0, 0), show=[0.35, 1], dot=False),
                   counter((70, 120), 4, 'cm', caption='伊豆半島が本州を押す速さ (1 年に)', prefix='約', show=[0.75, 1])]},
     {'frags': ['018'], 'from': {'center': [139.02, 35.2], 'zoom': 10.6, 'pitch': 55, 'bearing': -20},
      'to': {'center': [139.02, 35.22], 'zoom': 10.9, 'pitch': 58, 'bearing': -25},
      'overlays': [photo('Hakone_Volcano_2012.jpg', '箱根の火山と芦ノ湖'), sticker('volcano_eruption', (1700, 260), 280, show=[0.3, 1])]},
     {'frags': ['019'], 'from': {'center': [139.01, 35.21], 'zoom': 12.0, 'pitch': 60, 'bearing': -10},
      'to': {'center': [139.01, 35.215], 'zoom': 12.2, 'pitch': 62, 'bearing': -20},
-     'overlays': [tag(ASHINOKO, '芦ノ湖', '#4aa3ff', (-160, 40)), tag(KAMIYAMA, '神山', '#e9c46a', (120, -80), show=[0.25, 1]),
+     'overlays': [tag(ASHINOKO, '芦ノ湖', TERRAIN, (-160, 40)), tag(KAMIYAMA, '神山', TERRAIN, (120, -80), show=[0.25, 1]),
                   counter((70, 120), '3,000', '年前', caption='芦ノ湖ができた時', prefix='約', show=[0.4, 1])]},
     {'frags': ['020'], 'from': {'center': [139.0, 35.25], 'zoom': 10.6, 'pitch': 60, 'bearing': -40},
      'to': {'center': [138.85, 35.33], 'zoom': 10.3, 'pitch': 62, 'bearing': -55},
-     'overlays': [tag(FUJI, '富士山', '#ffffff', (0, -90), show=[0.4, 1])]},
+     'overlays': [tag(FUJI, '富士山', TERRAIN, (0, -90), show=[0.4, 1])]},
     {'frags': ['021'], 'from': WIDE, 'to': dict(WIDE, zoom=10.4),
      'overlays': [photo('Hakone_Kosui_MET_DP122184.jpg', '歌川広重『東海道五十三次 箱根 湖水図』(江戸時代)'),
                   screen_tag((960, 1000), 'この千年で変わってきたのは、山を越える道', show=[0.55, 1])]},
@@ -167,7 +193,7 @@ cuts = [
      'to': dict(WIDE, center=[139.02, 35.3], zoom=11.1, bearing=-15),
      'overlays': [chapter('第3章', '北: 古代の東海道は、足柄を越えた', show=[0, 0.4]),
                   line(GREEN, LINES[GREEN], draw=[0.4, 0.8]),
-                  tag(ASHIGARA, '足柄峠', '#e9c46a', (0, -90), show=[0.6, 1])]},
+                  tag(ASHIGARA, '足柄峠', TERRAIN, (0, -90), show=[0.6, 1])]},
     {'frags': ['024'], 'from': dict(WIDE, center=[139.012, 35.315], zoom=12.2, pitch=65, bearing=-30),
      'to': dict(WIDE, center=[139.012, 35.318], zoom=12.5, pitch=66, bearing=-45),
      'overlays': [photo('Manyoshu_Nishi_Honganji_bon.jpg', '『万葉集』の写本 (西本願寺本。この頁は巻 1)'),
@@ -195,11 +221,17 @@ cuts = [
                   screen_tag((960, 200), '古代の東海道は、なぜ足柄を通った？', show=[0.3, 1])]},
 ]
 
+for _c in cuts:
+    _c['overlays'] = _c['overlays'] + progress(0)
+
 base = json.loads((ROOT / 'shots' / 'opening_v0.5.json').read_text())
 base = {k: v for k, v in base.items() if k != 'shots'}
+base['creditBar'] = True
+# The renderer already credits the aerial photo and the elevation tiles; this line repeated them.
+base['credits'] = [c for c in base['credits'] if c != '地理院タイル（シームレス空中写真・標高タイル）']
 base['credits'] = base['credits'] + ['計算: 国土地理院の標高 (20 m) と Tobler の歩行関数']
 
 if __name__ == '__main__':
-    name = sys.argv[1] if len(sys.argv) > 1 else 'ch01_03_v0.5'
+    name = sys.argv[1] if len(sys.argv) > 1 else 'ch01_03_v0.6'
     path, wav, total = build(name, cuts, base)
     print(path, wav, round(total, 1))

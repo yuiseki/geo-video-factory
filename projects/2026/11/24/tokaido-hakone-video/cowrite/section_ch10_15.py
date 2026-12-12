@@ -5,11 +5,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from section_builder import ROOT, build, frag_seconds, GAP_LONG, GAP_SHORT  # noqa: E402
-from section_ch01_03 import (LINES, GREEN, ORANGE, BLUE, GOLD, GREY, FEAT, ODAWARA, MISHIMA, ASHIGARA,  # noqa: E402
+from section_ch01_03 import (progress, RED, REASON, TERRAIN, MAGENTA, LINES, GREEN, ORANGE, BLUE, GOLD, GREY, FEAT, ODAWARA, MISHIMA, ASHIGARA,  # noqa: E402
                              WIDE, FAR, CARD, MYSTERY, line, tag, screen_tag, counter, chapter, sticker, photo, mid,
                              base as base01)
 
-MAGENTA = '#e056fd'  # Tomei expressway (not one of the three roads)
 rail = json.loads((ROOT.parent / 'tokaido-rail-hakone-bypass' / 'routes_wgs84.geojson').read_text())
 RAIL = {f['properties']['id']: f['geometry']['coordinates'] for f in rail['features']}
 ys = json.loads((ROOT / 'shots' / 'cowrite_yokobashiri_sakamoto_v0.1.json').read_text())
@@ -97,7 +96,7 @@ def M(start=None):
     return dict(MYSTERY, show=[start, 1]) if start else MYSTERY
 
 
-SOLVED = screen_tag((1660, 140), '古代の謎: 足柄は近道だった')
+SOLVED = dict(screen_tag((1660, 140), '古代の謎: 足柄は近道だった'), color=REASON)
 three = lambda: [line(GREEN, LINES[GREEN]), line(ORANGE, LINES[ORANGE]), line(BLUE, LINES[BLUE])]
 TANNA_VIEW = {'center': [139.0, 35.1], 'zoom': 11.3, 'pitch': 58, 'bearing': -20}
 NORTH_VIEW = {'center': [139.03, 35.33], 'zoom': 11.2, 'pitch': 60, 'bearing': -15}
@@ -192,7 +191,7 @@ cuts = [
                   line(GREEN, LINES[GREEN], width=10),
                   tag(mid(LINES[GREEN], 0.5), '御殿場まわりの急な坂: 大動脈の一番細いところ', GREEN, (0, -100), show=[0.45, 1]), M(0.4)]},
     {'frags': ['107'], 'from': dict(TANNA_VIEW, zoom=10.9), 'to': TANNA_VIEW,
-     'overlays': [line(BLUE, LINES[BLUE], width=5), line('#7fb2ff', TANNA, draw=[0.15, 0.6], width=12),
+     'overlays': [line(BLUE, LINES[BLUE], width=5), line(BLUE, TANNA, draw=[0.15, 0.6], width=12),
                   tag(ATAMI, '熱海', None, (0, -70)), tag(KANNAMI, '函南', None, (0, -70)),
                   tag(mid(TANNA, 0.5), '丹那トンネル', BLUE, (0, -110), show=[0.4, 1]),
                   counter((70, 120), 1918, '年', caption='丹那トンネルの工事が始まる', grouping=False),
@@ -210,8 +209,8 @@ cuts = [
                   sticker('digging_miner', (1380, 560), 460), M()]},
     {'frags': ['111'], 'from': dict(TANNA_VIEW, center=[138.99, 35.1], zoom=11.8, pitch=62),
      'to': dict(TANNA_VIEW, center=[138.99, 35.105], zoom=12.1, pitch=64, bearing=-30),
-     'overlays': [line(BLUE, LINES[BLUE], width=5), line('#7fb2ff', TANNA, width=12),
-                  tag(TANNA_BASIN, '丹那断層 (位置は概略)', '#e9c46a', (0, -100), show=[0.3, 1]),
+     'overlays': [line(BLUE, LINES[BLUE], width=5), line(BLUE, TANNA, width=12),
+                  tag(TANNA_BASIN, '丹那断層 (位置は概略)', TERRAIN, (0, -100), show=[0.3, 1]),
                   counter((70, 120), 1930, '年 11 月', caption='北伊豆地震', grouping=False),
                   counter((70, 300), 2.4, 'm', caption='トンネルの中の横ずれ', prefix='約', decimals=1, show=[0.6, 1]), M()]},
     {'frags': ['112'], 'from': TANNA_VIEW, 'to': dict(TANNA_VIEW, zoom=11.4), 'tint': 0.68,
@@ -221,7 +220,7 @@ cuts = [
                   counter((1150, 450), 67, '人', caption='丹那トンネルの工事で亡くなった人', scale=1.8, show=[0.75, 1]), M()]},
     {'frags': ['113'], 'from': dict(TANNA_VIEW, center=[138.99, 35.11], zoom=12.0, pitch=60),
      'to': dict(TANNA_VIEW, center=[138.99, 35.113], zoom=12.3, pitch=62, bearing=-30),
-     'overlays': [tag(TANNA_BASIN, '丹那盆地 (トンネルの上)', '#e9c46a', (0, -100)),
+     'overlays': [tag(TANNA_BASIN, '丹那盆地 (トンネルの上)', TERRAIN, (0, -100)),
                   screen_tag((960, 70), '丹那盆地: 水が抜けて、田んぼやワサビが干上がった', show=[0.15, 1]),
                   screen_tag((960, 160), '丹那の農家は牛を飼いはじめる: いまの丹那牛乳', show=[0.6, 1]), M()]},
     {'frags': ['114'], 'from': WIDE, 'to': dict(WIDE, center=[138.98, 35.2], zoom=10.4),
@@ -292,17 +291,18 @@ REASON_XY_R = [(1440, 400), (1440, 510)]
 
 def reasons_left(show_from=(None, None, None), header=None):
     texts = ['古代: 駅と駅を結ぶ → 足柄', '理由その三: 都と鎌倉の行き来 → 箱根', '理由その四: 江戸の宿場と関所 → 箱根']
-    o = [ctag(xy, t, ORANGE, show=[s, 1] if s else None) for xy, t, s in zip(REASON_XY_L, texts, show_from)]
+    # Each row takes the colour of the road it chose.
+    o = [ctag(xy, t, c, show=[s, 1] if s else None) for xy, t, c, s in zip(REASON_XY_L, texts, [GREEN, ORANGE, ORANGE], show_from)]
     if header is not None:
-        o.append(ctag((480, 280), '「どこからどこへ行くのか」が変わった', '#ffffff', show=[header, 1] if header else None))
+        o.append(ctag((480, 280), '「どこからどこへ行くのか」が変わった', REASON, show=[header, 1] if header else None))
     return o
 
 
 def reasons_right(show_from=(None, None), header=None):
     texts = ['理由その五: 坂を登れない鉄道 → 北', '理由その六: 山の下を掘る技術 → 南']
-    o = [ctag(xy, t, BLUE, show=[s, 1] if s else None) for xy, t, s in zip(REASON_XY_R, texts, show_from)]
+    o = [ctag(xy, t, c, show=[s, 1] if s else None) for xy, t, c, s in zip(REASON_XY_R, texts, [GREEN, BLUE], show_from)]
     if header is not None:
-        o.append(ctag((1440, 280), '「何に乗って行くのか」が変わった', '#ffffff', show=[header, 1] if header else None))
+        o.append(ctag((1440, 280), '「何に乗って行くのか」が変わった', REASON, show=[header, 1] if header else None))
     return o
 
 
@@ -318,8 +318,8 @@ cuts += [
                   screen_tag((960, 70), '最初の計算の前提: 江戸の宿場どうし (小田原〜三島)', show=[at(['127', '128'], 1), 1]),
                   M()]},
     {'frags': ['129', '130'], 'from': dict(FAR, zoom=10.15), 'to': ANC_VIEW,
-     'overlays': [tag(ASHIGARA, '足柄峠', '#e9c46a', (0, -90)),
-                  tag(YOKOBASHIRI, '横走駅 (足柄の西、概略)', GREEN, (-60, -90), show=[0.3, 1]),
+     'overlays': [tag(ASHIGARA, '足柄峠', TERRAIN, (60, -110)),
+                  tag(YOKOBASHIRI, '横走駅 (足柄の西、概略)', GREEN, (-200, -40), show=[0.3, 1]),
                   tag(SAKAMOTO, '坂本駅 (足柄の東、概略)', GREEN, (60, -90), show=[0.45, 1]),
                   screen_tag((960, 70), '古代の東海道が結んでいたのは: 駅と駅', show=[0.1, 1]),
                   M()]},
@@ -328,7 +328,7 @@ cuts += [
                   ctag((480, 220), '北の足柄峠を越える', GOLD),
                   counter((200, 330), 17, 'km', caption='足柄峠を越える道の長さ', prefix='約', scale=1.4),
                   counter((200, 600), 420, 'm', caption='足柄峠を越える道で登る高さ', prefix='約', scale=1.4, show=[0.25, 1]),
-                  ctag((1440, 220), '箱根の山の中を抜ける', GREY, show=[at(['131', '132'], 1), 1]),
+                  ctag((1290, 220), '箱根の山の中を抜ける', GREY, show=[at(['131', '132'], 1), 1]),
                   counter((1160, 330), 24, 'km', caption='箱根の山の中を抜ける道の長さ', prefix='約', scale=1.4, show=[at(['131', '132'], 1, k=0.2), 1]),
                   counter((1160, 600), '1,100', 'm', caption='箱根の山の中を抜ける道で登る高さ', scale=1.4, show=[at(['131', '132'], 1, k=0.6), 1]),
                   M()]},
@@ -355,8 +355,8 @@ cuts += [
      + reasons_right(show_from=(0.05, 0.3), header=at(F14b, 1)) + [SOLVED]},
     {'frags': F14c, 'from': dict(WIDE, zoom=10.45), 'to': dict(WIDE, zoom=10.55), 'tint': CARD,
      'overlays': [screen_tag((960, 70), 'ここまでの理由を、並べ直す')] + reasons_left(header=0) + reasons_right(header=0)
-     + [ctag((960, 770), 'ときどき割り込む: 理由その一 富士山の噴火 / 理由その二 人と馬の負担', '#e9c46a', show=[0.05, 1]),
-        ctag((960, 900), '箱根の山の「東海道」が三つ: 2 つの変化が、時代ごとに重なった', '#ffffff', show=[at(F14c, 1, k=0.1), 1]),
+     + [ctag((960, 770), 'ときどき割り込む: 理由その一 富士山の噴火 / 理由その二 人と馬の負担', REASON, show=[0.05, 1]),
+        ctag((960, 900), '箱根の山の「東海道」が三つ: 2 つの変化が、時代ごとに重なった', REASON, show=[at(F14c, 1, k=0.1), 1]),
         SOLVED]},
     # ---- Chapter 15: ending
     {'frags': ['143'], 'chapter_start': True, 'from': FAR, 'to': {'center': [139.03, 35.2], 'zoom': 10.45, 'pitch': 52, 'bearing': -25},
@@ -374,11 +374,22 @@ cuts += [
                   ctag((960, 870), '「こんな地理の調査もしてほしい」というアイデアは、コメント欄へ', show=[at(['144', '145', '146'], 2), 1])]},
 ]
 
+# Reason progress (理由 n/6) on every cut: 4 done when chapter 10 starts, the 5th fills in on its card (101),
+# the 6th on its card (116).
+_n = 4
+for _c in cuts:
+    if '101' in _c['frags'] or '116' in _c['frags']:
+        _n += 1
+        _c['overlays'] = _c['overlays'] + progress(_n, new_at=0.6)
+    else:
+        _c['overlays'] = _c['overlays'] + progress(_n)
+assert _n == 6
+
 base = dict(base01)
-base['credits'] = base['credits'] + ['東名高速の線: OpenStreetMap (ODbL)']
+base['credits'] = [c.replace('路線：OpenStreetMap (ODbL)', '路線と東名高速の線：OpenStreetMap (ODbL)') for c in base['credits']]
 
 if __name__ == '__main__':
-    name = sys.argv[1] if len(sys.argv) > 1 else 'ch10_15_v0.4'
+    name = sys.argv[1] if len(sys.argv) > 1 else 'ch10_15_v0.5'
     ids = [x for c in cuts for x in c['frags']]
     assert ids == [f'{i:03d}' for i in range(89, 147)], ids
     path, wav, total = build(name, cuts, base)
