@@ -86,6 +86,13 @@ def sticker(name, center, width, show=None):
     return o
 
 
+def edge_fuji(x, y=75, show=None, side='top'):
+    """A small Fuji at the screen edge in the direction of the real one (owner, 2026-12-12: when the direction of
+    Fuji matters, show it at the edge). x, y: the centre of the mark in the 1920x1080 design."""
+    ty = y + 85 if side == 'top' else y - 85
+    return [sticker('fujisan', (x, y), 120, show=show), tag((x, ty), '富士山', show=show)]
+
+
 def panel(src, caption, credit, show=None, full=True, xy=None, width=None, motion='in'):
     o = {'type': 'panel', 'src': src, 'motion': motion}
     if caption:
@@ -139,13 +146,12 @@ cuts = [
                   place(FUJI, '富士山', show=[0.75, 1]),
                   counter((70, 140), 100, 'km', caption='日暮里から富士山まで', prefix='約', show=[0.5, 1], count=[0.5, 0.85])]},
     {'frags': ['029'], 'from': BEHIND0, 'to': BEHIND1,
-     'overlays': [place(NIPPORI, '日暮里'), place(FUJI, '富士山'),
+     'overlays': [place(NIPPORI, '日暮里'), *edge_fuji(954, 75),
                   tag((1340, 420), '東京から富士山が見えるのは、当たり前？', show=[0.2, 1])]},
     {'frags': ['030'], 'from': TANZ0, 'to': TANZ1,
      'overlays': [place(TANZAWA, '丹沢の山々', offset=(0, -110)), place(FUJI, '富士山'),
                   tag((240, 140), '1 つ目の壁: 丹沢', show=[0.05, 1]),
-                  commons('TanzawaMountainsAndLakeMiyagase.jpg', '丹沢の山並み', full=False, xy=(1080, 330), width=780,
-                          show=[0.35, 1])]},
+                  commons('TanzawaMountainsAndLakeMiyagase.jpg', '丹沢の山並み', show=[0.4, 1])]},
     {'frags': ['031'], 'from': OVER, 'to': OVER,
      'overlays': [panel(f'{PROF}/flat.png', None, None, show=[0, 0.5], motion='still'),
                   panel(f'{PROF}/tele-dem.png', '日暮里富士見坂の上から、建物が無いとしたときの眺め', TELE_CREDIT,
@@ -162,7 +168,8 @@ cuts = [
      'overlays': [sticker('question_mark', (960, 600), 260), tag((960, 260), 'もう一つの不思議', show=[0.1, 1])]},
     {'frags': ['036'], 'from': OVER, 'to': OVER,
      'overlays': [line([NIPPORI, FUJI], MAPBLUE, draw=[0.3, 0.75], width=8),
-                  place(NIPPORI, '日暮里'), place(FUJI, '富士山', show=[0.7, 1]),
+                  place(NIPPORI, '日暮里'), place(FUJI, '富士山', offset=(0, -150)),
+                  sticker('fujisan', (360, 545), 110),
                   sticker('smartphone_map', (1660, 760), 320),
                   tag((960, 140), '地図アプリで、日暮里から富士山への方角を測る', show=[0.1, 1], color=MAPBLUE)]},
     {'frags': ['037'], 'from': OVER, 'to': OVER2, 'tint': CARD,

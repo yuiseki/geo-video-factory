@@ -160,19 +160,24 @@
      "fade": 0.15
     },
     {
+     "type": "sticker",
+     "src": "assets/irasutoya/fujisan.png",
+     "screen": [
+      894,
+      48
+     ],
+     "width": 120,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.15
+    },
+    {
      "type": "label",
-     "at": [
-      138.727363,
-      35.360626
+     "screen": [
+      954,
+      160
      ],
      "text": "富士山",
      "style": "tag",
-     "offset": [
-      0,
-      -80
-     ],
-     "leader": true,
-     "dot": true,
      "fade": 0.15
     },
     {
@@ -264,13 +269,9 @@
      "motion": "in",
      "caption": "丹沢の山並み",
      "credit": "写真：Azegamaru / Wikimedia Commons (CC BY 4.0)",
-     "screen": [
-      1080,
-      330
-     ],
-     "width": 780,
+     "fullscreen": true,
      "show": [
-      0.35,
+      0.4,
       1
      ]
     }
@@ -1002,15 +1003,22 @@
      "style": "tag",
      "offset": [
       0,
-      -80
+      -150
      ],
      "leader": true,
      "dot": true,
-     "fade": 0.15,
-     "show": [
-      0.7,
-      1
-     ]
+     "fade": 0.15
+    },
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/fujisan.png",
+     "screen": [
+      305,
+      520
+     ],
+     "width": 110,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.15
     },
     {
      "type": "sticker",

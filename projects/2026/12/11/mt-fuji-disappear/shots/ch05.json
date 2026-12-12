@@ -193,6 +193,35 @@
       0.35,
       1
      ]
+    },
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/fujisan.png",
+     "screen": [
+      800,
+      48
+     ],
+     "width": 120,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.15,
+     "show": [
+      0.35,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      860,
+      160
+     ],
+     "text": "富士山",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.35,
+      1
+     ]
     }
    ]
   },
@@ -245,13 +274,42 @@
      "type": "label",
      "screen": [
       960,
-      150
+      330
      ],
      "text": "台地の縁に立つと、西の空が開ける",
      "style": "tag",
      "fade": 0.15,
      "show": [
       0.05,
+      1
+     ]
+    },
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/fujisan.png",
+     "screen": [
+      870,
+      48
+     ],
+     "width": 120,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.15,
+     "show": [
+      0.2,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      930,
+      160
+     ],
+     "text": "富士山",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.2,
       1
      ]
     },
@@ -300,17 +358,13 @@
      "caption": "日暮里富士見坂から見た富士山 (1990 年 1 月 1 日)",
      "credit": "写真：石川正さん撮影、日暮里富士見坂を守る会「富士見坂通信」(fujimizaka.yanesen.org) より引用",
      "motion": "in",
-     "screen": [
-      260,
-      230
-     ],
-     "width": 1400
+     "fullscreen": true
     },
     {
      "type": "label",
      "screen": [
       960,
-      130
+      180
      ],
      "text": "坂の上から富士山が見えれば、富士見坂",
      "style": "tag",
@@ -391,13 +445,9 @@
      "caption": "三番町通りから富士山を望む (1898 年)",
      "credit": "絵：東陽堂『風俗画報』 / Wikimedia Commons (パブリックドメイン)",
      "motion": "in",
-     "screen": [
-      60,
-      300
-     ],
-     "width": 760,
+     "fullscreen": true,
      "show": [
-      0.3,
+      0.33,
       1
      ]
     },
@@ -534,13 +584,9 @@
      "caption": "西武池袋線 富士見台駅",
      "credit": "写真：LERK / Wikimedia Commons (CC BY 3.0)",
      "motion": "in",
-     "screen": [
-      1160,
-      370
-     ],
-     "width": 720,
+     "fullscreen": true,
      "show": [
-      0.1,
+      0.3,
       1
      ]
     },
@@ -657,11 +703,25 @@
      "type": "sticker",
      "src": "assets/irasutoya/fujisan.png",
      "screen": [
-      1380,
-      168
+      810,
+      48
      ],
-     "width": 360,
+     "width": 120,
      "credit": "イラスト：いらすとや",
+     "fade": 0.15,
+     "show": [
+      0.3,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      870,
+      160
+     ],
+     "text": "富士山",
+     "style": "tag",
      "fade": 0.15,
      "show": [
       0.3,

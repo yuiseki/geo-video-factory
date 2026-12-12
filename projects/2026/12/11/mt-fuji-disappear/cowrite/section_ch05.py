@@ -102,6 +102,13 @@ def sticker(name, center, width, show=None):
     return o
 
 
+def edge_fuji(x, y=75, show=None, side='top'):
+    """A small Fuji at the screen edge in the direction of the real one (owner, 2026-12-12: when the direction of
+    Fuji matters, show it at the edge). x, y: the centre of the mark in the 1920x1080 design."""
+    ty = y + 85 if side == 'top' else y - 85
+    return [sticker('fujisan', (x, y), 120, show=show), tag((x, ty), '富士山', show=show)]
+
+
 def panel(src, caption, credit, show=None, full=True, xy=None, width=None, motion='in'):
     o = {'type': 'panel', 'src': src, 'caption': caption, 'credit': credit, 'motion': motion}
     if full:
@@ -134,31 +141,31 @@ cuts = [
      'overlays': [NOTE,
                   place([139.7650, 35.7275], '台地', offset=(-300, -40)),
                   place([139.7735, 35.7300], '低地', offset=(120, 40)),
-                  place(NIPPORI_SLOPE, '台地の縁の坂 (日暮里富士見坂)', offset=(160, -170), show=[0.35, 1])]},
+                  place(NIPPORI_SLOPE, '台地の縁の坂 (日暮里富士見坂)', offset=(160, -170), show=[0.35, 1]),
+                  *edge_fuji(860, 75, show=[0.35, 1])]},
     {'frags': ['105'], 'from': WEST0, 'to': WEST1,
      'overlays': [NOTE,
                   {'type': 'line', 'coords': [NIPPORI_SLOPE, toward(NIPPORI_SLOPE, FUJI, 0.5)], 'color': YELLOW, 'width': 7,
                    'draw': [0.0, 0.45], 'fade': 0},
-                  tag((960, 150), '台地の縁に立つと、西の空が開ける', show=[0.05, 1]),
+                  tag((960, 330), '台地の縁に立つと、西の空が開ける', show=[0.05, 1]),
+                  *edge_fuji(930, 75, show=[0.2, 1]),
                   panel('work/ch02-profile/tele-dem.png', 'その先に、富士山 (日暮里富士見坂の上、建物が無いとしたとき)',
                         TELE_CREDIT, full=False, xy=(1020, 330), width=860, show=[0.45, 1])]},
     {'frags': ['106'], 'from': WEST1, 'to': WEST1, 'tint': CARD,
      'overlays': [panel('assets/quote/fujimizaka-yanesen/x-slope-1990-01-01.jpg', '日暮里富士見坂から見た富士山 (1990 年 1 月 1 日)',
-                        f'写真：石川正さん撮影、{YANESEN}', full=False, xy=(260, 230), width=1400),
-                  tag((960, 130), '坂の上から富士山が見えれば、富士見坂', show=[0.15, 1])]},
+                        f'写真：石川正さん撮影、{YANESEN}'),
+                  tag((960, 180), '坂の上から富士山が見えれば、富士見坂', show=[0.15, 1])]},
     {'frags': ['107'], 'from': KUDANV, 'to': KUDANV1,
      'overlays': [PHOTO, place(KUDAN, '九段坂', offset=(60, -90)),
                   place(FUJIMI_CHIYODA, '千代田区 富士見', offset=(-40, -130), show=[0.25, 1]),
-                  commons('三番町通りより不二を望む図.jpg', '三番町通りから富士山を望む (1898 年)', full=False, xy=(60, 300),
-                          width=760, show=[0.3, 1]),
+                  commons('三番町通りより不二を望む図.jpg', '三番町通りから富士山を望む (1898 年)', show=[0.33, 1]),
                   tag((960, 960), '町の名前は、九段坂の上から富士山が見えたことから (千代田区の説明)', show=[0.45, 1])]},
     {'frags': ['108'], 'from': NERIMA0, 'to': NERIMA0, 'tint': CARD,
      'overlays': [PHOTO, sticker('edo_man', (700, 620), 360), sticker('buildings', (1250, 640), 420, show=[0.4, 1]),
                   tag((960, 220), '富士山の名前を付けたのは、江戸の人々だけではない', show=[0.1, 1])]},
     {'frags': ['109'], 'from': NERIMA0, 'to': NERIMA1,
      'overlays': [PHOTO, place(FUJIMIDAI, '練馬区 富士見台', offset=(0, -110)),
-                  commons('Seibu-railway-Fujimidai-station-platform.jpg', '西武池袋線 富士見台駅', full=False, xy=(1160, 370),
-                          width=720, show=[0.1, 1]),
+                  commons('Seibu-railway-Fujimidai-station-platform.jpg', '西武池袋線 富士見台駅', show=[0.3, 1]),
                   counter((70, 180), '昭和10年代', '', caption='新しい住宅地の名前に', show=[0.05, 1]),
                   counter((70, 430), '1939', '年', caption='駅の名前に', show=[0.45, 1]),
                   counter((70, 680), '1964', '年', caption='町の名前に', show=[0.72, 1])]},
@@ -166,7 +173,7 @@ cuts = [
      'overlays': [PHOTO, place(FUJIMIDAI, '練馬区 富士見台', offset=(0, -110)),
                   {'type': 'line', 'coords': [FUJIMIDAI, toward(FUJIMIDAI, FUJI, 0.35)], 'color': YELLOW, 'width': 7,
                    'draw': [0.1, 0.6], 'fade': 0},
-                  sticker('fujisan', (1560, 250), 360, show=[0.3, 1]),
+                  *edge_fuji(870, 75, show=[0.3, 1]),
                   tag((960, 900), '富士山が見えることは、新しい町の魅力だった', show=[0.25, 1])]},
 ]
 for c in cuts:
