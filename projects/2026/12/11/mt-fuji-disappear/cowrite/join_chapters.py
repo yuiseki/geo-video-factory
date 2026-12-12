@@ -7,11 +7,13 @@ voice, from cowrite/section_<name>.py). The voice already starts with the 1.5 s 
 as the radio mp3), so the join only puts each chapter's picture with its voice end to end. Always 1920x1080, 30 fps
 (AGENTS.md). One loudness normalisation over the whole, H.264 + MP3 (the VS Code preview cannot play AAC). A chapter whose picture and voice differ in length by more than 0.2 s stops the join.
 """
+import json
 import subprocess
 import sys
 from pathlib import Path
 
 P = Path(__file__).resolve().parents[1]
+LOUD = 'I=-14:TP=-1.5:LRA=11'
 
 
 def seconds(path: Path) -> float:
@@ -39,11 +41,21 @@ def main(argv):
                    f'[{a}:a]aresample=48000,aformat=channel_layouts=mono,apad,atrim=0:{dv:.3f}[a{k}]']
         pairs.append(f'[v{k}][a{k}]')
     n = len(pairs)
-    graph = ';'.join(chains) + ';' + ''.join(pairs) + f'concat=n={n}:v=1:a=1[v][a];[a]loudnorm=I=-14:TP=-1.5:LRA=11[an]'
+    graph = ';'.join(chains) + ';' + ''.join(pairs) + f'concat=n={n}:v=1:a=1[v][an]'
     out.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', graph, '-map', '[v]', '-map', '[an]',
                     '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p',
                     '-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000', '-ac', '2', str(out)], check=True)
+    # two-pass loudness: measure the joined audio, then apply the measured values linearly (one pass lands short)
+    m = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(out), '-af', f'loudnorm={LOUD}:print_format=json', '-f', 'null', '-'],
+                       capture_output=True, text=True, check=True).stderr
+    j = json.loads(m[m.rindex('{'):m.rindex('}') + 1])
+    tmp = out.with_suffix('.norm.mp4')
+    af = (f"loudnorm={LOUD}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
+          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-af', af, '-c:v', 'copy',
+                    '-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000', '-ac', '2', str(tmp)], check=True)
+    tmp.replace(out)
     print(out, f'{seconds(out):.2f} s')
 
 

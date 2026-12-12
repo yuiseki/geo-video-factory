@@ -164,7 +164,7 @@
      "style": "tag",
      "offset": [
       0,
-      -90
+      90
      ],
      "leader": true,
      "fade": 0.3,
@@ -248,7 +248,7 @@
      "style": "tag",
      "offset": [
       0,
-      -90
+      90
      ],
      "leader": true,
      "fade": 0.3,

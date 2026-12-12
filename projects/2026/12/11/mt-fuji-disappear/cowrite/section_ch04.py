@@ -180,7 +180,7 @@ for i, k in enumerate(KINDS):
     a = WIN[i]
     b = WIN[i + 1] if i + 1 < len(WIN) else 1
     ov.append(dots(by_kind[k], TEAL, show=[a, 1], fade=0.04))
-    ov.append(place(REP[k], SHOWN_NAME[k], offset=(0, -90), show=[a, min(1, b + 0.04)], color=TEAL))
+    ov.append(place(REP[k], SHOWN_NAME[k], offset=(0, -90 if i % 2 == 0 else 90), show=[a, min(1, b + 0.04)], color=TEAL))
 by['097']['overlays'] = ov
 # 098: all the rest, and the count
 kinds_all = [dots(by_kind[k], TEAL) for k in KINDS]
