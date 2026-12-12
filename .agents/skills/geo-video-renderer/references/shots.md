@@ -18,8 +18,9 @@
 - `world` / `worldFade`: 引いた画の NASA Blue Marble と、地理院の写真に切り替わる zoom の範囲 (`gsi-tiles.md`)。
 - `background`: 写真がどのズームにも無い所 (遠くの海) の色。既定は暗い海の青 `#10243a`。
 - `base`: 下地のタイル。`seamlessphoto` (既定) / `std` / `pale` / `relief`。一覧は `gsi-tiles.md`。
-- `dem`: 標高タイル。`gsi` (既定、国内) / `mapterhorn` (全球)。詳細は `geo-video-3d-terrain` の `dem-sources.md`。
-- `exaggeration` / `hillshade`: 高さの強調 (既定 `1.3`) と陰影の強さ (0〜1、既定 `0.25`、`false` で消す)。詳細は `geo-video-3d-terrain` の `terrain-rendering.md`。
+- `dem`: 標高タイル。`gsi` (既定、国内、10 m) / `gsi5a` (国内のレーザー測量の範囲、5 m) / `mapterhorn` (全球)。詳細は `geo-video-3d-terrain` の `dem-sources.md`。
+- `exaggeration` / `hillshade`: 高さの強調 (既定 `1.3`、`[[秒, 値], ...]` で時間変化) と陰影の強さ (0〜1、既定 `0.25`、`false` で消す)。詳細は `geo-video-3d-terrain` の `terrain-rendering.md`。
+- `colorRelief`: 標高の塗り分け (`stops` と `opacity`)。詳細は同じく `terrain-rendering.md`。
 - `sky`: 空と霧の設定 (MapLibre の sky)。省略すると水色の空に白い霧。
 - `credits`: 自動で入る出典に足す行。
 - `creditBar`: `true` で、出典を右下の塊ではなく、画面の一番下に 1 行の細い帯で出す。重なった行は 1 つにまとめ、帯に収まらないときは文字を 9 px まで小さくする。右下の隅が空くので、画のレイアウトの自由度が上がる。

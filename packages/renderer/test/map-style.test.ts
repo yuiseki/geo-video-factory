@@ -172,3 +172,14 @@ test('perf budget: building a 500-shot style takes well under a second', () => {
   const ms = performance.now() - t0;
   assert.ok(ms < 1000, `buildMapStyle(500 shots) took ${ms.toFixed(0)} ms`);
 });
+
+test('buildMapStyle puts a color-relief tint from the DEM between the photo and the hillshade', () => {
+  const s = style({ colorRelief: { stops: [[10, '#1d4f91'], [40, '#d9a441']], opacity: [[6, 0], [8, 1]] } });
+  assert.deepEqual(ids(s), ['bg', 'world', 'baselo', 'base', 'relief-tint', 'shade']);
+  const tint = s.layers.find((l) => l.id === 'relief-tint')!;
+  assert.equal(tint.type, 'color-relief');
+  assert.equal(tint.source, 'demshade');
+  assert.deepEqual(tint.paint['color-relief-color'], ['interpolate', ['linear'], ['elevation'], 10, '#1d4f91', 40, '#d9a441']);
+  assert.equal(tint.paint['color-relief-opacity'], 0);
+  assert.equal(style({ colorRelief: { stops: [[0, '#000'], [1, '#fff']] } }).layers.find((l) => l.id === 'relief-tint')!.paint['color-relief-opacity'], 1);
+});

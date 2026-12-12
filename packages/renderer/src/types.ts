@@ -478,6 +478,14 @@ export interface PlateauBuildingsConfig {
   opacity?: number | [number, number][];
 }
 
+/** Elevation tint drawn on the ground from the DEM (MapLibre color-relief), under the hillshade. */
+export interface ColorRelief {
+  /** [metres, CSS colour] stops in rising elevation; colours are interpolated between them. */
+  stops: [number, string][];
+  /** Opacity (0..1) or [seconds, 0..1] keyframes. Defaults to 1. */
+  opacity?: number | [number, number][];
+}
+
 export interface ShotSpec {
   width?: number;
   /** Reserved map margins in 1920px design coordinates, for example the subtitle band. */
@@ -492,6 +500,7 @@ export interface ShotSpec {
   /** Terrain exaggeration, or [seconds, value] keys to raise and lower the terrain during the video. */
   exaggeration?: number | [number, number][];
   hillshade?: number | false;
+  colorRelief?: ColorRelief;
   world?: string | false;
   worldFade?: [number, number];
   background?: string;

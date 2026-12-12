@@ -1,5 +1,5 @@
 import { demSourceSpec } from '../lib.js';
-import { exaggerationAt } from '../terrain.js';
+import { colorReliefRamp, exaggerationAt, keyedValue } from '../terrain.js';
 import { choroplethColorExpression, choroplethFocusFilters, choroplethHeightExpression } from '../choropleth.js';
 import { heatmapColorExpression, heatmapRadiusExpression, heatmapWeightExpression } from '../heatmap.js';
 import type { Shot, ShotSpec } from '../types.js';
@@ -268,6 +268,19 @@ export function buildMapStyle(spec: ShotSpec) {
         },
       },
       ...ov.baseLayers,
+      ...(spec.colorRelief
+        ? [
+            {
+              id: 'relief-tint',
+              type: 'color-relief',
+              source: 'demshade',
+              paint: {
+                'color-relief-color': colorReliefRamp(spec.colorRelief.stops),
+                'color-relief-opacity': keyedValue(spec.colorRelief.opacity, 0, 1),
+              },
+            },
+          ]
+        : []),
       ...(spec.hillshade === false
         ? []
         : [

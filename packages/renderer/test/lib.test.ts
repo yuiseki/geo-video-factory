@@ -19,7 +19,7 @@ import {
   typeCount,
   chartGeometry,
 } from '../src/lib.js';
-import { exaggerationAt } from '../src/terrain.js';
+import { colorReliefRamp, exaggerationAt, keyedValue } from '../src/terrain.js';
 import { parseWav, writeWav } from '../src/voice.js';
 import { countValue, counterNumber, odometerColumns } from '../src/counter.js';
 import type { CameraKey } from '../src/types.js';
@@ -246,4 +246,17 @@ test('shotCameraKeys: explicit keys win, from/to become a two-key move, a lone e
   assert.deepEqual(shotCameraKeys({ duration: 1, from: cam(1), to: cam(5) }), [{ t: 0, ...cam(1) }, { t: 1, ...cam(5) }]);
   assert.deepEqual(shotCameraKeys({ duration: 1, to: cam(5) }), [{ t: 0, ...cam(5) }, { t: 1, ...cam(5) }]);
   assert.deepEqual(shotCameraKeys({ duration: 1, from: cam(2) }), [{ t: 0, ...cam(2) }, { t: 1, ...cam(2) }]);
+});
+
+test('keyedValue holds the ends and falls back without a value', () => {
+  assert.equal(keyedValue(undefined, 1, 7), 7);
+  assert.equal(keyedValue([], 1, 7), 7);
+  assert.equal(keyedValue([[1, 0], [1, 1]], 1, 7), 0);
+  assert.equal(keyedValue([[0, 0], [2, 1], [4, 0]], 3, 7), 0.5);
+});
+
+test('colorReliefRamp interpolates elevation and rejects stops that do not rise', () => {
+  assert.deepEqual(colorReliefRamp([[10, '#000'], [40, '#fff']]), ['interpolate', ['linear'], ['elevation'], 10, '#000', 40, '#fff']);
+  assert.throws(() => colorReliefRamp([[10, '#000']]), /at least 2/);
+  assert.throws(() => colorReliefRamp([[10, '#000'], [10, '#fff']]), /rise/);
 });
