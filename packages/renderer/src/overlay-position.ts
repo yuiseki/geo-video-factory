@@ -60,3 +60,27 @@ export function lerpRect(from: Rect, to: Rect, p: number): Rect {
     h: from.h + (to.h - from.h) * p,
   };
 }
+
+/** Credit text: one line per credit in the corner block, or all on one line (duplicates dropped) for the bottom bar. */
+export function creditText(credits: string[], bar: boolean): string {
+  return bar ? [...new Set(credits)].join(' / ') : credits.join('\n');
+}
+
+/**
+ * Inline style of the credit box. The default is a block in the bottom-right corner (bottom-left when a reaction
+ * character stands on the right). With `bar`, the credits run as one thin line along the bottom edge, so the corner
+ * stays free for the picture. Subtitles push either form up.
+ */
+export function creditBoxStyle(bar: boolean, hasSub: boolean, left: boolean): Record<string, string> {
+  if (bar) {
+    return {
+      left: '0px', right: '0px', bottom: hasSub ? '180px' : '0px', maxWidth: 'none', textAlign: 'center',
+      whiteSpace: 'nowrap', overflow: 'hidden', padding: '2px 12px', lineHeight: '18px',
+      background: 'rgba(0, 0, 0, 0.45)', textShadow: 'none',
+    };
+  }
+  return {
+    bottom: hasSub ? '196px' : '16px',
+    ...(left ? { left: '24px', right: 'auto', textAlign: 'left' } : { left: 'auto', right: '24px', textAlign: 'right' }),
+  };
+}

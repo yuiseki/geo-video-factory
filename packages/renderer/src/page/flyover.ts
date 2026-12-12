@@ -1,4 +1,5 @@
 // Browser entry point: coordinates map setup and deterministic frame rendering.
+import { creditBoxStyle, creditText } from '../overlay-position.js';
 import * as maplibregl from 'maplibre-gl';
 import { cameraAt, locate, shotCameraKeys } from '../lib.js';
 import type { Shot, ShotSpec } from '../types.js';
@@ -54,7 +55,13 @@ async function init(s: ShotSpec): Promise<'idle' | 'timeout'> {
   }
   registerMapProtocols();
   const style = buildMapStyle(spec);
-  document.getElementById('credit')!.textContent = [...style.credits, ...(spec.credits ?? [])].join('\n');
+  const creditEl = document.getElementById('credit')!;
+  creditEl.textContent = creditText([...style.credits, ...(spec.credits ?? [])], !!spec.creditBar);
+  if (spec.creditBar) {
+    // One line across the frame: shrink the type until the whole line fits (not below 9px).
+    Object.assign(creditEl.style, creditBoxStyle(true, false, false), { fontSize: '13px' });
+    for (let px = 13; px > 9 && creditEl.scrollWidth > creditEl.clientWidth; px--) creditEl.style.fontSize = `${px - 1}px`;
+  }
   const { credits: _credits, ...mapStyle } = style;
   const first = cameraAt(shotCameraKeys(spec.shots[0]!), 0);
   map = new maplibregl.Map({

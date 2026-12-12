@@ -1,4 +1,4 @@
-import { hasFullscreenPanel, labelAccent, labelPosition, panelExpandProgress } from '../overlay-position.js';
+import { creditBoxStyle, hasFullscreenPanel, labelAccent, labelPosition, panelExpandProgress } from '../overlay-position.js';
 import { choroplethDimMultiplier, choroplethHeightExpression } from '../choropleth.js';
 import { choroplethRiseProgress, drawChoroplethLabels, drawChoroplethLegend } from './choropleth-dom.js';
 import { ease, easeOutBack, fadeAlpha, phase, sliceLine, typeCount } from '../lib.js';
@@ -95,12 +95,8 @@ export function drawOverlays(si: number, shot: Shot, t: number, pass: 'map' | 'd
     const credit = document.getElementById('credit')!;
     credit.style.display = hideMapCredit ? 'none' : '';
     credit.style.opacity = hideMapCredit ? '0' : String(1 - maxExpand);
-    credit.style.bottom = hasSub ? '196px' : '16px';
     const left = !!ov.spec.reaction && (ov.spec.reaction.side ?? 'right') === 'right';
-    Object.assign(
-      credit.style,
-      left ? { left: '24px', right: 'auto', textAlign: 'left' } : { left: 'auto', right: '24px', textAlign: 'right' },
-    );
+    Object.assign(credit.style, creditBoxStyle(!!ov.spec.creditBar, hasSub, left));
   }
 }
 

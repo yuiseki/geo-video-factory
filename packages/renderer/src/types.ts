@@ -505,6 +505,8 @@ export interface ShotSpec {
   /** Set by the renderer when --size differs from the designed width, to keep the framing. */
   zoomOffset?: number;
   credits?: string[];
+  /** Credits as one thin line along the bottom edge instead of a block in the bottom-right corner. */
+  creditBar?: boolean;
   voices?: Record<string, VoiceConfig>;
   tts?: TtsConfig;
   reaction?: ReactionConfig;
