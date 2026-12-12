@@ -9,6 +9,11 @@ lasts as long as they do plus the mp3's gaps (the Hakone project's section_build
 `pause` (n x the 1.5 s gap) after its voice, the same silence in the picture and the voice track; the script asks for
 about 4 s of quiet over the map with the buildings taken away (fragment 044).
 
+Tour order (script v0.7, owner 2026-12-12): Meguro first (3D eye view), then slopes with Edo prints (Hongo, Ogawamachi,
+Mejirodai), a quick roll of the slopes without material (dot and circle only), and Miyamasu last (see-through 3D on
+088-089). Photos and prints are shown full screen unless side by side means something; map, top-down and eye views
+carry a virtual Fuji (small mark and name) at the screen edge in its direction (fuji()).
+
 The chapter is a map flight (aerial photo, GSI terrain) from Nippori over the viewshed maps of the thumbnail work
 (work/viewshed-a2 with buildings, work/viewshed-a2-nob without: ground from which Fuji's summit is in sight) to the
 slopes (thumbnail/slopes.json, positions approximate) and their own 250 m viewsheds (work/slope-views/<i>-with|without).
@@ -190,6 +195,7 @@ CHAYA = [139.7126, 35.7212]          # the Fujimi-chaya site plate, Gakushuin ca
 SHIBUYA_ST = [139.7016, 35.6580]
 MIYA_LINE = [[139.7027, 35.6592], [139.7047, 35.6600], [139.7068, 35.6609]]    # approximate, OSM-like trace
 AZABU = {'center': [139.723, 35.652], 'zoom': 14.1, 'pitch': 35, 'bearing': 249}
+FUJI_AZ = 248.0      # the bearing of Fuji from central Tokyo (247.5 at Nippori, 251 at Meguro), for the edge mark
 NOW_VIS = 'このあたり 250 m で、今も富士山の頂上が見える地面 (計算図)'
 
 def MONTAGE(step):
@@ -213,20 +219,45 @@ def area_outline(show=None):
 
 
 
+def fuji(cam, show=None):
+    """A virtual Fuji at the screen edge in Fuji's direction (cam = the camera bearing): a small Fuji mark and its name."""
+    rel = math.radians(FUJI_AZ - cam['bearing'] if isinstance(cam, dict) else FUJI_AZ - cam)
+    vx, vy = math.sin(rel), -math.cos(rel)
+    t = min(840 / abs(vx) if abs(vx) > 1e-6 else 1e9, 400 / abs(vy) if abs(vy) > 1e-6 else 1e9)
+    cx, cy = round(960 + t * vx), round(540 + t * vy)
+    label_y = cy + 70 if cy < 540 else cy - 75
+    return [sticker('fujisan', (cx, cy), 120, show=show), tag((cx, label_y), '富士山', show=show)]
+
+
+def at_end(c):
+    """The camera a cut ends on."""
+    return c.get('to', c.get('from'))
+
+
+V_MEG = view(MEGURO, 15.5, 52)
+V_MEG_LOW = view(MEGURO, 16.6, 72, 251)
+V_HONGO = view(HONGO, 15.0, 50)
+V_SUIDO = view([139.757, 35.7035], 14.9, 50, 249)
+V_OGAWA = view(OGAWA, 15.4, 52)
+V_SUNDAI = view([139.7618, 35.6975], 15.0, 55, 249)
+V_MEJIRO = view(MEJIRO, 15.4, 50)
+V_CHAYA = view([139.715, 35.719], 15.2, 50, 249)
+V_ROLL = WIDE
+TOPDOWN = view(MIYAMASU, 15.8, 0, 0)
+
 cuts = [
-    # ---- from Nippori up into the sky
+    # ---- from Nippori up into the sky, the viewshed map (unchanged)
     {'frags': ['039'], 'chapter_start': True, 'from': view(NIPPORI, 16.4, 60, 247), 'to': view(NIPPORI, 15.8, 58, 247),
      'overlays': [{'type': 'chapter', 'text': '空から、東京の富士見坂をめぐる', 'show': [0, 0.4]},
-                  dot(NIPPORI, '日暮里富士見坂', show=[0.45, 1])]},
+                  dot(NIPPORI, '日暮里富士見坂', show=[0.45, 1])] + fuji(247, show=[0.45, 1])},
     {'frags': ['040'], 'from': view(NIPPORI, 15.8, 58, 247), 'to': OV, 'path': 'fly',
      'overlays': [dot(NIPPORI, '日暮里富士見坂', show=[0, 0.5])]},
-    # ---- the viewshed map
     {'frags': ['041'], 'from': OV, 'to': dict(OV, zoom=11.95),
      'overlays': [pale(), big('with', show=[0.1, 1], fade=0.12), area_outline(), dot(NIPPORI, '日暮里富士見坂'),
-                  legend('■ 富士山の頂上が見える地面 (建物あり)', show=[0.1, 1]), note(NOTE_VS)]},
+                  legend('■ 富士山の頂上が見える地面 (建物あり)', show=[0.1, 1]), note(NOTE_VS)] + fuji(0)},
     {'frags': ['042'], 'from': dict(OV, zoom=11.95), 'to': {'center': [139.79, 35.745], 'zoom': 12.6, 'pitch': 0, 'bearing': 0},
      'overlays': [pale(), big('with'), area_outline(), legend('■ 富士山の頂上が見える地面 (建物あり)'),
-                  place([139.8105, 35.7560], '荒川', show=[0.15, 1]), place([139.7905, 35.7400], '隅田川', show=[0.3, 1])]},
+                  place([139.8105, 35.7560], '荒川', show=[0.15, 1]), place([139.7905, 35.7400], '隅田川', show=[0.3, 1])] + fuji(0)},
     {'frags': ['043'], 'from': {'center': [139.79, 35.745], 'zoom': 12.6, 'pitch': 0, 'bearing': 0}, 'to': dict(OV, zoom=11.9),
      'tint': 0.45,
      'overlays': [pale(), big('with'), sticker('demolition', (1460, 640), 440, show=[0.1, 1]),
@@ -235,199 +266,175 @@ cuts = [
      'overlays': [pale(), big('with', show=[0, 0.25]), big('without', show=[0.12, 1], fade=0.2), area_outline(),
                   place([139.6585, 35.785], '計算した範囲', offset=(140, 40), show=[0.4, 1]),
                   legend('■ 富士山の頂上が見える地面 (建物なし)', show=[0.12, 1]), dot(NIPPORI, '日暮里富士見坂'),
-                  note(NOTE_VS, show=[0.3, 1])]},
+                  note(NOTE_VS, show=[0.3, 1])] + fuji(0)},
     {'frags': ['045'], 'from': dict(OV, zoom=11.75), 'to': dict(OV, zoom=11.6, pitch=30),
-     'overlays': [pale(), big('without'), area_outline(), legend('■ 富士山の頂上が見える地面 (建物なし)')]},
+     'overlays': [pale(), big('without'), area_outline(), legend('■ 富士山の頂上が見える地面 (建物なし)')] + fuji(0)},
     {'frags': ['046'], 'from': dict(OV, zoom=11.6, pitch=30), 'to': dict(OV, zoom=11.5, pitch=20, center=[139.74, 35.70]),
      'overlays': [pale(), big('without'), area_outline(), legend('■ 富士山の頂上が見える地面 (建物なし)')] +
                  [spot(a, 230, show=[0.2 + 0.04 * k, 1]) for k, a in enumerate([NIPPORI, SHINDEN, HONGO, OGAWA, GOTEN, FUJIZAKA, GOKOKU, MEJIRO,
-                                                                       KUDAN, HIRAKAWA, OYOKO, SHINFUJI, AOKI, NANKAKU, MIYAMASU])]},
+                                                                            KUDAN, HIRAKAWA, OYOKO, SHINFUJI, AOKI, NANKAKU, MIYAMASU])] + fuji(0)},
     {'frags': ['047'], 'from': dict(OV, zoom=11.5, pitch=20, center=[139.74, 35.70]), 'to': WIDE,
      'overlays': [pale(), big('without'), area_outline()] + [spot(a, 280) for a in AT] +
                  [counter((70, 150), '約20', 'の坂', caption='東京の富士見坂 (数え方で 16〜24)', show=[0.1, 1]),
-                  legend('● 富士見坂 (位置は概略)', show=[0.05, 1])]},
+                  legend('● 富士見坂 (位置は概略)', show=[0.05, 1])] + fuji(0)},
+    # ---- "is there a slope from which Fuji is really seen today?"
     {'frags': ['048'], 'from': WIDE, 'to': SKY, 'path': 'fly',
-     'overlays': [spot(a, 260) for a in AT] + [toward_fuji(NIPPORI, 9000, draw=[0.15, 0.85]),
-                                               dot(NIPPORI, '日暮里', show=[0, 0.6]),
-                                               tag((1500, 150), '富士山のある南西へ', show=[0.3, 1])]},
-    # ---- Shinden, Adachi: low ground (25 s)
-    {'frags': ['049'], 'from': SKY, 'to': view(SHINDEN, 14.6, 50), 'path': 'fly',
-     'overlays': [dot(SHINDEN, 'ふじみ坂 (足立区新田)', show=[0.35, 1])]},
-    {'frags': ['050'], 'from': view(SHINDEN, 14.6, 50), 'to': view(SHINDEN, 14.0, 35, 249),
-     'overlays': [dot(SHINDEN, 'ふじみ坂'), place([139.7505, 35.7748], '荒川', show=[0.1, 1]),
-                  place([139.7470, 35.7615], '隅田川', show=[0.2, 1]),
-                  counter((70, 150), '約4', 'm', caption='ふじみ坂 (新田) の地面の高さ', show=[0.35, 1]),
-                  counter((70, 420), '約20', 'm', caption='くらべると: 日暮里富士見坂の上', show=[0.6, 1])]},
-    {'frags': ['051'], 'from': view(SHINDEN, 14.0, 35, 249), 'to': view(SHINDEN, 14.1, 35, 245), 'tint': CARD,
-     'overlays': [sticker('walking', (620, 660), 380, show=[0.05, 1]), sticker('fujisan', (1380, 560), 460, show=[0.2, 1]),
-                  tag((960, 200), '富士山を見るには、高い所へ上らないと？', show=[0.1, 1])]},
-    {'frags': ['052'], 'from': view(SHINDEN, 15.0, 30, 249), 'to': view(SHINDEN, 15.2, 30, 249),
-     'overlays': [sv(17, 'with', show=[0, 0.45]), sv(17, 'without', show=[0.35, 1], fade=0.15), ring(SHINDEN),
-                  dot(SHINDEN, 'ふじみ坂'), legend('■ 富士山の頂上が見える地面 (建物あり)', show=[0, 0.4]),
-                  legend('■ 富士山の頂上が見える地面 (建物なし)', show=[0.4, 1])]},
-    {'frags': ['053'], 'from': view(SHINDEN, 15.2, 30, 249), 'to': view(SHINDEN, 14.4, 45, 249),
-     'overlays': [sv(17, 'without'), ring(SHINDEN), dot(SHINDEN, 'ふじみ坂'),
-                  legend('■ 富士山の頂上が見える地面 (建物なし)'),
-                  tag((960, 900), '低い土地でも、建物がなければ富士山の頂上が見える', show=[0.15, 1])]},
-    # ---- Hongo: Hiroshige's carp (25 s)
-    {'frags': ['054'], 'from': view(SHINDEN, 14.4, 45, 249), 'to': view(HONGO, 15.0, 50), 'path': 'fly',
-     'overlays': [dot(HONGO, '富士見坂 (本郷)', show=[0.4, 1])]},
-    {'frags': ['055'], 'from': view(HONGO, 15.0, 50), 'to': view([139.757, 35.7035], 14.9, 50, 200),
-     'overlays': [dot(HONGO, '富士見坂 (本郷)'), place(SUIDOBASHI, '水道橋のあたり', show=[0.2, 1]),
-                  edo(HIRO063, CAP063, full=False, xy=(1240, 150), width=560, show=[0.5, 1])]},
-    {'frags': ['056'],  'from': view([139.757, 35.7035], 14.9, 50, 200), 'to': view([139.757, 35.7035], 15.0, 50, 205),
-     'overlays': [edo(HIRO063, CAP063, motion='still'),
-                  tag((1340, 420), '大きな鯉のぼり', show=[0.08, 1]),
+     'overlays': [spot(a, 260) for a in AT] + [tag((960, 900), '今も富士山が見える坂は、ある？', show=[0.2, 1])] + fuji(SKY, show=[0.4, 1])},
+    # ---- Meguro first: the simulated slope where Fuji still peeks out
+    {'frags': ['049'], 'from': SKY, 'to': V_MEG, 'path': 'fly',
+     'overlays': [dot(MEGURO, '富士見坂 (目黒駅のあたり)', show=[0.4, 1])] + fuji(V_MEG, show=[0.4, 1])},
+    {'frags': ['050'], 'from': V_MEG, 'to': dict(V_MEG, zoom=15.6),
+     'overlays': [edo(HIRO084, CAP084), tag((1300, 760), '茶屋', show=[0.35, 1])]},
+    {'frags': ['051'], 'from': dict(V_MEG, zoom=15.6), 'to': dict(V_MEG, zoom=15.7),
+     'overlays': [edo(HIRO084, CAP084, motion='still'), tag((1300, 760), '茶屋'), tag((1340, 470), '← 富士山', show=[0.2, 1])]},
+    {'frags': ['052'], 'from': dict(V_MEG_LOW, zoom=15.4, pitch=60), 'to': V_MEG_LOW,
+     'overlays': [dot(MEGURO, '富士見坂 (目黒駅のあたり)'), toward_fuji(MEGURO, 700)] + fuji(V_MEG_LOW)},
+    {'frags': ['053'], 'from': V_MEG_LOW, 'to': V_MEG_LOW,
+     'overlays': [eye('eye-meguro-with.jpg', f'目黒駅のあたりの富士見坂から ({CALC})'),
+                  tag((330, 560), '左はビル', show=[0.15, 1]), tag((1500, 640), '右もビル', show=[0.2, 1]),
+                  tag((960, 900), '下は道路', show=[0.3, 1]), tag((945, 470), '富士山 ↓', show=[0.55, 1])]},
+    {'frags': ['054'], 'tint': 0.85, 'from': V_MEG_LOW, 'to': V_MEG_LOW,
+     'overlays': [pic('eye-nippori.jpg', '日暮里: 建物が富士山を隠す', EYE_CREDIT, full=False, xy=(60, 260), width=880, motion='still'),
+                  pic('eye-meguro-with.jpg', '目黒: 建物が富士山を額縁のように切り取る', EYE_CREDIT, full=False, xy=(980, 260), width=880,
+                      motion='still', show=[0.45, 1])]},
+    {'frags': ['055'], 'tint': 0.85, 'from': V_MEG_LOW, 'to': V_MEG_LOW,
+     'overlays': [edo(HIRO084, '江戸: 目黒の茶屋から', full=False, xy=(60, 110), width=600, motion='still'),
+                  pic('eye-meguro-with.jpg', '今: 目黒のビルの谷間から (計算図)', EYE_CREDIT, full=False, xy=(720, 260), width=1150,
+                      motion='still', show=[0.1, 1])]},
+    {'frags': ['056'], 'tint': 0.85, 'from': dict(V_MEG, zoom=13.5, pitch=40), 'to': dict(V_MEG, zoom=13.0, pitch=40),
+     'overlays': MONTAGE(0.12) + [tag((960, 900), '建物に隠された坂から、昔はどんな富士山が？', show=[0.3, 1])]},
+    # ---- Hongo: Hiroshige's carp
+    {'frags': ['057'], 'from': dict(V_MEG, zoom=13.0, pitch=40), 'to': V_HONGO, 'path': 'fly',
+     'overlays': [dot(HONGO, '富士見坂 (本郷)', show=[0.5, 1])] + fuji(V_HONGO, show=[0.5, 1])},
+    {'frags': ['058'], 'from': V_HONGO, 'to': V_SUIDO,
+     'overlays': [dot(HONGO, '富士見坂 (本郷)'), place(SUIDOBASHI, '水道橋のあたり', show=[0.2, 1])] + fuji(V_SUIDO)},
+    {'frags': ['059'], 'from': V_SUIDO, 'to': dict(V_SUIDO, zoom=15.0),
+     'overlays': [edo(HIRO063, CAP063, motion='still'), tag((1340, 420), '大きな鯉のぼり', show=[0.08, 1]),
                   tag((1340, 590), '← その向こうに、富士山', show=[0.45, 1])]},
-    {'frags': ['057'], 'from': view([139.757, 35.7035], 15.0, 50, 205), 'to': view([139.757, 35.7035], 15.1, 50, 210),
-     'overlays': [edo(HIRO063, CAP063, motion='out'),
-                  tag((1440, 900), '江戸の暮らしの背景に、富士山', show=[0.15, 1])]},
-    # ---- Kanda Ogawamachi: Hokusai's Surugadai (30 s)
-    {'frags': ['058'], 'from': view([139.757, 35.7035], 15.1, 50, 210), 'to': view(OGAWA, 15.4, 52), 'path': 'fly',
-     'overlays': [dot(OGAWA, '富士見坂 (神田小川町)', show=[0.4, 1]),
-                  pic('ogawa-post.jpg', '神田小川町の富士見坂の標柱', COMMONS[f'assets/commons/{OGAWA_POST}'],
-                      full=False, xy=(1330, 170), width=480, show=[0.5, 1])]},
-    {'frags': ['059'], 'from': view(OGAWA, 15.4, 52), 'to': view([139.7618, 35.6975], 15.0, 55, 300),
+    {'frags': ['060'], 'from': dict(V_SUIDO, zoom=15.0), 'to': dict(V_SUIDO, zoom=15.1),
+     'overlays': [edo(HIRO063, CAP063, motion='out'), tag((1440, 900), '江戸の暮らしの背景に、富士山', show=[0.15, 1])]},
+    # ---- Kanda Ogawamachi: Hokusai's Surugadai
+    {'frags': ['061'], 'from': dict(V_SUIDO, zoom=15.1), 'to': V_OGAWA, 'path': 'fly',
+     'overlays': [dot(OGAWA, '富士見坂 (神田小川町)', show=[0.3, 1]),
+                  pic('ogawa-post.jpg', '神田小川町の富士見坂の標柱', COMMONS[f'assets/commons/{OGAWA_POST}'], show=[0.5, 1])] +
+                 fuji(V_OGAWA, show=[0.3, 0.5])},
+    {'frags': ['062'], 'from': V_OGAWA, 'to': V_SUNDAI,
      'overlays': [dot(OGAWA, '富士見坂 (神田小川町)'), place(SURUGADAI, '駿河台 (お茶の水)', show=[0.1, 1], offset=(0, -90)),
-                  tag((960, 900), '大学や病院が集まる高台', show=[0.45, 1])]},
-    {'frags': ['060'], 'from': view([139.7618, 35.6975], 15.0, 55, 300), 'to': view([139.7618, 35.6975], 15.1, 55, 305),
+                  tag((960, 900), '大学や病院が集まる高台', show=[0.45, 1])] + fuji(V_SUNDAI)},
+    {'frags': ['063'], 'from': V_SUNDAI, 'to': dict(V_SUNDAI, zoom=15.1),
      'overlays': [edo(SUNDAI, CAP_SUNDAI, motion='still'), tag((1270, 720), '↑ 富士山', show=[0.5, 1])]},
-    {'frags': ['061'], 'from': view([139.7618, 35.6975], 15.1, 55, 305), 'to': view([139.7618, 35.6975], 14.6, 50, 300),
-     'tint': 0.8,
-     'overlays': [edo(HIRO063, '歌川広重 (水道橋駿河台)', full=False, xy=(240, 130), width=520, motion='still'),
-                  edo(SUNDAI, '葛飾北斎 (東都駿台)', full=False, xy=(840, 250), width=900, show=[0.12, 1]),
-                  tag((1290, 960), '今の東京の真ん中で、富士山を描いた', show=[0.4, 1])]},
-    # ---- Hakusan: two slopes, a few seconds
-    {'frags': ['062'], 'from': view([139.743, 35.716], 14.3, 40, 249), 'to': view([139.743, 35.716], 14.5, 40, 249), 'path': 'fly',
-     'overlays': [sv(10, 'with', show=[0, 0.4]), sv(11, 'with', show=[0, 0.4]),
-                  sv(10, 'without', show=[0.35, 1], fade=0.12), sv(11, 'without', show=[0.35, 1], fade=0.12),
-                  dot(GOTEN, '御殿坂 (白山)', show=[0.05, 1]), dot(FUJIZAKA, '藤坂', show=[0.1, 1]),
-                  legend('■ 富士山の頂上が見える地面 (建物あり)', show=[0, 0.38]),
-                  legend('■ 富士山の頂上が見える地面 (建物なし)', show=[0.38, 1])]},
-    # ---- Gokokuji: a little is left (15 s)
-    {'frags': ['063'], 'from': view([139.743, 35.716], 14.5, 40, 249), 'to': view(GOKOKU, 15.6, 35, 249), 'path': 'fly',
-     'overlays': [sv(9, 'with', show=[0.2, 1], fade=0.1), ring(GOKOKU, show=[0.2, 1]), dot(GOKOKU, '護国寺の富士見坂のあたり', show=[0.2, 1]),
-                  legend('■ 富士山の頂上が見える地面 (建物あり)', show=[0.2, 1]),
-                  counter((70, 150), 8, '%', caption=NOW_VIS, show=[0.55, 1]),
-                  commons('Gokoku-ji_(main_hall).jpg', '護国寺の本堂', full=False, xy=(1330, 560), width=480, show=[0.4, 1])]},
-    # ---- Mejirodai: the Fuji-viewing teahouse (50 s)
-    {'frags': ['064'], 'from': view(GOKOKU, 15.6, 35, 249), 'to': view(MEJIRO, 15.4, 50), 'path': 'fly',
+    {'frags': ['064'], 'tint': 0.85, 'from': dict(V_SUNDAI, zoom=15.1), 'to': dict(V_SUNDAI, zoom=14.6),
+     'overlays': [edo(HIRO063, '歌川広重 (水道橋駿河台)', full=False, xy=(60, 110), width=600, motion='still'),
+                  edo(SUNDAI, '葛飾北斎 (東都駿台)', full=False, xy=(720, 200), width=1150, show=[0.12, 1], motion='still'),
+                  tag((960, 1000), '今の東京の真ん中で、富士山を描いた', show=[0.4, 1])]},
+    # ---- Mejirodai: the Fuji-viewing teahouse
+    {'frags': ['065'], 'from': dict(V_SUNDAI, zoom=14.6), 'to': V_MEJIRO, 'path': 'fly',
      'overlays': [dot(MEJIRO, '富士見坂 (目白台)', show=[0.35, 1]),
-                  commons('Hinashi-zaka_and_Fujimi-zaka_2026-05-17.jpg', '目白台の富士見坂 (右) と日無坂 (左)',
-                          full=False, xy=(1250, 160), width=600, show=[0.45, 1])]},
-    {'frags': ['065'], 'from': view(MEJIRO, 15.4, 50), 'to': view([139.715, 35.719], 15.2, 50, 230),
-     'overlays': [dot(MEJIRO, '富士見坂 (目白台)'), place(CHAYA, '雑司が谷の富士見茶屋のあと (今の学習院大学)', show=[0.2, 1], offset=(0, -90))]},
-    {'frags': ['066'], 'from': view([139.715, 35.719], 15.2, 50, 230), 'to': view([139.715, 35.719], 15.3, 50, 235),
-     'overlays': [pic('zoshigaya.jpg', CAP_ZOSHI, COMMONS[f'assets/commons/{ZOSHI}'])]},
-    {'frags': ['067'], 'from': view([139.715, 35.719], 15.3, 50, 235), 'to': view([139.715, 35.719], 15.4, 50, 240),
-     'overlays': [edo(KOISHIKAWA, CAP_KOISHI),
+                  commons('Hinashi-zaka_and_Fujimi-zaka_2026-05-17.jpg', '目白台の富士見坂 (右) と日無坂 (左)', show=[0.55, 1])] +
+                 fuji(V_MEJIRO, show=[0.35, 0.55])},
+    {'frags': ['066'], 'from': V_MEJIRO, 'to': V_CHAYA,
+     'overlays': [dot(MEJIRO, '富士見坂 (目白台)'), place(CHAYA, '雑司が谷の富士見茶屋のあと (今の学習院大学)', show=[0.2, 1], offset=(0, -90))] +
+                 fuji(V_CHAYA)},
+    {'frags': ['067'], 'from': V_CHAYA, 'to': dict(V_CHAYA, zoom=15.3),
+     'overlays': [pic('zoshigaya.jpg', CAP_ZOSHI, COMMONS[f'assets/commons/{ZOSHI}']),
+                  tag((1330, 560), '← 田んぼの向こうに、富士山', show=[0.45, 1])]},
+    {'frags': ['068'], 'from': dict(V_CHAYA, zoom=15.3), 'to': dict(V_CHAYA, zoom=15.4),
+     'overlays': [edo(KOISHIKAWA, '葛飾北斎も、小石川の茶屋の二階から富士山を眺める人々を描いた (冨嶽三十六景 礫川雪の旦)'),
                   tag((960, 960), '富士山を眺めること、そのものが楽しみ', show=[0.35, 1])]},
-    {'frags': ['068'], 'from': view(MEJIRO, 15.6, 40, 249), 'to': view(MEJIRO, 15.9, 40, 249),
+    {'frags': ['069'], 'from': view(MEJIRO, 15.6, 40, 249), 'to': view(MEJIRO, 15.9, 40, 249),
      'overlays': [sv(12, 'with'), ring(MEJIRO), dot(MEJIRO, '富士見坂 (目白台)'), toward_fuji(MEJIRO, 600, draw=[0.05, 0.4]),
                   legend('■ 富士山の頂上が見える地面 (建物あり)'),
-                  commons('目白台富士見坂_-_panoramio.jpg', '目白台の富士見坂 (2012 年)', full=False, xy=(1330, 170), width=480, show=[0.3, 1]),
-                  tag((700, 900), '富士山の方には、建物が並ぶ', show=[0.4, 1])]},
-    {'frags': ['069'], 'from': view(MEJIRO, 15.9, 40, 249), 'to': view(MEJIRO, 15.4, 50, 249), 'tint': CARD,
+                  tag((700, 900), '富士山の方には、建物が並ぶ', show=[0.4, 1])] + fuji(249)},
+    {'frags': ['070'], 'from': view(MEJIRO, 15.9, 40, 249), 'to': view(MEJIRO, 15.4, 50, 249), 'tint': CARD,
      'overlays': [sticker('edo_man', (620, 640), 360, show=[0.05, 1]), sticker('fujisan', (1260, 620), 420, show=[0.15, 1]),
                   sticker('question_mark', (1560, 380), 160, show=[0.5, 1]),
                   tag((960, 200), '富士山を眺める江戸の人々の思いは、この後…', show=[0.2, 1])]},
-    # ---- Kudan and Hirakawacho: a few seconds
-    {'frags': ['070'], 'from': view([139.745, 35.700], 14.0, 40, 220), 'to': view([139.742, 35.690], 14.1, 40, 200), 'path': 'fly',
-     'overlays': [sv(3, 'with', show=[0, 0.45]), sv(2, 'with', show=[0, 0.45]),
-                  sv(3, 'without', show=[0.4, 1], fade=0.12), sv(2, 'without', show=[0.4, 1], fade=0.12),
-                  dot(KUDAN, '富士見坂 (九段)'), dot(HIRAKAWA, '富士見坂 (平河町)', show=[0.1, 1]),
-                  legend('■ 富士山の頂上が見える地面 (建物あり)', show=[0, 0.42]),
-                  legend('■ 富士山の頂上が見える地面 (建物なし)', show=[0.42, 1])]},
-    # ---- Azabu and Hiroo: four slopes together (10 s)
-    {'frags': ['071'], 'from': view([139.742, 35.690], 14.1, 40, 200), 'to': AZABU, 'path': 'fly',
-     'overlays': [spot(SHINFUJI, 110, show=[0.55, 1]), spot(OYOKO, 110, show=[0.62, 1]), spot(AOKI, 110, show=[0.72, 1]),
-                  spot(NANKAKU, 110, show=[0.82, 1]),
-                  dot(SHINFUJI, '新富士見坂', show=[0.6, 1]), dot(OYOKO, '大横丁坂', show=[0.67, 1]),
-                  dot(AOKI, '青木坂', show=[0.77, 1]), dot(NANKAKU, '南郭坂', show=[0.87, 1]),
-                  counter((70, 150), 4, 'つ', caption='麻布から広尾の、狭い範囲の富士見坂', show=[0.35, 1])]},
-    {'frags': ['072'], 'from': AZABU, 'to': dict(AZABU, zoom=14.3, pitch=50, bearing=255),
-     'overlays': [{'type': 'base', 'layer': 'relief', 'show': [0.05, 1], 'fade': 0.15},
-                  dot(SHINFUJI, '新富士見坂'), dot(OYOKO, '大横丁坂'), dot(AOKI, '青木坂'), dot(NANKAKU, '南郭坂'),
-                  tag((960, 900), '台地が入り組んだ、坂の多い町 (色は地面の高さ)', show=[0.15, 1])]},
-    # ---- Miyamasu-zaka, Shibuya: the highlight (60 s+)
-    {'frags': ['073'], 'from': dict(AZABU, zoom=14.3, pitch=50, bearing=255), 'to': view(SHIBUYA_ST, 15.6, 55, 300), 'path': 'fly',
-     'overlays': [place(SHIBUYA_ST, '渋谷駅', show=[0.45, 1])]},
-    {'frags': ['074'], 'from': view(SHIBUYA_ST, 15.6, 55, 300), 'to': view([139.7045, 35.6600], 16.2, 55, 290),
-     'overlays': [place(SHIBUYA_ST, '渋谷駅'),
-                  {'type': 'line', 'coords': MIYA_LINE, 'color': YELLOW, 'width': 9, 'draw': [0.15, 0.5]},
-                  place(MIYA_LINE[2], '宮益坂 (青山の方へ上る)', show=[0.4, 1], offset=(0, -90)),
-                  commons('Miyamasu-Zaka-Shibuya-01.jpg', '今の宮益坂 (2013 年)', full=False, xy=(1440, 120), width=400, show=[0.55, 1])]},
-    {'frags': ['075'], 'from': view([139.7045, 35.6600], 16.2, 55, 290), 'to': view([139.7045, 35.6600], 16.4, 55, 285), 'tint': 0.6,
+    # ---- quick roll: one line each, the dot and its circle only
+    {'frags': ['071'], 'from': view(MEJIRO, 14.0, 40, 249), 'to': dict(WIDE, pitch=30, bearing=249, zoom=11.3), 'path': 'fly',
+     'overlays': [spot(a, 260, show=[0.3, 1]) for a in AT] + [tag((960, 900), 'このほかにも、富士見坂がたくさん', show=[0.3, 1])] +
+                 fuji(249, show=[0.3, 1])},
+    {'frags': ['072'], 'from': dict(WIDE, pitch=30, bearing=249, zoom=11.3), 'to': view(SHINDEN, 14.4, 40), 'path': 'fly',
+     'overlays': [sv(17, 'with', show=[0.4, 0.65]), sv(17, 'without', show=[0.6, 1], fade=0.12), ring(SHINDEN, show=[0.4, 1]),
+                  dot(SHINDEN, 'ふじみ坂 (足立区新田)', show=[0.4, 1])] + fuji(249)},
+    {'frags': ['073'], 'from': view(SHINDEN, 14.4, 40), 'to': view([139.743, 35.716], 14.4, 40), 'path': 'fly',
+     'overlays': [sv(10, 'with', show=[0.45, 0.7]), sv(11, 'with', show=[0.45, 0.7]),
+                  sv(10, 'without', show=[0.65, 1], fade=0.12), sv(11, 'without', show=[0.65, 1], fade=0.12),
+                  dot(GOTEN, '御殿坂 (白山)', show=[0.45, 1]), dot(FUJIZAKA, '藤坂', show=[0.5, 1])] + fuji(249)},
+    {'frags': ['074'], 'from': view([139.743, 35.716], 14.4, 40), 'to': view(GOKOKU, 15.4, 35), 'path': 'fly',
+     'overlays': [sv(9, 'with', show=[0.3, 1], fade=0.1), ring(GOKOKU, show=[0.3, 1]), dot(GOKOKU, '護国寺の富士見坂のあたり', show=[0.3, 1]),
+                  legend('■ 今も富士山の頂上が見える地面 (建物あり)', show=[0.3, 1])] + fuji(249)},
+    {'frags': ['075'], 'from': view(GOKOKU, 15.4, 35), 'to': view([139.742, 35.690], 14.1, 40), 'path': 'fly',
+     'overlays': [sv(3, 'with', show=[0.4, 0.65]), sv(2, 'with', show=[0.4, 0.65]),
+                  sv(3, 'without', show=[0.6, 1], fade=0.12), sv(2, 'without', show=[0.6, 1], fade=0.12),
+                  dot(KUDAN, '富士見坂 (九段)', show=[0.4, 1]), dot(HIRAKAWA, '富士見坂 (平河町)', show=[0.45, 1])] + fuji(249)},
+    {'frags': ['076'], 'from': view([139.742, 35.690], 14.1, 40), 'to': AZABU, 'path': 'fly',
+     'overlays': [sv(i, 'with', show=[0.4, 0.68]) for i in (5, 6, 7, 15)] +
+                 [sv(i, 'without', show=[0.63, 1], fade=0.1) for i in (5, 6, 7, 15)] +
+                 [dot(SHINFUJI, '新富士見坂', show=[0.4, 1]), dot(OYOKO, '大横丁坂', show=[0.45, 1]),
+                  dot(AOKI, '青木坂', show=[0.5, 1]), dot(NANKAKU, '南郭坂', show=[0.55, 1])] + fuji(AZABU)},
+    {'frags': ['077'], 'from': AZABU, 'to': view(HACHIMAN, 14.6, 40), 'path': 'fly',
+     'overlays': [sv(13, 'with', show=[0.5, 0.72]), sv(13, 'without', show=[0.68, 1], fade=0.1), ring(HACHIMAN, show=[0.5, 1]),
+                  dot(HACHIMAN, '八幡坂 (目黒区)', show=[0.5, 1])] + fuji(249)},
+    {'frags': ['078'], 'from': view(HACHIMAN, 14.0, 30), 'to': dict(WIDE, zoom=11.2), 'path': 'fly',
+     'overlays': [pale(show=[0.3, 1]), big('without', show=[0.35, 1]), area_outline(show=[0.35, 1])] +
+                 [sv(i, 'without', show=[0.35, 1]) for i in range(len(AT)) if i not in (1, 16)] +
+                 [spot(a, 260, show=[0.35, 1]) for i, a in enumerate(AT) if i not in (1, 16)] +
+                 [legend('■ 富士山の頂上が見える地面 (建物なし)', show=[0.35, 1])] + fuji(0, show=[0.35, 1])},
+    # ---- Miyamasu-zaka last: the payoff
+    {'frags': ['079'], 'from': dict(WIDE, zoom=11.2), 'to': view(SHIBUYA_ST, 15.6, 55, 300), 'path': 'fly',
+     'overlays': [place(SHIBUYA_ST, '渋谷駅', show=[0.55, 1])] + fuji(300, show=[0.55, 1])},
+    {'frags': ['080'], 'from': view(SHIBUYA_ST, 15.6, 55, 300), 'to': view([139.7045, 35.6600], 16.2, 55, 290),
+     'overlays': [place(SHIBUYA_ST, '渋谷駅'), {'type': 'line', 'coords': MIYA_LINE, 'color': YELLOW, 'width': 9, 'draw': [0.1, 0.4]},
+                  place(MIYA_LINE[2], '宮益坂 (青山の方へ上る)', show=[0.3, 1], offset=(0, -90)),
+                  commons('Miyamasu-Zaka-Shibuya-01.jpg', '今の宮益坂 (2013 年)', show=[0.55, 1])] + fuji(290, show=[0, 0.55])},
+    {'frags': ['081'], 'from': view([139.7045, 35.6600], 16.2, 55, 290), 'to': view([139.7045, 35.6600], 16.4, 55, 285), 'tint': 0.6,
      'overlays': [{'type': 'line', 'coords': MIYA_LINE, 'color': YELLOW, 'width': 9},
                   counter((560, 380), '富士見坂', '', caption='江戸時代の宮益坂の呼び名', scale=1.6, show=[0.3, 1])]},
-    {'frags': ['076'], 'from': view([139.7045, 35.6600], 16.4, 55, 285), 'to': view([139.7045, 35.6600], 16.5, 55, 280),
+    {'frags': ['082'], 'from': view([139.7045, 35.6600], 16.4, 55, 285), 'to': view([139.7045, 35.6600], 16.5, 55, 280),
      'overlays': [edo(ZUE, CAP_ZUE, motion='in'), tag((1500, 200), '題「冨士見坂一本松」', show=[0.55, 1])]},
-    {'frags': ['077'], 'from': view([139.7045, 35.6600], 16.5, 55, 280), 'to': view([139.7045, 35.6600], 16.6, 55, 275),
+    {'frags': ['083'], 'from': view([139.7045, 35.6600], 16.5, 55, 280), 'to': view([139.7045, 35.6600], 16.6, 55, 275),
      'overlays': [edo(ZUE, CAP_ZUE, motion='still'), tag((960, 960), 'この絵に、富士山は描かれていない', show=[0.05, 1])]},
-    {'frags': ['078'], 'tint': 0.85, 'from': view([139.7045, 35.6600], 16.6, 55, 275), 'to': view([139.7045, 35.6600], 16.7, 55, 270),
+    {'frags': ['084'], 'tint': 0.85, 'from': view([139.7045, 35.6600], 16.6, 55, 275), 'to': view([139.7045, 35.6600], 16.7, 55, 270),
      'overlays': [{'type': 'quote', 'text': '斜めに芙蓉の峰にむかふ故に名とす', 'source': '『江戸名所図会』「冨士見坂一本松」の文',
                    'marks': True, 'width': 1200, 'screen': [360, 330]},
                   tag((960, 760), '芙蓉の峰 = 富士山', show=[0.55, 1])]},
-    {'frags': ['079'], 'from': view(MIYAMASU, 16.0, 0, 0), 'to': view(MIYAMASU, 15.6, 0, 0),
+    {'frags': ['085'], 'from': dict(TOPDOWN, zoom=16.0), 'to': TOPDOWN,
      'overlays': [{'type': 'line', 'coords': MIYA_LINE, 'color': YELLOW, 'width': 9},
                   toward_fuji(MIYAMASU, 900, draw=[0.1, 0.5]),
-                  place(ahead(MIYAMASU, bearing(MIYAMASU, FUJI), 900), '富士山の方角', show=[0.45, 1], offset=(-40, -70)),
                   place(MIYA_LINE[2], '宮益坂', offset=(60, -60)),
-                  tag((960, 900), '坂が、斜めに富士山の方を向いている', show=[0.5, 1])]},
-    {'frags': ['080'], 'from': view(MIYAMASU, 15.6, 0, 0), 'to': view(MIYAMASU, 15.6, 0, 0),
-     'overlays': [eye('eye-miyamasu-with.jpg', f'宮益坂から富士山の方角 ({CALC})')]},
-    {'frags': ['081'], 'eye': {'at': ahead(MIYAMASU, 69, 3600), 'altitude': 2600, 'bearing': 249.4, 'pitch': 72},
+                  tag((960, 900), '坂が、斜めに富士山の方を向いている', show=[0.5, 1])] + fuji(TOPDOWN)},
+    {'frags': ['086'], 'from': TOPDOWN, 'to': TOPDOWN,
+     'overlays': [eye('eye-miyamasu-with.jpg', f'宮益坂から富士山の方角 ({CALC})'),
+                  tag((960, 470), '富士山は、このビルの向こう', show=[0.5, 1])]},
+    {'frags': ['087'], 'eye': {'at': ahead(MIYAMASU, 69, 3600), 'altitude': 2600, 'bearing': 249.4, 'pitch': 72},
      'overlays': [{'type': 'line', 'coords': MIYA_LINE, 'color': YELLOW, 'width': 9},
                   dict(toward_fuji(MIYAMASU, 30000, draw=[0.1, 0.6]), width=3),
                   place(MIYAMASU, '宮益坂', offset=(0, -60)),
                   place(FUJI, '富士山', show=[0.4, 1], offset=(0, -70))]},
-    {'frags': ['082'], 'from': view(MIYAMASU, 15.6, 0, 0), 'to': view(MIYAMASU, 15.6, 0, 0),
+    {'frags': ['088'], 'from': TOPDOWN, 'to': TOPDOWN,
+     'overlays': [eye('eye-miyamasu-with.jpg', f'宮益坂から富士山の方角 ({CALC})'),
+                  eye('eye-miyamasu-clear.jpg', f'建物を透かした宮益坂からの眺め ({CALC})', show=[0.62, 1])]},
+    {'frags': ['089'], 'from': TOPDOWN, 'to': TOPDOWN,
      'overlays': [eye('eye-miyamasu-clear.jpg', f'建物を透かした宮益坂からの眺め ({CALC})'),
-                  counter((90, 170), 100, '%', caption='宮益坂のまわり 250 m で、建物がなければ山頂が見える地面', show=[0.4, 1], scale=0.9)]},
-    {'frags': ['083'], 'from': view(MIYAMASU, 15.6, 50, 249), 'to': view(MIYAMASU, 15.0, 55, 249), 'tint': 0.8,
-     'overlays': [edo(ZUE, '江戸の宮益坂 (冨士見坂一本松)', full=False, xy=(110, 190), width=900, motion='still'),
-                  commons('Miyamasu-Zaka-Shibuya-01.jpg', '今の宮益坂', full=False, xy=(1180, 120), width=560, show=[0.15, 1])]},
-    # ---- Meguro: Fuji in a frame (50 s)
-    {'frags': ['084'], 'from': view(MIYAMASU, 15.0, 55, 249), 'to': view(MEGURO, 15.5, 52), 'path': 'fly',
-     'overlays': [dot(MEGURO, '富士見坂 (目黒駅のあたり)', show=[0.4, 1])]},
-    {'frags': ['085'], 'from': view(MEGURO, 15.5, 52), 'to': view(MEGURO, 15.6, 52, 252),
-     'overlays': [edo(HIRO084, CAP084, show=[0.12, 1]),
-                  tag((1300, 760), '茶屋', show=[0.3, 1]), tag((1340, 470), '← 富士山', show=[0.55, 1])]},
-    {'frags': ['086'], 'from': view(MEGURO, 15.4, 60, 251), 'to': view(MEGURO, 16.6, 72, 251),
-     'overlays': [dot(MEGURO, '富士見坂 (目黒駅のあたり)'), toward_fuji(MEGURO, 700)]},
-    {'frags': ['087'], 'from': view(MEGURO, 16.6, 72, 251), 'to': view(MEGURO, 16.6, 72, 251),
-     'overlays': [eye('eye-meguro-with.jpg', f'目黒駅のあたりの富士見坂から ({CALC})'),
-                  tag((330, 560), '左はビル', show=[0.15, 1]), tag((1500, 640), '右もビル', show=[0.2, 1]),
-                  tag((960, 900), '下は道路', show=[0.3, 1]), tag((945, 470), '富士山 ↓', show=[0.55, 1])]},
-    {'frags': ['088'], 'tint': 0.85, 'from': view(MEGURO, 16.6, 72, 251), 'to': view(MEGURO, 16.6, 72, 251),
-     'overlays': [pic('eye-nippori.jpg', '日暮里: 建物が富士山を隠す', EYE_CREDIT, full=False, xy=(60, 260), width=880, motion='still'),
-                  pic('eye-meguro-with.jpg', '目黒: 建物が富士山を額縁のように切り取る', EYE_CREDIT, full=False, xy=(980, 260), width=880,
-                      motion='still', show=[0.45, 1])]},
-    {'frags': ['089'], 'tint': 0.85, 'from': view(MEGURO, 16.6, 72, 251), 'to': view(MEGURO, 16.6, 72, 251),
-     'overlays': [edo(HIRO084, '江戸: 目黒の茶屋から', full=False, xy=(200, 140), width=520, motion='still'),
-                  pic('eye-meguro-with.jpg', '今: 目黒のビルの谷間から (計算図)', EYE_CREDIT, full=False, xy=(840, 300), width=900,
-                      motion='still', show=[0.1, 1])]},
-    # ---- Hachiman-zaka: a few seconds
-    {'frags': ['090'], 'from': view(MEGURO, 15.0, 45, 249), 'to': view(HACHIMAN, 15.0, 40, 249), 'path': 'fly',
-     'overlays': [sv(13, 'with', show=[0.3, 0.6]), sv(13, 'without', show=[0.55, 1], fade=0.12), ring(HACHIMAN, show=[0.3, 1]),
-                  dot(HACHIMAN, '八幡坂 (目黒区)', show=[0.3, 1]),
-                  legend('■ 富士山の頂上が見える地面 (建物あり)', show=[0.3, 0.57]),
-                  legend('■ 富士山の頂上が見える地面 (建物なし)', show=[0.57, 1])]},
-    # ---- summing up
-    {'frags': ['091'], 'from': view(HACHIMAN, 14.0, 30, 249), 'to': dict(WIDE, zoom=11.2), 'path': 'fly',
+                  tag((960, 470), '富士山 ↓', show=[0.1, 1]),
+                  counter((90, 170), 100, '%', caption='宮益坂のまわり 250 m で、建物がなければ山頂が見える地面', show=[0.3, 1], scale=0.9)]},
+    {'frags': ['090'], 'from': view(MIYAMASU, 15.6, 50, 249), 'to': view(MIYAMASU, 15.0, 55, 249), 'tint': 0.85,
+     'overlays': [edo(ZUE, '江戸の宮益坂 (冨士見坂一本松)', full=False, xy=(50, 200), width=1060, motion='still'),
+                  commons('Miyamasu-Zaka-Shibuya-01.jpg', '今の宮益坂', full=False, xy=(1200, 110), width=540, show=[0.15, 1])]},
+    # ---- summing up (unchanged)
+    {'frags': ['091'], 'from': view(MIYAMASU, 14.0, 30, 249), 'to': dict(WIDE, zoom=11.2), 'path': 'fly',
      'overlays': [pale(show=[0.25, 1]), big('without', show=[0.3, 1]), area_outline(show=[0.3, 1])] +
                  [sv(i, 'without', show=[0.3, 1]) for i in range(len(AT)) if i not in (1, 16)] +
                  [spot(a, 260, show=[0.3, 1]) for i, a in enumerate(AT) if i not in (1, 16)] +
-                 [legend('■ 富士山の頂上が見える地面 (建物なし)', show=[0.3, 1])]},
-    {'frags': ['092'], 'tint': 0.85, 'from': dict(WIDE, zoom=11.2), 'to': dict(WIDE, zoom=11.3),
-     'overlays': MONTAGE(0.1)},
+                 [legend('■ 富士山の頂上が見える地面 (建物なし)', show=[0.3, 1])] + fuji(0, show=[0.3, 1])},
+    {'frags': ['092'], 'tint': 0.85, 'from': dict(WIDE, zoom=11.2), 'to': dict(WIDE, zoom=11.3), 'overlays': MONTAGE(0.1)},
     {'frags': ['093'], 'tint': 0.85, 'from': dict(WIDE, zoom=11.3), 'to': dict(WIDE, zoom=11.35),
      'overlays': MONTAGE(None) + [tag((960, 900), '江戸の人々は、富士山を眺めて暮らしていた', show=[0.15, 1])]},
     {'frags': ['094'], 'from': dict(WIDE, zoom=11.35), 'to': {'center': [139.648, 35.603], 'zoom': 12.2, 'pitch': 30, 'bearing': 0},
      'path': 'fly',
      'overlays': [spot(a, 200) for i, a in enumerate(AT) if i not in (1, 16)] +
                  [dot(DENEN, '田園調布の富士見坂', show=[0.35, 1]), dot(OKAMOTO, '岡本三丁目の坂', show=[0.45, 1]),
-                  tag((1500, 150), 'この 2 つは、最後に', show=[0.6, 1])]},
+                  tag((1500, 150), 'この 2 つは、最後に', show=[0.6, 1])] + fuji(0, show=[0.35, 1])},
     {'frags': ['095'], 'from': {'center': [139.648, 35.603], 'zoom': 12.2, 'pitch': 30, 'bearing': 0},
      'to': {'center': [139.70, 35.68], 'zoom': 11.6, 'pitch': 40, 'bearing': 249}, 'tint': CARD,
      'overlays': [sticker('question_mark', (1380, 560), 300, show=[0.1, 1]), sticker('smartphone_map', (640, 600), 360, show=[0.05, 1]),
