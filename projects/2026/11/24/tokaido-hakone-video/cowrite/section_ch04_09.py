@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from section_builder import ROOT, build  # noqa: E402
 from section_ch01_03 import (  # noqa: E402
     ASHIGARA, ASHINOKO, CARD, FEAT, FUJI, GOLD, GREY, GREEN, MISHIMA, MYSTERY, ODAWARA, ORANGE, BLUE, WIDE,
-    RED, TERRAIN, chapter, counter, line, mid, photo, progress, screen_tag, sticker, tag, base as BASE01)
+    RED, REASON, TERRAIN, chapter, counter, line, mid, photo, progress, screen_tag, sticker, tag, base as BASE01)
 
 # ---- route data
 NORTH = FEAT['ashigara_walk_odawara_mishima']      # walking route over the Ashigara pass (computed, approximate)
@@ -116,7 +116,8 @@ def hud(n, new_at=None, mystery=True):
 
 def reason_card(n, text, stickers, xy_text=(960, 560)):
     big = {'type': 'counter', 'screen': [560, 300], 'value': f'理由その{"一二三四"[n - 1]}', 'scale': 1.3}
-    return [big, screen_tag(xy_text, text, show=[0.15, 1])] + stickers + hud(n, new_at=0.6)
+    # The reason being told is framed in the reason colour, the same as the progress tag in the corner.
+    return [big, dict(screen_tag(xy_text, text, show=[0.15, 1]), color=REASON)] + stickers + hud(n, new_at=0.6)
 
 
 cuts = [

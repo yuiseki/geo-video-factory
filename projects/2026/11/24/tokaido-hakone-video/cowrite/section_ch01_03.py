@@ -72,7 +72,9 @@ def counter(xy, value, unit='', caption=None, prefix=None, show=None, count=None
 
 
 def chapter(kicker, text, show=None):
-    o = {'type': 'chapter', 'kicker': kicker, 'text': text}
+    # The chapter number (kicker, 第N章) is for the script only; viewers see just the title
+    # (owner, 2026-12-12: 「第何章」みたいなものは視聴者にとっては不要).
+    o = {'type': 'chapter', 'text': text}
     if show:
         o['show'] = show
     return o

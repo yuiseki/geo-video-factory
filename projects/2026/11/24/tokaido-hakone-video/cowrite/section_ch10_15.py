@@ -165,11 +165,11 @@ cuts = [
                   sticker('steam_locomotive', (1350, 800), 360, show=[0.62, 1]), M()]},
     {'frags': ['101'], 'from': WIDE, 'to': dict(WIDE, zoom=10.35), 'tint': CARD,
      'overlays': [counter((680, 380), '理由その五', scale=1.4),
-                  ctag((960, 650), '乗り物が変わり、登れる坂が変わった', show=[0.25, 1]),
+                  ctag((960, 650), '乗り物が変わり、登れる坂が変わった', REASON, show=[0.25, 1]),
                   sticker('steam_locomotive', (960, 850), 300, show=[0.25, 1]), M()]},
     # ---- Chapter 11: two Tokaidos again
     {'frags': ['102', '103'], 'chapter_start': True, 'from': FAR, 'to': WIDE,
-     'overlays': [chapter('第11章', '山場その 2: 道の東海道と、鉄道の東海道', show=[0, 0.36]),
+     'overlays': [chapter('第11章', '道の東海道と、鉄道の東海道', show=[0, 0.36]),
                   line(ORANGE, LINES[ORANGE], draw=[0.4, 0.6], width=9), line(GREEN, LINES[GREEN], draw=[0.4, 0.6], width=9),
                   screen_tag((960, 70), '「東海道」が、また二本に', show=[0.4, 1]),
                   tag(mid(LINES[ORANGE], 0.55), '人が歩く東海道: 真ん中の箱根', ORANGE, (120, 120), show=[at(['102', '103'], 1, True, 0.1), 1]),
@@ -240,7 +240,7 @@ cuts = [
                   counter((1150, 560), 48.7, 'km', caption='国府津〜沼津 (熱海まわり)', decimals=1, scale=1.4, show=[0.7, 1]), M()]},
     {'frags': ['116'], 'from': WIDE, 'to': dict(WIDE, zoom=10.35), 'tint': CARD,
      'overlays': [counter((680, 380), '理由その六', scale=1.4),
-                  ctag((960, 650), '山を越えずに、下を掘る技術が生まれた', show=[0.25, 1]),
+                  ctag((960, 650), '山を越えずに、下を掘る技術が生まれた', REASON, show=[0.25, 1]),
                   sticker('tunnel_construction', (960, 850), 260, show=[0.25, 1]), M()]},
     {'frags': ['117'], 'from': NORTH_VIEW, 'to': dict(NORTH_VIEW, zoom=11.0, bearing=-25),
      'overlays': [line(GREEN, LINES[GREEN], width=9),
@@ -308,7 +308,7 @@ def reasons_right(show_from=(None, None), header=None):
 
 cuts += [
     {'frags': ['126'], 'chapter_start': True, 'from': FAR, 'to': dict(FAR, zoom=10.15), 'tint': 0.68,
-     'overlays': [chapter('第14章', '種明かし: 古代の謎を解く', show=[0, 0.38]),
+     'overlays': [chapter('第14章', '古代の謎を解く', show=[0, 0.38]),
                   counter((620, 360), 1.6, '倍', caption='足柄を回る道にかかる時間 (計算)', decimals=1, scale=2.0, show=[0.45, 1]),
                   ctag((960, 760), '古代の人は、なぜ遠回りをした？', show=[0.6, 1]),
                   sticker('tired_walking_woman', (1600, 760), 260, show=[0.45, 1]), M(0.4)]},
@@ -360,7 +360,7 @@ cuts += [
         SOLVED]},
     # ---- Chapter 15: ending
     {'frags': ['143'], 'chapter_start': True, 'from': FAR, 'to': {'center': [139.03, 35.2], 'zoom': 10.45, 'pitch': 52, 'bearing': -25},
-     'overlays': [chapter('第15章', '結び', show=[0, 0.3])] + [dict(l, draw=[0.32, 0.6]) for l in three()] +
+     'overlays': [chapter('第15章', '山の向こうに並ぶ、三本の道', show=[0, 0.3])] + [dict(l, draw=[0.32, 0.6]) for l in three()] +
                  [tag([138.93, 35.3], '北: 足柄・御殿場', GREEN, (-300, -110), show=[0.55, 1]),
                   tag([139.03, 35.196], '中: 箱根', ORANGE, (380, -160), show=[0.62, 1]),
                   tag([139.075, 35.1], '南: 熱海・丹那', BLUE, (300, 150), show=[0.69, 1]),

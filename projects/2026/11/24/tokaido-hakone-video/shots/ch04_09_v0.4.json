@@ -38,7 +38,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第4章",
      "text": "富士山が道を塞いだ",
      "show": [
       0,
@@ -1666,7 +1665,8 @@
      "show": [
       0.15,
       1
-     ]
+     ],
+     "color": "#ff8fab"
     },
     {
      "type": "sticker",
@@ -1750,7 +1750,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第5章",
      "text": "駅と、人と、馬",
      "show": [
       0,
@@ -6164,7 +6163,8 @@
      "show": [
       0.15,
       1
-     ]
+     ],
+     "color": "#ff8fab"
     },
     {
      "type": "sticker",
@@ -6263,7 +6263,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第6章",
      "text": "鎌倉へ: 二本の東海道",
      "show": [
       0,
@@ -10777,7 +10776,8 @@
      "show": [
       0.15,
       1
-     ]
+     ],
+     "color": "#ff8fab"
     },
     {
      "type": "sticker",
@@ -10876,7 +10876,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第7章",
      "text": "室町と戦国: 関銭と火山",
      "show": [
       0,
@@ -17174,7 +17173,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第8章",
      "text": "中: 江戸の東海道と、道を引き寄せた関所",
      "show": [
       0,
@@ -52578,7 +52576,8 @@
      "show": [
       0.15,
       1
-     ]
+     ],
+     "color": "#ff8fab"
     },
     {
      "type": "sticker",
@@ -59276,7 +59275,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第9章",
      "text": "疲れと泊まりでは、道は変わらない",
      "show": [
       0,

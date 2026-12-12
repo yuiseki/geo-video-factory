@@ -37,7 +37,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第10章",
      "text": "明治: 鉄道は坂を登れない",
      "show": [
       0,
@@ -15383,7 +15382,8 @@
      "show": [
       0.25,
       1
-     ]
+     ],
+     "color": "#ff8fab"
     },
     {
      "type": "sticker",
@@ -15467,8 +15467,7 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第11章",
-     "text": "山場その 2: 道の東海道と、鉄道の東海道",
+     "text": "道の東海道と、鉄道の東海道",
      "show": [
       0,
       0.36
@@ -22675,7 +22674,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第12章",
      "text": "南: 山の下を掘る",
      "show": [
       0,
@@ -32371,7 +32369,8 @@
      "show": [
       0.25,
       1
-     ]
+     ],
+     "color": "#ff8fab"
     },
     {
      "type": "sticker",
@@ -34413,7 +34412,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第13章",
      "text": "戦後: 北は三たび選ばれる",
      "show": [
       0,
@@ -65759,8 +65757,7 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第14章",
-     "text": "種明かし: 古代の謎を解く",
+     "text": "古代の謎を解く",
      "show": [
       0,
       0.38
@@ -70841,8 +70838,7 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第15章",
-     "text": "結び",
+     "text": "山の向こうに並ぶ、三本の道",
      "show": [
       0,
       0.3

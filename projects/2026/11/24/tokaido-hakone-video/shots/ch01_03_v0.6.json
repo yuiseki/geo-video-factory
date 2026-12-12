@@ -37,7 +37,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第1章",
      "text": "一本だと思っている東海道"
     },
     {
@@ -8480,7 +8479,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第2章",
      "text": "道より前に、山があった",
      "show": [
       0,
@@ -8816,7 +8814,6 @@
    "overlays": [
     {
      "type": "chapter",
-     "kicker": "第3章",
      "text": "北: 古代の東海道は、足柄を越えた",
      "show": [
       0,
