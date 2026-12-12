@@ -20,7 +20,7 @@ import {
   typeCount,
   chartGeometry,
 } from '../src/lib.js';
-import { colorReliefRamp, exaggerationAt, keyedValue } from '../src/terrain.js';
+import { buildingExaggerationAt, colorReliefRamp, exaggerationAt, keyedValue } from '../src/terrain.js';
 import { parseWav, writeWav } from '../src/voice.js';
 import { countValue, counterNumber, odometerColumns } from '../src/counter.js';
 import type { CameraKey } from '../src/types.js';
@@ -268,4 +268,12 @@ test('entered: a carried-over overlay (enter none) is already in place, a poppin
   assert.equal(entered(undefined, 0), 0);
   assert.equal(entered(undefined, 0.3), 0.3);
   assert.equal(entered('pop', 0.3), 0.3);
+});
+
+test('buildingExaggerationAt: buildings follow the terrain only when there is terrain', () => {
+  assert.equal(buildingExaggerationAt({ exaggeration: 2, plateauBuildings: {} }, 0), 2);
+  assert.equal(buildingExaggerationAt({ exaggeration: [[0, 1], [10, 3]], plateauBuildings: {} }, 5), 2);
+  assert.equal(buildingExaggerationAt({ exaggeration: [[0, 0], [10, 2]], plateauBuildings: {} }, 0), 0);   // flat, still terrain
+  assert.equal(buildingExaggerationAt({ exaggeration: 0, plateauBuildings: {} }, 0), 1);                 // no terrain: true heights
+  assert.equal(buildingExaggerationAt({ plateauBuildings: {} }, 0), 1);
 });

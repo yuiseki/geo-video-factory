@@ -27,6 +27,19 @@ export function exaggerationAt(
   return keyedValue(spec.exaggeration, sec, spec.plateauBuildings ? 1 : 1.3);
 }
 
+/**
+ * The exaggeration buildings stand on: the terrain's while the style has terrain (some exaggeration above 0), else 1,
+ * since without terrain the map is flat and buildings keep the true heights they always had.
+ */
+export function buildingExaggerationAt(
+  spec: { exaggeration?: number | [number, number][]; plateauBuildings?: unknown },
+  sec: number,
+): number {
+  const keys = spec.exaggeration;
+  const terrain = Array.isArray(keys) ? keys.some(([, v]) => v > 0) : exaggerationAt(spec, 0) > 0;
+  return terrain ? Math.max(0, exaggerationAt(spec, sec)) : 1;
+}
+
 /** MapLibre color-relief ramp from [metres, colour] stops, in rising order. */
 export function colorReliefRamp(stops: [number, string][]): unknown[] {
   if (stops.length < 2) throw new Error('colorRelief needs at least 2 stops');

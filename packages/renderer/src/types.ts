@@ -484,6 +484,11 @@ export interface PlateauBuildingsConfig {
   outline?: { color?: string; opacity?: number; angle?: number };
   /** [foot metres above sea level, 0..1] keys: buildings standing lower stay denser (multiplies opacity). */
   opacityByFoot?: [number, number][];
+  /**
+   * Buildings grow and wither by a level: [seconds, metres above sea level] keys; a building stands when its foot is
+   * below the level, over width metres (default 4). Raise the level from the valley floor to fill the valley.
+   */
+  grow?: { level: [number, number][]; width?: number };
 }
 
 /** Elevation tint drawn on the ground from the DEM (MapLibre color-relief), under the hillshade. */

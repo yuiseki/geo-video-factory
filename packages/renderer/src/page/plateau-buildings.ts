@@ -1,4 +1,4 @@
-import { addBuildingOutlines, applyFootOpacity, liftBuildingsToTerrain } from './terrain-lift.js';
+import { addBuildingOutlines, applyFootOpacity, createMotionUniforms, markFeet, patchBuildingMotion, type MotionUniforms } from './terrain-lift.js';
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { isBakedGltf, prepareBakedScene } from './baked-tiles.js';
@@ -150,12 +150,14 @@ interface BuildingGroup {
   city: CityUniforms;
   config: PlateauBuildingsConfig;
   currentOpacity: number;
+  motion: MotionUniforms;
   totalTiles: number;
   loadedTiles: () => number;
 }
 
 /** One manifest: its own origin, lights and wave uniforms, so several cities can share a render. */
-async function loadGroup(config: PlateauBuildingsConfig, exaggeration: number): Promise<BuildingGroup> {
+async function loadGroup(config: PlateauBuildingsConfig): Promise<BuildingGroup> {
+  const motion = createMotionUniforms();
   const { manifest, url } = await readManifest(config.manifest);
   if (!manifest.center) throw new Error('PLATEAU manifest must define a WGS84 center');
   const center = manifest.center;
@@ -250,9 +252,10 @@ async function loadGroup(config: PlateauBuildingsConfig, exaggeration: number): 
       } else {
         tuneMaterials(gltf.scene);
       }
-      liftBuildingsToTerrain(gltf.scene, exaggeration);
+      markFeet(gltf.scene);
       if (config.outline) addBuildingOutlines(gltf.scene, config.outline);
       if (config.opacityByFoot) applyFootOpacity(gltf.scene, config.opacityByFoot);
+      patchBuildingMotion(gltf.scene, motion, Boolean(config.opacityByFoot));
       scene.add(gltf.scene);
       loadedTiles++;
     }
@@ -262,16 +265,16 @@ async function loadGroup(config: PlateauBuildingsConfig, exaggeration: number): 
   } finally {
     draco.dispose();
   }
-  return { scene, localToMercator, lights, city, config, currentOpacity: 1, totalTiles: manifest.tiles.length, loadedTiles: () => loadedTiles };
+  return { scene, localToMercator, lights, city, config, currentOpacity: 1, motion, totalTiles: manifest.tiles.length, loadedTiles: () => loadedTiles };
 }
 
 export async function addPlateauBuildings(
   map: MapLibre,
   configs: PlateauBuildingsConfig | PlateauBuildingsConfig[],
-  exaggeration = 1,
+  exaggeration: (sec: number) => number = () => 1,
 ): Promise<PlateauBuildingsLayer> {
   const list = Array.isArray(configs) ? configs : [configs];
-  const groups = await Promise.all(list.map((config) => loadGroup(config, exaggeration)));
+  const groups = await Promise.all(list.map((config) => loadGroup(config)));
   let renderer: THREE.WebGLRenderer | undefined;
   const camera = new THREE.Camera();
   const layer: CustomLayerInterface = {
@@ -315,6 +318,9 @@ export async function addPlateauBuildings(
     for (const group of groups) {
       group.city.uCityGrowRadius.value = revealRadius(group.config.reveal, sec);
       group.city.uCityPaintRadius.value = paintRadius(group.config.reveal, sec);
+      group.motion.uTerrainLift.value = exaggeration(sec) - 1;
+      group.motion.uGrowLevel.value = group.config.grow ? keyframeValue(group.config.grow.level, sec) : 1e9;
+      group.motion.uGrowWidth.value = group.config.grow?.width ?? 4;
       if (group.config.opacity !== undefined) {
         group.currentOpacity = buildingOpacity(group.config.opacity, sec);
         applyBuildingOpacity(group.scene, group.currentOpacity);

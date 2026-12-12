@@ -2,7 +2,7 @@
 import { creditBoxStyle, creditText } from '../overlay-position.js';
 import * as maplibregl from 'maplibre-gl';
 import { cameraAt, locate, shotCameraKeys } from '../lib.js';
-import { exaggerationAt, keyedValue } from '../terrain.js';
+import { buildingExaggerationAt, exaggerationAt, keyedValue } from '../terrain.js';
 import type { Shot, ShotSpec } from '../types.js';
 import { buildMapStyle } from './map-style.js';
 import { registerMapProtocols } from './map-protocols.js';
@@ -94,8 +94,8 @@ async function init(s: ShotSpec): Promise<'idle' | 'timeout'> {
   configureOverlayRenderer({ map, spec, overlayEl, tintEl });
   await Promise.all([new Promise<void>((resolve) => map.once('load', resolve)), preloadChoroplethLabels(spec)]);
   if (spec.plateauBuildings) {
-    // buildings stand on the raised ground of a constant exaggeration; keyed exaggeration leaves them at 1
-    buildings = await addPlateauBuildings(map as unknown as maplibregl.Map, spec.plateauBuildings, typeof spec.exaggeration === 'number' ? spec.exaggeration : 1);
+    // buildings stand on the raised ground, frame by frame
+    buildings = await addPlateauBuildings(map as unknown as maplibregl.Map, spec.plateauBuildings, (sec) => buildingExaggerationAt(spec, sec));
   }
   // the decoration layer has no map to transition
   if (spec.layer !== 'overlay' && spec.shots.some((shot) => shot.vfxIn)) {
