@@ -1,0 +1,5 @@
+{
+ "_source": "OSM の railway=station のノード (JR の駅)。overpass.yuiseki.net、データ時刻 2025-09-14",
+ "ueno": {"label": "上野", "osm_node": 236578444, "lon": 139.7766557, "lat": 35.7133757},
+ "akihabara": {"label": "秋葉原", "osm_node": 6780109836, "lon": 139.7731217, "lat": 35.6983609}
+}

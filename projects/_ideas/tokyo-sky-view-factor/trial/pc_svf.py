@@ -37,9 +37,13 @@ def sheets(pc_dir: Path, tsv: Path, area: str):
     return [l.split("\t")[1] for l in tsv.read_text().splitlines()[1:] if l.split("\t")[0] == area]
 
 
-def grids(pc_dir: Path, names, x0, y0, half):
+def grids(pc_dir: Path, names, x0, y0, half, res=RES_M):
+    """(DSM, DTM, sheets read, loaded) on a res grid of the square x0 +- half, y0 +- half (row 0 north). `loaded` is
+    True inside the sheets read: outside them the DSM is the filled-in ground, not a measurement."""
     import laspy
+    RES_M = res
     n = int(2 * half / RES_M)
+    loaded = np.zeros((n, n), bool)
     dsm = np.full((n, n), -np.inf)
     gsum, gn = np.zeros((n, n)), np.zeros((n, n))
     used = []
@@ -60,12 +64,15 @@ def grids(pc_dir: Path, names, x0, y0, half):
         np.add.at(gsum, (row[g], col[g]), Z[g])
         np.add.at(gn, (row[g], col[g]), 1)
         used.append(m)
+        c0, c1 = [int(np.clip(np.floor((v - (x0 - half)) / RES_M), 0, n)) for v in (h.mins[0], h.maxs[0])]
+        r0, r1 = [int(np.clip(np.floor(((y0 + half) - v) / RES_M), 0, n)) for v in (h.maxs[1], h.mins[1])]
+        loaded[r0:r1 + 1, c0:c1 + 1] = True
         print("read", m, flush=True)
     from scipy import ndimage
     dtm = np.where(gn > 0, gsum / np.maximum(gn, 1), np.nan)
     dtm = dtm[tuple(ndimage.distance_transform_edt(np.isnan(dtm), return_distances=False, return_indices=True))]
     dsm = np.where(np.isfinite(dsm), dsm, dtm)          # cells no pulse came back from: water, glass, shadow
-    return dsm, dtm, used
+    return dsm, dtm, used, loaded
 
 
 def main(site, pc_dir, tsv, area):
@@ -77,7 +84,7 @@ def main(site, pc_dir, tsv, area):
     tf = Transformer.from_crs(4326, 6677, always_xy=True)
     x0, y0 = tf.transform(s["lon"], s["lat"])
     half = s["half_m"] + RADIUS_M
-    dsm, dtm, used = grids(Path(pc_dir), sheets(Path(pc_dir), Path(tsv), area), x0, y0, half)
+    dsm, dtm, used, _ = grids(Path(pc_dir), sheets(Path(pc_dir), Path(tsv), area), x0, y0, half)
     corner = (x0 - half, y0 + half)
     ex, ey = tf.transform([float(r["lon"]) for r in rows], [float(r["lat"]) for r in rows])
     ex, ey = np.asarray(ex), np.asarray(ey)
