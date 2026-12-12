@@ -1,0 +1,688 @@
+{
+ "width": 1280,
+ "height": 720,
+ "fps": 30,
+ "base": "relief",
+ "dem": "gsi",
+ "exaggeration": 6.0,
+ "hillshade": 0.5,
+ "creditBar": true,
+ "credits": [
+  "声: VOICEVOX:雀松朱司"
+ ],
+ "shots": [
+  {
+   "duration": 4.976,
+   "from": {
+    "center": [
+     139.74,
+     35.7
+    ],
+    "zoom": 10.35,
+    "pitch": 58,
+    "bearing": 285
+   },
+   "to": {
+    "center": [
+     139.72,
+     35.7
+    ],
+    "zoom": 10.5,
+    "pitch": 62,
+    "bearing": 275
+   },
+   "overlays": [
+    {
+     "type": "chapter",
+     "text": "なぜ、東京には富士見坂が多いのか",
+     "show": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "type": "note",
+     "text": "地形は地理院タイルの標高による。高さは強調している",
+     "show": [
+      0.6,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 8.543,
+   "from": {
+    "center": [
+     139.72,
+     35.7
+    ],
+    "zoom": 10.5,
+    "pitch": 62,
+    "bearing": 275
+   },
+   "to": {
+    "center": [
+     139.7,
+     35.71
+    ],
+    "zoom": 10.55,
+    "pitch": 64,
+    "bearing": 265
+   },
+   "overlays": [
+    {
+     "type": "note",
+     "text": "地形は地理院タイルの標高による。高さは強調している"
+    },
+    {
+     "type": "label",
+     "at": [
+      139.6,
+      35.715
+     ],
+     "text": "武蔵野台地 (高い土地)",
+     "style": "tag",
+     "offset": [
+      0,
+      -120
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15,
+     "show": [
+      0.05,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.84,
+      35.725
+     ],
+     "text": "川が運んだ土の、低い土地",
+     "style": "tag",
+     "offset": [
+      0,
+      -90
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15,
+     "show": [
+      0.5,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 4.073,
+   "from": {
+    "center": [
+     139.772,
+     35.727
+    ],
+    "zoom": 13.6,
+    "pitch": 66,
+    "bearing": 255
+   },
+   "to": {
+    "center": [
+     139.768,
+     35.729
+    ],
+    "zoom": 14.0,
+    "pitch": 70,
+    "bearing": 250
+   },
+   "overlays": [
+    {
+     "type": "note",
+     "text": "地形は地理院タイルの標高による。高さは強調している"
+    },
+    {
+     "type": "label",
+     "at": [
+      139.765,
+      35.7275
+     ],
+     "text": "台地",
+     "style": "tag",
+     "offset": [
+      -300,
+      -40
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15
+    },
+    {
+     "type": "label",
+     "at": [
+      139.7735,
+      35.73
+     ],
+     "text": "低地",
+     "style": "tag",
+     "offset": [
+      120,
+      40
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15
+    },
+    {
+     "type": "label",
+     "at": [
+      139.76723,
+      35.72984
+     ],
+     "text": "台地の縁の坂 (日暮里富士見坂)",
+     "style": "tag",
+     "offset": [
+      160,
+      -170
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15,
+     "show": [
+      0.35,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 5.46,
+   "from": {
+    "center": [
+     139.74,
+     35.715
+    ],
+    "zoom": 11.6,
+    "pitch": 74,
+    "bearing": 247
+   },
+   "to": {
+    "center": [
+     139.7,
+     35.7
+    ],
+    "zoom": 11.0,
+    "pitch": 76,
+    "bearing": 247
+   },
+   "overlays": [
+    {
+     "type": "note",
+     "text": "地形は地理院タイルの標高による。高さは強調している"
+    },
+    {
+     "type": "line",
+     "coords": [
+      [
+       139.76723,
+       35.72984
+      ],
+      [
+       139.2472965,
+       35.545233
+      ]
+     ],
+     "color": "#ffd84a",
+     "width": 7,
+     "draw": [
+      0.0,
+      0.45
+     ],
+     "fade": 0
+    },
+    {
+     "type": "label",
+     "screen": [
+      960,
+      150
+     ],
+     "text": "台地の縁に立つと、西の空が開ける",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.05,
+      1
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/tele-dem.png",
+     "caption": "その先に、富士山 (日暮里富士見坂の上、建物が無いとしたとき)",
+     "credit": "計算図: 地理院タイル (標高、空中写真)、地球の丸みと大気の屈折で補正、建物は描いていない",
+     "motion": "in",
+     "screen": [
+      1020,
+      330
+     ],
+     "width": 860,
+     "show": [
+      0.45,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 5.001,
+   "from": {
+    "center": [
+     139.7,
+     35.7
+    ],
+    "zoom": 11.0,
+    "pitch": 76,
+    "bearing": 247
+   },
+   "to": {
+    "center": [
+     139.7,
+     35.7
+    ],
+    "zoom": 11.0,
+    "pitch": 76,
+    "bearing": 247
+   },
+   "overlays": [
+    {
+     "type": "panel",
+     "src": "assets/quote/fujimizaka-yanesen/x-slope-1990-01-01.jpg",
+     "caption": "日暮里富士見坂から見た富士山 (1990 年 1 月 1 日)",
+     "credit": "写真：石川正さん撮影、日暮里富士見坂を守る会「富士見坂通信」(fujimizaka.yanesen.org) より引用",
+     "motion": "in",
+     "screen": [
+      260,
+      230
+     ],
+     "width": 1400
+    },
+    {
+     "type": "label",
+     "screen": [
+      960,
+      130
+     ],
+     "text": "坂の上から富士山が見えれば、富士見坂",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.15,
+      1
+     ]
+    }
+   ],
+   "tint": 0.72
+  },
+  {
+   "duration": 10.505,
+   "from": {
+    "center": [
+     139.752,
+     35.697
+    ],
+    "zoom": 14.2,
+    "pitch": 62,
+    "bearing": 255
+   },
+   "to": {
+    "center": [
+     139.749,
+     35.697
+    ],
+    "zoom": 14.5,
+    "pitch": 64,
+    "bearing": 250
+   },
+   "overlays": [
+    {
+     "type": "base",
+     "layer": "seamlessphoto",
+     "fade": 0
+    },
+    {
+     "type": "label",
+     "at": [
+      139.7488,
+      35.6957
+     ],
+     "text": "九段坂",
+     "style": "tag",
+     "offset": [
+      60,
+      -90
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15
+    },
+    {
+     "type": "label",
+     "at": [
+      139.7445,
+      35.699
+     ],
+     "text": "千代田区 富士見",
+     "style": "tag",
+     "offset": [
+      -40,
+      -130
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15,
+     "show": [
+      0.25,
+      1
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "assets/commons/三番町通りより不二を望む図.jpg",
+     "caption": "三番町通りから富士山を望む (1898 年)",
+     "credit": "絵：東陽堂『風俗画報』 / Wikimedia Commons (パブリックドメイン)",
+     "motion": "in",
+     "screen": [
+      60,
+      300
+     ],
+     "width": 760,
+     "show": [
+      0.3,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      960,
+      960
+     ],
+     "text": "町の名前は、九段坂の上から富士山が見えたことから (千代田区の説明)",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.45,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 4.159,
+   "from": {
+    "center": [
+     139.68,
+     35.73
+    ],
+    "zoom": 12.2,
+    "pitch": 55,
+    "bearing": 270
+   },
+   "to": {
+    "center": [
+     139.68,
+     35.73
+    ],
+    "zoom": 12.2,
+    "pitch": 55,
+    "bearing": 270
+   },
+   "overlays": [
+    {
+     "type": "base",
+     "layer": "seamlessphoto",
+     "fade": 0
+    },
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/edo_man.png",
+     "screen": [
+      520,
+      339
+     ],
+     "width": 360,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.15
+    },
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/buildings.png",
+     "screen": [
+      1040,
+      453
+     ],
+     "width": 420,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.15,
+     "show": [
+      0.4,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      960,
+      220
+     ],
+     "text": "富士山の名前を付けたのは、江戸の人々だけではない",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.1,
+      1
+     ]
+    }
+   ],
+   "tint": 0.72
+  },
+  {
+   "duration": 11.817,
+   "from": {
+    "center": [
+     139.68,
+     35.73
+    ],
+    "zoom": 12.2,
+    "pitch": 55,
+    "bearing": 270
+   },
+   "to": {
+    "center": [
+     139.64,
+     35.735
+    ],
+    "zoom": 13.4,
+    "pitch": 60,
+    "bearing": 255
+   },
+   "overlays": [
+    {
+     "type": "base",
+     "layer": "seamlessphoto",
+     "fade": 0
+    },
+    {
+     "type": "label",
+     "at": [
+      139.6296,
+      35.7358
+     ],
+     "text": "練馬区 富士見台",
+     "style": "tag",
+     "offset": [
+      0,
+      -110
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15
+    },
+    {
+     "type": "panel",
+     "src": "assets/commons/Seibu-railway-Fujimidai-station-platform.jpg",
+     "caption": "西武池袋線 富士見台駅",
+     "credit": "写真：LERK / Wikimedia Commons (CC BY 3.0)",
+     "motion": "in",
+     "screen": [
+      1160,
+      370
+     ],
+     "width": 720,
+     "show": [
+      0.1,
+      1
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      70,
+      180
+     ],
+     "value": "昭和10年代",
+     "unit": "",
+     "scale": 1.0,
+     "caption": "新しい住宅地の名前に",
+     "show": [
+      0.05,
+      1
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      70,
+      430
+     ],
+     "value": "1939",
+     "unit": "年",
+     "scale": 1.0,
+     "caption": "駅の名前に",
+     "show": [
+      0.45,
+      1
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      70,
+      680
+     ],
+     "value": "1964",
+     "unit": "年",
+     "scale": 1.0,
+     "caption": "町の名前に",
+     "show": [
+      0.72,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 4.233,
+   "from": {
+    "center": [
+     139.64,
+     35.735
+    ],
+    "zoom": 13.4,
+    "pitch": 60,
+    "bearing": 255
+   },
+   "to": {
+    "center": [
+     139.625,
+     35.733
+    ],
+    "zoom": 12.6,
+    "pitch": 72,
+    "bearing": 247
+   },
+   "overlays": [
+    {
+     "type": "base",
+     "layer": "seamlessphoto",
+     "fade": 0
+    },
+    {
+     "type": "label",
+     "at": [
+      139.6296,
+      35.7358
+     ],
+     "text": "練馬区 富士見台",
+     "style": "tag",
+     "offset": [
+      0,
+      -110
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15
+    },
+    {
+     "type": "line",
+     "coords": [
+      [
+       139.6296,
+       35.7358
+      ],
+      [
+       139.31381705,
+       35.6044891
+      ]
+     ],
+     "color": "#ffd84a",
+     "width": 7,
+     "draw": [
+      0.1,
+      0.6
+     ],
+     "fade": 0
+    },
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/fujisan.png",
+     "screen": [
+      1380,
+      168
+     ],
+     "width": 360,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.15,
+     "show": [
+      0.3,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      960,
+      900
+     ],
+     "text": "富士山が見えることは、新しい町の魅力だった",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.25,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

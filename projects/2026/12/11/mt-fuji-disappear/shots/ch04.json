@@ -1,0 +1,1003 @@
+{
+ "width": 1280,
+ "height": 720,
+ "fps": 30,
+ "base": "seamlessphoto",
+ "dem": "gsi",
+ "exaggeration": 1.0,
+ "hillshade": 0.2,
+ "saturation": -0.45,
+ "creditBar": true,
+ "credits": [
+  "地図データ: © OpenStreetMap contributors (ODbL)",
+  "声: VOICEVOX:雀松朱司"
+ ],
+ "shots": [
+  {
+   "duration": 6.491,
+   "from": {
+    "center": [
+     139.55,
+     35.7
+    ],
+    "zoom": 10.1,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.55,
+     35.7
+    ],
+    "zoom": 10.1,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "chapter",
+     "text": "東京は「富士」の名前だらけ",
+     "show": [
+      0,
+      0.55
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      960,
+      860
+     ],
+     "text": "「富士」の名前は、坂だけではない",
+     "style": "tag",
+     "fade": 0.12,
+     "show": [
+      0.6,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 5.332,
+   "from": {
+    "center": [
+     139.55,
+     35.7
+    ],
+    "zoom": 10.1,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.55,
+     35.69
+    ],
+    "zoom": 10.15,
+    "pitch": 25,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "label",
+     "screen": [
+      330,
+      140
+     ],
+     "text": "● 「富士見」の付く名前",
+     "style": "tag",
+     "fade": 0.12,
+     "color": "#2ec4b6"
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/48c6b229aa5c.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.04,
+     "show": [
+      0.02,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.4443559,
+      35.6974896
+     ],
+     "text": "富士見通り",
+     "style": "tag",
+     "offset": [
+      0,
+      -90
+     ],
+     "leader": true,
+     "fade": 0.3,
+     "show": [
+      0.02,
+      0.264
+     ],
+     "color": "#2ec4b6"
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/391bce33ef23.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.04,
+     "show": [
+      0.224,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.400145,
+      35.700436
+     ],
+     "text": "富士見町",
+     "style": "tag",
+     "offset": [
+      0,
+      -90
+     ],
+     "leader": true,
+     "fade": 0.3,
+     "show": [
+      0.224,
+      0.435
+     ],
+     "color": "#2ec4b6"
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/688123de6262.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.04,
+     "show": [
+      0.395,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.6301928,
+      35.7360425
+     ],
+     "text": "富士見台",
+     "style": "tag",
+     "offset": [
+      0,
+      -90
+     ],
+     "leader": true,
+     "fade": 0.3,
+     "show": [
+      0.395,
+      0.605
+     ],
+     "color": "#2ec4b6"
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/87bffc0f9626.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.04,
+     "show": [
+      0.565,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.6600724,
+      35.6579316
+     ],
+     "text": "富士見橋",
+     "style": "tag",
+     "offset": [
+      0,
+      -90
+     ],
+     "leader": true,
+     "fade": 0.3,
+     "show": [
+      0.565,
+      0.776
+     ],
+     "color": "#2ec4b6"
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/461e838682b1.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.04,
+     "show": [
+      0.736,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.438515,
+      35.686849
+     ],
+     "text": "富士見公園",
+     "style": "tag",
+     "offset": [
+      0,
+      -90
+     ],
+     "leader": true,
+     "fade": 0.3,
+     "show": [
+      0.736,
+      1
+     ],
+     "color": "#2ec4b6"
+    }
+   ]
+  },
+  {
+   "duration": 9.119,
+   "from": {
+    "center": [
+     139.55,
+     35.69
+    ],
+    "zoom": 10.15,
+    "pitch": 25,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.55,
+     35.69
+    ],
+    "zoom": 10.15,
+    "pitch": 25,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/48c6b229aa5c.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/391bce33ef23.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/688123de6262.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/87bffc0f9626.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/461e838682b1.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "label",
+     "screen": [
+      330,
+      140
+     ],
+     "text": "● 「富士見」の付く名前",
+     "style": "tag",
+     "fade": 0.12,
+     "color": "#2ec4b6"
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/69b35fff9394.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.1,
+     "show": [
+      0.15,
+      1
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      70,
+      230
+     ],
+     "value": 500,
+     "unit": "件以上",
+     "scale": 1.0,
+     "caption": "東京の OpenStreetMap で、「富士見」の付く名前",
+     "show": [
+      0.2,
+      1
+     ],
+     "countUp": [
+      0.2,
+      0.75
+     ]
+    },
+    {
+     "type": "note",
+     "text": "OpenStreetMap に登録された地物の数 (2025 年 9 月時点)。1 本の道が何本にも分かれて登録されるので、場所の数ではない",
+     "show": [
+      0.3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 6.036,
+   "from": {
+    "center": [
+     139.55,
+     35.69
+    ],
+    "zoom": 10.15,
+    "pitch": 25,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.55,
+     35.69
+    ],
+    "zoom": 10.2,
+    "pitch": 32,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/48c6b229aa5c.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/391bce33ef23.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/688123de6262.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/87bffc0f9626.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/461e838682b1.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/69b35fff9394.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "label",
+     "screen": [
+      330,
+      140
+     ],
+     "text": "● 「富士見」の付く名前",
+     "style": "tag",
+     "fade": 0.12,
+     "color": "#2ec4b6"
+    },
+    {
+     "type": "line",
+     "coords": [
+      [
+       139.7,
+       35.5
+      ],
+      [
+       139.7,
+       35.92
+      ]
+     ],
+     "color": "#ffffff",
+     "width": 4,
+     "draw": [
+      0.1,
+      0.4
+     ],
+     "fade": 0
+    },
+    {
+     "type": "label",
+     "at": [
+      139.5,
+      35.8
+     ],
+     "text": "西",
+     "style": "tag",
+     "offset": [
+      0,
+      0
+     ],
+     "leader": true,
+     "fade": 0.3,
+     "show": [
+      0.35,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.78,
+      35.8
+     ],
+     "text": "東",
+     "style": "tag",
+     "offset": [
+      0,
+      0
+     ],
+     "leader": true,
+     "fade": 0.3,
+     "show": [
+      0.35,
+      1
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      70,
+      230
+     ],
+     "value": 84,
+     "unit": "%",
+     "scale": 1.0,
+     "caption": "「富士見」の名前のうち、東経 139.7 度より西にあるもの",
+     "show": [
+      0.4,
+      1
+     ],
+     "countUp": [
+      0.4,
+      0.85
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 2.591,
+   "from": {
+    "center": [
+     139.55,
+     35.69
+    ],
+    "zoom": 10.2,
+    "pitch": 32,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.55,
+     35.69
+    ],
+    "zoom": 10.2,
+    "pitch": 32,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/48c6b229aa5c.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/391bce33ef23.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/688123de6262.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/87bffc0f9626.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/461e838682b1.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/69b35fff9394.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "label",
+     "screen": [
+      330,
+      140
+     ],
+     "text": "● 「富士見」の付く名前",
+     "style": "tag",
+     "fade": 0.12,
+     "color": "#2ec4b6"
+    },
+    {
+     "type": "line",
+     "coords": [
+      [
+       139.7,
+       35.5
+      ],
+      [
+       139.7,
+       35.92
+      ]
+     ],
+     "color": "#ffffff",
+     "width": 4,
+     "fade": 0
+    },
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/kangaeru.png",
+     "screen": [
+      1420,
+      486
+     ],
+     "width": 360,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.12,
+     "show": [
+      0.05,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      1560,
+      420
+     ],
+     "text": "なぜ、西側？",
+     "style": "tag",
+     "fade": 0.12,
+     "show": [
+      0.1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 9.663,
+   "from": {
+    "center": [
+     139.55,
+     35.69
+    ],
+    "zoom": 10.2,
+    "pitch": 32,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.74,
+     35.71
+    ],
+    "zoom": 10.75,
+    "pitch": 40,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/69deb82d34f9.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#2ec4b6",
+      "#2ec4b6"
+     ],
+     "opacity": 0.45,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.05
+    },
+    {
+     "type": "label",
+     "screen": [
+      330,
+      140
+     ],
+     "text": "● 「富士見」の付く名前",
+     "style": "tag",
+     "fade": 0.12,
+     "color": "#2ec4b6"
+    },
+    {
+     "type": "label",
+     "screen": [
+      330,
+      215
+     ],
+     "text": "● 富士塚、浅間神社",
+     "style": "tag",
+     "fade": 0.12,
+     "show": [
+      0.15,
+      1
+     ],
+     "color": "#ff8fab"
+    },
+    {
+     "type": "choropleth",
+     "src": "work/ch04-dots/f45cf84efc09.geojson",
+     "property": "v",
+     "breaks": [
+      0,
+      2
+     ],
+     "colors": [
+      "#ff8fab",
+      "#ff8fab"
+     ],
+     "opacity": 0.95,
+     "outline": "#ffffff",
+     "outlineWidth": 1.5,
+     "legend": false,
+     "fade": 0.15,
+     "show": [
+      0.2,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      960,
+      900
+     ],
+     "text": "東の低い土地にも、「富士」の名前の付いた場所",
+     "style": "tag",
+     "fade": 0.12,
+     "show": [
+      0.35,
+      1
+     ]
+    },
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/question_mark.png",
+     "screen": [
+      1685,
+      234
+     ],
+     "width": 150,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.12,
+     "show": [
+      0.6,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

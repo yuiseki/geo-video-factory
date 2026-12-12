@@ -1,0 +1,1168 @@
+{
+ "width": 1280,
+ "height": 720,
+ "fps": 30,
+ "base": "seamlessphoto",
+ "dem": "gsi",
+ "exaggeration": 1.6,
+ "hillshade": 0.3,
+ "creditBar": true,
+ "credits": [
+  "声: VOICEVOX:雀松朱司"
+ ],
+ "shots": [
+  {
+   "duration": 5.179,
+   "from": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.15,
+    "pitch": 20,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "chapter",
+     "text": "百キロメートル先の富士山が見える不思議",
+     "show": [
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "line",
+     "coords": [
+      [
+       139.767368,
+       35.729886
+      ],
+      [
+       138.727363,
+       35.360626
+      ]
+     ],
+     "color": "#ffffff",
+     "width": 7,
+     "fade": 0,
+     "draw": [
+      0.45,
+      0.8
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.767368,
+      35.729886
+     ],
+     "text": "日暮里",
+     "style": "tag",
+     "offset": [
+      0,
+      -80
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15,
+     "show": [
+      0.42,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      138.727363,
+      35.360626
+     ],
+     "text": "富士山",
+     "style": "tag",
+     "offset": [
+      0,
+      -80
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15,
+     "show": [
+      0.75,
+      1
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      70,
+      140
+     ],
+     "value": 100,
+     "unit": "km",
+     "scale": 1.0,
+     "caption": "日暮里から富士山まで",
+     "show": [
+      0.5,
+      1
+     ],
+     "countUp": [
+      0.5,
+      0.85
+     ],
+     "prefix": "約"
+    }
+   ]
+  },
+  {
+   "duration": 5.023,
+   "from": {
+    "center": [
+     139.5,
+     35.64
+    ],
+    "zoom": 9.2,
+    "pitch": 58,
+    "bearing": 247
+   },
+   "to": {
+    "center": [
+     139.4,
+     35.6
+    ],
+    "zoom": 9.4,
+    "pitch": 62,
+    "bearing": 247
+   },
+   "overlays": [
+    {
+     "type": "label",
+     "at": [
+      139.767368,
+      35.729886
+     ],
+     "text": "日暮里",
+     "style": "tag",
+     "offset": [
+      0,
+      -80
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15
+    },
+    {
+     "type": "label",
+     "at": [
+      138.727363,
+      35.360626
+     ],
+     "text": "富士山",
+     "style": "tag",
+     "offset": [
+      0,
+      -80
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15
+    },
+    {
+     "type": "label",
+     "screen": [
+      1340,
+      420
+     ],
+     "text": "東京から富士山が見えるのは、当たり前？",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 7.433,
+   "from": {
+    "center": [
+     139.2,
+     35.53
+    ],
+    "zoom": 10.2,
+    "pitch": 72,
+    "bearing": 247
+   },
+   "to": {
+    "center": [
+     139.13,
+     35.5
+    ],
+    "zoom": 10.5,
+    "pitch": 74,
+    "bearing": 250
+   },
+   "overlays": [
+    {
+     "type": "label",
+     "at": [
+      139.135,
+      35.507
+     ],
+     "text": "丹沢の山々",
+     "style": "tag",
+     "offset": [
+      0,
+      -110
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15
+    },
+    {
+     "type": "label",
+     "at": [
+      138.727363,
+      35.360626
+     ],
+     "text": "富士山",
+     "style": "tag",
+     "offset": [
+      0,
+      -80
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15
+    },
+    {
+     "type": "label",
+     "screen": [
+      240,
+      140
+     ],
+     "text": "1 つ目の壁: 丹沢",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.05,
+      1
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "assets/commons/TanzawaMountainsAndLakeMiyagase.jpg",
+     "motion": "in",
+     "caption": "丹沢の山並み",
+     "credit": "写真：Azegamaru / Wikimedia Commons (CC BY 4.0)",
+     "screen": [
+      1080,
+      330
+     ],
+     "width": 780,
+     "show": [
+      0.35,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 4.841,
+   "from": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/flat.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/tele-dem.png",
+     "motion": "in",
+     "caption": "日暮里富士見坂の上から、建物が無いとしたときの眺め",
+     "credit": "計算図: 地理院タイル (標高、空中写真)、地球の丸みと大気の屈折で補正、建物は描いていない",
+     "fullscreen": true,
+     "show": [
+      0.46,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      1350,
+      300
+     ],
+     "text": "丹沢の稜線の上に、富士山の頭だけ",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.6,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 6.825,
+   "from": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/flat.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.0,
+      0.4159
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_01.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.35,
+      0.442
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_02.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.3761,
+      0.4681
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_03.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.4022,
+      0.4942
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_04.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.4283,
+      0.5203
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_05.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.4543,
+      0.5464
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_06.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.4804,
+      0.5725
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_07.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.5065,
+      0.5985
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_08.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.5326,
+      0.6246
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_09.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.5587,
+      0.6507
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_10.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.5848,
+      0.6768
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_11.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.6109,
+      0.7029
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_12.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.637,
+      0.729
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_13.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.663,
+      0.7551
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_14.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.6891,
+      0.7812
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_15.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.7152,
+      0.8072
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_16.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.7413,
+      0.8333
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_17.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.7674,
+      0.8594
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_18.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.7935,
+      0.8855
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_19.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.8196,
+      0.9116
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_20.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.8457,
+      0.9377
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_21.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.8717,
+      0.9638
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_22.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.8978,
+      0.9898
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_23.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.9239,
+      1
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bend_24.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.95,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      1500,
+      210
+     ],
+     "text": "2 つ目の壁: 地球の丸み",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.05,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 6.441,
+   "from": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/bent_arrow.png",
+     "motion": "still",
+     "fullscreen": true
+    },
+    {
+     "type": "counter",
+     "screen": [
+      150,
+      230
+     ],
+     "value": 700,
+     "unit": "m",
+     "scale": 1.0,
+     "caption": "地球の丸みで、富士山が低く見える",
+     "show": [
+      0.15,
+      1
+     ],
+     "countUp": [
+      0.15,
+      0.6
+     ],
+     "prefix": "約"
+    },
+    {
+     "type": "note",
+     "text": "地球の丸みで約 830 m 沈み、大気の屈折で約 110 m 戻る (計算、k=0.13)",
+     "show": [
+      0.3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 6.335,
+   "from": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_00.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.0,
+      0.271
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_01.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.2,
+      0.3144
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_02.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.2433,
+      0.3577
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_03.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.2867,
+      0.401
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_04.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.33,
+      0.4444
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_05.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.3733,
+      0.4877
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_06.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.4167,
+      0.531
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_07.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.46,
+      0.5744
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_08.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.5033,
+      0.6177
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_09.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.5467,
+      0.661
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_10.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.59,
+      0.7044
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_11.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.6333,
+      0.7477
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_12.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.6767,
+      0.791
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_13.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.72,
+      0.8344
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_14.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.7633,
+      0.8777
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_15.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.8067,
+      0.921
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/lift_16.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0.85,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      1500,
+      210
+     ],
+     "text": "もしもの話",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 3.497,
+   "from": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.15,
+    "pitch": 20,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/question_mark.png",
+     "screen": [
+      830,
+      434
+     ],
+     "width": 260,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.15
+    },
+    {
+     "type": "label",
+     "screen": [
+      960,
+      260
+     ],
+     "text": "もう一つの不思議",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.1,
+      1
+     ]
+    }
+   ],
+   "tint": 0.72
+  },
+  {
+   "duration": 4.5,
+   "from": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "line",
+     "coords": [
+      [
+       139.767368,
+       35.729886
+      ],
+      [
+       138.727363,
+       35.360626
+      ]
+     ],
+     "color": "#6fb7ff",
+     "width": 8,
+     "fade": 0,
+     "draw": [
+      0.3,
+      0.75
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.767368,
+      35.729886
+     ],
+     "text": "日暮里",
+     "style": "tag",
+     "offset": [
+      0,
+      -80
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15
+    },
+    {
+     "type": "label",
+     "at": [
+      138.727363,
+      35.360626
+     ],
+     "text": "富士山",
+     "style": "tag",
+     "offset": [
+      0,
+      -80
+     ],
+     "leader": true,
+     "dot": true,
+     "fade": 0.15,
+     "show": [
+      0.7,
+      1
+     ]
+    },
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/smartphone_map.png",
+     "screen": [
+      1500,
+      576
+     ],
+     "width": 320,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.15
+    },
+    {
+     "type": "label",
+     "screen": [
+      960,
+      140
+     ],
+     "text": "地図アプリで、日暮里から富士山への方角を測る",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.1,
+      1
+     ],
+     "color": "#6fb7ff"
+    }
+   ]
+  },
+  {
+   "duration": 9.247,
+   "from": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.0,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.15,
+    "pitch": 20,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "panel",
+     "src": "work/ch02-profile/direction.png",
+     "motion": "still",
+     "fullscreen": true,
+     "show": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/earth.png",
+     "screen": [
+      370,
+      433
+     ],
+     "width": 380,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.15,
+     "show": [
+      0.6,
+      1
+     ]
+    },
+    {
+     "type": "sticker",
+     "src": "assets/irasutoya/smartphone_map.png",
+     "screen": [
+      1165,
+      431
+     ],
+     "width": 330,
+     "credit": "イラスト：いらすとや",
+     "fade": 0.15,
+     "show": [
+      0.66,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      960,
+      260
+     ],
+     "text": "平らな地図は、丸い地球を引き伸ばして描いている",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.64,
+      1
+     ]
+    }
+   ],
+   "tint": 0.72
+  },
+  {
+   "duration": 5.236,
+   "from": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.15,
+    "pitch": 20,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.25,
+     35.55
+    ],
+    "zoom": 9.15,
+    "pitch": 20,
+    "bearing": 0
+   },
+   "overlays": [
+    {
+     "type": "panel",
+     "src": "assets/commons/Sunset_Mt.Fuji_from_Tokyo_Japan.jpg",
+     "motion": "in",
+     "caption": "東京から見た夕方の富士山",
+     "credit": "写真：Toshihiro Oimatsu from Amagasaki, Hyogo / Wikimedia Commons (CC BY 2.0)",
+     "fullscreen": true
+    },
+    {
+     "type": "label",
+     "screen": [
+      960,
+      200
+     ],
+     "text": "地形と地球の、ぎりぎりの奇跡",
+     "style": "tag",
+     "fade": 0.15,
+     "show": [
+      0.2,
+      1
+     ]
+    }
+   ],
+   "tint": 0.72
+  }
+ ]
+}
