@@ -16,6 +16,7 @@ import {
   estimateSeconds,
   phase,
   easeOutBack,
+  entered,
   typeCount,
   chartGeometry,
 } from '../src/lib.js';
@@ -259,4 +260,12 @@ test('colorReliefRamp interpolates elevation and rejects stops that do not rise'
   assert.deepEqual(colorReliefRamp([[10, '#000'], [40, '#fff']]), ['interpolate', ['linear'], ['elevation'], 10, '#000', 40, '#fff']);
   assert.throws(() => colorReliefRamp([[10, '#000']]), /at least 2/);
   assert.throws(() => colorReliefRamp([[10, '#000'], [10, '#fff']]), /rise/);
+});
+
+test('entered: a carried-over overlay (enter none) is already in place, a popping one follows its progress', () => {
+  assert.equal(entered('none', 0), 1);
+  assert.equal(entered('none', 0.3), 1);
+  assert.equal(entered(undefined, 0), 0);
+  assert.equal(entered(undefined, 0.3), 0.3);
+  assert.equal(entered('pop', 0.3), 0.3);
 });

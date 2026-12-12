@@ -1,7 +1,7 @@
 import { creditBoxStyle, hasFullscreenPanel, labelAccent, labelPosition, panelExpandProgress } from '../overlay-position.js';
 import { choroplethDimMultiplier, choroplethHeightExpression } from '../choropleth.js';
 import { choroplethRiseProgress, drawChoroplethLabels, drawChoroplethLegend } from './choropleth-dom.js';
-import { ease, easeOutBack, fadeAlpha, phase, sliceLine, typeCount } from '../lib.js';
+import { ease, easeOutBack, entered, fadeAlpha, phase, sliceLine, typeCount } from '../lib.js';
 import { countValue } from '../counter.js';
 import type { LngLat, Overlay, Shot } from '../types.js';
 import { clamp01, el, esc, type Inn, outCubic, ov, type Phase, scale } from './overlay-dom.js';
@@ -117,6 +117,7 @@ function drawMotion(o: Overlay, ph: Phase, t: number, a: number, setTint: (v: nu
   };
 
   if (o.type === 'label') {
+    const inn: Inn = (dur: number, delay = 0) => entered(o.enter, clamp01((ph.since - delay) / dur));
     const labelPos = o.at ? labelPosition(ov.map.project(o.at), scale(), o.offset) : pos(o);
     const accent = labelAccent(o.color);
     if (o.leader && o.at) {
@@ -190,7 +191,7 @@ function drawMotion(o: Overlay, ph: Phase, t: number, a: number, setTint: (v: nu
   } else if (o.type === 'chart') {
     drawChart(o, ph, inn, out);
   } else if (o.type === 'sticker') {
-    const k = easeOutBack(inn(0.5));
+    const k = easeOutBack(entered(o.enter, inn(0.5)));
     const bob = Math.sin(ph.since * 2.2) * 6;
     const tilt = Math.sin(ph.since * 1.4) * 2.5 + (1 - k) * -12;
     el(
@@ -200,7 +201,7 @@ function drawMotion(o: Overlay, ph: Phase, t: number, a: number, setTint: (v: nu
         left: (o.screen?.[0] ?? 1400) + 'px',
         top: (o.screen?.[1] ?? 500) + 'px',
         width: (o.width ?? 320) + 'px',
-        opacity: inn(0.15) * out,
+        opacity: entered(o.enter, inn(0.15)) * out,
         transform: `translateY(${bob}px) rotate(${tilt}deg) scale(${0.3 + 0.7 * k})`,
       },
     );

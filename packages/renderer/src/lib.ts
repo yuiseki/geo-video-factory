@@ -289,6 +289,13 @@ export function phase(win: TimeWindow | undefined, t: number, duration: number):
   return { since: r9((t - t0) * duration), until: t1 >= 1 ? Infinity : r9((t1 - t) * duration), on: t >= t0 && t <= t1 };
 }
 
+// How far an overlay's entrance has got. Movement draws the eye, so only what the viewer should look at pops in
+// (owner, 2026-12-12: 注目させたいものだけポップインさせるべき). An overlay carried over from the previous cut,
+// such as the progress tag in the corner, is given enter 'none' and is simply there.
+export function entered(enter: 'pop' | 'none' | undefined, progress: number): number {
+  return enter === 'none' ? 1 : progress;
+}
+
 export function easeOutBack(x: number): number {
   const c1 = 1.70158;
   const c3 = c1 + 1;

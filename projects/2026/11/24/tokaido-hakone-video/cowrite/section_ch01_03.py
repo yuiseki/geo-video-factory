@@ -25,6 +25,60 @@ GOLD, GREY = '#f7c948', '#bbbbbb'
 WHITE, MAGENTA, TERRAIN, RED, REASON = '#ffffff', '#e056fd', '#c8a27a', '#ff4d4d', '#ff8fab'
 
 ODAWARA, MISHIMA = FEAT['station_odawara'], FEAT['station_mishima']
+
+
+def shinkansen_track():
+    """One track of the Tokaido Shinkansen, Odawara to Mishima, chained from OSM ways (assets/shinkansen_ways.json,
+    overpass.yuiseki.net, data of 2025-09-14). The chain starts at the New Tanna Tunnel (way 55055883, westbound)
+    and stops where the tracks branch at Odawara and Mishima stations. Returns (track, tunnel)."""
+    ways = json.loads((ROOT / 'assets' / 'shinkansen_ways.json').read_text())
+    by_first, by_last = {}, {}
+    for w in ways:
+        by_first.setdefault(w['nodes'][0], []).append(w)
+        by_last.setdefault(w['nodes'][-1], []).append(w)
+    tunnel = next(w for w in ways if w['id'] == 55055883)
+    chain, used = [tunnel], {tunnel['id']}
+    while (n := [w for w in by_first.get(chain[-1]['nodes'][-1], []) if w['id'] not in used]) and len(n) == 1:
+        chain.append(n[0]); used.add(n[0]['id'])
+    while (n := [w for w in by_last.get(chain[0]['nodes'][0], []) if w['id'] not in used]) and len(n) == 1:
+        chain.insert(0, n[0]); used.add(n[0]['id'])
+    pts = lambda w: [[p['lon'], p['lat']] for p in w['geometry']]
+    track = pts(chain[0]) + [p for w in chain[1:] for p in pts(w)[1:]]
+    return track, pts(tunnel)
+
+
+# The south road's blue line (LINES[BLUE]) is the Tokaido Main Line along the coast, not the Shinkansen. A label
+# pinned to it near Atami pointed at the sea shore, about 2 km from the tunnel (owner caught it, 2026-12-12).
+SHINKANSEN, SHIN_TANNA = shinkansen_track()
+
+
+def halfway(coords):
+    """The point halfway along a line by length (mid() picks by vertex count, which bunches where OSM has many nodes)."""
+    import math
+    seg = [math.hypot((b[0] - a[0]) * math.cos(math.radians(a[1])), b[1] - a[1]) for a, b in zip(coords, coords[1:])]
+    half, run = sum(seg) / 2, 0.0
+    for (a, b), d in zip(zip(coords, coords[1:]), seg):
+        if run + d >= half:
+            f = (half - run) / d
+            return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]
+        run += d
+    return coords[-1]
+
+
+SHIN_TANNA_MID = halfway(SHIN_TANNA)
+
+
+def length_fraction(coords, pt):
+    """How far along a line (0..1, by length) its vertex nearest to pt is. Used to time a label to a line's draw-on."""
+    import math
+    seg = [math.hypot((b[0] - a[0]) * math.cos(math.radians(a[1])), b[1] - a[1]) for a, b in zip(coords, coords[1:])]
+    i = min(range(len(coords)), key=lambda j: (coords[j][0] - pt[0]) ** 2 + (coords[j][1] - pt[1]) ** 2)
+    return sum(seg[:i]) / sum(seg)
+
+
+def when_drawn(draw, coords, pt):
+    """The cut fraction at which a line drawn over `draw` reaches pt."""
+    return round(draw[0] + (draw[1] - draw[0]) * length_fraction(coords, pt), 3)
 ASHIGARA = [139.012145, 35.319765]
 KAMIYAMA = [139.021, 35.233]
 ASHINOKO = [139.005, 35.205]
@@ -85,7 +139,6 @@ def mid(coords, frac=0.5):
 
 
 three = [line(GREEN, LINES[GREEN]), line(ORANGE, LINES[ORANGE]), line(BLUE, LINES[BLUE])]
-MYSTERY = dict(screen_tag((1700, 140), '古代の謎 ？'), color=REASON)
 
 # How many reasons the video gives, and how far it has got. The owner's "穴があったら埋めたくなる" bias: once viewers
 # know there are six, they want to hear all six, so the count and the empty slots stay on screen from the opening on.
@@ -93,14 +146,16 @@ REASON_TOTAL = 6
 
 
 def progress(n, new_at=None):
-    """Tag under the mystery tag: 理由 n/6 with n filled and 6-n empty slots. If new_at is given, n-1 turns into n there."""
-    def one(k, show=None):
+    """Corner tag: 理由 n/6 with n filled and 6-n empty slots. If new_at is given, n-1 turns into n there."""
+    def one(k, show=None, enter='none'):
         text = f'理由 {k}/{REASON_TOTAL}  ' + '●' * k + '○' * (REASON_TOTAL - k)
         # Flush in the top-right corner (owner: 進捗は画面の一番端、隅にしてください).
-        return dict(screen_tag((1734, 30), text, show=show), color=REASON)
+        # The tag is always carried over from the cut before (it first appears in the opening), so it does not
+        # move; only a newly filled slot pops in (owner, 2026-12-12: 注目させたいものだけポップインさせるべき).
+        return dict(screen_tag((1734, 30), text, show=show), color=REASON, enter=enter)
     if new_at is None:
         return [one(n)]
-    return [one(n - 1, show=[0, new_at]), one(n, show=[new_at, 1])]
+    return [one(n - 1, show=[0, new_at]), one(n, show=[new_at, 1], enter='pop')]
 
 IRA = 'イラスト：いらすとや'
 CRED = {c['file']: c['credit_text'] for c in json.loads((ROOT / 'assets' / 'credits.json').read_text())}
@@ -147,11 +202,13 @@ cuts = [
      'overlays': [chapter('第1章', '一本だと思っている東海道'), sticker('shinkansen_n700', (560, 700), 820, show=[0.3, 1])]},
     {'frags': ['011'], 'from': dict(WIDE, center=[138.98, 35.16], zoom=10.9, pitch=55, bearing=-20),
      'to': dict(WIDE, center=[138.95, 35.15], zoom=11.0, pitch=55, bearing=-25),
-     'overlays': [line(BLUE, LINES[BLUE], draw=[0.1, 0.7]),
-                  tag(mid(LINES[BLUE], 0.55), '東海道新幹線 (新丹那トンネル)', BLUE, (0, 110)),
+     'overlays': [line(BLUE, SHINKANSEN, draw=[0.1, 0.7]),
+                  # The label appears when the drawn line enters the tunnel (its east portal near Atami).
+                  tag(SHIN_TANNA_MID, '東海道新幹線 (新丹那トンネル)', BLUE, (-110, 110),
+                      show=[when_drawn([0.1, 0.7], SHINKANSEN, SHIN_TANNA[0]), 1]),
                   counter((70, 120), 7.9, 'km', caption='新丹那トンネルの長さ', prefix='約', decimals=1, show=[0.3, 1]),
                   counter((70, 300), 2, '分', caption='新幹線が抜けるのにかかる時間', prefix='約', show=[0.5, 1]),
-                  photo('Fuji_from_Tokaido_Shinkansen_2018.jpg', '新幹線の窓から見える富士山', show=[0.78, 1], full=False, xy=(1080, 520), width=780)]},
+                  photo('Fuji_from_Tokaido_Shinkansen_2018.jpg', '新幹線の窓から見える富士山', show=[0.78, 1], full=False, xy=(1290, 600), width=600)]},
     {'frags': ['012'], 'from': WIDE, 'to': dict(WIDE, zoom=10.35), 'tint': CARD,
      'overlays': [sticker('family_watching_tv', (560, 560), 560), sticker('ekiden_runner_man', (1360, 560), 440, show=[0.45, 1])]},
     {'frags': ['013'], 'from': dict(WIDE, center=[139.06, 35.21], zoom=11.0, pitch=62, bearing=-40),
@@ -216,10 +273,9 @@ cuts = [
     {'frags': ['029', '030', '031'], 'from': FAR, 'to': dict(FAR, zoom=10.15),
      'overlays': [tag(ODAWARA, '小田原', None, (0, -70)), tag(MISHIMA, '三島', None, (0, -70)),
                   line(GOLD, FEAT['least_walk_odawara_mishima']), line(GREY, FEAT['ashigara_walk_odawara_mishima']),
-                  tag(ASHIGARA, '古代の東海道: 足柄峠', GREEN, (0, -90)),
-                  dict(MYSTERY, show=[0.35, 1])]},
+                  tag(ASHIGARA, '古代の東海道: 足柄峠', GREEN, (0, -90))]},
     {'frags': ['032'], 'from': dict(FAR, zoom=10.15), 'to': dict(FAR, zoom=10.25), 'tint': CARD,
-     'overlays': [MYSTERY, sticker('smartphone_woman', (960, 600), 360),
+     'overlays': [sticker('smartphone_woman', (960, 600), 360),
                   screen_tag((960, 200), '古代の東海道は、なぜ足柄を通った？', show=[0.3, 1])]},
 ]
 
@@ -234,6 +290,6 @@ base['credits'] = [c for c in base['credits'] if c != '地理院タイル（シ�
 base['credits'] = base['credits'] + ['計算: 国土地理院の標高 (20 m) と Tobler の歩行関数']
 
 if __name__ == '__main__':
-    name = sys.argv[1] if len(sys.argv) > 1 else 'ch01_03_v0.6'
+    name = sys.argv[1] if len(sys.argv) > 1 else 'ch01_03_v0.7'
     path, wav, total = build(name, cuts, base)
     print(path, wav, round(total, 1))

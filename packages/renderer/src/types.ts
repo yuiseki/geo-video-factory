@@ -138,6 +138,8 @@ export interface LabelOverlay {
   style?: string;
   color?: string;
   dot?: boolean;
+  /** 'none': no entrance animation (an overlay carried over from the previous cut). Default 'pop'. */
+  enter?: 'pop' | 'none';
   show?: TimeWindow;
   fade?: number;
 }
@@ -251,6 +253,8 @@ export interface StickerOverlay {
   credit?: string;
   screen?: [number, number];
   width?: number;
+  /** 'none': no entrance animation (an overlay carried over from the previous cut). Default 'pop'. */
+  enter?: 'pop' | 'none';
   show?: TimeWindow;
   fade?: number;
 }

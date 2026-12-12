@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from section_builder import ROOT, build  # noqa: E402
 from section_ch01_03 import (  # noqa: E402
-    ASHIGARA, ASHINOKO, CARD, FEAT, FUJI, GOLD, GREY, GREEN, MISHIMA, MYSTERY, ODAWARA, ORANGE, BLUE, WIDE,
+    ASHIGARA, ASHINOKO, CARD, FEAT, FUJI, GOLD, GREY, GREEN, MISHIMA, ODAWARA, ORANGE, BLUE, WIDE,
     RED, REASON, TERRAIN, chapter, counter, line, mid, photo, progress, screen_tag, sticker, tag, base as BASE01)
 
 # ---- route data
@@ -105,13 +105,14 @@ def sub_km(coords, k0, k1):
 # The 5.27 km stretch (13.11-18.38 km from Odawara) where the Edo road leaves the 1.01x band [F04].
 EDO_OFF = sub_km(EDO, 13.11, 18.38)
 
-# ---- reason stack in the top-right corner, under the mystery tag
+# ---- reason names (the named stack in the corner was dropped; only the progress tag remains)
 REASONS = ['理由1: 富士山の噴火', '理由2: 人と馬をまかなえる所', '理由3: 都と鎌倉の旅', '理由4: 宿場と関所']
 
 
-def hud(n, new_at=None, mystery=True):
-    """Mystery tag plus the reason progress (理由 n/6). The n-th reason fills in at new_at if given."""
-    return ([MYSTERY] if mystery else []) + progress(n, new_at)
+def hud(n, new_at=None):
+    """The reason progress in the corner (理由 n/6). The n-th reason fills in at new_at if given.
+    The mystery tag (古代の謎 ？) that used to sit beside it was dropped (owner, 2026-12-12: この動画の最大の謎)."""
+    return progress(n, new_at)
 
 
 def reason_card(n, text, stickers, xy_text=(960, 560)):
@@ -419,9 +420,7 @@ cuts = [
     {'frags': ['088'], 'from': CARDV, 'to': dict(CARDV, zoom=10.4), 'tint': CARD,
      'overlays': [screen_tag((800, 420), '古代の東海道は、なぜ遠回りの足柄を通った？', show=[0.05, 1]),
                   sticker('smartphone_woman', (800, 720), 220, show=[0.3, 1]),
-                  screen_tag((800, 980), '謎は、まだ残ったまま', show=[0.55, 1]),
-                  # The corner mystery tag blinks once: hidden for a moment, then pops back in.
-                  dict(MYSTERY, show=[0, 0.4], fade=0.03), dict(MYSTERY, show=[0.5, 1], fade=0.03)] + hud(4, mystery=False)},
+                  screen_tag((800, 980), '謎は、まだ残ったまま', show=[0.55, 1])] + hud(4)},
 ]
 
 base = dict(BASE01)
@@ -430,6 +429,6 @@ base['credits'] = ['路線：OpenStreetMap (ODbL)',
                    '駅・関所・古道の位置は概略。灰の範囲は模式図']
 
 if __name__ == '__main__':
-    name = sys.argv[1] if len(sys.argv) > 1 else 'ch04_09_v0.4'
+    name = sys.argv[1] if len(sys.argv) > 1 else 'ch04_09_v0.5'
     path, wav, total = build(name, cuts, base)
     print(path, wav, round(total, 1))
