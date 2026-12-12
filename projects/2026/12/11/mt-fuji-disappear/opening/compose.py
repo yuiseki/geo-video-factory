@@ -17,6 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image
 
@@ -61,7 +62,7 @@ def overlays() -> None:
              '<div style="font-size:38px;font-weight:900;line-height:1.3;word-break:keep-all">{text}</div></div>')
     pages['quote1'] = page(quote.format(top=150, bar='#9fc3ea', who='標識 (荒川区教育委員会)',
                                         text=mm.headline(['「現在でも富士山を', '望むことができる坂」'], '\0', '#fff')))
-    pages['quote2'] = page(quote.format(top=330, bar='#ff5fae', who='横に貼り足された紙',
+    pages['quote2'] = page(quote.format(top=330, bar='#ff5fae', who='本文の横に貼り足された紙',
                                         text=mm.headline(['「最近まで地上から', '富士山が見える坂でした」'], '\0', '#fff')))
     pages['eye-a'] = page(
         '<div class="kick" style="left:24px;top:22px;font-size:34px;background:rgba(16,22,34,0.75);color:#fff">日暮里富士見坂の上から</div>'
@@ -131,10 +132,23 @@ def frame_at(frames: Path, t: float) -> np.ndarray:
     return rgb(frames / f'{min(n - 1, max(0, round(t * FPS))):05d}.jpg')
 
 
+# in photo 01 (4032x3024): where the push ends, the sign's sentence 「現在でも富士山を望むことができる坂である」 (two
+# columns) and the note pasted beside it 「最近まで地上から富士山が見える坂でした」 (read from a crop, photos.md)
+SIGN_VIEW = (1960, 870, 4032, 2036)
+# the light panel of the sign (top-left, top-right, bottom-right, bottom-left), read on a grid; the right side is nearer
+SIGN_CORNERS = [(3040, 1145), (3720, 1148), (3720, 1775), (3037, 1728)]
+# where the straightened panel ends up on screen: the right, leaving the left for the quote cards
+SIGN_UPRIGHT = [(660, 34), (1244, 34), (1244, 554), (660, 554)]   # above the subtitles
+SIGN_TEXT = [(2980 + 230, 1080 + 355, 2980 + 272, 1080 + 605), (2980 + 185, 1080 + 145, 2980 + 226, 1080 + 480)]
+SIGN_NOTE = [(2980 + 140, 1080 + 105, 2980 + 180, 1080 + 595)]
+
+
 def video() -> None:
     a, mp, b, x, ph = T['eye_a'], T['map'], T['eye_b'], T['crossfade'], T['photo']
     photo = Image.open(P / 'assets/commons/Nippori-Fujimi-zaka_(Nishi-Nippori,_Arakawa)_01.jpg').convert('RGB')
-    photo = photo.resize((W, round(W * photo.height / photo.width)), Image.LANCZOS)  # 1280x960
+    # full resolution (4032x3024): the push ends on the sign, which is legible at this size (photos.md)
+    PW, PH = photo.size
+    photo_np = np.asarray(photo)
     fa, fb = P / 'out/opening-eye-a/frames', P / 'out/opening-eye-b/frames'
     base, wo, wi = (rgb(P / f'out/thumbnail/map-V-{k}.png') for k in ('base', 'without', 'with'))
     eye = json.loads((P / 'out/thumbnail/map-V-with.json').read_text())['eye']['日暮里富士見坂']
@@ -153,14 +167,38 @@ def video() -> None:
         t = f / FPS
 
         def photo_() -> np.ndarray:
-            # a gentle push down the slope (not toward the sign: the panels under it carry others' pictures)
-            e = ease(t / ph['end'])
-            s = 1 + 0.07 * e
-            w, h = W / s, H / s
-            cx, cy = 640 + (520 - 640) * e, 470
-            x0 = min(max(cx - w / 2, 0), W - w)
-            y0 = min(max(cy - h / 2, 0), photo.height - h)
-            img = np.asarray(photo.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h)), np.float32)
+            # 1) push from the whole slope to the sign; 2) straighten the sign, photographed at an angle, so that it
+            # faces the viewer (the projective transform that takes its four corners to an upright rectangle);
+            # 3) outline the sign's sentence and the note pasted beside it. The panels below the sign, with others'
+            # pictures, leave the frame before it grows.
+            e = ease(min(t / ph['push'], 1.0))
+            w = PW + (SIGN_VIEW[2] - SIGN_VIEW[0] - PW) * e
+            h = w * H / W
+            cx = PW / 2 + ((SIGN_VIEW[0] + SIGN_VIEW[2]) / 2 - PW / 2) * e
+            cy = PH / 2 + ((SIGN_VIEW[1] + SIGN_VIEW[3]) / 2 - PH / 2) * e
+            x0 = min(max(cx - w / 2, 0), PW - w)
+            y0 = min(max(cy - h / 2, 0), PH - h)
+            k = W / w
+            seen = np.float32([[(x - x0) * k, (y - y0) * k] for x, y in SIGN_CORNERS])   # the sign as the crop shows it
+            g = ease(min(max((t - ph['push']) / ph['straighten'], 0.0), 1.0))
+            dst = seen + (np.float32(SIGN_UPRIGHT) - seen) * g
+            M = cv2.getPerspectiveTransform(np.float32(SIGN_CORNERS), dst)
+            img = cv2.warpPerspective(photo_np, M, (W, H), flags=cv2.INTER_AREA if k < 0.5 else cv2.INTER_LINEAR,
+                                      borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+            if g > 0:   # outside the sign, the street fades back under a dark veil so the straightened sign stands out
+                mask = np.zeros((H, W), np.float32)
+                cv2.fillConvexPoly(mask, dst.astype(np.int32), 1.0)
+                img = img * (1 - 0.55 * g * (1 - mask[..., None]))
+            for key, boxes, col in (('quote1', SIGN_TEXT, (70, 150, 255)), ('quote2', SIGN_NOTE, (255, 60, 150))):
+                a = ease((t - ph[key]) / 0.35)
+                if a <= 0:
+                    continue
+                lay = img.copy()
+                for bx in boxes:
+                    quad = np.float32([[bx[0], bx[1]], [bx[2], bx[1]], [bx[2], bx[3]], [bx[0], bx[3]]]).reshape(-1, 1, 2)
+                    q = cv2.perspectiveTransform(quad, M).astype(np.int32)
+                    cv2.polylines(lay, [q], True, col, 5, cv2.LINE_AA)
+                img = img * (1 - a) + lay * a
             img = over(img, ov['photo'])
             img = over(img, ov['quote1'], ease((t - ph['quote1']) / 0.35))
             return over(img, ov['quote2'], ease((t - ph['quote2']) / 0.35))

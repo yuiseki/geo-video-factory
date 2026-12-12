@@ -53,7 +53,9 @@
  "crossfade": 0.3,
  "photo": {
   "end": 10.047,
-  "quote1": 1.8,
+  "push": 2.4,
+  "straighten": 0.9,
+  "quote1": 3.5,
   "quote2": 6.32
  },
  "eye_a": {
