@@ -139,8 +139,12 @@ SIGN_VIEW = (1960, 870, 4032, 2036)
 SIGN_CORNERS = [(3040, 1145), (3720, 1148), (3720, 1775), (3037, 1728)]
 # where the straightened panel ends up on screen: the right, leaving the left for the quote cards
 SIGN_UPRIGHT = [(660, 34), (1244, 34), (1244, 554), (660, 554)]   # above the subtitles
-SIGN_TEXT = [(2980 + 230, 1080 + 355, 2980 + 272, 1080 + 605), (2980 + 185, 1080 + 145, 2980 + 226, 1080 + 480)]
-SIGN_NOTE = [(2980 + 140, 1080 + 105, 2980 + 180, 1080 + 595)]
+# the outlines, read on a fine grid over the sign straightened to SIGN_RECT (1360x1200, corners = SIGN_CORNERS):
+# the sentence 「現在でも富士山を / 望むことができる坂である」 (two columns) and, in the pasted strip, only the part
+# 「最近まで地上から富士山が見える坂でした」 (the strip's right column, lower half)
+SIGN_RECT = (1360, 1200)
+SIGN_TEXT = [(362, 602, 440, 1082), (276, 86, 350, 834)]
+SIGN_NOTE = [(212, 588, 256, 1054)]
 
 
 def video() -> None:
@@ -149,6 +153,8 @@ def video() -> None:
     # full resolution (4032x3024): the push ends on the sign, which is legible at this size (photos.md)
     PW, PH = photo.size
     photo_np = np.asarray(photo)
+    rw, rh = SIGN_RECT
+    RECT_TO_PHOTO = cv2.getPerspectiveTransform(np.float32([(0, 0), (rw, 0), (rw, rh), (0, rh)]), np.float32(SIGN_CORNERS))
     fa, fb = P / 'out/opening-eye-a/frames', P / 'out/opening-eye-b/frames'
     base, wo, wi = (rgb(P / f'out/thumbnail/map-V-{k}.png') for k in ('base', 'without', 'with'))
     eye = json.loads((P / 'out/thumbnail/map-V-with.json').read_text())['eye']['日暮里富士見坂']
@@ -196,7 +202,7 @@ def video() -> None:
                 lay = img.copy()
                 for bx in boxes:
                     quad = np.float32([[bx[0], bx[1]], [bx[2], bx[1]], [bx[2], bx[3]], [bx[0], bx[3]]]).reshape(-1, 1, 2)
-                    q = cv2.perspectiveTransform(quad, M).astype(np.int32)
+                    q = cv2.perspectiveTransform(cv2.perspectiveTransform(quad, RECT_TO_PHOTO), M).astype(np.int32)
                     cv2.polylines(lay, [q], True, col, 5, cv2.LINE_AA)
                 img = img * (1 - a) + lay * a
             img = over(img, ov['photo'])
@@ -229,7 +235,7 @@ def video() -> None:
         if t < a['start']:
             img = photo_()
         elif t < ph['end']:
-            k = (t - a['start']) / x
+            k = (t - a['start']) / (ph['end'] - a['start'])   # the overlap is not always x long
             img = photo_() * (1 - k) + eye_a() * k
         elif t < mp['start']:
             img = eye_a()
