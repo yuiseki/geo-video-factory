@@ -1,12 +1,12 @@
 {
  "nishishinjuku": {
-  "label": "西新宿の高層ビル街",
+  "label": "西新宿の高層ビル街 (建物だけ)",
   "lon": 139.6935,
   "lat": 35.6905,
   "half_m": 200
  },
  "kyojima": {
-  "label": "墨田区京島の密集住宅地",
+  "label": "墨田区京島の密集住宅地 (建物だけ)",
   "lon": 139.8255,
   "lat": 35.7165,
   "half_m": 200
@@ -17,5 +17,25 @@
   "lat": 35.6905,
   "half_m": 100,
   "margin_m": 600
+ },
+ "nishishinjuku_viaducts": {
+  "label": "西新宿の高層ビル街 (橋梁と道路 LOD3 込み)",
+  "lon": 139.6935,
+  "lat": 35.6905,
+  "half_m": 200,
+  "layers": [
+   "13-brid-lod2-2025",
+   "13-tran-lod3-2025"
+  ]
+ },
+ "kyojima_viaducts": {
+  "label": "墨田区京島の密集住宅地 (橋梁と道路 LOD3 込み)",
+  "lon": 139.8255,
+  "lat": 35.7165,
+  "half_m": 200,
+  "layers": [
+   "13-brid-lod2-2025",
+   "13-tran-lod3-2025"
+  ]
  }
 }

@@ -36,7 +36,7 @@ def svf_map(path, tris, eyes, svf, roof, label, half):
     ax.set_aspect("equal")
     ax.set_xlabel("東へ (m)")
     ax.set_ylabel("北へ (m)")
-    ax.set_title(f"{label}: 道の上から見える空の割合 (SVF、建物だけ)、x は屋根の下か幅 0.8 m 未満、赤は低い順の 5 点")
+    ax.set_title(f"{label}: 道の上から見える空の割合 (SVF)、x は屋根の下か幅 0.8 m 未満、赤は低い順の 5 点")
     fig.colorbar(sc, ax=ax, shrink=0.7, label="SVF (1 = 全天が空)")
     fig.tight_layout()
     fig.savefig(path)

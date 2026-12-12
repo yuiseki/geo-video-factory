@@ -27,7 +27,10 @@ REPO = HERE.parents[3]
 sys.path.insert(0, str(REPO / "packages" / "pipeline"))
 
 from buildings import plateau_pp  # noqa: E402
-from buildings.plateau_mesh import enu_frame, manifest_triangles  # noqa: E402
+from buildings.plateau_3d import prepare_tiles  # noqa: E402
+from buildings.gsi_footprints import dem_grid_sampler  # noqa: E402
+from buildings.plateau_mesh import GEOID_M, enu_frame, manifest_triangles  # noqa: E402
+from shared_cache import gsi_dir  # noqa: E402
 from buildings import glb_spatial as gs  # noqa: E402
 from geo import sky_view as sv  # noqa: E402
 
@@ -43,6 +46,25 @@ MIN_WIDTH_M = 0.8
 SKIP = {"tunnel", "bridge", "covered", "indoor"}
 KX = lambda lat: 111320 * np.cos(np.radians(lat))  # noqa: E731
 KY = 110950
+
+
+LAYER_URL = "https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/{}/tileset.json"
+
+
+def layer_triangles(site, bbox, origin, out: Path):
+    """Triangles of the other PLATEAU layers the site names (bridges, roads in LOD3), in the frame at origin.
+    They hide sky like buildings do, but are kept out of recentre: a viaduct's side is not a street's wall."""
+    parts = []
+    for layer in site.get("layers", []):
+        d = out / "layers" / layer
+        if not (d / "manifest.json").exists():
+            try:
+                prepare_tiles(LAYER_URL.format(layer), bbox, d)
+            except ValueError as e:              # no tile of the layer in the box
+                print(f"{layer}: {e}", flush=True)
+                continue
+        parts.append(manifest_triangles(d, *origin).astype(float))
+    return np.concatenate(parts) if parts else np.zeros((0, 3, 3))
 
 
 def bbox_around(lon, lat, half):
@@ -114,10 +136,16 @@ def run(name, site, out: Path):
     margin = site.get("margin_m", MARGIN_M)
     box = plateau_pp.cached(bbox_around(*origin, site["half_m"] + margin))
     tris = manifest_triangles(box, *origin).astype(float)
+    extra = layer_triangles(site, bbox_around(*origin, site["half_m"] + margin), origin, out)
     print(f"{name}: box {box}, {len(tris)} triangles, {time.time() - t0:.0f} s", flush=True)
     data = streets(inner, out / "streets.json")
     xy, ll, way, run = eyes_along(data, inner, origin)
-    ground = sv.ground_heights(tris, xy)
+    # The ground is GSI's DEM (DEM5A, else DEM10B), orthometric, put on PLATEAU's ellipsoidal heights with GEOID_M.
+    # The low end of the buildings around (sky_view.ground_heights) is taken only where the DEM has nothing: in
+    # Nishi-Shinjuku, whose streets lie on several levels, it was 7 m below to 3 m above the DEM, off by more than
+    # the eye height at 1050 of 1897 eyes, and every road deck above such an eye read as a roof.
+    dem = dem_grid_sampler(bbox_around(*origin, site["half_m"] + 50), gsi_dir())(ll[:, 0], ll[:, 1]) + GEOID_M
+    ground = np.where(np.isfinite(dem), dem, sv.ground_heights(tris, xy))
     ok = np.isfinite(ground)
     xy, ll, way, run, ground = xy[ok], ll[ok], way[ok], run[ok], ground[ok]
     edges = sv.model_edges(tris)
@@ -127,10 +155,13 @@ def run(name, site, out: Path):
     ll = ll + np.c_[(moved - xy)[:, 0] / KX(origin[1]), (moved - xy)[:, 1] / KY]
     xy = moved
     eyes = np.c_[xy, ground + EYE_M]
-    roof = sv.covered(tris, eyes)
+    roof_b, roof_l = sv.covered(tris, eyes), sv.covered(extra, eyes)
+    roof = roof_b | roof_l
+    every = np.concatenate([tris, extra]) if len(extra) else tris
     print(f"{name}: {len(eyes)} eyes, {int(roof.sum())} covered", flush=True)
     t1 = time.time()
-    svf, sky = sv.sky_view_factors(tris, eyes, bins=BINS, radius=margin, edges=edges)
+    all_edges = sv.model_edges(every) if len(extra) else edges
+    svf, sky = sv.sky_view_factors(every, eyes, bins=BINS, radius=margin, edges=all_edges)
     print(f"{name}: SVF of {len(eyes)} eyes in {time.time() - t1:.0f} s", flush=True)
     rows = []
     for k in range(len(eyes)):
@@ -138,7 +169,7 @@ def run(name, site, out: Path):
         rows.append(dict(lon=round(ll[k, 0], 7), lat=round(ll[k, 1], 7), east=round(xy[k, 0], 2),
                          north=round(xy[k, 1], 2), ground=round(ground[k], 2), svf=round(svf[k], 4),
                          width=None if np.isnan(width[k]) else round(width[k], 2), shift=round(shift[k], 2),
-                         covered=int(roof[k]), highway=tags.get("highway", ""), name=tags.get("name", ""),
+                         covered=int(roof[k]), under=("building" if roof_b[k] else "layer" if roof_l[k] else ""), highway=tags.get("highway", ""), name=tags.get("name", ""),
                          way=data["elements"][way[k]]["id"]))
     with open(out / "eyes.csv", "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -151,9 +182,11 @@ def run(name, site, out: Path):
     # the share keeps shrinking with distance.
     rng = np.random.default_rng(0)
     pick = rng.choice(np.nonzero(open_)[0], size=min(60, int(open_.sum())), replace=False)
-    half = sv.sky_view_factors(tris, eyes[pick], bins=BINS, radius=margin / 2, edges=edges)[0]
+    half = sv.sky_view_factors(every, eyes[pick], bins=BINS, radius=margin / 2, edges=all_edges)[0]
     order = np.argsort(np.where(open_, svf, np.inf))
     summary = dict(site=name, label=site["label"], box=str(box), eyes=int(len(eyes)), covered=int(roof.sum()),
+                   under_building=int(roof_b.sum()), under_layer=int((roof_l & ~roof_b).sum()),
+                   layers=site.get("layers", []), layer_triangles=int(len(extra)),
                    recentred=int(np.isfinite(width).sum()), too_narrow=int(narrow.sum()),
                    width=dict(zip(["p5", "median", "p95"], [round(float(v), 1) for v in
                                                            np.nanpercentile(width, [5, 50, 95])])),
@@ -165,7 +198,7 @@ def run(name, site, out: Path):
                                      mean_drop=round(float(np.mean(half - svf[pick])), 4)))
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
     from plot_svf import fisheyes, svf_map
-    svf_map(out / "map.png", tris, eyes, svf, roof | narrow, site["label"], site["half_m"])
+    svf_map(out / "map.png", every, eyes, svf, roof | narrow, site["label"], site["half_m"])
     fisheyes(out / "lowest.png", sky[order[:6]], svf[order[:6]], [rows[i] for i in order[:6]], site["label"])
     print(json.dumps({k: summary[k] for k in ("eyes", "covered", "svf_open", "radius_check")}), flush=True)
 
