@@ -102,6 +102,19 @@ class Covered(unittest.TestCase):
         self.assertFalse(sv.covered(tris, np.array([[0.0, 0.0, 1.5]]))[0])
 
 
+class CoverHeights(unittest.TestCase):
+    def test_the_height_of_the_lowest_face_over_each_eye(self):
+        tris = np.concatenate([box(-10, 10, -10, 10, 6, 8), box(-10, 10, -10, 10, 20, 25)])   # a deck under a deck
+        h = sv.cover_heights(tris, np.array([[0.0, 0.0, 1.5], [30.0, 0.0, 1.5]]))
+        self.assertAlmostEqual(h[0], 6.0)
+        self.assertTrue(np.isnan(h[1]))
+
+    def test_covered_is_where_a_cover_height_exists(self):
+        tris = box(-10, 10, -10, 10, 3, 30)
+        eyes = np.array([[0.0, 0.0, 1.5], [20.0, 0.0, 1.5]])
+        self.assertEqual(sv.covered(tris, eyes).tolist(), np.isfinite(sv.cover_heights(tris, eyes)).tolist())
+
+
 class Recentre(unittest.TestCase):
     def setUp(self):
         canyon = np.concatenate([wall(-50, -5, 50, -5, 0, 10), wall(-50, 5, 50, 5, 0, 10)])

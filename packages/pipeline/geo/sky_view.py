@@ -132,14 +132,15 @@ def recentre(edges, xy, direction, ground, reach: float = 20.0, min_height: floa
     return out, width
 
 
-def covered(tris, eyes, clearance: float = 0.3):
-    """Whether something of the model stands straight above each eye (n, 3): under a roof, a deck or a passage.
+def cover_heights(tris, eyes, clearance: float = 0.3):
+    """The height of the lowest face of the model straight above each eye (n, 3), read off the face at the eye's
+    ground point; nan where nothing is above: the underside of the roof, deck or passage the eye stands under.
 
-    A triangle covers an eye when the eye's ground point falls inside it and all of it is more than `clearance`
-    metres above the eye, so a building's own floor under the eye does not count."""
+    A face counts when the eye's ground point falls inside it and all of it is more than `clearance` metres above
+    the eye, so a building's own floor under the eye does not count."""
     tris = np.asarray(tris, float)
     eyes = np.atleast_2d(np.asarray(eyes, float))
-    out = np.zeros(len(eyes), bool)
+    out = np.full(len(eyes), np.nan)
     if len(tris) == 0:
         return out
     lo = tris[:, :, 2].min(1)
@@ -149,14 +150,25 @@ def covered(tris, eyes, clearance: float = 0.3):
         c = np.nonzero((lo > z + clearance) & (x0 <= x) & (x1 >= x) & (y0 <= y) & (y1 >= y))[0]
         if len(c) == 0:
             continue
-        p, q, r = tris[c, 0, :2], tris[c, 1, :2], tris[c, 2, :2]
+        p, q, r = tris[c, 0], tris[c, 1], tris[c, 2]
+
         def side(u, v):
             return (v[:, 0] - u[:, 0]) * (y - u[:, 1]) - (v[:, 1] - u[:, 1]) * (x - u[:, 0])
         s1, s2, s3 = side(p, q), side(q, r), side(r, p)
-        inside = ((s1 >= 0) & (s2 >= 0) & (s3 >= 0)) | ((s1 <= 0) & (s2 <= 0) & (s3 <= 0))
-        flat = np.abs(side(p, q) + side(q, r) + side(r, p)) == 0   # a vertical face has no ground area
-        out[i] = bool((inside & ~flat).any())
+        area = s1 + s2 + s3                                    # twice the face's area on the ground
+        inside = (((s1 >= 0) & (s2 >= 0) & (s3 >= 0)) | ((s1 <= 0) & (s2 <= 0) & (s3 <= 0))) & (area != 0)
+        if inside.any():
+            k = np.nonzero(inside)[0]
+            # barycentric weights: s2 belongs to p, s3 to q, s1 to r
+            zs = (s2[k] * p[k, 2] + s3[k] * q[k, 2] + s1[k] * r[k, 2]) / area[k]
+            out[i] = float(zs.min())
     return out
+
+
+def covered(tris, eyes, clearance: float = 0.3):
+    """Whether something of the model stands straight above each eye (n, 3): under a roof, a deck or a passage
+    (cover_heights is not nan)."""
+    return np.isfinite(cover_heights(tris, eyes, clearance))
 
 
 def ground_heights(tris, xy, radius: float = 40.0, percentile: float = 2.0):
