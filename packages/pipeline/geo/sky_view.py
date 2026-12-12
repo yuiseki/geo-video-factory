@@ -214,3 +214,14 @@ def ground_heights(tris, xy, radius: float = 40.0, percentile: float = 2.0):
         if idx:
             out[i] = float(np.percentile(v[idx, 2], percentile))
     return out
+
+
+def sunlit(skylines, azimuth, elevation):
+    """(n eyes, m sun positions) True where the sun stands above the eye's skyline. skylines (n, bins) in degrees,
+    bin k spanning azimuths k..k+1 times 360/bins clockwise from north, nan for open sky; azimuth and elevation (m,)
+    in degrees, as geo.sun_hours.sun_position gives them."""
+    sky = np.nan_to_num(np.atleast_2d(np.asarray(skylines, float)), nan=0.0)
+    bins = sky.shape[1]
+    k = np.floor(np.asarray(azimuth, float) % 360 / (360 / bins)).astype(int) % bins
+    el = np.asarray(elevation, float)
+    return (el[None, :] > 0) & (el[None, :] > sky[:, k])

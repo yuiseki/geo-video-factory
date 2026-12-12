@@ -195,5 +195,32 @@ class GroundHeights(unittest.TestCase):
         self.assertTrue(np.isnan(z[0]))
 
 
+class SunlitSteps(unittest.TestCase):
+    """Which sun positions clear the skyline: skyline bin k spans azimuths k..k+1 times 360/bins, clockwise from north."""
+
+    def test_open_horizon_sees_every_sun_above_it(self):
+        sky = np.zeros((1, 360))
+        lit = sv.sunlit(sky, np.array([120.0, 180.0, 240.0]), np.array([5.0, 30.0, -1.0]))
+        np.testing.assert_array_equal(lit, [[True, True, False]])
+
+    def test_wall_to_the_south_hides_the_low_sun_only_there(self):
+        sky = np.zeros((1, 360))
+        sky[0, 150:210] = 35.0                    # a wall from SSE to SSW, 35 degrees high
+        lit = sv.sunlit(sky, np.array([120.0, 180.0, 240.0]), np.array([20.0, 30.0, 20.0]))
+        np.testing.assert_array_equal(lit, [[True, False, True]])
+
+    def test_nan_is_open_sky(self):
+        sky = np.full((2, 180), np.nan)
+        sky[1] = 50.0
+        lit = sv.sunlit(sky, np.array([179.0]), np.array([30.0]))
+        np.testing.assert_array_equal(lit, [[True], [False]])
+
+    def test_bin_edges_follow_the_bin_count(self):
+        sky = np.zeros((1, 180))
+        sky[0, 90] = 40.0                         # 180-182 degrees with 2-degree bins
+        lit = sv.sunlit(sky, np.array([179.9, 181.0, 182.1]), np.array([30.0, 30.0, 30.0]))
+        np.testing.assert_array_equal(lit, [[True, False, True]])
+
+
 if __name__ == "__main__":
     unittest.main()

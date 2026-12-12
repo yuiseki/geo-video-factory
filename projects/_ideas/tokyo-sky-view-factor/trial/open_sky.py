@@ -14,7 +14,9 @@ For every station in stations.json:
    an eave are solid). A first pass on a COARSE_M grid for every eye, a second on a FINE_M grid for the best
    REFINE per gate. Eyes with something over them in the point cloud (higher than HEADROOM_M) are left out, and eyes
    less than RADIUS_M from the edge of the sheets read are refused: past it the grid holds no measurement.
-4. Picks: per gate (stations.json; the station itself where it lists none), the best PICKS eyes within WALK_M of the gate on foot, at least APART_M from each other. For them the PLATEAU++ SVF (the upper
+4. Picks: per gate (stations.json; the station itself where it lists none), the PICKS eyes within WALK_M of the gate
+   on foot with the longest sun on the winter solstice (WINTER_DAY, SUN_HOURS, from the same skylines; the sun is
+   seen where it stands above the skyline), the most sky breaking ties, at least APART_M from each other. For them the PLATEAU++ SVF (the upper
    bound: buildings, bridges and LOD3 roads only) is computed too.
 
 Writes out/open_sky/<station>/: eyes.csv, picks.json, map.png, picks.png.
@@ -48,6 +50,9 @@ REFINE = 150
 PICKS, APART_M = 2, 150.0
 HEADROOM_M = 2.5
 EYE_M = 1.5
+WINTER_DAY = "2026-12-22"   # the winter solstice
+SUN_HOURS = (8, 16)         # the hours the Building Standards Act counts for shade, as tokyo-worst-sunshine does
+SUN_STEP_MIN = 10
 LAYERS = ["13-brid-lod2-2025", "13-tran-lod3-2025"]
 
 
@@ -184,25 +189,31 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
     off_ground = np.abs(ground - dem) > HEADROOM_M
     eyes = np.c_[px, py, ground + EYE_M]
     ok = measured & ~under & ~off_ground
+    from geo.sun_hours import day_positions
+    _, sun_az, sun_el = day_positions(*origin, WINTER_DAY, *SUN_HOURS, SUN_STEP_MIN)
     svf = np.full(len(xy), np.nan)
-    svf[ok] = [sv.svf_from_skyline(k) for k in sv.raster_skyline(dsm, corner, COARSE_M, eyes[ok], bins=180,
-                                                                  radius=RADIUS_M, start=1.0)]
+    sun = np.full(len(xy), np.nan)                     # hours of sun on the winter solstice, 8 to 16
+    sky = sv.raster_skyline(dsm, corner, COARSE_M, eyes[ok], bins=180, radius=RADIUS_M, start=1.0)
+    svf[ok] = [sv.svf_from_skyline(k) for k in sky]
+    sun[ok] = sv.sunlit(sky, sun_az, sun_el).sum(1) * SUN_STEP_MIN / 60
     print(f"{name}: {int(ok.sum())} eyes read ({int((~measured).sum())} too near the edge of the sheets, "
           f"{int(under.sum())} under something, {int((off_ground & ~under).sum())} on a deck or off the DEM by more "
           f"than {HEADROOM_M} m)", flush=True)
     fdsm, _, _, fcorner = res[FINE_M]
     fine = np.full(len(xy), np.nan)
-    # 4. picks per gate, within WALK_M of it on foot
+    fsun = np.full(len(xy), np.nan)
+    # 4. picks per gate, within WALK_M of it on foot: the longest winter sun, then the most sky
     picks = []
     for g, gp, dist in zip(gates, gxy, on_foot):
         cand = np.nonzero(ok & np.isfinite(dist))[0]
-        top = cand[np.argsort(-svf[cand])][:REFINE]
+        top = cand[np.lexsort((-svf[cand], -sun[cand]))][:REFINE]
         todo = top[np.isnan(fine[top])]
         if len(todo):
-            fine[todo] = [sv.svf_from_skyline(q) for q in
-                          sv.raster_skyline(fdsm, fcorner, FINE_M, eyes[todo], bins=360, radius=RADIUS_M)]
+            fsky = sv.raster_skyline(fdsm, fcorner, FINE_M, eyes[todo], bins=360, radius=RADIUS_M)
+            fine[todo] = [sv.svf_from_skyline(q) for q in fsky]
+            fsun[todo] = sv.sunlit(fsky, sun_az, sun_el).sum(1) * SUN_STEP_MIN / 60
         chosen = []
-        for i in top[np.argsort(-fine[top])]:
+        for i in top[np.lexsort((-fine[top], -fsun[top]))]:
             if all(np.hypot(*(xy[i] - xy[j])) >= APART_M for j in chosen):
                 chosen.append(int(i))
             if len(chosen) == PICKS:
@@ -212,24 +223,26 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
                               lon=round(float(ll[i, 0]), 7), lat=round(float(ll[i, 1]), 7),
                               east=round(float(xy[i, 0]), 1), north=round(float(xy[i, 1]), 1),
                               on_foot_m=round(float(dist[i])), straight_m=round(float(np.hypot(*(xy[i] - gp)))),
-                              kind=str(kind[i]),
+                              kind=str(kind[i]), winter_sun_h_pointcloud=round(float(fsun[i]), 2),
                               svf_pointcloud=round(float(fine[i]), 3)))
     plateau_upper(origin, picks, out, reach)
     (out / "picks.json").write_text(json.dumps(picks, ensure_ascii=False, indent=1) + "\n")
     with open(out / "eyes.csv", "w", newline="") as f:
         wr = csv.writer(f)
-        wr.writerow(["lon", "lat", "east", "north", "kind", "measured", "under", "off_ground", "svf_coarse", "svf_fine"]
+        wr.writerow(["lon", "lat", "east", "north", "kind", "measured", "under", "off_ground", "svf_coarse", "svf_fine",
+                     "winter_sun_h_coarse", "winter_sun_h_fine"]
                     + [f"on_foot_{g['name']}" for g in gates])
         for i in range(len(xy)):
             wr.writerow([round(ll[i, 0], 7), round(ll[i, 1], 7), round(xy[i, 0], 1), round(xy[i, 1], 1), kind[i],
                          int(measured[i]), int(under[i]), int(off_ground[i]), None if np.isnan(svf[i]) else round(svf[i], 4),
-                         None if np.isnan(fine[i]) else round(fine[i], 4)]
+                         None if np.isnan(fine[i]) else round(fine[i], 4),
+                         None if np.isnan(sun[i]) else round(sun[i], 2), None if np.isnan(fsun[i]) else round(fsun[i], 2)]
                         + [None if np.isinf(d[i]) else round(float(d[i])) for d in on_foot])
     from plot_open_sky import draw
-    draw(out, st["label"], xy, svf, [], picks, res[COARSE_M], (x0, y0), reach,
+    draw(out, st["label"], xy, sun, [], picks, res[COARSE_M], (x0, y0), reach,
          [(g["name"], gp, 0) for g, gp in zip(gates, gxy)])
     for p in picks:
-        print(f"  {p['gate']} #{p['rank']}: SVF point cloud {p['svf_pointcloud']}, PLATEAU {p.get('svf_plateau')}, "
+        print(f"  {p['gate']} #{p['rank']}: winter sun {p['winter_sun_h_pointcloud']} h, SVF point cloud {p['svf_pointcloud']}, PLATEAU {p.get('svf_plateau')}, "
               f"{p['on_foot_m']} m on foot ({p['straight_m']} m straight), {p['kind']}, {p['lat']}, {p['lon']}", flush=True)
 
 
