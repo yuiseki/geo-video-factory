@@ -1,4 +1,4 @@
-"""Trial: the places with the most open sky within a walk of a station, a few on each side of its tracks.
+"""Trial: the places with the most open sky within five minutes on foot of each gate of a station.
 
     OVERPASS_URL=<own Overpass interpreter> uv run --no-project --with laspy --with numpy --with scipy \
         --with pyproj --with shapely --with matplotlib --with pillow --with DracoPy python \
@@ -7,14 +7,14 @@
 For every station in stations.json:
 
 1. Eyes: every STEP_M metres along the ground-level OSM ways (svf_trial.eyes_along) and on a STEP_M grid inside
-   squares, pedestrian areas and parks, within WALK_M of the station in a straight line, not in water.
-2. Sides: the disc of WALK_M cut by a straight line along each main direction of the railways (not in tunnels)
-   within CORRIDOR_NEAR_M of the station: two halves for one corridor, four quarters where two lines cross.
+   squares, pedestrian areas and parks, not in water, within WALK_M of some gate on foot.
+2. Walking: metres along the OSM ways from each gate (walk.Network). Which side of the tracks a gate opens on
+   follows from the ways: the other side is only as near as the nearest crossing.
 3. SVF from the point cloud (the lower bound: it sees from above only, so trees and whatever is under a viaduct or
    an eave are solid). A first pass on a COARSE_M grid for every eye, a second on a FINE_M grid for the best
-   REFINE per side. Eyes with something over them in the point cloud (higher than HEADROOM_M) are left out, and eyes
+   REFINE per gate. Eyes with something over them in the point cloud (higher than HEADROOM_M) are left out, and eyes
    less than RADIUS_M from the edge of the sheets read are refused: past it the grid holds no measurement.
-4. Picks: per side, the best PICKS eyes at least APART_M from each other. For them the PLATEAU++ SVF (the upper
+4. Picks: per gate (stations.json; the station itself where it lists none), the best PICKS eyes within WALK_M of the gate on foot, at least APART_M from each other. For them the PLATEAU++ SVF (the upper
    bound: buildings, bridges and LOD3 roads only) is computed too.
 
 Writes out/open_sky/<station>/: eyes.csv, picks.json, map.png, picks.png.
@@ -37,13 +37,11 @@ sys.path.insert(0, str(HERE.parents[3] / "packages" / "pipeline"))
 
 import pc_svf  # noqa: E402
 import svf_trial as tr  # noqa: E402
+from walk import Network  # noqa: E402
 from geo import sky_view as sv  # noqa: E402
 
-WALK_M = 400.0           # five minutes on foot, in a straight line for now
+WALK_M = 400.0           # five minutes on foot (80 m a minute), along the ways
 STEP_M = 5.0
-MIN_SIDE_M2 = 10000.0    # a piece of the disc smaller than a hectare is not a side
-CORRIDOR_NEAR_M = 200.0
-CORRIDOR_SPLIT_DEG = 40.0
 RADIUS_M = 300.0
 COARSE_M, FINE_M = 1.0, 0.5
 REFINE = 150
@@ -94,52 +92,6 @@ def lines(data, origin, keep):
     return out
 
 
-def corridors(rails, near=CORRIDOR_NEAR_M):
-    """The railway corridors through the station: [(point, unit direction)], one per main direction of the tracks
-    within `near` metres (directions apart by more than CORRIDOR_SPLIT_DEG make another corridor, so a crossing of
-    two lines, as at Akihabara, gives two). Each passes through the length-weighted middle of its tracks."""
-    from shapely.geometry import Point
-    zone = Point(0, 0).buffer(near)
-    segs = []
-    for r in rails:
-        c = r.intersection(zone)
-        for g in getattr(c, "geoms", [c]):
-            q = np.asarray(g.coords) if not g.is_empty and g.geom_type == "LineString" else np.zeros((0, 2))
-            for a, b in zip(q[:-1], q[1:]):
-                d = b - a
-                if np.hypot(*d) > 0:
-                    segs.append((a, b, np.hypot(*d), np.degrees(np.arctan2(d[0], d[1])) % 180))
-    if not segs:
-        return []
-    ang = np.array([x[3] for x in segs])
-    wt = np.array([x[2] for x in segs])
-    hist = np.array([wt[np.minimum(np.abs(ang - a), 180 - np.abs(ang - a)) < 10].sum() for a in range(180)])
-    found = []
-    for a in np.argsort(-hist):
-        if hist[a] < 0.2 * hist.max():
-            break
-        if all(min(abs(a - b), 180 - abs(a - b)) > CORRIDOR_SPLIT_DEG for b in found):
-            found.append(int(a))
-    out = []
-    for a in found:
-        m = np.minimum(np.abs(ang - a), 180 - np.abs(ang - a)) < CORRIDOR_SPLIT_DEG / 2
-        mid = np.array([(x[0] + x[1]) / 2 for x in segs])[m]
-        centre = (mid * wt[m, None]).sum(0) / wt[m].sum()
-        out.append((centre, np.array([np.sin(np.radians(a)), np.cos(np.radians(a))])))
-    return out
-
-
-def sides(rails, disc):
-    """The disc cut by the corridor lines: two halves for one corridor, four quarters for two."""
-    from shapely.geometry import LineString
-    from shapely.ops import split
-    pieces = [disc]
-    for c, d in corridors(rails):
-        cut = LineString([c - 2 * WALK_M * d, c + 2 * WALK_M * d])
-        pieces = [g for p in pieces for g in split(p, cut).geoms]
-    return [p for p in pieces if p.area >= MIN_SIDE_M2]
-
-
 def area_eyes(open_areas, disc):
     from shapely import contains_xy
     a = open_areas.intersection(disc)
@@ -159,112 +111,129 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
     from pyproj import Transformer
     from shapely import contains_xy
     from shapely.geometry import Point
+    from shapely.ops import unary_union
     out.mkdir(parents=True, exist_ok=True)
     origin = (st["lon"], st["lat"])
-    bbox = tr.bbox_around(*origin, WALK_M + 20)
+    gates = st.get("gates") or [{"name": st["label"] + "駅", "lon": st["lon"], "lat": st["lat"]}]
+    gxy = tr.to_enu([g["lon"] for g in gates], [g["lat"] for g in gates], origin)[:, :2]
+    reach = WALK_M + float(np.max(np.hypot(*gxy.T)))          # the farthest eye from the station
+    bbox = tr.bbox_around(*origin, reach + 20)
     w, s, e, n = bbox
     ways = overpass(f'[out:json][timeout:120];(way["highway"]({s},{w},{n},{e});'
                     f'way["railway"]({s},{w},{n},{e});'
                     f'nwr["place"="square"]({s},{w},{n},{e});nwr["leisure"~"park|garden|plaza"]({s},{w},{n},{e});'
                     f'nwr["natural"="water"]({s},{w},{n},{e});nwr["water"]({s},{w},{n},{e}););out tags geom;',
-                    out / "osm.json")
-    disc = Point(0, 0).buffer(WALK_M, 128)
+                    out / f"osm_{round(reach)}.json")
+    walk = unary_union([Point(*g).buffer(WALK_M, 128) for g in gxy])   # within WALK_M of some gate
     # 1. eyes
     streets = {"elements": [el for el in ways["elements"] if el["type"] == "way" and "highway" in el.get("tags", {})]}
     xy_w, _, _, _ = tr.eyes_along(streets, bbox, origin)
-    xy_w = xy_w[np.hypot(*xy_w.T) <= WALK_M] if len(xy_w) else np.zeros((0, 2))
+    xy_w = xy_w[contains_xy(walk, xy_w[:, 0], xy_w[:, 1])] if len(xy_w) else np.zeros((0, 2))
     open_areas = polygons(ways, origin, lambda t: t.get("place") == "square" or t.get("highway") == "pedestrian"
                           or t.get("leisure") in ("park", "garden", "plaza"))
-    xy_a = area_eyes(open_areas, disc) if open_areas is not None else np.zeros((0, 2))
+    xy_a = area_eyes(open_areas, walk) if open_areas is not None else np.zeros((0, 2))
     xy = np.r_[xy_w, xy_a]
     kind = np.r_[np.full(len(xy_w), "way"), np.full(len(xy_a), "area")]
     water = polygons(ways, origin, lambda t: t.get("natural") == "water" or "water" in t)
     if water is not None:
         dry = ~contains_xy(water, xy[:, 0], xy[:, 1])
         xy, kind = xy[dry], kind[dry]
-    # 2. sides
-    rails = lines(ways, origin, lambda t: t.get("railway") in ("rail", "light_rail", "monorail")
-                  and t.get("tunnel", "no") == "no" and not t.get("layer", "0").startswith("-"))
-    pieces = sides(rails, disc)
-    side = np.full(len(xy), -1)
-    for k, p in enumerate(pieces):
-        side[contains_xy(p, xy[:, 0], xy[:, 1])] = k
-    xy, kind, side = xy[side >= 0], kind[side >= 0], side[side >= 0]
-    print(f"{name}: {len(xy)} eyes ({(kind == 'way').sum()} on ways, {(kind == 'area').sum()} in areas), "
-          f"{len(pieces)} sides", flush=True)
+    # 2. walking from every gate
+    net = Network([dict(tags=el.get("tags", {}), xy=tr.to_enu([q["lon"] for q in el["geometry"]],
+                                                              [q["lat"] for q in el["geometry"]], origin)[:, :2])
+                   for el in ways["elements"] if el["type"] == "way" and len(el.get("geometry") or []) > 1],
+                  step=STEP_M)
+    on_foot = np.array([net.from_point(g, xy, limit=WALK_M) for g in gxy])      # (gates, eyes)
+    keep = np.isfinite(on_foot).any(0)
+    xy, kind, on_foot = xy[keep], kind[keep], on_foot[:, keep]
+    print(f"{name}: {len(xy)} eyes within {WALK_M:.0f} m on foot of a gate "
+          f"({(kind == 'way').sum()} on ways, {(kind == 'area').sum()} in areas); "
+          + ", ".join(f"{g['name']} {int(np.isfinite(d).sum())}" for g, d in zip(gates, on_foot)), flush=True)
     # 3. point cloud
     tf = Transformer.from_crs(4326, 6677, always_xy=True)
     ll = lonlat(xy, origin)
     px, py = (np.asarray(v) for v in tf.transform(ll[:, 0], ll[:, 1]))
     x0, y0 = tf.transform(*origin)
-    half = WALK_M + RADIUS_M + 20
+    half = reach + RADIUS_M + 20
     rows = list(csv.DictReader(open(index), delimiter="\t"))
     kx, ky = tr.KX(origin[1]), tr.KY
-    names = [r["mesh"] for r in rows if abs(float(r["lon"]) - origin[0]) * kx < half + 250
-             and abs(float(r["lat"]) - origin[1]) * ky < half + 200 and (pc_dir / f"{r['mesh']}.zip").exists()]
+    near = [r for r in rows if abs(float(r["lon"]) - origin[0]) * kx < half + 250
+            and abs(float(r["lat"]) - origin[1]) * ky < half + 200]
+    names = [r["mesh"] for r in near if (pc_dir / f"{r['mesh']}.zip").exists()]
+    lacking = [r["url"] for r in near if not (pc_dir / f"{r['mesh']}.zip").exists()]
+    if lacking:
+        (out / "lacking_sheets.txt").write_text("\n".join(lacking) + "\n")
+        print(f"{name}: {len(lacking)} sheets not on disk, listed in lacking_sheets.txt", flush=True)
     res = {}
     for g in (COARSE_M, FINE_M):
         dsm, dtm, used, loaded = pc_svf.grids(pc_dir, names, x0, y0, half, res=g)
         res[g] = (dsm, dtm, loaded, (x0 - half, y0 + half))
     from scipy import ndimage
     dsm, dtm, loaded, corner = res[COARSE_M]
-    reach = ndimage.distance_transform_edt(loaded) * COARSE_M      # metres to the nearest cell not read
+    edge = ndimage.distance_transform_edt(loaded) * COARSE_M      # metres to the nearest cell not read
     col = np.floor((px - corner[0]) / COARSE_M).astype(int)
     row = np.floor((corner[1] - py) / COARSE_M).astype(int)
-    measured = reach[row, col] >= RADIUS_M
+    measured = edge[row, col] >= RADIUS_M
     ground = dtm[row, col]
-    over = dsm[row, col] - ground
-    under = over > HEADROOM_M                         # a deck, a canopy or an eave over the eye's cell
+    under = dsm[row, col] - ground > HEADROOM_M        # a deck, a canopy or an eave over the eye's cell
+    # The point cloud calls a pedestrian deck or a station roof deck "ground" too. Where its ground stands more than
+    # HEADROOM_M off the GSI DEM, the eye is not where the OSM way is (at street level), so it is left out.
+    from buildings.gsi_footprints import dem_grid_sampler
+    from shared_cache import gsi_dir
+    dem = dem_grid_sampler(tr.bbox_around(*origin, reach + 20), gsi_dir())(ll[:, 0], ll[:, 1])
+    off_ground = np.abs(ground - dem) > HEADROOM_M
     eyes = np.c_[px, py, ground + EYE_M]
-    ok = measured & ~under
+    ok = measured & ~under & ~off_ground
     svf = np.full(len(xy), np.nan)
     svf[ok] = [sv.svf_from_skyline(k) for k in sv.raster_skyline(dsm, corner, COARSE_M, eyes[ok], bins=180,
                                                                   radius=RADIUS_M, start=1.0)]
     print(f"{name}: {int(ok.sum())} eyes read ({int((~measured).sum())} too near the edge of the sheets, "
-          f"{int(under.sum())} under something)", flush=True)
-    fdsm, fdtm, _, fcorner = res[FINE_M]
+          f"{int(under.sum())} under something, {int((off_ground & ~under).sum())} on a deck or off the DEM by more "
+          f"than {HEADROOM_M} m)", flush=True)
+    fdsm, _, _, fcorner = res[FINE_M]
     fine = np.full(len(xy), np.nan)
-    for k in range(len(pieces)):
-        cand = np.nonzero(ok & (side == k))[0]
-        cand = cand[np.argsort(-svf[cand])][:REFINE]
-        if len(cand):
-            fine[cand] = [sv.svf_from_skyline(q) for q in
-                          sv.raster_skyline(fdsm, fcorner, FINE_M, eyes[cand], bins=360, radius=RADIUS_M)]
-    # 4. picks per side
+    # 4. picks per gate, within WALK_M of it on foot
     picks = []
-    for k, p in enumerate(pieces):
-        cand = np.nonzero(np.isfinite(fine) & (side == k))[0]
+    for g, gp, dist in zip(gates, gxy, on_foot):
+        cand = np.nonzero(ok & np.isfinite(dist))[0]
+        top = cand[np.argsort(-svf[cand])][:REFINE]
+        todo = top[np.isnan(fine[top])]
+        if len(todo):
+            fine[todo] = [sv.svf_from_skyline(q) for q in
+                          sv.raster_skyline(fdsm, fcorner, FINE_M, eyes[todo], bins=360, radius=RADIUS_M)]
         chosen = []
-        for i in cand[np.argsort(-fine[cand])]:
+        for i in top[np.argsort(-fine[top])]:
             if all(np.hypot(*(xy[i] - xy[j])) >= APART_M for j in chosen):
                 chosen.append(int(i))
             if len(chosen) == PICKS:
                 break
-        c = p.centroid
         for r, i in enumerate(chosen, 1):
-            picks.append(dict(side=k, side_centre_bearing=round(float(np.degrees(np.arctan2(c.x, c.y)) % 360)),
-                              rank_in_side=r, lon=round(float(ll[i, 0]), 7), lat=round(float(ll[i, 1]), 7),
+            picks.append(dict(gate=g["name"], gate_certain=g.get("certain", True), rank=r,
+                              lon=round(float(ll[i, 0]), 7), lat=round(float(ll[i, 1]), 7),
                               east=round(float(xy[i, 0]), 1), north=round(float(xy[i, 1]), 1),
-                              walk_m=round(float(np.hypot(*xy[i]))), kind=str(kind[i]),
+                              on_foot_m=round(float(dist[i])), straight_m=round(float(np.hypot(*(xy[i] - gp)))),
+                              kind=str(kind[i]),
                               svf_pointcloud=round(float(fine[i]), 3)))
-    plateau_upper(origin, picks, out)
+    plateau_upper(origin, picks, out, reach)
     (out / "picks.json").write_text(json.dumps(picks, ensure_ascii=False, indent=1) + "\n")
     with open(out / "eyes.csv", "w", newline="") as f:
         wr = csv.writer(f)
-        wr.writerow(["lon", "lat", "east", "north", "kind", "side", "measured", "under", "svf_coarse", "svf_fine"])
+        wr.writerow(["lon", "lat", "east", "north", "kind", "measured", "under", "off_ground", "svf_coarse", "svf_fine"]
+                    + [f"on_foot_{g['name']}" for g in gates])
         for i in range(len(xy)):
             wr.writerow([round(ll[i, 0], 7), round(ll[i, 1], 7), round(xy[i, 0], 1), round(xy[i, 1], 1), kind[i],
-                         side[i], int(measured[i]), int(under[i]), None if np.isnan(svf[i]) else round(svf[i], 4),
-                         None if np.isnan(fine[i]) else round(fine[i], 4)])
+                         int(measured[i]), int(under[i]), int(off_ground[i]), None if np.isnan(svf[i]) else round(svf[i], 4),
+                         None if np.isnan(fine[i]) else round(fine[i], 4)]
+                        + [None if np.isinf(d[i]) else round(float(d[i])) for d in on_foot])
     from plot_open_sky import draw
-    draw(out, st["label"], xy, svf, pieces, picks, res[COARSE_M], (x0, y0), WALK_M)
+    draw(out, st["label"], xy, svf, [], picks, res[COARSE_M], (x0, y0), reach,
+         [(g["name"], gp, 0) for g, gp in zip(gates, gxy)])
     for p in picks:
-        print(f"  side {p['side']} ({p['side_centre_bearing']} deg) #{p['rank_in_side']}: SVF point cloud "
-                  f"{p['svf_pointcloud']}, PLATEAU {p.get('svf_plateau')}, {p['walk_m']} m, {p['kind']}, "
-                  f"{p['lat']}, {p['lon']}", flush=True)
+        print(f"  {p['gate']} #{p['rank']}: SVF point cloud {p['svf_pointcloud']}, PLATEAU {p.get('svf_plateau')}, "
+              f"{p['on_foot_m']} m on foot ({p['straight_m']} m straight), {p['kind']}, {p['lat']}, {p['lon']}", flush=True)
 
 
-def plateau_upper(origin, picks, out: Path):
+def plateau_upper(origin, picks, out: Path, reach=WALK_M):
     """The PLATEAU++ SVF (buildings, bridges, LOD3 roads) of each pick, in place: the upper bound."""
     if not picks:
         return
@@ -272,13 +241,14 @@ def plateau_upper(origin, picks, out: Path):
     from buildings.gsi_footprints import dem_grid_sampler
     from buildings.plateau_mesh import GEOID_M, manifest_triangles
     from shared_cache import gsi_dir
-    box = plateau_pp.cached(tr.bbox_around(*origin, WALK_M + RADIUS_M))
+    box = plateau_pp.cached(tr.bbox_around(*origin, reach + RADIUS_M))
     tris = manifest_triangles(box, *origin).astype(float)
-    extra = tr.layer_triangles({"layers": LAYERS}, tr.bbox_around(*origin, WALK_M + RADIUS_M), origin, out)
+    half = round(reach + RADIUS_M)
+    extra = tr.layer_triangles({"layers": LAYERS}, tr.bbox_around(*origin, half), origin, out / f"box_{half}")
     every = np.concatenate([tris, extra]) if len(extra) else tris
     xy = np.array([[p["east"], p["north"]] for p in picks])
     ll = np.array([[p["lon"], p["lat"]] for p in picks])
-    ground = dem_grid_sampler(tr.bbox_around(*origin, WALK_M + 50), gsi_dir())(ll[:, 0], ll[:, 1]) + GEOID_M
+    ground = dem_grid_sampler(tr.bbox_around(*origin, reach + 50), gsi_dir())(ll[:, 0], ll[:, 1]) + GEOID_M
     eyes = np.c_[xy, ground + EYE_M]
     svf, _ = sv.sky_view_factors(every, eyes, bins=360, radius=RADIUS_M)
     for p, v in zip(picks, svf):

@@ -1,5 +1,19 @@
 {
- "_source": "OSM の railway=station のノード (JR の駅)。overpass.yuiseki.net、データ時刻 2025-09-14",
- "ueno": {"label": "上野", "osm_node": 236578444, "lon": 139.7766557, "lat": 35.7133757},
- "akihabara": {"label": "秋葉原", "osm_node": 6780109836, "lon": 139.7731217, "lat": 35.6983609}
+ "_source": "駅と出入口は OSM のノード (overpass.yuiseki.net、2025-09-14、および 2026-08-31 の東京 23 区の抽出)。上野の出入口の名前は、OSM に名前の無いものを本人が地図で教えたもの (2026-12-12)。certain: false は本人が「多分」と言ったもの。上野の浅草口と東上野口は OSM に点が無く、まだ扱っていない。",
+ "ueno": {"label": "上野", "osm_node": 236578444, "lon": 139.7766557, "lat": 35.7133757,
+  "gates": [
+   {"name": "公園口", "osm_node": 5628182521, "lon": 139.7758717, "lat": 35.7136958, "name_from": "本人"},
+   {"name": "不忍口", "osm_node": 7040879661, "lon": 139.7750342, "lat": 35.7118294, "name_from": "OSM"},
+   {"name": "広小路口", "osm_node": 4564491170, "lon": 139.7757599, "lat": 35.7119325, "name_from": "本人", "certain": false},
+   {"name": "山下口", "osm_node": 7248564357, "lon": 139.7751356, "lat": 35.7124399, "name_from": "本人"},
+   {"name": "正面玄関口", "osm_node": 7248705877, "lon": 139.7767669, "lat": 35.7125476, "name_from": "本人"},
+   {"name": "パンダ橋口", "osm_node": 8200794982, "lon": 139.7772774, "lat": 35.7128171, "name_from": "本人"},
+   {"name": "入谷口", "osm_node": 4971678029, "lon": 139.7782895, "lat": 35.7143248, "name_from": "本人"}
+  ]},
+ "akihabara": {"label": "秋葉原", "osm_node": 6780109836, "lon": 139.7731217, "lat": 35.6983609,
+  "gates": [
+   {"name": "電気街改札", "osm_node": 9956308555, "lon": 139.772618, "lat": 35.6984, "name_from": "OSM"},
+   {"name": "中央改札", "osm_node": 9956308554, "lon": 139.773726, "lat": 35.698309, "name_from": "OSM"},
+   {"name": "昭和通り改札", "osm_node": 12913942594, "lon": 139.774565, "lat": 35.698244, "name_from": "OSM"}
+  ]}
 }

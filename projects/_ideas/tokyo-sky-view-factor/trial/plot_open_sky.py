@@ -11,7 +11,7 @@ plt.rcParams["font.family"] = "Noto Sans CJK JP"
 SIDE_COLOURS = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2"]
 
 
-def draw(out, label, xy, svf, pieces, picks, grid, centre, walk):
+def draw(out, label, xy, svf, pieces, picks, grid, centre, walk, gates=()):
     """map.png: the eyes over the point cloud, the picks numbered by side."""
     dsm, dtm, loaded, corner = grid
     x0, y0 = centre
@@ -26,19 +26,27 @@ def draw(out, label, xy, svf, pieces, picks, grid, centre, walk):
         ax.plot(bx, by, color=SIDE_COLOURS[k % len(SIDE_COLOURS)], lw=1.2)
     o = np.isfinite(svf)
     sc = ax.scatter(xy[o, 0], xy[o, 1], c=svf[o], s=3, cmap="viridis", vmin=0, vmax=1)
+    names = [g[0] for g in gates]
+    for gname, gp, k in gates:
+        c = SIDE_COLOURS[names.index(gname) % len(SIDE_COLOURS)]
+        ax.scatter(*gp, marker="s", s=70, color=c, edgecolors="k", zorder=5)
+        ax.annotate(gname, gp, xytext=(-8, -14), textcoords="offset points", color=c, fontsize=10, weight="bold")
+    at = {}                                 # one circle and one label per place, naming every gate that picked it
     for p in picks:
-        c = SIDE_COLOURS[p["side"] % len(SIDE_COLOURS)]
-        ax.scatter(p["east"], p["north"], s=160, facecolors="none", edgecolors=c, linewidths=2.2, zorder=4)
-        ax.annotate(f"{p['side']}-{p['rank_in_side']} ({p['svf_pointcloud']:.2f})", (p["east"], p["north"]),
-                    xytext=(7, 7), textcoords="offset points", color=c, fontsize=11, weight="bold", zorder=5)
+        at.setdefault((p["east"], p["north"]), []).append(p)
+    for (e, n), ps in at.items():
+        ax.scatter(e, n, s=160, facecolors="none", edgecolors="k", linewidths=2.0, zorder=4)
+        text = f"{ps[0]['svf_pointcloud']:.2f}: " + "、".join(f"{p['gate']}{p['rank']}" for p in ps)
+        ax.annotate(text, (e, n), xytext=(7, 7), textcoords="offset points", fontsize=9, weight="bold", zorder=5,
+                    bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.8))
     ax.plot(0, 0, "k*", ms=14)
     ax.set_xlim(-walk - 20, walk + 20)
     ax.set_ylim(-walk - 20, walk + 20)
     ax.set_aspect("equal")
     ax.set_xlabel("東へ (m)")
     ax.set_ylabel("北へ (m)")
-    ax.set_title(f"{label}駅から 400 m: 点群で数えた空の割合 (SVF)。線で囲んだのは線路で分かれた側、"
-                 f"丸は側ごとの上位 2 か所\n背景は点群の地面からの高さ (濃いほど高い)、★は駅", fontsize=11)
+    ax.set_title(f"{label}駅: 改札 (■) から歩いて 400 m 以内の、点群で数えた空の割合 (SVF)。"
+                 f"\n丸は改札ごとの上位 2 か所 (改札から道を歩いて 400 m 以内)。背景は点群の地面からの高さ (濃いほど高い)、★は駅", fontsize=10)
     fig.colorbar(sc, ax=ax, shrink=0.7, label="SVF (点群、樹木も塞がりとして数える)")
     fig.tight_layout()
     fig.savefig(out / "map.png")
