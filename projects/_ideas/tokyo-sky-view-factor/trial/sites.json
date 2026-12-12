@@ -1,0 +1,21 @@
+{
+ "nishishinjuku": {
+  "label": "西新宿の高層ビル街",
+  "lon": 139.6935,
+  "lat": 35.6905,
+  "half_m": 200
+ },
+ "kyojima": {
+  "label": "墨田区京島の密集住宅地",
+  "lon": 139.8255,
+  "lat": 35.7165,
+  "half_m": 200
+ },
+ "nishishinjuku_core": {
+  "label": "西新宿の中心 (半径 600 m まで読む確認用)",
+  "lon": 139.6935,
+  "lat": 35.6905,
+  "half_m": 100,
+  "margin_m": 600
+ }
+}
