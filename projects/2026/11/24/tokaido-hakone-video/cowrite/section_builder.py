@@ -1,7 +1,7 @@
 """Build one shot file and its narration track for a section of the video.
 
 A section is a list of cuts. Each cut names the narration fragments it plays
-(ids from out/narration-v0.7/fragments.json). The cut lasts as long as its
+(ids from out/narration-v0.8/fragments.json). The cut lasts as long as its
 fragments plus the same gaps the full mp3 uses (0.5 s after each fragment,
 1.5 s before the first fragment of a new chapter), so the picture and the
 voice stay in step without hand timing.
@@ -14,7 +14,7 @@ import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NARR = ROOT / 'out' / 'narration-v0.7'
+NARR = ROOT / 'out' / 'narration-v0.8'
 GAP_SHORT = 0.5
 GAP_LONG = 1.5
 

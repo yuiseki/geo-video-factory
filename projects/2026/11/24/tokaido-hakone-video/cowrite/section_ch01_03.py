@@ -192,7 +192,7 @@ cuts = [
                   dict(MYSTERY, show=[0.35, 1])]},
     {'frags': ['032'], 'from': dict(FAR, zoom=10.15), 'to': dict(FAR, zoom=10.25), 'tint': CARD,
      'overlays': [MYSTERY, sticker('smartphone_woman', (960, 600), 360),
-                  screen_tag((960, 200), 'みなさんの予想を、コメントで教えてください', show=[0.3, 1])]},
+                  screen_tag((960, 200), '古代の東海道は、なぜ足柄を通った？', show=[0.3, 1])]},
 ]
 
 base = json.loads((ROOT / 'shots' / 'opening_v0.5.json').read_text())
@@ -200,6 +200,6 @@ base = {k: v for k, v in base.items() if k != 'shots'}
 base['credits'] = base['credits'] + ['計算: 国土地理院の標高 (20 m) と Tobler の歩行関数']
 
 if __name__ == '__main__':
-    name = sys.argv[1] if len(sys.argv) > 1 else 'ch01_03_v0.3'
+    name = sys.argv[1] if len(sys.argv) > 1 else 'ch01_03_v0.4'
     path, wav, total = build(name, cuts, base)
     print(path, wav, round(total, 1))

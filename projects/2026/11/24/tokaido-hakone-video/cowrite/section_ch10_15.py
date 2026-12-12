@@ -366,19 +366,20 @@ cuts += [
                   tag([139.075, 35.1], '南: 熱海・丹那', BLUE, (300, 150), show=[0.69, 1]),
                   sticker('shinkansen_n700', (330, 900), 380, show=[0.3, 1]),
                   sticker('ekiden_runner_man', (1700, 880), 240, show=[0.5, 1])]},
-    {'frags': ['144', '145'], 'from': {'center': [139.03, 35.2], 'zoom': 10.45, 'pitch': 52, 'bearing': -25},
+    {'frags': ['144', '145', '146'], 'from': {'center': [139.03, 35.2], 'zoom': 10.45, 'pitch': 52, 'bearing': -25},
      'to': {'center': [139.03, 35.2], 'zoom': 10.6, 'pitch': 52, 'bearing': -30}, 'tint': CARD,
      'overlays': [ctag((960, 220), '最後まで見ていただき、ありがとうございました'),
-                  sticker('smartphone_woman', (960, 600), 380, show=[0.1, 1]),
-                  ctag((960, 920), 'チャンネル登録と高評価を、よろしくお願いします', show=[at(['144', '145'], 1), 1])]},
+                  sticker('smartphone_woman', (960, 500), 300, show=[0.1, 1]),
+                  ctag((960, 780), 'チャンネル登録と高評価を、よろしくお願いします', show=[at(['144', '145', '146'], 1), 1]),
+                  ctag((960, 870), '「こんな地理の調査もしてほしい」というアイデアは、コメント欄へ', show=[at(['144', '145', '146'], 2), 1])]},
 ]
 
 base = dict(base01)
 base['credits'] = base['credits'] + ['東名高速の線: OpenStreetMap (ODbL)']
 
 if __name__ == '__main__':
-    name = sys.argv[1] if len(sys.argv) > 1 else 'ch10_15_v0.1'
+    name = sys.argv[1] if len(sys.argv) > 1 else 'ch10_15_v0.4'
     ids = [x for c in cuts for x in c['frags']]
-    assert ids == [f'{i:03d}' for i in range(89, 146)], ids
+    assert ids == [f'{i:03d}' for i in range(89, 147)], ids
     path, wav, total = build(name, cuts, base)
     print(path, wav, round(total, 1), len(cuts), 'cuts')
