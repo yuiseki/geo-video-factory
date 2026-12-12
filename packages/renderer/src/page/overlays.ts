@@ -1,4 +1,4 @@
-import { creditBoxStyle, hasFullscreenPanel, labelAccent, labelPosition, panelExpandProgress } from '../overlay-position.js';
+import { creditBoxStyle, hasFullscreenPanel, labelAccent, labelPosition, panelExpandProgress, subtitleBottom } from '../overlay-position.js';
 import { choroplethDimMultiplier, choroplethHeightExpression } from '../choropleth.js';
 import { choroplethRiseProgress, drawChoroplethLabels, drawChoroplethLegend } from './choropleth-dom.js';
 import { ease, easeOutBack, entered, fadeAlpha, phase, sliceLine, typeCount } from '../lib.js';
@@ -209,6 +209,7 @@ function drawMotion(o: Overlay, ph: Phase, t: number, a: number, setTint: (v: nu
     drawReaction(o, ph.since);
   } else if (o.type === 'subtitle') {
     el('subtitle', esc(o.text), {
+      bottom: subtitleBottom(!!ov.spec.creditBar),
       opacity: a,
       ...(o.color ? { color: o.color } : {}),
       transform: `translateY(${(1 - outCubic(inn(0.18))) * 14}px)`,

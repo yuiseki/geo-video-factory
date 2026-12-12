@@ -71,11 +71,20 @@ export function creditText(credits: string[], bar: boolean): string {
  * character stands on the right). With `bar`, the credits run as one thin line along the bottom edge, so the corner
  * stays free for the picture. Subtitles push either form up.
  */
+/** Height of the one-line credit bar: line height 18px plus 2px padding above and below. */
+export const creditBarHeight = 22;
+
+/** Where the subtitle band stands: on top of the credit bar, which always keeps the frame's bottom edge. */
+export function subtitleBottom(bar: boolean): string {
+  return bar ? `${creditBarHeight}px` : '0px';
+}
+
 export function creditBoxStyle(bar: boolean, hasSub: boolean, left: boolean): Record<string, string> {
   if (bar) {
+    // the bar is always the bottom edge (owner, 2026-12-13): subtitles move up instead, see subtitleBottom
     return {
-      left: '0px', right: '0px', bottom: hasSub ? '180px' : '0px', maxWidth: 'none', textAlign: 'center',
-      whiteSpace: 'nowrap', overflow: 'hidden', padding: '2px 12px', lineHeight: '18px',
+      left: '0px', right: '0px', bottom: '0px', maxWidth: 'none', textAlign: 'center',
+      whiteSpace: 'nowrap', overflow: 'hidden', padding: '2px 12px', lineHeight: `${creditBarHeight - 4}px`,
       background: 'rgba(0, 0, 0, 0.45)', textShadow: 'none',
     };
   }
