@@ -152,6 +152,69 @@ class DemSamplerTest(unittest.TestCase):
             self.assertEqual(sample(139.315, 35.755), 0.0)
 
 
+def _dem_png_rows(values_m) -> bytes:
+    """A DEM tile whose 256 pixel rows hold values_m[row] (a ramp from north to south)."""
+    image = Image.new('RGB', (256, 256))
+    for row, value in enumerate(values_m):
+        raw = int(round(value * 100)) % 2 ** 24
+        for col in range(256):
+            image.putpixel((col, row), ((raw >> 16) & 255, (raw >> 8) & 255, raw & 255))
+    buffer = io.BytesIO()
+    image.save(buffer, format='PNG')
+    return buffer.getvalue()
+
+
+_NODATA = Image.new('RGB', (256, 256), (128, 0, 0))
+_NODATA_BUFFER = io.BytesIO()
+_NODATA.save(_NODATA_BUFFER, format='PNG')
+
+
+class DemGridSamplerTest(unittest.TestCase):
+    BBOX = [139.76, 35.68, 139.77, 35.69]
+
+    def test_samples_arrays_from_the_finest_layer(self):
+        import numpy as np
+
+        def fetch(url):
+            return _dem_png(4.5) if '/dem5a_png/15/' in url else _dem_png(99.0)
+
+        with TemporaryDirectory() as directory:
+            sample = gf.dem_grid_sampler(self.BBOX, Path(directory), fetch=fetch)
+            lon = np.array([[139.761, 139.765], [139.762, 139.769]])
+            lat = np.array([[35.681, 35.685], [35.688, 35.682]])
+            heights = sample(lon, lat)
+            self.assertEqual(heights.shape, (2, 2))
+            self.assertTrue(np.allclose(heights, 4.5, atol=0.01))
+
+    def test_falls_back_to_the_coarser_layer_where_the_finer_has_no_data(self):
+        import numpy as np
+
+        def fetch(url):
+            return _NODATA_BUFFER.getvalue() if '/dem5a_png/' in url else _dem_png(3.25)
+
+        with TemporaryDirectory() as directory:
+            sample = gf.dem_grid_sampler(self.BBOX, Path(directory), fetch=fetch)
+            self.assertAlmostEqual(float(sample(np.array([139.765]), np.array([35.685]))[0]), 3.25, places=2)
+
+    def test_missing_everywhere_is_nan(self):
+        import numpy as np
+        with TemporaryDirectory() as directory:
+            sample = gf.dem_grid_sampler(self.BBOX, Path(directory), fetch=lambda url: None)
+            self.assertTrue(np.isnan(sample(np.array([139.765]), np.array([35.685]))[0]))
+
+    def test_agrees_with_the_point_sampler_on_a_ramp(self):
+        import numpy as np
+        ramp = _dem_png_rows([row * 0.5 for row in range(256)])
+        layers = (('dem_png', 14),)
+        with TemporaryDirectory() as directory:
+            grid = gf.dem_grid_sampler(self.BBOX, Path(directory), layers=layers, fetch=lambda url: ramp)
+            point = gf.dem_sampler(self.BBOX, Path(directory), fetch=lambda url: ramp)
+            lon = np.array([139.7612, 139.7655, 139.7688])
+            lat = np.array([35.6811, 35.6857, 35.6893])
+            expected = [point(a, b) for a, b in zip(lon, lat)]
+            self.assertTrue(np.allclose(grid(lon, lat), expected, atol=1e-3))
+
+
 class OrthophotoTextureTest(unittest.TestCase):
     def test_mosaics_cached_photo_tiles_and_reports_tile_aligned_bounds(self):
         calls = []
