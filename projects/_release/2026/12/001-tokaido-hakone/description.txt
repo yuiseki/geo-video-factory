@@ -1,0 +1,46 @@
+箱根の山には、「東海道」と呼ばれた道が3本あります。北の足柄・御殿場まわり、真ん中の箱根越え、南の熱海・丹那まわりです。
+この動画では、3本の東海道が生まれた6つの理由を、3D の地形と、標高から計算した道のりで、古代から現代まで順に見ていきます。
+
+0:00 「東海道」が、3つ？
+0:30 一本だと思っている東海道
+1:37 道より前に、山があった
+2:31 北: 古代の東海道は、足柄を越えた
+3:56 富士山が道を塞いだ
+4:46 駅と、人と、馬
+6:25 鎌倉へ: 二本の東海道
+8:13 室町と戦国: 関銭と火山
+9:03 中: 江戸の東海道と、道を引き寄せた関所
+12:47 疲れと泊まりでは、道は変わらない
+13:28 明治: 鉄道は坂を登れない
+15:50 道の東海道と、鉄道の東海道
+16:24 南: 山の下を掘る
+18:48 戦後: 北は三たび選ばれる
+19:45 古代の謎を解く
+21:48 山の向こうに並ぶ、三本の道
+
+この動画が面白いと思ったら、チャンネル登録と、高評価を、よろしくお願いします。
+「こんな地理の調査もしてほしい」というアイデアがあったら、ぜひコメント欄に書いてください。
+
+■ 地図と計算について
+・歩く時間は、国土地理院の標高 (20 m・40 m) と Tobler の歩行関数で計算した値です。今の地形の上での計算で、古代の道の復元ではありません。
+・駅、関所、古道の位置は概略です。宝永噴火の灰の範囲は模式図です。
+
+■ 出典
+空中写真：国土地理院 (地理院タイル「全国最新写真 (シームレス)」) を加工
+標高：国土地理院 (地理院タイル「標高タイル」) を加工
+衛星画像：NASA Blue Marble (海底地形つき、NASA GIBS 経由)
+路線と東名高速の線：© OpenStreetMap contributors (ODbL)
+イラスト：いらすとや https://www.irasutoya.com/
+
+写真と絵 (Wikimedia Commons)
+・新幹線の窓から見える富士山：jessedyck (CC0) https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_Tokaido_Shinkansen_2018-04-10.jpg
+・箱根火山：Batholith (Public domain) https://commons.wikimedia.org/wiki/File:Hakone_Volcano_20121110.jpg
+・歌川広重『東海道五十三次之内 箱根 湖水図』：メトロポリタン美術館 (CC0) https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E7%AE%B1%E6%A0%B9_%E6%B9%96%E6%B0%B4%E5%9B%B3-Hakone;_Kosui_MET_DP122184.jpg
+・万葉集 西本願寺本：鎌倉時代の写本 (Public domain) https://commons.wikimedia.org/wiki/File:Nishi_Honganji-bon_(1.1).jpg
+・箱根の湖 (1890 年ごろ)：日下部金兵衛 (Public domain) https://commons.wikimedia.org/wiki/File:KITLV_-_110654_-_Kusakabe,_Kimbei_-_Hakone_lake_in_Japan_-_circa_1890.tif
+・箱根関所：Alvinz (CC0) https://commons.wikimedia.org/wiki/File:Hakone_Sekisho_July_2018.jpg
+・箱根関所と芦ノ湖：Alvinz (CC0) https://commons.wikimedia.org/wiki/File:Hakone_Sekisho_&_Lake_Ashinoko_July_2018.jpg
+・工事中の丹那トンネル：作者不明 (Public domain) https://commons.wikimedia.org/wiki/File:Tanna_Tunnel_under_construction.JPG
+・D52 形蒸気機関車：Saigen Jiro (CC0) https://commons.wikimedia.org/wiki/File:D52_403_in_Hiratsuka_Culture_Park.jpg
+
+声：VOICEVOX:雀松朱司
