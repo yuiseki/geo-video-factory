@@ -46,3 +46,39 @@ export function clearNoDataPixels(d: Uint8ClampedArray): number {
   }
   return cleared;
 }
+
+/**
+ * The 10 m GSI DEM tile under a 5 m one (dem5a_png): dem_png stops at z14, so a z15 tile reads a quarter of its
+ * parent. dz is the zoom difference and (ox, oy) which part of the parent it is. null for any other tile.
+ */
+export function demFallback(url: string): { url: string; dz: number; ox: number; oy: number } | null {
+  const m = /\/dem5a_png\/(\d+)\/(\d+)\/(\d+)\.png/.exec(url);
+  if (!m) return null;
+  const [z, x, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const zf = Math.min(z, 14);
+  const dz = z - zf;
+  const mask = (1 << dz) - 1;
+  return {
+    url: url.replace(m[0], `/dem_png/${zf}/${x >> dz}/${y >> dz}.png`),
+    dz,
+    ox: x & mask,
+    oy: y & mask,
+  };
+}
+
+/** Copy the GSI no-data pixels (128,0,0) of a 256 px tile from the coarser tile that covers it; returns how many. */
+export function fillGsiNoData(fine: Uint8ClampedArray, coarse: Uint8ClampedArray, dz: number, ox: number, oy: number): number {
+  let filled = 0;
+  for (let py = 0; py < 256; py++) {
+    for (let px = 0; px < 256; px++) {
+      const i = (py * 256 + px) * 4;
+      if (fine[i] !== 128 || fine[i + 1] !== 0 || fine[i + 2] !== 0) continue;
+      const j = ((((oy * 256 + py) >> dz) * 256) + ((ox * 256 + px) >> dz)) * 4;
+      fine[i] = coarse[j]!;
+      fine[i + 1] = coarse[j + 1]!;
+      fine[i + 2] = coarse[j + 2]!;
+      filled++;
+    }
+  }
+  return filled;
+}

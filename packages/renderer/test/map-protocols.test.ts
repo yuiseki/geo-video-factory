@@ -92,6 +92,27 @@ test('gsidem: no-data pixels become 0 m and a 404 tile is flat 0 m (terrarium 12
   assert.equal(bitmaps, 1, 'a 404 does not decode an image');
 });
 
+test('gsidem: 5 m DEM no-data pixels are filled from the 10 m DEM, and a missing 5 m tile is all 10 m', async () => {
+  const fine = tileOf([0, 1, 0, 255]);
+  fine.set([128, 0, 0, 255], 0);
+  stubFetch({ 'dem5a_png/15/2/4': { ok: true, pixels: fine }, 'dem_png/14/1/2': { ok: true, pixels: tileOf([0, 2, 0, 255]) } });
+  const out = read(await run('gsidem', 'gsidem://h/xyz/dem5a_png/15/2/4.png'));
+  assert.deepEqual(fetches, ['https://h/xyz/dem5a_png/15/2/4.png', 'https://h/xyz/dem_png/14/1/2.png']);
+  assert.deepEqual([...out.slice(0, 3)], terrariumRGB(gsiToTerrarium(0, 2, 0)));
+  assert.deepEqual([...out.slice(4, 7)], terrariumRGB(gsiToTerrarium(0, 1, 0)));
+
+  fetches = [];
+  stubFetch({ 'dem_png/14/1/2': { ok: true, pixels: tileOf([0, 2, 0, 255]) } });
+  const missing = read(await run('gsidem', 'gsidem://h/xyz/dem5a_png/15/3/5.png'));
+  assert.deepEqual([...missing.slice(-4, -1)], terrariumRGB(gsiToTerrarium(0, 2, 0)));
+});
+
+test('gsidem: a complete 5 m tile does not fetch the 10 m tile', async () => {
+  stubFetch({ 'dem5a_png/15/2/4': { ok: true, pixels: tileOf([0, 1, 0, 255]) } });
+  await run('gsidem', 'gsidem://h/xyz/dem5a_png/15/2/4.png');
+  assert.deepEqual(fetches, ['https://h/xyz/dem5a_png/15/2/4.png']);
+});
+
 test('gsiclear: black and mosaic-gray pixels turn transparent, photo pixels are kept', async () => {
   const px = tileOf([200, 120, 60, 255]);
   px.set([0, 0, 0, 255], 0);
