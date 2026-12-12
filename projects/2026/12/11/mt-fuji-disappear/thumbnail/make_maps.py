@@ -70,7 +70,11 @@ def headline(lines: list[str], accent: str, color: str) -> str:
     return '<span style="word-break:keep-all;overflow-wrap:anywhere">' + '<br>'.join(out) + '</span>'
 
 
-def labels(name: str, dx: float = 0, dy: float = 0, wards=(), stations=(), size=34, ssize=22, eye=True, tree=True, slopes=True) -> str:
+def labels(name: str, dx: float = 0, dy: float = 0, wards=(), stations=(), size=34, ssize=22, eye=True, tree=True, slopes=True,
+           nudge=None) -> str:
+    """nudge: {label: (dx, dy)} pixels to move a ward or station label off its point, so that labels do not collide
+    (a ward label stands for the ward, not for the office's exact position)."""
+    nudge = nudge or {}
     j = json.loads((OUT / f'map-{name}.json').read_text())
     html = []
     if slopes:  # other 富士見坂, small and pale, unnamed (positions approximate)
@@ -79,10 +83,12 @@ def labels(name: str, dx: float = 0, dy: float = 0, wards=(), stations=(), size=
     for w in wards:
         if w in j['wards']:
             x, y = j['wards'][w]
+            x, y = x + nudge.get(w, (0, 0))[0], y + nudge.get(w, (0, 0))[1]
             html.append(f'<div class="ward" style="left:{x + dx}px;top:{y + dy}px;font-size:{size}px">{w}</div>')
     for st in stations:
         if st in j['stations']:
             x, y = j['stations'][st]
+            x, y = x + nudge.get(st, (0, 0))[0], y + nudge.get(st, (0, 0))[1]
             html.append(f'<div class="st" style="left:{x + dx}px;top:{y + dy}px;font-size:{ssize}px">{st}</div>')
     if tree and 'スカイツリー' in j['landmarks']:
         x, y = j['landmarks']['スカイツリー']
@@ -108,8 +114,9 @@ NODOT = '<style>.nodot::before { display: none; }</style>'
 
 def main() -> None:
     # A: side by side, the same window, scale and orientation on both sides
-    wards_a = ['足立区', '荒川区', '台東区', '墨田区', '北区', '文京区']
-    st_a = ['日暮里', '北千住']
+    wards_a = ['足立区', '荒川区', '台東区', '墨田区', '北区', '文京区', '豊島区', '新宿区', '渋谷区']
+    st_a = ['日暮里', '北千住', '池袋', '新宿', '渋谷']
+    nudge_a = {'台東区': (-12, -8), '文京区': (-30, 10), '荒川区': (10, -8), '墨田区': (20, 30), '新宿区': (0, -26), '渋谷区': (0, -30), '豊島区': (-40, 12)}
     A = CSS + NODOT + f"""
     <div class="abs" style="left:0;top:0;width:1280px;height:180px;background:#14203a"></div>
     <img class="abs" src="fuji-card.png" style="left:24px;top:20px;width:320px;height:141px;border-radius:8px">
@@ -118,8 +125,8 @@ def main() -> None:
     <img class="abs" src="map-A-without.png" style="left:0;top:180px">
     <img class="abs" src="map-A-with.png" style="left:644px;top:180px">
     <div class="abs" style="left:636px;top:180px;width:8px;height:540px;background:#14203a"></div>
-    <div class="abs" style="left:0;top:180px">{labels('A-without', 0, 0, wards_a, st_a, 30, 20)}</div>
-    <div class="abs" style="left:644px;top:180px">{labels('A-with', 0, 0, wards_a, st_a, 30, 20)}</div>
+    <div class="abs" style="left:0;top:180px">{labels('A-without', 0, 0, wards_a, st_a, 30, 20, nudge=nudge_a)}</div>
+    <div class="abs" style="left:644px;top:180px">{labels('A-with', 0, 0, wards_a, st_a, 30, 20, nudge=nudge_a)}</div>
     <div class="kick" style="left:16px;top:196px;font-size:40px;background:#fff;border:4px solid #14203a">建物なし</div>
     <div class="kick" style="left:660px;top:196px;font-size:40px;background:#14203a;color:#fff">建物あり</div>
     <div class="credit" style="left:12px;top:694px">{CREDIT}</div>

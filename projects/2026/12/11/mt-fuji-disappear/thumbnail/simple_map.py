@@ -1,11 +1,15 @@
 """A plain map for the map-type thumbnails, with the viewshed drawn on it (style only, the result is not altered).
 
     python thumbnail/simple_map.py --name=a-left --bbox=w,s,e,n --size=630x560 --mode=without --alpha=0.5 [--edge]
+        [--vs-with=work/viewshed] [--vs-without=work/viewshed-terrain]
 
 Layers, bottom to top: land (computed area white, the rest light grey), water fill (from GSI 淡色地図 tiles: the
 pixels of its water colour), the viewshed fill at --alpha and, with --edge, its outline in dark magenta, the water
 outline, railways (OpenStreetMap, work/thumbmap/osm.json from thumbnail/osm_rail.ql, surface lines only). Labels are
 not drawn here: their pixel positions go to out/thumbnail/map-<name>.json for the HTML.
+
+--vs-with, --vs-without: the viewshed_map.py output dirs (path from the project dir) of the runs with buildings and
+with the terrain alone (defaults work/viewshed and work/viewshed-terrain). 'Known' is taken from the run with buildings.
 
 --mode: with (the run with buildings), without (terrain only), diff (two colours: visible now, and visible only
 without buildings, building footprints included). Each output pixel takes the majority of the 4 m cells under it (3 x 3 samples), so the painted
@@ -38,7 +42,8 @@ PLACES = {
     'stations': {'日暮里': (139.7705, 35.7283), '上野': (139.7767, 35.7134), '北千住': (139.8048, 35.7492),
                  '浅草': (139.7980, 35.7110), '秋葉原': (139.7731, 35.6984), '池袋': (139.7111, 35.7302),
                  '東京': (139.7671, 35.6812), '新宿': (139.7007, 35.6891), '王子': (139.7383, 35.7523),
-                 '赤羽': (139.7208, 35.7781), '錦糸町': (139.8140, 35.6967)},
+                 '赤羽': (139.7208, 35.7781), '錦糸町': (139.8140, 35.6967),
+                 '渋谷': (139.7016, 35.6580)},
     'landmarks': {'スカイツリー': (139.8107, 35.7100)},
     'eye': {'日暮里富士見坂': (139.767368, 35.729886)},
 }
@@ -111,7 +116,7 @@ def main() -> None:
     tr = Transformer.from_crs('EPSG:4326', 'EPSG:6677', always_xy=True)
     gx, gy = tr.transform(lon, lat)
     runs = {}
-    for key, src in (('with', 'work/viewshed'), ('without', 'work/viewshed-terrain')):
+    for key, src in (('with', o.get('vs-with', 'work/viewshed')), ('without', o.get('vs-without', 'work/viewshed-terrain'))):
         v = np.load(P / src / 'viewshed.npz')
         ox, oy = v['origin']
         res = float(v['res'])
