@@ -1,0 +1,69 @@
+東京には「富士見坂」と呼ばれる坂が、二十ほどあります。でも、その多くから、今は富士山が見えません。
+この動画では、地形と 3D 都市モデルから計算した「富士山の頂上が見える場所」の地図と目線の 3D で、日暮里の富士見坂から富士山を隠したビル、建物がなければ見えるはずの東京、江戸の絵に描かれた富士山、富士講と富士塚、国立の富士見通りまでをたどります。
+
+0:00 「富士見坂」から、富士山が見えない？
+0:33 どのビルが、富士山を隠したのか
+2:37 百キロメートル先の富士山が見える不思議
+3:41 空から、東京の富士見坂をめぐる
+9:07 東京は「富士」の名前だらけ
+9:47 なぜ、東京には富士見坂が多いのか
+10:46 見る文化と、登る文化
+12:40 眺めを残した通り
+14:06 令和の富士山は、展望台から
+14:57 坂で始まり、坂で終わる
+
+この動画が面白いと思ったら、チャンネル登録と、高評価を、よろしくお願いします。
+富士山が見える場所や、「こんな地理の調査もしてほしい」というアイデアがあったら、ぜひコメント欄で教えてください。
+
+■ 地図と計算について
+・富士山と建物の見え方は、地形 (国土地理院の標高) と 3D 都市モデル (国土交通省 PLATEAU、足りない建物は OpenStreetMap と地理院の建物外形で補ったもの) からの計算図です。建物の高さと形は推定で、測量ではありません。木と電柱は入っていません。
+・「富士山の頂上が見える場所」は、地面に立った目の高さから、富士山の頂上の 1 点が見通せるかの計算です。山の全体が見えるという意味ではありません。地球の丸みと大気の屈折 (k=0.13) を入れています。
+・建物を消した景色は今の地形の上のもので、江戸の景色そのものではありません。
+・富士見坂の位置は概略で、数え方によって数が変わります (16〜24)。
+・「富士見」の付く名前の数は、OpenStreetMap に登録された地物の数 (2025 年 9 月時点) です。1 本の道が何本にも分かれて登録されるので、場所の数ではありません。
+
+■ 出典
+空中写真：国土地理院 (地理院タイル「全国最新写真 (シームレス)」) を加工
+地図：国土地理院 (地理院タイル「淡色地図」「色別標高図」) を加工
+標高：国土地理院 (地理院タイル「標高タイル」) を加工
+建物：国土交通省 PLATEAU (東京都 2025)、OpenStreetMap、地理院タイル
+地図データ：© OpenStreetMap contributors (ODbL)
+イラスト：いらすとや https://www.irasutoya.com/
+
+引用した写真
+・日暮里富士見坂から見た富士山 (1990 年 1 月 1 日、2013 年 5 月 8 日)：石川正さん撮影、日暮里富士見坂を守る会「富士見坂通信」https://fujimizaka.yanesen.org/
+・日暮里富士見坂から見たダイヤモンド富士 (2013 年 1 月 29 日)：清野茂樹さん撮影、日暮里富士見坂を守る会「富士見坂通信」https://fujimizaka.yanesen.org/
+・日暮里富士見坂の標識：ryota_n さん、Monumento (2023 年 3 月) https://ja.monumen.to/spots/15878
+・練馬区役所の展望ロビーから見たダイヤモンド富士：練馬区「展望ロビー、展望レストラン、ハーブテラス、喫茶コーナー」https://www.city.nerima.tokyo.jp/shisetsu/ku/ku/tenbo.html
+
+写真と絵 (Wikimedia Commons。URL を省いたものは、同じ題で Commons にあります)
+・日暮里富士見坂：Higa4 (CC0) https://commons.wikimedia.org/wiki/File:Nippori-Fujimi-zaka_(Nishi-Nippori,_Arakawa)_01.jpg
+・河口湖から見た富士山：Marion & Christoph Aistleitner (CC0) https://commons.wikimedia.org/wiki/File:Fuji_Kawaguchi_452.JPG
+・ダイヤモンド富士：Tatsuya0530 (CC BY 4.0) https://commons.wikimedia.org/wiki/File:Diamond_Fuji_20140129.jpg
+・丹沢の山と宮ヶ瀬湖：Azegamaru (CC BY 4.0) https://commons.wikimedia.org/wiki/File:TanzawaMountainsAndLakeMiyagase.jpg
+・東京から見た夕日の富士山：Toshihiro Oimatsu (CC BY 2.0) https://commons.wikimedia.org/wiki/File:Sunset_Mt.Fuji_from_Tokyo_Japan.jpg
+・歌川広重『名所江戸百景』目黒爺々が茶屋、目黒新富士、目黒元不二、水道橋駿河台：Public domain https://commons.wikimedia.org/wiki/File:100_views_edo_084.jpg https://commons.wikimedia.org/wiki/File:100_views_edo_024.jpg https://commons.wikimedia.org/wiki/File:100_views_edo_025.jpg https://commons.wikimedia.org/wiki/File:100_views_edo_063.jpg
+・歌川広重『冨士三十六景 雑司かや不二見茶や』：国立国会図書館 (Public domain) https://commons.wikimedia.org/wiki/File:NDL1303433_雑司かや不二見茶や.jpg
+・葛飾北斎『冨嶽三十六景』東都駿台、礫川雪の旦、諸人登山、武州玉川：メトロポリタン美術館 (CC0)
+・三代歌川広重『不二詣諸品下山之図』：メトロポリタン美術館 (CC0)
+・『江戸名所図会』冨士見坂一本松：斎藤幸雄ほか (文)、長谷川雪旦 (画)、国立国会図書館 (Public domain) https://commons.wikimedia.org/wiki/File:NDL994937_江戸名所図会_八.pdf
+・『風俗画報』三番町通りより不二を望む図：東陽堂 (Public domain) https://commons.wikimedia.org/wiki/File:三番町通りより不二を望む図.jpg
+・富士山に登る人 (1880 年ごろ)：日下部金兵衛 (Public domain) https://commons.wikimedia.org/wiki/File:Fuji_Pilgrim_Kusakabe_Kimbei.jpg
+・神田小川町の富士見坂：運転太郎 (CC BY 3.0) https://commons.wikimedia.org/wiki/File:富士見坂_-_panoramio.jpg
+・日無坂と富士見坂：Asanagi (CC0) https://commons.wikimedia.org/wiki/File:Hinashi-zaka_and_Fujimi-zaka_2026-05-17.jpg
+・宮益坂：Rs1421 (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Miyamasu-Zaka-Shibuya-01.jpg
+・西武池袋線 富士見台駅：LERK (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Seibu-railway-Fujimidai-station-platform.jpg
+・品川神社の富士塚：Higa4 (CC0) https://commons.wikimedia.org/wiki/File:Shinagawa-jinja_37.jpg
+・十条富士塚：Souka Kinmei (CC0) https://commons.wikimedia.org/wiki/File:十条富士塚.jpg
+・高田富士：Stanislaus (Public domain) https://commons.wikimedia.org/wiki/File:高田富士塚.jpg
+・豊田神社の富士塚：Higa4 (CC0) https://commons.wikimedia.org/wiki/File:Toyota-jinja_(Higashi-Mizue,_Edogawa)_13.jpg
+・千住神社の富士塚：Higa4 (CC0) https://commons.wikimedia.org/wiki/File:Senju-jinja_(Senju-Miyamotocho,_Adachi)_35.jpg
+・綾瀬稲荷神社の富士塚：Higa4 (CC0) https://commons.wikimedia.org/wiki/File:Ayase_Inari-jinja_(Ayase,_Adachi)_12.jpg
+・東京都庁：Daderot (CC0) https://commons.wikimedia.org/wiki/File:Tokyo_Metropolitan_Government_Building_No.1_-_Shinjuku,_Tokyo_-_DSC05442.jpg
+・東京都庁からの風景：くろふね (CC BY 3.0) https://commons.wikimedia.org/wiki/File:東京都庁からの風景_-_panoramio.jpg
+・練馬区役所：Asanagi (CC0) https://commons.wikimedia.org/wiki/File:Nerima_Ward_Office_2023-02-12.jpg
+・東京スカイツリー：Matthide127 (CC0) https://commons.wikimedia.org/wiki/File:20240117_Tokyo_Skytree_10.32.37.jpg
+・東京スカイツリーから見た西の景色：DLKR (CC0) https://commons.wikimedia.org/wiki/File:View_of_Western_Tokyo,_Japan_(51380096100).jpg
+・六本木ヒルズから見た渋谷と富士山：Syced (CC0) https://commons.wikimedia.org/wiki/File:Shibuya_and_Mount_Fuji_seen_from_Roppongi_Hills.jpg
+
+声：VOICEVOX:雀松朱司
