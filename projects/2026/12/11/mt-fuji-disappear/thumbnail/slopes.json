@@ -1,5 +1,5 @@
 {
-  "about": "Slopes called 富士見坂 in Tokyo, for the S4 thumbnail map. Positions are approximate. 'osm' points are the centre of the named way in OpenStreetMap (self-hosted Overpass, 2026-12-11). 'gsi' points are the chome centre from the GSI address search for the address given in Wikipedia's 富士見坂 page (2026-12-11), which lacks sources. 'mlit' are the points of 関東の富士見百景 53 東京富士見坂 (MLIT Kanto). Not a verified list and not a count.",
+  "about": "Slopes called 富士見坂 in Tokyo, for the S4 thumbnail map. Positions are approximate. 'osm' points are the centre of the named way in OpenStreetMap (self-hosted Overpass, 2026-12-11). 'gsi' points are the chome centre from the GSI address search for the address given in Wikipedia's 富士見坂 page (2026-12-11), which lacks sources. 'mlit' are the points of 関東の富士見百景 53 東京富士見坂 (MLIT Kanto). 'commons-photos' is the mean of 4 geotagged Commons photos of the slope (富士見坂 (目白台), 2026-12-12; the chome centre was 508 m off). Not a verified list and not a count.",
   "fuji": [138.727363, 35.360626],
   "slopes": [
     {"name": "日暮里富士見坂", "src": "osm", "at": [139.76723, 35.72984]},
@@ -14,7 +14,7 @@
     {"name": "護国寺富士見坂", "src": "gsi", "at": [139.727295, 35.72279]},
     {"name": "御殿坂 (白山)", "src": "gsi", "at": [139.748322, 35.717381]},
     {"name": "藤坂", "src": "gsi", "at": [139.738403, 35.715515]},
-    {"name": "富士見坂 (目白台)", "src": "gsi", "at": [139.722275, 35.713928]},
+    {"name": "富士見坂 (目白台)", "src": "commons-photos", "at": [139.71776, 35.71666]},
     {"name": "八幡坂", "src": "gsi", "at": [139.698349, 35.61412]},
     {"name": "宮益坂", "src": "osm", "at": [139.7039, 35.6599]},
     {"name": "南郭坂", "src": "gsi", "at": [139.709564, 35.653313]},

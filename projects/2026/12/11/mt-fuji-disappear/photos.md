@@ -24,7 +24,7 @@
 
 https://commons.wikimedia.org/wiki/Category:Fujimi-zaka の下位カテゴリ。ライセンスは混在している。CC0 と CC BY の写真は映像に使える (CC BY は帰属表示を付ける)。BY-SA は、坂の位置を確かめる手がかりにだけ使う。
 
-- Fujimi-zaka (Takada, Toshima): 5 枚 (CC0 2、CC BY 2、CC BY-SA 1)。位置情報 4 枚の平均は 北緯 35.71666、東経 139.71776。`thumbnail/slopes.json` の「富士見坂 (目白台)」(文京区、丁目の中心) とは別の坂の見込み。
+- Fujimi-zaka (Takada, Toshima): 5 枚 (CC0 2、CC BY 2、CC BY-SA 1)。位置情報 4 枚の平均は 北緯 35.71666、東経 139.71776。`thumbnail/slopes.json` の「富士見坂 (目白台)」と同じ坂と考え、2026-12-12 に点をこの位置へ移した (ai-observations.md)。
 - Fujimi-zaka (Kanda-Ogawamachi, Chiyoda): 1 枚 (CC BY 3.0)。北緯 35.69647、東経 139.76141。slopes.json の OSM の点 (35.69632, 139.76107) と 30 m ほどで合う。
 - Miyamasuzaka: 9 枚 (CC0 3 ほか)。渋谷の宮益坂 (旧名が富士見坂)。
 - Okamoto 3-chōme no Saka: 4 枚 (BY-SA だけ)。世田谷区岡本。
