@@ -152,10 +152,14 @@ VIEW_NOTE = (330, 370, 410, 706)
 # that photo's pixels (1213x809), read on a grid; MON_PANEL is the light panel's corners (TL, TR, BR, BL).
 MON_PHOTO = 'assets/quote/monumento-15878/original.jpeg'
 MON_PANEL = [(228, 45), (980, 45), (980, 758), (228, 758)]
-# columns (x0, y0, x1, y1), in reading order: 「現在でも富士山を」, 「望むことができる坂である」; the note's
-# 「最近まで地上から富士山が見える坂でした」
-SIGN_TEXT = [(446, 404, 475, 682), (392, 98, 425, 552)]
-SIGN_NOTE = [(358, 382, 381, 696)]
+# sidelines (x, y0, y1) in that photo's pixels, measured from the ink (pixels darker than 110) rather than by eye:
+# each line runs in the blank gap beside its column and spans exactly its glyphs.
+# 「現在でも富士山を」: ink x 443-476, y 405-698 (next column starts at x 501) -> line at x 484, right of it
+# 「望むことができる坂である」: ink x 384-416, y 101-547 without the 。 (next column at 443) -> x 425
+# the note 「最近まで地上から富士山が見える坂でした」: ink x 362-377, y 380-693. On its right the strip's edge and the
+# next column (x 384) leave only 6 px, so the line runs in the 12 px gap on its left (x 350-361) -> x 356
+SIGN_TEXT = [(484, 405, 698), (425, 101, 547)]
+SIGN_NOTE = [(356, 380, 693)]
 
 
 def view_corners(view: tuple) -> np.ndarray:
@@ -243,10 +247,10 @@ def video() -> None:
                     u = ease(min(max(d - i, 0.0), 1.0))
                     if u <= 0:
                         continue
-                    x = bx[2] - 4   # just right of the glyphs: the gaps between columns are narrow
-                    seg = np.float32([[x, bx[1]], [x, bx[1] + (bx[3] - bx[1]) * u]]).reshape(-1, 1, 2)
+                    x, y0, y1 = bx
+                    seg = np.float32([[x, y0], [x, y0 + (y1 - y0) * u]]).reshape(-1, 1, 2)
                     q = cv2.perspectiveTransform(seg, Mm).reshape(-1, 2)
-                    cv2.line(lay, tuple(int(round(v)) for v in q[0]), tuple(int(round(v)) for v in q[1]), col, 7, cv2.LINE_AA)
+                    cv2.line(lay, tuple(int(round(v)) for v in q[0]), tuple(int(round(v)) for v in q[1]), col, 5, cv2.LINE_AA)
                 a = ease(min(d, 1.0) / 0.4) if d < 0.4 else 1.0
                 img = img * (1 - a) + lay * a
             img = over(img, ov['photo'])
