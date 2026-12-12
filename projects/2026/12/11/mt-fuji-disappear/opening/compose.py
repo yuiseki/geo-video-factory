@@ -225,15 +225,21 @@ def video() -> None:
                     box = cv2.GaussianBlur(box, (0, 0), 6)
                     mask = mask * (1 - zz + zz * box)
                 img = img * (1 - 0.55 * g * (1 - mask[..., None]))
+            # a sideline (傍線) to the right of each column, drawn top to bottom, columns in reading order (right first)
             for key, boxes, col in (('quote1', SIGN_TEXT, (70, 150, 255)), ('quote2', SIGN_NOTE, (255, 60, 150))):
-                a = ease((t - ph[key]) / 0.35)
-                if a <= 0:
+                d = (t - ph[key]) / 0.9 * len(boxes)   # how many columns are underlined so far
+                if d <= 0:
                     continue
                 lay = img.copy()
-                for bx in boxes:
-                    quad = np.float32([[bx[0], bx[1]], [bx[2], bx[1]], [bx[2], bx[3]], [bx[0], bx[3]]]).reshape(-1, 1, 2)
-                    q = cv2.perspectiveTransform(cv2.perspectiveTransform(quad, RECT_TO_PHOTO), M).astype(np.int32)
-                    cv2.polylines(lay, [q], True, col, 5, cv2.LINE_AA)
+                for i, bx in enumerate(boxes):
+                    u = ease(min(max(d - i, 0.0), 1.0))
+                    if u <= 0:
+                        continue
+                    x = bx[2] - 4   # just right of the glyphs: the gaps between columns are narrow
+                    seg = np.float32([[x, bx[1]], [x, bx[1] + (bx[3] - bx[1]) * u]]).reshape(-1, 1, 2)
+                    q = cv2.perspectiveTransform(cv2.perspectiveTransform(seg, RECT_TO_PHOTO), M).reshape(-1, 2)
+                    cv2.line(lay, tuple(int(round(v)) for v in q[0]), tuple(int(round(v)) for v in q[1]), col, 7, cv2.LINE_AA)
+                a = ease(min(d, 1.0) / 0.4) if d < 0.4 else 1.0
                 img = img * (1 - a) + lay * a
             img = over(img, ov['photo'])
             img = over(img, ov['quote1'], ease((t - ph['quote1']) / 0.35))
