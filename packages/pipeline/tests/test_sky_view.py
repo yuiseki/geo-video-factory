@@ -91,6 +91,34 @@ class AgainstClosedForms(unittest.TestCase):
         self.assertLess(svf[2], 1.0)
 
 
+class FromRaster(unittest.TestCase):
+    """A surface model as a grid of heights (a DSM from a point cloud): row 0 is the north edge."""
+
+    def grid(self, half=200.0, res=0.5):
+        n = int(2 * half / res)
+        c = (np.arange(n) + 0.5) * res - half
+        return np.meshgrid(c, -c), n
+
+    def test_flat_ground_is_all_sky(self):
+        (x, y), n = self.grid()
+        sky = sv.raster_skyline(np.zeros((n, n)), (-200.0, 200.0), 0.5, np.array([[0.0, 0.0, 1.5]]), bins=360)
+        self.assertEqual(sv.svf_from_skyline(sky[0]), 1.0)
+
+    def test_centre_of_a_street_canyon_is_cos_beta(self):
+        (x, y), n = self.grid()
+        dsm = np.where(np.abs(y) > 5, 20.0, 0.0)            # 20 m walls 10 m apart, as far as the grid goes
+        sky = sv.raster_skyline(dsm, (-200.0, 200.0), 0.5, np.array([[0.0, 0.0, 0.0]]), bins=720, radius=195)
+        self.assertAlmostEqual(sv.svf_from_skyline(sky[0]), np.cos(np.arctan(20 / 5)), delta=0.01)
+
+    def test_a_tower_beyond_the_radius_is_left_out(self):
+        (x, y), n = self.grid()
+        dsm = np.where((np.abs(x - 150) < 10) & (np.abs(y) < 10), 200.0, 0.0)
+        eye = np.array([[0.0, 0.0, 1.5]])
+        self.assertTrue(np.all(np.isnan(sv.raster_skyline(dsm, (-200.0, 200.0), 0.5, eye, radius=100))
+                               | (sv.raster_skyline(dsm, (-200.0, 200.0), 0.5, eye, radius=100) <= 0)))
+        self.assertGreater(np.nanmax(sv.raster_skyline(dsm, (-200.0, 200.0), 0.5, eye, radius=190)), 40)
+
+
 class Covered(unittest.TestCase):
     def test_under_a_roof_and_beside_it(self):
         tris = box(-10, 10, -10, 10, 3, 30)        # a building on pilotis 3 m high

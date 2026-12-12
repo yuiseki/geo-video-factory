@@ -41,6 +41,32 @@ def _segment_distance_xy(a, b, p):
     return np.hypot(q[:, 0] - p[0], q[:, 1] - p[1])
 
 
+def raster_skyline(dsm, corner, res: float, eyes, bins: int = 360, radius: float = 300.0, start: float = 1.0):
+    """Skylines (n, bins) in degrees from a grid of surface heights: dsm[row, col] is the highest point of the cell
+    whose north-west corner is `corner` (x, y) + (col, -row) * res, nan where nothing was seen.
+
+    Along each azimuth the grid is read every res/2 metres from `start` to `radius`; the elevation is that of the
+    cell's top over the eye. Starting a metre out keeps a wire or a branch right over the eye from closing the sky
+    whole: a point cloud's highest point in the eye's own cell is often not what the eye stands under."""
+    dsm = np.asarray(dsm, float)
+    eyes = np.atleast_2d(np.asarray(eyes, float))
+    nr, nc = dsm.shape
+    th = (np.arange(bins) + 0.5) * 2 * np.pi / bins
+    d = np.arange(start, radius, res / 2)
+    dx, dy = np.outer(np.sin(th), d), np.outer(np.cos(th), d)
+    out = np.full((len(eyes), bins), np.nan)
+    for i, (x, y, z) in enumerate(eyes):
+        col = np.floor((x + dx - corner[0]) / res).astype(np.int64)
+        row = np.floor((corner[1] - (y + dy)) / res).astype(np.int64)
+        inside = (col >= 0) & (col < nc) & (row >= 0) & (row < nr)
+        h = np.full(dx.shape, np.nan)
+        h[inside] = dsm[row[inside], col[inside]]
+        el = np.degrees(np.arctan2(h - z, d[None, :]))
+        with np.errstate(all="ignore"):
+            out[i] = np.where(np.isnan(el).all(1), np.nan, np.nanmax(np.where(np.isnan(el), -np.inf, el), axis=1))
+    return out
+
+
 def model_edges(tris):
     """The edges of the model that can be part of a skyline, as two arrays (e, 3) of end points."""
     tris = np.asarray(tris, float)
