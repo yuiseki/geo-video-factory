@@ -123,6 +123,17 @@ class Recentre(unittest.TestCase):
         np.testing.assert_allclose(xy[0], [0.0, 4.0])
         self.assertTrue(np.isnan(width[0]))
 
+    def test_a_gap_between_two_houses_does_not_pull_the_eye_in(self):
+        # Kyojima: houses stand end-on to the street with slots of half a metre between them; the line across the
+        # street from one eye ran down a slot to the next street, and the eye was put in the slot.
+        gapped = np.concatenate([wall(-50, -5, 50, -5, 0, 10), wall(-50, 5, -0.25, 5, 0, 10),
+                                 wall(0.25, 5, 50, 5, 0, 10), wall(-0.25, 5, -0.25, 15, 0, 10),
+                                 wall(0.25, 5, 0.25, 15, 0, 10), wall(-50, 15, 50, 15, 0, 10)])
+        xy, width = sv.recentre(sv.model_edges(gapped), np.array([[0.0, 2.0]]), np.array([[1.0, 0.0]]),
+                                np.array([0.0]))
+        np.testing.assert_allclose(xy[0], [0.0, 0.0], atol=1e-9)
+        self.assertAlmostEqual(width[0], 10.0)
+
     def test_low_edges_are_not_walls(self):
         curb = np.concatenate([wall(-50, -5, 50, -5, 0, 10), wall(-50, 2, 50, 2, 0, 1.0), wall(-50, 5, 50, 5, 0, 10)])
         xy, width = sv.recentre(sv.model_edges(curb), np.array([[0.0, 1.0]]), np.array([[1.0, 0.0]]),

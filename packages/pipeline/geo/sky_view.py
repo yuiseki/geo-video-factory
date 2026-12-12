@@ -77,7 +77,8 @@ def sky_view_factors(tris, eyes, bins: int = 360, radius: float = 300.0, edges=N
     return svf, sky
 
 
-def recentre(edges, xy, direction, ground, reach: float = 20.0, min_height: float = 2.0):
+def recentre(edges, xy, direction, ground, reach: float = 20.0, min_height: float = 2.0,
+             offsets=(-2.0, -1.0, 0.0, 1.0, 2.0)):
     """Each point (n, 2) moved across its street to halfway between the walls on its two sides, and the distance
     between those walls (n,): the street's width from wall to wall.
 
@@ -85,7 +86,10 @@ def recentre(edges, xy, direction, ground, reach: float = 20.0, min_height: floa
     the line can stand against a wall, where the SVF is at most about one half whatever the street. The walls are
     looked for along the line square to `direction` (n, 2, the way the street runs), within `reach` metres on each
     side; a wall is an edge of the model higher than `min_height` above the point's `ground` (n,), seen from above
-    (a vertical edge is a point there and is no wall). A point with no wall on one side stays where it is, width nan."""
+    (a vertical edge is a point there and is no wall). The distances are the medians over lines through points
+    `offsets` metres along the street: houses standing end-on to a street leave slots between them, and a single
+    line can run down one to the next street. A point where fewer than half of the lines meet a wall on both sides
+    stays where it is, width nan."""
     a, b = edges
     xy = np.atleast_2d(np.asarray(xy, float))
     d = np.atleast_2d(np.asarray(direction, float))
@@ -107,16 +111,22 @@ def recentre(edges, xy, direction, ground, reach: float = 20.0, min_height: floa
         if len(c) == 0:
             continue
         s = seg[c]
-        w = a[c, :2] - p
-        den = n[0] * s[:, 1] - n[1] * s[:, 0]           # p + t n = a + u s
+        den = n[0] * s[:, 1] - n[1] * s[:, 0]           # q + t n = a + u s
         ok = np.abs(den) > 1e-9
         den = np.where(ok, den, 1.0)
-        t = (w[:, 0] * s[:, 1] - w[:, 1] * s[:, 0]) / den
-        u = (w[:, 0] * n[1] - w[:, 1] * n[0]) / den
-        hit = ok & (u >= 0) & (u <= 1) & (np.abs(t) <= reach)
-        left, right = t[hit & (t > 0)], t[hit & (t < 0)]
-        if len(left) and len(right):
-            lo, hi = right.max(), left.min()
+        along = np.array([d[i, 0], d[i, 1]]) / max(np.hypot(*d[i]), 1e-12)
+        lefts, rights = [], []
+        for off in offsets:
+            w = a[c, :2] - (p + off * along)
+            t = (w[:, 0] * s[:, 1] - w[:, 1] * s[:, 0]) / den
+            u = (w[:, 0] * n[1] - w[:, 1] * n[0]) / den
+            hit = ok & (u >= 0) & (u <= 1) & (np.abs(t) <= reach)
+            left, right = t[hit & (t > 0)], t[hit & (t < 0)]
+            if len(left) and len(right):
+                lefts.append(left.min())
+                rights.append(right.max())
+        if 2 * len(lefts) > len(offsets):
+            lo, hi = float(np.median(rights)), float(np.median(lefts))
             out[i] = p + (lo + hi) / 2 * n
             width[i] = hi - lo
     return out, width
