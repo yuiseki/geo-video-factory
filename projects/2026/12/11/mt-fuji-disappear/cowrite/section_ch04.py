@@ -9,7 +9,7 @@ so that each kind can pop in on its own clock: 富士見通り, 富士見町, �
 names them (the fragment is split by its characters), then all the rest. The last cut lights the Fuji mounds and
 Sengen shrines (names with 富士塚 or 浅間, or a Fuji-named shrine), which cluster in the eastern lowland.
 
-Colours: teal (#2ec4b6) is a 富士見 name, pink (#ff8fab) a Fuji mound or Sengen shrine; orange is the counter style.
+Colours: light blue (#4cc9f0) is a 富士見 name (as in ch6-9), yellow-green (#9dff3d) a Fuji mound or Sengen shrine; orange is the counter style.
 """
 import hashlib
 import importlib.util
@@ -28,8 +28,8 @@ sb.ROOT = P
 sb.NARR = P / 'work' / 'narration-v0.7'
 
 IRA = 'イラスト：いらすとや'
-TEAL = '#2ec4b6'
-PINK = '#ff8fab'
+TEAL = '#4cc9f0'
+PINK = '#9dff3d'
 SPLIT_LON = 139.7
 
 ALL = json.loads((P / 'work' / 'osm-fuji-names.json').read_text())

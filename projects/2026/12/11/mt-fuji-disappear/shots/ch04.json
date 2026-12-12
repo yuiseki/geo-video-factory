@@ -88,7 +88,7 @@
      "text": "● 「富士見」の付く名前",
      "style": "tag",
      "fade": 0.12,
-     "color": "#2ec4b6"
+     "color": "#4cc9f0"
     },
     {
      "type": "choropleth",
@@ -99,8 +99,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -130,7 +130,7 @@
       0.02,
       0.264
      ],
-     "color": "#2ec4b6"
+     "color": "#4cc9f0"
     },
     {
      "type": "choropleth",
@@ -141,8 +141,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -172,7 +172,7 @@
       0.224,
       0.435
      ],
-     "color": "#2ec4b6"
+     "color": "#4cc9f0"
     },
     {
      "type": "choropleth",
@@ -183,8 +183,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -214,7 +214,7 @@
       0.395,
       0.605
      ],
-     "color": "#2ec4b6"
+     "color": "#4cc9f0"
     },
     {
      "type": "choropleth",
@@ -225,8 +225,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -256,7 +256,7 @@
       0.565,
       0.776
      ],
-     "color": "#2ec4b6"
+     "color": "#4cc9f0"
     },
     {
      "type": "choropleth",
@@ -267,8 +267,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -298,7 +298,7 @@
       0.736,
       1
      ],
-     "color": "#2ec4b6"
+     "color": "#4cc9f0"
     }
    ]
   },
@@ -332,8 +332,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -350,8 +350,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -368,8 +368,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -386,8 +386,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -404,8 +404,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -422,7 +422,7 @@
      "text": "● 「富士見」の付く名前",
      "style": "tag",
      "fade": 0.12,
-     "color": "#2ec4b6"
+     "color": "#4cc9f0"
     },
     {
      "type": "choropleth",
@@ -433,8 +433,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -505,8 +505,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -523,8 +523,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -541,8 +541,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -559,8 +559,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -577,8 +577,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -595,8 +595,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -613,7 +613,7 @@
      "text": "● 「富士見」の付く名前",
      "style": "tag",
      "fade": 0.12,
-     "color": "#2ec4b6"
+     "color": "#4cc9f0"
     },
     {
      "type": "line",
@@ -724,8 +724,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -742,8 +742,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -760,8 +760,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -778,8 +778,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -796,8 +796,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -814,8 +814,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
@@ -832,7 +832,7 @@
      "text": "● 「富士見」の付く名前",
      "style": "tag",
      "fade": 0.12,
-     "color": "#2ec4b6"
+     "color": "#4cc9f0"
     },
     {
      "type": "line",
@@ -911,8 +911,8 @@
       2
      ],
      "colors": [
-      "#2ec4b6",
-      "#2ec4b6"
+      "#4cc9f0",
+      "#4cc9f0"
      ],
      "opacity": 0.45,
      "outline": "#ffffff",
@@ -929,7 +929,7 @@
      "text": "● 「富士見」の付く名前",
      "style": "tag",
      "fade": 0.12,
-     "color": "#2ec4b6"
+     "color": "#4cc9f0"
     },
     {
      "type": "label",
@@ -944,7 +944,7 @@
       0.15,
       1
      ],
-     "color": "#ff8fab"
+     "color": "#9dff3d"
     },
     {
      "type": "choropleth",
@@ -955,8 +955,8 @@
       2
      ],
      "colors": [
-      "#ff8fab",
-      "#ff8fab"
+      "#9dff3d",
+      "#9dff3d"
      ],
      "opacity": 0.95,
      "outline": "#ffffff",
