@@ -91,14 +91,17 @@ test('updateFocus: without rise keys a building is not moved or cut', () => {
 
 test('updateFocus: glow keys fade the colour in over time, from the plain building to a flat colour', () => {
   const root = tileScene();
+  // PLATEAU++ bakes lit windows as the emissive texture (pp_bake.py)
+  (root.children[0] as THREE.Mesh).material = new THREE.MeshStandardMaterial({ emissiveMap: new THREE.Texture() });
   const groups = focusBuildings(root, ['bldg_a', 'bldg_b'], [{ ids: ['bldg_b'], color: '#ff0000', glow: [[0, 0], [2, 1]] }]);
   const m = groups[0]!.meshes[0]!.material as THREE.MeshStandardMaterial;
+  assert.equal(m.emissiveMap, null, 'no baked emissive map, which would print lit windows in the colour');
   updateFocus(groups, 0);
   assert.equal(m.emissiveIntensity, 0, 'at glow 0 the building looks as loaded');
   assert.deepEqual(m.color.toArray(), [1, 1, 1]);
   updateFocus(groups, 2);
   assert.ok(m.emissiveIntensity > 0.8, 'at glow 1 the colour shines');
-  assert.ok(m.color.r < 0.2, 'and the texture is darkened, so the building reads as one flat colour, not coloured windows');
+  assert.ok(m.color.r < 0.01, 'and the texture is darkened, so the building reads as one flat colour, not coloured windows');
   updateFocus(groups, 1);
   assert.ok(m.emissiveIntensity > 0 && m.emissiveIntensity < 0.8);
 });

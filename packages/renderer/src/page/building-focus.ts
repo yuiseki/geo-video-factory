@@ -91,6 +91,8 @@ export function focusBuildings(root: THREE.Object3D, tileIds: string[], focuses:
         (material as THREE.MeshStandardMaterial).emissive.set(color);
         (material as THREE.MeshStandardMaterial).emissiveIntensity = groups[g]!.focus.glow ? 0 : 0.6;
         material.userData.baseColor = (material as THREE.MeshStandardMaterial).color.clone();
+        // a baked emissive map (lit windows) would print the window pattern in the glow colour
+        if (groups[g]!.focus.glow) (material as THREE.MeshStandardMaterial).emissiveMap = null;
       }
       const copy = new THREE.Mesh(part, material);
       copy.position.copy(mesh.position);
@@ -162,7 +164,7 @@ export function updateFocus(groups: FocusGroup[], sec: number): void {
       const standard = material as THREE.MeshStandardMaterial;
       if (glow !== null && standard.emissive && material.userData.baseColor) {
         standard.emissiveIntensity = 0.9 * glow;
-        standard.color.copy(material.userData.baseColor as THREE.Color).multiplyScalar(1 - 0.85 * glow);
+        standard.color.copy(material.userData.baseColor as THREE.Color).multiplyScalar(1 - glow);
       }
       mesh.visible = opacity > 0.001;
       material.transparent = opacity < 0.999;
