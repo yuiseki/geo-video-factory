@@ -8,3 +8,4 @@ pyproj>=3.6,<4
 opencv-python-headless>=4.8,<6
 matplotlib>=3.8,<4
 pycolmap>=4.2,<5
+laspy>=2.5,<3

@@ -69,7 +69,7 @@ cd ../..
 
 ## Python の準備
 
-章の結合と写真の EXIF 読み取り・パイプライン実行には Python 3.10 以降と [packages/pipeline/requirements-dev.txt](packages/pipeline/requirements-dev.txt)（`Pillow`、`numpy`、`scipy`、`pyproj`、`shapely`、`DracoPy`、`coverage`）が必要です。`uv` 等で `.venv` 仮想環境を用意してインストールしてください。
+章の結合と写真の EXIF 読み取り・パイプライン実行には Python 3.10 以降と [packages/pipeline/requirements-dev.txt](packages/pipeline/requirements-dev.txt)（`Pillow`、`numpy`、`scipy`、`pyproj`、`shapely`、`DracoPy`、`laspy`、`coverage`）が必要です。`uv` 等で `.venv` 仮想環境を用意してインストールしてください。
 
 ```bash
 uv venv --python 3.12 .venv
