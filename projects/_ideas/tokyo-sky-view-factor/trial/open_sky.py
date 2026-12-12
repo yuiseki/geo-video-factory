@@ -6,7 +6,7 @@
 
 For every station in stations.json:
 
-1. Eyes: every STEP_M metres along the ground-level OSM ways (svf_trial.eyes_along) and on a STEP_M grid inside
+1. Eyes: every STEP_M metres along the ground-level OSM ways one can stand on (STAND_HIGHWAYS: not carriageways) and on a STEP_M grid inside
    squares, pedestrian areas and parks, not in water nor within RAIL_CLEAR_M of a track, within NEAR_M of the station polygon (stations_n02.geojson,
    built by station_polygons.py from 国土数値情報 N02 as tokyo-dominated-by-konbini does): the same yardstick for
    every station, whatever OSM holds of its gates.
@@ -47,6 +47,7 @@ from geo import sky_view as sv  # noqa: E402
 NEAR_M = 200.0           # the station polygon (stations_n02.geojson) buffered by this much: "just outside the station"
 STEP_M = 5.0
 GATE_LIMIT_M = 1000.0    # a gate farther than this on foot is not named for a pick
+STAND_HIGHWAYS = {"footway", "path", "pedestrian", "living_street"}
 RAIL_CLEAR_M = 4.0       # eyes this close to a track (not in a tunnel) are left out
 JOIN_M = 5.0             # ways whose vertices come this close are joined (sidewalks drawn beside the road)
 RADIUS_M = 300.0
@@ -181,7 +182,11 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
                     out / f"osm_{round(reach)}.json")
     walk = around
     # 1. eyes
-    streets = {"elements": [el for el in ways["elements"] if el["type"] == "way" and "highway" in el.get("tags", {})]}
+    # Only where one can stop and stand: footways, paths, pedestrian streets and squares, living streets. The middle
+    # of a carriageway, a crosswalk included, is not a place to go and look at the sky, however open it is.
+    streets = {"elements": [el for el in ways["elements"] if el["type"] == "way"
+                            and el.get("tags", {}).get("highway") in STAND_HIGHWAYS
+                            and el["tags"].get("footway") != "crossing" and "crossing" not in el["tags"]]}
     xy_w, _, _, _ = tr.eyes_along(streets, bbox, origin)
     xy_w = xy_w[contains_xy(walk, xy_w[:, 0], xy_w[:, 1])] if len(xy_w) else np.zeros((0, 2))
     open_areas = polygons(ways, origin, lambda t: t.get("place") == "square" or t.get("highway") == "pedestrian"
