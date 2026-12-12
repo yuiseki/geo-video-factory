@@ -1,4 +1,4 @@
-"""Trial: the places with the most open sky within five minutes on foot of each gate of a station.
+"""Trial: the sunniest, most open places just outside a station: within NEAR_M of its polygon.
 
     OVERPASS_URL=<own Overpass interpreter> uv run --no-project --with laspy --with numpy --with scipy \
         --with pyproj --with shapely --with matplotlib --with pillow --with DracoPy python \
@@ -7,17 +7,19 @@
 For every station in stations.json:
 
 1. Eyes: every STEP_M metres along the ground-level OSM ways (svf_trial.eyes_along) and on a STEP_M grid inside
-   squares, pedestrian areas and parks, not in water, within WALK_M of some gate on foot.
-2. Walking: metres along the OSM ways from each gate (walk.Network). Which side of the tracks a gate opens on
-   follows from the ways: the other side is only as near as the nearest crossing.
-3. SVF from the point cloud (the lower bound: it sees from above only, so trees and whatever is under a viaduct or
-   an eave are solid). A first pass on a COARSE_M grid for every eye, a second on a FINE_M grid for the best
-   REFINE per gate. Eyes with something over them in the point cloud (higher than HEADROOM_M) are left out, and eyes
-   less than RADIUS_M from the edge of the sheets read are refused: past it the grid holds no measurement.
-4. Picks: per gate (stations.json; the station itself where it lists none), the PICKS eyes within WALK_M of the gate
-   on foot with the longest sun on the winter solstice (WINTER_DAY, SUN_HOURS, from the same skylines; the sun is
-   seen where it stands above the skyline), the most sky breaking ties, at least APART_M from each other. For them the PLATEAU++ SVF (the upper
-   bound: buildings, bridges and LOD3 roads only) is computed too.
+   squares, pedestrian areas and parks, not in water nor within RAIL_CLEAR_M of a track, within NEAR_M of the station polygon (stations_n02.geojson,
+   built by station_polygons.py from 国土数値情報 N02 as tokyo-dominated-by-konbini does): the same yardstick for
+   every station, whatever OSM holds of its gates.
+2. SVF and sun from the point cloud (the lower bound: it sees from above only, so trees and whatever is under a
+   viaduct or an eave are solid). A first pass on a COARSE_M grid for every eye, a second on a FINE_M grid for the
+   best REFINE. Eyes with something over them in the point cloud (higher than HEADROOM_M), eyes whose point cloud
+   ground is off the GSI DEM by more than HEADROOM_M (a pedestrian deck) and eyes less than RADIUS_M from the edge
+   of the sheets read are left out. The sun is seen where it stands above the skyline; its hours are counted on
+   WINTER_DAY between SUN_HOURS.
+3. Picks: the PICKS eyes with the longest winter sun, the most sky breaking ties, at least APART_M apart. Each is
+   named by its side of the station (8 points of the compass from the polygon's centre) and by the gate in
+   stations.json nearest on foot (walk.Network), where the station lists gates. For them the PLATEAU++ SVF (the
+   upper bound: buildings, bridges and LOD3 roads only) is computed too.
 
 Writes out/open_sky/<station>/: eyes.csv, picks.json, map.png, picks.png.
 """
@@ -42,12 +44,15 @@ import svf_trial as tr  # noqa: E402
 from walk import Network  # noqa: E402
 from geo import sky_view as sv  # noqa: E402
 
-WALK_M = 400.0           # five minutes on foot (80 m a minute), along the ways
+NEAR_M = 200.0           # the station polygon (stations_n02.geojson) buffered by this much: "just outside the station"
 STEP_M = 5.0
+GATE_LIMIT_M = 1000.0    # a gate farther than this on foot is not named for a pick
+RAIL_CLEAR_M = 4.0       # eyes this close to a track (not in a tunnel) are left out
+JOIN_M = 5.0             # ways whose vertices come this close are joined (sidewalks drawn beside the road)
 RADIUS_M = 300.0
 COARSE_M, FINE_M = 1.0, 0.5
 REFINE = 150
-PICKS, APART_M = 2, 150.0
+PICKS, APART_M = 3, 150.0
 HEADROOM_M = 2.5
 EYE_M = 1.5
 WINTER_DAY = "2026-12-22"   # the winter solstice
@@ -112,6 +117,50 @@ def lonlat(xy, origin):
     return np.c_[origin[0] + xy[:, 0] / tr.KX(origin[1]), origin[1] + xy[:, 1] / tr.KY]
 
 
+def station_polygon(label, origin):
+    """The station's polygon from stations_n02.geojson (station_polygons.py), in the ENU frame at origin."""
+    from shapely.geometry import shape
+    from shapely.ops import transform
+    for f in json.loads((HERE / "stations_n02.geojson").read_text())["features"]:
+        if f["properties"]["name"] == label:
+            return transform(lambda x, y, z=None: tuple(tr.to_enu(np.atleast_1d(x), np.atleast_1d(y), origin)[:, :2].T),
+                             shape(f["geometry"]))
+    raise KeyError(f"{label} is not in stations_n02.geojson")
+
+
+def near_dist(st, origin, p):
+    from shapely.geometry import Point
+    return station_polygon(st["label"], origin).distance(Point(*p))
+
+
+def compass(v):
+    """The 8-point direction of v (east, north) in Japanese, as the station's side: 東, 北東, ..."""
+    names = ["北", "北東", "東", "南東", "南", "南西", "西", "北西"]
+    return names[int(((np.degrees(np.arctan2(v[0], v[1])) % 360) + 22.5) // 45) % 8] + "側"
+
+
+def nearest_gate_fields(gname, metres):
+    return dict(gate=gname, gate_on_foot_m=None if metres is None else round(float(metres)))
+
+
+def nearest_gates(ways, origin, gates, gxy, points):
+    """For each point, the gate (stations.json) nearest on foot, and how far: {gate, gate_on_foot_m}. None when the
+    station lists no gates or none is within GATE_LIMIT_M on foot."""
+    if not gates:
+        return [nearest_gate_fields(None, None) for _ in points]
+    net = Network([dict(tags=el.get("tags", {}), xy=tr.to_enu([q["lon"] for q in el["geometry"]],
+                                                              [q["lat"] for q in el["geometry"]], origin)[:, :2])
+                   for el in ways["elements"] if el["type"] == "way" and len(el.get("geometry") or []) > 1],
+                  step=STEP_M, join=JOIN_M)
+    d = np.array([net.from_point(g, points, limit=GATE_LIMIT_M) for g in gxy])      # (gates, points)
+    out = []
+    for k in range(len(points)):
+        j = int(np.argmin(d[:, k]))
+        out.append(nearest_gate_fields(gates[j]["name"], d[j, k]) if np.isfinite(d[j, k])
+                   else nearest_gate_fields(None, None))
+    return out
+
+
 def run(name, st, pc_dir: Path, index: Path, out: Path):
     from pyproj import Transformer
     from shapely import contains_xy
@@ -119,9 +168,10 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
     from shapely.ops import unary_union
     out.mkdir(parents=True, exist_ok=True)
     origin = (st["lon"], st["lat"])
-    gates = st.get("gates") or [{"name": st["label"] + "駅", "lon": st["lon"], "lat": st["lat"]}]
-    gxy = tr.to_enu([g["lon"] for g in gates], [g["lat"] for g in gates], origin)[:, :2]
-    reach = WALK_M + float(np.max(np.hypot(*gxy.T)))          # the farthest eye from the station
+    gates = st.get("gates") or []
+    gxy = tr.to_enu([g["lon"] for g in gates], [g["lat"] for g in gates], origin)[:, :2] if gates else np.zeros((0, 2))
+    around = station_polygon(st["label"], origin).buffer(NEAR_M, 64)
+    reach = float(np.max(np.hypot(*np.asarray(around.exterior.coords).T)))    # the farthest eye from the station node
     bbox = tr.bbox_around(*origin, reach + 20)
     w, s, e, n = bbox
     ways = overpass(f'[out:json][timeout:120];(way["highway"]({s},{w},{n},{e});'
@@ -129,7 +179,7 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
                     f'nwr["place"="square"]({s},{w},{n},{e});nwr["leisure"~"park|garden|plaza"]({s},{w},{n},{e});'
                     f'nwr["natural"="water"]({s},{w},{n},{e});nwr["water"]({s},{w},{n},{e}););out tags geom;',
                     out / f"osm_{round(reach)}.json")
-    walk = unary_union([Point(*g).buffer(WALK_M, 128) for g in gxy])   # within WALK_M of some gate
+    walk = around
     # 1. eyes
     streets = {"elements": [el for el in ways["elements"] if el["type"] == "way" and "highway" in el.get("tags", {})]}
     xy_w, _, _, _ = tr.eyes_along(streets, bbox, origin)
@@ -139,21 +189,21 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
     xy_a = area_eyes(open_areas, walk) if open_areas is not None else np.zeros((0, 2))
     xy = np.r_[xy_w, xy_a]
     kind = np.r_[np.full(len(xy_w), "way"), np.full(len(xy_a), "area")]
+    # An eye over the tracks stands on a bridge that OSM does not always mark: it would be put on the rail bed below.
+    rails = lines(ways, origin, lambda t: t.get("railway") in ("rail", "light_rail", "subway", "monorail")
+                  and t.get("tunnel", "no") == "no" and not t.get("layer", "0").startswith("-"))
+    if rails:
+        from shapely.ops import unary_union
+        bed = unary_union(rails).buffer(RAIL_CLEAR_M)
+        off = ~contains_xy(bed, xy[:, 0], xy[:, 1])
+        print(f"{name}: {int((~off).sum())} eyes over the tracks left out", flush=True)
+        xy, kind = xy[off], kind[off]
     water = polygons(ways, origin, lambda t: t.get("natural") == "water" or "water" in t)
     if water is not None:
         dry = ~contains_xy(water, xy[:, 0], xy[:, 1])
         xy, kind = xy[dry], kind[dry]
-    # 2. walking from every gate
-    net = Network([dict(tags=el.get("tags", {}), xy=tr.to_enu([q["lon"] for q in el["geometry"]],
-                                                              [q["lat"] for q in el["geometry"]], origin)[:, :2])
-                   for el in ways["elements"] if el["type"] == "way" and len(el.get("geometry") or []) > 1],
-                  step=STEP_M)
-    on_foot = np.array([net.from_point(g, xy, limit=WALK_M) for g in gxy])      # (gates, eyes)
-    keep = np.isfinite(on_foot).any(0)
-    xy, kind, on_foot = xy[keep], kind[keep], on_foot[:, keep]
-    print(f"{name}: {len(xy)} eyes within {WALK_M:.0f} m on foot of a gate "
-          f"({(kind == 'way').sum()} on ways, {(kind == 'area').sum()} in areas); "
-          + ", ".join(f"{g['name']} {int(np.isfinite(d).sum())}" for g, d in zip(gates, on_foot)), flush=True)
+    print(f"{name}: {len(xy)} eyes within {NEAR_M:.0f} m of the station polygon "
+          f"({(kind == 'way').sum()} on ways, {(kind == 'area').sum()} in areas)", flush=True)
     # 3. point cloud
     tf = Transformer.from_crs(4326, 6677, always_xy=True)
     ll = lonlat(xy, origin)
@@ -202,51 +252,48 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
     fdsm, _, _, fcorner = res[FINE_M]
     fine = np.full(len(xy), np.nan)
     fsun = np.full(len(xy), np.nan)
-    # 4. picks per gate, within WALK_M of it on foot: the longest winter sun, then the most sky
+    # 4. picks: the longest winter sun, then the most sky, at least APART_M apart
+    cand = np.nonzero(ok)[0]
+    top = cand[np.lexsort((-svf[cand], -sun[cand]))][:REFINE]
+    fsky = sv.raster_skyline(fdsm, fcorner, FINE_M, eyes[top], bins=360, radius=RADIUS_M)
+    fine[top] = [sv.svf_from_skyline(q) for q in fsky]
+    fsun[top] = sv.sunlit(fsky, sun_az, sun_el).sum(1) * SUN_STEP_MIN / 60
+    chosen = []
+    for i in top[np.lexsort((-fine[top], -fsun[top]))]:
+        if all(np.hypot(*(xy[i] - xy[j])) >= APART_M for j in chosen):
+            chosen.append(int(i))
+        if len(chosen) == PICKS:
+            break
+    exits = nearest_gates(ways, origin, gates, gxy, xy[chosen])
+    centre = np.asarray(station_polygon(st["label"], origin).centroid.coords[0])
     picks = []
-    for g, gp, dist in zip(gates, gxy, on_foot):
-        cand = np.nonzero(ok & np.isfinite(dist))[0]
-        top = cand[np.lexsort((-svf[cand], -sun[cand]))][:REFINE]
-        todo = top[np.isnan(fine[top])]
-        if len(todo):
-            fsky = sv.raster_skyline(fdsm, fcorner, FINE_M, eyes[todo], bins=360, radius=RADIUS_M)
-            fine[todo] = [sv.svf_from_skyline(q) for q in fsky]
-            fsun[todo] = sv.sunlit(fsky, sun_az, sun_el).sum(1) * SUN_STEP_MIN / 60
-        chosen = []
-        for i in top[np.lexsort((-fine[top], -fsun[top]))]:
-            if all(np.hypot(*(xy[i] - xy[j])) >= APART_M for j in chosen):
-                chosen.append(int(i))
-            if len(chosen) == PICKS:
-                break
-        for r, i in enumerate(chosen, 1):
-            picks.append(dict(gate=g["name"], gate_certain=g.get("certain", True), rank=r,
-                              lon=round(float(ll[i, 0]), 7), lat=round(float(ll[i, 1]), 7),
-                              east=round(float(xy[i, 0]), 1), north=round(float(xy[i, 1]), 1),
-                              on_foot_m=round(float(dist[i])), straight_m=round(float(np.hypot(*(xy[i] - gp)))),
-                              kind=str(kind[i]), winter_sun_h_pointcloud=round(float(fsun[i]), 2),
-                              svf_pointcloud=round(float(fine[i]), 3)))
+    for r, i in enumerate(chosen, 1):
+        picks.append(dict(rank=r, lon=round(float(ll[i, 0]), 7), lat=round(float(ll[i, 1]), 7),
+                          east=round(float(xy[i, 0]), 1), north=round(float(xy[i, 1]), 1),
+                          side=compass(xy[i] - centre), from_station_m=round(float(near_dist(st, origin, xy[i]))),
+                          **exits[r - 1], kind=str(kind[i]),
+                          winter_sun_h_pointcloud=round(float(fsun[i]), 2), svf_pointcloud=round(float(fine[i]), 3)))
     plateau_upper(origin, picks, out, reach)
     (out / "picks.json").write_text(json.dumps(picks, ensure_ascii=False, indent=1) + "\n")
     with open(out / "eyes.csv", "w", newline="") as f:
         wr = csv.writer(f)
         wr.writerow(["lon", "lat", "east", "north", "kind", "measured", "under", "off_ground", "svf_coarse", "svf_fine",
-                     "winter_sun_h_coarse", "winter_sun_h_fine"]
-                    + [f"on_foot_{g['name']}" for g in gates])
+                     "winter_sun_h_coarse", "winter_sun_h_fine"])
         for i in range(len(xy)):
             wr.writerow([round(ll[i, 0], 7), round(ll[i, 1], 7), round(xy[i, 0], 1), round(xy[i, 1], 1), kind[i],
                          int(measured[i]), int(under[i]), int(off_ground[i]), None if np.isnan(svf[i]) else round(svf[i], 4),
                          None if np.isnan(fine[i]) else round(fine[i], 4),
-                         None if np.isnan(sun[i]) else round(sun[i], 2), None if np.isnan(fsun[i]) else round(fsun[i], 2)]
-                        + [None if np.isinf(d[i]) else round(float(d[i])) for d in on_foot])
+                         None if np.isnan(sun[i]) else round(sun[i], 2), None if np.isnan(fsun[i]) else round(fsun[i], 2)])
     from plot_open_sky import draw
-    draw(out, st["label"], xy, sun, [], picks, res[COARSE_M], (x0, y0), reach,
-         [(g["name"], gp, 0) for g, gp in zip(gates, gxy)])
+    draw(out, st["label"], xy, sun, [station_polygon(st["label"], origin), around], picks, res[COARSE_M], (x0, y0),
+         reach, [(g["name"], gp, 0) for g, gp in zip(gates, gxy)], walk_m=NEAR_M)
     for p in picks:
-        print(f"  {p['gate']} #{p['rank']}: winter sun {p['winter_sun_h_pointcloud']} h, SVF point cloud {p['svf_pointcloud']}, PLATEAU {p.get('svf_plateau')}, "
-              f"{p['on_foot_m']} m on foot ({p['straight_m']} m straight), {p['kind']}, {p['lat']}, {p['lon']}", flush=True)
+        print(f"  #{p['rank']} ({p['side']}, {p['from_station_m']} m from the station polygon): winter sun "
+              f"{p['winter_sun_h_pointcloud']} h, SVF point cloud {p['svf_pointcloud']}, PLATEAU {p.get('svf_plateau')}; "
+              f"gate {p.get('gate')} {p.get('gate_on_foot_m')} m on foot; {p['kind']}, {p['lat']}, {p['lon']}", flush=True)
 
 
-def plateau_upper(origin, picks, out: Path, reach=WALK_M):
+def plateau_upper(origin, picks, out: Path, reach=NEAR_M):
     """The PLATEAU++ SVF (buildings, bridges, LOD3 roads) of each pick, in place: the upper bound."""
     if not picks:
         return
