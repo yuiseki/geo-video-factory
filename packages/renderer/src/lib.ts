@@ -40,6 +40,13 @@ export const DEMS: Record<string, DemConfig> = {
     tileSize: 256,
     credit: '標高：国土地理院(地理院タイル「標高タイル」)を加工',
   },
+  // 地理院 標高タイル(5 m メッシュ、航空レーザー測量)。z15 まで。測量の無い場所は 0 m になる
+  gsi5a: {
+    tiles: ['gsidem://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png'],
+    maxzoom: 15,
+    tileSize: 256,
+    credit: '標高：国土地理院(地理院タイル「標高タイル(5mメッシュ)」)を加工',
+  },
   // Mapterhorn (Copernicus GLO-30 等)。全球対応、tileSize 512、Terrarium 形式
   mapterhorn: {
     tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'],

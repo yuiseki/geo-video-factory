@@ -489,7 +489,8 @@ export interface ShotSpec {
   projection?: 'mercator' | 'globe' | 'vertical-perspective' | { type: string };
   base?: string;
   dem?: 'gsi' | 'mapterhorn' | string;
-  exaggeration?: number;
+  /** Terrain exaggeration, or [seconds, value] keys to raise and lower the terrain during the video. */
+  exaggeration?: number | [number, number][];
   hillshade?: number | false;
   world?: string | false;
   worldFade?: [number, number];

@@ -2,6 +2,7 @@
 import { creditBoxStyle, creditText } from '../overlay-position.js';
 import * as maplibregl from 'maplibre-gl';
 import { cameraAt, locate, shotCameraKeys } from '../lib.js';
+import { exaggerationAt } from '../terrain.js';
 import type { Shot, ShotSpec } from '../types.js';
 import { buildMapStyle } from './map-style.js';
 import { registerMapProtocols } from './map-protocols.js';
@@ -137,6 +138,7 @@ async function frame(sec: number): Promise<'idle' | 'timeout'> {
     await shotVfx.hold(vfxIn.index, shot.vfxIn!, vfxIn.duration);
   }
   jumpToShot(index, t);
+  if (Array.isArray(spec.exaggeration) && spec.exaggeration.some(([, v]) => v > 0)) map.setTerrain({ source: 'dem', exaggeration: exaggerationAt(spec, sec) });
   buildings?.update(sec);
   drawOverlays(index, shot, t, 'map');
   const result = await settle();

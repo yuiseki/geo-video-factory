@@ -19,6 +19,7 @@ import {
   typeCount,
   chartGeometry,
 } from '../src/lib.js';
+import { exaggerationAt } from '../src/terrain.js';
 import { parseWav, writeWav } from '../src/voice.js';
 import { countValue, counterNumber, odometerColumns } from '../src/counter.js';
 import type { CameraKey } from '../src/types.js';
@@ -46,6 +47,24 @@ test('demSourceSpec builds raster-dem config for gsi and mapterhorn', () => {
   assert.match(mh.credit, /Mapterhorn/);
 
   assert.throws(() => demSourceSpec('unknown-dem'));
+});
+
+test('demSourceSpec gsi5a reads the 5 m laser DEM (dem5a_png) up to zoom 15', () => {
+  const dem = demSourceSpec('gsi5a');
+  assert.equal(dem.source.tiles[0], 'gsidem://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png');
+  assert.equal(dem.source.maxzoom, 15);
+  assert.equal(dem.source.encoding, 'terrarium');
+  assert.match(dem.credit, /国土地理院/);
+});
+
+test('exaggerationAt: a number, [seconds, value] keys, and the default that follows plateau buildings', () => {
+  assert.equal(exaggerationAt({}, 3), 1.3);
+  assert.equal(exaggerationAt({ plateauBuildings: { manifest: 'm.json' } }, 3), 1);
+  assert.equal(exaggerationAt({ exaggeration: 2 }, 3), 2);
+  const keyed = { exaggeration: [[2, 1], [6, 5]] as [number, number][] };
+  assert.equal(exaggerationAt(keyed, 0), 1);
+  assert.equal(exaggerationAt(keyed, 4), 3);
+  assert.equal(exaggerationAt(keyed, 9), 5);
 });
 
 test('ease keeps ends and is monotonic', () => {

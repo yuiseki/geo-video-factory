@@ -1,4 +1,5 @@
 import { demSourceSpec } from '../lib.js';
+import { exaggerationAt } from '../terrain.js';
 import { choroplethColorExpression, choroplethFocusFilters, choroplethHeightExpression } from '../choropleth.js';
 import { heatmapColorExpression, heatmapRadiusExpression, heatmapWeightExpression } from '../heatmap.js';
 import type { Shot, ShotSpec } from '../types.js';
@@ -286,8 +287,9 @@ export function buildMapStyle(spec: ShotSpec) {
     ],
     // 3D buildings carry true heights; exaggerated terrain would bury them.
     // exaggeration: 0 disables terrain mesh completely for flat street-level renders.
-    ...((spec.exaggeration ?? (spec.plateauBuildings ? 1 : 1.3)) > 0
-      ? { terrain: { source: 'dem', exaggeration: spec.exaggeration ?? (spec.plateauBuildings ? 1 : 1.3) } }
+    // Keyed exaggeration starts at its first value; frame() moves it. No key above 0 means no terrain at all.
+    ...((Array.isArray(spec.exaggeration) ? Math.max(...spec.exaggeration.map(([, v]) => v)) : exaggerationAt(spec, 0)) > 0
+      ? { terrain: { source: 'dem', exaggeration: exaggerationAt(spec, 0) } }
       : {}),
     sky: spec.sky ?? {
       'sky-color': '#6f9fd6',
