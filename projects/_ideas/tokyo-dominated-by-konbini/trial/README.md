@@ -48,3 +48,7 @@ uv run --with 'duckdb>=1.5.5' python -I <スクリプト> <OSM の parquet の�
 - p1_chain_rank.py: 山手線の駅ポリゴンから 200 m と 400 m のチェーン別の店数、ファミリーマートの割合、ファミリーマートを除いた順位。引数は出力先。
 - p2_private_lines.py: 私鉄 10 路線の駅 (N02 の駅の線) から 400 m のファミリーマートの割合。トモニーは別に数える。引数は N02 の Station.geojson と出力先。
 - p3_head_office.py: 旧本社 (サンシャイン60) と現本社 (msb Tamachi 田町ステーションタワーS) から 200 m、400 m、800 m のチェーン別の店数。locationsdb のページから取った開店日を店名で突き合わせて表示する。開店日は販売用のデータベースから取ったものなので、GeoJSON には入れない。引数は OSM の parquet の場所、locationsdb の JSON の場所、出力先。
+
+## thumb_data.py、thumbs.mjs
+
+サムネイルの候補 (thumbs.md) を描く。thumb_data.py は、池袋、田町、サンシャイン60、msb Tamachi のまわりの OSM の建物、道路、線路と、AllThePlaces の店、駅ポリゴンの 200 m の範囲、山手線の線路と駅ごとの店の数を、1 つの JSON に書き出す。座標は EPSG:6677 のメートルで、それぞれの中心からの差。thumbs.mjs は、その JSON から SVG の地図と文字を組み、Playwright で 1280x720 の PNG にする。
