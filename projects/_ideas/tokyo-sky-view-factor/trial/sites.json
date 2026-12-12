@@ -37,5 +37,25 @@
    "13-brid-lod2-2025",
    "13-tran-lod3-2025"
   ]
+ },
+ "akihabara_viaducts": {
+  "label": "秋葉原駅の周り (橋梁と道路 LOD3 込み)",
+  "lon": 139.7731,
+  "lat": 35.6985,
+  "half_m": 200,
+  "layers": [
+   "13-brid-lod2-2025",
+   "13-tran-lod3-2025"
+  ]
+ },
+ "shibuya_viaducts": {
+  "label": "渋谷駅の周り (橋梁と道路 LOD3 込み)",
+  "lon": 139.7016,
+  "lat": 35.6585,
+  "half_m": 200,
+  "layers": [
+   "13-brid-lod2-2025",
+   "13-tran-lod3-2025"
+  ]
  }
 }

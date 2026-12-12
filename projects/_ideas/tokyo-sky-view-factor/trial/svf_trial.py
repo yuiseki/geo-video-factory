@@ -41,6 +41,7 @@ BINS = 360
 # Narrower than this from wall to wall, the model has no room for the street OSM draws there: footprints that touch
 # across a real alley (Kyojima, 0.28 m). Such eyes are kept in eyes.csv and left out of the ranking.
 MIN_WIDTH_M = 0.8
+HEADROOM_M = 2.5        # the lowest underside a person walks beneath
 # Streets at ground level only: tunnels, bridges, covered and indoor ways, and ways off layer 0 have no ground
 # height from the model, or a roof that is not in it.
 SKIP = {"tunnel", "bridge", "covered", "indoor"}
@@ -154,8 +155,23 @@ def run(name, site, out: Path):
     shift = np.hypot(*(moved - xy).T)
     ll = ll + np.c_[(moved - xy)[:, 0] / KX(origin[1]), (moved - xy)[:, 1] / KY]
     xy = moved
+    ground0 = ground.copy()
     eyes = np.c_[xy, ground + EYE_M]
-    roof_b, roof_l = sv.covered(tris, eyes), sv.covered(extra, eyes)
+    cover_b, cover_l = sv.cover_heights(tris, eyes), sv.cover_heights(extra, eyes)
+    # Nobody walks under a face lower than HEADROOM_M: such a face is the surface the street lies on, above the DEM
+    # (a road on an embankment or a ramp, Akihabara, 2-3 m). The eye is put on it and its cover read again.
+    low = np.fmin(cover_l, cover_b) - ground < HEADROOM_M
+    for _ in range(3):
+        if not low.any():
+            break
+        ground[low] = np.fmin(cover_l, cover_b)[low]
+        eyes[low, 2] = ground[low] + EYE_M
+        cover_b[low], cover_l[low] = sv.cover_heights(tris, eyes[low]), sv.cover_heights(extra, eyes[low])
+        raised = low.copy()
+        low = (np.fmin(cover_l, cover_b) - ground < HEADROOM_M) & raised
+    lifted = int((ground - ground0 > 0.01).sum())
+    roof_b, roof_l = np.isfinite(cover_b), np.isfinite(cover_l)
+    clear = np.fmin(cover_b, cover_l) - ground          # from the ground up to the underside of the cover
     roof = roof_b | roof_l
     every = np.concatenate([tris, extra]) if len(extra) else tris
     print(f"{name}: {len(eyes)} eyes, {int(roof.sum())} covered", flush=True)
@@ -169,7 +185,8 @@ def run(name, site, out: Path):
         rows.append(dict(lon=round(ll[k, 0], 7), lat=round(ll[k, 1], 7), east=round(xy[k, 0], 2),
                          north=round(xy[k, 1], 2), ground=round(ground[k], 2), svf=round(svf[k], 4),
                          width=None if np.isnan(width[k]) else round(width[k], 2), shift=round(shift[k], 2),
-                         covered=int(roof[k]), under=("building" if roof_b[k] else "layer" if roof_l[k] else ""), highway=tags.get("highway", ""), name=tags.get("name", ""),
+                         covered=int(roof[k]), under=("building" if roof_b[k] else "layer" if roof_l[k] else ""),
+                         clearance=None if np.isnan(clear[k]) else round(clear[k], 2), highway=tags.get("highway", ""), name=tags.get("name", ""),
                          way=data["elements"][way[k]]["id"]))
     with open(out / "eyes.csv", "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -187,6 +204,11 @@ def run(name, site, out: Path):
     summary = dict(site=name, label=site["label"], box=str(box), eyes=int(len(eyes)), covered=int(roof.sum()),
                    under_building=int(roof_b.sum()), under_layer=int((roof_l & ~roof_b).sum()),
                    layers=site.get("layers", []), layer_triangles=int(len(extra)),
+                   clearance_under_layer=None if not (roof_l & ~roof_b).any() else dict(zip(
+                       ["p5", "median", "p95"], [round(float(v), 1) for v in
+                                                np.percentile(clear[roof_l & ~roof_b], [5, 50, 95])])),
+                   lifted_onto_surface=lifted,
+                   under_layer_below_3m=int(((clear < 3) & roof_l & ~roof_b).sum()),
                    recentred=int(np.isfinite(width).sum()), too_narrow=int(narrow.sum()),
                    width=dict(zip(["p5", "median", "p95"], [round(float(v), 1) for v in
                                                            np.nanpercentile(width, [5, 50, 95])])),
