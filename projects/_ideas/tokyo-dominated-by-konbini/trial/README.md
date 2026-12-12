@@ -22,3 +22,10 @@ uv run --with 'duckdb>=1.5.5' python -I <スクリプト> <OSM の parquet の�
 - `chocho.py`: 町丁・字の境界 (estat-boundary-2020 の東京都の parquet) ごとに、店、店と飲食店、事務所の数と、最寄り駅までの距離を数える。`chocho.duckdb` と `feat.csv` に書く。
 - `daypop.py`: 人流オープンデータ (mlit-1km-fromto-2022-01 の `monthly_mdp_mesh1km.parquet`) の 2019 年の平均を町丁に面積で配り、駅の中の店と閉店した銘柄に印を付けて `feat2.csv` に書く。
 - `anomaly2.py`: 負の二項回帰で町丁ごとの店の数を予想し、多すぎる町丁と少なすぎる町丁を並べる。`--with pandas --with statsmodels --with scipy --with numexpr --with bottleneck` で流す。
+
+店の位置の照合 (追記):
+
+- `ov_compare.py`: Overture Maps places (release 2026-10-21.0、`poi-insights` の `poi_extract.py` で `--category convenience_store` を取り出したもの) の、同じ座標の山、ATM の行、25 m 以内の重複を数え、区ごとに店舗検索と比べる。
+- `atp.py`: AllThePlaces の日本のコンビニ 5 スパイダー (`seven_eleven_jp`、`familymart_jp`、`lawson_jp`、`ministop_jp`、`daily_yamazaki_jp`) の GeoJSON を区と町丁に入れ、店舗検索と OSM と比べる。取得元は `https://alltheplaces-data.openaddresses.io/runs/<run_id>/output/<spider>.geojson`、run_id は 2026-12-05-13-32-33。
+- `anomaly4.py`: 店の数を AllThePlaces で数えた `anomaly2.py`。
+- 取得したデータはプロジェクトの `work/` に置き、commit しない。
