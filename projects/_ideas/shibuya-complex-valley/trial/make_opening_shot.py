@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 here = Path(__file__).parent
-DURATION = 30
+DURATION = 32  # 30 s of motion, then the last line finishes over the held view
 lines = json.loads((here / 'shots/thumb-bg-crammed.json').read_text())['shots'][0]['overlays']
 for o in lines:
     o['draw'] = [23 / DURATION, 28 / DURATION]
@@ -103,6 +103,9 @@ shot = {
         'grow': {'level': [[7, 80], [11, 8], [16, 8], [23, 45]], 'width': 4},
     },
     'creditBar': True,
+    # the narrator the owner chose for the Hakone video (2026-11)
+    'voices': {'n': {'speaker': 52, 'name': '雀松朱司', 'speed': 0.95, 'color': '#ffffff'}},
+    'tts': {'url': 'http://127.0.0.1:50021', 'padStart': 0.3, 'pause': 0.25, 'padEnd': 0.4, 'wrap': 24},
     'shots': [{
         'duration': DURATION,
         'keys': [
@@ -110,6 +113,16 @@ shot = {
             {'t': 11 / DURATION, 'center': [139.7018, 35.6586], 'zoom': 16.5, 'pitch': 70, 'bearing': -10},
             {'t': 16 / DURATION, 'center': [139.7020, 35.6585], 'zoom': 16.0, 'pitch': 64, 'bearing': 5},
             {'t': 1, 'center': [139.7020, 35.6585], 'zoom': 16.2, 'pitch': 64, 'bearing': 20},
+        ],
+        'lines': [  # each waits for the motion it talks about (at, seconds into the shot)
+            {'at': 0.3, 'text': 'これは、いつもの渋谷駅の周りです。'},
+            {'at': 3.8, 'text': '渋谷の建物を、透明にしてみます。'},
+            {'at': 7.2, 'text': 'さらに、建物を、沈めてみます。'},
+            {'at': 10.6, 'text': '地面の高さの差を、3倍にすると、', 'speech': '地面の高さの差を、三倍にすると、'},
+            {'at': 13.9, 'text': '渋谷駅は、谷の底にあることが分かります。'},
+            {'at': 17.6, 'text': 'その谷の底に、ビルが詰め込まれています。'},
+            {'at': 23.3, 'text': '鉄道と道路も、すべて谷の底の渋谷駅に集まります。'},
+            {'at': 27.6, 'text': 'だから、渋谷駅は、複雑なのです。'},
         ],
         'overlays': lines + labels,
     }],
