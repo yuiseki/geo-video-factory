@@ -1,4 +1,4 @@
-// Thumbnails S2 and S3 of thumbs.md, from the backgrounds the renderer drew (shots/thumb-bg-*.json, --layer map):
+// Thumbnails S2, S3 and S7 of thumbs.md, from the backgrounds the renderer drew (shots/thumb-bg-*.json, --layer map):
 //
 //   node projects/_ideas/shibuya-complex-valley/trial/thumbs.mjs
 //
@@ -49,6 +49,12 @@ const pages = {
 <div class="headline" style="left:48px;top:36px;font-size:110px"><span class="accent">渋谷</span>は、谷の底</div>
 <div class="tag" style="left:600px;top:272px;border-color:#2f7f9e">谷底 標高 約15m</div>
 <div class="tag" style="left:110px;top:582px;border-color:#e8d48a">台地 標高 約35m</div>
+`,
+  // S7: the message in one picture: the valley, and every railway, main road and deck crammed into its bottom
+  s7: `
+<img class="bg" src="${bg('crammed')}">
+<div class="scrim-top" style="height:340px"></div>
+<div class="headline" style="left:48px;top:30px;font-size:104px"><span class="accent">渋谷</span>は谷。<br>そこに全部、詰めこんだ</div>
 `,
 };
 
