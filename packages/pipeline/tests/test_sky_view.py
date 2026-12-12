@@ -1,0 +1,118 @@
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from geo import sky_view as sv  # noqa: E402
+
+
+def wall(x0, y0, x1, y1, z0, z1):
+    """A vertical wall from (x0, y0) to (x1, y1), from z0 up to z1: two triangles."""
+    a, b, c, d = (x0, y0, z0), (x1, y1, z0), (x1, y1, z1), (x0, y0, z1)
+    return np.array([[a, b, c], [a, c, d]], float)
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    """The twelve triangles of an axis-aligned box."""
+    c = np.array([[x, y, z] for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], float)
+    quads = [(0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5)]
+    return np.array([[c[q[i]] for i in tri] for q in quads for tri in ((0, 1, 2), (0, 2, 3))])
+
+
+def ring(radius, height, sides=720):
+    """A closed round wall around the origin, `sides` flat panels."""
+    t = np.linspace(0, 2 * np.pi, sides + 1)
+    x, y = radius * np.cos(t), radius * np.sin(t)
+    return np.concatenate([wall(x[i], y[i], x[i + 1], y[i + 1], 0, height) for i in range(sides)])
+
+
+LONG = 1e5   # a wall this long stands for an infinite one
+
+
+class FromSkyline(unittest.TestCase):
+    def test_an_empty_horizon_is_all_sky(self):
+        self.assertEqual(sv.svf_from_skyline(np.full(360, np.nan)), 1.0)
+
+    def test_a_flat_horizon_at_elevation_h_leaves_cos_squared_h(self):
+        self.assertAlmostEqual(sv.svf_from_skyline(np.full(360, 30.0)), np.cos(np.radians(30)) ** 2)
+
+    def test_below_the_eye_counts_as_open(self):
+        self.assertEqual(sv.svf_from_skyline(np.full(360, -10.0)), 1.0)
+
+    def test_a_wall_overhead_closes_the_sky(self):
+        self.assertEqual(sv.svf_from_skyline(np.full(360, 90.0)), 0.0)
+
+
+class AgainstClosedForms(unittest.TestCase):
+    """Sky view factor of a horizontal patch, Oke (1988), with beta the elevation of the top seen square on."""
+
+    def test_open_ground(self):
+        svf, _ = sv.sky_view_factors(np.zeros((0, 3, 3)), np.array([[0.0, 0.0, 0.0]]))
+        self.assertEqual(svf[0], 1.0)
+
+    def test_centre_of_a_street_canyon_is_cos_beta(self):
+        h, w = 20.0, 10.0  # walls 20 m high, 10 m apart: beta = atan(20 / 5)
+        tris = np.concatenate([wall(-LONG, -w / 2, LONG, -w / 2, 0, h), wall(-LONG, w / 2, LONG, w / 2, 0, h)])
+        svf, _ = sv.sky_view_factors(tris, np.array([[0.0, 0.0, 0.0]]), bins=1440, radius=2 * LONG)
+        self.assertAlmostEqual(svf[0], np.cos(np.arctan(h / (w / 2))), places=3)
+
+    def test_one_wall_takes_half_of_what_a_canyon_takes(self):
+        h, d = 10.0, 10.0
+        tris = wall(-LONG, d, LONG, d, 0, h)
+        svf, _ = sv.sky_view_factors(tris, np.array([[0.0, 0.0, 0.0]]), bins=1440, radius=2 * LONG)
+        self.assertAlmostEqual(svf[0], (1 + np.cos(np.arctan(h / d))) / 2, places=3)
+
+    def test_centre_of_a_round_court_is_cos_squared_beta(self):
+        svf, _ = sv.sky_view_factors(ring(10.0, 10.0), np.array([[0.0, 0.0, 0.0]]), bins=720)
+        self.assertAlmostEqual(svf[0], np.cos(np.radians(45)) ** 2, places=2)
+
+    def test_the_eye_height_is_taken_from_the_eye(self):
+        raised, _ = sv.sky_view_factors(ring(10.0, 10.0), np.array([[0.0, 0.0, 5.0]]), bins=720)
+        self.assertAlmostEqual(raised[0], np.cos(np.arctan(0.5)) ** 2, places=2)
+
+    def test_buildings_beyond_the_radius_are_left_out(self):
+        tris = box(400, 420, -10, 10, 0, 200)
+        near, _ = sv.sky_view_factors(tris, np.array([[0.0, 0.0, 0.0]]), radius=300)
+        far, _ = sv.sky_view_factors(tris, np.array([[0.0, 0.0, 0.0]]), radius=600)
+        self.assertEqual(near[0], 1.0)
+        self.assertLess(far[0], 1.0)
+
+    def test_many_eyes_at_once_each_get_their_own(self):
+        tris = np.concatenate([wall(-LONG, -5, LONG, -5, 0, 20), wall(-LONG, 5, LONG, 5, 0, 20)])
+        eyes = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 20.0], [0.0, 40.0, 0.0]])
+        svf, sky = sv.sky_view_factors(tris, eyes, bins=360, radius=2 * LONG)
+        self.assertEqual(sky.shape, (3, 360))
+        self.assertLess(svf[0], 0.3)
+        self.assertGreater(svf[1], 0.99)          # at the roof line nothing stands above the eye
+        self.assertGreater(svf[2], 0.5)           # outside the canyon one wall is in front, low
+        self.assertLess(svf[2], 1.0)
+
+
+class Covered(unittest.TestCase):
+    def test_under_a_roof_and_beside_it(self):
+        tris = box(-10, 10, -10, 10, 3, 30)        # a building on pilotis 3 m high
+        eyes = np.array([[0.0, 0.0, 1.5], [20.0, 0.0, 1.5], [0.0, 0.0, 31.0]])
+        self.assertEqual(sv.covered(tris, eyes).tolist(), [True, False, False])
+
+    def test_the_floor_of_a_building_does_not_cover_an_eye_above_it(self):
+        tris = np.array([[(-10, -10, 0), (10, -10, 0), (10, 10, 0)], [(-10, -10, 0), (10, 10, 0), (-10, 10, 0)]], float)
+        self.assertFalse(sv.covered(tris, np.array([[0.0, 0.0, 1.5]]))[0])
+
+
+class GroundHeights(unittest.TestCase):
+    def test_the_low_end_of_the_model_near_each_point(self):
+        tris = np.concatenate([box(0, 10, 0, 10, 37.0, 60.0), box(100, 110, 0, 10, 39.0, 50.0)])
+        z = sv.ground_heights(tris, np.array([[15.0, 5.0], [95.0, 5.0]]), radius=30)
+        self.assertAlmostEqual(z[0], 37.0, places=3)
+        self.assertAlmostEqual(z[1], 39.0, places=3)
+
+    def test_a_point_with_no_model_near_is_nan(self):
+        z = sv.ground_heights(box(0, 10, 0, 10, 0, 10), np.array([[500.0, 500.0]]), radius=30)
+        self.assertTrue(np.isnan(z[0]))
+
+
+if __name__ == "__main__":
+    unittest.main()
