@@ -55,7 +55,10 @@ def overlays() -> None:
     pages = {}
     pages['photo'] = page(
         '<div class="kick" style="left:24px;top:22px;font-size:34px;background:rgba(16,22,34,0.75);color:#fff">日暮里富士見坂 (荒川区西日暮里)</div>'
-        + '<div class="credit" style="left:12px;bottom:6px;top:auto;font-size:13px">写真: Higa4 (Wikimedia Commons、CC0)、2021 年 12 月</div>')
+        )
+    cred = '<div class="credit" style="left:12px;bottom:6px;top:auto;font-size:{fs}px">{text}</div>'
+    pages['credit-cc0'] = page(cred.format(fs=13, text='写真: Higa4 (Wikimedia Commons、CC0)、2021 年 12 月'))
+    pages['credit-mon'] = page(cred.format(fs=15, text='標識の写真: ryota_n「富士見坂」Monumento、2023 年 3 月 (monumen.to/spots/15878) より引用'))
     quote = ('<div class="abs" style="left:36px;top:{top}px;width:600px;padding:16px 22px;border-radius:10px;'
              'background:rgba(16,22,34,0.82);color:#fff;border-left:10px solid {bar}">'
              '<div style="font-size:20px;font-weight:700;opacity:0.85">{who}</div>'
@@ -138,29 +141,31 @@ SIGN_VIEW = (1960, 870, 4032, 2036)
 # the light panel of the sign (top-left, top-right, bottom-right, bottom-left), read on a grid; the right side is nearer
 SIGN_CORNERS = [(3040, 1145), (3720, 1148), (3720, 1775), (3037, 1728)]
 # where the straightened panel ends up on screen: the right, leaving the left for the quote cards
-SIGN_UPRIGHT = [(660, 34), (1244, 34), (1244, 554), (660, 554)]   # above the subtitles
+SIGN_UPRIGHT = [(680, 34), (1228, 34), (1228, 554), (680, 554)]   # above the subtitles
 # after straightening, the camera moves over the upright sign so the words can be read: first the sign's two
 # columns, then the pasted note. Each view is a region of SIGN_RECT fitted into FOCUS_BOX on screen.
 FOCUS_BOX = (660, 24, 1244, 556)
-VIEW_TEXT = (250, 60, 460, 1100)
-VIEW_NOTE = (180, 570, 290, 1070)
-# the outlines, read on a fine grid over the sign straightened to SIGN_RECT (1360x1200, corners = SIGN_CORNERS):
-# the sentence 「現在でも富士山を / 望むことができる坂である」 (two columns) and, in the pasted strip, only the part
-# 「最近まで地上から富士山が見える坂でした」 (the strip's right column, lower half)
-SIGN_RECT = (1360, 1200)
-SIGN_TEXT = [(362, 602, 440, 1082), (276, 86, 350, 834)]
-SIGN_NOTE = [(212, 588, 256, 1054)]
+VIEW_TEXT = (380, 90, 490, 692)
+VIEW_NOTE = (330, 370, 410, 706)
+# once straightened, the sign dissolves into a frontal, sharp photo of the same sign, quoted with its source:
+# ryota_n, Monumento, 2023-03-21 (https://monumen.to/spots/15878; photos.md). The views and the sidelines below are in
+# that photo's pixels (1213x809), read on a grid; MON_PANEL is the light panel's corners (TL, TR, BR, BL).
+MON_PHOTO = 'assets/quote/monumento-15878/original.jpeg'
+MON_PANEL = [(228, 45), (980, 45), (980, 758), (228, 758)]
+# columns (x0, y0, x1, y1), in reading order: 「現在でも富士山を」, 「望むことができる坂である」; the note's
+# 「最近まで地上から富士山が見える坂でした」
+SIGN_TEXT = [(446, 404, 475, 682), (392, 98, 425, 552)]
+SIGN_NOTE = [(358, 382, 381, 696)]
 
 
 def view_corners(view: tuple) -> np.ndarray:
     """Screen positions of the corners of SIGN_RECT when the region `view` of it fills FOCUS_BOX (aspect kept)."""
-    rw, rh = SIGN_RECT
     vx0, vy0, vx1, vy1 = view
     bx0, by0, bx1, by1 = FOCUS_BOX
     s = min((bx1 - bx0) / (vx1 - vx0), (by1 - by0) / (vy1 - vy0))
     ox = (bx0 + bx1) / 2 - s * (vx0 + vx1) / 2
     oy = (by0 + by1) / 2 - s * (vy0 + vy1) / 2
-    return np.float32([[ox + s * x, oy + s * y] for x, y in ((0, 0), (rw, 0), (rw, rh), (0, rh))])
+    return np.float32([[ox + s * x, oy + s * y] for x, y in MON_PANEL])
 
 
 def video() -> None:
@@ -169,8 +174,8 @@ def video() -> None:
     # full resolution (4032x3024): the push ends on the sign, which is legible at this size (photos.md)
     PW, PH = photo.size
     photo_np = np.asarray(photo)
-    rw, rh = SIGN_RECT
-    RECT_TO_PHOTO = cv2.getPerspectiveTransform(np.float32([(0, 0), (rw, 0), (rw, rh), (0, rh)]), np.float32(SIGN_CORNERS))
+    mon = np.asarray(Image.open(P / MON_PHOTO).convert('RGB'))
+    mon_frame = np.ones(mon.shape[:2], np.float32)
     fa, fb = P / 'out/opening-eye-a/frames', P / 'out/opening-eye-b/frames'
     base, wo, wi = (rgb(P / f'out/thumbnail/map-V-{k}.png') for k in ('base', 'without', 'with'))
     eye = json.loads((P / 'out/thumbnail/map-V-with.json').read_text())['eye']['日暮里富士見坂']
@@ -178,7 +183,7 @@ def video() -> None:
     dist = np.hypot(xx - eye[0], yy - eye[1])
     rmax = float(dist.max()) + 40
     L = {line['id']: line for line in T['lines']}
-    ov = {k: rgba(O / f'{k}.png') for k in ['photo', 'quote1', 'quote2', 'eye-a', 'map-without', 'map-with', 'card'] + [f'sub-{i}' for i in L]}
+    ov = {k: rgba(O / f'{k}.png') for k in ['photo', 'credit-cc0', 'credit-mon', 'quote1', 'quote2', 'eye-a', 'map-without', 'map-with', 'card'] + [f'sub-{i}' for i in L]}
     spread, shrink = mp['spread'], mp['with']
     feather = 60.0
     O.mkdir(parents=True, exist_ok=True)
@@ -211,11 +216,14 @@ def video() -> None:
                 if z > 0:
                     dst = dst + (view_corners(view) - dst) * z
             M = cv2.getPerspectiveTransform(np.float32(SIGN_CORNERS), dst)
+            Mm = cv2.getPerspectiveTransform(np.float32(MON_PANEL), dst)   # the quoted photo, same sign, same place
             img = cv2.warpPerspective(photo_np, M, (W, H), flags=cv2.INTER_AREA if k < 0.5 else cv2.INTER_CUBIC,
                                       borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
-            if g > 0:   # sharpen the upscaled letters a little
-                img = img + 0.6 * g * (img - cv2.GaussianBlur(img, (0, 0), 1.4))
-                img = np.clip(img, 0, 255)
+            m = ease(min(max((t - ph['push'] - ph['straighten'] * 0.5) / (ph['straighten'] * 0.7), 0.0), 1.0))
+            if m > 0:
+                mi = cv2.warpPerspective(mon, Mm, (W, H), flags=cv2.INTER_CUBIC).astype(np.float32)
+                inside = cv2.warpPerspective(mon_frame, Mm, (W, H), flags=cv2.INTER_LINEAR)[..., None] * m
+                img = img * (1 - inside) + mi * inside
             if g > 0:   # outside the sign, the street fades back under a dark veil so the straightened sign stands out
                 mask = np.zeros((H, W), np.float32)
                 cv2.fillConvexPoly(mask, dst.astype(np.int32), 1.0)
@@ -237,11 +245,13 @@ def video() -> None:
                         continue
                     x = bx[2] - 4   # just right of the glyphs: the gaps between columns are narrow
                     seg = np.float32([[x, bx[1]], [x, bx[1] + (bx[3] - bx[1]) * u]]).reshape(-1, 1, 2)
-                    q = cv2.perspectiveTransform(cv2.perspectiveTransform(seg, RECT_TO_PHOTO), M).reshape(-1, 2)
+                    q = cv2.perspectiveTransform(seg, Mm).reshape(-1, 2)
                     cv2.line(lay, tuple(int(round(v)) for v in q[0]), tuple(int(round(v)) for v in q[1]), col, 7, cv2.LINE_AA)
                 a = ease(min(d, 1.0) / 0.4) if d < 0.4 else 1.0
                 img = img * (1 - a) + lay * a
             img = over(img, ov['photo'])
+            img = over(img, ov['credit-cc0'], 1 - m)
+            img = over(img, ov['credit-mon'], m)
             img = over(img, ov['quote1'], ease((t - ph['quote1']) / 0.35))
             return over(img, ov['quote2'], ease((t - ph['quote2']) / 0.35))
 
