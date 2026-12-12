@@ -46,7 +46,8 @@ from geo import sky_view as sv  # noqa: E402
 
 NEAR_M = 200.0           # the station polygon (stations_n02.geojson) buffered by this much: "just outside the station"
 STEP_M = 5.0
-GATE_LIMIT_M = 1000.0    # a gate farther than this on foot is not named for a pick
+GATE_NEAR_M = 60.0       # a named JR entrance in OSM this close to the station polygon is one of its gates
+GATE_LIMIT_M = 300.0     # a gate farther than this on foot is not named for a pick: at 新宿 the 西口 gates are not in OSM, and the nearest named one, 557 m away, would mislead
 STAND_HIGHWAYS = {"footway", "path", "pedestrian", "living_street"}
 RAIL_CLEAR_M = 4.0       # eyes this close to a track (not in a tunnel) are left out
 JOIN_M = 5.0             # ways whose vertices come this close are joined (sidewalks drawn beside the road)
@@ -101,6 +102,14 @@ def lines(data, origin, keep):
         if el["type"] == "way" and len(g) > 1 and keep(el.get("tags", {})):
             out.append(LineString(tr.to_enu([q["lon"] for q in g], [q["lat"] for q in g], origin)[:, :2]))
     return out
+
+
+def outdoors(tags):
+    """At street level and open: not underground, on a deck, indoors or roofed (新宿's 西口地下広場 and the deck
+    新宿西口 are pedestrian areas too; an eye there would be put on the ground below or above)."""
+    return (tags.get("layer", "0").strip() == "0" and tags.get("tunnel", "no") == "no" and tags.get("bridge", "no") == "no"
+            and tags.get("indoor", "no") == "no" and tags.get("covered", "no") == "no"
+            and not tags.get("level", "0").lstrip().startswith("-") and tags.get("location") != "underground")
 
 
 def area_eyes(open_areas, disc):
@@ -189,8 +198,8 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
                             and el["tags"].get("footway") != "crossing" and "crossing" not in el["tags"]]}
     xy_w, _, _, _ = tr.eyes_along(streets, bbox, origin)
     xy_w = xy_w[contains_xy(walk, xy_w[:, 0], xy_w[:, 1])] if len(xy_w) else np.zeros((0, 2))
-    open_areas = polygons(ways, origin, lambda t: t.get("place") == "square" or t.get("highway") == "pedestrian"
-                          or t.get("leisure") in ("park", "garden", "plaza"))
+    open_areas = polygons(ways, origin, lambda t: (t.get("place") == "square" or t.get("highway") == "pedestrian"
+                                                   or t.get("leisure") in ("park", "garden", "plaza")) and outdoors(t))
     xy_a = area_eyes(open_areas, walk) if open_areas is not None else np.zeros((0, 2))
     xy = np.r_[xy_w, xy_a]
     kind = np.r_[np.full(len(xy_w), "way"), np.full(len(xy_a), "area")]
@@ -320,13 +329,41 @@ def plateau_upper(origin, picks, out: Path, reach=NEAR_M):
         p["svf_plateau"] = round(float(v), 3)
 
 
+def station_from_polygon(label, out: Path):
+    """A station not in stations.json: centred on its N02 polygon, its gates the named JR entrances in OSM
+    (railway=train_station_entrance with a name) within GATE_NEAR_M of the polygon."""
+    from shapely.geometry import Point, shape
+    f = next(f for f in json.loads((HERE / "stations_n02.geojson").read_text())["features"]
+             if f["properties"]["name"] == label)
+    poly = shape(f["geometry"])
+    c = poly.centroid
+    st = {"label": label, "lon": round(c.x, 7), "lat": round(c.y, 7)}
+    w, s, e, n = poly.buffer(0.002).bounds
+    out.mkdir(parents=True, exist_ok=True)
+    data = overpass(f'[out:json][timeout:60];node["railway"="train_station_entrance"]["name"]({s},{w},{n},{e});out;',
+                    out / "gates_osm.json")
+    origin = (st["lon"], st["lat"])
+    shape_m = station_polygon(label, origin)
+    gates = []
+    for el in data["elements"]:
+        p = tr.to_enu([el["lon"]], [el["lat"]], origin)[0, :2]
+        if shape_m.distance(Point(*p)) <= GATE_NEAR_M:
+            gates.append({"name": el["tags"]["name"], "osm_node": el["id"], "lon": el["lon"], "lat": el["lat"],
+                          "name_from": "OSM"})
+    st["gates"] = gates
+    return st
+
+
 def main(argv):
     pc_dir, index = Path(argv[0]), Path(argv[1])
     stations = {k: v for k, v in json.loads((HERE / "stations.json").read_text()).items() if not k.startswith("_")}
+    by_label = {v["label"]: k for k, v in stations.items()}
     for name in argv[2:] or list(stations):
-        run(name, stations[name], pc_dir, index, HERE / "out" / "open_sky" / name)
+        name = by_label.get(name, name)                  # 上野 is the same as ueno
+        out = HERE / "out" / "open_sky" / name
+        st = stations[name] if name in stations else station_from_polygon(name, out)
+        run(name, st, pc_dir, index, out)
     print("== done ==", flush=True)
-
 
 if __name__ == "__main__":
     main(sys.argv[1:])
