@@ -55,8 +55,11 @@
   "end": 10.047,
   "push": 2.4,
   "straighten": 0.9,
-  "quote1": 3.5,
-  "quote2": 6.32
+  "zoom": 0.8,
+  "zoom_text": 3.4,
+  "quote1": 4.1,
+  "zoom_note": 5.72,
+  "quote2": 6.52
  },
  "eye_a": {
   "start": 9.447,

@@ -40,7 +40,9 @@ timeline = {
     'duration': end,
     'crossfade': X,
     # the sign: the first quote on line 1, the pasted note on line 2
-    'photo': {'end': r(a0 + X), 'push': r(L[0]['start'] + 2.2), 'straighten': 0.9, 'quote1': r(L[0]['start'] + 3.3), 'quote2': r(L[1]['start'] + 0.6)},
+    'photo': {'end': r(a0 + X), 'push': r(L[0]['start'] + 2.2), 'straighten': 0.9, 'zoom': 0.8,
+              'zoom_text': r(L[0]['start'] + 3.2), 'quote1': r(L[0]['start'] + 3.9),
+              'zoom_note': r(L[1]['start']), 'quote2': r(L[1]['start'] + 0.8)},
     # eye-a: Fuji in view (the hiding buildings sunk), they sprout during line 4, turn see-through during line 5
     'eye_a': {
         'start': r(a0 - X),

@@ -139,12 +139,28 @@ SIGN_VIEW = (1960, 870, 4032, 2036)
 SIGN_CORNERS = [(3040, 1145), (3720, 1148), (3720, 1775), (3037, 1728)]
 # where the straightened panel ends up on screen: the right, leaving the left for the quote cards
 SIGN_UPRIGHT = [(660, 34), (1244, 34), (1244, 554), (660, 554)]   # above the subtitles
+# after straightening, the camera moves over the upright sign so the words can be read: first the sign's two
+# columns, then the pasted note. Each view is a region of SIGN_RECT fitted into FOCUS_BOX on screen.
+FOCUS_BOX = (660, 24, 1244, 556)
+VIEW_TEXT = (250, 60, 460, 1100)
+VIEW_NOTE = (180, 570, 290, 1070)
 # the outlines, read on a fine grid over the sign straightened to SIGN_RECT (1360x1200, corners = SIGN_CORNERS):
 # the sentence 「現在でも富士山を / 望むことができる坂である」 (two columns) and, in the pasted strip, only the part
 # 「最近まで地上から富士山が見える坂でした」 (the strip's right column, lower half)
 SIGN_RECT = (1360, 1200)
 SIGN_TEXT = [(362, 602, 440, 1082), (276, 86, 350, 834)]
 SIGN_NOTE = [(212, 588, 256, 1054)]
+
+
+def view_corners(view: tuple) -> np.ndarray:
+    """Screen positions of the corners of SIGN_RECT when the region `view` of it fills FOCUS_BOX (aspect kept)."""
+    rw, rh = SIGN_RECT
+    vx0, vy0, vx1, vy1 = view
+    bx0, by0, bx1, by1 = FOCUS_BOX
+    s = min((bx1 - bx0) / (vx1 - vx0), (by1 - by0) / (vy1 - vy0))
+    ox = (bx0 + bx1) / 2 - s * (vx0 + vx1) / 2
+    oy = (by0 + by1) / 2 - s * (vy0 + vy1) / 2
+    return np.float32([[ox + s * x, oy + s * y] for x, y in ((0, 0), (rw, 0), (rw, rh), (0, rh))])
 
 
 def video() -> None:
@@ -188,12 +204,26 @@ def video() -> None:
             seen = np.float32([[(x - x0) * k, (y - y0) * k] for x, y in SIGN_CORNERS])   # the sign as the crop shows it
             g = ease(min(max((t - ph['push']) / ph['straighten'], 0.0), 1.0))
             dst = seen + (np.float32(SIGN_UPRIGHT) - seen) * g
+            zz = 0.0
+            for key, view in (('zoom_text', VIEW_TEXT), ('zoom_note', VIEW_NOTE)):
+                z = ease(min(max((t - ph[key]) / ph['zoom'], 0.0), 1.0))
+                zz = max(zz, z)
+                if z > 0:
+                    dst = dst + (view_corners(view) - dst) * z
             M = cv2.getPerspectiveTransform(np.float32(SIGN_CORNERS), dst)
-            img = cv2.warpPerspective(photo_np, M, (W, H), flags=cv2.INTER_AREA if k < 0.5 else cv2.INTER_LINEAR,
+            img = cv2.warpPerspective(photo_np, M, (W, H), flags=cv2.INTER_AREA if k < 0.5 else cv2.INTER_CUBIC,
                                       borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+            if g > 0:   # sharpen the upscaled letters a little
+                img = img + 0.6 * g * (img - cv2.GaussianBlur(img, (0, 0), 1.4))
+                img = np.clip(img, 0, 255)
             if g > 0:   # outside the sign, the street fades back under a dark veil so the straightened sign stands out
                 mask = np.zeros((H, W), np.float32)
                 cv2.fillConvexPoly(mask, dst.astype(np.int32), 1.0)
+                if zz > 0:   # zoomed in: only the focus box stays bright, the cards on the left sit on a dark ground
+                    box = np.zeros((H, W), np.float32)
+                    box[FOCUS_BOX[1]:FOCUS_BOX[3], FOCUS_BOX[0]:FOCUS_BOX[2]] = 1.0
+                    box = cv2.GaussianBlur(box, (0, 0), 6)
+                    mask = mask * (1 - zz + zz * box)
                 img = img * (1 - 0.55 * g * (1 - mask[..., None]))
             for key, boxes, col in (('quote1', SIGN_TEXT, (70, 150, 255)), ('quote2', SIGN_NOTE, (255, 60, 150))):
                 a = ease((t - ph[key]) / 0.35)
