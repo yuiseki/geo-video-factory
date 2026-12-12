@@ -200,6 +200,6 @@ base = {k: v for k, v in base.items() if k != 'shots'}
 base['credits'] = base['credits'] + ['計算: 国土地理院の標高 (20 m) と Tobler の歩行関数']
 
 if __name__ == '__main__':
-    name = sys.argv[1] if len(sys.argv) > 1 else 'ch01_03_v0.4'
+    name = sys.argv[1] if len(sys.argv) > 1 else 'ch01_03_v0.5'
     path, wav, total = build(name, cuts, base)
     print(path, wav, round(total, 1))
