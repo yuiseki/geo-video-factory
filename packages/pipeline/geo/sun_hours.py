@@ -135,41 +135,88 @@ def _step_distances(cell: float, max_distance: float, near: float = 100.0, ratio
     return np.array(out)
 
 
+def _obstruction(dsm: np.ndarray, cell: float, east: float, north: float, slope: float, distances) -> np.ndarray:
+    """For every cell, the highest of (surface at distance d toward the sun) - d * slope over the distances:
+    the cell is in shade when this stands above its own surface. -inf where no sample falls inside the raster."""
+    ny, nx = dsm.shape
+    need = np.full(dsm.shape, -np.inf, dsm.dtype)
+    seen = set()
+    for d in distances:
+        dc, dr = int(round(d * east / cell)), int(round(-d * north / cell))
+        if (dc, dr) in seen or (dc == 0 and dr == 0) or abs(dc) >= nx or abs(dr) >= ny:
+            continue
+        seen.add((dc, dr))
+        drop = dsm.dtype.type(np.hypot(dc, dr) * cell * slope)
+        # cells (r, c) whose sample (r + dr, c + dc) is inside the raster
+        tr = slice(max(0, -dr), ny - max(0, dr))
+        tc = slice(max(0, -dc), nx - max(0, dc))
+        sr = slice(max(0, dr), ny - max(0, -dr))
+        sc = slice(max(0, dc), nx - max(0, -dc))
+        np.maximum(need[tr, tc], dsm[sr, sc] - drop, out=need[tr, tc])
+    return need
+
+
 def shadow_mask(dsm: np.ndarray, cell: float, azimuth: float, elevation: float,
                 max_distance: float | None = None) -> np.ndarray:
-    """True where the cell centre does not see the sun at (azimuth, elevation) degrees. Beyond the raster's edge
-    nothing stands, so cells whose ray leaves the raster early may be sunny when they are not: trust only the
-    inner part a ray of max_distance stays in."""
-    dsm = np.asarray(dsm, np.float64)
+    """True where the cell centre does not see the sun at (azimuth, elevation) degrees, by marching from every
+    cell toward the sun. Beyond the raster's edge nothing stands, so cells whose ray leaves the raster early may be
+    sunny when they are not: trust only the inner part a ray of max_distance stays in. Slow; shadow_sweep gives
+    the same answer in one pass and is what sun_hours uses."""
+    dsm = np.asarray(dsm)
+    if not np.issubdtype(dsm.dtype, np.floating):
+        dsm = dsm.astype(np.float64)
     if elevation <= 0:
         return np.ones(dsm.shape, bool)
     slope = np.tan(np.radians(elevation))
     rise = float(np.nanmax(dsm) - np.nanmin(dsm))
     reach = rise / slope if max_distance is None else min(max_distance, rise / slope)
     east, north = np.sin(np.radians(azimuth)), np.cos(np.radians(azimuth))
-    ny, nx = dsm.shape
-    shade = np.zeros(dsm.shape, bool)
-    seen = set()
-    for d in _step_distances(cell, reach):
-        dc, dr = int(round(d * east / cell)), int(round(-d * north / cell))
-        if (dc, dr) in seen or (dc == 0 and dr == 0) or abs(dc) >= nx or abs(dr) >= ny:
-            continue
-        seen.add((dc, dr))
-        need = np.hypot(dc, dr) * cell * slope
-        # cells (r, c) whose sample (r + dr, c + dc) is inside the raster
-        tr = slice(max(0, -dr), ny - max(0, dr))
-        tc = slice(max(0, -dc), nx - max(0, dc))
-        sr = slice(max(0, dr), ny - max(0, -dr))
-        sc = slice(max(0, dc), nx - max(0, -dc))
-        shade[tr, tc] |= dsm[sr, sc] > dsm[tr, tc] + need + 1e-6
+    need = _obstruction(dsm, cell, east, north, slope, _step_distances(cell, reach))
+    return need > dsm + dsm.dtype.type(1e-3)
+
+
+def shadow_sweep(dsm: np.ndarray, cell: float, azimuth: float, elevation: float) -> np.ndarray:
+    """The same shadows as shadow_mask, in one pass. The raster is cut into digital lines running toward the sun
+    (one cell per step along the axis nearer the sun's direction); along each line a cell is in shade when some
+    cell farther toward the sun stands above the line to the sun, which a running maximum of
+    h - distance * tan(elevation) finds for the whole line at once. Distance is unlimited within the raster."""
+    h = np.asarray(dsm, np.float64)
+    if elevation <= 0:
+        return np.ones(h.shape, bool)
+    slope = np.tan(np.radians(elevation))
+    east, north = np.sin(np.radians(azimuth)), np.cos(np.radians(azimuth))
+    along, across = east, -north            # toward the sun, in columns and rows per step
+    transpose = abs(across) > abs(along)
+    if transpose:
+        h, along, across = h.T, across, along
+    flip = along < 0
+    if flip:
+        h, along = h[:, ::-1], -along
+    t = across / along                      # rows per column, |t| <= 1
+    ny, nx = h.shape
+    cols = np.arange(nx)
+    off = np.rint(cols * t).astype(np.int64)
+    lines = ny + off.max() - off.min()
+    rows = np.arange(lines)[:, None] - off.max() + off[None, :]
+    valid = (rows >= 0) & (rows < ny)
+    sheared = np.where(valid, h[np.clip(rows, 0, ny - 1), cols[None, :]], -np.inf)
+    g = sheared - cols * (cell * np.hypot(1.0, t) * slope)
+    ahead = np.full(g.shape, -np.inf)
+    ahead[:, :-1] = np.maximum.accumulate(g[:, :0:-1], axis=1)[:, ::-1]
+    shade_lines = ahead > g + 1e-3
+    shade = np.zeros(h.shape, bool)
+    shade[rows[valid], np.broadcast_to(cols, rows.shape)[valid]] = shade_lines[valid]
+    if flip:
+        shade = shade[:, ::-1]
+    if transpose:
+        shade = shade.T
     return shade
 
 
-def sun_hours(dsm: np.ndarray, cell: float, azimuths, elevations, step_hours: float,
-              max_distance: float | None = None) -> np.ndarray:
+def sun_hours(dsm: np.ndarray, cell: float, azimuths, elevations, step_hours: float) -> np.ndarray:
     """Hours of direct sun per cell: step_hours for every sun position the cell sees."""
     hours = np.zeros(np.shape(dsm))
     for az, el in zip(np.atleast_1d(azimuths), np.atleast_1d(elevations)):
         if el > 0:
-            hours += ~shadow_mask(dsm, cell, float(az), float(el), max_distance) * step_hours
+            hours += ~shadow_sweep(dsm, cell, float(az), float(el)) * step_hours
     return hours

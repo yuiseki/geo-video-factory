@@ -119,6 +119,18 @@ class ShadowTest(unittest.TestCase):
         shade = sh.shadow_mask(dsm, self.grid.cell, 200.0, 25.0)
         self.assertFalse(np.any(shade[40:60, 40:60]))
 
+    def test_float32_surfaces_give_the_same_shadow(self):
+        dsm = np.zeros((100, 100))
+        dsm[(self.y > 50) & (self.y < 51)] = 10.0
+        a = sh.shadow_mask(dsm, 1.0, 170.0, 35.0)
+        b = sh.shadow_mask(dsm.astype(np.float32) + 40.0, 1.0, 170.0, 35.0)
+        self.assertTrue(np.array_equal(a, b))
+
+    def test_integer_surfaces_are_accepted(self):
+        dsm = np.zeros((20, 20), int)
+        dsm[10, :] = 5
+        self.assertTrue(sh.shadow_mask(dsm, 1.0, 180.0, 45.0)[8, 3])
+
     def test_sun_below_the_horizon_is_shade_everywhere(self):
         shade = sh.shadow_mask(np.zeros((10, 10)), 1.0, 180.0, -2.0)
         self.assertTrue(np.all(shade))
@@ -131,6 +143,36 @@ class ShadowTest(unittest.TestCase):
         # tan(7 deg) * 800 m = 98 m: the point 800 m west of the slab is still in its shadow
         self.assertTrue(shade[5, 50])
         self.assertFalse(shade[5, 0])     # 900 m west needs 110 m
+
+    def test_sweep_agrees_with_the_march_on_a_block_of_towers(self):
+        rng = np.random.default_rng(3)
+        dsm = np.zeros((300, 260))
+        for _ in range(40):
+            r, c = rng.integers(0, 250, 2)
+            dsm[r:r + 10, c:c + 10] = rng.uniform(10, 120)
+        for az, el in [(118.0, 3.0), (135.0, 15.0), (160.0, 25.0), (180.0, 30.0), (225.0, 12.0), (250.0, 5.0),
+                       (20.0, 40.0), (300.0, 20.0)]:
+            march = sh.shadow_mask(dsm, 2.0, az, el)
+            sweep = sh.shadow_sweep(dsm, 2.0, az, el)
+            # both are within 1-2% of exact ray-box shadows (cells on the shadow edges)
+            self.assertGreater((march == sweep).mean(), 0.98, (az, el))
+
+    def test_sweep_wall_and_tower(self):
+        dsm = np.zeros((100, 100))
+        dsm[(self.y > 50) & (self.y < 51)] = 10.0
+        rows = sh.shadow_sweep(dsm, 1.0, 180.0, 45.0)[:, 50]
+        ys = self.y[:, 0]
+        self.assertTrue(np.all(rows[(ys > 51) & (ys < 60)]))
+        self.assertFalse(np.any(rows[ys > 62]))
+        self.assertFalse(np.any(rows[ys < 50]))
+        self.assertTrue(np.all(sh.shadow_sweep(dsm, 1.0, 0.0, -1.0)))
+
+    def test_sweep_finds_a_tower_far_away(self):
+        dsm = np.zeros((10, 500))
+        dsm[:, 450:455] = 100.0
+        shade = sh.shadow_sweep(dsm, 2.0, 90.0, 7.0)
+        self.assertTrue(shade[5, 50])
+        self.assertFalse(shade[5, 0])
 
 
 class SunHoursTest(unittest.TestCase):
