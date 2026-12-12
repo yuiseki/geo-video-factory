@@ -94,7 +94,8 @@ async function init(s: ShotSpec): Promise<'idle' | 'timeout'> {
   configureOverlayRenderer({ map, spec, overlayEl, tintEl });
   await Promise.all([new Promise<void>((resolve) => map.once('load', resolve)), preloadChoroplethLabels(spec)]);
   if (spec.plateauBuildings) {
-    buildings = await addPlateauBuildings(map as unknown as maplibregl.Map, spec.plateauBuildings);
+    // buildings stand on the raised ground of a constant exaggeration; keyed exaggeration leaves them at 1
+    buildings = await addPlateauBuildings(map as unknown as maplibregl.Map, spec.plateauBuildings, typeof spec.exaggeration === 'number' ? spec.exaggeration : 1);
   }
   // the decoration layer has no map to transition
   if (spec.layer !== 'overlay' && spec.shots.some((shot) => shot.vfxIn)) {

@@ -480,6 +480,8 @@ export interface PlateauBuildingsConfig {
   night?: [number, number][];
   /** Building opacity (0..1) or [seconds, 0..1] keyframes. Defaults to 1 (opaque). */
   opacity?: number | [number, number][];
+  /** Faint edge lines on the buildings: colour (default white), opacity (default 0.35), crease angle in degrees (default 30). */
+  outline?: { color?: string; opacity?: number; angle?: number };
 }
 
 /** Elevation tint drawn on the ground from the DEM (MapLibre color-relief), under the hillshade. */

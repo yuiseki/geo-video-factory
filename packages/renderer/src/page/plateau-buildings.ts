@@ -1,3 +1,4 @@
+import { addBuildingOutlines, liftBuildingsToTerrain } from './terrain-lift.js';
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { isBakedGltf, prepareBakedScene } from './baked-tiles.js';
@@ -154,7 +155,7 @@ interface BuildingGroup {
 }
 
 /** One manifest: its own origin, lights and wave uniforms, so several cities can share a render. */
-async function loadGroup(config: PlateauBuildingsConfig): Promise<BuildingGroup> {
+async function loadGroup(config: PlateauBuildingsConfig, exaggeration: number): Promise<BuildingGroup> {
   const { manifest, url } = await readManifest(config.manifest);
   if (!manifest.center) throw new Error('PLATEAU manifest must define a WGS84 center');
   const center = manifest.center;
@@ -249,6 +250,8 @@ async function loadGroup(config: PlateauBuildingsConfig): Promise<BuildingGroup>
       } else {
         tuneMaterials(gltf.scene);
       }
+      liftBuildingsToTerrain(gltf.scene, exaggeration);
+      if (config.outline) addBuildingOutlines(gltf.scene, config.outline);
       scene.add(gltf.scene);
       loadedTiles++;
     }
@@ -264,9 +267,10 @@ async function loadGroup(config: PlateauBuildingsConfig): Promise<BuildingGroup>
 export async function addPlateauBuildings(
   map: MapLibre,
   configs: PlateauBuildingsConfig | PlateauBuildingsConfig[],
+  exaggeration = 1,
 ): Promise<PlateauBuildingsLayer> {
   const list = Array.isArray(configs) ? configs : [configs];
-  const groups = await Promise.all(list.map((config) => loadGroup(config)));
+  const groups = await Promise.all(list.map((config) => loadGroup(config, exaggeration)));
   let renderer: THREE.WebGLRenderer | undefined;
   const camera = new THREE.Camera();
   const layer: CustomLayerInterface = {

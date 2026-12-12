@@ -1,4 +1,4 @@
-// Thumbnails S2, S3 and S7 of thumbs.md, from the backgrounds the renderer drew (shots/thumb-bg-*.json, --layer map):
+// Thumbnails S2, S3, S7, S8 and S8L of thumbs.md, from the backgrounds the renderer drew (shots/thumb-bg-*.json, --layer map):
 //
 //   node projects/_ideas/shibuya-complex-valley/trial/thumbs.mjs
 //
@@ -55,6 +55,17 @@ const pages = {
 <img class="bg" src="${bg('crammed')}">
 <div class="scrim-top" style="height:340px"></div>
 <div class="headline" style="left:48px;top:30px;font-size:104px"><span class="accent">渋谷</span>は谷。<br>そこに全部、詰めこんだ</div>
+`,
+  // S8: the valley raised 1.5 times, PLATEAU++ buildings faint and standing on it; S8L adds every railway and road
+  s8: `
+<img class="bg" src="${bg('dense')}">
+<div class="scrim-top" style="height:260px"></div>
+<div class="headline" style="left:48px;top:26px;font-size:112px">複雑すぎる谷、<span class="accent">渋谷</span></div>
+`,
+  s8l: `
+<img class="bg" src="${bg('dense-lines')}">
+<div class="scrim-top" style="height:260px"></div>
+<div class="headline" style="left:48px;top:26px;font-size:112px">複雑すぎる谷、<span class="accent">渋谷</span></div>
 `,
 };
 
