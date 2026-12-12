@@ -102,6 +102,35 @@ class Covered(unittest.TestCase):
         self.assertFalse(sv.covered(tris, np.array([[0.0, 0.0, 1.5]]))[0])
 
 
+class Recentre(unittest.TestCase):
+    def setUp(self):
+        canyon = np.concatenate([wall(-50, -5, 50, -5, 0, 10), wall(-50, 5, 50, 5, 0, 10)])
+        self.edges = sv.model_edges(canyon)
+
+    def test_an_eye_against_one_wall_moves_to_the_middle_of_the_street(self):
+        xy, width = sv.recentre(self.edges, np.array([[0.0, 4.9]]), np.array([[1.0, 0.0]]), np.array([0.0]))
+        np.testing.assert_allclose(xy[0], [0.0, 0.0], atol=1e-9)
+        self.assertAlmostEqual(width[0], 10.0)
+
+    def test_the_direction_of_the_street_may_be_either_way(self):
+        xy, width = sv.recentre(self.edges, np.array([[3.0, -4.0]]), np.array([[-1.0, 0.0]]), np.array([0.0]))
+        np.testing.assert_allclose(xy[0], [3.0, 0.0], atol=1e-9)
+        self.assertAlmostEqual(width[0], 10.0)
+
+    def test_with_a_wall_on_one_side_only_the_eye_stays(self):
+        one = sv.model_edges(wall(-50, 5, 50, 5, 0, 10))
+        xy, width = sv.recentre(one, np.array([[0.0, 4.0]]), np.array([[1.0, 0.0]]), np.array([0.0]))
+        np.testing.assert_allclose(xy[0], [0.0, 4.0])
+        self.assertTrue(np.isnan(width[0]))
+
+    def test_low_edges_are_not_walls(self):
+        curb = np.concatenate([wall(-50, -5, 50, -5, 0, 10), wall(-50, 2, 50, 2, 0, 1.0), wall(-50, 5, 50, 5, 0, 10)])
+        xy, width = sv.recentre(sv.model_edges(curb), np.array([[0.0, 1.0]]), np.array([[1.0, 0.0]]),
+                                np.array([0.0]), min_height=2.0)
+        np.testing.assert_allclose(xy[0], [0.0, 0.0], atol=1e-9)
+        self.assertAlmostEqual(width[0], 10.0)
+
+
 class GroundHeights(unittest.TestCase):
     def test_the_low_end_of_the_model_near_each_point(self):
         tris = np.concatenate([box(0, 10, 0, 10, 37.0, 60.0), box(100, 110, 0, 10, 39.0, 50.0)])

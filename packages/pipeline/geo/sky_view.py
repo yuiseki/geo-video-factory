@@ -77,6 +77,51 @@ def sky_view_factors(tris, eyes, bins: int = 360, radius: float = 300.0, edges=N
     return svf, sky
 
 
+def recentre(edges, xy, direction, ground, reach: float = 20.0, min_height: float = 2.0):
+    """Each point (n, 2) moved across its street to halfway between the walls on its two sides, and the distance
+    between those walls (n,): the street's width from wall to wall.
+
+    A street line from OSM and the walls of the model do not lie exactly where each other expects: an eye placed on
+    the line can stand against a wall, where the SVF is at most about one half whatever the street. The walls are
+    looked for along the line square to `direction` (n, 2, the way the street runs), within `reach` metres on each
+    side; a wall is an edge of the model higher than `min_height` above the point's `ground` (n,), seen from above
+    (a vertical edge is a point there and is no wall). A point with no wall on one side stays where it is, width nan."""
+    a, b = edges
+    xy = np.atleast_2d(np.asarray(xy, float))
+    d = np.atleast_2d(np.asarray(direction, float))
+    ground = np.broadcast_to(np.asarray(ground, float), (len(xy),))
+    out, width = xy.copy(), np.full(len(xy), np.nan)
+    seg = b[:, :2] - a[:, :2]
+    long = np.hypot(seg[:, 0], seg[:, 1]) > 1e-6
+    top = np.maximum(a[:, 2], b[:, 2])
+    if not long.any():
+        return out, width
+    from scipy.spatial import cKDTree
+    keep = np.nonzero(long)[0]
+    half = float(np.max(np.hypot(*seg[keep].T)) / 2)
+    tree = cKDTree((a[keep, :2] + b[keep, :2]) / 2)
+    for i, p in enumerate(xy):
+        n = np.array([-d[i, 1], d[i, 0]]) / max(np.hypot(*d[i]), 1e-12)   # square to the street
+        c = keep[np.asarray(tree.query_ball_point(p, reach + half), dtype=np.int64)]
+        c = c[top[c] > ground[i] + min_height]
+        if len(c) == 0:
+            continue
+        s = seg[c]
+        w = a[c, :2] - p
+        den = n[0] * s[:, 1] - n[1] * s[:, 0]           # p + t n = a + u s
+        ok = np.abs(den) > 1e-9
+        den = np.where(ok, den, 1.0)
+        t = (w[:, 0] * s[:, 1] - w[:, 1] * s[:, 0]) / den
+        u = (w[:, 0] * n[1] - w[:, 1] * n[0]) / den
+        hit = ok & (u >= 0) & (u <= 1) & (np.abs(t) <= reach)
+        left, right = t[hit & (t > 0)], t[hit & (t < 0)]
+        if len(left) and len(right):
+            lo, hi = right.max(), left.min()
+            out[i] = p + (lo + hi) / 2 * n
+            width[i] = hi - lo
+    return out, width
+
+
 def covered(tris, eyes, clearance: float = 0.3):
     """Whether something of the model stands straight above each eye (n, 3): under a roof, a deck or a passage.
 
