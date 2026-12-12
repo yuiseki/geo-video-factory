@@ -1,4 +1,4 @@
-// Thumbnails S2 (and S2 at 2x and 3x), S3, S7, S8 and S8L of thumbs.md, from the backgrounds the renderer drew (shots/thumb-bg-*.json, --layer map):
+// Thumbnails S2 (and S2 at 2x and 3x), S3, S7, S8, S8L and S9 of thumbs.md, from the backgrounds the renderer drew (shots/thumb-bg-*.json, --layer map):
 //
 //   node projects/_ideas/shibuya-complex-valley/trial/thumbs.mjs
 //
@@ -81,6 +81,12 @@ const pages = {
 <div class="half" style="left:640px"><img class="bg" src="${bg('valley-x3')}" style="left:-320px"></div>
 <div style="position:absolute;left:636px;top:0;width:8px;height:720px;background:#fff"></div>
 <div class="scrim-top" style="height:240px"></div>
+<div class="headline" style="left:48px;top:26px;font-size:112px">複雑すぎる谷、<span class="accent">渋谷</span></div>
+`,
+  // S9: S8 with each building as dense as it stands deep (opacityByFoot): the valley floor full, the uplands faint
+  s9: `
+<img class="bg" src="${bg('depth')}">
+<div class="scrim-top" style="height:260px"></div>
 <div class="headline" style="left:48px;top:26px;font-size:112px">複雑すぎる谷、<span class="accent">渋谷</span></div>
 `,
 };

@@ -482,6 +482,8 @@ export interface PlateauBuildingsConfig {
   opacity?: number | [number, number][];
   /** Faint edge lines on the buildings: colour (default white), opacity (default 0.35), crease angle in degrees (default 30). */
   outline?: { color?: string; opacity?: number; angle?: number };
+  /** [foot metres above sea level, 0..1] keys: buildings standing lower stay denser (multiplies opacity). */
+  opacityByFoot?: [number, number][];
 }
 
 /** Elevation tint drawn on the ground from the DEM (MapLibre color-relief), under the hillshade. */

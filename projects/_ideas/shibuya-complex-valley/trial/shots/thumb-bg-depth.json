@@ -1,0 +1,84 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "base": "seamlessphoto",
+ "world": false,
+ "dem": "gsi5a",
+ "exaggeration": 1.5,
+ "hillshade": 0.6,
+ "creditBar": false,
+ "credits": [],
+ "shots": [
+  {
+   "duration": 1,
+   "from": {
+    "center": [
+     139.702,
+     35.6585
+    ],
+    "zoom": 16.35,
+    "pitch": 64,
+    "bearing": 15
+   },
+   "to": {
+    "center": [
+     139.702,
+     35.6585
+    ],
+    "zoom": 16.35,
+    "pitch": 64,
+    "bearing": 15
+   },
+   "overlays": []
+  }
+ ],
+ "colorRelief": {
+  "stops": [
+   [
+    12,
+    "#1b3a6b"
+   ],
+   [
+    20,
+    "#2f7f9e"
+   ],
+   [
+    28,
+    "#9fc7a0"
+   ],
+   [
+    36,
+    "#e8d48a"
+   ],
+   [
+    44,
+    "#c9773c"
+   ]
+  ],
+  "opacity": 1
+ },
+ "plateauBuildings": {
+  "manifest": "out/plateau/manifest.json",
+  "heightOffset": -39,
+  "opacity": 0.85,
+  "outline": {
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  "opacityByFoot": [
+   [
+    17,
+    1
+   ],
+   [
+    22,
+    0.4
+   ],
+   [
+    29,
+    0.03
+   ]
+  ]
+ }
+}

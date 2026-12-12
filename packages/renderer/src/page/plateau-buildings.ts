@@ -1,4 +1,4 @@
-import { addBuildingOutlines, liftBuildingsToTerrain } from './terrain-lift.js';
+import { addBuildingOutlines, applyFootOpacity, liftBuildingsToTerrain } from './terrain-lift.js';
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { isBakedGltf, prepareBakedScene } from './baked-tiles.js';
@@ -252,6 +252,7 @@ async function loadGroup(config: PlateauBuildingsConfig, exaggeration: number): 
       }
       liftBuildingsToTerrain(gltf.scene, exaggeration);
       if (config.outline) addBuildingOutlines(gltf.scene, config.outline);
+      if (config.opacityByFoot) applyFootOpacity(gltf.scene, config.opacityByFoot);
       scene.add(gltf.scene);
       loadedTiles++;
     }
@@ -288,7 +289,8 @@ export async function addPlateauBuildings(
       renderer.resetState();
       for (const group of groups) {
         camera.projectionMatrix.fromArray(projection).multiply(group.localToMercator);
-        if (group.currentOpacity < 0.999) {
+        // faded-by-foot buildings skip the front-surface pass: a faint building in front must not hide a dense one behind
+        if (group.currentOpacity < 0.999 && !group.config.opacityByFoot) {
           setBuildingDepthPass(group.scene, true);
           renderer.render(group.scene, camera);
           setBuildingDepthPass(group.scene, false);

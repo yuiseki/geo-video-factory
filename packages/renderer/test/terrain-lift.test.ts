@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import * as THREE from 'three';
-import { addBuildingOutlines, liftBuildingsToTerrain } from '../src/page/terrain-lift.js';
+import { addBuildingOutlines, applyFootOpacity, liftBuildingsToTerrain } from '../src/page/terrain-lift.js';
 
 /** Two buildings in one mesh, told apart by _BATCHID: (base, top) = (10, 40) and (20, 30), z up. */
 function twoBuildings(): THREE.Mesh {
@@ -72,5 +72,33 @@ describe('addBuildingOutlines', () => {
     assert.equal(material.opacity, 0.3);
     assert.equal(material.depthWrite, false);
     assert.equal(shadow.children.length, 0);
+  });
+});
+
+describe('applyFootOpacity', () => {
+  it('fades each building by the height of its foot, before any lift, and fades its outline with it', () => {
+    const mesh = twoBuildings();                       // feet at 10 and 20 m
+    const root = new THREE.Group(); root.add(mesh);
+    liftBuildingsToTerrain(root, 2);
+    addBuildingOutlines(root, { opacity: 0.5 });
+    applyFootOpacity(root, [[10, 1], [30, 0]]);
+    assert.deepEqual(Array.from(mesh.geometry.getAttribute('footAlpha').array), [1, 1, 1, 0.5, 0.5, 0.5]);
+    const material = mesh.material as THREE.MeshBasicMaterial;
+    assert.equal(material.transparent, true);
+    assert.equal(material.depthWrite, false);
+    const line = mesh.children[0] as THREE.LineSegments;
+    const alpha = Array.from(line.geometry.getAttribute('footAlpha').array as Float32Array);
+    assert.ok(alpha.length > 0 && alpha.every((a) => a === 1 || a === 0.5));
+  });
+
+  it('multiplies the fragment alpha in the shader', () => {
+    const mesh = twoBuildings();
+    const root = new THREE.Group(); root.add(mesh);
+    liftBuildingsToTerrain(root, 1);
+    applyFootOpacity(root, [[10, 1], [30, 0]]);
+    const shader = { vertexShader: 'void main() {\n#include <begin_vertex>\n}', fragmentShader: 'void main() {\n#include <dithering_fragment>\n}', uniforms: {} };
+    (mesh.material as THREE.Material).onBeforeCompile(shader as never, undefined as never);
+    assert.match(shader.vertexShader, /attribute float footAlpha;[\s\S]*vFootAlpha = footAlpha;/);
+    assert.match(shader.fragmentShader, /gl_FragColor\.a \*= vFootAlpha;/);
   });
 });
