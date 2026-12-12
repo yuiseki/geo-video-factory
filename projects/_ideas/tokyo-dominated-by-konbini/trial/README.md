@@ -16,3 +16,9 @@ uv run --with 'duckdb>=1.5.5' python -I <スクリプト> <OSM の parquet の�
 - OSM: 東京 23 区の凍結データ (planet-260831 から切り出し、osm2pgsql の列構成の parquet)
 - 人口: e-Stat の国勢調査 2020 の 250 m メッシュ (CC BY 4.0 互換)
 - 到達圏: 自前の Valhalla の `/isochrone`、`costing=pedestrian`、`contours=[{"time":5}]`
+
+町丁・字ごとの異常 (追記):
+
+- `chocho.py`: 町丁・字の境界 (estat-boundary-2020 の東京都の parquet) ごとに、店、店と飲食店、事務所の数と、最寄り駅までの距離を数える。`chocho.duckdb` と `feat.csv` に書く。
+- `daypop.py`: 人流オープンデータ (mlit-1km-fromto-2022-01 の `monthly_mdp_mesh1km.parquet`) の 2019 年の平均を町丁に面積で配り、駅の中の店と閉店した銘柄に印を付けて `feat2.csv` に書く。
+- `anomaly2.py`: 負の二項回帰で町丁ごとの店の数を予想し、多すぎる町丁と少なすぎる町丁を並べる。`--with pandas --with statsmodels --with scipy --with numexpr --with bottleneck` で流す。
