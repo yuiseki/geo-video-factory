@@ -77,7 +77,8 @@ def save(fig, name):
 
 
 def p1_ring(rows):
-    """The Yamanote loop drawn from the stations' places, each station coloured by its hours; number 1 hidden."""
+    """The Yamanote loop drawn from the stations' places, each station coloured by its hours; the top 3 hidden, so the
+    neighbours' names do not give number 1 away."""
     fig = canvas()
     ax = fig.add_axes([0.0, 0.0, 0.56, 1.0])
     ax.set_facecolor(BG)
@@ -85,8 +86,8 @@ def p1_ring(rows):
     x, y = lon * np.cos(np.radians(35.7)), lat
     ax.plot(np.r_[x, x[0]], np.r_[y, y[0]], color="#9acd32", lw=14, alpha=0.55, solid_capstyle="round", zorder=1)
     for r, xi, yi in zip(rows, x, y):
-        top = r["rank"] == 1
-        ax.scatter(xi, yi, s=1500 if top else 420, color="#ffd84a" if top else hcol(r["hours"]),
+        top = r["rank"] <= 3
+        ax.scatter(xi, yi, s=1300 if top else 420, color="#ffd84a" if top else hcol(r["hours"]),
                    edgecolor="white", lw=3, zorder=3)
         if top:
             ax.text(xi, yi, "?", ha="center", va="center", fontsize=34, weight="black", color="#0e1630", zorder=4)
@@ -178,12 +179,24 @@ def p4_map(rows):
     pk = json.loads((r["dir"] / "picks.json").read_text())[0]
     fig = canvas()
     ax = fig.add_axes([0.40, 0.0, 0.60, 1.0]); ax.set_facecolor("#111827")
-    ax.scatter(e[:, 0], e[:, 1], c=[hcol(h) for h in e[:, 2]], s=70, lw=0)
     sys.path.insert(0, str(HERE))
-    from open_sky import station_polygon
+    from open_sky import station_polygon, tr
     st = json.loads((HERE / "stations.json").read_text())
     origin = next(((v["lon"], v["lat"]) for v in st.values() if isinstance(v, dict) and v.get("label") == r["name"]),
                   (round(r["lon"], 7), round(r["lat"], 7)))
+    osm = max(r["dir"].glob("osm_*.json"), key=lambda f: f.stat().st_size)
+    for w in json.loads(osm.read_text())["elements"]:
+        g = w.get("geometry")
+        if w["type"] != "way" or not g:
+            continue
+        p = tr.to_enu([q["lon"] for q in g], [q["lat"] for q in g], origin)[:, :2]
+        t = w.get("tags", {})
+        if "building" in t:
+            ax.fill(p[:, 0], p[:, 1], color="#2a3245", lw=0, zorder=0)
+        elif "highway" in t:
+            ax.plot(p[:, 0], p[:, 1], color="#3d4660", lw=2.5 if t["highway"] in ("footway", "path", "pedestrian") else 5,
+                    solid_capstyle="round", zorder=0)
+    ax.scatter(e[:, 0], e[:, 1], c=[hcol(h) for h in e[:, 2]], s=70, lw=0, zorder=2)
     if True:
         poly = station_polygon(r["name"], origin)
         xs, ys = (poly.exterior.xy if poly.geom_type == "Polygon" else poly.xy)
@@ -191,6 +204,7 @@ def p4_map(rows):
         ax.text(poly.centroid.x, poly.centroid.y, "駅", fontsize=40, weight="black", color="white", ha="center", va="center")
     ax.scatter(pk["east"], pk["north"], s=2200, marker="v", color="#ff3b3b", edgecolor="white", lw=4, zorder=5)
     ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(e[:, 0].min() - 20, e[:, 0].max() + 20); ax.set_ylim(e[:, 1].min() - 20, e[:, 1].max() + 20)
     big(fig, 0.03, 0.70, "駅を出て", 70)
     big(fig, 0.03, 0.50, f"{max(1, int(np.ceil((pk.get('gate_on_foot_m') or pk['from_station_m']) / 80)))}分の", 84, "#ffd84a")
     big(fig, 0.03, 0.30, "日だまり", 96, "#ffd84a")
