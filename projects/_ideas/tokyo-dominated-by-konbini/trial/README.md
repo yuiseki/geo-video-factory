@@ -29,3 +29,7 @@ uv run --with 'duckdb>=1.5.5' python -I <スクリプト> <OSM の parquet の�
 - `atp.py`: AllThePlaces の日本のコンビニ 5 スパイダー (`seven_eleven_jp`、`familymart_jp`、`lawson_jp`、`ministop_jp`、`daily_yamazaki_jp`) の GeoJSON を区と町丁に入れ、店舗検索と OSM と比べる。取得元は `https://alltheplaces-data.openaddresses.io/runs/<run_id>/output/<spider>.geojson`、run_id は 2026-12-05-13-32-33。
 - `anomaly4.py`: 店の数を AllThePlaces で数えた `anomaly2.py`。
 - 取得したデータはプロジェクトの `work/` に置き、commit しない。
+
+## yamanote200.py
+
+山手線 30 駅の周りのコンビニを数える。駅の位置は、同じ名前の駅の点のうち OSM の「山手線」の線路に一番近いもの。数えるのは、駅の点から 200 m と 400 m、山手線のホームから 200 m の 3 通り。チェーン店は AllThePlaces、それ以外 (NewDays など) は OSM で数える。chocho.py、daypop.py、atp.py の後に流す。
