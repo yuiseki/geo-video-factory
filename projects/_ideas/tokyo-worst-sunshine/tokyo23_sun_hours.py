@@ -3,7 +3,11 @@
     python tokyo23_sun_hours.py plan              tiles that touch a ward, written to work/tiles.json
     python tokyo23_sun_hours.py tile <j> <i>      one tile (row j, column i), written to work/tiles/<j>_<i>.npz
     python tokyo23_sun_hours.py run [workers]     every tile not yet written; prints `== done ==`
-    python tokyo23_sun_hours.py rank [min_m2]     mean ground hours per 町丁目, work/rank.csv
+    python tokyo23_sun_hours.py rank [min_m2] [width_cells]
+                                                  mean ground hours per 町丁目, work/rank.csv (or
+                                                  work/rank_w<width>.csv): with width_cells, only ground at least
+                                                  that many cells wide counts (a morphological opening), so the
+                                                  gaps between neighbouring buildings drop out
 
 Inputs (made beforehand): work/lod1_items.json and the raw tiles in the shared cache (fetch_lod1.py),
 work/chome23.geojson (estat-boundary-2020, the 23 wards without water areas). Run under the host's resource limits.
@@ -182,7 +186,7 @@ def run(workers=4):
     print("== done ==", flush=True)
 
 
-def rank(min_m2=1000.0):
+def rank(min_m2=1000.0, width=0):
     zones = load_zones()
     hours_sum = np.zeros(len(zones) + 1)
     zero = np.zeros(len(zones) + 1)
@@ -196,7 +200,11 @@ def rank(min_m2=1000.0):
             missing.append((j, i))
             continue
         d = np.load(path)
-        zone, ground = d["zone"].ravel(), ~d["building"].ravel()
+        ground = ~d["building"]
+        if width > 1:
+            from scipy.ndimage import binary_opening
+            ground = binary_opening(ground, structure=np.ones((width, width), bool))
+        zone, ground = d["zone"].ravel(), ground.ravel()
         hours = d["steps"].ravel() * float(d["step_minutes"]) / 60
         total += np.bincount(zone, minlength=len(total))
         count += np.bincount(zone[ground], minlength=len(total))
@@ -222,7 +230,7 @@ def rank(min_m2=1000.0):
     cols = ["key", "ward", "name", "jinko", "area_m2", "ground_m2", "mean_hours", "zero_share"]
     lines = [",".join(cols)] + [",".join(str(round(r[c], 4)) if isinstance(r[c], float) else str(r[c]) for c in cols)
                                 for r in rows]
-    (WORK / "rank.csv").write_text("\n".join(lines) + "\n")
+    (WORK / (f"rank_w{width}.csv" if width > 1 else "rank.csv")).write_text("\n".join(lines) + "\n")
     print("missing tiles", missing)
     print("町丁目 ranked", len(rows), "of", len(by), f"(ground at least {min_m2:.0f} m2)")
     for r in rows[:30]:
@@ -239,6 +247,6 @@ if __name__ == "__main__":
     elif cmd == "run":
         run(int(args[0]) if args else 4)
     elif cmd == "rank":
-        rank(float(args[0]) if args else 1000.0)
+        rank(float(args[0]) if args else 1000.0, int(args[1]) if len(args) > 1 else 0)
     else:
         raise SystemExit(__doc__)
