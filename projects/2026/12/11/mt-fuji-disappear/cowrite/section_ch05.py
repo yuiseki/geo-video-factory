@@ -147,7 +147,7 @@ cuts = [
      'overlays': [NOTE,
                   {'type': 'line', 'coords': [NIPPORI_SLOPE, toward(NIPPORI_SLOPE, FUJI, 0.5)], 'color': YELLOW, 'width': 7,
                    'draw': [0.0, 0.45], 'fade': 0},
-                  tag((960, 330), '台地の縁に立つと、西の空が開ける', show=[0.05, 1]),
+                  tag((520, 330), '台地の縁に立つと、西の空が開ける', show=[0.05, 1]),
                   *edge_fuji(930, 75, show=[0.2, 1]),
                   panel('work/ch02-profile/tele-dem.png', 'その先に、富士山 (日暮里富士見坂の上、建物が無いとしたとき)',
                         TELE_CREDIT, full=False, xy=(1020, 330), width=860, show=[0.45, 1])]},

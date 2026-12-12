@@ -225,7 +225,7 @@ def fuji(cam, show=None):
     vx, vy = math.sin(rel), -math.cos(rel)
     t = min(840 / abs(vx) if abs(vx) > 1e-6 else 1e9, 400 / abs(vy) if abs(vy) > 1e-6 else 1e9)
     cx, cy = round(960 + t * vx), round(540 + t * vy)
-    label_y = cy + 70 if cy < 540 else cy - 75
+    label_y = cy + 95 if cy < 540 else cy - 100
     return [sticker('fujisan', (cx, cy), 120, show=show), tag((cx, label_y), '富士山', show=show)]
 
 
@@ -319,7 +319,7 @@ cuts = [
                   pic('ogawa-post.jpg', '神田小川町の富士見坂の標柱', COMMONS[f'assets/commons/{OGAWA_POST}'], show=[0.5, 1])] +
                  fuji(V_OGAWA, show=[0.3, 0.5])},
     {'frags': ['062'], 'from': V_OGAWA, 'to': V_SUNDAI,
-     'overlays': [dot(OGAWA, '富士見坂 (神田小川町)'), place(SURUGADAI, '駿河台 (お茶の水)', show=[0.1, 1], offset=(0, -90)),
+     'overlays': [dot(OGAWA, '富士見坂 (神田小川町)'), place(SURUGADAI, '駿河台 (お茶の水)', show=[0.1, 1], offset=(160, 90)),
                   tag((960, 900), '大学や病院が集まる高台', show=[0.45, 1])] + fuji(V_SUNDAI)},
     {'frags': ['063'], 'from': V_SUNDAI, 'to': dict(V_SUNDAI, zoom=15.1),
      'overlays': [edo(SUNDAI, CAP_SUNDAI, motion='still'), tag((1270, 720), '↑ 富士山', show=[0.5, 1])]},
@@ -371,7 +371,7 @@ cuts = [
      'overlays': [sv(i, 'with', show=[0.4, 0.68]) for i in (5, 6, 7, 15)] +
                  [sv(i, 'without', show=[0.63, 1], fade=0.1) for i in (5, 6, 7, 15)] +
                  [dot(SHINFUJI, '新富士見坂', show=[0.4, 1]), dot(OYOKO, '大横丁坂', show=[0.45, 1]),
-                  dot(AOKI, '青木坂', show=[0.5, 1]), dot(NANKAKU, '南郭坂', show=[0.55, 1])] + fuji(AZABU)},
+                  dot(AOKI, '青木坂', show=[0.5, 1]), dot(NANKAKU, '南郭坂', show=[0.55, 1], offset=(-170, 40))] + fuji(AZABU)},
     {'frags': ['077'], 'from': AZABU, 'to': view(HACHIMAN, 14.6, 40), 'path': 'fly',
      'overlays': [sv(13, 'with', show=[0.5, 0.72]), sv(13, 'without', show=[0.68, 1], fade=0.1), ring(HACHIMAN, show=[0.5, 1]),
                   dot(HACHIMAN, '八幡坂 (目黒区)', show=[0.5, 1])] + fuji(249)},

@@ -77,7 +77,7 @@
      "type": "label",
      "screen": [
       967,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -240,7 +240,7 @@
      "type": "label",
      "screen": [
       120,
-      804
+      779
      ],
      "text": "富士山",
      "style": "tag",
@@ -374,7 +374,7 @@
      "type": "label",
      "screen": [
       120,
-      804
+      779
      ],
      "text": "富士山",
      "style": "tag",
@@ -598,7 +598,7 @@
      "type": "label",
      "screen": [
       120,
-      804
+      779
      ],
      "text": "富士山",
      "style": "tag",
@@ -696,7 +696,7 @@
      "type": "label",
      "screen": [
       120,
-      804
+      779
      ],
      "text": "富士山",
      "style": "tag",
@@ -3449,7 +3449,7 @@
      "type": "label",
      "screen": [
       120,
-      804
+      779
      ],
      "text": "富士山",
      "style": "tag",
@@ -6853,7 +6853,7 @@
      "type": "label",
      "screen": [
       120,
-      804
+      779
      ],
      "text": "富士山",
      "style": "tag",
@@ -10202,7 +10202,7 @@
      "type": "label",
      "screen": [
       1045,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -10269,7 +10269,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -10443,7 +10443,7 @@
      "type": "label",
      "screen": [
       939,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -10794,7 +10794,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -10871,7 +10871,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -11049,7 +11049,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -11102,8 +11102,8 @@
      "text": "駿河台 (お茶の水)",
      "style": "tag",
      "offset": [
-      0,
-      -90
+      160,
+      90
      ],
      "leader": true,
      "show": [
@@ -11140,7 +11140,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -11325,7 +11325,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -11402,7 +11402,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -11773,7 +11773,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -15281,7 +15281,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -15550,7 +15550,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -15681,7 +15681,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -15947,7 +15947,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -16078,7 +16078,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -16275,6 +16275,10 @@
      "text": "南郭坂",
      "dot": true,
      "color": "#ffd84a",
+     "offset": [
+      -170,
+      40
+     ],
      "show": [
       0.55,
       1
@@ -16295,7 +16299,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -16560,7 +16564,7 @@
      "type": "label",
      "screen": [
       953,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -19926,7 +19930,7 @@
      "type": "label",
      "screen": [
       120,
-      804
+      779
      ],
      "text": "富士山",
      "style": "tag",
@@ -19997,7 +20001,7 @@
      "type": "label",
      "screen": [
       448,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -20117,7 +20121,7 @@
      "type": "label",
      "screen": [
       600,
-      210
+      235
      ],
      "text": "富士山",
      "style": "tag",
@@ -20428,7 +20432,7 @@
      "type": "label",
      "screen": [
       120,
-      804
+      779
      ],
      "text": "富士山",
      "style": "tag",
@@ -24077,7 +24081,7 @@
      "type": "label",
      "screen": [
       120,
-      804
+      779
      ],
      "text": "富士山",
      "style": "tag",
@@ -27283,7 +27287,7 @@
      "type": "label",
      "screen": [
       120,
-      804
+      779
      ],
      "text": "富士山",
      "style": "tag",
