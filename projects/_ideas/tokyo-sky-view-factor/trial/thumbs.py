@@ -5,7 +5,7 @@ so the video can show the same thing the thumbnail promises.
 
 Reads out/open_sky/<station>/picks.json (the best spot's winter-solstice sun hours), skylines.npz and eyes.csv.
 Stations not yet computed get made-up hours, and the image says so in red ("仮データ"). Writes ../thumbnails/candidates/p1..p6.png
-at 1920x1080.
+at 1280x720.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from matplotlib.colors import LinearSegmentedColormap
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "thumbnails" / "candidates"
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-W, H, DPI = 16, 9, 120                       # 1920x1080
+W, H, DPI = 16, 9, 80                        # 1280x720, the YouTube thumbnail size (AGENTS.md)
 BG = "#0e1630"
 SUN = LinearSegmentedColormap.from_list("sun", ["#1b2a5c", "#4b3b8f", "#c0457a", "#f58a3c", "#ffd84a"])
 HMIN, HMAX = 3.0, 7.5
