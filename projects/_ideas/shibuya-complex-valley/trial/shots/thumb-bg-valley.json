@@ -1,0 +1,61 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "base": "seamlessphoto",
+  "world": false,
+  "dem": "gsi5a",
+  "exaggeration": 3,
+  "hillshade": 0.6,
+  "creditBar": false,
+  "credits": [],
+  "shots": [
+    {
+      "duration": 1,
+      "from": {
+        "center": [
+          139.7016,
+          35.6585
+        ],
+        "zoom": 15.85,
+        "pitch": 70,
+        "bearing": 15
+      },
+      "to": {
+        "center": [
+          139.7016,
+          35.6585
+        ],
+        "zoom": 15.85,
+        "pitch": 70,
+        "bearing": 15
+      },
+      "overlays": []
+    }
+  ],
+  "colorRelief": {
+    "stops": [
+      [
+        12,
+        "#1b3a6b"
+      ],
+      [
+        20,
+        "#2f7f9e"
+      ],
+      [
+        28,
+        "#9fc7a0"
+      ],
+      [
+        36,
+        "#e8d48a"
+      ],
+      [
+        44,
+        "#c9773c"
+      ]
+    ],
+    "opacity": 1
+  }
+}
