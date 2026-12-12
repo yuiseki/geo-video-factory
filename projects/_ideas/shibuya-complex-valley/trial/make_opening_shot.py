@@ -16,6 +16,20 @@ for o in lines:
     o['draw'] = [23 / DURATION, 28 / DURATION]
     o['show'] = [23 / DURATION, 1]
     o['fade'] = 0.01
+
+# Place names, pinned to the ground so they ride up with the terrain. The station from the start (the familiar
+# place); the two slopes and the two valleys of the Y once the terrain has risen and the valley shows.
+PLACES = [
+    ('渋谷駅', [139.7016, 35.6582], 0.5, True),
+    ('道玄坂', [139.6972, 35.6576], 14.0, False),
+    ('宮益坂', [139.7048, 35.6600], 14.4, False),
+    ('宇田川の谷', [139.6985, 35.6614], 15.0, False),
+    ('渋谷川の谷', [139.7032, 35.6628], 15.4, False),
+]
+labels = [
+    {'type': 'label', 'text': text, 'at': at, 'dot': dot, 'show': [start / DURATION, 1], 'fade': 0.01}
+    for text, at, start, dot in PLACES
+]
 shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False, 'dem': 'gsi5a',
@@ -41,8 +55,8 @@ shot = {
             {'t': 16 / DURATION, 'center': [139.7020, 35.6585], 'zoom': 16.0, 'pitch': 64, 'bearing': 5},
             {'t': 1, 'center': [139.7020, 35.6585], 'zoom': 16.2, 'pitch': 64, 'bearing': 20},
         ],
-        'overlays': lines,
+        'overlays': lines + labels,
     }],
 }
 (here / 'shots/opening-v1.json').write_text(json.dumps(shot, ensure_ascii=False, indent=1))
-print(len(lines), 'lines')
+print(len(lines), 'lines,', len(labels), 'labels')
