@@ -17,19 +17,70 @@ for o in lines:
     o['show'] = [23 / DURATION, 1]
     o['fade'] = 0.01
 
-# Place names, pinned to the ground so they ride up with the terrain. The station from the start (the familiar
-# place); the two slopes and the two valleys of the Y once the terrain has risen and the valley shows.
+# Labels, pinned to the ground so they ride up with the terrain. Each group comes in with what it names.
+# (text, [lon, lat], start s, end s, dot, colour)
+STATION = [139.7016, 35.6582]
 PLACES = [
-    ('渋谷駅', [139.7016, 35.6582], 0.5, True),
-    ('道玄坂', [139.6972, 35.6576], 14.0, False),
-    ('宮益坂', [139.7048, 35.6600], 14.4, False),
-    ('宇田川の谷', [139.6985, 35.6614], 15.0, False),
-    ('渋谷川の谷', [139.7032, 35.6628], 15.4, False),
+    # the familiar Shibuya, gone with its buildings
+    ('渋谷駅', STATION, 0.5, DURATION, True, None),
+    ('スクランブル交差点', [139.70054, 35.65950], 1.5, 8.5, False, None),
+    ('渋谷ヒカリエ', [139.70365, 35.65900], 2.0, 8.5, False, None),
+    ('渋谷マークシティ', [139.69930, 35.65780], 2.5, 8.5, False, None),
+    # once the valley shows: its two slopes, the two arms of the Y, the uplands around it
+    ('道玄坂', [139.6972, 35.6576], 14.0, DURATION, False, None),
+    ('宮益坂', [139.7048, 35.6600], 14.3, DURATION, False, None),
+    ('宇田川の谷', [139.6985, 35.6614], 14.8, DURATION, False, None),
+    ('渋谷川の谷', [139.7032, 35.6628], 15.1, DURATION, False, None),
+    ('桜丘', [139.6992, 35.6552], 15.6, DURATION, False, None),
+    ('南平台', [139.6962, 35.6552], 15.9, DURATION, False, None),
+    ('青山', [139.7115, 35.6590], 16.2, DURATION, False, None),
 ]
 labels = [
-    {'type': 'label', 'text': text, 'at': at, 'dot': dot, 'show': [start / DURATION, 1], 'fade': 0.01}
-    for text, at, start, dot in PLACES
+    {'type': 'label', 'text': text, 'at': at, 'dot': dot, 'show': [start / DURATION, end / DURATION], 'fade': 0.01,
+     **({'color': colour} if colour else {})}
+    for text, at, start, end, dot, colour in PLACES
 ]
+
+# The railways and roads, named as they draw in (23-28 s). A label sits on its own line about r metres from the
+# station, on the side given by the bearing, in the line's colour; lines that run through share one label.
+import math
+rail_ways = json.loads((here / 'out/pointcloud/railways_osm.json').read_text())['elements']
+road_ways = json.loads((here / 'out/osm/roads.json').read_text())['elements']
+
+
+def on_line(ways, key, names, bearing, r):
+    """The vertex of the named ways closest to r metres from the station toward bearing (degrees from north)."""
+    best = None
+    for w in ways:
+        if w.get('tags', {}).get(key) not in names or 'geometry' not in w:
+            continue
+        for q in w['geometry']:
+            dx, dy = (q['lon'] - STATION[0]) * 90400, (q['lat'] - STATION[1]) * 111000
+            b = math.degrees(math.atan2(dx, dy))
+            off = abs((b - bearing + 180) % 360 - 180)
+            if off > 35:
+                continue
+            score = abs(math.hypot(dx, dy) - r) + off * 4
+            if best is None or score < best[0]:
+                best = (score, [q['lon'], q['lat']])
+    assert best, (names, bearing)
+    return best[1]
+
+
+LINES = [  # (text, colour, ways, tag, names, bearing, r)
+    ('JR山手線', '#9acd32', rail_ways, 'name', {'山手線'}, 0, 330),
+    ('東京メトロ副都心線・東急東横線', '#da0442', rail_ways, 'name', {'東急東横線'}, 165, 520),
+    ('JR埼京線・湘南新宿ライン', '#00ac9a', rail_ways, 'name', {'JR埼京線', '山手貨物線'}, 175, 250),
+    ('東京メトロ銀座線', '#f39700', rail_ways, 'name', {'東京メトロ銀座線'}, 45, 750),
+    ('東京メトロ半蔵門線・東急田園都市線', '#8f76d6', rail_ways, 'name', {'東京メトロ半蔵門線'}, 52, 1150),
+    ('京王井の頭線', '#b46ad1', rail_ways, 'name', {'京王電鉄井の頭線'}, -95, 560),
+    ('明治通り', None, road_ways, 'name', {'明治通り'}, 8, 1000),
+    ('国道246号・首都高速3号渋谷線', None, road_ways, 'ref', {'246'}, -112, 430),
+]
+for i, (text, colour, ways, key, names, bearing, r) in enumerate(LINES):
+    labels.append({'type': 'label', 'text': text, 'at': on_line(ways, key, names, bearing, r),
+                   'show': [(24 + 0.5 * i) / DURATION, 1], 'fade': 0.01, **({'color': colour} if colour else {})})
+
 shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False, 'dem': 'gsi5a',
