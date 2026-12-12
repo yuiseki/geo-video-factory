@@ -69,7 +69,7 @@ def on_line(ways, key, names, bearing, r):
 
 LINES = [  # (text, colour, ways, tag, names, bearing, r)
     ('JR山手線', '#9acd32', rail_ways, 'name', {'山手線'}, 0, 330),
-    ('東京メトロ副都心線・東急東横線', '#da0442', rail_ways, 'name', {'東急東横線'}, 165, 520),
+    ('東京メトロ副都心線・東急東横線', '#9c5e31', rail_ways, 'name', {'東京メトロ副都心線'}, 2, 1400),
     ('JR埼京線・湘南新宿ライン', '#00ac9a', rail_ways, 'name', {'JR埼京線', '山手貨物線'}, 175, 250),
     ('東京メトロ銀座線', '#f39700', rail_ways, 'name', {'東京メトロ銀座線'}, 45, 750),
     ('東京メトロ半蔵門線・東急田園都市線', '#8f76d6', rail_ways, 'name', {'東京メトロ半蔵門線'}, 52, 1150),
@@ -78,8 +78,13 @@ LINES = [  # (text, colour, ways, tag, names, bearing, r)
     ('国道246号・首都高速3号渋谷線', None, road_ways, 'ref', {'246'}, -112, 430),
 ]
 for i, (text, colour, ways, key, names, bearing, r) in enumerate(LINES):
+    # railways: a dark tag framed in the line's colour; roads: plain white text, like their white lines
     labels.append({'type': 'label', 'text': text, 'at': on_line(ways, key, names, bearing, r),
-                   'show': [(24 + 0.5 * i) / DURATION, 1], 'fade': 0.01, **({'color': colour} if colour else {})})
+                   'show': [(24 + 0.5 * i) / DURATION, 1], 'fade': 0.01,
+                   **({'style': 'tag', 'color': colour} if colour else {})})
+
+# the 副都心線 tag would touch the 半蔵門線 tag's corner
+next(o for o in labels if o['text'].startswith('東京メトロ副都心線'))['offset'] = [-70, -18]
 
 shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
