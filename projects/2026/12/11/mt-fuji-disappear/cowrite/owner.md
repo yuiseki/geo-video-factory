@@ -125,3 +125,4 @@ co-write を始める前 (2026-12-11〜12) の言葉も、この動画の判断�
 - 素材について: 「public domain の富士講の写真がありました https://commons.wikimedia.org/wiki/File:Fuji_Pilgrim_Kusakabe_Kimbei.jpg」 → 富士講の章 (069〜072) に。
 - 「https://commons.wikimedia.org/wiki/File:Toyota-jinja_(Higashi-Mizue,_Edogawa)_13.jpg https://commons.wikimedia.org/wiki/File:Toyota-jinja_(Higashi-Mizue,_Edogawa)_11.jpg 八行講（富士講の別名）って書かれているのが読める、江戸川区の富士塚です」 → 富士塚の断片 (073、076: 東の農村の富士塚) に。冒頭の標識と同じく、八行講の文字に寄って傍線を引ける。
 - 「https://commons.wikimedia.org/wiki/File:Ayase_Inari-jinja_(Ayase,_Adachi)_12.jpg 綾瀬稲荷神社の富士塚, CC0」 → 富士塚の断片 (073、076) に。足立区も東の低い土地。
+- 坂の写真が見つからない断片 (037 新田、039〜040 本郷、044 白山、048 九段、049 麻布と広尾、052〜053 目黒駅の近く、055 八幡坂、099 田園調布、100 岡本) をどう埋めるか: A (3D、地図の点、江戸の絵で埋めて、写真は足さない)。棄却: B (作者が現地で撮る)、C (Web の写真を出典を明記して引用する)。
