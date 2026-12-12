@@ -118,7 +118,7 @@ back_a, back_b = round(s159 + 0.1 * d159, 3), round(s159 + 0.4 * d159, 3)
 see_through = [[0, 1], [see_a, 1], [see_b, 0.12], [back_a, 0.12], [back_b, 1]]
 
 spec = {k: v for k, v in base.items() if k not in ('shots', 'plateauBuildings', 'fps', 'credits')}
-spec.update(fps=30, width=1280, height=720, creditBar=True)
+spec.update(fps=30, width=1920, height=1080, creditBar=True)
 spec['earthCurvature'] = {'origin': OKA_TOP, 'k': 0.13}
 spec['drawDistanceM'] = 400000          # the map cuts at zoom 11-12 go black within 120 km at a 6 deg lens
 spec['plateauBuildings'] = [

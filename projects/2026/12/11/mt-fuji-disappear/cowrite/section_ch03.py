@@ -458,6 +458,7 @@ TOTAL = sum(c['duration'] for c in cuts)
 base = json.loads((P / 'shots/thumb-fujimizaka-map.json').read_text())
 spec = {k: v for k, v in base.items() if k not in ('shots', 'credits', 'fps')}
 spec['fps'] = 30
+spec['width'], spec['height'] = 1920, 1080
 spec['creditBar'] = True
 spec['credits'] = ['富士山の頂上が見える地面: 地形 (地理院タイル) と 3D 都市モデル (国土交通省 PLATEAU、OpenStreetMap、地理院タイル) からの計算図',
                    '坂の位置は概略 (OpenStreetMap、地理院の住所検索)', '地図: 地理院タイル (淡色地図、色別標高図)', 'イラスト：いらすとや',

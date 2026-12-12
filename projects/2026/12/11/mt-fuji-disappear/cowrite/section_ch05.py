@@ -181,7 +181,7 @@ for c in cuts:
 TOTAL = sum(c['duration'] for c in cuts)
 
 spec = {
-    'width': 1280, 'height': 720, 'fps': 30,
+    'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'relief', 'dem': 'gsi', 'exaggeration': 6.0, 'hillshade': 0.5,
     'creditBar': True,
     'credits': ['声: VOICEVOX:雀松朱司'],

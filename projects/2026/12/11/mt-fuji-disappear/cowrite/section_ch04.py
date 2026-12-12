@@ -211,7 +211,7 @@ by['101']['overlays'] = [dots(FUJIMI, TEAL, opacity=0.45), LEGEND_FUJIMI,
                          sticker('question_mark', (1760, 330), 150, show=[0.6, 1])]
 
 spec = {
-    'width': 1280, 'height': 720, 'fps': 30,
+    'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'dem': 'gsi', 'exaggeration': 1.0, 'hillshade': 0.2, 'saturation': -0.45,
     'creditBar': True,
     'credits': [CREDIT_OSM, '声: VOICEVOX:雀松朱司'],

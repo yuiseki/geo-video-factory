@@ -198,7 +198,7 @@ c['overlays'] = frames(LIFT, 0.2, 0.85, c['duration']) + [
     tag((1500, 210), 'もしもの話', show=[0.1, 1])]
 
 spec = {
-    'width': 1280, 'height': 720, 'fps': 30,
+    'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'dem': 'gsi', 'exaggeration': 1.6, 'hillshade': 0.3,
     'creditBar': True,
     'credits': ['声: VOICEVOX:雀松朱司'],

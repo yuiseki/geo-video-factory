@@ -1,12 +1,11 @@
-"""Join the opening and the chapters, each made and re-made on its own, into one video.
+"""Join the chapters (ch00 is the opening), each made and re-made on its own, into one video.
 
-    python cowrite/join_chapters.py ch01 ch02 ... [--out out/full/mt-fuji-disappear.mp4]
+    python cowrite/join_chapters.py ch00 ch01 ch02 ... [--out out/full/mt-fuji-disappear.mp4]
 
 Each chapter is out/<name>/<name>.mp4 (the picture, from shots/<name>.json) and out/<name>/<name>_voice.wav (its
 voice, from cowrite/section_<name>.py). The voice already starts with the 1.5 s pause between chapters (the same gaps
-as the radio mp3), so the join only puts the parts end to end: the opening (out/opening/opening.mp4, which has its
-own sound), then each chapter's picture with its voice. One loudness normalisation over the whole, H.264 + MP3 (the
-VS Code preview cannot play AAC). A chapter whose picture and voice differ in length by more than 0.2 s stops the join.
+as the radio mp3), so the join only puts each chapter's picture with its voice end to end. Always 1920x1080, 30 fps
+(AGENTS.md). One loudness normalisation over the whole, H.264 + MP3 (the VS Code preview cannot play AAC). A chapter whose picture and voice differ in length by more than 0.2 s stops the join.
 """
 import subprocess
 import sys
@@ -27,18 +26,16 @@ def main(argv):
         i = argv.index('--out')
         out = P / argv[i + 1]
         argv = argv[:i] + argv[i + 2:]
-    inputs = ['-i', str(P / 'out/opening/opening.mp4')]
-    chains = ['[0:v]fps=30,scale=1280:720,format=yuv420p[v0]', '[0:a]aresample=48000,aformat=channel_layouts=mono[a0]']
-    pairs = ['[v0][a0]']
-    for k, name in enumerate(argv, start=1):
+    inputs, chains, pairs = [], [], []
+    for k, name in enumerate(argv):
         mp4, wav = P / f'out/{name}/{name}.mp4', P / f'out/{name}/{name}_voice.wav'
         dv, da = seconds(mp4), seconds(wav)
         if abs(dv - da) > 0.2:
             sys.exit(f'{name}: picture {dv:.2f} s and voice {da:.2f} s differ')
         print(f'{name}: {dv:.2f} s')
         inputs += ['-i', str(mp4), '-i', str(wav)]
-        v, a = 2 * k - 1, 2 * k
-        chains += [f'[{v}:v]fps=30,scale=1280:720,format=yuv420p[v{k}]',
+        v, a = 2 * k, 2 * k + 1
+        chains += [f'[{v}:v]fps=30,scale=1920:1080,format=yuv420p[v{k}]',
                    f'[{a}:a]aresample=48000,aformat=channel_layouts=mono,apad,atrim=0:{dv:.3f}[a{k}]']
         pairs.append(f'[v{k}][a{k}]')
     n = len(pairs)

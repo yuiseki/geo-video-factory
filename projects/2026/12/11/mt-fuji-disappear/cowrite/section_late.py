@@ -30,7 +30,7 @@ BLUE = '#4696ff'                        # sideline under quoted words (as in the
 
 _map = json.loads((P / 'shots/thumb-fujimizaka-map.json').read_text())
 MAPBASE = {k: v for k, v in _map.items() if k not in ('shots', 'credits')}
-MAPBASE.update(fps=30, width=1280, height=720, creditBar=True)
+MAPBASE.update(fps=30, width=1920, height=1080, creditBar=True)
 
 
 def seconds(c):

@@ -131,7 +131,7 @@ cuts = [
 at, TOTAL = timeline(cuts)
 base = json.loads((P / 'shots/eye-tele-focus.json').read_text())
 spec = {k: v for k, v in base.items() if k not in ('shots', 'plateauBuildings', 'credits')}
-spec.update(fps=30, width=1280, height=720, creditBar=True)
+spec.update(fps=30, width=1920, height=1080, creditBar=True)
 spec['earthCurvature'] = {'origin': EYE_AT, 'k': 0.13}
 spec['drawDistanceM'] = 400000          # the map cuts at zoom 11-12 go black within 120 km at a 6 deg lens
 spec['plateauBuildings'] = {'manifest': 'work/kunitachi-pp/manifest.json', 'heightOffset': base['plateauBuildings']['heightOffset'],

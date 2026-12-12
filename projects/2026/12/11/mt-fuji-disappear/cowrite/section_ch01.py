@@ -100,9 +100,9 @@ cuts = [
      'overlays': [{'type': 'chapter', 'text': 'どのビルが、富士山を隠したのか', 'show': [0, 0.35]},
                   counter((70, 140), '2013年6月', '', caption='日暮里富士見坂から富士山が見えなくなった', show=[0.45, 1], scale=1.3)]},
     {'frags': ['010', '011'], 'tint': CARD,
-     'overlays': [commons('Fuji_Kawaguchi_452.JPG', '富士山', full=False, xy=(90, 230), width=820),
+     'overlays': [commons('Fuji_Kawaguchi_452.JPG', '富士山', full=False, xy=(90, 330), width=820),
                   counter((150, 120), '2013年6月22日', '', caption='富士山が世界文化遺産に', show=[0.1, 1]),
-                  panel(SLOPE, '同じころ、日暮里富士見坂からは見えなくなった', COMMONS[SLOPE], full=False, xy=(1010, 230), width=820, show=[0.5, 1])]},
+                  panel(SLOPE, '同じころ、日暮里富士見坂からは見えなくなった', COMMONS[SLOPE], full=False, xy=(1010, 330), width=820, show=[0.5, 1])]},
     {'frags': ['012'], 'tint': CARD,
      'overlays': [{'type': 'quote', 'text': '都心にある富士見坂のうち、ただひとつ地上から富士山の綺麗な姿が望めるところでした',
                    'source': '国土交通省関東地方整備局「関東の富士見百景【53】東京富士見坂」', 'marks': True, 'width': 1400, 'screen': [260, 330]}]},
@@ -182,6 +182,7 @@ focus[0]['color'] = RED
 
 spec = {k: v for k, v in base.items() if k not in ('shots', 'plateauBuildings', 'fps')}
 spec['fps'] = 30
+spec['width'], spec['height'] = 1920, 1080
 spec['creditBar'] = True
 spec['credits'] = base['credits'] + ['声: VOICEVOX:雀松朱司']
 spec['plateauBuildings'] = dict(base['plateauBuildings'], manifest='work/opening/manifest.json', focus=focus)
