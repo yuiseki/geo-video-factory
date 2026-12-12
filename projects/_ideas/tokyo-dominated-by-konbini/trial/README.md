@@ -41,3 +41,10 @@ uv run --with 'duckdb>=1.5.5' python -I <スクリプト> <OSM の parquet の�
 ## why_ikebukuro.py
 
 山手線 30 駅で、駅ポリゴンから 200 m の店の数を乗降客数 (国土数値情報 S12、2024 年度、乗換駅のまとまりで全社を合計) の Poisson 回帰で予想し、チェーンごとの内訳と並べる。区ごとのチェーンの割合も出す。yamanote_poly.py の後に流す。引数は S12 の NumberOfPassengers.geojson。
+
+## p1_chain_rank.py、p2_private_lines.py、p3_head_office.py
+
+池袋とファミリーマートの追加調査 (research_ikebukuro_familymart.md) のスクリプト。結果は `results/` に書き出す。
+- p1_chain_rank.py: 山手線の駅ポリゴンから 200 m と 400 m のチェーン別の店数、ファミリーマートの割合、ファミリーマートを除いた順位。引数は出力先。
+- p2_private_lines.py: 私鉄 10 路線の駅 (N02 の駅の線) から 400 m のファミリーマートの割合。トモニーは別に数える。引数は N02 の Station.geojson と出力先。
+- p3_head_office.py: 旧本社 (サンシャイン60) と現本社 (msb Tamachi 田町ステーションタワーS) から 200 m、400 m、800 m のチェーン別の店数。locationsdb のページから取った開店日を店名で突き合わせて表示する。開店日は販売用のデータベースから取ったものなので、GeoJSON には入れない。引数は OSM の parquet の場所、locationsdb の JSON の場所、出力先。

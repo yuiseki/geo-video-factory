@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "p3_head_offices",
+"features": [
+{ "type": "Feature", "properties": { "hq": "サンシャイン60 (2008-2019)" }, "geometry": { "type": "Point", "coordinates": [ 139.718067499999989, 35.729442 ] } },
+{ "type": "Feature", "properties": { "hq": "msb Tamachi 田町ステーションタワーS (2019-)" }, "geometry": { "type": "Point", "coordinates": [ 139.749163873680857, 35.644854830826844 ] } }
+]
+}
