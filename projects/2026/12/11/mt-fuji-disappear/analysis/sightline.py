@@ -1,6 +1,6 @@
 """What an eye at the top of Fujimizaka sees toward Mt Fuji: terrain and buildings on one grid of azimuth and elevation.
 
-    python analysis/sightline.py --eye=139.767368,35.729886 [--eye-height=1.5] [--k=0.13] [--out=work/sightline]
+    python analysis/sightline.py --eye=139.767368,35.729886 [--eye-height=1.5] [--k=0.13] [--out=work/sightline] [--manifests=work/all-manifests.txt]
 
 Terrain: GSI dem_png along each azimuth out to 110 km, lowered by the earth's curvature d^2/2R and raised by
 refraction k d^2/2R. Buildings: every PLATEAU++ building (PLATEAU and filled-in) from the project's
@@ -102,17 +102,32 @@ def main() -> None:
         print(f'{name}: Fuji top {fuji_top[c]:.3f} deg at az {azs[c]:.2f}; terrain before 80 km there {near_max[c]:.3f} deg')
 
     # --- buildings -------------------------------------------------------------------------------------------
-    manifest = json.loads((PROJECT / 'assets/plateau-pp/manifest.json').read_text())
-    base = (PROJECT / 'assets/plateau-pp').resolve()
+    # --manifests=<file listing PLATEAU++ box directories> (work/all-manifests.txt) reads every box, each tile once;
+    # without it, the project's assets/plateau-pp box (the Nippori corridor).
+    if o.get('manifests'):
+        box_dirs = [Path(line) for line in (PROJECT / o['manifests']).read_text().split()]
+    else:
+        box_dirs = [PROJECT / 'assets/plateau-pp']
+    tiles, seen = [], set()
+    for box in box_dirs:
+        for tile in json.loads((box / 'manifest.json').read_text())['tiles']:
+            glb = (box / tile['glb']).resolve()
+            if glb not in seen and tile.get('ids'):
+                seen.add(glb)
+                tiles.append((glb, tile))
     # geoid: PLATEAU is in ellipsoidal heights, the DEM orthometric. Read it off building bases near the eye.
     rot = enu_matrix(lon0, lat0)
     buildings = []                                  # (id, kind, distance, az array, el array)
     bases = []
-    for tile in manifest['tiles']:
-        ids = tile.get('ids') or []
-        if not ids:
-            continue
-        payload = (base / tile['glb']).read_bytes()
+    for glb, tile in tiles:
+        ids = tile['ids']
+        r = tile.get('region')                      # radians w, s, e, n: skip tiles far off the Fuji bearing
+        if r and o.get('manifests'):
+            clon, clat = math.degrees((r[0] + r[2]) / 2), math.degrees((r[1] + r[3]) / 2)
+            taz, td = bearing_distance(lon0, lat0, clon, clat)
+            if td > 1500 and abs((taz - fuji_az + 180) % 360 - 180) > 20:
+                continue
+        payload = glb.read_bytes()
         pts = _feature_ecef_points(payload, tile['rtc'], ids)
         for index, verts in pts.items():
             v = np.asarray(verts[:: max(1, len(verts) // 400)], dtype=np.float64)
@@ -208,6 +223,9 @@ def main() -> None:
         'fuji_top_deg': {m: round(float(v['fuji'].max()), 3) for m, v in sky.items()},
         'fuji_cells_terrain_only': int(fuji_mask.sum()), 'fuji_cells_left_with_buildings': int((fuji_mask & (ids < 0)).sum()),
         'occluders_nearest_first': occluders,
+        # the buildings that rise highest within 1 deg of the summit's bearing, to read the margin when none covers Fuji
+        'highest_near_fuji_bearing': sorted((st for st in stats if st['az_deg'][0] <= fuji_az + 1 and st['az_deg'][1] >= fuji_az - 1),
+                                            key=lambda r: -r['top_el_deg'])[:10],
         'all_buildings_covering_fuji': len(cover),
         'greedy_removal': order,
     }

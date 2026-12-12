@@ -1,6 +1,6 @@
 """Draw a sightline.py result as a telephoto view: sky, terrain, Fuji, buildings (nearest wins), labelled occluders.
 
-    python analysis/plot_sightline.py work/sightline [out.png] [--az=243.5,250 --el=-0.6,3.4]
+    python analysis/plot_sightline.py work/sightline [out.png] [--az=243.5,250 --el=-0.6,3.4] [--label=<where the eye is>]
 """
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def main() -> None:
         ax.annotate(f"{r['distance_m']:.0f} m 先 高さ {r['height_m']:.0f} m\n{r['id'][:13]}", xy=(a, min(r['top_el_deg'], el_lim[1] - 0.1)),
                     xytext=(a, el_lim[1] - 0.35), fontsize=9, ha='center', arrowprops={'arrowstyle': '-', 'color': '#333', 'lw': 0.6})
     removed = '、'.join(x[:13] for x in s['removed']) or 'なし'
-    ax.set_title(f"富士見坂の上 (目の高さ {s['eye_height_m']} m) から富士山の方角  屈折 k={s['k']}  除いた建物: {removed}\n"
+    ax.set_title(f"{o.get('label', '富士見坂の上')} (目の高さ {s['eye_height_m']} m) から富士山の方角  屈折 k={s['k']}  除いた建物: {removed}\n"
                  f"富士山の見える部分: 地形だけ {s['fuji_cells_terrain_only']} マス → 建物あり {s['fuji_cells_left_with_buildings']} マス"
                  f" (1 マス {s['grid']['step_deg']}°)", fontsize=11)
     ax.set_xlabel('方位 (度、北から時計回り)')
