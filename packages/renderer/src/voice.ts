@@ -258,6 +258,7 @@ export async function prepareNarration(
         pause: tts.pause ?? 0.25,
         padEnd: tts.padEnd ?? 0.4,
       },
+      lines.map((ln) => ln.at),
     );
     shot.duration = lay.duration;
     shot.overlays = shot.overlays ?? [];

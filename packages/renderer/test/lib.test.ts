@@ -177,6 +177,21 @@ test('layoutLines puts lines one after another and stretches the shot to fit', (
   assert.equal(layoutLines([], { duration: 3 }).duration, 3);
 });
 
+test('layoutLines starts a line no earlier than its own at, and clears the subtitle over the gap', () => {
+  // second line waits for 5 s; the first subtitle leaves padEnd after its line, not when the next line starts
+  const r = layoutLines([1.0, 2.0], { duration: 10, padStart: 0.5, pause: 0.25, padEnd: 0.5 }, [undefined, 5]);
+  assert.deepEqual(r.starts, [0.5, 5]);
+  assert.equal(r.duration, 10);
+  assert.ok(Math.abs(r.windows[0]![1] - 2.0 / 10) < 1e-9);
+  assert.ok(Math.abs(r.windows[1]![0] - 5 / 10) < 1e-9);
+  // an at earlier than where the line would start anyway changes nothing
+  assert.deepEqual(layoutLines([1.0, 2.0], { padStart: 0.5, pause: 0.25, padEnd: 0.5 }, [0, 1]).starts, [0.5, 1.75]);
+  // lines after an at follow it, and the shot still stretches to fit
+  const s = layoutLines([1.0, 1.0], { duration: 3, padStart: 0.5, pause: 0.25, padEnd: 0.5 }, [2.5]);
+  assert.deepEqual(s.starts, [2.5, 3.75]);
+  assert.equal(s.duration, 5.25);
+});
+
 test('estimateSeconds approximates speech time from characters', () => {
   assert.equal(estimateSeconds('あいうえお、かきくけこ。', 5), 2);
 });

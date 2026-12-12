@@ -82,6 +82,8 @@ export interface ReactionSegment {
 export interface LineSpec {
   voice?: string;
   text: string;
+  /** Earliest start, in seconds into the shot: the line waits for the motion it talks about. */
+  at?: number;
   speech?: string;
   face?: string;
   react?: string;
