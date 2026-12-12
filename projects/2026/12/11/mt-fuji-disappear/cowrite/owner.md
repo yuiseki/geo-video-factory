@@ -124,3 +124,4 @@ co-write を始める前 (2026-12-11〜12) の言葉も、この動画の判断�
 - 「いいえ、映像はまだ作りません。映像は最後です。」 → 1 文ごとに VOICEVOX で合成し、speech.cpp (haas-ja-v1.0) で文字起こしして読み違いを直し、ラジオ用の 1 本の mp3 にする (第 5 稿、out/narration/)。
 - 素材について: 「public domain の富士講の写真がありました https://commons.wikimedia.org/wiki/File:Fuji_Pilgrim_Kusakabe_Kimbei.jpg」 → 富士講の章 (069〜072) に。
 - 「https://commons.wikimedia.org/wiki/File:Toyota-jinja_(Higashi-Mizue,_Edogawa)_13.jpg https://commons.wikimedia.org/wiki/File:Toyota-jinja_(Higashi-Mizue,_Edogawa)_11.jpg 八行講（富士講の別名）って書かれているのが読める、江戸川区の富士塚です」 → 富士塚の断片 (073、076: 東の農村の富士塚) に。冒頭の標識と同じく、八行講の文字に寄って傍線を引ける。
+- 「https://commons.wikimedia.org/wiki/File:Ayase_Inari-jinja_(Ayase,_Adachi)_12.jpg 綾瀬稲荷神社の富士塚, CC0」 → 富士塚の断片 (073、076) に。足立区も東の低い土地。
