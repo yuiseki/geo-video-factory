@@ -84,3 +84,37 @@ export function creditBoxStyle(bar: boolean, hasSub: boolean, left: boolean): Re
     ...(left ? { left: '24px', right: 'auto', textAlign: 'left' } : { left: 'auto', right: '24px', textAlign: 'right' }),
   };
 }
+
+/** One overlay element on screen, as the overlap check sees it. */
+export interface OverlayBox {
+  kind: string;
+  text: string;
+  rect: { left: number; top: number; right: number; bottom: number };
+  /** Effective opacity (the element's times its ancestors'). */
+  opacity: number;
+}
+
+/** Overlay kinds that carry text a viewer must read. */
+export const TEXT_KINDS = ['label', 'counter', 'quote', 'chapter', 'note', 'legend', 'subtitle', 'chart', 'choropleth-label'];
+/** Kinds that hide what is under them but have no text of their own to protect (a fullscreen panel is a backdrop). */
+export const COVER_KINDS = ['panel', 'sticker', 'photo-marker-card', 'reaction'];
+
+/**
+ * Pairs of visible overlays where text overlaps other text or a picture, as "kind: text" strings. Two pictures may
+ * overlap; text may sit on a fullscreen panel. Boxes must overlap by more than 2 px both ways.
+ */
+export function overlapPairs(boxes: OverlayBox[]): [string, string][] {
+  const name = (b: OverlayBox) => `${b.kind}: ${b.text.trim().slice(0, 40)}`;
+  const shown = boxes.filter((b) => b.opacity > 0.1 && (TEXT_KINDS.includes(b.kind) || COVER_KINDS.includes(b.kind)));
+  const out: [string, string][] = [];
+  for (let i = 0; i < shown.length; i++) {
+    for (let j = i + 1; j < shown.length; j++) {
+      const a = shown[i]!, b = shown[j]!;
+      if (!TEXT_KINDS.includes(a.kind) && !TEXT_KINDS.includes(b.kind)) continue;
+      const w = Math.min(a.rect.right, b.rect.right) - Math.max(a.rect.left, b.rect.left);
+      const h = Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top);
+      if (w > 2 && h > 2) out.push(TEXT_KINDS.includes(a.kind) ? [name(a), name(b)] : [name(b), name(a)]);
+    }
+  }
+  return out;
+}

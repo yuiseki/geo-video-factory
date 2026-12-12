@@ -1,5 +1,5 @@
 // Browser entry point: coordinates map setup and deterministic frame rendering.
-import { creditBoxStyle, creditText } from '../overlay-position.js';
+import { creditBoxStyle, creditText, overlapPairs, type OverlayBox } from '../overlay-position.js';
 import * as maplibregl from 'maplibre-gl';
 import { cameraAt, locate, shotCameraKeys } from '../lib.js';
 import { farZPixels, floorTileZoom } from '../earth.js';
@@ -196,5 +196,17 @@ function totalSeconds(): number {
   return spec.shots.reduce((sum, shot) => sum + (shot.duration ?? 0), 0);
 }
 
-(window as unknown as Record<string, unknown>).FLY = { init, frame, totalSeconds, get map() { return map; }, get plateauStats() { return buildings?.stats(); } };
+/** Text overlapping other text or a picture in the current frame (render.ts --check-label-overlap). */
+function overlaps(): [string, string][] {
+  const root = document.getElementById('overlay');
+  const boxes: OverlayBox[] = [...document.querySelectorAll('#overlay .o')].map((e) => {
+    let opacity = 1;
+    for (let n: Element | null = e; n && n !== root; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
+    const r = e.getBoundingClientRect();
+    return { kind: e.classList[1] ?? '', text: e.textContent ?? '', opacity, rect: { left: r.left, top: r.top, right: r.right, bottom: r.bottom } };
+  });
+  return overlapPairs(boxes);
+}
+
+(window as unknown as Record<string, unknown>).FLY = { init, frame, totalSeconds, overlaps, get map() { return map; }, get plateauStats() { return buildings?.stats(); } };
 (window as unknown as Record<string, unknown>).FLY_READY = true;

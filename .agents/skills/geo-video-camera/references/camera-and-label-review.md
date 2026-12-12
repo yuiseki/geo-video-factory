@@ -29,7 +29,7 @@
 
 ## 文字枠の自動検出
 
-テンプレートの `render.mjs` に `--check-label-overlap` を付けると、描画フレームごとに DOM 地名ラベルと他の DOM 地名、字幕、立ち絵、写真枠、パネルの矩形を比較し、初めて重なった時刻を `warning: label overlap` として記録する。`chapter_pipeline.py` に同じオプションを付けると章ごとに検出し、警告のある章で停止する。例 (ホストの資源制限ルールがあれば、それに従って囲む):
+テンプレートの `render.mjs` に `--check-label-overlap` を付けると、描画フレームごとに、文字を持つ DOM の重ね物 (地名ラベル、札、数字のカード、引用、章の札、注記、凡例、字幕、グラフ) どうしと、それらと写真枠 (全画面でないパネル)、いらすと、写真マーカー、立ち絵の矩形を比較し、初めて重なった時刻を `warning: overlay overlap` として記録する。絵どうしの重なりと、全画面のパネルの上の文字は数えない (判定は `src/overlay-position.ts` の `overlapPairs`)。静止画を目で 1 枚ずつ見るより安いので、書き出しの前に `--stills 1` と合わせて流し、警告の時刻だけを確かめる。`chapter_pipeline.py` に同じオプションを付けると章ごとに検出し、警告のある章で停止する。例 (ホストの資源制限ルールがあれば、それに従って囲む):
 
 ```bash
 node render.mjs shots/scene.json --out out/label-review --stills 0.5 --no-voice --check-label-overlap

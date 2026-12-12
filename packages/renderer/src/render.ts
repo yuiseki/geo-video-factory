@@ -154,6 +154,7 @@ declare global {
       init: (spec: ShotSpec) => Promise<'idle' | 'timeout'>;
       frame: (sec: number) => Promise<'idle' | 'timeout'>;
       totalSeconds: () => number;
+      overlaps: () => [string, string][];
     };
   }
 }
@@ -283,23 +284,7 @@ async function main(): Promise<void> {
       if (r === 'timeout') timeouts++;
 
       if (args.includes('--check-label-overlap')) {
-        const overlaps = await page.evaluate(() => {
-          const labels = [...document.querySelectorAll('#overlay .o.label')];
-          const others = [...document.querySelectorAll('#overlay .o.reaction, #overlay .o.subtitle, #overlay .o.panel, #overlay .o.photo-marker-card')];
-          const visible = (el: Element) => Number(getComputedStyle(el).opacity) > 0.1;
-          const result: [string, string][] = [];
-          for (let a = 0; a < labels.length; a++) {
-            const x = labels[a]!;
-            const ra = x.getBoundingClientRect();
-            for (const b of [...labels.slice(a + 1), ...others]) {
-              const rb = b.getBoundingClientRect();
-              if (visible(x) && visible(b) && Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left) > 2 && Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top) > 2) {
-                result.push([x.textContent?.trim() ?? '', b.classList.contains('label') ? (b.textContent?.trim() ?? '') : b.className]);
-              }
-            }
-          }
-          return result;
-        });
+        const overlaps = await page.evaluate(() => window.FLY.overlaps());
         for (const pair of overlaps) {
           const key = JSON.stringify(pair);
           if (!collisions.has(key)) collisions.set(key, timeSec);
@@ -325,7 +310,7 @@ async function main(): Promise<void> {
   server.close();
 
   if (timeouts) console.error(`warning: ${timeouts} frame(s) were captured before all tiles loaded`);
-  for (const [pair, sec] of collisions) console.error(`warning: label overlap at ${sec.toFixed(2)}s: ${pair}`);
+  for (const [pair, sec] of collisions) console.error(`warning: overlay overlap at ${sec.toFixed(2)}s: ${pair}`);
 
   if (stills) {
     const sheet = path.join(out, 'stills.jpg');
