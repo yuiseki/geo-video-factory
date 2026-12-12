@@ -536,8 +536,8 @@ def prep():
     for k in ('miyamasu', 'meguro'):
         eye_still(P / f'out/ch03-eye-{k}/frames/00000.jpg', out / f'eye-{k}-with.jpg')
         eye_still(P / f'out/ch03-eye-{k}/frames/00003.jpg', out / f'eye-{k}-clear.jpg')
-    # Nippori: chapter 1's own view at 56 s (cut 017, the first building in red), rendered with
-    #   render.js shots/ch01.json --layer map --size 1920x1080 --from 56 --to 56.1 --out out/ch03-eye-nippori
+    # Nippori: chapter 1's own view at 62.8 s (cut 018, the first building just turned red), rendered with
+    #   render.js shots/ch01.json --layer map --size 1920x1080 --from 62.8 --to 62.9 --out out/ch03-eye-nippori
     eye_still(P / 'out/ch03-eye-nippori/frames/00000.jpg', out / 'eye-nippori.jpg')
 
 

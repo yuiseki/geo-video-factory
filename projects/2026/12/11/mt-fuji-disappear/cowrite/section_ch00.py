@@ -24,7 +24,7 @@ renderer at 1920x1080, 30 fps, with overlays and the credit bar, like cowrite/se
    terrain is drawn on the maps (opacity 0, reveal radius 0).
 4. Eye view again (008): the hiding buildings stand in red, and the question.
 
-Colours: red = the buildings that hide Fuji (all of them, the whole chapter: a focus colour cannot change in time),
+Colours: red = the buildings that hide Fuji (they turn red with the closing question, glow keys),
 pink = ground with a view of the summit, yellow = the Fujimi slopes (the dot of Nippori Fujimizaka on the map),
 blue = sidelines of quoted words.
 """
@@ -253,8 +253,8 @@ cuts[0]['overlays'] = stack(items, d, end=d - 0.05) + [
 # ---- 2. eye view
 FUJI_XY = (935, 455)      # Fuji's summit on screen (read on the stills)
 cuts[1]['overlays'] = [seen(), tag((FUJI_XY[0], FUJI_XY[1] - 75), '富士山', show=[0.35, 1])]
-cuts[2]['overlays'] = [seen(False), red_legend(show=[0.25, 1])]
-cuts[3]['overlays'] = [seen(False), red_legend(enter=False),
+cuts[2]['overlays'] = [seen(False)]
+cuts[3]['overlays'] = [seen(False),
                        tag((FUJI_XY[0], FUJI_XY[1] - 75), '富士山は、このビルの裏', show=[0.55, 1])]
 
 # ---- 3. maps (006, then 007): top-down, the maps laid on the ground; the pink spreads from the slope in the
@@ -278,7 +278,7 @@ cuts[5].update(eye=None, **{'from': MAP_CAM}, overlays=[map_image('with'), legen
                vfxIn={'type': 'circle', 'duration': 1.8, 'params': {'at': EYE['at']}})
 
 # ---- 4. the question
-cuts[6]['overlays'] = [seen(False), red_legend(enter=False),
+cuts[6]['overlays'] = [seen(False), red_legend(show=[0.3, 1]),
                        {'type': 'chapter', 'text': 'どのビルが、富士山を隠した？', 'show': [0.5, 1]}]
 cuts[6]['vfxIn'] = {'type': 'crossfade', 'duration': 0.5}
 
@@ -296,11 +296,14 @@ w0, w1 = start['004'] + 0.1, start['004'] + 2.4
 s0, s1 = start['005'] + 0.2, start['005'] + 1.5
 m0, m1 = round(start['006'], 3), round(start['008'], 3)     # on the maps no building is drawn
 see = [[0, 1], [round(s0, 3), 1], [round(s1, 3), 0.12], [m0, 0.12], [m0 + 0.01, 0], [m1, 0], [m1 + 0.01, 1]]
+# they grow back looking like the rest of the town (a tint over the texture read as orange windows), and turn one flat
+# red only with the closing question
+GLOW = [[0, 0], [round(m1 + 0.5, 3), 0], [round(m1 + 1.5, 3), 1]]
 focus = []
 for k, ids in enumerate(waves):
     g = round(w0 + k * (w1 - w0) / (len(waves) - 1), 3)
     for i in ids:
-        focus.append({'ids': [i], 'color': RED, 'rise': [[0, 0], [g, 0], [round(g + RISE, 3), 1]], 'opacity': see})
+        focus.append({'ids': [i], 'color': RED, 'glow': GLOW, 'rise': [[0, 0], [g, 0], [round(g + RISE, 3), 1]], 'opacity': see})
 
 spec = {k: v for k, v in base.items() if k not in ('shots', 'plateauBuildings', 'fps')}
 spec['fps'] = 30

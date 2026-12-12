@@ -176,9 +176,11 @@ for k in range(1, 5):
 rest = ORDER[5:]
 for k, i in enumerate(rest):
     focus.append(group([i], round(a21 + k * (b21 - a21 - SINK) / (len(rest) - 1), 3)))
-# the first building (the nearest of the big ones, 400 m) is the suspect: red for the whole chapter (a focus colour
-# cannot change over time in the renderer)
+# the first building (the nearest of the big ones, 400 m) is the suspect: it looks like the rest of the town until
+# "1 棟目" is named, then turns one flat red (a fixed tint over the texture read as orange windows)
+r0, r1 = window('018', 0.3, 0.45)
 focus[0]['color'] = RED
+focus[0]['glow'] = [[0, 0], [r0, 0], [r1, 1]]
 
 spec = {k: v for k, v in base.items() if k not in ('shots', 'plateauBuildings', 'fps')}
 spec['fps'] = 30
