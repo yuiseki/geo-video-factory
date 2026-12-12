@@ -13,6 +13,11 @@ export interface BuildingFocus {
   /** A glow in this colour, to point the buildings out. */
   color?: string;
   /**
+   * [seconds, 0..1] keys for the colour: 0 the building as loaded, 1 one flat colour (the texture darkened under the
+   * glow, so it reads as a marked building rather than coloured windows). Without keys the glow is fixed at 0.6.
+   */
+  glow?: [number, number][];
+  /**
    * [seconds, 0..1] keys: 0 sunk into the ground by the group's height, 1 standing. In between the buildings slide
    * up out of the ground (eased out), cut at the lowest base of the group so nothing shows below it.
    */
@@ -84,7 +89,8 @@ export function focusBuildings(root: THREE.Object3D, tileIds: string[], focuses:
       const color = groups[g]!.focus.color;
       if (color && (material as THREE.MeshStandardMaterial).emissive) {
         (material as THREE.MeshStandardMaterial).emissive.set(color);
-        (material as THREE.MeshStandardMaterial).emissiveIntensity = 0.6;
+        (material as THREE.MeshStandardMaterial).emissiveIntensity = groups[g]!.focus.glow ? 0 : 0.6;
+        material.userData.baseColor = (material as THREE.MeshStandardMaterial).color.clone();
       }
       const copy = new THREE.Mesh(part, material);
       copy.position.copy(mesh.position);
@@ -150,8 +156,14 @@ export function updateFocus(groups: FocusGroup[], sec: number): void {
   for (const group of groups) {
     updateRise(group, sec);
     const opacity = buildingOpacity(group.focus.opacity, sec);
+    const glow = group.focus.glow && group.focus.color ? Math.min(1, Math.max(0, keyframeValue(group.focus.glow, sec))) : null;
     for (const mesh of group.meshes) {
       const material = mesh.material as THREE.Material;
+      const standard = material as THREE.MeshStandardMaterial;
+      if (glow !== null && standard.emissive && material.userData.baseColor) {
+        standard.emissiveIntensity = 0.9 * glow;
+        standard.color.copy(material.userData.baseColor as THREE.Color).multiplyScalar(1 - 0.85 * glow);
+      }
       mesh.visible = opacity > 0.001;
       material.transparent = opacity < 0.999;
       material.opacity = opacity;

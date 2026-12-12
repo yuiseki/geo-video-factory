@@ -88,3 +88,25 @@ test('updateFocus: without rise keys a building is not moved or cut', () => {
   assert.equal(new THREE.Vector3().setFromMatrixPosition(mesh.matrixWorld).z, 0);
   assert.ok(!(mesh.material as THREE.Material).clippingPlanes?.length);
 });
+
+test('updateFocus: glow keys fade the colour in over time, from the plain building to a flat colour', () => {
+  const root = tileScene();
+  const groups = focusBuildings(root, ['bldg_a', 'bldg_b'], [{ ids: ['bldg_b'], color: '#ff0000', glow: [[0, 0], [2, 1]] }]);
+  const m = groups[0]!.meshes[0]!.material as THREE.MeshStandardMaterial;
+  updateFocus(groups, 0);
+  assert.equal(m.emissiveIntensity, 0, 'at glow 0 the building looks as loaded');
+  assert.deepEqual(m.color.toArray(), [1, 1, 1]);
+  updateFocus(groups, 2);
+  assert.ok(m.emissiveIntensity > 0.8, 'at glow 1 the colour shines');
+  assert.ok(m.color.r < 0.2, 'and the texture is darkened, so the building reads as one flat colour, not coloured windows');
+  updateFocus(groups, 1);
+  assert.ok(m.emissiveIntensity > 0 && m.emissiveIntensity < 0.8);
+});
+
+test('updateFocus: a colour without glow keys keeps the fixed glow', () => {
+  const groups = focusBuildings(tileScene(), ['bldg_a', 'bldg_b'], [{ ids: ['bldg_b'], color: '#ff0000' }]);
+  updateFocus(groups, 5);
+  const m = groups[0]!.meshes[0]!.material as THREE.MeshStandardMaterial;
+  assert.equal(m.emissiveIntensity, 0.6);
+  assert.deepEqual(m.color.toArray(), [1, 1, 1]);
+});
