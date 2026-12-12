@@ -8,6 +8,7 @@ so that years and decimals are read as numbers, and <fixes.json> ({"<id>": "<tex
 {"<id>": [{"from": "...", "to": "..."}, {"accent": {"ニホン": 1}}, {"kana": ["<old>", "<new>"]}]}) rewrites the
 fragments that the transcription found misread. The key may be words of the fragment instead of its id (see plan()),
 which keeps a fix on its sentence when lines are added. ONLY=001,005 re-synthesises just those fragments.
+After synthesis, READING_RULES are checked against VOICEVOX's kana, and the run fails on a misreading.
 
 Voice: 雀松朱司 (VOICEVOX speaker 52), speed 0.95. Engine: $VOICEVOX_URL, default http://127.0.0.1:50021.
 """
@@ -113,6 +114,26 @@ def plan(frags, fixes):
     return out
 
 
+# Readings that the sentence's shape decides but VOICEVOX gets wrong. An ASR round trip cannot catch them, because
+# compare_asr.py turns both the script and the transcript into kana with VOICEVOX itself. Each rule: a pattern in the
+# text, the wrong reading in VOICEVOX's kana (accent marks and phrase breaks removed), and what it should be.
+READING_RULES = [
+    # 年に四センチ (a rate per year) is ネンニ; VOICEVOX reads トシニ. その年は (that year) is rightly トシ.
+    (r"(?<![その此この])年に[〇一二三四五六七八九十百千0-9約およそ]", "トシニ", "ネンニ (1 年あたり)"),
+]
+
+
+def misreadings(frags):
+    """Fragments whose kana break a READING_RULES rule: [{"id", "text", "heard", "want"}]."""
+    out = []
+    for f in frags:
+        plain = re.sub(r"['/_]", "", f.get("kana") or "")
+        for text_re, bad, want in READING_RULES:
+            if re.search(text_re, f["text"]) and bad in plain:
+                out.append({"id": f["id"], "text": f["text"], "heard": bad, "want": want})
+    return out
+
+
 def main(argv):
     if len(argv) not in (2, 3):
         raise SystemExit(__doc__)
@@ -137,6 +158,11 @@ def main(argv):
         fr["kana"] = synth(p["synth"], os.path.join(out_dir, f"frag_{fr['id']}.wav"), p["accents"], p["kana_fixes"])
     json.dump(frags, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(frags), "fragments")
+    bad = misreadings(frags)
+    for b in bad:
+        print(f"misreading {b['id']}: read {b['heard']}, want {b['want']}: {b['text']}")
+    if bad:
+        raise SystemExit(f"{len(bad)} fragments break a reading rule; add a fix to <fixes.json>")
 
 
 if __name__ == "__main__":

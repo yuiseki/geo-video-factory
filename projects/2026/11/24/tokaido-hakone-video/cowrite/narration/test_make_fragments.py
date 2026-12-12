@@ -106,3 +106,22 @@ class Fixes07(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReadingRules(unittest.TestCase):
+    """Readings fixed by the sentence's shape, which an ASR round trip cannot see (both sides go through VOICEVOX)."""
+
+    def test_per_year_rate_read_as_toshi_is_flagged(self):
+        f = {"id": "017", "text": "いまも、年に四センチほど本州を押し続けています。",
+             "kana": "イ'マモ、トシ'ニ/ヨンセン_チホド'/ホ'ンシュウオ"}
+        hits = m.misreadings([f])
+        self.assertEqual([h["id"] for h in hits], ["017"])
+        self.assertIn("ネン", hits[0]["want"])
+
+    def test_per_year_rate_read_as_nen_passes(self):
+        f = {"id": "017", "text": "いまも、年に四センチほど", "kana": "イ'マモ、ネ'ンニ/ヨンセン_チホド'"}
+        self.assertEqual(m.misreadings([f]), [])
+
+    def test_sono_toshi_is_not_flagged(self):
+        f = {"id": "058", "text": "その年は分かっていません。", "kana": "ソノ'/トシ'ワ/ワカ'ッテ/イマセ'ン"}
+        self.assertEqual(m.misreadings([f]), [])
