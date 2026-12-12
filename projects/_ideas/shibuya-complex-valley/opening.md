@@ -53,3 +53,11 @@
 - 本編で「理由」を何個挙げるか。個数が決まったら、冒頭で正確な数を言い、画面に空の枠を出す (「穴があったら埋めたくなる」)。
 - 冒頭 0 秒の実物の写真が見つかるか。見つからなければ 3D で始める。
 - 路線の数を冒頭で言うか (確かめてから)。
+
+## 素材の進み具合 (2026-12-12)
+
+- 銀座線の実物の写真の候補は `research/ginza-viaduct-photos.md` にある。上位 3 件は目で見て、ライセンスが CC0 であることも API で確かめた (3 件とも Syced の撮影)。
+  - Under the Ginza platform in Shibuya.jpg: 地上の道路から見上げた、銀座線ホームの真下。タクシーが走っている。0 秒の画の第一候補。電車は写っていない。
+  - Ginza line train entering Shibuya Mark City.jpg: 夜、黄色い銀座線の電車が高架の上を走る。電車は画面の中で小さい。
+  - Shibuya's Ginza line seen from Hikarie 2.jpg: 渋谷ヒカリエから見下ろした M 字屋根と、その下の明治通り。
+- 点群から銀座線の高架の 3D を切り出した (`trial/shots/viaduct-ginza-photo.json`、`viaduct-ginza-tint.json`)。24 秒の画の素材。谷の底から約 20 m の高さを高架が水平に渡り、東端が台地の斜面に届くところまで見える。

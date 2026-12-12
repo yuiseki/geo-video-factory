@@ -17,3 +17,12 @@
 - 下を道路が通る高架橋 (銀座線、首都高) は nDSM に出る。銀座線は地面から約 14 m。
 - 線路面が地表 (分類 2) に分類された高架橋がある (渋谷駅の北の山手線)。地理院 DEM にも同じ尾根が出る。地形に見える細い尾根は、高架橋を疑う。
 - DSM は格子の中のいちばん高い点なので、線路の上の架線 (地面から 5〜9 m のまばらな点) を拾う。
+
+## 点群から鉄道の高架を切り出す (geo.lidar_viaduct)
+
+- `python -m geo.lidar_viaduct <grid.npz> <railways.json> <out dir> --name=<OSM の路線名>` (packages/pipeline から)。入力は geo.lidar_ndsm の npz と、OSM の railway の Overpass JSON (geometry つき)。
+- 残すセル: bridge タグのある線から 10 m 以内、地面から 5〜25 m (`--min-height`、`--max-height`)、線に接していて、最大の塊の 1 割以上の大きさの塊。上限は、駅が入る超高層 (渋谷では 230 m) を外すため。1 割の下限は、坑口の先にある小屋を外すため。
+- 上面は、9x9 セルの中央値 (`--smooth`) で、架線柱と架線を消したもの。下面は上面の 6 m 下 (`--thickness`) で、地面より下にはしない。そのため、高架の下の道路は空いたまま残る。
+- 出力は plateau-3d/1 の manifest (kind viaduct、高さは標高)。shot では `heightOffset: 0`、`appearance: false` にする。レンダラーの建物は地形の強調 (exaggeration) に付いてこないので、強調は 1 で描く。
+- 渋谷の銀座線 (`--min-height=3`) の測定値: 渋谷マークシティ側の上面は 27〜31 m、明治通りの上の M 字屋根は約 33.5 m、宮益坂側の高架は約 35 m。地面は約 15 m で、東端の坑口の手前で約 30 m まで上がる。
+- 1 m セルの段差の壁に光が当たるので、側面は縦縞に見える。
