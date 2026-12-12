@@ -259,7 +259,10 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
     sun = np.full(len(xy), np.nan)                     # hours of sun on the winter solstice, 8 to 16
     sky = sv.raster_skyline(dsm, corner, COARSE_M, eyes[ok], bins=180, radius=RADIUS_M, start=1.0)
     svf[ok] = [sv.svf_from_skyline(k) for k in sky]
-    sun[ok] = sv.sunlit(sky, sun_az, sun_el).sum(1) * SUN_STEP_MIN / 60
+    lit_now = sv.sunlit(sky, sun_az, sun_el)          # (eyes read, sun positions): sunlit at each SUN_STEP_MIN
+    sun[ok] = lit_now.sum(1) * SUN_STEP_MIN / 60
+    out.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(out / "sunlit.npz", rows=np.nonzero(ok)[0], lit=lit_now)   # rows: eyes.csv rows (0-based)
     print(f"{name}: {int(ok.sum())} eyes read ({int((~measured).sum())} too near the edge of the sheets, "
           f"{int(under.sum())} under something, {int((off_ground & ~under).sum())} on a deck or off the DEM by more "
           f"than {HEADROOM_M} m)", flush=True)
