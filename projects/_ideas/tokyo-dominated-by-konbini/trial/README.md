@@ -56,3 +56,11 @@ uv run --with 'duckdb>=1.5.5' python -I <スクリプト> <OSM の parquet の�
 ## make_opening_shot.py
 
 冒頭の 2 つのショット (opening.md) を `trial/shots/opening.json` に書き出す。p1_chain_rank.py の後、chocho.duckdb のある所で流す。動きの秒は、手元の VOICEVOX (127.0.0.1:50021) に各セリフを読ませて測った長さから決める。書き出しは `node packages/renderer/dist/src/render.js trial/shots/opening.json --project trial --out trial/out/opening`。
+
+## walk5_iso.py、walk5_count.py、walk5_summary.py
+
+徒歩 5 分圏 (idea.md の本来の物差し)。
+
+- walk5_iso.py: 国勢調査 2020 の 250 m メッシュ (estat-census-mesh-250m-2020 の T001102) のうち、中心が 23 区に入る 8,245 個 (区の境界が重なる所の 35 個は 2 回入る) について、自前の Valhalla の徒歩 5 分の到達圏を取り、1 メッシュ 1 行の JSONL に書く。既定の宛先はこの機械の NodePort (127.0.0.1:30113)。公開の valhalla.yuiseki.net は Cloudflare のボット判定の後ろにあり、スクリプトからは 403 になる。判定は切らない。全部で約 30 分。
+- walk5_count.py: 到達圏ごとに、AllThePlaces の 5 チェーンの店を数え、チェーン別の数、HHI、先頭のチェーンを出す。`results/walk5_cells.csv` と `walk5_cells.geojson` (到達圏の形) に書く。
+- walk5_summary.py: 一番多い町、住む人あたり、1 社だけの町、競争の激しい町、コンビニ砂漠、区ごとの先頭のチェーンを `results/walk5_summary.md` に書く。砂漠は直線で一番近い店までの距離で決める。到達圏が 0.15 km² より小さいメッシュが 164 個あり (団地やタワーマンションの敷地の道が歩ける道のデータに無いとみられる。芝浦四丁目は 95 m 先に店があるのに到達圏に入らない)、徒歩 5 分圏の店が 0 というだけでは砂漠と言えないため。
