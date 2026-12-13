@@ -275,11 +275,23 @@ def scene_fish_pair(fig, u, line):
     caption(fig, line)
 
 
-class UenoMap:
-    """The walkways around Ueno: OSM drawn once as a background, the eyes coloured each frame."""
+def station_origin(key, label):
+    """The local frame open_sky.py used: stations.json's node, else the N02 polygon's centroid (7 decimals)."""
+    st = json.loads((TRIAL / "stations.json").read_text())
+    if key in st:
+        return st[key]["lon"], st[key]["lat"]
+    from shapely.geometry import shape
+    f = next(f for f in json.loads((TRIAL / "stations_n02.geojson").read_text())["features"]
+             if f["properties"]["name"] == label)
+    c = shape(f["geometry"]).centroid
+    return round(c.x, 7), round(c.y, 7)
 
-    def __init__(self, rect=(0.30, 0.15, 0.68, 0.83)):
-        d = TRIAL / "out" / "open_sky" / "ueno"
+
+class StationMap:
+    """The walkways around a station: OSM drawn once as a background, the eyes coloured each frame."""
+
+    def __init__(self, key="ueno", label="上野", rect=(0.30, 0.15, 0.68, 0.83)):
+        d = TRIAL / "out" / "open_sky" / key
         import csv
         rows = list(csv.DictReader(open(d / "eyes.csv")))
         z = np.load(d / "sunlit.npz")
@@ -290,8 +302,7 @@ class UenoMap:
         self.rect = rect
         sys.path.insert(0, str(TRIAL))
         from open_sky import station_polygon, tr
-        st = json.loads((TRIAL / "stations.json").read_text())["ueno"]
-        origin = (st["lon"], st["lat"])
+        origin = station_origin(key, label)
         pad = 30
         self.lim = (self.xy[:, 0].min() - pad, self.xy[:, 0].max() + pad, self.xy[:, 1].min() - pad, self.xy[:, 1].max() + pad)
         bg = plt.figure(figsize=(W / 100, H / 100), dpi=100, facecolor=BG)
@@ -307,10 +318,10 @@ class UenoMap:
                 ax.fill(q[:, 0], q[:, 1], color="#2a3245", lw=0)
             elif "highway" in t:
                 ax.plot(q[:, 0], q[:, 1], color="#3d4660", lw=2 if t["highway"] in ("footway", "path", "pedestrian") else 4)
-        poly = station_polygon("上野", origin)
+        poly = station_polygon(label, origin)
         xs, ys = poly.exterior.xy
         ax.fill(xs, ys, color="#9acd32", alpha=0.85)
-        ax.text(poly.centroid.x, poly.centroid.y, "上野駅", fontsize=26, weight="black", color="white", ha="center", va="center")
+        ax.text(poly.centroid.x, poly.centroid.y, f"{label}駅", fontsize=26, weight="black", color="white", ha="center", va="center")
         ax.set_xlim(*self.lim[:2]); ax.set_ylim(*self.lim[2:]); ax.set_aspect("equal"); ax.axis("off")
         bg.canvas.draw()
         self.bg = np.asarray(bg.canvas.buffer_rgba()).copy()
@@ -323,16 +334,29 @@ class UenoMap:
         return ax
 
 
-def scene_map_day(fig, m, u, line):
+def scene_map_day(fig, m, u, line, title=None, stop=None, versus=None):
+    """The clock runs 8 to 16 over the line (or to `stop` and holds there), the walkways lit yellow or shaded navy;
+    the corner keeps the share of walkway lit now."""
     t = float(np.interp(u, [0, 1], [8, 16 - 1e-6]))
+    if stop is not None:
+        t = float(np.interp(u, [0, 0.35], [8, stop]))
     k = min(int((t - 8) * 6), m.lit.shape[1] - 1)
     ax = m.axes(fig)
     on = m.lit[:, k]
     ax.scatter(m.xy[~on, 0], m.xy[~on, 1], s=30, color="#2b3d8f", lw=0, zorder=2)
     ax.scatter(m.xy[on, 0], m.xy[on, 1], s=46, color=SUN, lw=0, zorder=3)
     clock(fig, t, x=0.25, y=0.80, size=72)
+    if title:
+        outline(fig.text(0.03, 0.92, title, color="white", fontsize=48, weight="black", va="center"), 48)
     outline(fig.text(0.03, 0.62, "黄 = 日なた\n紺 = 日陰", color="white", fontsize=30, weight="bold", va="center",
                      linespacing=1.4), 30)
+    outline(fig.text(0.03, 0.46, "日なたの歩道", color="white", fontsize=30, weight="bold", va="center"), 30)
+    outline(fig.text(0.03, 0.37, f"{on.mean() * 100:.0f}%", color=SUN, fontsize=64, weight="black", va="center"), 64)
+    if versus is not None and stop is not None and u > 0.4:    # held at `stop`: the other station at the same time
+        vm, vlabel = versus
+        share = vm.lit[:, min(int((stop - 8) * 6), vm.lit.shape[1] - 1)].mean()
+        outline(fig.text(0.03, 0.28, f"{vlabel}は {share * 100:.0f}%", color="white", fontsize=34, weight="bold",
+                         va="center"), 34)
     caption(fig, line)
 
 
@@ -368,13 +392,16 @@ def rest_upto(rows, u):
 
 def candidates(rows):
     """Each candidate: (lines, scene makers). A scene maker takes (fig, u, line)."""
-    m = None
+
+    maps = {}
 
     def ueno_map():
-        nonlocal m
-        if m is None:
-            m = UenoMap()
-        return m
+        return smap("ueno", "上野")
+
+    def smap(key, label):
+        if key not in maps:
+            maps[key] = StationMap(key, label)
+        return maps[key]
     return {
         1: ([
             "冬至の日、渋谷駅前で一番日の当たる場所に立っても、お昼の12時すぎには、太陽がビルに隠れてしまいます。",
@@ -415,10 +442,13 @@ def candidates(rows):
         4: ([
             "冬至の上野駅前。8時から16時まで、どこに日が当たるかを、10分ごとに計算しました。",
             "一番長く日が当たるのは、公園口を出て3分、国立西洋美術館の前です。",
-            "山手線の30駅、それぞれの駅前の日だまりを、探しました。",
+            "渋谷駅前では、お昼の12時でも、日が当たる歩道は1割もありません。",
+            "山手線の30駅、それぞれの駅前の日だまりを、探しました。一番の駅は、どこでしょうか。",
         ], [
-            lambda f, u, l: scene_map_day(f, ueno_map(), u, l),
+            lambda f, u, l: scene_map_day(f, ueno_map(), u, l, title="上野駅前"),
             lambda f, u, l: scene_map_best(f, ueno_map(), u, l),
+            lambda f, u, l: scene_map_day(f, smap("渋谷", "渋谷"), u, l, title="渋谷駅前", stop=12,
+                                          versus=(ueno_map(), "上野駅前")),
             lambda f, u, l: scene_ring(f, u, l, rows),
         ]),
     }
