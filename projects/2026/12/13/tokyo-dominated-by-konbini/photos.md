@@ -1,0 +1,130 @@
+# 写真の出典
+
+`work/photos/` (git の外) に置いた Wikimedia Commons の写真 124 枚。2026-12-13 に集めた。ライセンスは CC0、パブリックドメイン、CC BY だけ (SA と NC は使わない)。番号はファイル名。作者とライセンスは Commons の extmetadata から取った。元の記録は `work/photos/meta.json`。
+
+画面に出すときは「作者、ライセンス (Wikimedia Commons)」を写真の隅か下端の帯に書く。CC BY は作者名が必須。
+
+- 01.jpg: East entrance of Ikebukuro Station 2023-11-09.jpg、Asanagi、CC0、https://commons.wikimedia.org/wiki/File:East_entrance_of_Ikebukuro_Station_2023-11-09.jpg
+- 02.jpg: East entrance of Ikebukuro Station 2026-10-08.jpg、Asanagi、CC0、https://commons.wikimedia.org/wiki/File:East_entrance_of_Ikebukuro_Station_2026-10-08.jpg
+- 03.jpg: Ikebukuro Station east exit 2023 Jan 13 02-52PM.jpeg、Nesnad、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Ikebukuro_Station_east_exit_2023_Jan_13_02-52PM.jpeg
+- 04.jpg: Ikebukuro Station East.jpg、Dick Thomas Johnson、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Ikebukuro_Station_East.jpg
+- 05.jpg: Ikebukuro Station (53330012722).jpg、Dick Thomas Johnson from Tokyo, Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Ikebukuro_Station_(53330012722).jpg
+- 06.jpg: Ikebukuro at 11-06 a.m. on Saturday 8 February 2014.JPG、Abasaa、Public domain、https://commons.wikimedia.org/wiki/File:Ikebukuro_at_11-06_a.m._on_Saturday_8_February_2014.JPG
+- 07.jpg: Ikebukuro station from sunshine 60 2020-02-28 (1) sa.jpg、Araisyohei、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Ikebukuro_station_from_sunshine_60_2020-02-28_(1)_sa.jpg
+- 08.jpg: Ikebukuro at night viwe from sunshine 60.JPG、nattou、Public domain、https://commons.wikimedia.org/wiki/File:Ikebukuro_at_night_viwe_from_sunshine_60.JPG
+- 09.jpg: Seibu Ikebukuro east exit - dec 1 2017.jpg、nesnad、CC BY 3.0、https://commons.wikimedia.org/wiki/File:Seibu_Ikebukuro_east_exit_-_dec_1_2017.jpg
+- 10.jpg: Yodobashi-SEIBU-ikebukuroeast.jpg、稲庭、CC0、https://commons.wikimedia.org/wiki/File:Yodobashi-SEIBU-ikebukuroeast.jpg
+- 11.jpg: 1 Chome Nishiikebukuro, Toshima-ku, Tōkyō-to 171-0021, Japan - panoramio (101).jpg、運転太郎、CC BY 3.0、https://commons.wikimedia.org/wiki/File:1_Chome_Nishiikebukuro,_Toshima-ku,_Tōkyō-to_171-0021,_Japan_-_panoramio_(101).jpg
+- 12.jpg: FamilyMart Yoyogi 1-chōme in Tokio, -15 oktober 2020 14：15.jpg、Real Estate Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:FamilyMart_Yoyogi_1-chōme_in_Tokio,_-15_oktober_2020_14：15.jpg
+- 13.jpg: ファミマ 2017 昭島 (32725908474).jpg、SoulNibblerChina、CC BY 2.0、https://commons.wikimedia.org/wiki/File:ファミマ_2017_昭島_(32725908474).jpg
+- 14.jpg: Family Mart Glow (38266081906).jpg、Aleister Kelman from Tokyo, Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Family_Mart_Glow_(38266081906).jpg
+- 15.jpg: 1 Chome Kichijōji Honchō, Musashino-shi, Tōkyō-to 180-0004, Japan - panoramio (1).jpg、運転太郎、CC BY 3.0、https://commons.wikimedia.org/wiki/File:1_Chome_Kichijōji_Honchō,_Musashino-shi,_Tōkyō-to_180-0004,_Japan_-_panoramio_(1).jpg
+- 16.jpg: Shibuya Halloween 2018 (October 31) (44224191320).jpg、Dick Thomas Johnson from Tokyo, Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Shibuya_Halloween_2018_(October_31)_(44224191320).jpg
+- 17.jpg: ファミマ 2017 (33848599626).jpg、Hajime NAKANO from Tokyo, Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:ファミマ_2017_(33848599626).jpg
+- 18.jpg: Higashi-Kurume Sta TOMONY 2020,7.jpg、Rebirth10、CC BY 3.0、https://commons.wikimedia.org/wiki/File:Higashi-Kurume_Sta_TOMONY_2020,7.jpg
+- 19.jpg: Seibu TOMONY Ekoda-store.jpg、ja:User:Resident_of_higashi-fuchu、CC BY 3.0、https://commons.wikimedia.org/wiki/File:Seibu_TOMONY_Ekoda-store.jpg
+- 20.jpg: TOMONY Koku-Koen Saitama 2014 (15792181711).jpg、Twang_Dunga、CC BY 2.0、https://commons.wikimedia.org/wiki/File:TOMONY_Koku-Koen_Saitama_2014_(15792181711).jpg
+- 21.jpg: Seibu Ikebukuro Main Store east side 2023-11-09.jpg、Asanagi、CC0、https://commons.wikimedia.org/wiki/File:Seibu_Ikebukuro_Main_Store_east_side_2023-11-09.jpg
+- 22.jpg: Seibu Ikebukuro Main Store north entrance 2023-10-12.jpg、Asanagi、CC0、https://commons.wikimedia.org/wiki/File:Seibu_Ikebukuro_Main_Store_north_entrance_2023-10-12.jpg
+- 23.jpg: Seibu Ikebukuro Main Store west side 2023-11-30.jpg、Asanagi、CC0、https://commons.wikimedia.org/wiki/File:Seibu_Ikebukuro_Main_Store_west_side_2023-11-30.jpg
+- 24.jpg: Seibu Ikebukuro Main Store first floor entrance 2023-11-09.jpg、Asanagi、CC0、https://commons.wikimedia.org/wiki/File:Seibu_Ikebukuro_Main_Store_first_floor_entrance_2023-11-09.jpg
+- 25.jpg: SEIBU Ike 2021,3.jpg、Rebirth10、CC BY 3.0、https://commons.wikimedia.org/wiki/File:SEIBU_Ike_2021,3.jpg
+- 26.jpg: Seibu-ikebukuro 0712.jpg、User:ITA-ATU、Public domain、https://commons.wikimedia.org/wiki/File:Seibu-ikebukuro_0712.jpg
+- 27.jpg: Ikebukuro-Tokyo---2025-04-19 022.jpg、RuinDig/Yuki Uchida、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Ikebukuro-Tokyo---2025-04-19_022.jpg
+- 28.jpg: Sunshine60 20081012134436 (8674649341).jpg、inunami、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Sunshine60_20081012134436_(8674649341).jpg
+- 29.jpg: Sunshine 60 Street 2020-04-19.jpg、Asanagi、CC0、https://commons.wikimedia.org/wiki/File:Sunshine_60_Street_2020-04-19.jpg
+- 30.jpg: Sunshine City Tokyo.jpg、Maplestrip、CC BY 3.0、https://commons.wikimedia.org/wiki/File:Sunshine_City_Tokyo.jpg
+- 31.jpg: Sunshine City Atrium 201206.jpg、Dick Thomas Johnson from Tokyo, Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Sunshine_City_Atrium_201206.jpg
+- 32.jpg: Bus terminal of Sunshine City, Tokyo 2012.JPG、Asanagi、CC0、https://commons.wikimedia.org/wiki/File:Bus_terminal_of_Sunshine_City,_Tokyo_2012.JPG
+- 33.jpg: 1 Chome Nishiikebukuro, Toshima-ku, Tōkyō-to 171-0021, Japan - panoramio (92).jpg、運転太郎、CC BY 3.0、https://commons.wikimedia.org/wiki/File:1_Chome_Nishiikebukuro,_Toshima-ku,_Tōkyō-to_171-0021,_Japan_-_panoramio_(92).jpg
+- 34.jpg: West entrance of Tamachi station, and surrounding buildings.jpg、Syced、CC0、https://commons.wikimedia.org/wiki/File:West_entrance_of_Tamachi_station,_and_surrounding_buildings.jpg
+- 35.jpg: Tamachi Sta North Gate 2020,7.jpg、Rebirth10、CC BY 3.0、https://commons.wikimedia.org/wiki/File:Tamachi_Sta_North_Gate_2020,7.jpg
+- 36.jpg: Tamachi Sta concourse 2021,3.jpg、Rebirth10、CC BY 3.0、https://commons.wikimedia.org/wiki/File:Tamachi_Sta_concourse_2021,3.jpg
+- 37.jpg: Seiyu Kichijoji.jpg、User:ITA-ATU、Public domain、https://commons.wikimedia.org/wiki/File:Seiyu_Kichijoji.jpg
+- 38.jpg: Seiyu livin yokosuka20241025.jpg、Ik06、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Seiyu_livin_yokosuka20241025.jpg
+- 39.jpg: 1 Chome Morino, Machida-shi, Tōkyō-to 194-0022, Japan - panoramio.jpg、運転太郎、CC BY 3.0、https://commons.wikimedia.org/wiki/File:1_Chome_Morino,_Machida-shi,_Tōkyō-to_194-0022,_Japan_-_panoramio.jpg
+- 40.jpg: Seibu-railway-shinjuku-line-Iriso-station-west-entrance.jpg、LERK (talk · contribs)、CC BY 3.0、https://commons.wikimedia.org/wiki/File:Seibu-railway-shinjuku-line-Iriso-station-west-entrance.jpg
+- 41.jpg: Sunshine 60, worm's eye view.jpg、Xenmorpha、CC0、https://commons.wikimedia.org/wiki/File:Sunshine_60,_worm's_eye_view.jpg
+- 42.jpg: Ikebukuro (9000664296).jpg、Guilhem Vellut from Annecy, France、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Ikebukuro_(9000664296).jpg
+- 43.jpg: On the way to Sunshine City サンシャインシティ in Ikebukuro, Tokyo, Japan (26295481219).jpg、Arjan Richter from Amsterdam, The Netherlands、CC BY 2.0、https://commons.wikimedia.org/wiki/File:On_the_way_to_Sunshine_City_サンシャインシティ_in_Ikebukuro,_Tokyo,_Japan_(26295481219).jpg
+- 44.jpg: Ingang van bioscoop Humax Ikebukuro aan de Sunshine 60-straat in Higashi-Ikebukuro 1-chōme, -23 november 2015.jpg、運転太郎、CC BY 3.0、https://commons.wikimedia.org/wiki/File:Ingang_van_bioscoop_Humax_Ikebukuro_aan_de_Sunshine_60-straat_in_Higashi-Ikebukuro_1-chōme,_-23_november_2015.jpg
+- 45.jpg: 1 Chome Nishiikebukuro, Toshima-ku, Tōkyō-to 171-0021, Japan - panoramio (45).jpg、運転太郎、CC BY 3.0、https://commons.wikimedia.org/wiki/File:1_Chome_Nishiikebukuro,_Toshima-ku,_Tōkyō-to_171-0021,_Japan_-_panoramio_(45).jpg
+- 46.jpg: Sunshine City Ikebukuro (3) (4672605361).jpg、Byron Villegas from Marikina City, Philippines、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Sunshine_City_Ikebukuro_(3)_(4672605361).jpg
+- 47.jpg: Seiyu Musashi-Shinjo.jpg、Suikotei、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Seiyu_Musashi-Shinjo.jpg
+- 48.jpg: Ampm (2736167342).jpg、Ryosuke Sekido、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Ampm_(2736167342).jpg
+- 49.jpg: 三井住友銀行 伊予銀行 ampm 2010 (4387203468).jpg、Junpei Abe、CC BY 2.0、https://commons.wikimedia.org/wiki/File:三井住友銀行_伊予銀行_ampm_2010_(4387203468).jpg
+- 50.jpg: Shimokitazawa, Tokyo (26336445760).jpg、urbzoo、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Shimokitazawa,_Tokyo_(26336445760).jpg
+- 51.jpg: コンビニ - panoramio.jpg、hiroshikato、CC BY 3.0、https://commons.wikimedia.org/wiki/File:コンビニ_-_panoramio.jpg
+- 52.jpg: Am-pm ASD Vending machines.jpg、Yoh-Plus、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Am-pm_ASD_Vending_machines.jpg
+- 53.jpg: 7-Eleven Yoyogi-eki-kitaguchi te Yoyogi 1-chōme, -15 oktober 2020 14：17.jpg、Real Estate Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:7-Eleven_Yoyogi-eki-kitaguchi_te_Yoyogi_1-chōme,_-15_oktober_2020_14：17.jpg
+- 54.jpg: 7-Eleven Tokyu Capitol Tower branch 2022-09-22.jpg、Asanagi、CC0、https://commons.wikimedia.org/wiki/File:7-Eleven_Tokyu_Capitol_Tower_branch_2022-09-22.jpg
+- 55.jpg: Seven-Eleven in Japan 2012 (14884682980).jpg、Dick Thomas Johnson、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Seven-Eleven_in_Japan_2012_(14884682980).jpg
+- 56.jpg: Lawson S Port Store Hinode te Kaigan 2-chōme in Minato-ku, -29 december 2017 10：49.jpg、MiNe from Taipei, Taiwan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Lawson_S_Port_Store_Hinode_te_Kaigan_2-chōme_in_Minato-ku,_-29_december_2017_10：49.jpg
+- 57.jpg: Japan LAWSON 2026.jpg、菠蘿麵包67676767、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Japan_LAWSON_2026.jpg
+- 58.jpg: 3 Chome Nishiochiai, Shinjuku-ku, Tōkyō-to 161-0031, Japan - panoramio (7).jpg、hiroshikato、CC BY 3.0、https://commons.wikimedia.org/wiki/File:3_Chome_Nishiochiai,_Shinjuku-ku,_Tōkyō-to_161-0031,_Japan_-_panoramio_(7).jpg
+- 59.jpg: Seibu Series2000-2539F.jpg、MaedaAkihiko、CC0、https://commons.wikimedia.org/wiki/File:Seibu_Series2000-2539F.jpg
+- 60.jpg: Seibu-Series30000-38817.jpg、MaedaAkihiko、CC0、https://commons.wikimedia.org/wiki/File:Seibu-Series30000-38817.jpg
+- 61.jpg: Seibu 9000 series 9103F.jpg、Kznrhsd、CC0、https://commons.wikimedia.org/wiki/File:Seibu_9000_series_9103F.jpg
+- 62.jpg: 西武池袋線 池袋駅 2016 (29337760873).jpg、Emily Jiang、CC BY 2.0、https://commons.wikimedia.org/wiki/File:西武池袋線_池袋駅_2016_(29337760873).jpg
+- 63.jpg: Seibu Railway 20000.jpg、Sui-setz、Public domain、https://commons.wikimedia.org/wiki/File:Seibu_Railway_20000.jpg
+- 64.jpg: Seibu 9000 series 9108 at Kokubunji Station.jpg、Suikotei、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Seibu_9000_series_9108_at_Kokubunji_Station.jpg
+- 65.jpg: Shimbashi station steam locomotive square - 2023 April 16 various.jpeg、Nesnad、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Shimbashi_station_steam_locomotive_square_-_2023_April_16_various.jpeg
+- 66.jpg: SL Square - SL広場 - panoramio.jpg、Carbonium、CC BY 3.0、https://commons.wikimedia.org/wiki/File:SL_Square_-_SL広場_-_panoramio.jpg
+- 67.jpg: Shimbashi Station Steam-Locomotive Square (2010-05-08 17.01.26).jpg、street viewer2、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Shimbashi_Station_Steam-Locomotive_Square_(2010-05-08_17.01.26).jpg
+- 68.jpg: Shimbashi (8993297565).jpg、Guilhem Vellut from Annecy, France、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Shimbashi_(8993297565).jpg
+- 69.jpg: JR新橋駅西口.jpg、Drivephotographer、CC0、https://commons.wikimedia.org/wiki/File:JR新橋駅西口.jpg
+- 70.jpg: Shimbashi-Station-East-exit.JPG、まも(Mamo)、Public domain、https://commons.wikimedia.org/wiki/File:Shimbashi-Station-East-exit.JPG
+- 71.jpg: JR Shinjuku station east exit rainy day - 2024 July 16 various 17 31 34 518000.jpeg、Nesnad、CC BY 4.0、https://commons.wikimedia.org/wiki/File:JR_Shinjuku_station_east_exit_rainy_day_-_2024_July_16_various_17_31_34_518000.jpeg
+- 72.jpg: Shinjuku Station East Exit.jpg、Sean-Jin at English Wikipedia、Public domain、https://commons.wikimedia.org/wiki/File:Shinjuku_Station_East_Exit.jpg
+- 73.jpg: Area around Shinjuku station east exit.jpg、Carles Tomás Martí from Stockholm, Sverige、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Area_around_Shinjuku_station_east_exit.jpg
+- 74.jpg: Seibu-railway-shinjuku-line-Iriso-station-platform.jpg、LERK (talk · contribs)、CC BY 3.0、https://commons.wikimedia.org/wiki/File:Seibu-railway-shinjuku-line-Iriso-station-platform.jpg
+- 75.jpg: Building construction behind Tamachi station.jpeg、Syced、CC0、https://commons.wikimedia.org/wiki/File:Building_construction_behind_Tamachi_station.jpeg
+- 76.jpg: Ikebukuro-Tokyo---2024-06 003.jpg、RuinDig/Yuki Uchida、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Ikebukuro-Tokyo---2024-06_003.jpg
+- 77.jpg: Ikebukuro-Tokyo---2024-06 004.jpg、RuinDig/Yuki Uchida、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Ikebukuro-Tokyo---2024-06_004.jpg
+- 78.jpg: Ikebukuro2007.jpg、Komont、Public domain、https://commons.wikimedia.org/wiki/File:Ikebukuro2007.jpg
+- 79.jpg: Ikebukuro seibu 20060807151604 (8675545036).jpg、inunami、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Ikebukuro_seibu_20060807151604_(8675545036).jpg
+- 80.jpg: SEIYU Asagaya.jpg、ITA-ATU、Public domain、https://commons.wikimedia.org/wiki/File:SEIYU_Asagaya.jpg
+- 81.jpg: 阿佐ヶ谷 SEIYU 2010 (4258620897).jpg、Satoshi Kobayashi from Tokyo, Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:阿佐ヶ谷_SEIYU_2010_(4258620897).jpg
+- 82.jpg: Seiyu foodmagazine20100504.jpg、Ik06、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Seiyu_foodmagazine20100504.jpg
+- 83.jpg: Ikebukuro (49820213623).jpg、Dick Thomas Johnson from Tokyo, Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Ikebukuro_(49820213623).jpg
+- 84.jpg: Sunshine City entrance 2025-10-29.jpg、Asanagi、CC0、https://commons.wikimedia.org/wiki/File:Sunshine_City_entrance_2025-10-29.jpg
+- 85.jpg: Tamachi (53147140476).jpg、Dick Thomas Johnson from Tokyo, Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Tamachi_(53147140476).jpg
+- 86.jpg: Tamachi Sta 2020,7.jpg、Rebirth10、CC BY 3.0、https://commons.wikimedia.org/wiki/File:Tamachi_Sta_2020,7.jpg
+- 87.jpg: Telephone-booths-Wi-Fi-spot-Tokyo-Japan.jpg、RuinDig/Yuki Uchida、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Telephone-booths-Wi-Fi-spot-Tokyo-Japan.jpg
+- 88.jpg: 田町駅前大工事中 (55334223219).jpg、Nori Norisa from 熊谷市, Japan、CC BY 4.0、https://commons.wikimedia.org/wiki/File:田町駅前大工事中_(55334223219).jpg
+- 89.jpg: Tamachi station @ Mita @ Minato City (14214609996).jpg、Guilhem Vellut from Annecy, France、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Tamachi_station_@_Mita_@_Minato_City_(14214609996).jpg
+- 90.jpg: Tamachistation-mitaentrance-westentrance-jan27-2015.jpg、Nesnad、CC BY 3.0、https://commons.wikimedia.org/wiki/File:Tamachistation-mitaentrance-westentrance-jan27-2015.jpg
+- 91.jpg: Lawson Qol Yoyogi-ekimae te Yoyogi 1-chōme, -15 oktober 2020 14：18.jpg、Real Estate Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Lawson_Qol_Yoyogi-ekimae_te_Yoyogi_1-chōme,_-15_oktober_2020_14：18.jpg
+- 92.jpg: Lawson Glow (38289404082).jpg、Aleister Kelman from Tokyo, Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Lawson_Glow_(38289404082).jpg
+- 93.jpg: Lawson store and researchers' dorm, University of Tokyo.jpg、Tokyo538、CC0、https://commons.wikimedia.org/wiki/File:Lawson_store_and_researchers'_dorm,_University_of_Tokyo.jpg
+- 94.jpg: Seibu Ikebukuro Line - Nerima stn platform - May 4 2019.jpeg、Nesnad、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Seibu_Ikebukuro_Line_-_Nerima_stn_platform_-_May_4_2019.jpeg
+- 101.jpg: Yutenji-STA Central-Gate.jpg、MaedaAkihiko、CC0、https://commons.wikimedia.org/wiki/File:Yutenji-STA_Central-Gate.jpg
+- 102.jpg: Yutenji-STA South-Gate.jpg、MaedaAkihiko、CC0、https://commons.wikimedia.org/wiki/File:Yutenji-STA_South-Gate.jpg
+- 103.jpg: Kasai Police Station Nishi-Kasai Ekimae Koban.jpg、Suikotei、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Kasai_Police_Station_Nishi-Kasai_Ekimae_Koban.jpg
+- 104.jpg: Resona Bank Nishi-Kasai Branch.jpg、Suikotei、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Resona_Bank_Nishi-Kasai_Branch.jpg
+- 105.jpg: Kita-Ayase Station North-gate.jpg、にっしーーー、CC0、https://commons.wikimedia.org/wiki/File:Kita-Ayase_Station_North-gate.jpg
+- 106.jpg: Kita-ayase-station-building2022.jpg、Tokyo-Good、CC0、https://commons.wikimedia.org/wiki/File:Kita-ayase-station-building2022.jpg
+- 107.jpg: 環七通り側の駅舎前のロータリー.jpg、Souka Kinmei、CC BY 4.0、https://commons.wikimedia.org/wiki/File:環七通り側の駅舎前のロータリー.jpg
+- 108.jpg: Kabukicho (53147807215).jpg、Dick Thomas Johnson from Tokyo, Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Kabukicho_(53147807215).jpg
+- 109.jpg: Kabukicho red gate and colorful neon street signs at night 01.jpg、ノボホショコロトソ、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Kabukicho_red_gate_and_colorful_neon_street_signs_at_night_01.jpg
+- 110.jpg: Dogenzaka-shita Crossing 2020-04-19.jpg、Asanagi、CC0、https://commons.wikimedia.org/wiki/File:Dogenzaka-shita_Crossing_2020-04-19.jpg
+- 111.jpg: Dogenzaka 2-26 new buildings, dogenzaka-dori 道玄坂通.jpg、Syced、CC0、https://commons.wikimedia.org/wiki/File:Dogenzaka_2-26_new_buildings,_dogenzaka-dori_道玄坂通.jpg
+- 112.jpg: Finance companies near Nihonbashi (45945).jpg、Syced、CC0、https://commons.wikimedia.org/wiki/File:Finance_companies_near_Nihonbashi_(45945).jpg
+- 113.jpg: Walk in Chuo-ku 5.jpg、Syced、CC0、https://commons.wikimedia.org/wiki/File:Walk_in_Chuo-ku_5.jpg
+- 114.jpg: 3 Chome Kanda Ogawamachi, Chiyoda-ku, Tōkyō-to 101-0052, Japan - panoramio (18).jpg、運転太郎、CC BY 3.0、https://commons.wikimedia.org/wiki/File:3_Chome_Kanda_Ogawamachi,_Chiyoda-ku,_Tōkyō-to_101-0052,_Japan_-_panoramio_(18).jpg
+- 115.jpg: Denenchofu streetscape.jpeg、Syced、CC0、https://commons.wikimedia.org/wiki/File:Denenchofu_streetscape.jpeg
+- 116.jpg: Walk in Denenchofu.jpg、Syced、CC0、https://commons.wikimedia.org/wiki/File:Walk_in_Denenchofu.jpg
+- 117.jpg: Oizumi-gakuen 1.jpg、Douglas Paul Perkins、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Oizumi-gakuen_1.jpg
+- 118.jpg: Seijo 2chome post office.jpg、鋸香具師、CC0、https://commons.wikimedia.org/wiki/File:Seijo_2chome_post_office.jpg
+- 119.jpg: Aoyama Cemetery (9080439995).jpg、Guilhem Vellut from Annecy, France、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Aoyama_Cemetery_(9080439995).jpg
+- 120.jpg: Views around Aoyama graveyard.jpg、Syced、CC0、https://commons.wikimedia.org/wiki/File:Views_around_Aoyama_graveyard.jpg
+- 121.jpg: August 2007, Shinjuku Gyoen.jpg、Syced、CC0、https://commons.wikimedia.org/wiki/File:August_2007,_Shinjuku_Gyoen.jpg
+- 122.jpg: Shinjuku Gyoen National Garden, Tokyo, 20240822 1447 5457.jpg、Jakub Hałun、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_National_Garden,_Tokyo,_20240822_1447_5457.jpg
+- 123.jpg: Hatanodai Station.jpg、Syced、CC0、https://commons.wikimedia.org/wiki/File:Hatanodai_Station.jpg
+- 124.jpg: Hatanodai station east exit - 2016-7-1.jpg、Nesnad、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Hatanodai_station_east_exit_-_2016-7-1.jpg
+- 125.jpg: Shin-Okubo Station - 2022 April 7 various.jpeg、Nesnad、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Shin-Okubo_Station_-_2022_April_7_various.jpeg
+- 126.jpg: Shin Okubo (52481092761).jpg、Dick Thomas Johnson from Tokyo, Japan、CC BY 2.0、https://commons.wikimedia.org/wiki/File:Shin_Okubo_(52481092761).jpg
+- 127.jpg: Ogawamachi Sanseido.jpg、Beryllium Transistor、CC0、https://commons.wikimedia.org/wiki/File:Ogawamachi_Sanseido.jpg
+- 128.jpg: Oizumi-gakuen 2.jpg、Douglas Paul Perkins、CC BY 4.0、https://commons.wikimedia.org/wiki/File:Oizumi-gakuen_2.jpg
+- 129.jpg: Houses in Denenchofu.jpeg、Syced、CC0、https://commons.wikimedia.org/wiki/File:Houses_in_Denenchofu.jpeg
+- 130.jpg: Seijo police box setagaya.jpg、鋸香具師、CC0、https://commons.wikimedia.org/wiki/File:Seijo_police_box_setagaya.jpg
