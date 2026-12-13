@@ -517,9 +517,11 @@ def candidates(rows):
     }
 
 
-def render(n, lines, scenes):
-    out = HERE / "out" / f"opening{n}"
-    mp4 = HERE / "candidates" / f"opening{n}.mp4"
+def render(n, lines, scenes, out=None, mp4=None):
+    """Narrate `lines` with VOICEVOX and draw scene k over line k. The body sections (../body/) pass their own `out`
+    (narration cache) and `mp4`; the openings default to out/opening<n>/ and candidates/opening<n>.mp4."""
+    out = Path(out) if out else HERE / "out" / f"opening{n}"
+    mp4 = Path(mp4) if mp4 else HERE / "candidates" / f"opening{n}.mp4"
     out.mkdir(parents=True, exist_ok=True)
     said = out / "lines.json"
     old = json.loads(said.read_text()) if said.exists() else []
