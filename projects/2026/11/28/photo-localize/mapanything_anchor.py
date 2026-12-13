@@ -1,4 +1,4 @@
-"""Every photo of a set placed in the city model's frame, from one photo geo.photo_solve placed (MapAnything).
+"""Every photo of a set placed in the city model's frame, from one photo localize.photo_solve placed (MapAnything).
 
     python mapanything_anchor.py <photo dir> <anchor photo name> <anchor solve.json> <out.json> [--no-anchor]
 

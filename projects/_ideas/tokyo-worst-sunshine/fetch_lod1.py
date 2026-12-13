@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "packages/pipeline"))
 
-from buildings import plateau_3d as p  # noqa: E402
+from plateau_pp import plateau_3d as p  # noqa: E402
 
 TILESET = "https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13-bldg-lod1-2025/tileset.json"
 BBOX = [139.56, 35.52, 139.92, 35.82]   # the 23 wards with a margin

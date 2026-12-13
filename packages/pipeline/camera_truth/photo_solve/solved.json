@@ -1,5 +1,5 @@
 {
- "how": "geo/photo_solve.py from the photo file alone (pixels and EXIF); no person picked or looked",
+ "how": "localize/photo_solve.py from the photo file alone (pixels and EXIF); no person picked or looked",
  "frame": "metres east, north and up (ellipsoid height) from each photo's EXIF GPS position (origin)",
  "photos": [
   {

@@ -1,6 +1,6 @@
 import unittest
 
-from buildings import plausibility as pl
+from plateau_pp import plausibility as pl
 
 
 def square(lon, lat, d=0.0005, **tags):

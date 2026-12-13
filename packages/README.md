@@ -1,11 +1,11 @@
 # 3D Buildings
 
-3D Buildings は `pipeline/buildings/plateau_3d.py` で3D Tilesをシーン範囲に切り出し、GLBとローカルマニフェストに固定した後、rendererのMapLibreカスタムレイヤーで描画します。再生中にPLATEAUの配信サーバーへタイルを問い合わせません。
+3D Buildings は `pipeline/plateau_pp/plateau_3d.py` で3D Tilesをシーン範囲に切り出し、GLBとローカルマニフェストに固定した後、rendererのMapLibreカスタムレイヤーで描画します。再生中にPLATEAUの配信サーバーへタイルを問い合わせません。
 
 ## データ準備
 
 ```sh
-python3 packages/pipeline/buildings/plateau_3d.py 'https://example.invalid/tileset.json' \
+python3 packages/pipeline/plateau_pp/plateau_3d.py 'https://example.invalid/tileset.json' \
   --bbox 139.775 35.680 139.810 35.718 \
   --out projects/example/assets/plateau \
   --orthophoto projects/example/assets/ortho.png \
@@ -18,7 +18,7 @@ python3 packages/pipeline/buildings/plateau_3d.py 'https://example.invalid/tiles
 
 ### 外観パレットと OSM 補完
 
-- `--orthophoto` を指定すると、`pipeline/buildings/building_appearance.py` が PLATEAU 各建物の footprint 領域（または重心の近傍）から代表色をサンプリングし、屋上緑化・防水シート等の緑・紫成分を抑えて明度・彩度を調和させた `facade_colors` を `manifest.json` に記録します。元の写真テクスチャのみを持つ建物は `null` となり、元のテクスチャが保持されます。
+- `--orthophoto` を指定すると、`pipeline/plateau_pp/building_appearance.py` が PLATEAU 各建物の footprint 領域（または重心の近傍）から代表色をサンプリングし、屋上緑化・防水シート等の緑・紫成分を抑えて明度・彩度を調和させた `facade_colors` を `manifest.json` に記録します。元の写真テクスチャのみを持つ建物は `null` となり、元のテクスチャが保持されます。
 - `--osm-geojson` を指定すると、PLATEAU の建物 ID および `feature_centroids` に含まれない OSM 建物ポリゴン（`Polygon` / `MultiPolygon`、穴あきポリゴン対応）を `height` または `building:levels × 3m` で押し出し、`_BATCHID` と `facade_colors` を備えたローカル GLB（`kind: "osm-proxy"`）として `manifest.json` へ追記します。
 - `--citygml-geojson` に CityGML から用意した建物 footprint と高さの FeatureCollection を渡すと、詳細タイルに ID がない建物を `citygml-proxy` として追加します。`height` はメートル、位置は WGS84 の経度・緯度で指定します。既存の `color` 属性（未調和の明色や屋上緑化色は自動調和）またはオルソ由来の色を利用します。CityGML 自体の GeoJSON 変換はこの CLI の対象外です。
 - 両方の GeoJSON を渡した場合、OSM 建物と CityGML footprint の交差面積が OSM 建物の面積の 10% を超える建物は除外します。CityGML footprint を渡さない場合は従来の重心内包判定にフォールバックするため、部分重複の検出は不完全です。この空間判定には Shapely 2 が必要です。Draco 圧縮タイルの建物単位の位置・色の抽出には DracoPy 2 が必要です。両方とも `packages/pipeline/requirements-dev.txt` に記載しています。
@@ -49,10 +49,10 @@ rendererは動画開始前にマニフェストとモデルを読み込み、WGS
 
 | モジュール | すること |
 |---|---|
-| `buildings/plateau_mesh.py` | `buildings/plateau_3d.py` が固定したタイルの全三角形を、1 つの東・北・上 (メートル) の座標系へ集めて `tris.npz` に書く |
+| `plateau_pp/plateau_mesh.py` | `plateau_pp/plateau_3d.py` が固定したタイルの全三角形を、1 つの東・北・上 (メートル) の座標系へ集めて `tris.npz` に書く |
 | `geo/skyline_match.py` | 建物と空の境界線を、モデルと写真の両方から読み、立ち位置と向きごとの費用を出す |
-| `geo/upright.py` | 写真の中の垂直な線 (壁や窓の縦の線) が集まる点から、カメラの仰角とロールを読む。焦点距離が要る。`photo_solve` はこの値のまわりだけを探す |
-| `geo/photo_place.py` | 写真 1 枚の位置・向き・上向き・ロール・画角を全幅探索し、`result.json`、重ね描き、`cams.json`、`mesh.npz` を書く |
+| `localize/upright.py` | 写真の中の垂直な線 (壁や窓の縦の線) が集まる点から、カメラの仰角とロールを読む。焦点距離が要る。`photo_solve` はこの値のまわりだけを探す |
+| `localize/photo_place.py` | 写真 1 枚の位置・向き・上向き・ロール・画角を全幅探索し、`result.json`、重ね描き、`cams.json`、`mesh.npz` を書く |
 | `photos/people_removal.py` | 検出マスクを広げて人を埋める。見落としは箱で囲んで埋め直す (`refill`) |
 | `video/camera_path.py` | 写真の位置と向きを基準にしたキーフレームから、フレームごとのカメラを作る |
 | `video/frame_check.py` | 書き出したフレームの明るさを全部確かめ、暗いフレームを挙げる |

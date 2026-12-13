@@ -8,11 +8,11 @@ from PIL import Image
 
 from support import import_pipeline
 
-cp = import_pipeline('buildings.city_proxy')
-bh = import_pipeline('buildings.building_heights')
-gs = import_pipeline('buildings.glb_spatial')
-p3 = import_pipeline('buildings.plateau_3d')
-fa = import_pipeline('buildings.facade_archetypes')
+cp = import_pipeline('plateau_pp.city_proxy')
+bh = import_pipeline('plateau_pp.building_heights')
+gs = import_pipeline('plateau_pp.glb_spatial')
+p3 = import_pipeline('plateau_pp.plateau_3d')
+fa = import_pipeline('plateau_pp.facade_archetypes')
 
 BBOX = [139.30, 35.74, 139.34, 35.77]
 LAT0 = 35.755
@@ -134,7 +134,7 @@ class CityProxyTest(unittest.TestCase):
         self.assertEqual((records['gsi/same']['height'], records['gsi/same']['source']), (12.0, 'osm:levels'))
 
     def test_a_small_footprint_never_becomes_a_needle(self):
-        # whatever the tags say, a 5 m x 5 m footprint is not 180 m tall (buildings.plausibility)
+        # whatever the tags say, a 5 m x 5 m footprint is not 180 m tall (plateau_pp.plausibility)
         piece = rect(139.32, 35.75, 5, 5)
         osm = [feature('way/mast', rect(139.32, 35.75, 5.2, 5.2), height='180')]
         directory, manifest = self.build([feature('gsi/piece', piece, vt_code=3102)], osm_features=osm)

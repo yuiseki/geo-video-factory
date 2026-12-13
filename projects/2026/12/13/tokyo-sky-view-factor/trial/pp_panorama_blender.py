@@ -1,4 +1,4 @@
-"""Render a PLATEAU++ scene (.blend from packages/pipeline/plateau_inf/pp_scene.py) as the panorama pc_panorama.py
+"""Render a PLATEAU++ scene (.blend from packages/pipeline/scene/pp_scene.py) as the panorama pc_panorama.py
 draws: from the local origin at <eye z> metres on the ellipsoid, azimuth 90 to 270 (east, south, west), elevation 0
 to 62, 10 pixels a degree, the sky transparent.
 

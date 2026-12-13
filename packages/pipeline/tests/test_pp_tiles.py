@@ -9,8 +9,8 @@ from unittest import mock
 
 from support import import_pipeline
 
-pt = import_pipeline("buildings.pp_tiles")
-gsf = import_pipeline("buildings.gsi_footprints")
+pt = import_pipeline("plateau_pp.pp_tiles")
+gsf = import_pipeline("plateau_pp.gsi_footprints")
 
 REGION_DEG = [139.79, 35.70, 139.80, 35.71]
 
@@ -41,20 +41,20 @@ class Store(unittest.TestCase):
 
         self.fetch = fetch
         patches = [
-            mock.patch("buildings.plateau_3d._parse_tile",
+            mock.patch("plateau_pp.plateau_3d._parse_tile",
                        side_effect=lambda raw, uri: (b"glb:" + uri.encode(), ["a", "b"], [1.0, 2.0, 3.0], {})),
-            mock.patch("buildings.plateau_3d._resize_glb_textures", side_effect=lambda glb, limit: glb),
-            mock.patch("buildings.glb_spatial.extract_glb_feature_centroids",
+            mock.patch("plateau_pp.plateau_3d._resize_glb_textures", side_effect=lambda glb, limit: glb),
+            mock.patch("plateau_pp.glb_spatial.extract_glb_feature_centroids",
                        return_value={"a": [139.795, 35.705], "b": [139.796, 35.705]}),
-            mock.patch("buildings.glb_spatial.extract_glb_feature_shapes", return_value={
+            mock.patch("plateau_pp.glb_spatial.extract_glb_feature_shapes", return_value={
                 "a": {"lonlat": [139.795, 35.705], "height": 20.0, "area": 400.0},
                 "b": {"lonlat": [139.796, 35.705], "height": 155.0, "area": 2.0}}),
-            mock.patch("buildings.glb_spatial.extract_glb_feature_heights",
+            mock.patch("plateau_pp.glb_spatial.extract_glb_feature_heights",
                        return_value={"a": {"lonlat": [139.795, 35.705], "height": 20.0}}),
-            mock.patch("buildings.plausibility.implausible", side_effect=self.implausible),
-            mock.patch("buildings.glb_strip.drop_features", side_effect=lambda glb, drop: glb + b"-dropped"),
-            mock.patch("buildings.gsi_footprints.orthophoto_texture", side_effect=self.photo),
-            mock.patch("buildings.pp_bake.bake_untextured", side_effect=lambda glb, *a: glb + b"-baked"),
+            mock.patch("plateau_pp.plausibility.implausible", side_effect=self.implausible),
+            mock.patch("plateau_pp.glb_strip.drop_features", side_effect=lambda glb, drop: glb + b"-dropped"),
+            mock.patch("plateau_pp.gsi_footprints.orthophoto_texture", side_effect=self.photo),
+            mock.patch("plateau_pp.pp_bake.bake_untextured", side_effect=lambda glb, *a: glb + b"-baked"),
         ]
         for p in patches:
             p.start()
@@ -83,7 +83,7 @@ class Store(unittest.TestCase):
         self.assertEqual(len(self.fetched), 1)                    # the second box reads the store
 
     def test_a_tile_is_judged_by_what_stands_around_the_tile_not_around_a_box(self):
-        from buildings.plateau_pp import CONTEXT_M, grow
+        from plateau_pp.plateau_pp import CONTEXT_M, grow
         with mock.patch.object(pt, "osm_around", side_effect=self.osm):
             entry = pt.plateau_tile(leaf("t2"), Path("/gsi"), self.fetch)
         self.assertEqual(self.osm_boxes, [grow(pt._degrees(leaf("t2")["region"]), CONTEXT_M)])
@@ -122,14 +122,14 @@ class Proxy(unittest.TestCase):
             return raw + b"-ecef", [9.0, 9.0, 9.0]
 
         patches = [
-            mock.patch("buildings.gsi_footprints.fetch_gsi_buildings", return_value=[self.mine, self.next]),
-            mock.patch("buildings.gsi_footprints.dem_sampler", return_value=lambda lon, lat: 0.0),
-            mock.patch("buildings.gsi_footprints.orthophoto_texture", side_effect=lambda box, gsi, zoom=18: (object(), box)),
-            mock.patch("buildings.plateau_3d._leaf_items", return_value=[]),
-            mock.patch("buildings.city_proxy.build_city_proxy_tile", side_effect=proxy),
-            mock.patch("buildings.pp_bake.bake_proxy", side_effect=lambda raw, ids, photo, bounds: raw + b"-baked"),
-            mock.patch("buildings.enu_rtc.to_rtc", side_effect=to_rtc),
-            mock.patch("buildings.plateau_pp.cell_models", return_value=lambda lon, lat: {}),
+            mock.patch("plateau_pp.gsi_footprints.fetch_gsi_buildings", return_value=[self.mine, self.next]),
+            mock.patch("plateau_pp.gsi_footprints.dem_sampler", return_value=lambda lon, lat: 0.0),
+            mock.patch("plateau_pp.gsi_footprints.orthophoto_texture", side_effect=lambda box, gsi, zoom=18: (object(), box)),
+            mock.patch("plateau_pp.plateau_3d._leaf_items", return_value=[]),
+            mock.patch("plateau_pp.city_proxy.build_city_proxy_tile", side_effect=proxy),
+            mock.patch("plateau_pp.pp_bake.bake_proxy", side_effect=lambda raw, ids, photo, bounds: raw + b"-baked"),
+            mock.patch("plateau_pp.enu_rtc.to_rtc", side_effect=to_rtc),
+            mock.patch("plateau_pp.plateau_pp.cell_models", return_value=lambda lon, lat: {}),
             mock.patch.object(pt, "osm_around", return_value=[]),
         ]
         for p in patches:
@@ -173,8 +173,8 @@ class Assemble(unittest.TestCase):
         patches = [
             mock.patch.object(pt, "plateau_tile", side_effect=plateau_tile),
             mock.patch.object(pt, "proxy_tile", return_value=[]),
-            mock.patch("buildings.plateau_3d._cached_fetcher", return_value=lambda u: b""),
-            mock.patch("buildings.plateau_3d._leaf_items",
+            mock.patch("plateau_pp.plateau_3d._cached_fetcher", return_value=lambda u: b""),
+            mock.patch("plateau_pp.plateau_3d._leaf_items",
                        side_effect=lambda tileset, box, fetch: [leaf("west"), leaf("east")] if box[0] > 139.5
                        else [leaf("west")]),
         ]

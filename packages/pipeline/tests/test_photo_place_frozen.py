@@ -9,10 +9,10 @@ import numpy as np
 
 from support import import_pipeline
 
-pp = import_pipeline("geo.photo_place")
+pp = import_pipeline("localize.photo_place")
 pe = import_pipeline("photos.photo_exif")
-pb = import_pipeline("buildings.plateau_building")
-ps = import_pipeline("geo.photo_solve")
+pb = import_pipeline("plateau_pp.plateau_building")
+ps = import_pipeline("localize.photo_solve")
 
 PHOTOS = Path(__file__).resolve().parents[1] / "camera_truth" / "photos"
 FROZEN = {
@@ -27,7 +27,7 @@ FROZEN = {
 
 def ready():
     try:
-        from buildings.pp_tiles import store
+        from plateau_pp.pp_tiles import store
         return any(store().glob("plateau/*/*.json"))
     except Exception:
         return False

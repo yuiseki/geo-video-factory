@@ -13,7 +13,7 @@ read -r DIR LON LAT GZ BOX < <("${LIM[@]}" uv run -q --no-project --with numpy -
   --with pillow --with DracoPy python "$T/sun3d_prep.py" "$LABEL" "$W" | tail -1)
 OUT=$T/out/sun3d/$DIR
 mkdir -p "$OUT"
-"${LIM[@]}" blender -b --factory-startup -P "$REPO/packages/pipeline/plateau_inf/pp_scene.py" -- "$W/scene.blend" \
+"${LIM[@]}" blender -b --factory-startup -P "$REPO/packages/pipeline/scene/pp_scene.py" -- "$W/scene.blend" \
   "$BOX/manifest.json" --origin="$LON,$LAT" --ground-z="$GZ" --centre=0,0 --radius=650 --baked-look --proxy-lift=36.7
 "${LIM[@]}" blender -b "$W/scene.blend" -P "$T/pp_sun3d_blender.py" -- "$OUT" "$W/sun.json" "0,0,$GZ" "$CAM" 16 "" "" \
   "$W/eyes.json"

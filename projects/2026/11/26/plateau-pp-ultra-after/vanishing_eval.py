@@ -1,4 +1,4 @@
-"""Whether the level lines of Shibuya's street photos tell the camera's turn, against PLATEAU's walls (geo/vanishing.py).
+"""Whether the level lines of Shibuya's street photos tell the camera's turn, against PLATEAU's walls (localize/vanishing.py).
 
     python projects/2026/11/26/plateau-pp-ultra-after/vanishing_eval.py [--above=<elevation deg>]
 
@@ -20,7 +20,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[4] / "packages" / "pipeline"))
 import placement_eval as pe  # noqa: E402
 from geo import skyline_match as sm  # noqa: E402
-from geo import vanishing as vp  # noqa: E402
+from localize import vanishing as vp  # noqa: E402
 from photos import photo_store  # noqa: E402
 
 WIDTH = 800

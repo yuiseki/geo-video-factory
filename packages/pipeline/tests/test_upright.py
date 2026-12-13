@@ -5,8 +5,8 @@ import numpy as np
 
 from support import import_pipeline
 
-up = import_pipeline("geo.upright")
-pp = import_pipeline("geo.photo_place")
+up = import_pipeline("localize.upright")
+pp = import_pipeline("localize.photo_place")
 
 F, W, H = 1000.0, 1300, 975
 

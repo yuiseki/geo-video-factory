@@ -3,7 +3,7 @@
 
     prepare_shibuya_plateau_pp.py <out dir> [--bbox=w,s,e,n] [--cache=dir]
 
-The steps, including taking out buildings that cannot be real, are packages/pipeline/buildings/plateau_pp.py;
+The steps, including taking out buildings that cannot be real, are packages/pipeline/plateau_pp/plateau_pp.py;
 this only gives them Shibuya's box and seed. Needs packages/pipeline/requirements-dev.txt and OVERPASS_URL set
 to your own Overpass instance. Run under the host's resource limits."""
 from __future__ import annotations
@@ -13,7 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[7]
 sys.path.insert(0, str(REPO / "packages/pipeline"))
-from buildings import plateau_pp  # noqa: E402
+from plateau_pp import plateau_pp  # noqa: E402
 
 # the zoom-14 view at the start of the descent: every building the camera frames (pp-v2 and later)
 BBOX = [139.6706, 35.6458, 139.7306, 35.6728]

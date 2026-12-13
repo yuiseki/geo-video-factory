@@ -12,12 +12,12 @@ under the host's resource limits):
              the others; world leaves their cameras out, see photos/photo_use.py); --include-gyazo[=<gyazo.json>]
              also the owner's #publish_as_cc0 Gyazo photos within --gyazo-radius=300 m of the centre (the liminal
              catalogue's gyazo.json by default, which the repository ignores; photos/gyazo_photos.py)
-    tris     the PLATEAU++ v0.1.0 mesh in east/north/up metres around the area's centre (buildings/plateau_mesh.py)
+    tris     the PLATEAU++ v0.1.0 mesh in east/north/up metres around the area's centre (plateau_pp/plateau_mesh.py)
     sfm      pycolmap: SIFT on every image (--threads=6), exhaustive matching, incremental mapping
              -> work/<name>/sfm/sparse/<k>
-    anchors  geo/photo_place.py on up to --anchors geotagged photos within 300 m, those of the largest SfM model first
+    anchors  localize/photo_place.py on up to --anchors geotagged photos within 300 m, those of the largest SfM model first
              (the skyline search: today's only way to place a photo on the city without SfM)
-    world    plateau_inf/sfm_to_world.py with every anchor -> work/<name>/world/cams.json; when SfM joined fewer than 10
+    world    localize/sfm_to_world.py with every anchor -> work/<name>/world/cams.json; when SfM joined fewer than 10
              photos, the photos placed one by one are the cameras instead, but those placed at a cost below
              --min-cost (0: none; no roofline read, see photo_place --min-sky) are left out, and with --alone those
              whose place the photo does not decide (geo/photo_place.alone: a place 10 m away fits as well)
@@ -115,7 +115,7 @@ def step_photos(name, area, opts):
 def step_tris(name, area, opts):
     info = json.loads((HERE / "out" / name / "scene.json").read_text())
     lon, lat = area["center"]
-    subprocess.run([sys.executable, str(PIPE / "buildings/plateau_mesh.py"), str(REPO / info["plateau_pp"]),
+    subprocess.run([sys.executable, str(PIPE / "plateau_pp/plateau_mesh.py"), str(REPO / info["plateau_pp"]),
                     str(work(name) / "tris.npz"), str(lon), str(lat)], check=True)
 
 
@@ -185,7 +185,7 @@ def step_anchors(name, area, opts):
         if (out / "cams.json").exists():
             continue
         out.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run([sys.executable, str(PIPE / "geo/photo_place.py"), str(w / "images" / nm), str(w / "tris.npz"),
+        r = subprocess.run([sys.executable, str(PIPE / "localize/photo_place.py"), str(w / "images" / nm), str(w / "tris.npz"),
                             str(out), f"{e:.1f}", f"{n:.1f}", f"{hfov:.1f}", "--radius=60", f"--key={Path(nm).stem}"],
                            capture_output=True, text=True)
         (out / "run.log").write_text(r.stdout + r.stderr)
@@ -203,7 +203,7 @@ def step_world(name, area, opts):
         cams = {}
         index = json.loads((w / "images.json").read_text())
         floor = float(opts.get("min-cost", 0))
-        from geo.photo_place import alone
+        from localize.photo_place import alone
         for f in anchors:
             result = json.loads((Path(f).parent / "result.json").read_text())
             if floor > 0 and result["best"]["cost"] < floor:  # no roofline was read: placed anywhere at cost 0
@@ -225,7 +225,7 @@ def step_world(name, area, opts):
         print(f"SfM models {summary}: {len(cams)} photos placed one by one are the cameras")
         drop_registration(w)
         return
-    subprocess.run([sys.executable, "-m", "plateau_inf.sfm_to_world", str(largest_model(w)), str(w / "images"),
+    subprocess.run([sys.executable, "-m", "localize.sfm_to_world", str(largest_model(w)), str(w / "images"),
                     str(w / "tris.npz"), str(w / "world"), *anchors], check=True, cwd=PIPE)
     drop_registration(w)
 

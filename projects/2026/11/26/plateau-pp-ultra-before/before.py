@@ -3,7 +3,7 @@
     OVERPASS_URL=<your Overpass> python projects/2026/11/26/plateau-pp-ultra-before/before.py [name ...]
 
 Run from the repository root with packages/pipeline's Python, under the host's resource limits; blender on PATH.
-Per area: PLATEAU++ v0.1.0 from the versioned shared cache (plateau_pp.cached), the ground height (ground_of), a scene with plateau_inf/pp_scene.py (Shibuya also gets
+Per area: PLATEAU++ v0.1.0 from the versioned shared cache (plateau_pp.cached), the ground height (ground_of), a scene with scene/pp_scene.py (Shibuya also gets
 the CC0 world model's photo atlases and ground; other areas their atlas_before.py atlas when it exists), then three
 views (render_views.py). Nothing here is improved: this
 is the baseline the plateau-pp-ultra-after project compares against. out/ is rebuilt every run.
@@ -17,8 +17,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[4]
 sys.path.insert(0, str(REPO / "packages" / "pipeline"))
-from buildings.gsi_footprints import dem_sampler  # noqa: E402
-from buildings.plateau_pp import cached  # noqa: E402
+from plateau_pp.gsi_footprints import dem_sampler  # noqa: E402
+from plateau_pp.plateau_pp import cached  # noqa: E402
 from shared_cache import gsi_dir  # noqa: E402
 
 GEOID_M = 36.7
@@ -84,7 +84,7 @@ def render_area(area: dict, r: float, out: Path, layers=before_layers, views=HER
         if grounds:
             args.append("--ground=" + ",".join(grounds))
         subprocess.run(["blender", "-b", "--factory-startup", "-P",
-                        str(REPO / "packages/pipeline/plateau_inf/pp_scene.py"), "--", *args],
+                        str(REPO / "packages/pipeline/scene/pp_scene.py"), "--", *args],
                        check=True, stdout=open(out / f"{t}_scene.log", "w"), stderr=subprocess.STDOUT)
         with open(out / f"{t}_render.log", "w") as log:
             for view in VIEWS:       # one Blender per view: EEVEE in one session sometimes drew the previous camera

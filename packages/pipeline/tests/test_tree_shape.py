@@ -5,7 +5,7 @@ import numpy as np
 
 from support import import_pipeline
 
-ts = import_pipeline("plateau_inf.tree_shape")
+ts = import_pipeline("scene.tree_shape")
 
 
 def extent(mesh, part=None):

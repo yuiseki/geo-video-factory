@@ -3,7 +3,7 @@ pp_ortho_blender.py to lay under the 3D buildings in place of the grey road plan
 
 usage: ortho_ground.py <lon> <lat> <half size m> <out png> [px per m]
 
-The frame is buildings.blender_geo.local_meters (east = dlon * 111320 cos(lat0), north = dlat * 110950), as pp_scene
+The frame is scene.blender_geo.local_meters (east = dlon * 111320 cos(lat0), north = dlat * 110950), as pp_scene
 uses. The png's top edge is north = +half, its left edge east = -half. Tiles are cached in out/open_sky/_gsi_photo/.
 Credit: 地理院タイル (全国最新写真 シームレス) を加工.
 """

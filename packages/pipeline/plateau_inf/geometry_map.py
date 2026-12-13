@@ -12,8 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-from buildings import glb_spatial as gs
-from buildings.plateau_mesh import enu_frame
+from plateau_pp import glb_spatial as gs
+from plateau_pp.plateau_mesh import enu_frame
 
 OVERPASS = os.environ.get("OVERPASS_URL", "https://overpass.yuiseki.net/api/interpreter")
 

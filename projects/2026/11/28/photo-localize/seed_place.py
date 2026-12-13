@@ -3,7 +3,7 @@
     python seed_place.py <cameras.json> <photo name> <photo file> <work dir> <ground z>
 
 <cameras.json> is what mapanything_anchor.py writes (cameras in metres east, north, up from its "origin").
-geo.photo_solve keeps its place step's answer in <work>/place/result.json and place/cams.json and reads them
+localize.photo_solve keeps its place step's answer in <work>/place/result.json and place/cams.json and reads them
 instead of searching when they exist; this writes both, so photo_solve goes straight to the target building, SAM's
 masks and the silhouette fit. The camera is moved to the photo's own origin (its EXIF position, as photo_solve's
 step_exif reads it), its intrinsics are scaled from the model's working size to the photo's, and the eye is put at
@@ -45,7 +45,7 @@ def main(argv):
     cams, name, photo, work, ground = json.load(open(argv[0])), argv[1], Path(argv[2]), Path(argv[3]), float(argv[4])
     from PIL import Image, ImageOps
     sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "packages" / "pipeline"))
-    from geo.photo_solve import step_exif
+    from localize.photo_solve import step_exif
     work.mkdir(parents=True, exist_ok=True)
     ex = step_exif(photo, work)
     w, h = ImageOps.exif_transpose(Image.open(photo)).size

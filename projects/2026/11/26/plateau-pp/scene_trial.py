@@ -14,10 +14,10 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[4] / "packages" / "pipeline"))
-from buildings import blender_geo as bg  # noqa: E402
-from buildings.glb_spatial import _identity_mat4, _mesh_world_matrices  # noqa: E402
-from buildings.glb_strip import _decode  # noqa: E402
-from buildings.plateau_3d import glb_chunks  # noqa: E402
+from scene import blender_geo as bg  # noqa: E402
+from plateau_pp.glb_spatial import _identity_mat4, _mesh_world_matrices  # noqa: E402
+from plateau_pp.glb_strip import _decode  # noqa: E402
+from plateau_pp.plateau_3d import glb_chunks  # noqa: E402
 
 GEOID_M = 36.7      # ellipsoid minus orthometric height around western Tokyo: puts the filled-in tiles (orthometric) on PLATEAU's ground
 

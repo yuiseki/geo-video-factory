@@ -1,3 +1,4 @@
+import ast
 import re
 import subprocess
 import unittest
@@ -9,6 +10,18 @@ MAX_MODULE_LINES = 400
 # Directories under packages/pipeline that are not ours: a local virtualenv holds thousands of long third-party
 # modules, and CI has none, so without this the size check passes there and fails on a developer's machine.
 NOT_OURS = {"tests", ".venv", "venv", "site-packages", "__pycache__"}
+
+# Allowed inter-subpackage dependencies (strict DAG separating PLATEAU++ and PLATEAU Infinite).
+ALLOWED_DEPS: dict[str, set[str]] = {
+    "geo": set(),
+    "photos": set(),
+    "narration": set(),
+    "plateau_pp": {"geo"},
+    "plateau_inf": {"plateau_pp", "photos"},
+    "localize": {"geo", "photos", "plateau_pp", "plateau_inf"},
+    "scene": {"plateau_pp", "plateau_inf", "localize"},
+    "video": {"narration"},
+}
 
 
 def pipeline_modules() -> list[Path]:
@@ -37,9 +50,14 @@ class ArchitectureTests(unittest.TestCase):
             self.assertFalse(NOT_OURS.intersection(path.relative_to(PIPELINE_DIR).parts), path)
 
     def test_no_script_imports_a_pipeline_module_by_its_old_flat_name(self):
-        """The modules live in subpackages (buildings, geo, photos, video, narration, plateau_inf). A script that still says
-        `import ambient_bgm` only fails when someone runs it, and the Blender scripts cannot be run in CI at all."""
-        names = sorted({p.stem for p in pipeline_modules() if p.parent != PIPELINE_DIR and p.stem != "__init__"})
+        """The modules live in subpackages (plateau_pp, plateau_inf, localize, geo, photos, scene, video, narration).
+        A script that still says `import ambient_bgm` only fails when someone runs it, and the Blender scripts cannot
+        be run in CI at all."""
+        subpkgs = set(ALLOWED_DEPS) | {"world_model"}
+        names = sorted({
+            p.stem for p in pipeline_modules()
+            if p.parent != PIPELINE_DIR and p.stem != "__init__" and p.stem not in subpkgs
+        })
         flat = re.compile(r"^\s*(?:import (?:%s)\b|from (?:%s) import\b)" % ("|".join(names), "|".join(names)))
         tracked = subprocess.run(
             ["git", "ls-files", "-z", "--", "packages/*.py", "projects/*.py", ".agents/*.py"],
@@ -54,6 +72,27 @@ class ArchitectureTests(unittest.TestCase):
                 if flat.match(line):
                     stale.append(f"{rel}:{number}: {line.strip()}")
         self.assertEqual(stale, [], "import these from their subpackage, e.g. `from narration import ambient_bgm`")
+
+    def test_subpackage_dependencies_follow_layered_dag(self):
+        """PLATEAU++ (plateau_pp) and PLATEAU Infinite (plateau_inf) stay cleanly separated without circular deps."""
+        subpkgs = set(ALLOWED_DEPS)
+        violations = []
+        for path in pipeline_modules():
+            rel = path.relative_to(PIPELINE_DIR)
+            if len(rel.parts) < 2 or rel.parts[0] not in subpkgs:
+                continue
+            src_pkg = rel.parts[0]
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                targets = []
+                if isinstance(node, ast.Import):
+                    targets = [a.name.split(".")[0] for a in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    targets = [node.module.split(".")[0]]
+                for tgt_pkg in targets:
+                    if tgt_pkg in subpkgs and tgt_pkg != src_pkg and tgt_pkg not in ALLOWED_DEPS[src_pkg]:
+                        violations.append(f"{rel}: {src_pkg} -> {tgt_pkg}")
+        self.assertEqual(violations, [], f"disallowed subpackage dependencies: {violations}")
 
 
 if __name__ == "__main__":

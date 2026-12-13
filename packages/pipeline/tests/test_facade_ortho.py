@@ -6,7 +6,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from buildings import facade_ortho as fo  # noqa: E402
+from plateau_inf import facade_ortho as fo  # noqa: E402
 
 
 def look_at(eye, target):

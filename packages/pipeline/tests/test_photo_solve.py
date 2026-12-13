@@ -6,7 +6,7 @@ import numpy as np
 
 from support import import_pipeline
 
-ps = import_pipeline("geo.photo_solve")
+ps = import_pipeline("localize.photo_solve")
 
 R = np.eye(3).tolist()
 
@@ -48,7 +48,7 @@ SOLVED = Path(__file__).resolve().parents[1] / "camera_truth" / "photo_solve" / 
 
 def _store_ready():
     try:
-        from buildings.pp_tiles import store
+        from plateau_pp.pp_tiles import store
         return any(store().glob("plateau/*/*.json"))
     except Exception:
         return False
@@ -67,8 +67,8 @@ class Tris(unittest.TestCase):
             self.assertEqual(len(asked), 1)                    # the box came first
             return np.zeros((5, 3, 3))
         with tempfile.TemporaryDirectory() as d, \
-                mock.patch("buildings.plateau_pp.cached", lambda box: asked.append(box)), \
-                mock.patch("buildings.plateau_building.area_triangles", area):
+                mock.patch("plateau_pp.plateau_pp.cached", lambda box: asked.append(box)), \
+                mock.patch("plateau_pp.plateau_building.area_triangles", area):
             f = ps.step_tris(ex, Path(d))
             self.assertEqual(np.load(f)["tris"].shape, (5, 3, 3))
             ps.step_tris(ex, Path(d))                          # kept: neither asked for nor read again
@@ -177,7 +177,7 @@ class Scene(unittest.TestCase):
         from unittest import mock
         asked = []
         ex = {"lon": 139.7, "lat": 35.6}
-        with tempfile.TemporaryDirectory() as d, mock.patch("buildings.plateau_pp.cached", lambda box: asked.append(box)):
+        with tempfile.TemporaryDirectory() as d, mock.patch("plateau_pp.plateau_pp.cached", lambda box: asked.append(box)):
             ps.step_scene(ex, {"eye": [360.0, -70.0, 3.0]}, Path(d))
             ps.step_scene(ex, {"eye": [360.0, -70.0, 3.0]}, Path(d))
         self.assertEqual(len(asked), 1)
@@ -213,8 +213,8 @@ class Kept(unittest.TestCase):
     def test_every_kept_camera_is_what_its_coarse_camera_and_masks_give(self):
         import json
         from PIL import Image
-        from buildings.plateau_building import area_triangles, building_triangles
-        from plateau_inf.silhouette_pose import solve
+        from plateau_pp.plateau_building import area_triangles, building_triangles
+        from localize.silhouette_pose import solve
         doc = json.loads(SOLVED.read_text())
         for p in doc["photos"]:
             with self.subTest(photo=p["file"]):

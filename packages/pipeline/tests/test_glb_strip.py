@@ -5,8 +5,8 @@ import unittest
 import DracoPy
 import numpy as np
 
-from buildings import glb_spatial as gs
-from buildings.glb_strip import drop_features
+from plateau_pp import glb_spatial as gs
+from plateau_pp.glb_strip import drop_features
 
 # two buildings, one triangle each: feature 0 near the origin, feature 1 five metres east
 POINTS = np.array([[0, 0, 0], [1, 0, 0], [0, 0, 1], [5, 0, 0], [6, 0, 0], [5, 0, 1]], np.float32)

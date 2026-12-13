@@ -3,7 +3,7 @@ import unittest
 
 from support import import_pipeline
 
-jis = import_pipeline("buildings.jis_mesh")
+jis = import_pipeline("geo.jis_mesh")
 
 
 class Mesh(unittest.TestCase):

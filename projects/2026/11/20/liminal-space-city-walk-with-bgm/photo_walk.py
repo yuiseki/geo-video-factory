@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "packages/pipeline"))
-from photos.photo_push import write_push_in  # noqa: E402  (sub-pixel push-in; zoompan juddered)
+from video.photo_push import write_push_in  # noqa: E402  (sub-pixel push-in; zoompan juddered)
 
 W, H, FPS = 1920, 1080, 24  # 1080p: packages/pipeline/video/video_qa.py requires it for YouTube
 HOLD, FADE = 5.5, 1.5  # seconds on screen per photo, crossfade length

@@ -10,11 +10,11 @@ from PIL import Image
 
 from support import import_pipeline
 
-pp_bake = import_pipeline("buildings.pp_bake")
-glb_spatial = import_pipeline("buildings.glb_spatial")
-plateau_3d = import_pipeline("buildings.plateau_3d")
-city_proxy = import_pipeline("buildings.city_proxy")
-facade_tiles = import_pipeline("buildings.facade_tiles")
+pp_bake = import_pipeline("plateau_pp.pp_bake")
+glb_spatial = import_pipeline("plateau_pp.glb_spatial")
+plateau_3d = import_pipeline("plateau_pp.plateau_3d")
+city_proxy = import_pipeline("plateau_pp.city_proxy")
+facade_tiles = import_pipeline("plateau_pp.facade_tiles")
 
 LON, LAT, H = 139.69, 35.69, 40.0
 RTC = list(glb_spatial._ecef(LON, LAT, H))

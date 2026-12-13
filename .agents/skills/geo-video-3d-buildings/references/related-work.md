@@ -24,7 +24,7 @@
 
 どちらも使わない。このリポジトリの描画系には Unreal が無く、レシピを外へ持ち出せるか分からない。PLATEAU Infinite の建物や場面を再配布できる形に保つには、単体の再配布を禁じる素材も、ライセンスの無い素材も入れられない。
 
-代わりに、木はコードから生成する (`packages/pipeline/plateau_inf/tree_shape.py`)。置き場所と樹種は OSM の `natural=tree` と `natural=tree_row` から読む (`osm_street_trees.py`)。Valley から取り入れる考え方は、参照種の形態から種ごとに数個体を生成して並べる作り方で、植え込みや草地を足すときに使える。
+代わりに、木はコードから生成する (`packages/pipeline/scene/tree_shape.py`)。置き場所と樹種は OSM の `natural=tree` と `natural=tree_row` から読む (`osm_street_trees.py`)。Valley から取り入れる考え方は、参照種の形態から種ごとに数個体を生成して並べる作り方で、植え込みや草地を足すときに使える。
 
 ## dashsplat (2026-11-30)
 

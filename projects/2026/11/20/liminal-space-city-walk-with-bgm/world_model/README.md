@@ -12,10 +12,10 @@ photo_sources.tsv      v0.2 の映像の壁と地面に入りうる写真の出�
 描き方 (packages/pipeline から):
 
 ```
-blender -b --factory-startup -P plateau_inf/pp_scene.py -- <out.blend> <PLATEAU++ manifest.json> --atlas=... --ground=...
-bash plateau_inf/render_shot_wd.sh <scene.blend> <out dir> <この magic_shots.py> <shot> <first> <last>
-python -m plateau_inf.world_camera <この magic_shots.py> <scene tris.npz>      # 壁に近づきすぎるショットを探す
-WORLD=... FLYOUT=... MACOUT=... bash plateau_inf/render_edit.sh <edit.json> <out dir>
+blender -b --factory-startup -P scene/pp_scene.py -- <out.blend> <PLATEAU++ manifest.json> --atlas=... --ground=...
+bash scene/render_shot_wd.sh <scene.blend> <out dir> <この magic_shots.py> <shot> <first> <last>
+python -m scene.world_camera <この magic_shots.py> <scene tris.npz>      # 壁に近づきすぎるショットを探す
+WORLD=... FLYOUT=... MACOUT=... bash video/render_edit.sh <edit.json> <out dir>
 ```
 
 座標は (139.7005, 35.6595) を原点とする東、北、上のメートル、高さは PLATEAU の楕円体高 (交差点の地面 52.8)。

@@ -1,6 +1,6 @@
 import unittest
 
-from plateau_inf import edit_frames as ef
+from video import edit_frames as ef
 
 
 class Schedule(unittest.TestCase):

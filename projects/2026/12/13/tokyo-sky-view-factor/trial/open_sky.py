@@ -304,7 +304,7 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
     under = dsm[row, col] - ground > HEADROOM_M        # a deck, a canopy or an eave over the eye's cell
     # The point cloud calls a pedestrian deck or a station roof deck "ground" too. Where its ground stands more than
     # HEADROOM_M off the GSI DEM, the eye is not where the OSM way is (at street level), so it is left out.
-    from buildings.gsi_dem_grid import dem_grid_sampler
+    from plateau_pp.gsi_dem_grid import dem_grid_sampler
     from shared_cache import gsi_dir
     dem = dem_grid_sampler(tr.bbox_around(*origin, reach + 20), gsi_dir())(ll[:, 0], ll[:, 1])
     off_ground = np.abs(ground - dem) > HEADROOM_M
@@ -383,9 +383,9 @@ def plateau_upper(origin, picks, out: Path, reach=NEAR_M):
     """The PLATEAU++ SVF (buildings, bridges, LOD3 roads) of each pick, in place: the upper bound."""
     if not picks:
         return
-    from buildings import plateau_pp
-    from buildings.gsi_dem_grid import dem_grid_sampler
-    from buildings.plateau_mesh import GEOID_M, manifest_triangles
+    from plateau_pp import plateau_pp
+    from plateau_pp.gsi_dem_grid import dem_grid_sampler
+    from plateau_pp.plateau_mesh import GEOID_M, manifest_triangles
     from shared_cache import gsi_dir
     box = plateau_pp.cached(tr.bbox_around(*origin, reach + RADIUS_M))
     tris = manifest_triangles(box, *origin).astype(float)

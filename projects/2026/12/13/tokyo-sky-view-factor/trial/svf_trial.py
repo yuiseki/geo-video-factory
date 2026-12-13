@@ -26,12 +26,12 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[5]
 sys.path.insert(0, str(REPO / "packages" / "pipeline"))
 
-from buildings import plateau_pp  # noqa: E402
-from buildings.plateau_3d import prepare_tiles  # noqa: E402
-from buildings.gsi_dem_grid import dem_grid_sampler  # noqa: E402
-from buildings.plateau_mesh import GEOID_M, enu_frame, manifest_triangles  # noqa: E402
+from plateau_pp import plateau_pp  # noqa: E402
+from plateau_pp.plateau_3d import prepare_tiles  # noqa: E402
+from plateau_pp.gsi_dem_grid import dem_grid_sampler  # noqa: E402
+from plateau_pp.plateau_mesh import GEOID_M, enu_frame, manifest_triangles  # noqa: E402
 from shared_cache import gsi_dir  # noqa: E402
-from buildings import glb_spatial as gs  # noqa: E402
+from plateau_pp import glb_spatial as gs  # noqa: E402
 from geo import sky_view as sv  # noqa: E402
 
 MARGIN_M = 300.0        # buildings read around the inner square: the SVF radius

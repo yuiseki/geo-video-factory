@@ -9,9 +9,9 @@ import numpy as np
 
 from support import import_pipeline
 
-er = import_pipeline("buildings.enu_rtc")
-gs = import_pipeline("buildings.glb_spatial")
-p3 = import_pipeline("buildings.plateau_3d")
+er = import_pipeline("plateau_pp.enu_rtc")
+gs = import_pipeline("plateau_pp.glb_spatial")
+p3 = import_pipeline("plateau_pp.plateau_3d")
 
 LON0, LAT0, GEOID = 139.79, 35.71, 36.7
 

@@ -15,7 +15,7 @@ build() {
   local b=$1 t0 out dir
   t0=$(date +%s)
   echo "== box $b $(date +%H:%M:%S)"
-  out=$($LIMIT "$PY" -m buildings.plateau_pp --bbox="$b" 2>&1 | tail -2) || true
+  out=$($LIMIT "$PY" -m plateau_pp.plateau_pp --bbox="$b" 2>&1 | tail -2) || true
   echo "$out"
   dir=$(echo "$out" | grep -o '/.*boxes/[0-9a-f]*' | tail -1 || true)
   if [ -n "$dir" ] && [ -f "$dir/manifest.json" ]; then

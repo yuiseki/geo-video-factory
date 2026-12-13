@@ -10,8 +10,8 @@ import numpy as np
 
 from support import import_pipeline
 
-pb = import_pipeline("buildings.plateau_building")
-pm = import_pipeline("buildings.plateau_mesh")
+pb = import_pipeline("plateau_pp.plateau_building")
+pm = import_pipeline("plateau_pp.plateau_mesh")
 from test_glb_strip import POINTS, draco_glb, plain_glb  # noqa: E402  (needs the pipeline on the path)
 
 RTC = [-3959000.0, 3345000.0, 3704000.0]

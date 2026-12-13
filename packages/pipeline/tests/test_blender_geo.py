@@ -5,8 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from buildings import blender_geo as bg  # noqa: E402
-from buildings import glb_local  # noqa: E402
+from scene import blender_geo as bg  # noqa: E402
+from scene import glb_local  # noqa: E402
 
 
 def _apply(matrix, point):

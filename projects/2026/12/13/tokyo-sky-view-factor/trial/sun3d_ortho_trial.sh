@@ -16,7 +16,7 @@ WHICH=0                 # same camera and size as out/sun3d/<dir>: only the colo
 [ -n "${SUN3D_RES:-}" ] && WHICH=""
 mkdir -p "$OUT"
 "${LIM[@]}" uv run -q --no-project --with numpy --with pillow python "$T/ortho_ground.py" "$LON" "$LAT" "$HALF" "$W/ortho.png"
-"${LIM[@]}" blender -b --factory-startup -P "$REPO/packages/pipeline/plateau_inf/pp_scene.py" -- "$W/scene.blend" \
+"${LIM[@]}" blender -b --factory-startup -P "$REPO/packages/pipeline/scene/pp_scene.py" -- "$W/scene.blend" \
   "$BOX/manifest.json" --origin="$LON,$LAT" --ground-z="$GZ" --centre=0,0 --radius=650 --baked-look --proxy-lift=36.7
 SUN3D_ORTHO="$W/ortho.png,$HALF" "${LIM[@]}" blender -b "$W/scene.blend" -P "$T/pp_sun3d_blender.py" -- "$OUT" \
   "$W/sun.json" "0,0,$GZ" "$CAM" 16 "$WHICH" "" "$W/eyes.json"

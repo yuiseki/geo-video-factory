@@ -30,9 +30,9 @@ def station_dir_and_origin(label):
 
 def main(label, work, half=700.0):
     import svf_trial as tr
-    from buildings import plateau_pp
-    from buildings.gsi_dem_grid import dem_grid_sampler
-    from buildings.plateau_mesh import GEOID_M
+    from plateau_pp import plateau_pp
+    from plateau_pp.gsi_dem_grid import dem_grid_sampler
+    from plateau_pp.plateau_mesh import GEOID_M
     from shared_cache import gsi_dir
     work = Path(work); work.mkdir(parents=True, exist_ok=True)
     key, (lon, lat) = station_dir_and_origin(label)

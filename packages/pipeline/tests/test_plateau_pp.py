@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from buildings import glb_spatial as gs
-from buildings import plateau_pp
+from plateau_pp import glb_spatial as gs
+from plateau_pp import plateau_pp
 
 from test_glb_strip import plain_glb
 
@@ -78,7 +78,7 @@ class Build(unittest.TestCase):
     """build(): the box is assembled from the per-tile store (pp_tiles); what each tile holds is tested there."""
 
     def test_build_assembles_the_box_from_the_store(self):
-        with mock.patch("buildings.pp_tiles.assemble", return_value={"tile_count": 0, "plateau_building_count": 0,
+        with mock.patch("plateau_pp.pp_tiles.assemble", return_value={"tile_count": 0, "plateau_building_count": 0,
                         "city_proxy_building_count": 0, "removed_buildings": []}) as assemble:
             plateau_pp.build(Path("/tmp/box"), [139.0, 35.0, 139.01, 35.01])
         out, bbox, tileset, gsi, seed = assemble.call_args.args

@@ -1,6 +1,6 @@
 # PLATEAU++ v0.1.0
 
-PLATEAU++ (`packages/pipeline/buildings/plateau_pp.py`) の最初の版を定めるプロジェクトです。
+PLATEAU++ (`packages/pipeline/plateau_pp/plateau_pp.py`) の最初の版を定めるプロジェクトです。
 建物の見た目を GLB そのものに焼き込み、ブラウザのレンダラーでも Blender でも、glTF の標準の範囲だけで同じに見えるようにします。
 
 ## なぜ焼き込むのか
@@ -12,7 +12,7 @@ PLATEAU++ (`packages/pipeline/buildings/plateau_pp.py`) の最初の版を定め
 ## v0.1.0 の範囲
 
 1. 取得: PLATEAU から取ったままのタイルと地理院タイルは、共有キャッシュ (`$GEO_VIDEO_CACHE`、既定は `tmp/.cache/` の `plateau-raw/` と `gsi/`) から読む。
-2. 実在しえない建物を外す: `buildings/plausibility.py`。
+2. 実在しえない建物を外す: `plateau_pp/plausibility.py`。
 3. 焼き込み:
    - テクスチャの無い PLATEAU の建物は、上向きの面を屋根のプリミティブに分け、地理院の写真 (z18) をタイルの範囲で切り出して埋め込み、真上から投影した UV を付ける。
    - 残りの面は壁のプリミティブにし、ID と高さで決まる色 (`city_proxy.wall_hex`) を頂点色 (COLOR_0) で持たせる。

@@ -26,8 +26,8 @@ from pyproj import Geod  # noqa: E402
 from shapely import contains_xy  # noqa: E402
 from shapely.geometry import MultiPoint  # noqa: E402
 
-from buildings.glb_spatial import _ecef, _feature_ecef_points  # noqa: E402
-from buildings.gsi_footprints import dem_sampler  # noqa: E402
+from plateau_pp.glb_spatial import _ecef, _feature_ecef_points  # noqa: E402
+from plateau_pp.gsi_footprints import dem_sampler  # noqa: E402
 from shared_cache import cache_root  # noqa: E402
 
 R = 6371000.0
