@@ -58,7 +58,7 @@ PICKS, APART_M = 3, 150.0
 HEADROOM_M = 2.5
 EYE_M = 1.5
 WINTER_DAY = "2026-12-22"   # the winter solstice
-SUN_HOURS = (8, 16)         # the hours the Building Standards Act counts for shade, as tokyo-worst-sunshine does
+SUN_HOURS = (8, 16)         # true solar time (真太陽時): the hours the Building Standards Act counts for shade
 SUN_STEP_MIN = 10
 LAYERS = ["13-brid-lod2-2025", "13-tran-lod3-2025"]
 
@@ -125,6 +125,23 @@ def area_eyes(open_areas, disc):
 
 def lonlat(xy, origin):
     return np.c_[origin[0] + xy[:, 0] / tr.KX(origin[1]), origin[1] + xy[:, 1] / tr.KY]
+
+
+def solar_noon_clock(lon, lat, day=WINTER_DAY):
+    """The clock time (JST, hours) at which the sun crosses the meridian at lon, lat on `day`: the highest of its
+    elevations a second apart between 11:00 and 12:30."""
+    from datetime import datetime, timedelta, timezone
+    from geo.sun_hours import sun_position
+    start = datetime.fromisoformat(day).replace(tzinfo=timezone(timedelta(hours=9))) + timedelta(hours=11)
+    times = [start + timedelta(seconds=s) for s in range(0, 5400)]
+    _, el = sun_position(lon, lat, times)
+    return 11 + int(np.argmax(el)) / 3600
+
+
+def solar_window(lon, lat, day=WINTER_DAY):
+    """SUN_HOURS in true solar time, as clock hours (JST): in Tokyo about 21 minutes earlier than 8:00 to 16:00."""
+    off = solar_noon_clock(lon, lat, day) - 12
+    return SUN_HOURS[0] + off, SUN_HOURS[1] + off
 
 
 def station_polygon(label, origin):
@@ -254,7 +271,7 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
     eyes = np.c_[px, py, ground + EYE_M]
     ok = measured & ~under & ~off_ground
     from geo.sun_hours import day_positions
-    _, sun_az, sun_el = day_positions(*origin, WINTER_DAY, *SUN_HOURS, SUN_STEP_MIN)
+    _, sun_az, sun_el = day_positions(*origin, WINTER_DAY, *solar_window(*origin), SUN_STEP_MIN)
     svf = np.full(len(xy), np.nan)
     sun = np.full(len(xy), np.nan)                     # hours of sun on the winter solstice, 8 to 16
     sky = sv.raster_skyline(dsm, corner, COARSE_M, eyes[ok], bins=180, radius=RADIUS_M, start=1.0)
