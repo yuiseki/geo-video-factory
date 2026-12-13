@@ -190,9 +190,11 @@ def scene_both(fig, u, line):
     caption(fig, line)
 
 
-def scene_ring(fig, u, line, rows, filled=(), headline=("山手線 30 駅", "日だまり 1 位は？"), light=True, hidden=()):
+def scene_ring(fig, u, line, rows, filled=(), headline=("山手線 30 駅", "日だまり 1 位は？"), light=True, hidden=(),
+               inward=()):
     """The loop. With light, the names come on one by one; `filled` stations (names) get their hours' colour and value,
-    `hidden` ones a gold "?" (the top that the video keeps for the end). The corner counts the filled ones."""
+    `hidden` ones a gold "?" (the top that the video keeps for the end). The corner counts the filled ones. `inward`
+    names are written under their circle, inside the loop (巣鴨 would sit under 駒込's circle)."""
     ax = fig.add_axes([0.05, 0.13, 0.55, 0.85]); ax.set_facecolor(BG)
     lon = np.array([r["lon"] for r in rows]); lat = np.array([r["lat"] for r in rows])
     x, y = lon * np.cos(np.radians(35.7)), lat
@@ -214,8 +216,12 @@ def scene_ring(fig, u, line, rows, filled=(), headline=("山手線 30 駅", "日
         if on:
             ux, uy = xi - x.mean(), yi - y.mean()
             d = np.hypot(ux, uy)
-            ax.text(xi + ux / d * 0.0035, yi + uy / d * 0.0035, r["name"], ha="left" if ux > 0 else "right",
-                    va="center", fontsize=16, weight="bold", color="white", zorder=4)
+            if r["name"] in inward:      # straight towards the middle of the loop, under the circle
+                ax.text(xi, yi - 0.0045, r["name"], ha="center", va="top", fontsize=16, weight="bold", color="white",
+                        zorder=4)
+            else:
+                ax.text(xi + ux / d * 0.0035, yi + uy / d * 0.0035, r["name"], ha="left" if ux > 0 else "right",
+                        va="center", fontsize=16, weight="bold", color="white", zorder=4)
     ax.set_aspect("equal"); ax.axis("off"); ax.margins(0.22)
     outline(fig.text(0.60, 0.62, headline[0], color="white", fontsize=64, weight="black", va="center"), 72)
     outline(fig.text(0.60, 0.45, headline[1], color=SUN, fontsize=64, weight="black", va="center"), 64)
