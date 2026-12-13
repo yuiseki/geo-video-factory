@@ -1,0 +1,60 @@
+東京23区で、歩いて5分で行けるコンビニが一番多い町はどこでしょうか。
+この動画では、東京23区を250 m四方のマス8,210個に分け、マスの真ん中から実際の道を歩いて5分で行ける範囲を経路探索で求めて、その中のコンビニを数えました。区の順位が割り方でひっくり返る話、真ん中の6区だけが違うチェーンの地図、予想よりずっと少ない町、小さな駅の出店バトル、一番近いコンビニまで700 mを超える町をたどり、最後に、東京で一番コンビニに支配された町を明かします。
+
+0:00 東京で一番、コンビニに支配された町は？
+0:53 3分で3社、物差しは徒歩5分
+2:17 立ち上げた東京、山はどこにある
+2:58 区の順位は、ひっくり返る
+3:51 真ん中の6区だけが違う
+5:02 予想よりずっと少ない町
+6:57 小さな駅の、壮絶な出店バトル
+8:29 一番近いコンビニまで700 mを超える町
+9:22 東京で一番、コンビニに支配された町
+11:07 おわりに
+
+この動画が面白いと思ったら、チャンネル登録と、高評価を、よろしくお願いします。
+「この町も調べてほしい」「こんな地理の調査もしてほしい」というアイデアがあったら、ぜひコメント欄で教えてください。
+
+■ 歩いて5分で行けるコンビニが多い町
+1位 豊島区 東池袋一丁目 35店 (うちファミリーマート23店)
+2位 新宿区 歌舞伎町二丁目 34店
+3位 豊島区 池袋二丁目 33店
+4位 新宿区 歌舞伎町一丁目 32店
+4位 豊島区 東池袋三丁目 32店
+町の数は、その町の中のマスのうち、一番多いマスの数です。
+
+■ 数え方について
+・店は、セブン-イレブン、ファミリーマート、ローソン、ミニストップ、デイリーヤマザキの5つのチェーンです (AllThePlaces、2026年12月5日の取得分)。NewDays などの小さなチェーンと、チェーンでない店は入っていません。
+・歩いて5分の範囲は、OpenStreetMap の道を使って、経路探索エンジン Valhalla で求めました。団地やタワーマンションの敷地の中の道は、地図に無いことがあります。
+・駅の構内やビルの上の階の店も、地上の店と同じ1店として数えています。
+・昼にいる人は、国土交通省の人流オープンデータ (2019年、平日の11時から14時の滞在人口) を、町に面積で配ったものです。
+・店の数の予想は、住む人、昼にいる人、駅の乗り降りの数などから、統計の式 (負の二項回帰) で求めたものです。
+・第一種低層住居専用地域には、基本的にコンビニを建てられません (建築基準法 別表第二)。許可を受けて建つ例外もあります。
+・池袋にファミリーマートが多い理由は、手がかりを4つ挙げましたが、言い切れる証拠は見つかっていません。
+
+■ 出典
+店の位置：AllThePlaces (CC0)
+地図データ・歩く道：© OpenStreetMap contributors (ODbL)
+人口：総務省統計局 国勢調査 2020 (250 mメッシュ、e-Stat)
+区と町の境界：e-Stat 国勢調査 境界データ
+昼にいる人：国土交通省「全国の人流オープンデータ」(CC BY 4.0) を加工
+駅の乗降客数：国土数値情報 (駅別乗降客数データ、国土交通省) を加工
+用途地域：国土交通省 都市計画決定 GIS データ (CC BY 4.0) を加工
+空中写真と標高：国土地理院 (地理院タイル「全国最新写真 (シームレス)」、標高タイル) を加工
+
+写真 (Wikimedia Commons)
+・FamilyMart Yoyogi 1-chōme、7-Eleven Yoyogi-eki-kitaguchi、Lawson Qol Yoyogi-ekimae：Real Estate Japan (CC BY 2.0)
+・East entrance of Ikebukuro Station (2枚)、Seibu Ikebukuro Main Store east side：Asanagi (CC0)
+・Yutenji-STA Central-Gate、Yutenji-STA South-Gate：MaedaAkihiko (CC0)
+・Kita-ayase-station-building2022：Tokyo-Good (CC0)
+・Finance companies near Nihonbashi、Houses in Denenchofu：Syced (CC0)
+・Kabukicho red gate and colorful neon street signs at night 01：ノボホショコロトソ (CC BY 4.0)
+・3 Chome Kanda Ogawamachi、Humax Ikebukuro (Sunshine 60-straat)：運転太郎 (CC BY 3.0)
+・Aoyama Cemetery：Guilhem Vellut (CC BY 2.0)
+・Shinjuku Gyoen National Garden：Jakub Hałun (CC BY 4.0)
+・Hatanodai station east exit、Tamachi station Mita entrance：Nesnad (CC BY 4.0、CC BY 3.0)
+・Higashi-Kurume Sta TOMONY：Rebirth10 (CC BY 3.0)
+・Sunshine60：inunami (CC BY 2.0)
+・三井住友銀行 伊予銀行 ampm 2010：Junpei Abe (CC BY 2.0)
+
+声：VOICEVOX:雀松朱司
