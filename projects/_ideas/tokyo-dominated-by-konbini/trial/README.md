@@ -55,7 +55,7 @@ uv run --with 'duckdb>=1.5.5' python -I <スクリプト> <OSM の parquet の�
 
 ## make_opening_shot.py
 
-冒頭のダイジェスト (opening.md) の 8 つのショットを `trial/shots/opening.json` に書き出し、立ち上げるメッシュの GeoJSON を `work/opening/cells.geojson` に書く。walk5_*.py の後、chocho.duckdb のある所で `python make_opening_shot.py <このプロジェクトのディレクトリ> <出力 JSON>` と流す。動きの秒は、手元の VOICEVOX (127.0.0.1:50021) に各セリフを読ませて測った長さから決める。写真は `work/photos/` を読む。書き出しはリポジトリの根から `node packages/renderer/dist/src/render.js <プロジェクト>/trial/shots/opening.json --project <プロジェクト> --out <プロジェクト>/trial/out/opening`。
+冒頭のダイジェスト (opening.md) の 8 つのショットを `trial/shots/opening.json` に書き出し、立ち上げるメッシュの GeoJSON を `work/opening/cells.geojson` に書く。walk5_*.py の後、chocho.duckdb のある所で `python make_opening_shot.py <このプロジェクトのディレクトリ> <出力 JSON>` と流す。動きの秒は、手元の VOICEVOX (127.0.0.1:50021) に各セリフを読ませて測った長さから決める。写真は `work/photos/` を読む。書き出しはリポジトリの根から `node packages/renderer/dist/src/render.js <プロジェクト>/trial/shots/opening.json --project <プロジェクト> --out <プロジェクト>/trial/out/opening`。書き出したら、見る人が開く `opening/candidates/opening.mp4` に毎回コピーして上書きする (trial/out は作業用で、人が見る場所ではない)。
 
 ## walk5_iso.py、walk5_count.py、walk5_summary.py
 

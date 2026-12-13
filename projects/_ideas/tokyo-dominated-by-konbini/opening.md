@@ -1,6 +1,6 @@
 # 冒頭のダイジェストの案
 
-東京 23 区のコンビニの動画 (徒歩 5 分の物差し、research_walk5.md) の冒頭。2026-12-13、v0.2。ショットは `trial/make_opening_shot.py` が `trial/shots/opening.json` に書き出す。長さは 53 秒。
+東京 23 区のコンビニの動画 (徒歩 5 分の物差し、research_walk5.md) の冒頭。2026-12-13、v0.2。ショットは `trial/make_opening_shot.py` が `trial/shots/opening.json` に書き出す。長さは 53 秒。見るのは `opening/candidates/opening.mp4` (書き出すたびに上書きする)。
 
 ## 方針
 
