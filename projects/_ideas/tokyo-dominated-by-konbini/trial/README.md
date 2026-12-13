@@ -52,3 +52,7 @@ uv run --with 'duckdb>=1.5.5' python -I <スクリプト> <OSM の parquet の�
 ## thumb_data.py、thumbs.mjs
 
 サムネイルの候補 (thumbs.md) を描く。thumb_data.py は、池袋、田町、サンシャイン60、msb Tamachi のまわりの OSM の建物、道路、線路と、AllThePlaces の店、駅ポリゴンの 200 m の範囲、山手線の線路と駅ごとの店の数を、1 つの JSON に書き出す。座標は EPSG:6677 のメートルで、それぞれの中心からの差。thumbs.mjs は、その JSON から SVG の地図と文字を組み、Playwright で 1280x720 の PNG にする。
+
+## make_opening_shot.py
+
+冒頭の 2 つのショット (opening.md) を `trial/shots/opening.json` に書き出す。p1_chain_rank.py の後、chocho.duckdb のある所で流す。動きの秒は、手元の VOICEVOX (127.0.0.1:50021) に各セリフを読ませて測った長さから決める。書き出しは `node packages/renderer/dist/src/render.js trial/shots/opening.json --project trial --out trial/out/opening`。
