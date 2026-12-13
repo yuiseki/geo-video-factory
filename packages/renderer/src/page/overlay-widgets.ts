@@ -104,7 +104,7 @@ export function drawPanel(o: PanelOverlay, ph: Phase, t: number, inn: Inn, out: 
     el(
       'panel',
       (o.caption ? `<span class="cap" style="opacity:${inn(0.3, 0.25)}">${esc(o.caption)}</span>` : '') +
-        `<span class="frame"><img src="${imgSrc}" style="transform:translateY(${shiftY}px) scale(${zoom})"></span>` +
+        `<span class="frame"><img src="${imgSrc}" style="${o.height ? `max-height:${o.height}px;` : ''}transform:translateY(${shiftY}px) scale(${zoom})"></span>` +
         (o.credit ? `<span class="cr" style="opacity:${inn(0.3, 0.4)}">${esc(o.credit)}</span>` : ''),
       { left: x + 'px', top: y + 'px', width: (o.width ?? 720) + 'px', opacity: out, clipPath: `inset(0 ${wipe}% 0 0)` },
     );

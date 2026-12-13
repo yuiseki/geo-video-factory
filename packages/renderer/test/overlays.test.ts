@@ -173,6 +173,17 @@ test('panel and photo marker image paths lose leading slashes and are re-rooted'
   assert.ok(dom.overlay.children[2]!.innerHTML.includes('src="/img/y.jpg"'));
 });
 
+test('a card panel with a height lets its photo grow to that height instead of the default cap', () => {
+  const shot: Shot = { duration: 4, overlays: [
+    { type: 'panel', src: 'img/p.jpg', width: 900, height: 640 } as never,
+    { type: 'panel', src: 'img/q.jpg', width: 900 } as never,
+  ] };
+  setup([shot]);
+  drawOverlays(0, shot, 0.9, 'dom');
+  assert.ok(dom.overlay.children[0]!.innerHTML.includes('max-height:640px'));
+  assert.ok(!dom.overlay.children[1]!.innerHTML.includes('max-height'));
+});
+
 test('a fullscreen panel fills the frame, blurs its own photo behind it and hides the map credit', () => {
   const shot: Shot = { duration: 4, overlays: [{ type: 'panel', src: 'img/p.jpg', fullscreen: true, caption: 'cap', credit: 'cr' } as never] };
   setup([shot]);
