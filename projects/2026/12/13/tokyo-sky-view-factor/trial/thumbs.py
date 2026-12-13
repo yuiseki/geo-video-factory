@@ -137,7 +137,6 @@ def p1_ring(rows):
     big(fig, 0.56, 0.68, "山手線30駅", 78)
     big(fig, 0.56, 0.48, "日だまり", 104, "#ffd84a")
     big(fig, 0.56, 0.30, "1位の駅は？", 92)
-    fig.text(0.57, 0.17, "冬至の日照を、東京都の点群で計算", color="#cfd8ff", fontsize=30, weight="bold")
     stamp(fig, rows); save(fig, "p1_ring.png")
 
 
@@ -258,7 +257,6 @@ def p4_map(rows, key="池袋", label="池袋", hour=12):
     big(fig, 0.03, 0.70, "駅を出て", 70)
     big(fig, 0.03, 0.50, f"{max(1, int(np.ceil((pk.get('gate_on_foot_m') or pk['from_station_m']) / 80)))}分の", 84, "#ffd84a")
     big(fig, 0.03, 0.30, "日だまり", 96, "#ffd84a")
-    fig.text(0.035, 0.15, f"冬至の正午、黄は日なた、紺は日陰", color="#cfd8ff", fontsize=28, weight="bold")
     stamp(fig, rows); save(fig, "p4_map.png")
 
 
@@ -293,7 +291,6 @@ def p5_panorama(rows, pair=("池袋", "渋谷")):
         big(fig, 0.05, 0.75 - k * 0.42, f"{name}駅前", 48, col)
         big(fig, 0.95, 0.75 - k * 0.42, f"{r['hours']:.1f}時間", 54, "white", ha="right")
     big(fig, 0.5, 0.88, "冬至の太陽、ビルに隠れる駅前", 58, "white", ha="center")
-    fig.text(0.5, 0.005, "南を向いて、東から西へ。黄は日が当たる、紺はビルに隠れる", color="#cfd8ff", fontsize=24, ha="center")
     stamp(fig, rows); save(fig, "p5_panorama.png")
 
 
