@@ -76,6 +76,27 @@ def save(fig, name):
     plt.close(fig)
 
 
+def repel(fig, ax, labels, x, y, step=0.0012, rounds=60):
+    """Push a station name outward, along its own direction from the loop's centre, while its box overlaps another
+    name or a station's dot (the names stay level, so they stay readable)."""
+    fig.canvas.draw()                                 # the axes' limits settle only when drawn
+    r = fig.canvas.get_renderer()
+    dots = [ax.transData.transform((xi, yi)) for xi, yi in zip(x, y)]
+    for _ in range(rounds):
+        boxes = [t.get_window_extent(r).expanded(1.06, 1.15) for t, *_ in labels]
+        moved = False
+        for i, (t, xi, yi, dx, dy) in enumerate(labels):
+            b = boxes[i]
+            hit = any(b.overlaps(boxes[j]) for j in range(i))
+            hit = hit or any(b.x0 - 12 < px < b.x1 + 12 and b.y0 - 12 < py < b.y1 + 12 for px, py in dots)
+            if hit:
+                tx, ty = t.get_position()
+                t.set_position((tx + dx * step, ty + dy * step))
+                moved = True
+        if not moved:
+            break
+
+
 def p1_ring(rows):
     """The Yamanote loop drawn from the stations' places, each station coloured by its hours; the top 3 hidden, so the
     neighbours' names do not give number 1 away."""
@@ -85,6 +106,7 @@ def p1_ring(rows):
     lon = np.array([r["lon"] for r in rows]); lat = np.array([r["lat"] for r in rows])
     x, y = lon * np.cos(np.radians(35.7)), lat
     ax.plot(np.r_[x, x[0]], np.r_[y, y[0]], color="#9acd32", lw=14, alpha=0.55, solid_capstyle="round", zorder=1)
+    labels = []
     for r, xi, yi in zip(rows, x, y):
         top = r["rank"] <= 3
         ax.scatter(xi, yi, s=1300 if top else 420, color="#ffd84a" if top else hcol(r["hours"]),
@@ -94,9 +116,10 @@ def p1_ring(rows):
         else:
             ux, uy = xi - x.mean(), yi - y.mean()
             n = np.hypot(ux, uy)
-            ax.text(xi + ux / n * 0.0035, yi + uy / n * 0.0035, r["name"], ha="left" if ux > 0 else "right", va="center",
-                    fontsize=17, weight="bold", color="white", zorder=4)
+            labels.append((ax.text(xi + ux / n * 0.0035, yi + uy / n * 0.0035, r["name"], ha="left" if ux > 0 else "right",
+                                   va="center", fontsize=17, weight="bold", color="white", zorder=4), xi, yi, ux / n, uy / n))
     ax.set_aspect("equal"); ax.axis("off"); ax.margins(0.22)
+    repel(fig, ax, labels, x, y)
     big(fig, 0.56, 0.68, "山手線30駅", 78)
     big(fig, 0.56, 0.48, "日だまり", 104, "#ffd84a")
     big(fig, 0.56, 0.30, "1位の駅は？", 92)
@@ -171,19 +194,21 @@ def p3_fisheye(rows):
     stamp(fig, rows); save(fig, "p3_fisheye.png")
 
 
-def p4_map(rows):
-    """The top station's surroundings: every eye coloured by its hours, the best spot pinned."""
-    r = min((r for r in rows if r["real"]), key=lambda r: r["rank"])
-    eyes = [e for e in csv.DictReader(open(r["dir"] / "eyes.csv")) if e["winter_sun_h_coarse"]]
-    e = np.array([[float(x["east"]), float(x["north"]), float(x["winter_sun_h_fine"] or x["winter_sun_h_coarse"])] for x in eyes])
+def p4_map(rows, key="ueno", label="上野", hour=12):
+    """The opening's map (Ueno, not the top station, which the video keeps for the end): each walkway eye yellow if the
+    sun reaches it at `hour`, navy if not (sunlit.npz), the station's best spot pinned."""
+    r = next(r for r in rows if r["name"] == label)
+    eyes = list(csv.DictReader(open(r["dir"] / "eyes.csv")))
+    z = np.load(r["dir"] / "sunlit.npz")
+    xy = np.array([[float(eyes[i]["east"]), float(eyes[i]["north"])] for i in z["rows"]])
+    on = z["lit"][:, int((hour - 8) * 6)]
     pk = json.loads((r["dir"] / "picks.json").read_text())[0]
     fig = canvas()
     ax = fig.add_axes([0.40, 0.0, 0.60, 1.0]); ax.set_facecolor("#111827")
     sys.path.insert(0, str(HERE))
     from open_sky import station_polygon, tr
     st = json.loads((HERE / "stations.json").read_text())
-    origin = next(((v["lon"], v["lat"]) for v in st.values() if isinstance(v, dict) and v.get("label") == r["name"]),
-                  (round(r["lon"], 7), round(r["lat"], 7)))
+    origin = (st[key]["lon"], st[key]["lat"]) if key in st else (round(r["lon"], 7), round(r["lat"], 7))
     osm = max(r["dir"].glob("osm_*.json"), key=lambda f: f.stat().st_size)
     for w in json.loads(osm.read_text())["elements"]:
         g = w.get("geometry")
@@ -196,47 +221,55 @@ def p4_map(rows):
         elif "highway" in t:
             ax.plot(p[:, 0], p[:, 1], color="#3d4660", lw=2.5 if t["highway"] in ("footway", "path", "pedestrian") else 5,
                     solid_capstyle="round", zorder=0)
-    ax.scatter(e[:, 0], e[:, 1], c=[hcol(h) for h in e[:, 2]], s=70, lw=0, zorder=2)
-    if True:
-        poly = station_polygon(r["name"], origin)
-        xs, ys = (poly.exterior.xy if poly.geom_type == "Polygon" else poly.xy)
-        ax.fill(xs, ys, color="#9acd32", alpha=0.8)
-        ax.text(poly.centroid.x, poly.centroid.y, "駅", fontsize=40, weight="black", color="white", ha="center", va="center")
-    ax.scatter(pk["east"], pk["north"], s=2200, marker="v", color="#ff3b3b", edgecolor="white", lw=4, zorder=5)
+    ax.scatter(xy[~on, 0], xy[~on, 1], s=40, color="#2b3d8f", lw=0, zorder=2)
+    ax.scatter(xy[on, 0], xy[on, 1], s=70, color="#ffd84a", lw=0, zorder=3)
+    poly = station_polygon(label, origin)
+    xs, ys = poly.exterior.xy
+    ax.fill(xs, ys, color="#9acd32", alpha=0.8)
+    ax.text(poly.centroid.x, poly.centroid.y, f"{label}駅", fontsize=36, weight="black", color="white", ha="center",
+            va="center")
+    ax.scatter(pk["east"], pk["north"], s=2600, marker="v", color="#ff3b3b", edgecolor="white", lw=4, zorder=5)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(e[:, 0].min() - 20, e[:, 0].max() + 20); ax.set_ylim(e[:, 1].min() - 20, e[:, 1].max() + 20)
+    ax.set_xlim(xy[:, 0].min() - 20, xy[:, 0].max() + 20); ax.set_ylim(xy[:, 1].min() - 20, xy[:, 1].max() + 20)
     big(fig, 0.03, 0.70, "駅を出て", 70)
     big(fig, 0.03, 0.50, f"{max(1, int(np.ceil((pk.get('gate_on_foot_m') or pk['from_station_m']) / 80)))}分の", 84, "#ffd84a")
     big(fig, 0.03, 0.30, "日だまり", 96, "#ffd84a")
-    fig.text(0.035, 0.15, "山手線30駅、冬至の太陽で計算", color="#cfd8ff", fontsize=30, weight="bold")
+    fig.text(0.035, 0.15, f"冬至の正午、黄は日なた、紺は日陰", color="#cfd8ff", fontsize=28, weight="bold")
     stamp(fig, rows); save(fig, "p4_map.png")
 
 
-def panorama(ax, sky, az, el, lo=90, hi=270):
+def panorama(ax, sky, az, el, lo=90, hi=270, picture=None):
+    """The skyline as a silhouette, or the composed picture (compose_panorama.py) where there is one."""
     deg = (np.arange(len(sky)) + 0.5) * 360 / len(sky)
     m = (deg >= lo) & (deg <= hi)
     s = np.nan_to_num(sky)
     ax.axhspan(0, 90, color="#5fb0ff", zorder=1)
-    ax.fill_between(deg[m], 0, s[m], color="#111111", step="mid", zorder=2)
+    if picture is not None and picture.exists():
+        from PIL import Image
+        ax.imshow(np.asarray(Image.open(picture)), extent=(90, 270, 0, 62), aspect="auto", interpolation="bilinear",
+                  zorder=2)
+    else:
+        ax.fill_between(deg[m], 0, s[m], color="#111111", step="mid", zorder=2)
     k = (np.floor(np.asarray(az) % 360 / (360 / len(sky)))).astype(int)
     lit = (el > 0) & (el > s[k])
     ax.scatter(az[lit], el[lit], s=150, color="#ffd84a", edgecolor="white", lw=1, zorder=3)
-    ax.scatter(az[~lit & (el > 0)], el[~lit & (el > 0)], s=80, color="#9a9a9a", zorder=3)
+    ax.scatter(az[~lit & (el > 0)], el[~lit & (el > 0)], s=110, color="#2b3d8f", edgecolor="white", lw=1.2, zorder=3)
     ax.set_xlim(lo, hi); ax.set_ylim(0, 62); ax.axis("off")
 
 
-def p5_panorama(rows):
-    by = sorted([r for r in rows if r["real"] and skyline_of(r)], key=lambda r: r["rank"])
-    if len(by) < 2:
-        print("p5: needs skylines.npz for two stations", file=sys.stderr); return
+def p5_panorama(rows, pair=("上野", "渋谷")):
+    """Title 6's two stations as an eye at their best spot sees them: PLATEAU++ walls, point cloud where it has none,
+    the winter-solstice sun lit (yellow) or behind the buildings (navy, as in the opening)."""
+    by = {r["name"]: r for r in rows}
     fig = canvas()
-    for k, (r, lab, col) in enumerate([(by[0], "日だまりの駅", "#ffd84a"), (by[-1], "日陰の駅", "#8fb4ff")]):
+    for k, (name, col) in enumerate(zip(pair, ("#ffd84a", "#8fb4ff"))):
+        r = by[name]
         ax = fig.add_axes([0.03, 0.47 - k * 0.42, 0.94, 0.36])
-        panorama(ax, *skyline_of(r))
-        big(fig, 0.05, 0.75 - k * 0.42, lab, 44, col)
+        panorama(ax, *skyline_of(r), picture=r["dir"] / "panorama_composed.png")
+        big(fig, 0.05, 0.75 - k * 0.42, f"{name}駅前", 48, col)
         big(fig, 0.95, 0.75 - k * 0.42, f"{r['hours']:.1f}時間", 54, "white", ha="right")
     big(fig, 0.5, 0.88, "冬至の太陽、ビルに隠れる駅前", 58, "white", ha="center")
-    fig.text(0.5, 0.005, "南を向いて、東から西へ。黄は日が当たる、灰はビルに隠れる", color="#cfd8ff", fontsize=24, ha="center")
+    fig.text(0.5, 0.005, "南を向いて、東から西へ。黄は日が当たる、紺はビルに隠れる", color="#cfd8ff", fontsize=24, ha="center")
     stamp(fig, rows); save(fig, "p5_panorama.png")
 
 
