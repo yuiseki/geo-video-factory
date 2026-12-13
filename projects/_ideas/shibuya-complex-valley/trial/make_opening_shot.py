@@ -100,6 +100,11 @@ def at(sec):
 labels.append({'type': 'label', 'screen': [1700, 34], 'style': 'tag', 'color': '#ffffff',
                'text': f'理由 0/{REASON_TOTAL}  ' + '○' * REASON_TOTAL, 'show': [37.0 / DURATION, 1], 'fade': 0.01})
 
+# While the relief is exaggerated, say so on screen (supervisor, script v0.3): top-left corner, from the start of the
+# 1x -> 3x ramp to the end of the shot.
+labels.append({'type': 'label', 'screen': [180, 34], 'style': 'tag', 'color': '#ffffff',
+               'text': '標高方向を3倍に強調', 'show': [11.0 / DURATION, 1], 'fade': 0.01})
+
 shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False, 'dem': 'gsi5a',
@@ -141,7 +146,7 @@ shot = {
             {'at': 10.6, 'text': '地面の高さの差を、3倍にすると、', 'speech': '地面の高さの差を、三倍にすると、'},
             {'at': 13.9, 'text': '渋谷駅は、谷の底にあることが分かります。'},
             {'at': 17.6, 'text': 'その谷の底に、ビルが詰め込まれています。'},
-            {'at': 23.3, 'text': '鉄道と道路も、すべて谷の底の渋谷駅に集まります。'},
+            {'at': 23.3, 'text': '鉄道は谷の底に集まり、そこを大きな道路が横切ります。'},
             {'at': 27.6, 'text': 'だから、渋谷駅は、複雑なのです。'},
             {'at': 31.2, 'text': 'みなさんは、渋谷駅で、乗り換えに迷ったことはあるでしょうか？'},
             {'at': 36.3, 'text': '渋谷駅が複雑になった理由は、全部で7つあります。', 'speech': '渋谷駅が複雑になった理由は、全部で七つあります。'},
