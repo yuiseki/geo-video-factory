@@ -666,11 +666,15 @@ def sun3d_frame(d, key, t, x0=480, w=960):
     return np.asarray(img)[:, x0:x0 + w]
 
 
-def scene_3d_pair(fig, u, line, left=("池袋_ortho_g0.6", "池袋", "池袋駅前", SUN), right=("渋谷_ortho_g0.6", "渋谷", "渋谷駅前", "#8fb4ff")):
+WIDE = "_ortho_g0.6_960x1080_160_50_1100"   # sun3d_ortho_trial.sh with SUN3D_RES=960,1080 and the camera 1100 m out
+
+
+def scene_3d_pair(fig, u, line, left=("池袋" + WIDE, "池袋", "池袋駅前", SUN),
+                  right=("渋谷" + WIDE, "渋谷", "渋谷駅前", "#8fb4ff")):
     """Two stations' 3D cities side by side on one clock, 8 to 16 over the line, the walkway eyes yellow or navy."""
     t = float(np.interp(u, [0, 0.92], [8, 16 - 1e-6]))
     for k, (d, key, label, colour) in enumerate((left, right)):
-        fig.figimage(sun3d_frame(d, key, t), xo=k * 960, yo=0, origin="upper", zorder=1)
+        fig.figimage(sun3d_frame(d, key, t, x0=0 if "960x1080" in d else 480), xo=k * 960, yo=0, origin="upper", zorder=1)
         hours = json.loads((TRIAL / "out" / "open_sky" / key / "picks.json").read_text())[0]["winter_sun_h_pointcloud"]
         outline(fig.text(0.02 + k * 0.5, 0.93, label, color=colour, fontsize=52, weight="black", va="center"), 52)
         outline(fig.text(0.02 + k * 0.5, 0.85, f"1 位の歩道 {hours:.1f} 時間", color="white", fontsize=34,
