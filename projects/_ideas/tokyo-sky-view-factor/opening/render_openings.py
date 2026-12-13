@@ -319,8 +319,13 @@ class StationMap:
             elif "highway" in t:
                 ax.plot(q[:, 0], q[:, 1], color="#3d4660", lw=2 if t["highway"] in ("footway", "path", "pedestrian") else 4)
         poly = station_polygon(label, origin)
-        xs, ys = poly.exterior.xy
-        ax.fill(xs, ys, color="#9acd32", alpha=0.85)
+        if poly.geom_type == "Polygon":
+            xs, ys = poly.exterior.xy
+            ax.fill(xs, ys, color="#9acd32", alpha=0.85)
+        else:                                            # N02 gives some stations (目白) as a line along the platform
+            for g in getattr(poly, "geoms", [poly]):
+                xs, ys = g.xy
+                ax.plot(xs, ys, color="#9acd32", alpha=0.85, lw=14, solid_capstyle="round")
         ax.text(poly.centroid.x, poly.centroid.y, f"{label}駅", fontsize=26, weight="black", color="white", ha="center", va="center")
         ax.set_xlim(*self.lim[:2]); ax.set_ylim(*self.lim[2:]); ax.set_aspect("equal"); ax.axis("off")
         bg.canvas.draw()
@@ -419,8 +424,9 @@ def scene_map_pano(fig, m, name, label, colour, u, line, at=None, best=False):
         so_far = on_sun[ts <= t].sum() / 6
         outline(fig.text(0.45, 0.27, f"日が当たる {so_far:.1f} 時間", color=SUN, fontsize=52, weight="black",
                          va="center"), 52)
-        outline(fig.text(0.45, 0.20, f"{p['gate']}から歩いて {p['gate_on_foot_m']} m", color="white", fontsize=32,
-                         weight="bold", va="center"), 32)
+        where = (f"{p['gate']}から歩いて {p['gate_on_foot_m']} m" if p.get("gate")
+                 else f"駅から {p['from_station_m']} m")
+        outline(fig.text(0.45, 0.20, where, color="white", fontsize=32, weight="bold", va="center"), 32)
     else:
         share = m.lit[:, min(int((t - 8) * 6), m.lit.shape[1] - 1)].mean()
         outline(fig.text(0.45, 0.27, f"日なたの歩道 {share * 100:.0f}%", color=SUN, fontsize=44, weight="black",
@@ -580,11 +586,33 @@ def variant_4_2(lines, scenes):
     return lines, scenes
 
 
+def variant_4_3(lines, scenes):
+    """4-2 with 目白 (4th, 7.7 h) as the sunny example: 上野 is 3rd in true solar time and the top is kept hidden."""
+    lines, scenes = variant_4_2(lines, scenes)
+    maps = {}
+
+    def side(key, label):
+        if key not in maps:
+            maps[key] = StationMap(key, label, rect=SIDE_MAP)
+        return maps[key]
+
+    def full(key, label):
+        if (key, 0) not in maps:
+            maps[(key, 0)] = StationMap(key, label)
+        return maps[(key, 0)]
+    lines[0] = "冬至の目白駅前。8時から16時まで、どこに日が当たるかを、10分ごとに計算しました。"
+    lines[1] = "一番長く日が当たるのは、駅を出てすぐ、目白通りの歩道です。"
+    scenes[0] = lambda f, u, l: scene_map_day(f, full("目白", "目白"), u, l, title="目白駅前")
+    scenes[1] = lambda f, u, l: scene_map_pano(f, side("目白", "目白"), "目白", "目白駅前の 1 位", SUN, u, l, best=True)
+    return lines, scenes
+
+
 def main(argv):
     rows = stations()
     cands = {str(k): v for k, v in candidates(rows).items()}
     cands["4-1"] = variant_4_1(*cands["4"])
     cands["4-2"] = variant_4_2(*cands["4"])
+    cands["4-3"] = variant_4_3(*cands["4"])
     rc = 0
     for n in argv or sorted(cands):
         rc |= render(n, *cands[n])
