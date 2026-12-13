@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # thumbnails/release/render.sh: render one still of every work/thumbs/*.json (make_shots.py) to out/thumbs/<name>/,
-# then put the words on (compose.mjs) and write the JPGs to the release folder given as $1.
+# then put the words on (compose.mjs) and write the JPGs to thumbnails/candidates/ as w1-...jpg to w6-...jpg.
+# Only the thumbnails chosen for the YouTube A/B test are copied to the release folder, by hand.
 set -euo pipefail
 P=$(cd "$(dirname "$0")/../.." && pwd -P)
 R=$(cd "$P/../../../../.." && pwd -P)
@@ -15,10 +16,7 @@ for j in work/thumbs/*.json; do
   echo "$name"
 done
 "${LIMIT[@]}" node thumbnails/release/compose.mjs "$P" out/thumbs/png
-if [ -n "${1:-}" ]; then
-  mkdir -p "$1/thumbnails"
-  i=1
-  for f in out/thumbs/png/*.png; do  # a-raised-question.png becomes 1-raised-question.jpg
-    n=$(basename "$f" .png); ffmpeg -v error -y -i "$f" -q:v 2 "$1/thumbnails/$i-${n#?-}.jpg"; i=$((i+1))
-  done
-fi
+i=1
+for f in out/thumbs/png/*.png; do  # a-raised-question.png becomes thumbnails/candidates/w1-raised-question.jpg
+  n=$(basename "$f" .png); ffmpeg -v error -y -i "$f" -q:v 2 "thumbnails/candidates/w$i-${n#?-}.jpg"; i=$((i+1))
+done
