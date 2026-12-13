@@ -1,0 +1,145 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "base": "seamlessphoto",
+ "world": false,
+ "dem": "gsi5a",
+ "exaggeration": [
+  [
+   0,
+   1
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   7,
+   3
+  ]
+ ],
+ "hillshade": 0.6,
+ "colorRelief": {
+  "stops": [
+   [
+    12,
+    "#1b3a6b"
+   ],
+   [
+    20,
+    "#2f7f9e"
+   ],
+   [
+    28,
+    "#9fc7a0"
+   ],
+   [
+    36,
+    "#e8d48a"
+   ],
+   [
+    44,
+    "#c9773c"
+   ]
+  ],
+  "opacity": 1
+ },
+ "creditBar": true,
+ "subtitles": false,
+ "credits": [
+  "銀座線の帯は OSM の線形と推定した線路の高さによる模式図。高架は3D点群(東京都デジタルツイン実現プロジェクト)"
+ ],
+ "plateauBuildings": [
+  {
+   "manifest": "out/ginza-section/manifest.json",
+   "heightOffset": 0,
+   "appearance": false,
+   "xray": {
+    "opacity": 0.55
+   }
+  },
+  {
+   "manifest": "out/viaduct-ginza/manifest.json",
+   "heightOffset": 0,
+   "appearance": false,
+   "xray": {
+    "opacity": 0.9
+   }
+  },
+  {
+   "manifest": "out/ginza-ribbon/manifest.json",
+   "heightOffset": 0,
+   "appearance": false,
+   "xray": {
+    "opacity": 0.95
+   }
+  }
+ ],
+ "shots": [
+  {
+   "duration": 10,
+   "from": {
+    "center": [
+     139.705,
+     35.6606
+    ],
+    "zoom": 16.45,
+    "pitch": 74,
+    "bearing": -31
+   },
+   "to": {
+    "center": [
+     139.705,
+     35.6606
+    ],
+    "zoom": 16.6,
+    "pitch": 75,
+    "bearing": -28
+   },
+   "overlays": [
+    {
+     "type": "label",
+     "at": [
+      139.7105,
+      35.6637
+     ],
+     "text": "表参道方面",
+     "style": "tag",
+     "color": "#ffffff",
+     "offset": [
+      -120,
+      -60
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.7016,
+      35.6582
+     ],
+     "text": "渋谷駅",
+     "dot": true
+    },
+    {
+     "type": "label",
+     "screen": [
+      180,
+      34
+     ],
+     "text": "標高方向を3倍に強調",
+     "style": "tag",
+     "color": "#ffffff",
+     "show": [
+      0.3,
+      1
+     ]
+    },
+    {
+     "type": "note",
+     "text": "線路の高さは推定 (模式図)"
+    }
+   ]
+  }
+ ]
+}
