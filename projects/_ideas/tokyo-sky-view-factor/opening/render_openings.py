@@ -1,7 +1,7 @@
 """Opening candidates 1 to 4 (candidates/README.md), drawn only from what trial/open_sky.py computed. 1920x1080,
 30 fps, narrated with VOICEVOX.
 
-    uv run --no-project --with numpy --with shapely --with pyproj --with matplotlib --with pillow python render_openings.py <1-4> ...
+    uv run --no-project --with numpy --with shapely --with pyproj --with matplotlib --with pillow python render_openings.py <1-4 or 4-1> ...
 
 1 正午に太陽が消える: the winter-solstice sun crossing the skyline at the best spot by Shibuya, then by Ueno.
 2 空が閉じていく: the same spots looking straight up (fisheyes).
@@ -497,11 +497,22 @@ def render(n, lines, scenes):
     return ff.returncode
 
 
+def variant_4_1(lines, scenes):
+    """4 with Shibuya told by its panorama (opening 1's scene: PLATEAU++ and point cloud, the sun hiding at 12:10)
+    instead of its walkway map."""
+    lines, scenes = list(lines), list(scenes)
+    lines[2] = "渋谷駅前では、一番日の当たる場所に立っても、お昼の12時すぎには、太陽がビルに隠れてしまいます。"
+    # "12時" falls about three-fifths of the way through the line
+    scenes[2] = lambda f, u, l: scene_one(f, "渋谷", "渋谷駅前の 1 位", "#8fb4ff", u, 0.62, l)
+    return lines, scenes
+
+
 def main(argv):
     rows = stations()
-    cands = candidates(rows)
+    cands = {str(k): v for k, v in candidates(rows).items()}
+    cands["4-1"] = variant_4_1(*cands["4"])
     rc = 0
-    for n in [int(a) for a in argv] or sorted(cands):
+    for n in argv or sorted(cands):
         rc |= render(n, *cands[n])
     return rc
 

@@ -76,25 +76,34 @@ def save(fig, name):
     plt.close(fig)
 
 
-def repel(fig, ax, labels, x, y, step=0.0012, rounds=60):
-    """Push a station name outward, along its own direction from the loop's centre, while its box overlaps another
-    name or a station's dot (the names stay level, so they stay readable)."""
+def place(fig, ax, labels, x, y, d=0.0035):
+    """Put each station name next to its own dot: of 8 spots around the dot (outward first), the first whose box
+    overlaps no name placed so far and no dot. A name with no free spot keeps the outward one. Names stay level."""
     fig.canvas.draw()                                 # the axes' limits settle only when drawn
     r = fig.canvas.get_renderer()
     dots = [ax.transData.transform((xi, yi)) for xi, yi in zip(x, y)]
-    for _ in range(rounds):
-        boxes = [t.get_window_extent(r).expanded(1.06, 1.15) for t, *_ in labels]
-        moved = False
-        for i, (t, xi, yi, dx, dy) in enumerate(labels):
-            b = boxes[i]
-            hit = any(b.overlaps(boxes[j]) for j in range(i))
-            hit = hit or any(b.x0 - 12 < px < b.x1 + 12 and b.y0 - 12 < py < b.y1 + 12 for px, py in dots)
-            if hit:
-                tx, ty = t.get_position()
-                t.set_position((tx + dx * step, ty + dy * step))
-                moved = True
-        if not moved:
-            break
+    placed = []
+    for t, xi, yi, dx, dy in labels:
+        dirs = [(np.cos(a), np.sin(a)) for a in np.radians(np.arange(0, 360, 45))]
+        dirs.sort(key=lambda v: -(v[0] * dx + v[1] * dy))
+        best = None
+        for vx, vy in dirs:
+            t.set_position((xi + vx * d, yi + vy * d))
+            t.set_ha("left" if vx > 0.3 else ("right" if vx < -0.3 else "center"))
+            t.set_va("bottom" if vy > 0.3 else ("top" if vy < -0.3 else "center"))
+            b = t.get_window_extent(r).expanded(1.04, 1.1)
+            free = not any(b.overlaps(o) for o in placed) and not any(
+                b.x0 - 10 < px < b.x1 + 10 and b.y0 - 10 < py < b.y1 + 10 for px, py in dots)
+            if free:
+                best = b
+                break
+        if best is None:                              # nothing free: back to the outward spot
+            vx, vy = dirs[0]
+            t.set_position((xi + vx * d, yi + vy * d))
+            t.set_ha("left" if vx > 0.3 else ("right" if vx < -0.3 else "center"))
+            t.set_va("bottom" if vy > 0.3 else ("top" if vy < -0.3 else "center"))
+            best = t.get_window_extent(r)
+        placed.append(best)
 
 
 def p1_ring(rows):
@@ -119,7 +128,7 @@ def p1_ring(rows):
             labels.append((ax.text(xi + ux / n * 0.0035, yi + uy / n * 0.0035, r["name"], ha="left" if ux > 0 else "right",
                                    va="center", fontsize=17, weight="bold", color="white", zorder=4), xi, yi, ux / n, uy / n))
     ax.set_aspect("equal"); ax.axis("off"); ax.margins(0.22)
-    repel(fig, ax, labels, x, y)
+    place(fig, ax, labels, x, y)
     big(fig, 0.56, 0.68, "山手線30駅", 78)
     big(fig, 0.56, 0.48, "日だまり", 104, "#ffd84a")
     big(fig, 0.56, 0.30, "1位の駅は？", 92)
