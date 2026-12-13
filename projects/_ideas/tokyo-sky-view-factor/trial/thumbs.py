@@ -43,9 +43,11 @@ def stations():
         c = shape(f["geometry"]).centroid
         d = HERE / "out" / "open_sky" / keys.get(name, name)
         real = (d / "picks.json").exists()
-        hours = json.loads((d / "picks.json").read_text())[0]["winter_sun_h_pointcloud"] if real else round(float(rng.uniform(3.5, 6.8)) * 6) / 6
-        rows.append(dict(name=name, lon=c.x, lat=c.y, hours=hours, real=real, dir=d))
-    order = sorted(range(len(rows)), key=lambda i: -rows[i]["hours"])
+        pick = json.loads((d / "picks.json").read_text())[0] if real else {}
+        hours = pick["winter_sun_h_pointcloud"] if real else round(float(rng.uniform(3.5, 6.8)) * 6) / 6
+        rows.append(dict(name=name, lon=c.x, lat=c.y, hours=hours, svf=pick.get("svf_pointcloud", 0.0), real=real, dir=d))
+    # ties on hours go to the wider sky at the pick (日暮里 0.96 over 原宿 0.59, 上野 0.86 over 目白 0.65)
+    order = sorted(range(len(rows)), key=lambda i: (-rows[i]["hours"], -rows[i]["svf"]))
     for r, i in enumerate(order, 1):
         rows[i]["rank"] = r
     return rows
