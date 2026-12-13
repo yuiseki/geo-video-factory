@@ -10,12 +10,15 @@ eyes.json: [[east, north], ...] in the scene's frame. Each eye is dropped onto w
 up: the street, or a deck over it) plus 0.3 m, and written to eyes_px.json as [x, y, seen] in image pixels (y down),
 seen = 0 when a building stands between it and the camera.
 
+env SUN3D_ORTHO=<png>,<half m> lays ortho_ground.py's GSI photo under the buildings (2 cm over the road plane).
+
 sun.json: {"az": [...], "el": [...]} in degrees (azimuth clockwise from north), as skylines.npz keeps them.
 The camera stands at azimuth `cam az` (from the target, clockwise from north), `elev` degrees above the horizon,
 `dist` metres away, and looks at the target. Rendered on the CPU (the GPUs are usually full of resident LLMs).
 """
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -55,6 +58,20 @@ sc.camera = cam
 for o in list(sc.objects):                    # pp_scene's own sun and lamps: the solstice sun replaces them
     if o.type == "LIGHT":
         o.hide_render = True
+
+# the GSI photo on the ground instead of pp_scene's grey road plane (env SUN3D_ORTHO=<png from ortho_ground.py>,<half m>)
+if os.environ.get("SUN3D_ORTHO"):
+    png, half = os.environ["SUN3D_ORTHO"].rsplit(",", 1)
+    bpy.ops.mesh.primitive_plane_add(size=2 * float(half), location=(0, 0, tz - 0.2))
+    plane = bpy.context.object
+    plane.name = "ortho"
+    m = bpy.data.materials.new("ortho"); m.use_nodes = True
+    nt = m.node_tree
+    tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = bpy.data.images.load(png); tex.interpolation = "Cubic"
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = float(os.environ.get("SUN3D_ORTHO_GAIN", 1.0))
+    nt.links.new(tex.outputs["Color"], em.inputs["Color"])
+    nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    plane.data.materials.append(m)
 
 # 1. the textures, as pp_scene draws them
 if not (out / "color.png").exists():
