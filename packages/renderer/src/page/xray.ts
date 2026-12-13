@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 /**
  * Models under the ground (a tunnel, a storage tank, a river in a culvert) drawn through it, as an x-ray: the depth of
- * the terrain and the buildings is cleared before the group is drawn (renderGroup), so the ground hides nothing, while
+ * the terrain and the buildings is cleared before the group is drawn (beginGroup), so the ground hides nothing, while
  * the x-ray models still hide each other in depth order (the river over the plaza over the tank, seen from above).
  * See-through, front faces only (a closed box then shows no inner walls). Give these tiles their own plateauBuildings
  * entry, last in the list: the depth is cleared for what comes after it too.
@@ -34,11 +34,7 @@ export function applyXray(root: THREE.Object3D, options: XrayOptions): void {
   });
 }
 
-/** Draws one buildings group; an x-ray group first clears the depth the ground and the buildings left. */
-export function renderGroup(
-  renderer: { clearDepth: () => void; render: (scene: THREE.Scene, camera: THREE.Camera) => void },
-  scene: THREE.Scene, camera: THREE.Camera, xray: boolean,
-): void {
+/** Before drawing one buildings group (faded or not): an x-ray group first clears the depth the ground and buildings left. */
+export function beginGroup(renderer: { clearDepth: () => void }, xray: boolean): void {
   if (xray) renderer.clearDepth();
-  renderer.render(scene, camera);
 }

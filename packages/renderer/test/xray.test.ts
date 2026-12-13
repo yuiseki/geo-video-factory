@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import * as THREE from 'three';
-import { applyXray, renderGroup, xrayOptions } from '../src/page/xray.js';
+import { applyXray, beginGroup, xrayOptions } from '../src/page/xray.js';
 
 function box(material: THREE.Material = new THREE.MeshStandardMaterial()): THREE.Mesh {
   return new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), material);
@@ -42,12 +42,12 @@ describe('xrayOptions', () => {
   });
 });
 
-describe('renderGroup', () => {
-  it('clears the depth (the ground and the buildings) before drawing an x-ray group, and only then', () => {
+describe('beginGroup', () => {
+  it('clears the depth (the ground and the buildings) before an x-ray group, whether it fades or not, and only then', () => {
     const calls: string[] = [];
-    const renderer = { clearDepth: () => calls.push('clear'), render: () => calls.push('render') };
-    renderGroup(renderer, new THREE.Scene(), new THREE.Camera(), true);
-    renderGroup(renderer, new THREE.Scene(), new THREE.Camera(), false);
-    assert.deepEqual(calls, ['clear', 'render', 'render']);
+    const renderer = { clearDepth: () => calls.push('clear') };
+    beginGroup(renderer, true);
+    beginGroup(renderer, false);
+    assert.deepEqual(calls, ['clear']);
   });
 });

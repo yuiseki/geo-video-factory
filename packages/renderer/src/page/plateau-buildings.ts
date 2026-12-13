@@ -1,5 +1,5 @@
 import { addBuildingOutlines, applyFootOpacity, createMotionUniforms, markFeet, patchBuildingMotion, type MotionUniforms } from './terrain-lift.js';
-import { applyXray, renderGroup, xrayOptions } from './xray.js';
+import { applyXray, beginGroup, xrayOptions } from './xray.js';
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { isBakedGltf, prepareBakedScene } from './baked-tiles.js';
@@ -300,6 +300,7 @@ export async function addPlateauBuildings(
       renderer.resetState();
       for (const group of groups) {
         camera.projectionMatrix.fromArray(projection).multiply(group.localToMercator);
+        beginGroup(renderer, Boolean(group.config.xray));
         // faded-by-foot buildings skip the front-surface pass: a faint building in front must not hide a dense one behind
         if (group.currentOpacity < 0.999 && !group.config.opacityByFoot) {
           setBuildingDepthPass(group.scene, true);
@@ -308,7 +309,7 @@ export async function addPlateauBuildings(
           applyBuildingOpacity(group.scene, group.currentOpacity);
           renderer.render(group.scene, camera);
         } else {
-          renderGroup(renderer, group.scene, camera, Boolean(group.config.xray));
+          renderer.render(group.scene, camera);
         }
       }
     },

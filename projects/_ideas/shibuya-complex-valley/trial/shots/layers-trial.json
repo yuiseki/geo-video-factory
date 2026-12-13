@@ -1,0 +1,158 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "base": "seamlessphoto",
+ "world": false,
+ "dem": "gsi5a",
+ "exaggeration": 1,
+ "hillshade": 0.6,
+ "creditBar": true,
+ "subtitles": false,
+ "credits": [
+  "3層の形は3D点群(東京都デジタルツイン実現プロジェクト)とOSMから作成"
+ ],
+ "plateauBuildings": [
+  {
+   "manifest": "out/plateau/manifest.json",
+   "heightOffset": -39,
+   "workers": 3,
+   "opacity": 0.2,
+   "outline": {
+    "color": "#ffffff",
+    "opacity": 0.35
+   }
+  },
+  {
+   "manifest": "out/layer-road/manifest.json",
+   "heightOffset": 0,
+   "appearance": false,
+   "xray": {
+    "opacity": 0.92
+   },
+   "opacity": [
+    [
+     0.5,
+     0
+    ],
+    [
+     1.5,
+     1
+    ]
+   ]
+  },
+  {
+   "manifest": "out/layer-jr/manifest.json",
+   "heightOffset": 0,
+   "appearance": false,
+   "xray": {
+    "opacity": 0.92
+   },
+   "opacity": [
+    [
+     3.5,
+     0
+    ],
+    [
+     4.5,
+     1
+    ]
+   ]
+  },
+  {
+   "manifest": "out/layer-shuto/manifest.json",
+   "heightOffset": 0,
+   "appearance": false,
+   "xray": {
+    "opacity": 0.92
+   },
+   "opacity": [
+    [
+     6.5,
+     0
+    ],
+    [
+     7.5,
+     1
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "duration": 10,
+   "from": {
+    "center": [
+     139.7019,
+     35.6577
+    ],
+    "zoom": 18.7,
+    "pitch": 70,
+    "bearing": -25
+   },
+   "to": {
+    "center": [
+     139.7019,
+     35.6577
+    ],
+    "zoom": 18.7,
+    "pitch": 70,
+    "bearing": 5
+   },
+   "overlays": [
+    {
+     "type": "label",
+     "screen": [
+      180,
+      34
+     ],
+     "text": "3層の試作",
+     "style": "tag",
+     "color": "#ffffff"
+    },
+    {
+     "type": "label",
+     "screen": [
+      1600,
+      820
+     ],
+     "text": "国道246号",
+     "style": "tag",
+     "color": "#8a8f98",
+     "show": [
+      0.06,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      1600,
+      740
+     ],
+     "text": "JR線",
+     "style": "tag",
+     "color": "#9acd32",
+     "show": [
+      0.36,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      1600,
+      660
+     ],
+     "text": "首都高速3号渋谷線",
+     "style": "tag",
+     "color": "#f2f2f2",
+     "show": [
+      0.66,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}
