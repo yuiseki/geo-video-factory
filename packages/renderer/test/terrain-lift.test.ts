@@ -49,6 +49,15 @@ describe('markFeet', () => {
     markFeet(root);
     assert.deepEqual(feet(geometry), [10, 30, 20]);
   });
+
+  it('with perVertex gives every vertex its own height, so the shift scales heights by e (true vertical exaggeration)', () => {
+    const mesh = twoBuildings();
+    const root = new THREE.Group(); root.add(mesh);
+    markFeet(root, true);
+    assert.deepEqual(feet(mesh.geometry), [10, 40, 10, 20, 30, 20]);
+    // a vertex at -25 m, raised 3x, sits at -75 m: depths below the raised ground scale with the ground
+    assert.equal(-25 + buildingShift(-25, -25, 2, 1), -75);
+  });
 });
 
 describe('the motion of a building vertex', () => {

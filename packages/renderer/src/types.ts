@@ -555,6 +555,11 @@ export interface PlateauBuildingsConfig {
   reveal?: CityReveal;
   /** [seconds, 0..1] keys: 0 day, 0.5 dusk, 1 night with lit windows. */
   night?: [number, number][];
+  /**
+   * Draw these tiles through the ground (page/xray.ts), for models under it: true (opacity 0.7) or { opacity }.
+   * Their heights scale with the exaggeration vertex by vertex, so depths stay true to the raised ground. Put the entry last.
+   */
+  xray?: boolean | { opacity?: number };
   /** Building opacity (0..1) or [seconds, 0..1] keyframes. Defaults to 1 (opaque). */
   opacity?: number | [number, number][];
   /** Single buildings by id made see-through, tinted or hidden over time (page/building-focus.ts). */

@@ -28,15 +28,19 @@ function isShadow(mesh: THREE.Mesh): boolean {
   return materials.some((m) => m?.name === 'city-shadow');
 }
 
-/** Sets the attribute "foot" on every mesh: its building's lowest world height (a shadow vertex: its own height). */
-export function markFeet(root: THREE.Object3D): void {
+/**
+ * Sets the attribute "foot" on every mesh: its building's lowest world height (a shadow vertex: its own height).
+ * perVertex gives every vertex its own height, so the lift scales all heights by the exaggeration: what lies under the
+ * ground (an x-ray tunnel or tank) stays as deep below the raised ground as the ground was raised.
+ */
+export function markFeet(root: THREE.Object3D, perVertex = false): void {
   root.updateMatrixWorld(true);
   root.traverse((object) => {
     const mesh = object as THREE.Mesh;
     if (!mesh.isMesh) return;
     const position = mesh.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
     if (!position) return;
-    const shadow = isShadow(mesh);
+    const shadow = perVertex || isShadow(mesh);
     const batch = mesh.geometry.getAttribute('_batchid') ?? mesh.geometry.getAttribute('_BATCHID');
     const v = new THREE.Vector3();
     const z = new Float64Array(position.count);

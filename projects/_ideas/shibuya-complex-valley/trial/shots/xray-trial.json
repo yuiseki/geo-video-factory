@@ -1,0 +1,118 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "base": "seamlessphoto",
+ "world": false,
+ "dem": "gsi5a",
+ "exaggeration": [
+  [
+   0,
+   1
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   9,
+   3
+  ]
+ ],
+ "hillshade": 0.6,
+ "creditBar": true,
+ "subtitles": false,
+ "credits": [
+  "地下の施設は模式図 (大きさは東急・UR都市機構の発表、位置は概略)"
+ ],
+ "plateauBuildings": [
+  {
+   "manifest": "out/plateau/manifest.json",
+   "heightOffset": -39,
+   "workers": 3,
+   "opacity": 0.25,
+   "outline": {
+    "color": "#ffffff",
+    "opacity": 0.4
+   }
+  },
+  {
+   "manifest": "out/underground/manifest.json",
+   "heightOffset": 0,
+   "appearance": false,
+   "xray": {
+    "opacity": 0.75
+   }
+  }
+ ],
+ "shots": [
+  {
+   "duration": 10,
+   "ease": "linear",
+   "from": {
+    "center": [
+     139.70265,
+     35.6591
+    ],
+    "zoom": 18.9,
+    "pitch": 58,
+    "bearing": -40
+   },
+   "to": {
+    "center": [
+     139.70265,
+     35.6591
+    ],
+    "zoom": 18.9,
+    "pitch": 58,
+    "bearing": 40
+   },
+   "overlays": [
+    {
+     "type": "label",
+     "at": [
+      139.70285,
+      35.6598
+     ],
+     "text": "渋谷川",
+     "style": "tag",
+     "color": "#3fa9f5"
+    },
+    {
+     "type": "label",
+     "at": [
+      139.70245,
+      35.6594
+     ],
+     "text": "東口地下広場",
+     "style": "tag",
+     "color": "#f2c14e"
+    },
+    {
+     "type": "label",
+     "at": [
+      139.70265,
+      35.6589
+     ],
+     "text": "雨水貯留槽",
+     "style": "tag",
+     "color": "#1f5fbf",
+     "offset": [
+      0,
+      60
+     ]
+    },
+    {
+     "type": "label",
+     "screen": [
+      180,
+      34
+     ],
+     "text": "x-ray の試作",
+     "style": "tag",
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

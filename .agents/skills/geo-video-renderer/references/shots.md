@@ -130,6 +130,15 @@ bearing は近い向きに回る (350 度 → 10 度は 20 度だけ回る)。
 
 `label` と `sticker` は `"enter": "none"` で入りの動きを消せる。前のショットの終わりにも同じ所に出ていた札 (隅の進捗の札など) に付ける。付けないと、カットのたびに弾んで出直し、意味のない動きで目を引く。箱根越えの動画の組み立て (`mark_carry_over()`、cowrite/section_builder.py) は、前のカットの終わりに同じ文字、同じ位置で出ていた札とステッカーに、これを自動で付ける。ゆらゆら浮く動きは残る。
 
+## 地下を透かす (`plateauBuildings` の `xray`)
+
+`plateauBuildings` の項目に `"xray": true` (または `{ "opacity": 0.75 }`) を付けると、その GLB を地面と建物の上に透かして描く (`page/xray.ts`)。トンネル、貯留槽、暗渠の川など、地面の下の模型に使う。
+
+- 描く前に深度をクリアするので、地面と建物には隠れない。x-ray の模型どうしは深度で隠し合う (上から見ると、浅い物が深い物を隠す)。項目は配列の最後に置く。
+- 高さは頂点ごとに強調の倍率で伸びる。地形を 3 倍にすると、強調した地面からの深さも 3 倍になる。
+- 試作 (渋谷の東口の地下、2026-12-13): カメラが 80 度回っても、箱は同じ場所に留まった。真上に近い角度では、浅い箱が深い箱を隠す。深さを見せるときは、低い角度から見るか、浅い物から順に出す。
+- 模型は `projects/_ideas/shibuya-complex-valley/trial/make_underground.py` のように、箱の三角形を ECEF にして `geo.lidar_viaduct.glb_from_ecef` で書ける。
+
 ## 写真と地名の追加機能
 
 `osmLabels: true` で `tile.yuiseki.net` の現代の地名 (OSM) を重ねる。同じ系統の Nominatim、Overpass、Valhalla は [osm-services.md](../../geo-video-production/references/osm-services.md)。出典は自動表示される。歴史的写真と組み合わせる際は現代の地名であると明示する。`photo_marker`、EXIF、撮影地点を指す線は [production-workflow.md](../../geo-video-production/references/production-workflow.md)、ラベルの衝突回避と動画での確認方法は [camera-and-label-review.md](../../geo-video-camera/references/camera-and-label-review.md) を参照する。

@@ -1,4 +1,5 @@
 import { addBuildingOutlines, applyFootOpacity, createMotionUniforms, markFeet, patchBuildingMotion, type MotionUniforms } from './terrain-lift.js';
+import { applyXray, renderGroup, xrayOptions } from './xray.js';
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { isBakedGltf, prepareBakedScene } from './baked-tiles.js';
@@ -256,7 +257,9 @@ async function loadGroup(config: PlateauBuildingsConfig): Promise<BuildingGroup>
         tuneMaterials(gltf.scene);
       }
       if (config.focus && tile.ids?.length) focus.push(...focusBuildings(gltf.scene, tile.ids, config.focus));
-      markFeet(gltf.scene);
+      const xray = xrayOptions(config.xray);
+      markFeet(gltf.scene, Boolean(xray));
+      if (xray) applyXray(gltf.scene, xray);
       if (config.outline) addBuildingOutlines(gltf.scene, config.outline);
       if (config.opacityByFoot) applyFootOpacity(gltf.scene, config.opacityByFoot);
       patchBuildingMotion(gltf.scene, motion, Boolean(config.opacityByFoot));
@@ -305,7 +308,7 @@ export async function addPlateauBuildings(
           applyBuildingOpacity(group.scene, group.currentOpacity);
           renderer.render(group.scene, camera);
         } else {
-          renderer.render(group.scene, camera);
+          renderGroup(renderer, group.scene, camera, Boolean(group.config.xray));
         }
       }
     },
