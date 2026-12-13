@@ -45,6 +45,12 @@ export async function preloadChoroplethLabels(spec: ShotSpec): Promise<void> {
   await Promise.all(tasks);
 }
 
+/** Opacity factor of the raised cells: hidden while they are under 1/8 of their height, where their roofs would
+ * fight the ground for the depth buffer; the flat floor layer shows the same colours meanwhile. */
+export function extrusionFade(progress: number): number {
+  return Math.max(0, Math.min(1, progress * 8));
+}
+
 export function choroplethRiseProgress(o: ChoroplethOverlay, t: number): number {
   if (!o.extrude || !o.rise) return 1;
   const span = o.rise[1] - o.rise[0];

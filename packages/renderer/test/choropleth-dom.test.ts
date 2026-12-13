@@ -1,6 +1,6 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { choroplethRiseProgress, drawChoroplethLabels, drawChoroplethLegend, preloadChoroplethLabels } from '../src/page/choropleth-dom.js';
+import { choroplethRiseProgress, extrusionFade, drawChoroplethLabels, drawChoroplethLegend, preloadChoroplethLabels } from '../src/page/choropleth-dom.js';
 import { FakeEl, fakeMap, installFakeDocument } from './support/fake-dom.js';
 import type { ChoroplethOverlay, ShotSpec } from '../src/types.js';
 
@@ -43,6 +43,13 @@ test('choroplethRiseProgress: 1 without extrusion or rise, eased 0..1 over the w
   const step = base({ extrude: true, rise: [0.5, 0.5] });
   assert.equal(choroplethRiseProgress(step, 0.49), 0);
   assert.equal(choroplethRiseProgress(step, 0.5), 1);
+});
+
+test('extrusionFade hides the raised cells while they are still almost flat, so the floor shows instead', () => {
+  assert.equal(extrusionFade(0), 0);
+  assert.equal(extrusionFade(0.05), 0.4);
+  assert.equal(extrusionFade(0.125), 1);
+  assert.equal(extrusionFade(1), 1);
 });
 
 test('drawChoroplethLegend: swatch per class, escaped title, corner placement and subtitle clearance', () => {

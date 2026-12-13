@@ -210,8 +210,9 @@ test('choroplethDimMultiplier, choroplethFocusFilters and buildMapStyle split fo
   };
   const style = buildMapStyle(spec);
   const layers = style.layers as { id: string; filter?: unknown[] }[];
-  const dimFill = layers.find((l) => l.id === 'ov-0-0-fill');
-  const focusFill = layers.find((l) => l.id === 'ov-0-0-focus-fill');
-  assert.deepEqual(dimFill?.filter, dimFilter);
-  assert.deepEqual(focusFill?.filter, focusFilter);
+  // the flat floor takes the focus filter as is; the raised cells add "above zero" to it
+  assert.deepEqual(layers.find((l) => l.id === 'ov-0-0-floor')?.filter, dimFilter);
+  assert.deepEqual(layers.find((l) => l.id === 'ov-0-0-focus-floor')?.filter, focusFilter);
+  assert.deepEqual(layers.find((l) => l.id === 'ov-0-0-fill')?.filter?.[1], dimFilter);
+  assert.deepEqual(layers.find((l) => l.id === 'ov-0-0-focus-fill')?.filter?.[1], focusFilter);
 });

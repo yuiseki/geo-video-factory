@@ -161,11 +161,22 @@ function overlayLayers(shots: Shot[]) {
           const extra = filter ? { filter } : {};
           if (o.extrude) {
             const heightProp = o.heightProperty ?? o.property;
+            // the colours lie flat on the ground (a draped fill cannot flicker against it); only cells above zero
+            // are raised, since a 0 m roof lies in the ground's own plane and the two fight for the depth buffer
+            layers.push({
+              id: lid + '-floor',
+              type: 'fill',
+              source: id,
+              ...extra,
+              layout: { visibility: 'none' },
+              paint: { 'fill-color': colorExpr, 'fill-opacity': o.opacity ?? 0.85 },
+            });
+            const raised = ['all', ['==', ['typeof', ['get', heightProp]], 'number'], ['>', ['get', heightProp], o.heightBase ?? 0]];
             layers.push({
               id: lid + '-fill',
               type: 'fill-extrusion',
               source: id,
-              ...extra,
+              filter: filter ? ['all', filter, raised] : raised,
               layout: { visibility: 'none' },
               paint: {
                 'fill-extrusion-color': colorExpr,

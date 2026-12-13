@@ -1,6 +1,6 @@
 import { creditBoxStyle, hasFullscreenPanel, labelAccent, labelPosition, panelExpandProgress, subtitleBottom } from '../overlay-position.js';
 import { choroplethDimMultiplier, choroplethHeightExpression } from '../choropleth.js';
-import { choroplethRiseProgress, drawChoroplethLabels, drawChoroplethLegend } from './choropleth-dom.js';
+import { choroplethRiseProgress, extrusionFade, drawChoroplethLabels, drawChoroplethLegend } from './choropleth-dom.js';
 import { ease, easeOutBack, entered, fadeAlpha, phase, sliceLine, typeCount } from '../lib.js';
 import { countValue } from '../counter.js';
 import type { LngLat, Overlay, Shot } from '../types.js';
@@ -24,9 +24,9 @@ export function drawOverlays(si: number, shot: Shot, t: number, pass: 'map' | 'd
             : o.type === 'polygon'
               ? [id, id + '-fill']
               : o.type === 'choropleth'
-                ? o.focus
-                  ? [id, id + '-fill', id + '-focus', id + '-focus-fill']
-                  : [id, id + '-fill']
+                ? (o.focus ? [id, id + '-focus'] : [id]).flatMap((l) =>
+                    o.extrude ? [l, l + '-fill', l + '-floor'] : [l, l + '-fill'],
+                  )
                 : [id];
         ids.forEach((lid) => ov.map.setLayoutProperty(lid, 'visibility', i === si ? 'visible' : 'none'));
       }),
@@ -66,7 +66,8 @@ export function drawOverlays(si: number, shot: Shot, t: number, pass: 'map' | 'd
         const lid = id + suffix;
         ov.map.setPaintProperty(lid, 'line-opacity', a * mult);
         if (o.extrude) {
-          ov.map.setPaintProperty(lid + '-fill', 'fill-extrusion-opacity', a * mult * (o.opacity ?? 0.85));
+          ov.map.setPaintProperty(lid + '-floor', 'fill-opacity', a * mult * (o.opacity ?? 0.85));
+          ov.map.setPaintProperty(lid + '-fill', 'fill-extrusion-opacity', a * mult * (o.opacity ?? 0.85) * extrusionFade(progress ?? 1));
           if (progress !== null) {
             ov.map.setPaintProperty(
               lid + '-fill',

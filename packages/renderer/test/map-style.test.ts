@@ -123,9 +123,20 @@ test('buildMapStyle adds focus variants and extrusion for choropleth overlays', 
   assert.equal(plain.sources['ov-0-0']!.data, '/a.geojson');
 
   const focus = style(shotWith({ ...base, extrude: true, focus: { property: 'n', values: ['x'] } }));
-  assert.deepEqual(ids(focus).filter((i) => String(i).startsWith('ov-')), ['ov-0-0-fill', 'ov-0-0', 'ov-0-0-focus-fill', 'ov-0-0-focus']);
+  assert.deepEqual(ids(focus).filter((i) => String(i).startsWith('ov-')), [
+    'ov-0-0-floor', 'ov-0-0-fill', 'ov-0-0', 'ov-0-0-focus-floor', 'ov-0-0-focus-fill', 'ov-0-0-focus',
+  ]);
   assert.equal(focus.layers.find((l) => l.id === 'ov-0-0-fill')!.type, 'fill-extrusion');
   assert.ok(focus.layers.find((l) => l.id === 'ov-0-0-focus')!.filter);
+});
+
+test('an extruded choropleth lays its colours flat on the ground and raises only the cells above zero', () => {
+  // a 0 m extrusion's roof lies in the ground's own plane: the two fight for the depth buffer and the photo flickers
+  const s = style(shotWith({ type: 'choropleth', src: 'a.geojson', property: 'n', breaks: [0, 1], colors: ['#111', '#fff'], extrude: true }));
+  const floor = s.layers.find((l) => l.id === 'ov-0-0-floor')!;
+  const raised = s.layers.find((l) => l.id === 'ov-0-0-fill')!;
+  assert.equal(floor.type, 'fill');
+  assert.deepEqual(raised.filter, ['all', ['==', ['typeof', ['get', 'n']], 'number'], ['>', ['get', 'n'], 0]]);
 });
 
 test('buildMapStyle osmLabels adds glyphs, an osm source, and three symbol layers', () => {
