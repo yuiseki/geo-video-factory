@@ -1,0 +1,579 @@
+# 写真の候補(Wikimedia Commons)
+- 調査日: 2026-12-13。MediaWiki API の extmetadata でライセンスを確認した。画像そのものは見ていない(説明文、題名、カテゴリによる)。
+- 日照と関係が薄い写真は、そのことを各項目に書いた。
+- 注意: CC0 と PD の項目でも、人の顔が写る場合は項目に書いた。
+
+# CC0 と Public domain(主リスト)
+
+## 日向ぼっこ、日だまり
+
+- Sunbathing tuxedo stray kitten.JPG
+  - 何が写っているか: 福岡市で日なたに寝そべる白黒の野良の子猫。説明文とカテゴリ(Sunning cats)による。画像は未確認。
+  - 撮影場所: 福岡市。山手線の駅の近くではない。
+  - 撮影時期: 2009年11月5日(秋)
+  - ライセンス: Public domain
+  - 作者: The Wifechaser
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Sunbathing_tuxedo_stray_kitten.JPG
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/0/05/Sunbathing_tuxedo_stray_kitten.JPG
+  - 大きさ: 1600 x 1200 px
+  - 動画のどこに合うか: 日向ぼっこの導入、1位の日暮里のあたり。人は写らないとみられる。
+- 日向ぼっこしてくつろぐスズメ - 向島百花園で撮影 Pcs34560 IMG11478.jpg
+  - 何が写っているか: 向島百花園で日向ぼっこをするスズメ。題名と説明文による。画像は未確認。
+  - 撮影場所: 向島百花園(墨田区)。山手線の駅の近くではない。
+  - 撮影時期: 2019年2月17日(冬)
+  - ライセンス: Public domain
+  - 作者: pcs34560
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:%E6%97%A5%E5%90%91%E3%81%BC%E3%81%A3%E3%81%93%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A4%E3%82%8D%E3%81%90%E3%82%B9%E3%82%BA%E3%83%A1_-_%E5%90%91%E5%B3%B6%E7%99%BE%E8%8A%B1%E5%9C%92%E3%81%A7%E6%92%AE%E5%BD%B1_Pcs34560_IMG11478.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/3/3d/%E6%97%A5%E5%90%91%E3%81%BC%E3%81%A3%E3%81%93%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A4%E3%82%8D%E3%81%90%E3%82%B9%E3%82%BA%E3%83%A1_-_%E5%90%91%E5%B3%B6%E7%99%BE%E8%8A%B1%E5%9C%92%E3%81%A7%E6%92%AE%E5%BD%B1_Pcs34560_IMG11478.jpg
+  - 大きさ: 5472 x 3648 px
+  - 動画のどこに合うか: 日向ぼっこの比喩カット。冬の日だまりの実例。
+- 日向ぼっこしてくつろぐヒヨドリ - 向島百花園で撮影 Pcs34560 IMG11463.jpg
+  - 何が写っているか: 向島百花園で日向ぼっこをするヒヨドリ。題名と説明文による。画像は未確認。
+  - 撮影場所: 向島百花園(墨田区)。山手線の駅の近くではない。
+  - 撮影時期: 2019年2月17日(冬)
+  - ライセンス: Public domain
+  - 作者: pcs34560
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:%E6%97%A5%E5%90%91%E3%81%BC%E3%81%A3%E3%81%93%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A4%E3%82%8D%E3%81%90%E3%83%92%E3%83%A8%E3%83%89%E3%83%AA_-_%E5%90%91%E5%B3%B6%E7%99%BE%E8%8A%B1%E5%9C%92%E3%81%A7%E6%92%AE%E5%BD%B1_Pcs34560_IMG11463.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/6/61/%E6%97%A5%E5%90%91%E3%81%BC%E3%81%A3%E3%81%93%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A4%E3%82%8D%E3%81%90%E3%83%92%E3%83%A8%E3%83%89%E3%83%AA_-_%E5%90%91%E5%B3%B6%E7%99%BE%E8%8A%B1%E5%9C%92%E3%81%A7%E6%92%AE%E5%BD%B1_Pcs34560_IMG11463.jpg
+  - 大きさ: 5472 x 3648 px
+  - 動画のどこに合うか: 日向ぼっこの比喩カット。スズメと2枚並べてもよい。
+- Sunbathing in the Fall.jpg
+  - 何が写っているか: 日なたで過ごす野良猫たち。カテゴリは Feral cats と Seoul。画像は未確認。
+  - 撮影場所: ソウル(日本ではない。使うなら地名を出さない汎用カット)。
+  - 撮影時期: 2023年11月8日(秋)
+  - ライセンス: CC0
+  - 作者: Huntsmanleader
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Sunbathing_in_the_Fall.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/a/a3/Sunbathing_in_the_Fall.jpg
+  - 大きさ: 4608 x 3456 px
+  - 動画のどこに合うか: 日向ぼっこの汎用カット。東京の写真ではない点に注意。
+- Cat sunbathing.jpg
+  - 何が写っているか: 日なたを楽しむ白黒オレンジの猫。説明文による。画像は未確認。
+  - 撮影場所: 場所不明。
+  - 撮影時期: 2025年6月30日(夏)
+  - ライセンス: CC0
+  - 作者: Whisper788
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Cat_sunbathing.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/4/43/Cat_sunbathing.jpg
+  - 大きさ: 3472 x 3472 px
+  - 動画のどこに合うか: 日向ぼっこの汎用カット。冬ではない。
+
+## 山手線の駅とその周辺
+
+- 日暮里駅全景.jpg
+  - 何が写っているか: 日暮里駅の全景。説明文による。画像は未確認。
+  - 撮影場所: 日暮里駅(1位)。
+  - 撮影時期: 2026年5月8日(春)の夕方
+  - ライセンス: CC0
+  - 作者: Punkssand
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:%E6%97%A5%E6%9A%AE%E9%87%8C%E9%A7%85%E5%85%A8%E6%99%AF.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/7/7d/%E6%97%A5%E6%9A%AE%E9%87%8C%E9%A7%85%E5%85%A8%E6%99%AF.jpg
+  - 大きさ: 5712 x 4284 px
+  - 動画のどこに合うか: 1位の日暮里の紹介。
+- 2021-10-10 Nippori Toneri Liner Suspension at Nippori Station closeup.jpg
+  - 何が写っているか: 地震で運行停止した日暮里・舎人ライナーの日暮里駅。閉まったシャッターと張り紙。
+  - 撮影場所: 日暮里駅(舎人ライナー側)。
+  - 撮影時期: 2021年10月10日(夜)
+  - ライセンス: CC0
+  - 作者: SuFlyer
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:2021-10-10_Nippori_Toneri_Liner_Suspension_at_Nippori_Station_closeup.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/f/f8/2021-10-10_Nippori_Toneri_Liner_Suspension_at_Nippori_Station_closeup.jpg
+  - 大きさ: 5537 x 3691 px
+  - 動画のどこに合うか: 日暮里の駅前カット。ただし内容が運休の話なので、使うなら注意。
+- Building next to Harajuku Station.jpg
+  - 何が写っているか: 原宿駅そばの建物。説明文は駅名のみ。画像は未確認。
+  - 撮影場所: 原宿駅(2位)。
+  - 撮影時期: 2026年11月8日(晩秋)
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Building_next_to_Harajuku_Station.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/b/bf/Building_next_to_Harajuku_Station.jpg
+  - 大きさ: 3000 x 4000 px
+  - 動画のどこに合うか: 2位の原宿の紹介。
+- Harajuku Station, the historic building seems to be back.jpg
+  - 何が写っているか: 原宿駅の旧駅舎(1924年の木造駅舎)。カテゴリによる。
+  - 撮影場所: 原宿駅(2位)。
+  - 撮影時期: 2026年11月8日(晩秋)
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Harajuku_Station%2C_the_historic_building_seems_to_be_back.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/d/d6/Harajuku_Station%2C_the_historic_building_seems_to_be_back.jpg
+  - 大きさ: 4000 x 3000 px
+  - 動画のどこに合うか: 2位の原宿の紹介。駅の顔として定番。
+- Harajuku Station in 2021.jpg
+  - 何が写っているか: 原宿駅の2021年の様子。説明文は題名のみ。画像は未確認。
+  - 撮影場所: 原宿駅(2位)。
+  - 撮影時期: 2021年4月2日(春)
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Harajuku_Station_in_2021.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/7/76/Harajuku_Station_in_2021.jpg
+  - 大きさ: 4032 x 3024 px
+  - 動画のどこに合うか: 原宿の補助カット。
+- Mejiro Station 2026-06-06.jpg
+  - 何が写っているか: 目白駅の駅舎。夜の撮影(カテゴリ Night in Toshima)。
+  - 撮影場所: 目白駅(3位)。
+  - 撮影時期: 2026年6月6日(夜)
+  - ライセンス: CC0
+  - 作者: Asanagi
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Mejiro_Station_2026-06-06.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/d/de/Mejiro_Station_2026-06-06.jpg
+  - 大きさ: 3989 x 2243 px
+  - 動画のどこに合うか: 3位の目白の紹介。夜なので日照の話には向かない。
+- Komagome Station east entrance (south) 2022-10-20.jpg
+  - 何が写っているか: 駒込駅の東口(南側)。
+  - 撮影場所: 駒込駅(4位か5位の上野・駒込)。
+  - 撮影時期: 2022年10月20日(秋)の午前
+  - ライセンス: CC0
+  - 作者: Asanagi
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Komagome_Station_east_entrance_%28south%29_2022-10-20.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/d/dd/Komagome_Station_east_entrance_%28south%29_2022-10-20.jpg
+  - 大きさ: 3991 x 2245 px
+  - 動画のどこに合うか: 上野・駒込の紹介。午前の光が見えるかは未確認。
+- Komagome-Station-North-exit.JPG
+  - 何が写っているか: 駒込駅の北口。本郷通り沿い。
+  - 撮影場所: 駒込駅。
+  - 撮影時期: 2008年1月24日(冬)
+  - ライセンス: Public domain
+  - 作者: まも
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Komagome-Station-North-exit.JPG
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/7/71/Komagome-Station-North-exit.JPG
+  - 大きさ: 1544 x 1122 px
+  - 動画のどこに合うか: 上野・駒込の紹介。冬の駅前として貴重。
+- Streets near Kanda Station, at night.jpg
+  - 何が写っているか: 神田駅の近くの路地と通り。夜の撮影。
+  - 撮影場所: 神田駅(ワースト側)。
+  - 撮影時期: 2023年12月11日(冬の夜)
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Streets_near_Kanda_Station%2C_at_night.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/c/c3/Streets_near_Kanda_Station%2C_at_night.jpg
+  - 大きさ: 4080 x 3072 px
+  - 動画のどこに合うか: 日陰の駅 神田の前。夜なので日影の説明より雰囲気用。
+- Shibuya Scramble Square building and JR station redevelopment.jpg
+  - 何が写っているか: 渋谷スクランブルスクエアと渋谷駅西口周辺の再開発。
+  - 撮影場所: 渋谷駅(ワースト側)。
+  - 撮影時期: 2024年1月6日(冬)
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Shibuya_Scramble_Square_building_and_JR_station_redevelopment.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/8/83/Shibuya_Scramble_Square_building_and_JR_station_redevelopment.jpg
+  - 大きさ: 3072 x 4080 px
+  - 動画のどこに合うか: 日陰の駅 渋谷の前。高層ビルの谷間の説明に使える。
+- Sign of the Yurakucho Denki Building in Chiyoda, Tokyo.jpg
+  - 何が写っているか: 有楽町電気ビルの看板。
+  - 撮影場所: 有楽町駅の近く(ワースト側)。
+  - 撮影時期: 2026年11月28日(晩秋)
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Sign_of_the_Yurakucho_Denki_Building_in_Chiyoda%2C_Tokyo.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/4/40/Sign_of_the_Yurakucho_Denki_Building_in_Chiyoda%2C_Tokyo.jpg
+  - 大きさ: 4000 x 3000 px
+  - 動画のどこに合うか: 日陰の駅 有楽町の前。看板の写真で、日影の絵にはならない。
+
+## 公園、庭、明治神宮、その周辺
+
+- Mejiro Garden entrance 2023-02-12 (1).jpg
+  - 何が写っているか: 目白庭園の長屋門の入口。
+  - 撮影場所: 目白駅の近く(3位の周辺)。
+  - 撮影時期: 2023年2月12日(冬)の朝
+  - ライセンス: CC0
+  - 作者: Asanagi
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Mejiro_Garden_entrance_2023-02-12_%281%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/0/06/Mejiro_Garden_entrance_2023-02-12_%281%29.jpg
+  - 大きさ: 4032 x 3024 px
+  - 動画のどこに合うか: 目白の周辺の紹介。朝の光の方向を見たい。
+- Mejiro Garden 13-storey stone pagoda 2023-01-30.jpg
+  - 何が写っているか: 目白庭園の十三重石塔。
+  - 撮影場所: 目白駅の近く。
+  - 撮影時期: 2023年1月30日(冬)
+  - ライセンス: CC0
+  - 作者: Asanagi
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Mejiro_Garden_13-storey_stone_pagoda_2023-01-30.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/c/cc/Mejiro_Garden_13-storey_stone_pagoda_2023-01-30.jpg
+  - 大きさ: 3024 x 4032 px
+  - 動画のどこに合うか: 目白の冬の光の例。
+- NakamuraTsune-1919-Mejiro in Winter.png
+  - 何が写っているか: 中村彝の1919年の絵画「目白の冬」(画像は絵で写真ではない)。ファイルページのカテゴリは Landscape paintings による。
+  - 撮影場所: 目白(絵の題による)。
+  - 撮影時期: 1919年(冬)
+  - ライセンス: Public domain
+  - 作者: Nakamura Tsune
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:NakamuraTsune-1919-Mejiro_in_Winter.png
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/e/e8/NakamuraTsune-1919-Mejiro_in_Winter.png
+  - 大きさ: 4254 x 3212 px
+  - 動画のどこに合うか: 3位の目白の導入に、冬の目白という絵で。写真ではなく絵。
+- Hojo-ji (Komagome, Toshima, Tokyo).JPG
+  - 何が写っているか: 駒込にある Hojo-ji という寺(題名とカテゴリによる)。画像は未確認。
+  - 撮影場所: 駒込(カテゴリ Temples in Komagome)。
+  - 撮影時期: 2021年12月5日(冬)
+  - ライセンス: Public domain
+  - 作者: Abasaa
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Hojo-ji_%28Komagome%2C_Toshima%2C_Tokyo%29.JPG
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/d/d9/Hojo-ji_%28Komagome%2C_Toshima%2C_Tokyo%29.JPG
+  - 大きさ: 2560 x 1920 px
+  - 動画のどこに合うか: 駒込の周辺の冬の光。
+- 20240116 Fountain in Ueno Park 10.43.14.jpg
+  - 何が写っているか: 上野公園の噴水広場。
+  - 撮影場所: 上野公園(上野・駒込)。
+  - 撮影時期: 2024年1月16日(冬)の10時台
+  - ライセンス: CC0
+  - 作者: Matthide127
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:20240116_Fountain_in_Ueno_Park_10.43.14.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/6/6a/20240116_Fountain_in_Ueno_Park_10.43.14.jpg
+  - 大きさ: 4032 x 2268 px
+  - 動画のどこに合うか: 上野公園の日だまり広場。冬の日当たりの実例。
+- Ueno park fountain.jpg
+  - 何が写っているか: 上野公園の噴水。
+  - 撮影場所: 上野公園。
+  - 撮影時期: 2021年4月3日(春)
+  - ライセンス: CC0
+  - 作者: Drivephotographer
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Ueno_park_fountain.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/6/6c/Ueno_park_fountain.jpg
+  - 大きさ: 3916 x 2936 px
+  - 動画のどこに合うか: 上野公園の補助カット。冬ではない。
+- Blossom-ueno-park (Unsplash).jpg
+  - 何が写っているか: 上野公園の桜(題名)。1月13日の撮影。
+  - 撮影場所: 上野公園。
+  - 撮影時期: 2016年1月13日(冬)
+  - ライセンス: CC0
+  - 作者: Don Kawahigashi dkawahig
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Blossom-ueno-park_%28Unsplash%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/0/0d/Blossom-ueno-park_%28Unsplash%29.jpg
+  - 大きさ: 4912 x 3264 px
+  - 動画のどこに合うか: 上野公園の冬の光。題名は blossom だが日付は冬。画像は未確認。
+- 20181124 Ueno Park zoo flamingo-1.jpg
+  - 何が写っているか: 上野動物園のフラミンゴ。
+  - 撮影場所: 上野公園内。
+  - 撮影時期: 2018年11月24日(晩秋)
+  - ライセンス: CC0
+  - 作者: Balon Greyjoy
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:20181124_Ueno_Park_zoo_flamingo-1.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/d/df/20181124_Ueno_Park_zoo_flamingo-1.jpg
+  - 大きさ: 3840 x 5760 px
+  - 動画のどこに合うか: 上野公園の晴れた日の光。
+- September 2024 Meiji Jingu 10.jpg
+  - 何が写っているか: 明治神宮の芝生広場と宝物殿のあたり(カテゴリ Lawn Area)。
+  - 撮影場所: 明治神宮(原宿駅の近く)。
+  - 撮影時期: 2024年9月29日(秋)
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:September_2024_Meiji_Jingu_10.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/7/75/September_2024_Meiji_Jingu_10.jpg
+  - 大きさ: 4080 x 3072 px
+  - 動画のどこに合うか: 原宿の隣の明治神宮の開けた空。
+- Meiji-jingu torii.JPG
+  - 何が写っているか: 明治神宮の大鳥居。
+  - 撮影場所: 明治神宮(原宿駅の近く)。
+  - 撮影時期: 2002年10月25日
+  - ライセンス: Public domain
+  - 作者: Harajuku at English Wikipedia
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Meiji-jingu_torii.JPG
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/7/77/Meiji-jingu_torii.JPG
+  - 大きさ: 2048 x 1536 px
+  - 動画のどこに合うか: 原宿の隣の明治神宮の導入。
+- Meiji Shrine - DSC04968.JPG
+  - 何が写っているか: 明治神宮。説明文は地名のみ。画像は未確認。
+  - 撮影場所: 明治神宮(原宿駅の近く)。
+  - 撮影時期: 2011年9月10日(秋)
+  - ライセンス: Public domain
+  - 作者: Daderot
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Meiji_Shrine_-_DSC04968.JPG
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/e/ea/Meiji_Shrine_-_DSC04968.JPG
+  - 大きさ: 4320 x 3240 px
+  - 動画のどこに合うか: 原宿の隣の明治神宮。
+- Yoyogi Park exit.jpg
+  - 何が写っているか: 代々木公園の出口。
+  - 撮影場所: 代々木公園(原宿駅の近く)。
+  - 撮影時期: 2021年4月1日(春)
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Yoyogi_Park_exit.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/0/0e/Yoyogi_Park_exit.jpg
+  - 大きさ: 4032 x 3024 px
+  - 動画のどこに合うか: 原宿の周辺の開けた場所。
+
+## 冬の街と高層ビルの影、冬の習慣
+
+- Shibuya seen from Roppongi Hills Mori Tower on a clear winter day.jpg
+  - 何が写っているか: 六本木ヒルズ森タワーから見た冬の晴れた日の渋谷。高層ビル群が見える。
+  - 撮影場所: 六本木ヒルズからの眺望。
+  - 撮影時期: 2024年1月25日(冬)の9時44分
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Shibuya_seen_from_Roppongi_Hills_Mori_Tower_on_a_clear_winter_day.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/5/5d/Shibuya_seen_from_Roppongi_Hills_Mori_Tower_on_a_clear_winter_day.jpg
+  - 大きさ: 4080 x 3072 px
+  - 動画のどこに合うか: 日陰の駅 渋谷の前。冬の朝の高層ビルの影の例。
+- Shibuya seen from Roppongi Hills Mori Tower on a clear winter day 3.jpg
+  - 何が写っているか: 同じ撮影の3枚目。
+  - 撮影場所: 六本木ヒルズからの眺望。
+  - 撮影時期: 2024年1月25日(冬)の朝
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Shibuya_seen_from_Roppongi_Hills_Mori_Tower_on_a_clear_winter_day_3.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/1/10/Shibuya_seen_from_Roppongi_Hills_Mori_Tower_on_a_clear_winter_day_3.jpg
+  - 大きさ: 4080 x 3072 px
+  - 動画のどこに合うか: 渋谷の補助カット。
+- Takeshita Street.jpg
+  - 何が写っているか: 原宿の竹下通り。人通りがあるとみられる(未確認)。
+  - 撮影場所: 竹下通り(原宿駅の近く)。
+  - 撮影時期: 2024年11月17日(秋)
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Takeshita_Street.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/9/92/Takeshita_Street.jpg
+  - 大きさ: 3072 x 4080 px
+  - 動画のどこに合うか: 原宿の街歩き。人の顔が写る可能性がある。
+- Decoration in Cat Street, Tokyo.jpg
+  - 何が写っているか: キャットストリート(神宮前)の装飾。作業をする人が写っているとみられる。
+  - 撮影場所: 神宮前(原宿駅の近く)。
+  - 撮影時期: 2024年12月28日(冬)
+  - ライセンス: CC0
+  - 作者: Syced
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Decoration_in_Cat_Street%2C_Tokyo.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/d/db/Decoration_in_Cat_Street%2C_Tokyo.jpg
+  - 大きさ: 4080 x 3072 px
+  - 動画のどこに合うか: 原宿の周辺の冬の街。
+- Tokyo Kadomatsu public domain Jan 07 2019 04-22-53 PM.jpeg
+  - 何が写っているか: 東京の門松(正月の飾り)。北千住のルミネの近く。
+  - 撮影場所: 北千住(山手線の外)。
+  - 撮影時期: 2019年1月7日(冬)
+  - ライセンス: CC0
+  - 作者: Nesnad
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Tokyo_Kadomatsu_public_domain_Jan_07_2019_04-22-53_PM.jpeg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/2/24/Tokyo_Kadomatsu_public_domain_Jan_07_2019_04-22-53_PM.jpeg
+  - 大きさ: 3024 x 4032 px
+  - 動画のどこに合うか: 冬の習慣の豆知識。冬至の近くの季節感。
+
+# CC BY (帰属表示が要る)
+
+- 動画の概要欄などに、作者名、ライセンス名、ファイルページの URL を書くこと。
+
+## 冬至の太陽と習慣
+
+- Солнцестояние 22 июня и 22 декабря.jpg
+  - 何が写っているか: 夏至と冬至の正午の太陽の高さを比べる図(ロシア語)。9999x2346 の横長。
+  - 撮影場所: 図であり撮影場所なし。
+  - 撮影時期: 図
+  - ライセンス: CC BY 4.0
+  - 作者: Шеремецкая Елена
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%BB%D0%BD%D1%86%D0%B5%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5_22_%D0%B8%D1%8E%D0%BD%D1%8F_%D0%B8_22_%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/8/8e/%D0%A1%D0%BE%D0%BB%D0%BD%D1%86%D0%B5%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5_22_%D0%B8%D1%8E%D0%BD%D1%8F_%D0%B8_22_%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F.jpg
+  - 大きさ: 9999 x 2346 px
+  - 動画のどこに合うか: 冬至の太陽が低い理由の説明。文字がロシア語なので使うなら作り直しが要る。
+- このところ何日間かずっと柚子湯.jpg
+  - 何が写っているか: 浴槽に浮かぶゆず。
+  - 撮影場所: 自宅らしい。
+  - 撮影時期: 2013年12月16日(冬)
+  - ライセンス: CC BY 2.0
+  - 作者: Nori Norisa
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/c/c6/%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg
+  - 大きさ: 2592 x 1944 px
+  - 動画のどこに合うか: 冬至の習慣、ゆず湯。
+- 恵比寿の新橋湯でゆず湯.jpg
+  - 何が写っているか: 恵比寿の銭湯のゆず湯。冬至の日の撮影。
+  - 撮影場所: 恵比寿(銭湯)。
+  - 撮影時期: 2009年12月22日(冬至の前後)
+  - ライセンス: CC BY 2.0
+  - 作者: Tatsuo Yamashita
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:%E6%81%B5%E6%AF%94%E5%AF%BF%E3%81%AE%E6%96%B0%E6%A9%8B%E6%B9%AF%E3%81%A7%E3%82%86%E3%81%9A%E6%B9%AF.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/9/9c/%E6%81%B5%E6%AF%94%E5%AF%BF%E3%81%AE%E6%96%B0%E6%A9%8B%E6%B9%AF%E3%81%A7%E3%82%86%E3%81%9A%E6%B9%AF.jpg
+  - 大きさ: 1536 x 2048 px
+  - 動画のどこに合うか: 冬至の習慣、ゆず湯。縦長。
+
+## 長い影と日陰
+
+- TokyoSkytreeShadow.jpg
+  - 何が写っているか: 東京スカイツリーが下の地区に長い影を落とす様子。
+  - 撮影場所: 墨田区。
+  - 撮影時期: 2023年2月10日(冬)の16時49分
+  - ライセンス: CC BY 4.0
+  - 作者: Daniele Vidimari
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:TokyoSkytreeShadow.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/7/7e/TokyoSkytreeShadow.jpg
+  - 大きさ: 3377 x 4221 px
+  - 動画のどこに合うか: 長い影の実例。高い建物が影を落とすという説明。
+- Tokyo Tower's shadow - panoramio.jpg
+  - 何が写っているか: 東京タワーの影。愛宕グリーンヒルズ側からの眺めとカテゴリにある。
+  - 撮影場所: 港区。
+  - 撮影時期: 2008年1月2日(冬)
+  - ライセンス: CC BY 3.0
+  - 作者: AMANO Jun-ichi
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Tokyo_Tower%27s_shadow_-_panoramio.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/5/52/Tokyo_Tower%27s_shadow_-_panoramio.jpg
+  - 大きさ: 1280 x 960 px
+  - 動画のどこに合うか: 長い影の実例。冬の影が長いこと。
+- Tokyo Shadows (53416856503).jpg
+  - 何が写っているか: 東京の影。場所不明(カテゴリ Unidentified locations)。画像は未確認。
+  - 撮影場所: 場所不明。
+  - 撮影時期: 2023年10月21日(秋)
+  - ライセンス: CC BY 2.0
+  - 作者: Stephen Kelly from San Francisco, CA, USA
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Tokyo_Shadows_%2853416856503%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/3/3d/Tokyo_Shadows_%2853416856503%29.jpg
+  - 大きさ: 2584 x 1938 px
+  - 動画のどこに合うか: 影の雰囲気のカット。
+- Akiba Tashiro Street in 2010 - Sofmap computer clinic, Araki egg shōten, IkeShop, and Chiyoda seaweed store - 2010-10-11 (by elminium).jpg
+  - 何が写っているか: 秋葉原の谷間にある古い店。高層ビルの間から日が差すのは1日に数分だけという説明。
+  - 撮影場所: 秋葉原の田代通り(神田駅の近く)。
+  - 撮影時期: 2010年10月11日(秋)
+  - ライセンス: CC BY 2.0
+  - 作者: elminium from Ageo-city
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Akiba_Tashiro_Street_in_2010_-_Sofmap_computer_clinic%2C_Araki_egg_sh%C5%8Dten%2C_IkeShop%2C_and_Chiyoda_seaweed_store_-_2010-10-11_%28by_elminium%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/6/6e/Akiba_Tashiro_Street_in_2010_-_Sofmap_computer_clinic%2C_Araki_egg_sh%C5%8Dten%2C_IkeShop%2C_and_Chiyoda_seaweed_store_-_2010-10-11_%28by_elminium%29.jpg
+  - 大きさ: 2000 x 1500 px
+  - 動画のどこに合うか: 日陰の駅 神田の前。ビルの谷間の日照の実例で、神田に近い。
+- Tokyo Tower (11697611966).jpg
+  - 何が写っているか: 東京タワーから見た夕方の景色。シルエットの人が写る(カテゴリ)。
+  - 撮影場所: 東京タワー展望台。
+  - 撮影時期: 2013年12月31日(冬)の16時
+  - ライセンス: CC BY 2.0
+  - 作者: Guilhem Vellut from Annecy, France
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Tokyo_Tower_%2811697611966%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/a/ae/Tokyo_Tower_%2811697611966%29.jpg
+  - 大きさ: 3968 x 2976 px
+  - 動画のどこに合うか: 低い冬の日の夕方。人の影が写る。
+
+## 山手線の駅とその周辺
+
+- Nippori Station 日暮里駅.jpg
+  - 何が写っているか: 日暮里駅。奥にスカイツリーが見える。
+  - 撮影場所: 日暮里駅(1位)。
+  - 撮影時期: 2023年8月7日(夏)の夕方
+  - ライセンス: CC BY 4.0
+  - 作者: ノボホショコロトソ
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Nippori_Station_%E6%97%A5%E6%9A%AE%E9%87%8C%E9%A7%85.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/3/37/Nippori_Station_%E6%97%A5%E6%9A%AE%E9%87%8C%E9%A7%85.jpg
+  - 大きさ: 4032 x 3024 px
+  - 動画のどこに合うか: 1位の日暮里の紹介。
+- Nippori Station @ Tokyo (10621440025).jpg
+  - 何が写っているか: 日暮里駅。縦位置。
+  - 撮影場所: 日暮里駅(1位)。
+  - 撮影時期: 2013年11月1日(秋)の15時50分
+  - ライセンス: CC BY 2.0
+  - 作者: Guilhem Vellut from Annecy, France
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Nippori_Station_%40_Tokyo_%2810621440025%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/0/0b/Nippori_Station_%40_Tokyo_%2810621440025%29.jpg
+  - 大きさ: 2736 x 3648 px
+  - 動画のどこに合うか: 日暮里の紹介。午後の光。
+- Cats @ Yanaka Cemetery @ Nippori @ Tokyo (10621456294).jpg
+  - 何が写っているか: 谷中霊園の猫たち。日暮里駅のすぐそば。
+  - 撮影場所: 谷中霊園(日暮里駅の近く)。
+  - 撮影時期: 2013年11月1日(秋)の午後
+  - ライセンス: CC BY 2.0
+  - 作者: Guilhem Vellut from Annecy, France
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Cats_%40_Yanaka_Cemetery_%40_Nippori_%40_Tokyo_%2810621456294%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/d/d7/Cats_%40_Yanaka_Cemetery_%40_Nippori_%40_Tokyo_%2810621456294%29.jpg
+  - 大きさ: 3648 x 2736 px
+  - 動画のどこに合うか: 日暮里の日向ぼっこ。猫の写真。
+- Harajuku Station (49996904328).jpg
+  - 何が写っているか: 原宿駅のホームか駅の様子。
+  - 撮影場所: 原宿駅(2位)。
+  - 撮影時期: 2020年1月5日(冬)の15時
+  - ライセンス: CC BY 2.0
+  - 作者: Dick Thomas Johnson from Tokyo, Japan
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Harajuku_Station_%2849996904328%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/e/e7/Harajuku_Station_%2849996904328%29.jpg
+  - 大きさ: 5830 x 3887 px
+  - 動画のどこに合うか: 原宿の冬の午後の光。
+- Entrance to Mejiro JR station.jpg
+  - 何が写っているか: 目白駅の入口。
+  - 撮影場所: 目白駅(3位)。
+  - 撮影時期: 2011年7月2日(夏)
+  - ライセンス: CC BY 2.0
+  - 作者: Paul Trafford
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Entrance_to_Mejiro_JR_station.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/1/12/Entrance_to_Mejiro_JR_station.jpg
+  - 大きさ: 3072 x 2304 px
+  - 動画のどこに合うか: 目白の紹介。夏なので冬の光ではない。
+- Yūrakuchō Station.jpg
+  - 何が写っているか: 有楽町駅の中央口。
+  - 撮影場所: 有楽町駅(ワースト側)。
+  - 撮影時期: 2010年5月17日(夜)
+  - ライセンス: CC BY 2.0
+  - 作者: MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Y%C5%ABrakuch%C5%8D_Station.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/5/59/Y%C5%ABrakuch%C5%8D_Station.jpg
+  - 大きさ: 3648 x 2736 px
+  - 動画のどこに合うか: 日陰の駅 有楽町の前。夜。
+- Kanda Station platform for Tokyo.jpg
+  - 何が写っているか: 神田駅のホーム。
+  - 撮影場所: 神田駅(ワースト側)。
+  - 撮影時期: 2009年10月27日(秋)の午前
+  - ライセンス: CC BY 2.0
+  - 作者: Otota DANA
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Kanda_Station_platform_for_Tokyo.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/6/6e/Kanda_Station_platform_for_Tokyo.jpg
+  - 大きさ: 1200 x 1600 px
+  - 動画のどこに合うか: 日陰の駅 神田の前。ホームの様子。
+
+## 上野公園と冬の公園
+
+- Ueno Park (12236017105).jpg
+  - 何が写っているか: 上野公園のさくら通り。
+  - 撮影場所: 上野公園。
+  - 撮影時期: 2014年1月28日(冬)の14時31分
+  - ライセンス: CC BY 2.0
+  - 作者: Guilhem Vellut from Annecy, France
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Ueno_Park_%2812236017105%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/d/da/Ueno_Park_%2812236017105%29.jpg
+  - 大きさ: 3968 x 2976 px
+  - 動画のどこに合うか: 上野公園の冬の日向。
+- Fountain @ Ueno Park (12236613646).jpg
+  - 何が写っているか: 上野公園の噴水。
+  - 撮影場所: 上野公園。
+  - 撮影時期: 2014年1月28日(冬)の14時42分
+  - ライセンス: CC BY 2.0
+  - 作者: Guilhem Vellut from Annecy, France
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Fountain_%40_Ueno_Park_%2812236613646%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/4/47/Fountain_%40_Ueno_Park_%2812236613646%29.jpg
+  - 大きさ: 3968 x 2976 px
+  - 動画のどこに合うか: 上野公園の冬の日向。
+- Cat @ Ueno (11494933576).jpg
+  - 何が写っているか: 上野の猫。
+  - 撮影場所: 上野公園。
+  - 撮影時期: 2013年12月20日(冬)の13時55分
+  - ライセンス: CC BY 2.0
+  - 作者: Guilhem Vellut from Annecy, France
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Cat_%40_Ueno_%2811494933576%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/d/de/Cat_%40_Ueno_%2811494933576%29.jpg
+  - 大きさ: 3968 x 2976 px
+  - 動画のどこに合うか: 日向ぼっこの猫。上野・駒込の紹介。
+- Ueno Park - 2026 Feb 16 various 11.jpg
+  - 何が写っているか: 上野公園の噴水広場。人が写っている(カテゴリに Men with afro hair)。
+  - 撮影場所: 上野公園。
+  - 撮影時期: 2026年2月16日(冬)の15時台
+  - ライセンス: CC BY 4.0
+  - 作者: Nesnad
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Ueno_Park_-_2026_Feb_16_various_11.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/1/18/Ueno_Park_-_2026_Feb_16_various_11.jpg
+  - 大きさ: 4032 x 3024 px
+  - 動画のどこに合うか: 上野公園の冬の広場。顔が写る可能性が高い。
+- Ueno Park - New Year's Day 2021 (50786252431).jpg
+  - 何が写っているか: 元日の上野公園。竹の台広場から東京国立博物館を望む(カテゴリ)。
+  - 撮影場所: 上野公園。
+  - 撮影時期: 2021年1月1日(冬)
+  - ライセンス: CC BY 2.0
+  - 作者: Real Estate Japan from Tokyo, Japan
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Ueno_Park_-_New_Year%27s_Day_2021_%2850786252431%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/9/97/Ueno_Park_-_New_Year%27s_Day_2021_%2850786252431%29.jpg
+  - 大きさ: 6240 x 4160 px
+  - 動画のどこに合うか: 上野公園の冬の広場。人が写る。
+- Meiji Jingu Shrine @ Yoyogi (11931540663).jpg
+  - 何が写っているか: 明治神宮のフォレストテラスのあたり。
+  - 撮影場所: 明治神宮(原宿駅の近く)。
+  - 撮影時期: 2014年1月13日(冬)の14時
+  - ライセンス: CC BY 2.0
+  - 作者: Guilhem Vellut from Annecy, France
+  - ファイルページ: https://commons.wikimedia.org/wiki/File:Meiji_Jingu_Shrine_%40_Yoyogi_%2811931540663%29.jpg
+  - 原寸 URL: https://upload.wikimedia.org/wikipedia/commons/1/17/Meiji_Jingu_Shrine_%40_Yoyogi_%2811931540663%29.jpg
+  - 大きさ: 3968 x 2976 px
+  - 動画のどこに合うか: 原宿の隣の明治神宮の冬。
+
+# 件数
+
+- CC0 と Public domain: 33 件
+- CC BY: 21 件
