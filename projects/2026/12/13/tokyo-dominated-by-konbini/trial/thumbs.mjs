@@ -1,6 +1,6 @@
 // Thumbnail candidates for titles.md (案 1 to 5) drawn as SVG from thumb_data.py's JSON, captured at 1280x720:
 //
-//   node projects/2026/12/14/tokyo-dominated-by-konbini/trial/thumbs.mjs <data.json> <work dir> <out dir>
+//   node projects/2026/12/13/tokyo-dominated-by-konbini/trial/thumbs.mjs <data.json> <work dir> <out dir>
 //
 // Writes <work dir>/<name>.html and .png; JPGs under 2 MB are made with ffmpeg afterwards.
 // 案 6 is not drawn: titles.md sets it aside because it mixes up the two Seibu groups.
