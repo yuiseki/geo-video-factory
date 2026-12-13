@@ -10,7 +10,7 @@ from pathlib import Path
 
 P = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(P / 'chapters'))
-from common import CELLS, db, to4326, ward_parts  # noqa: E402
+from common import ACCENT, CELLS, db, to4326, ward_parts  # noqa: E402
 
 OUT = P / 'work' / 'thumbs'
 STILL = 1.9  # seconds into each 2-second shot
@@ -50,6 +50,8 @@ def main():
       where hash(key) % 9 = 0""").fetchall()
     print(f'{len(stores)} stores in the 23 wards, {len(reaches)} walking reaches drawn')
     st_src = write_geojson('stores', stores)
+    points = db().sql(f"""select ST_AsGeoJSON({to4326('s.g')}) from st5 s, {wards} w where ST_Intersects(s.g, w.u)""").fetchall()
+    pt_src = write_geojson('store-points', points)
     re_src = write_geojson('reaches', reaches)
 
     seen, outline, marks = set(), [], []
@@ -62,17 +64,20 @@ def main():
 
     shots = {
         # the opening's last view: the raised wards, the peaks without names
-        'a-raised-question': (cam([139.725, 35.70], 11.2, 60, -10), 0.0, [cells()]),
+        'w1-raised-question': (cam([139.725, 35.70], 11.2, 60, -10), 0.0, [cells()]),
         # the same mesh from the west, low: the plains in front, the peaks behind
-        'b-raised-from-west': (cam([139.70, 35.70], 11.4, 72, 75), 0.0, [cells()]),
+        'w2-raised-from-west': (cam([139.70, 35.70], 11.4, 72, 75), 0.0, [cells()]),
         # the mesh flat, seen from above
-        'c-flat-mesh': (cam(WARDS_RIGHT, 10.85), 0.3, [cells(False)]),
-        # every store of the five chains, one colour
-        'd-every-store': (cam(WARDS_RIGHT, 10.85), 0.55, [one_colour(st_src, '#ffffff', 0.95)]),
+        'w3-flat-mesh': (cam(WARDS_RIGHT, 10.85), 0.3, [cells(False)]),
+        # every store of the five chains, in the accent yellow (one colour: no chain is told apart)
+        'w4-every-store': (cam(WARDS_RIGHT, 10.85), 0.15, [one_colour(st_src, ACCENT, 0.95)]),
+        # the same stores as a heat map, in the same yellow
+        'w4b-store-heat': (cam(WARDS_RIGHT, 10.85), 0.15, [{'type': 'heatmap', 'src': pt_src, 'radius': 8, 'intensity': 1.2,
+            'opacity': 0.95, 'colors': [[0, 'rgba(255,210,63,0)'], [0.2, 'rgba(255,210,63,0.6)'], [0.5, ACCENT], [1, '#ffb000']]}]),
         # the 23 wards, each with a question mark, no chain colours
-        'e-wards-question': (cam(WARDS_RIGHT, 10.85), 0.45, outline + marks),
+        'w5-wards-question': (cam(WARDS_RIGHT, 10.85), 0.45, outline + marks),
         # one in nine of the 8,210 walking reaches, overlapping
-        'f-walking-reaches': (cam(WARDS_RIGHT, 10.85), 0.45, [one_colour(re_src, '#7cc4c9', 0.22, '#e6fbfd', 2)]),
+        'w6-walking-reaches': (cam(WARDS_RIGHT, 10.85), 0.45, [one_colour(re_src, '#7cc4c9', 0.22, '#e6fbfd', 2)]),
     }
     base = json.load(open(P / 'trial' / 'shots' / 'opening.json', encoding='utf-8'))
     for k in ('credits', 'voices', 'tts', 'shots'):

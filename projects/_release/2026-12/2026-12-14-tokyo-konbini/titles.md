@@ -46,7 +46,7 @@ YouTube Studio の A/B テストで比べる 3 案。持ち主が案 1、2、4 �
 ## サムネイル (thumbnails/)
 
 - ここには、YouTube の A/B テストに出すと決まったサムネイルだけを置く (持ち主、2026-12-14)。まだ決まっていないので、空。
-- 候補は制作の置き場の thumbnails/candidates/ にある。東京全域を題材にし、答えを明かさない w1〜w6 の 6 案で、どれが題 1、2、4 に合うかと作り方は thumbs.md と thumbnails/release/README.md。
+- 候補は制作の置き場の thumbnails/candidates/ にある。東京全域を題材にし、答えを明かさない w1〜w6 と w4b の案で、どれが題 1、2、4 に合うかと作り方は thumbs.md と thumbnails/release/README.md。
 
 ## 比べ方
 

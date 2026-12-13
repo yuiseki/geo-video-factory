@@ -29,7 +29,7 @@ body { width: 1280px; height: 720px; overflow: hidden; position: relative; font-
 const Y = '#ffd23f';  // the one thing to look at, as in the video
 const LEFT = 'linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,0) 58%)';
 const THUMBS = {
-  'a-raised-question': {
+  'w1-raised-question': {
     shade: 'linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 45%)',
     words: [
       { x: 44, y: 26, size: 92, text: '東京で一番' },
@@ -37,23 +37,23 @@ const THUMBS = {
       { x: 44, y: 254, size: 112, text: '支配された町は？', color: Y },
     ],
   },
-  'b-raised-from-west': {
+  'w2-raised-from-west': {
     shade: 'linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.55) 100%)',
     words: [
-      { x: 44, y: 22, size: 108, text: 'コンビニの数で' },
-      { right: 44, y: 580, size: 108, text: '東京を立ち上げた', color: Y },
+      { x: 44, y: 22, size: 100, text: '東京で一番コンビニに' },
+      { right: 44, y: 580, size: 108, text: '支配された街は？', color: Y },
     ],
   },
-  'c-flat-mesh': {
+  'w3-flat-mesh': {
     shade: LEFT,
     words: [
-      { x: 40, y: 150, size: 84, text: '歩いて5分の' },
-      { x: 40, y: 250, size: 84, text: 'コンビニの数で' },
-      { x: 40, y: 400, size: 116, text: 'あなたの町は', color: Y },
-      { x: 40, y: 530, size: 116, text: '何色？', color: Y },
+      { x: 40, y: 150, size: 100, text: '東京23区の' },
+      { x: 40, y: 270, size: 108, text: 'コンビニを' },
+      { x: 40, y: 410, size: 116, text: '8,210マスで', color: Y },
+      { x: 40, y: 540, size: 116, text: '数えた', color: Y },
     ],
   },
-  'd-every-store': {
+  'w4-every-store': {
     shade: LEFT,
     words: [
       { x: 40, y: 150, size: 100, text: '東京23区の' },
@@ -62,7 +62,16 @@ const THUMBS = {
       { x: 40, y: 540, size: 116, text: '地図にした', color: Y },
     ],
   },
-  'e-wards-question': {
+  'w4b-store-heat': {
+    shade: LEFT,
+    words: [
+      { x: 40, y: 150, size: 100, text: '東京23区の' },
+      { x: 40, y: 270, size: 116, text: 'コンビニを' },
+      { x: 40, y: 410, size: 116, text: '全部', color: Y },
+      { x: 40, y: 540, size: 116, text: '地図にした', color: Y },
+    ],
+  },
+  'w5-wards-question': {
     shade: LEFT,
     words: [
       { x: 40, y: 170, size: 108, text: '区ごとに' },
@@ -70,7 +79,7 @@ const THUMBS = {
       { x: 40, y: 440, size: 116, text: 'コンビニは？', color: Y },
     ],
   },
-  'f-walking-reaches': {
+  'w6-walking-reaches': {
     shade: LEFT,
     words: [
       { x: 40, y: 150, size: 96, text: '東京の8,210か所' },
