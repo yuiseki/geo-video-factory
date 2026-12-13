@@ -576,7 +576,7 @@ def variant_4_2(lines, scenes):
     lines[2] = "渋谷駅前では、一番日の当たる場所に立っても、お昼の12時すぎには、太陽がビルに隠れてしまいます。"
     scenes[1] = lambda f, u, l: scene_map_pano(f, side("ueno", "上野"), "ueno", "上野駅前の 1 位", SUN, u, l, best=True)
     scenes[2] = lambda f, u, l: scene_map_pano(f, side("渋谷", "渋谷"), "渋谷", "渋谷駅前の 1 位", "#8fb4ff", u, l,
-                                               at=0.62)
+                                               at=0.62)   # "12時" about three-fifths of the way through
     return lines, scenes
 
 
