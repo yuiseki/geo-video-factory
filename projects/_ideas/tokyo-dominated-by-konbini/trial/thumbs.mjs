@@ -103,7 +103,7 @@ const pages = {
   // 案 1: the 山手線 loop, every station sized by its 200 m count, 池袋 in red
   'an1-yamanote-ikebukuro': (() => {
     const L = loopMap(640, 700, {
-      池袋: { fill: '#d7261e', text: `池袋 1位<br>${n['池袋'].total}店`, dx: 40, dy: -70, size: 56 },
+      池袋: { fill: '#d7261e', text: `池袋 1位<br>${n['池袋'].total}店`, dx: -300, dy: -30, size: 56 },
       新宿: { fill: '#fff', text: `新宿 ${n['新宿'].total}店`, dx: -190, dy: -24, size: 36 },
       渋谷: { fill: '#fff', text: `渋谷 ${n['渋谷'].total}店`, dx: -190, dy: -24, size: 36 },
       東京: { fill: '#fff', text: `東京 ${n['東京'].total}店`, dx: 40, dy: -24, size: 36 },
