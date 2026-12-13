@@ -133,7 +133,7 @@ names = [r[2] for r in TOWNS]
 shots.append({'duration': D3, 'from': {**TOKYO, 'zoom': 10.5}, 'to': {**TOKYO, 'zoom': 10.6}, 'tint': 0.78,
               'vfxIn': {'type': 'swipe', 'duration': 0.5}, 'lines': line_specs(C, at), 'overlays': [
     {'type': 'bars', 'labels': names, 'values': [[r[3] for r in TOWNS]], 'highlight': [names.index(n) for n in ike],
-     'caption': '歩いて5分で行けるコンビニが多い町', 'screen': [820, 110], 'width': 1030, 'height': 880,
+     'caption': '歩いて5分で行けるコンビニが多い町', 'showValues': True, 'unit': '店', 'screen': [820, 110], 'width': 1030, 'height': 880,
      'show': ALL},
     {'type': 'counter', 'screen': [70, 300], 'caption': '上位15の町のうち、池袋の町', 'value': len(ike), 'unit': 'つ', 'scale': 1.25,
      'countUp': [f(at[0][0] + C[0]['sec'] * 0.5), f(at[0][0] + C[0]['sec'] * 0.5 + 0.8)], 'countEase': 'linear',
