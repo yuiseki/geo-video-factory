@@ -30,7 +30,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 
 from buildings import plateau_3d as p3  # noqa: E402
 from buildings import plateau_mesh as pm  # noqa: E402
-from buildings.gsi_footprints import dem_grid_sampler  # noqa: E402
+from buildings.gsi_dem_grid import dem_grid_sampler  # noqa: E402
 from geo import sun_hours as sh  # noqa: E402
 
 WORK = HERE / "work"

@@ -10,6 +10,7 @@ from PIL import Image
 from support import import_pipeline
 
 gf = import_pipeline('buildings.gsi_footprints')
+dg = import_pipeline('buildings.gsi_dem_grid')
 
 
 def _varint(value: int) -> bytes:
@@ -179,7 +180,7 @@ class DemGridSamplerTest(unittest.TestCase):
             return _dem_png(4.5) if '/dem5a_png/15/' in url else _dem_png(99.0)
 
         with TemporaryDirectory() as directory:
-            sample = gf.dem_grid_sampler(self.BBOX, Path(directory), fetch=fetch)
+            sample = dg.dem_grid_sampler(self.BBOX, Path(directory), fetch=fetch)
             lon = np.array([[139.761, 139.765], [139.762, 139.769]])
             lat = np.array([[35.681, 35.685], [35.688, 35.682]])
             heights = sample(lon, lat)
@@ -193,13 +194,13 @@ class DemGridSamplerTest(unittest.TestCase):
             return _NODATA_BUFFER.getvalue() if '/dem5a_png/' in url else _dem_png(3.25)
 
         with TemporaryDirectory() as directory:
-            sample = gf.dem_grid_sampler(self.BBOX, Path(directory), fetch=fetch)
+            sample = dg.dem_grid_sampler(self.BBOX, Path(directory), fetch=fetch)
             self.assertAlmostEqual(float(sample(np.array([139.765]), np.array([35.685]))[0]), 3.25, places=2)
 
     def test_missing_everywhere_is_nan(self):
         import numpy as np
         with TemporaryDirectory() as directory:
-            sample = gf.dem_grid_sampler(self.BBOX, Path(directory), fetch=lambda url: None)
+            sample = dg.dem_grid_sampler(self.BBOX, Path(directory), fetch=lambda url: None)
             self.assertTrue(np.isnan(sample(np.array([139.765]), np.array([35.685]))[0]))
 
     def test_agrees_with_the_point_sampler_on_a_ramp(self):
@@ -207,7 +208,7 @@ class DemGridSamplerTest(unittest.TestCase):
         ramp = _dem_png_rows([row * 0.5 for row in range(256)])
         layers = (('dem_png', 14),)
         with TemporaryDirectory() as directory:
-            grid = gf.dem_grid_sampler(self.BBOX, Path(directory), layers=layers, fetch=lambda url: ramp)
+            grid = dg.dem_grid_sampler(self.BBOX, Path(directory), layers=layers, fetch=lambda url: ramp)
             point = gf.dem_sampler(self.BBOX, Path(directory), fetch=lambda url: ramp)
             lon = np.array([139.7612, 139.7655, 139.7688])
             lat = np.array([35.6811, 35.6857, 35.6893])

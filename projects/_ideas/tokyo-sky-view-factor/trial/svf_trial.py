@@ -28,7 +28,7 @@ sys.path.insert(0, str(REPO / "packages" / "pipeline"))
 
 from buildings import plateau_pp  # noqa: E402
 from buildings.plateau_3d import prepare_tiles  # noqa: E402
-from buildings.gsi_footprints import dem_grid_sampler  # noqa: E402
+from buildings.gsi_dem_grid import dem_grid_sampler  # noqa: E402
 from buildings.plateau_mesh import GEOID_M, enu_frame, manifest_triangles  # noqa: E402
 from shared_cache import gsi_dir  # noqa: E402
 from buildings import glb_spatial as gs  # noqa: E402
