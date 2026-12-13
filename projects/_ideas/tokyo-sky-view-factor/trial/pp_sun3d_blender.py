@@ -4,7 +4,11 @@ winter-solstice sun alone on plain white buildings, one image per time (light_<i
 sun), with the cast shadows.
 
 usage: blender -b <scene.blend> -P pp_sun3d_blender.py -- <out dir> <sun.json> <target e,n,z> <cam az,elev,dist>
-           [samples] [indices e.g. 0,6,12] [lens mm]
+           [samples] [indices e.g. 0,6,12] [lens mm] [eyes.json]
+
+eyes.json: [[east, north], ...] in the scene's frame. Each eye is dropped onto whatever is below it (a ray from 300 m
+up: the street, or a deck over it) plus 0.3 m, and written to eyes_px.json as [x, y, seen] in image pixels (y down),
+seen = 0 when a building stands between it and the camera.
 
 sun.json: {"az": [...], "el": [...]} in degrees (azimuth clockwise from north), as skylines.npz keeps them.
 The camera stands at azimuth `cam az` (from the target, clockwise from north), `elev` degrees above the horizon,
@@ -25,7 +29,8 @@ tx, ty, tz = (float(v) for v in argv[2].split(","))
 caz, cel, cdist = (float(v) for v in argv[3].split(","))
 samples = int(argv[4]) if len(argv) > 4 else 16
 which = [int(v) for v in argv[5].split(",")] if len(argv) > 5 and argv[5] else list(range(len(sun["az"])))
-lens = float(argv[6]) if len(argv) > 6 else 35.0
+lens = float(argv[6]) if len(argv) > 6 and argv[6] else 35.0
+eyes_file = Path(argv[7]) if len(argv) > 7 else None
 
 sc = bpy.context.scene
 sc.render.engine = "CYCLES"
@@ -55,6 +60,20 @@ for o in list(sc.objects):                    # pp_scene's own sun and lamps: th
 if not (out / "color.png").exists():
     sc.render.filepath = str(out / "color.png")
     bpy.ops.render.render(write_still=True)
+
+# the walkway eyes in the image
+if eyes_file is not None and not (out / "eyes_px.json").exists():
+    from bpy_extras.object_utils import world_to_camera_view
+    dg = bpy.context.evaluated_depsgraph_get()
+    px = []
+    for ex, ey in json.loads(eyes_file.read_text()):
+        hit, loc, *_ = sc.ray_cast(dg, Vector((ex, ey, tz + 300)), Vector((0, 0, -1)))
+        p = (loc if hit else Vector((ex, ey, tz))) + Vector((0, 0, 0.3))
+        v = world_to_camera_view(sc, cam, p)
+        d = p - cam.location
+        h2, loc2, *_ = sc.ray_cast(dg, cam.location, d.normalized(), distance=d.length - 0.5)
+        px.append([v.x * 1920, (1 - v.y) * 1080, 0 if h2 else 1])
+    (out / "eyes_px.json").write_text(json.dumps(px))
 
 # 2. the sun alone on white
 white = bpy.data.materials.new("white")
