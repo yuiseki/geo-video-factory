@@ -112,6 +112,25 @@ def outdoors(tags):
             and not tags.get("level", "0").lstrip().startswith("-") and tags.get("location") != "underground")
 
 
+DECKS = os.environ.get("OPEN_SKY_DECKS") == "1"   # trial: also eyes on pedestrian decks (上野駅's ペデストリアンデッキ)
+
+
+def on_deck(tags):
+    """A way or area one can stand on above the street, open to the sky: a footway bridge, a deck on layer 1 or up."""
+    if tags.get("highway") not in STAND_HIGHWAYS or tags.get("footway") == "crossing" or "crossing" in tags:
+        return False
+    if any(tags.get(k, "no") not in ("no", "") for k in ("tunnel", "covered", "indoor")):
+        return False
+    if tags.get("access") in ("customers", "private", "no"):       # inside the gates, or closed to the public
+        return False
+    up = tags.get("bridge", "no") not in ("no", "")
+    try:
+        up = up or float(tags.get("layer", "0").split(";")[0]) > 0
+    except ValueError:
+        pass
+    return up
+
+
 def area_eyes(open_areas, disc):
     from shapely import contains_xy
     a = open_areas.intersection(disc)
@@ -220,6 +239,25 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
     xy_a = area_eyes(open_areas, walk) if open_areas is not None else np.zeros((0, 2))
     xy = np.r_[xy_w, xy_a]
     kind = np.r_[np.full(len(xy_w), "way"), np.full(len(xy_a), "area")]
+    if DECKS:
+        # eyes_along keeps street-level ways only: hand it the decks with their layer and bridge tags taken off
+        decks = {"elements": [dict(el, tags={k: v for k, v in el["tags"].items() if k not in ("layer", "bridge")})
+                              for el in ways["elements"] if el["type"] == "way" and on_deck(el.get("tags", {}))
+                              and el["tags"].get("area") != "yes"]}
+        xy_d = tr.eyes_along(decks, bbox, origin)[0] if decks["elements"] else np.zeros((0, 2))
+        xy_d = xy_d[contains_xy(walk, xy_d[:, 0], xy_d[:, 1])] if len(xy_d) else np.zeros((0, 2))
+        deck_areas = polygons(ways, origin, lambda t: (t.get("highway") == "pedestrian" or t.get("place") == "square")
+                              and on_deck(dict(t, highway="pedestrian")))
+        xy_da = area_eyes(deck_areas, walk) if deck_areas is not None else np.zeros((0, 2))
+        # a rooftop car park's aisles are drawn as footways too (上野駅's Times on the station roof): not a deck to stand on
+        parking = overpass(f'[out:json][timeout:120];nwr["amenity"="parking"]({s},{w},{n},{e});out tags geom;',
+                           out / f"osm_parking_{round(reach)}.json")
+        lots = polygons(parking, origin, lambda t: True)
+        xy_dk = np.r_[xy_d, xy_da]
+        if lots is not None and len(xy_dk):
+            xy_dk = xy_dk[~contains_xy(lots, xy_dk[:, 0], xy_dk[:, 1])]
+        xy = np.r_[xy, xy_dk]
+        kind = np.r_[kind, np.full(len(xy_dk), "deck")]
     # An eye over the tracks stands on a bridge that OSM does not always mark: it would be put on the rail bed below.
     rails = lines(ways, origin, lambda t: t.get("railway") in ("rail", "light_rail", "subway", "monorail")
                   and t.get("tunnel", "no") == "no" and not t.get("layer", "0").startswith("-"))
@@ -268,8 +306,13 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
     from shared_cache import gsi_dir
     dem = dem_grid_sampler(tr.bbox_around(*origin, reach + 20), gsi_dir())(ll[:, 0], ll[:, 1])
     off_ground = np.abs(ground - dem) > HEADROOM_M
-    eyes = np.c_[px, py, ground + EYE_M]
-    ok = measured & ~under & ~off_ground
+    # On a deck the point cloud shows the deck as its top surface (dsm) over the street (dtm), or, at a few places, as
+    # ground off the DEM. The eye stands on it; a deck eye with neither (dsm and dtm both at the street) is left out.
+    deck = kind == "deck"
+    surf = dsm[row, col]
+    stand = np.where(deck & under, surf, ground)
+    eyes = np.c_[px, py, stand + EYE_M]
+    ok = measured & np.where(deck, under | off_ground, ~under & ~off_ground)
     from geo.sun_hours import day_positions
     _, sun_az, sun_el = day_positions(*origin, WINTER_DAY, *solar_window(*origin), SUN_STEP_MIN)
     svf = np.full(len(xy), np.nan)
@@ -385,7 +428,7 @@ def main(argv):
     by_label = {v["label"]: k for k, v in stations.items()}
     for name in argv[2:] or list(stations):
         name = by_label.get(name, name)                  # 上野 is the same as ueno
-        out = HERE / "out" / "open_sky" / name
+        out = HERE / "out" / os.environ.get("OPEN_SKY_OUT", "open_sky") / name
         st = stations[name] if name in stations else station_from_polygon(name, out)
         run(name, st, pc_dir, index, out)
     print("== done ==", flush=True)
