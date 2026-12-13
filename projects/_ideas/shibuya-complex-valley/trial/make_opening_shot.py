@@ -10,7 +10,8 @@ import json
 from pathlib import Path
 
 here = Path(__file__).parent
-DURATION = 37  # 30 s of motion, then the camera closes in on the station for the question that leads into the body
+DURATION = 41.5  # 30 s of motion, then the camera closes in on the station for the question and the count of reasons
+REASON_TOTAL = 7  # the body's reasons (body.md); said here and kept in the corner through the body
 lines = json.loads((here / 'shots/thumb-bg-crammed.json').read_text())['shots'][0]['overlays']
 for o in lines:
     o['draw'] = [23 / DURATION, 28 / DURATION]
@@ -94,6 +95,11 @@ def at(sec):
     x = sec / DURATION
     return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
 
+# The count of reasons, flush in the top-right corner (owner: 進捗は画面の一番端、隅にしてください), all slots
+# empty: 穴があったら埋めたくなる. It pops in with the line that says the number and stays through the body.
+labels.append({'type': 'label', 'screen': [1700, 34], 'style': 'tag', 'color': '#ffffff',
+               'text': f'理由 0/{REASON_TOTAL}  ' + '○' * REASON_TOTAL, 'show': [37.0 / DURATION, 1], 'fade': 0.01})
+
 shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False, 'dem': 'gsi5a',
@@ -138,6 +144,7 @@ shot = {
             {'at': 23.3, 'text': '鉄道と道路も、すべて谷の底の渋谷駅に集まります。'},
             {'at': 27.6, 'text': 'だから、渋谷駅は、複雑なのです。'},
             {'at': 31.2, 'text': 'みなさんは、渋谷駅で、乗り換えに迷ったことはあるでしょうか？'},
+            {'at': 36.3, 'text': '渋谷駅が複雑になった理由は、全部で7つあります。', 'speech': '渋谷駅が複雑になった理由は、全部で七つあります。'},
         ],
         'overlays': lines + labels,
     }],
