@@ -1,23 +1,32 @@
 # 公開用のサムネイル
 
-`_release/2026-12/2026-12-14-tokyo-konbini/thumbnails/` の 3 枚の作り方。題 1、2、4 (同じ場所の titles.md) に 1 枚ずつ合わせた。背景は本編の場面の最後の 1 コマで、字幕、出典の帯、凡例、注、数の札を外して書き出し直したもの。その上に大きな文字だけを載せる。
+`_release/2026-12/2026-12-14-tokyo-konbini/thumbnails/` の 6 枚の作り方。持ち主の注文 (2026-12-14) は 2 つ。東京全域を題材にすること、サムネイルで答えを明かさないこと。
 
-- 1-tokyo-peaks.jpg: 冒頭の最後の場面 (立ち上げた 23 区)。文字は「東京で一番 コンビニに 支配された町は？」。
-- 2-walk-5-minutes.jpg: 第 1 章の、代々木駅の北口のマスから歩いて 5 分の範囲と、その中の店。文字は「家から 歩いて5分 コンビニは 何軒？」。
-- 3-chain-map.jpg: 第 4 章の、区ごとに一番多いチェーンの色の地図。文字は「都心は ファミマ まわりは セブン」。色は本編と同じ (ファミリーマートは緑、セブン-イレブンは橙)。
+## 答えを明かさないための決まり
+
+- 町の名前、区の名前、順位、勝つチェーンを、文字にも画にも出さない。
+- チェーンの色 (緑、橙、青) を使わない。区の色分けは、それだけで「どのチェーンが多いか」の答えになるため。店の印は 1 色にする。
+- 3D のメッシュには名前を付けない。高い所がどこかは、冒頭と同じく画だけで見せる。
+- 文字は問いか、何をしたかだけ。黄色は問いの部分で、本編の「注目してほしい 1 つ」の色と同じ。
+
+## 6 枚
+
+- 1-raised-question.jpg: 立ち上げた 23 区 (冒頭の最後の場面と同じカメラ)。「東京で一番 コンビニに 支配された町は？」。
+- 2-raised-from-west.jpg: 同じメッシュを西から低く見る。手前が低い平原、奥に高い山。「コンビニの数で 東京を立ち上げた」。
+- 3-flat-mesh.jpg: メッシュを真上から、平らに。「歩いて5分の コンビニの数で あなたの町は 何色？」。
+- 4-every-store.jpg: 23 区の 5 チェーンの 5,494 店を、白い印で全部。「東京23区の コンビニを 全部 地図にした」。
+- 5-wards-question.jpg: 23 区の境界に「？」を 1 つずつ、チェーンの色は無し。「区ごとに 一番多い コンビニは？」。
+- 6-walking-reaches.jpg: 8,210 マスの徒歩 5 分の範囲のうち 9 個に 1 個 (938 個) を重ねたもの。「東京の8,210か所 から歩いて5分 コンビニは 何軒？」。
 
 地図の右下には、背景を書き出したときの国土地理院の出典が小さく残る。右下は再生時間のバッジで隠れる場所で、文字は置いていない。
 
 ## 作り方
 
-プロジェクトのディレクトリで、本編の `chapters/chNN.json` と `trial/shots/opening.json` を作った後に流す。
+プロジェクトのディレクトリで、冒頭の `trial/shots/opening.json` と `work/opening/cells.geojson`、`work/chocho.duckdb` がある状態で流す。
 
 ```
-python3 -I thumbnails/release/make_shots.py          # work/thumbs/<名前>.json (1 ショットずつ)
-node <リポジトリ>/packages/renderer/dist/src/render.js work/thumbs/<名前>.json --project <プロジェクト> \
-  --out out/thumbs/<名前> --from <ショットの長さ - 0.06> --to <ショットの長さ - 0.04> --stills 1
-node thumbnails/release/compose.mjs <プロジェクト> out/thumbs/png
-ffmpeg -i out/thumbs/png/<名前>.png -q:v 2 <公開の置き場>/thumbnails/<名前>.jpg
+uv run -q --with 'duckdb>=1.5.5' python -I thumbnails/release/make_shots.py   # work/thumbs/ に 6 つの JSON と GeoJSON
+thumbnails/release/render.sh <公開の置き場>                                    # 1 枚ずつ 1.9 秒のコマを書き出し、文字を載せ、JPG にする
 ```
 
-ショットの長さは make_shots.py が表示する (6.76 秒、26.41 秒、33.1 秒)。render.js は `systemd-run` で上限を掛けて流す。
+make_shots.py は `systemd-run` で上限を掛けて流す (render.sh は中で掛けている)。単色の塗りは区切りを 2 つにしている。区切りが 1 つだと地図の式が不正になり、ページが止まって書き出しが終わらない。

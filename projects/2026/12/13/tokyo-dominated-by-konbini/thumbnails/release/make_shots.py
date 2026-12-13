@@ -1,36 +1,89 @@
-"""Thumbnail backgrounds for the release (titles 1, 2 and 4 of _release/.../titles.md).
+"""Thumbnail backgrounds for the release: six views of all 23 wards that give away no answer.
 
-Each picks one shot of the finished video, drops the narration, the subtitles, the credit bar and the small text
-(notes, counters, chain tags), and writes a one-shot JSON to work/thumbs/. render.sh renders its last frame.
-Run from the project directory: python thumbnails/release/make_shots.py
+No town names, no winning chain, no ranking: the chain colours are not used, the stores are one colour, and the
+3D mesh has no labels. Each thumbnail is a one-shot JSON in work/thumbs/ (and its GeoJSON), rendered still by
+render.sh at STILL seconds; compose.mjs puts the words on. Run from the project directory with duckdb:
+  uv run -q --with 'duckdb>=1.5.5' python -I thumbnails/release/make_shots.py
 """
-import json
+import json, sys
 from pathlib import Path
 
 P = Path(__file__).resolve().parents[2]
-OUT = P / 'work' / 'thumbs'
+sys.path.insert(0, str(P / 'chapters'))
+from common import CELLS, db, to4326, ward_parts  # noqa: E402
 
-# name: (source JSON, shot index, overlay types kept)
-PICKS = {
-    '1-tokyo-peaks': ('trial/shots/opening.json', 7, {'choropleth'}),
-    '2-walk-5-minutes': ('chapters/ch01.json', 5, {'polygon'}),
-    '3-chain-map': ('chapters/ch04.json', 0, {'polygon'}),
-}
+OUT = P / 'work' / 'thumbs'
+STILL = 1.9  # seconds into each 2-second shot
+WARDS_RIGHT = [139.545, 35.69]  # at zoom 10.85: the wards from about x=1000 to 1820 of 1920  # the 23 wards on the right two thirds, the words on the left
+cam = lambda center, zoom, pitch=0, bearing=0: {'center': center, 'zoom': zoom, 'pitch': pitch, 'bearing': bearing}
+
+
+def cells(extrude=True):
+    o = {k: v for k, v in CELLS.items() if k not in ('legend', 'rise')}
+    o['extrude'] = extrude
+    return o
+
+
+def fc(rows):
+    return {'type': 'FeatureCollection', 'features': [
+        {'type': 'Feature', 'properties': {'n': 1}, 'geometry': json.loads(g)} for (g,) in rows]}
+
+
+def write_geojson(name, rows):
+    path = OUT / f'{name}.geojson'
+    json.dump(fc(rows), open(path, 'w'), separators=(',', ':'))
+    return str(path.relative_to(P))
+
+
+def one_colour(src, color, opacity, outline=None, width=0):
+    # two equal steps: a step expression with one break is invalid and stops the page
+    return {'type': 'choropleth', 'src': src, 'property': 'n', 'breaks': [0, 1], 'colors': [color, color], 'opacity': opacity,
+            'outline': outline or color, 'outlineWidth': width}
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, (src, i, keep) in PICKS.items():
-        doc = json.load(open(P / src, encoding='utf-8'))
-        shot = dict(doc['shots'][i])
-        for k in ('lines', 'vfxIn'):
-            shot.pop(k, None)
-        shot['overlays'] = [o for o in shot['overlays'] if o['type'] in keep]
-        for k in ('credits', 'voices', 'tts'):
-            doc.pop(k, None)
-        doc.update(creditBar=False, subtitles=False, shots=[shot])
+    wards = "(select ST_Union_Agg(ST_Transform(g,'EPSG:4326','EPSG:6677')) u from cho)"
+    stores = db().sql(f"""select ST_AsGeoJSON({to4326('ST_Buffer(s.g, 110, 3)')}) from st5 s, {wards} w
+      where ST_Intersects(s.g, w.u)""").fetchall()
+    reaches = db().sql(f"""select ST_AsGeoJSON({to4326('ST_SimplifyPreserveTopology(g, 15)')}) from iso
+      where hash(key) % 9 = 0""").fetchall()
+    print(f'{len(stores)} stores in the 23 wards, {len(reaches)} walking reaches drawn')
+    st_src = write_geojson('stores', stores)
+    re_src = write_geojson('reaches', reaches)
+
+    seen, outline, marks = set(), [], []
+    for w, ring_, (x, y) in ward_parts():
+        outline.append({'type': 'polygon', 'coords': ring_, 'fill': '#ffffff', 'fillOpacity': 0.06,
+                        'outline': '#ffffff', 'width': 3})
+        if w not in seen:  # one "？" per ward, on its biggest part
+            seen.add(w)
+            marks.append({'type': 'label', 'at': [x, y], 'text': '？', 'style': 'tag', 'color': '#ffffff'})
+
+    shots = {
+        # the opening's last view: the raised wards, the peaks without names
+        'a-raised-question': (cam([139.725, 35.70], 11.2, 60, -10), 0.0, [cells()]),
+        # the same mesh from the west, low: the plains in front, the peaks behind
+        'b-raised-from-west': (cam([139.70, 35.70], 11.4, 72, 75), 0.0, [cells()]),
+        # the mesh flat, seen from above
+        'c-flat-mesh': (cam(WARDS_RIGHT, 10.85), 0.3, [cells(False)]),
+        # every store of the five chains, one colour
+        'd-every-store': (cam(WARDS_RIGHT, 10.85), 0.55, [one_colour(st_src, '#ffffff', 0.95)]),
+        # the 23 wards, each with a question mark, no chain colours
+        'e-wards-question': (cam(WARDS_RIGHT, 10.85), 0.45, outline + marks),
+        # one in nine of the 8,210 walking reaches, overlapping
+        'f-walking-reaches': (cam(WARDS_RIGHT, 10.85), 0.45, [one_colour(re_src, '#7cc4c9', 0.22, '#e6fbfd', 2)]),
+    }
+    base = json.load(open(P / 'trial' / 'shots' / 'opening.json', encoding='utf-8'))
+    for k in ('credits', 'voices', 'tts', 'shots'):
+        base.pop(k, None)
+    for name, (c, tint, overlays) in shots.items():
+        shot = {'duration': 2.0, 'from': c, 'to': c, 'overlays': overlays}
+        if tint:
+            shot['tint'] = tint
+        doc = dict(base, creditBar=False, subtitles=False, shots=[shot])
         json.dump(doc, open(OUT / f'{name}.json', 'w', encoding='utf-8'), ensure_ascii=False)
-        print(name, shot['duration'], len(shot['overlays']))
+        print(name, len(overlays))
 
 
 if __name__ == '__main__':

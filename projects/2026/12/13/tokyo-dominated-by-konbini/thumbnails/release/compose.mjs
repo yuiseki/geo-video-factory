@@ -2,8 +2,8 @@
 //
 //   node thumbnails/release/compose.mjs <project dir> <out dir>
 //
-// Big words only: no legends, no small notes (they cannot be read at thumbnail size). One colour per meaning:
-// FamilyMart green, Seven-Eleven orange, the same as in the video.
+// Big words only: no legends, no small notes (they cannot be read at thumbnail size). No answer either: no town
+// names, no winning chain, no ranking. Yellow marks the question, as the video's accent.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -14,7 +14,6 @@ const { chromium } = require('playwright');
 const [project, out] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 
-const FM = '#139a48', SEVEN = '#f0662a';
 const bg = (name) => 'data:image/jpeg;base64,' +
   fs.readFileSync(path.join(project, 'out/thumbs', name, 'frames/00000.jpg')).toString('base64');
 
@@ -27,31 +26,57 @@ body { width: 1280px; height: 720px; overflow: hidden; position: relative; font-
   color: #fff; -webkit-text-stroke: 16px #111; paint-order: stroke fill; }
 `;
 
+const Y = '#ffd23f';  // the one thing to look at, as in the video
+const LEFT = 'linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,0) 58%)';
 const THUMBS = {
-  '1-tokyo-peaks': {
+  'a-raised-question': {
     shade: 'linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 45%)',
     words: [
       { x: 44, y: 26, size: 92, text: '東京で一番' },
       { x: 44, y: 130, size: 112, text: 'コンビニに' },
-      { x: 44, y: 254, size: 112, text: '支配された町は？', color: '#ffd23f' },
+      { x: 44, y: 254, size: 112, text: '支配された町は？', color: Y },
     ],
   },
-  '2-walk-5-minutes': {
-    shade: 'linear-gradient(270deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 55%)',
+  'b-raised-from-west': {
+    shade: 'linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.55) 100%)',
     words: [
-      { right: 40, y: 150, size: 100, text: '家から' },
-      { right: 40, y: 262, size: 100, text: '歩いて5分' },
-      { right: 40, y: 400, size: 118, text: 'コンビニは', color: '#ffd23f' },
-      { right: 40, y: 530, size: 118, text: '何軒？', color: '#ffd23f' },
+      { x: 44, y: 22, size: 108, text: 'コンビニの数で' },
+      { right: 44, y: 580, size: 108, text: '東京を立ち上げた', color: Y },
     ],
   },
-  '3-chain-map': {
-    shade: 'linear-gradient(90deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 55%)',
+  'c-flat-mesh': {
+    shade: LEFT,
     words: [
-      { x: 40, y: 170, size: 116, text: '都心は' },
-      { x: 40, y: 296, size: 128, text: 'ファミマ', color: FM, stroke: '#fff' },
-      { x: 40, y: 448, size: 116, text: 'まわりは' },
-      { x: 40, y: 574, size: 128, text: 'セブン', color: SEVEN, stroke: '#fff' },
+      { x: 40, y: 150, size: 84, text: '歩いて5分の' },
+      { x: 40, y: 250, size: 84, text: 'コンビニの数で' },
+      { x: 40, y: 400, size: 116, text: 'あなたの町は', color: Y },
+      { x: 40, y: 530, size: 116, text: '何色？', color: Y },
+    ],
+  },
+  'd-every-store': {
+    shade: LEFT,
+    words: [
+      { x: 40, y: 150, size: 100, text: '東京23区の' },
+      { x: 40, y: 270, size: 116, text: 'コンビニを' },
+      { x: 40, y: 410, size: 116, text: '全部', color: Y },
+      { x: 40, y: 540, size: 116, text: '地図にした', color: Y },
+    ],
+  },
+  'e-wards-question': {
+    shade: LEFT,
+    words: [
+      { x: 40, y: 170, size: 108, text: '区ごとに' },
+      { x: 40, y: 300, size: 108, text: '一番多い' },
+      { x: 40, y: 440, size: 116, text: 'コンビニは？', color: Y },
+    ],
+  },
+  'f-walking-reaches': {
+    shade: LEFT,
+    words: [
+      { x: 40, y: 150, size: 96, text: '東京の8,210か所' },
+      { x: 40, y: 270, size: 96, text: 'から歩いて5分' },
+      { x: 40, y: 410, size: 116, text: 'コンビニは', color: Y },
+      { x: 40, y: 540, size: 116, text: '何軒？', color: Y },
     ],
   },
 };
