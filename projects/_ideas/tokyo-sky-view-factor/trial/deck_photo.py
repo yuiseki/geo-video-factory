@@ -21,6 +21,7 @@ sys.path.insert(0, str(HERE))
 Z = 18
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 OVERPASS = "https://overpass.yuiseki.net/api/interpreter"
+FIRST = False            # --first: only the first pick and its surroundings
 
 
 def tile_xy(lon, lat):
@@ -40,6 +41,8 @@ def main(out, half=None):
     z = np.load(out / "sunlit.npz")
     h = z["lit"].sum(1) / 6
     picks = json.loads((out / "picks.json").read_text())
+    if FIRST:
+        picks = picks[:1]
     lon = np.array([p["lon"] for p in picks]); lat = np.array([p["lat"] for p in picks])
     pad = half or 120
     kx = 111320 * math.cos(math.radians(lat.mean()))
@@ -99,4 +102,6 @@ def main(out, half=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], *(float(a) for a in sys.argv[2:]))
+    a = [x for x in sys.argv[1:] if x != "--first"]
+    FIRST = "--first" in sys.argv
+    main(a[0], *(float(x) for x in a[1:]))
