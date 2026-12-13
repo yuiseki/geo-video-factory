@@ -170,7 +170,12 @@ def seconds(speech):
             data=json.dumps(q).encode(), headers={'Content-Type': 'application/json'})).read()
         with wave.open(io.BytesIO(wav)) as f:
             _lengths[key] = round(f.getnframes() / f.getframerate(), 3)
-        json.dump(_lengths, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        # several chapters are built at once: merge with what others wrote, then swap the file in whole
+        if path.exists():
+            _lengths = {**json.load(open(path, encoding='utf-8')), **_lengths}
+        tmp = path.with_suffix(f'.{os.getpid()}.tmp')
+        json.dump(_lengths, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        os.replace(tmp, path)
     return _lengths[key]
 
 
