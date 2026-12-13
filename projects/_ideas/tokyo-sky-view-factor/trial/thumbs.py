@@ -29,6 +29,9 @@ SUN = LinearSegmentedColormap.from_list("sun", ["#1b2a5c", "#4b3b8f", "#c0457a",
 HMIN, HMAX = 3.0, 7.5
 
 
+TOP_HIDDEN = 2          # the video keeps 日暮里 and 原宿 (both 8.0 h) for the end; 上野 (3rd) is shown
+
+
 def stations():
     feats = sorted(json.loads((HERE / "stations_n02.geojson").read_text())["features"], key=lambda f: f["properties"]["order"])
     keys = {v["label"]: k for k, v in json.loads((HERE / "stations.json").read_text()).items() if not k.startswith("_")}
@@ -107,7 +110,7 @@ def place(fig, ax, labels, x, y, d=0.0035):
 
 
 def p1_ring(rows):
-    """The Yamanote loop drawn from the stations' places, each station coloured by its hours; the top 3 hidden, so the
+    """The Yamanote loop drawn from the stations' places, each station coloured by its hours; the top TOP_HIDDEN hidden, so the
     neighbours' names do not give number 1 away."""
     fig = canvas()
     ax = fig.add_axes([0.0, 0.0, 0.56, 1.0])
@@ -117,7 +120,7 @@ def p1_ring(rows):
     ax.plot(np.r_[x, x[0]], np.r_[y, y[0]], color="#9acd32", lw=14, alpha=0.55, solid_capstyle="round", zorder=1)
     labels = []
     for r, xi, yi in zip(rows, x, y):
-        top = r["rank"] <= 3
+        top = r["rank"] <= TOP_HIDDEN
         ax.scatter(xi, yi, s=1300 if top else 420, color="#ffd84a" if top else hcol(r["hours"]),
                    edgecolor="white", lw=3, zorder=3)
         if top:
@@ -150,7 +153,7 @@ def p2_list(rows):
         yy = len(show) - k
         if r is None:
             ax.text(0.5, yy, "︙", ha="center", va="center", fontsize=40, color="white"); continue
-        hide = r["rank"] <= 3
+        hide = r["rank"] <= TOP_HIDDEN
         ax.barh(yy, r["hours"] / 8 * 0.75, left=0.27, height=0.72, color="#ffd84a" if hide else hcol(r["hours"]))
         ax.text(0.0, yy, f"{r['rank']}位", va="center", fontsize=36, weight="black", color="white")
         ax.text(0.29, yy, "？？？" if hide else r["name"], va="center", fontsize=34 if len(r["name"]) <= 4 else 22, weight="black",
@@ -203,8 +206,8 @@ def p3_fisheye(rows):
     stamp(fig, rows); save(fig, "p3_fisheye.png")
 
 
-def p4_map(rows, key="ueno", label="上野", hour=12):
-    """The opening's map (Ueno, not the top station, which the video keeps for the end): each walkway eye yellow if the
+def p4_map(rows, key="池袋", label="池袋", hour=12):
+    """The opening's map (池袋: a station many people use, not the top station, which the video keeps for the end): each walkway eye yellow if the
     sun reaches it at `hour`, navy if not (sunlit.npz), the station's best spot pinned."""
     r = next(r for r in rows if r["name"] == label)
     eyes = list(csv.DictReader(open(r["dir"] / "eyes.csv")))
@@ -233,13 +236,23 @@ def p4_map(rows, key="ueno", label="上野", hour=12):
     ax.scatter(xy[~on, 0], xy[~on, 1], s=40, color="#2b3d8f", lw=0, zorder=2)
     ax.scatter(xy[on, 0], xy[on, 1], s=70, color="#ffd84a", lw=0, zorder=3)
     poly = station_polygon(label, origin)
-    xs, ys = poly.exterior.xy
-    ax.fill(xs, ys, color="#9acd32", alpha=0.8)
+    if poly.geom_type == "Polygon":
+        xs, ys = poly.exterior.xy
+        ax.fill(xs, ys, color="#9acd32", alpha=0.8)
+    else:                                              # N02 gives 目白 as a line along the platform
+        for g in getattr(poly, "geoms", [poly]):
+            ax.plot(*g.xy, color="#9acd32", alpha=0.8, lw=22, solid_capstyle="round")
     ax.text(poly.centroid.x, poly.centroid.y, f"{label}駅", fontsize=36, weight="black", color="white", ha="center",
             va="center")
     ax.scatter(pk["east"], pk["north"], s=2600, marker="v", color="#ff3b3b", edgecolor="white", lw=4, zorder=5)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(xy[:, 0].min() - 20, xy[:, 0].max() + 20); ax.set_ylim(xy[:, 1].min() - 20, xy[:, 1].max() + 20)
+    # fill the frame (0.60 x 1.0 of 1280 x 720): widen the shorter side around the walkways' middle
+    x0, x1 = xy[:, 0].min() - 20, xy[:, 0].max() + 20
+    y0, y1 = xy[:, 1].min() - 20, xy[:, 1].max() + 20
+    want = 0.60 * 1280 / 720
+    cx, cy, w, h = (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0
+    w, h = max(w, h * want), max(h, w / want)
+    ax.set_xlim(cx - w / 2, cx + w / 2); ax.set_ylim(cy - h / 2, cy + h / 2)
     big(fig, 0.03, 0.70, "駅を出て", 70)
     big(fig, 0.03, 0.50, f"{max(1, int(np.ceil((pk.get('gate_on_foot_m') or pk['from_station_m']) / 80)))}分の", 84, "#ffd84a")
     big(fig, 0.03, 0.30, "日だまり", 96, "#ffd84a")
@@ -266,8 +279,8 @@ def panorama(ax, sky, az, el, lo=90, hi=270, picture=None):
     ax.set_xlim(lo, hi); ax.set_ylim(0, 62); ax.axis("off")
 
 
-def p5_panorama(rows, pair=("上野", "渋谷")):
-    """Title 6's two stations as an eye at their best spot sees them: PLATEAU++ walls, point cloud where it has none,
+def p5_panorama(rows, pair=("池袋", "渋谷")):
+    """The opening's two stations as an eye at their best spot sees them: PLATEAU++ walls, point cloud where it has none,
     the winter-solstice sun lit (yellow) or behind the buildings (navy, as in the opening)."""
     by = {r["name"]: r for r in rows}
     fig = canvas()
@@ -290,7 +303,7 @@ def p6_grid(rows):
     for i, r in enumerate(by):
         c, rr = i % 6, i // 6
         x0, y0, w, h = 0.03 + c * 0.1575, 0.64 - rr * 0.15, 0.148, 0.135
-        hide = r["rank"] <= 3
+        hide = r["rank"] <= TOP_HIDDEN
         ax = fig.add_axes([x0, y0, w, h]); ax.axis("off")
         ax.add_patch(plt.Rectangle((0, 0), 1, 1, color="#ffd84a" if hide else hcol(r["hours"]), transform=ax.transAxes))
         tc = "#0e1630" if (hide or r["hours"] > 5.5) else "white"

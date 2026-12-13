@@ -22,6 +22,7 @@ Z = 18
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 OVERPASS = "https://overpass.yuiseki.net/api/interpreter"
 FIRST = False            # --first: only the first pick and its surroundings
+ALL = False              # --all: every eye read, not only the deck ones
 
 
 def tile_xy(lon, lat):
@@ -83,7 +84,7 @@ def main(out, half=None):
         else:
             d.line(pts, fill="magenta" if t.get("name") else "cyan", width=4 if t.get("name") else 2)
     for i, v in zip(z["rows"], h):
-        if eyes[i]["kind"] != "deck":
+        if eyes[i]["kind"] != "deck" and not ALL:
             continue
         x, y = px(float(eyes[i]["lon"]), float(eyes[i]["lat"]))
         d.rectangle((x - 5, y - 5, x + 5, y + 5), fill=hours_rgb(v), outline="black")
@@ -102,6 +103,7 @@ def main(out, half=None):
 
 
 if __name__ == "__main__":
-    a = [x for x in sys.argv[1:] if x != "--first"]
+    a = [x for x in sys.argv[1:] if x not in ("--first", "--all")]
     FIRST = "--first" in sys.argv
+    ALL = "--all" in sys.argv
     main(a[0], *(float(x) for x in a[1:]))

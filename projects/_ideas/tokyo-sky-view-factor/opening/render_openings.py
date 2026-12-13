@@ -607,12 +607,35 @@ def variant_4_3(lines, scenes):
     return lines, scenes
 
 
+def variant_4_4(lines, scenes):
+    """4-3 with 池袋 (6.2 h) instead of 目白: thumbnails show stations many people use (JR East ridership, 2nd on the
+    Yamanote line), and 池袋 against 渋谷 (3.8 h) is the widest gap among the major stations."""
+    lines, scenes = variant_4_2(lines, scenes)
+    maps = {}
+
+    def side(key, label):
+        if key not in maps:
+            maps[key] = StationMap(key, label, rect=SIDE_MAP)
+        return maps[key]
+
+    def full(key, label):
+        if (key, 0) not in maps:
+            maps[(key, 0)] = StationMap(key, label)
+        return maps[(key, 0)]
+    lines[0] = "冬至の池袋駅前。8時から16時まで、どこに日が当たるかを、10分ごとに計算しました。"
+    lines[1] = "一番長く日が当たるのは、東口を出て、明治通りに面した歩道です。"
+    scenes[0] = lambda f, u, l: scene_map_day(f, full("池袋", "池袋"), u, l, title="池袋駅前")
+    scenes[1] = lambda f, u, l: scene_map_pano(f, side("池袋", "池袋"), "池袋", "池袋駅前の 1 位", SUN, u, l, best=True)
+    return lines, scenes
+
+
 def main(argv):
     rows = stations()
     cands = {str(k): v for k, v in candidates(rows).items()}
     cands["4-1"] = variant_4_1(*cands["4"])
     cands["4-2"] = variant_4_2(*cands["4"])
     cands["4-3"] = variant_4_3(*cands["4"])
+    cands["4-4"] = variant_4_4(*cands["4"])
     rc = 0
     for n in argv or sorted(cands):
         rc |= render(n, *cands[n])
