@@ -48,7 +48,16 @@ plt.rcParams["font.family"] = "Noto Sans CJK JP"
 # Only what VOICEVOX 0.26 misreads; it reads 3.8時間, 12時 and 10分 right on its own, and hiragana spellings
 # make it worse (いちばんひのあたる came out as イチツガイノ). Check new lines with audio_query's kana.
 SPEECH = {"一番日の当たる": "一番、日の当たる",  # else イチバンビノ
-          "日照": "ニッショウ"}  # else ヒデリ
+          "日照": "ニッショウ",  # else ヒデリ
+          # found by ../body/kana_check.py on 2026-12-13 (the owner heard the first two)
+          "何時間日が": "何時間、日が",        # else ナンジカンビガ
+          "新南改札": "シンミナミ改札",        # else シンナン
+          "駒込": "コマゴメ",                  # else コマゴミ
+          "日影": "ニチエイ",                  # the law's word; else ヒカゲ
+          "3.7時間": "3.7じかん", "7.7時間": "7.7じかん",   # else テンシチジカン
+          "開け具合": "ひらけ具合", "低く開けて": "低くひらけて",   # else アケ
+          "1駅ずつ": "ひと駅ずつ",            # else イチエキ
+          "パンダ橋": "パンダばし"}            # else パンダキョオ
 
 
 def spoken(text: str) -> str:
