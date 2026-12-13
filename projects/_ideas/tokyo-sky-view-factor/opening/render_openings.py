@@ -29,6 +29,7 @@ matplotlib.use("Agg")
 import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import numpy as np
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 TRIAL = HERE.parent / "trial"
@@ -40,21 +41,28 @@ VOICE, SPEED = 52, 0.95                       # 雀松朱司 (VOICEVOX), as in t
 VOICEVOX = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 GAP = 0.5                                     # seconds of quiet after each line
 BG, SKY, BLD, SUN, HID = "#0e1630", "#5fb0ff", "#111111", "#ffd84a", "#9a9a9a"
+SHADE = "#2b3d8f"          # behind the buildings: the navy of opening 4's shaded walkways, one colour one meaning
 CREDIT = "3D 点群: 東京都デジタルツイン実現プロジェクト (2024)、駅: 国土数値情報 鉄道データ (国土交通省) を加工、VOICEVOX:雀松朱司"
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
 
-SPEECH = {"12時": "じゅうにじ", "3時": "さんじ", "30駅": "さんじゅうえき", "25駅": "にじゅうごえき", "8時": "はちじ",
-          "16時": "じゅうろくじ", "10分": "じっぷん", "3分": "さんぷん", "3.8時間": "さんてんはちじかん", "7.3時間": "ななてんさんじかん"}
+# Only what VOICEVOX 0.26 misreads; it reads 3.8時間, 12時 and 10分 right on its own, and hiragana spellings
+# make it worse (いちばんひのあたる came out as イチツガイノ). Check new lines with audio_query's kana.
+SPEECH = {"一番日の当たる": "一番、日の当たる",  # else イチバンビノ
+          "日照": "ニッショウ"}  # else ヒデリ
+
+
+def spoken(text: str) -> str:
+    """Spell out the words VOICEVOX misreads; longer keys first, so 8時 never eats into 3.8時間."""
+    for k in sorted(SPEECH, key=len, reverse=True):
+        text = text.replace(k, SPEECH[k])
+    return text
 
 
 def say(text: str, path: Path) -> float:
     # the cache is keyed by the file name; a line whose text changed must be deleted first (main does it)
     """Synthesize one line (cached) and return its length in seconds."""
     if not path.exists():
-        spoken = text
-        for k, v in SPEECH.items():
-            spoken = spoken.replace(k, v)
-        q = urllib.parse.urlencode({"text": spoken, "speaker": VOICE})
+        q = urllib.parse.urlencode({"text": spoken(text), "speaker": VOICE})
         query = json.loads(urllib.request.urlopen(urllib.request.Request(f"{VOICEVOX}/audio_query?{q}", method="POST")).read())
         query["speedScale"] = SPEED
         req = urllib.request.Request(f"{VOICEVOX}/synthesis?speaker={VOICE}", data=json.dumps(query).encode(),
@@ -85,23 +93,40 @@ def outline(t, size):
     return t
 
 
-def panorama(ax, sky, az, el, t, lo=90, hi=270, top=62):
-    """South-facing skyline from lo to hi degrees, the sun's path so far as dots, the sun now as a disc."""
+_VIEWS = {}
+
+
+def view(name):
+    """The composed panorama (trial/compose_panorama.py: PLATEAU++ walls, point cloud where it has none, sky above
+    the skyline the hours came from), or None where it was not made."""
+    if name not in _VIEWS:
+        f = TRIAL / "out" / "open_sky" / name / "panorama_composed.png"
+        _VIEWS[name] = np.asarray(Image.open(f)) if f.exists() else None
+    return _VIEWS[name]
+
+
+def panorama(ax, sky, az, el, t, lo=90, hi=270, top=62, name=None):
+    """South-facing skyline from lo to hi degrees, the sun's path so far as dots, the sun now as a disc. With the
+    station's composed panorama the buildings are drawn as seen; otherwise as a flat silhouette."""
     deg = (np.arange(len(sky)) + 0.5) * 360 / len(sky)
     m = (deg >= lo) & (deg <= hi)
     ax.axhspan(0, 90, color=SKY, zorder=0)
-    ax.fill_between(deg[m], 0, sky[m], color=BLD, step="mid", zorder=3)
+    v = view(name) if name else None
+    if v is not None:
+        ax.imshow(v, extent=(90, 270, 0, 62), aspect="auto", interpolation="bilinear", zorder=3)
+    else:
+        ax.fill_between(deg[m], 0, sky[m], color=BLD, step="mid", zorder=3)
     ts = 8 + np.arange(len(az)) * 10 / 60
     past = ts <= t
     on = np.array([lit(sky, a, e) for a, e in zip(az, el)])
     ax.scatter(az[past & on], el[past & on], s=70, color=SUN, edgecolor="white", lw=0.8, zorder=2)
-    ax.scatter(az[past & ~on], el[past & ~on], s=40, color=HID, alpha=0.7, zorder=4)
+    ax.scatter(az[past & ~on], el[past & ~on], s=60, color=SHADE, edgecolor="white", lw=1.2, zorder=4)
     a, e = sun_at(az, el, t)
     if lit(sky, a, e):
         ax.scatter([a], [e], s=2600, color=SUN, alpha=0.35, lw=0, zorder=2)
         ax.scatter([a], [e], s=900, color=SUN, edgecolor="white", lw=2, zorder=2)
     else:
-        ax.scatter([a], [e], s=900, facecolor="none", edgecolor=HID, lw=3, linestyle="--", zorder=4)   # behind the buildings
+        ax.scatter([a], [e], s=900, facecolor=SHADE, edgecolor="white", lw=3, linestyle="--", alpha=0.85, zorder=4)   # behind the buildings
     ax.set_xlim(lo, hi); ax.set_ylim(0, top); ax.axis("off")
 
 
@@ -140,7 +165,7 @@ def scene_one(fig, name, label, colour, u, at, line):
     last = ts[np.nonzero(on)[0][-1]] + 10 / 60          # when the sun goes behind for good
     t = float(np.interp(u, [0, at, 1], [8, last, 16]))
     ax = fig.add_axes([0.03, 0.21, 0.94, 0.58])
-    panorama(ax, sky, az, el, t)
+    panorama(ax, sky, az, el, t, name=name)
     outline(fig.text(0.05, 0.86, label, color=colour, fontsize=60, weight="black", va="center"), 60)
     clock(fig, t)
     fig.text(0.03, 0.195, "東", color="white", fontsize=28, weight="bold", va="top")
@@ -148,7 +173,7 @@ def scene_one(fig, name, label, colour, u, at, line):
     fig.text(0.97, 0.195, "西", color="white", fontsize=28, weight="bold", va="top", ha="right")
     if t >= last - 1e-6 and not lit(sky, *sun_at(az, el, t)):
         h, m = int(last), int(round((last % 1) * 60))
-        outline(fig.text(0.5, 0.72, f"{h}:{m:02d} ビルに隠れる", color=HID if u > at + 0.08 else "white",
+        outline(fig.text(0.5, 0.72, f"{h}:{m:02d} ビルに隠れる", color="#8fa3ff" if u > at + 0.08 else "white",
                          fontsize=48, weight="black", ha="center", va="center"), 48)
     caption(fig, line)
 
@@ -157,7 +182,7 @@ def scene_both(fig, u, line):
     for k, (name, label, colour) in enumerate([("渋谷", "渋谷駅前", "#8fb4ff"), ("ueno", "上野駅前", SUN)]):
         sky, az, el, hours = skyline(name)
         ax = fig.add_axes([0.03, 0.55 - k * 0.36, 0.94, 0.28])
-        panorama(ax, sky, az, el, 16)
+        panorama(ax, sky, az, el, 16, name=name)
         outline(fig.text(0.05, 0.80 - k * 0.37, label, color=colour, fontsize=44, weight="black", va="center"), 44)
         v = hours * ease(u / 0.5)
         outline(fig.text(0.95, 0.80 - k * 0.37, f"{v:.1f} 時間", color="white", fontsize=56, weight="black",
@@ -165,8 +190,9 @@ def scene_both(fig, u, line):
     caption(fig, line)
 
 
-def scene_ring(fig, u, line, rows, filled=(), headline=("山手線 30 駅", "日だまり 1 位は？"), light=True):
-    """The loop. With light, the names come on one by one; `filled` stations (names) get their hours' colour and value."""
+def scene_ring(fig, u, line, rows, filled=(), headline=("山手線 30 駅", "日だまり 1 位は？"), light=True, hidden=()):
+    """The loop. With light, the names come on one by one; `filled` stations (names) get their hours' colour and value,
+    `hidden` ones a gold "?" (the top that the video keeps for the end). The corner counts the filled ones."""
     ax = fig.add_axes([0.05, 0.13, 0.55, 0.85]); ax.set_facecolor(BG)
     lon = np.array([r["lon"] for r in rows]); lat = np.array([r["lat"] for r in rows])
     x, y = lon * np.cos(np.radians(35.7)), lat
@@ -175,9 +201,13 @@ def scene_ring(fig, u, line, rows, filled=(), headline=("山手線 30 駅", "日
     for i, (r, xi, yi) in enumerate(zip(rows, x, y)):
         on = i < n
         full = r["name"] in filled
+        if r["name"] in hidden:
+            ax.scatter(xi, yi, s=900, color=BG, edgecolor=SUN, lw=4, zorder=3)
+            ax.text(xi, yi, "?", ha="center", va="center", fontsize=22, weight="black", color=SUN, zorder=5)
         col = hcol(r["hours"]) if full else ("white" if on else "#3a4266")
-        ax.scatter(xi, yi, s=900 if full else (360 if on else 160), color=col, edgecolor="white" if on else "#3a4266",
-                   lw=3 if full else 2, zorder=3)
+        if r["name"] not in hidden:
+            ax.scatter(xi, yi, s=900 if full else (360 if on else 160), color=col, edgecolor="white" if on else "#3a4266",
+                       lw=3 if full else 2, zorder=3)
         if full:
             ax.text(xi, yi, f"{r['hours']:.1f}", ha="center", va="center", fontsize=13, weight="black",
                     color="black" if r["hours"] > 5 else "white", zorder=5)
@@ -187,9 +217,10 @@ def scene_ring(fig, u, line, rows, filled=(), headline=("山手線 30 駅", "日
             ax.text(xi + ux / d * 0.0035, yi + uy / d * 0.0035, r["name"], ha="left" if ux > 0 else "right",
                     va="center", fontsize=16, weight="bold", color="white", zorder=4)
     ax.set_aspect("equal"); ax.axis("off"); ax.margins(0.22)
-    outline(fig.text(0.60, 0.62, "山手線 30 駅", color="white", fontsize=64, weight="black", va="center"), 72)
-    outline(fig.text(0.60, 0.45, "日だまり 1 位は？", color=SUN, fontsize=64, weight="black", va="center"), 64)
-    fig.text(0.97, 0.93, f"{n}/30", color="white", fontsize=36, weight="bold", ha="right", va="center")
+    outline(fig.text(0.60, 0.62, headline[0], color="white", fontsize=64, weight="black", va="center"), 72)
+    outline(fig.text(0.60, 0.45, headline[1], color=SUN, fontsize=64, weight="black", va="center"), 64)
+    count = len(filled) if filled or hidden else n
+    fig.text(0.97, 0.93, f"{count}/30", color="white", fontsize=36, weight="bold", ha="right", va="center")
     caption(fig, line)
 
 
@@ -321,7 +352,18 @@ def scene_map_best(fig, m, u, line):
 
 
 RING_LINE = "では、山手線の30駅で、駅前の日だまりが一番長いのは、どの駅でしょうか。"
-COMPUTED = ("渋谷", "上野", "新宿", "池袋", "秋葉原")
+HEAD = ("山手線 30 駅", "冬の日だまり")
+
+
+def top3(rows):
+    return tuple(r["name"] for r in rows if r["rank"] <= 3)
+
+
+def rest_upto(rows, u):
+    """渋谷 and 上野, then the others from the shadiest up as u goes 0 to 0.8, never the top 3."""
+    rest = sorted((r for r in rows if r["rank"] > 3 and r["name"] not in ("渋谷", "上野")), key=lambda r: r["hours"])
+    k = int(np.clip(u / 0.8, 0, 1) * len(rest) + 0.999)
+    return ("渋谷", "上野") + tuple(r["name"] for r in rest[:k])
 
 
 def candidates(rows):
@@ -360,16 +402,15 @@ def candidates(rows):
         3: ([
             "山手線の30駅。冬の駅前で、日に当たれる場所を探しました。",
             "渋谷駅前の一番の日だまりは、冬至の日に3.8時間。上野駅前は、7.3時間です。",
-            "新宿、池袋、秋葉原も、計算しました。",
-            "残りの25駅は、どうでしょうか。日だまり1位の駅は、最後に発表します。",
+            "ほかの駅も、1駅ずつ計算しました。",
+            "残るのは、あと3駅。日だまり1位の駅は、最後に発表します。",
         ], [
-            lambda f, u, l: scene_ring(f, u, l, rows, headline=("山手線 30 駅", "冬の日だまり"), light=False),
-            lambda f, u, l: scene_ring(f, u, l, rows, filled=("渋谷",) if u < 0.5 else ("渋谷", "上野"),
-                                       headline=("山手線 30 駅", "冬の日だまり"), light=False),
-            lambda f, u, l: scene_ring(f, u, l, rows, filled=COMPUTED[:2 + min(3, int(u / 0.6 * 3) + 1)],
-                                       headline=("山手線 30 駅", "冬の日だまり"), light=False),
-            lambda f, u, l: scene_ring(f, u, l, rows, filled=COMPUTED, headline=("残り 25 駅", "日だまり 1 位は？"),
+            lambda f, u, l: scene_ring(f, u, l, rows, headline=HEAD),
+            lambda f, u, l: scene_ring(f, u, l, rows, filled=("渋谷",) if u < 0.5 else ("渋谷", "上野"), headline=HEAD,
                                        light=False),
+            lambda f, u, l: scene_ring(f, u, l, rows, filled=rest_upto(rows, u), headline=HEAD, light=False),
+            lambda f, u, l: scene_ring(f, u, l, rows, filled=rest_upto(rows, 1), hidden=top3(rows),
+                                       headline=("残り 3 駅", "日だまり 1 位は？"), light=False),
         ]),
         4: ([
             "冬至の上野駅前。8時から16時まで、どこに日が当たるかを、10分ごとに計算しました。",
@@ -389,10 +430,11 @@ def render(n, lines, scenes):
     out.mkdir(parents=True, exist_ok=True)
     said = out / "lines.json"
     old = json.loads(said.read_text()) if said.exists() else []
-    for i, s in enumerate(lines):                      # a line whose text changed is synthesized again
+    voiced = [spoken(s) for s in lines]                # keyed by what is spoken, so a new reading re-synthesizes
+    for i, s in enumerate(voiced):
         if i >= len(old) or old[i] != s:
             (out / f"line{i}.wav").unlink(missing_ok=True)
-    said.write_text(json.dumps(lines, ensure_ascii=False, indent=1))
+    said.write_text(json.dumps(voiced, ensure_ascii=False, indent=1))
     lens = [say(s, out / f"line{i}.wav") for i, s in enumerate(lines)]
     durs = [l + GAP for l in lens]
     print(f"opening{n}: lines {[round(l, 2) for l in lens]} s, total {sum(durs):.1f} s", flush=True)
