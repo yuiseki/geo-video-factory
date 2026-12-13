@@ -10,6 +10,7 @@ eyes.json: [[east, north], ...] in the scene's frame. Each eye is dropped onto w
 up: the street, or a deck over it) plus 0.3 m, and written to eyes_px.json as [x, y, seen] in image pixels (y down),
 seen = 0 when a building stands between it and the camera.
 
+env SUN3D_RES=<w>,<h> sets the image size (default 1920,1080).
 env SUN3D_ORTHO=<png>,<half m> lays ortho_ground.py's GSI photo under the buildings (2 cm over the road plane).
 
 sun.json: {"az": [...], "el": [...]} in degrees (azimuth clockwise from north), as skylines.npz keeps them.
@@ -40,7 +41,8 @@ sc.render.engine = "CYCLES"
 sc.cycles.device = "CPU"
 sc.cycles.samples = samples
 sc.cycles.use_denoising = True
-sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1920, 1080, 100
+RW, RH = (int(v) for v in os.environ.get("SUN3D_RES", "1920,1080").split(","))   # e.g. 960,1080 for a half of a split screen
+sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = RW, RH, 100
 sc.render.image_settings.file_format = "PNG"
 sc.render.film_transparent = False
 
@@ -89,7 +91,7 @@ if eyes_file is not None and not (out / "eyes_px.json").exists():
         v = world_to_camera_view(sc, cam, p)
         d = p - cam.location
         h2, loc2, *_ = sc.ray_cast(dg, cam.location, d.normalized(), distance=d.length - 0.5)
-        px.append([v.x * 1920, (1 - v.y) * 1080, 0 if h2 else 1])
+        px.append([v.x * RW, (1 - v.y) * RH, 0 if h2 else 1])
     (out / "eyes_px.json").write_text(json.dumps(px))
 
 # 2. the sun alone on white

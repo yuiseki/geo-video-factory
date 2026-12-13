@@ -148,8 +148,9 @@ def caption(fig, text):
     outline(t, 34)
 
 
-def credit(fig):
-    fig.text(0.5, 0.012, CREDIT, color="#9aa6c8", fontsize=14, ha="center", va="bottom")
+def credit(fig, extra=None):
+    """The credit bar; a scene that shows more sources returns them (a string) and they are appended."""
+    fig.text(0.5, 0.012, CREDIT + (f"、{extra}" if extra else ""), color="#9aa6c8", fontsize=14, ha="center", va="bottom")
 
 
 def ease(u):
@@ -556,8 +557,8 @@ def render(n, lines, scenes, out=None, mp4=None):
         frames = int(round(d * FPS))
         for i in range(frames):
             fig.clf(); fig.set_facecolor(BG)
-            scene(fig, i / max(frames - 1, 1), line)
-            credit(fig)
+            extra = scene(fig, i / max(frames - 1, 1), line)
+            credit(fig, extra if isinstance(extra, str) else None)
             fig.canvas.draw()
             ff.stdin.write(fig.canvas.buffer_rgba().tobytes())
         print(f"  scene {k + 1}: {frames} frames", flush=True)
@@ -637,6 +638,59 @@ def variant_4_4(lines, scenes):
     return lines, scenes
 
 
+SUN3D = TRIAL / "out" / "sun3d"
+_SUN3D = {}
+
+
+def sun3d_layers(d):
+    """color.png, the 10-minute sun images and eyes_px.json of trial/out/sun3d/<d> (sun3d_station.sh)."""
+    if d not in _SUN3D:
+        import sun3d as s3
+        f = SUN3D / d
+        _SUN3D[d] = (np.asarray(Image.open(f / "color.png").convert("RGB")).astype(float),
+                     [np.asarray(Image.open(p).convert("L")).astype(float) / 255 for p in sorted(f.glob("light_*.png"))],
+                     json.loads((f / "eyes_px.json").read_text()), s3)
+    return _SUN3D[d]
+
+
+def sun3d_frame(d, key, t, x0=480, w=960):
+    """The 3D city of trial/out/sun3d/<d> at solar time t (8 to 16) with the walkway eyes of open_sky/<key>, the
+    columns x0 to x0 + w of the 1920 wide image (the station stands in the middle)."""
+    color, L, eyes, s3 = sun3d_layers(d)
+    x = (t - 8) * 6
+    i = min(int(x), len(L) - 2)
+    w8 = min(x - i, 1.0)
+    img = Image.fromarray(s3.tone(color, L[i] * (1 - w8) + L[i + 1] * w8).astype(np.uint8))
+    lit = np.load(TRIAL / "out" / "open_sky" / key / "sunlit.npz")["lit"]
+    s3.dots(__import__("PIL.ImageDraw", fromlist=["Draw"]).Draw(img), eyes, lit[:, min(int(round(x)), lit.shape[1] - 1)])
+    return np.asarray(img)[:, x0:x0 + w]
+
+
+def scene_3d_pair(fig, u, line, left=("池袋_ortho_g0.6", "池袋", "池袋駅前", SUN), right=("渋谷_ortho_g0.6", "渋谷", "渋谷駅前", "#8fb4ff")):
+    """Two stations' 3D cities side by side on one clock, 8 to 16 over the line, the walkway eyes yellow or navy."""
+    t = float(np.interp(u, [0, 0.92], [8, 16 - 1e-6]))
+    for k, (d, key, label, colour) in enumerate((left, right)):
+        fig.figimage(sun3d_frame(d, key, t), xo=k * 960, yo=0, origin="upper", zorder=1)
+        hours = json.loads((TRIAL / "out" / "open_sky" / key / "picks.json").read_text())[0]["winter_sun_h_pointcloud"]
+        outline(fig.text(0.02 + k * 0.5, 0.93, label, color=colour, fontsize=52, weight="black", va="center"), 52)
+        outline(fig.text(0.02 + k * 0.5, 0.85, f"1 位の歩道 {hours:.1f} 時間", color="white", fontsize=34,
+                         weight="bold", va="center"), 34)
+    fig.add_artist(plt.Line2D([0.5, 0.5], [0.035, 1], color="white", lw=4, zorder=3))
+    fig.add_artist(plt.Rectangle((0, 0), 1, 0.035, color=BG, zorder=3))      # the credit bar's own band
+    clock(fig, t, x=0.98, y=0.93, size=60)
+    caption(fig, line)
+    return "PLATEAU (国土交通省)、地理院タイル (全国最新写真) を加工"
+
+
+def variant_4_5(lines, scenes):
+    """4-4 with a 5 to 6 second cut-in before the closing question: 池袋 and 渋谷 in 3D side by side on one clock
+    (the owner, 2026-12-13: a digest that shows what the body can do)."""
+    lines, scenes = variant_4_4(lines, scenes)
+    lines.insert(3, "立体で並べると、池袋駅前と渋谷駅前の差は、ひと目で分かります。")
+    scenes.insert(3, lambda f, u, l: scene_3d_pair(f, u, l))
+    return lines, scenes
+
+
 def main(argv):
     rows = stations()
     cands = {str(k): v for k, v in candidates(rows).items()}
@@ -644,6 +698,7 @@ def main(argv):
     cands["4-2"] = variant_4_2(*cands["4"])
     cands["4-3"] = variant_4_3(*cands["4"])
     cands["4-4"] = variant_4_4(*cands["4"])
+    cands["4-5"] = variant_4_5(*cands["4"])
     rc = 0
     for n in argv or sorted(cands):
         rc |= render(n, *cands[n])
