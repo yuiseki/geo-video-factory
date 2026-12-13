@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 here = Path(__file__).parent
-DURATION = 32  # 30 s of motion, then the last line finishes over the held view
+DURATION = 37  # 30 s of motion, then the camera closes in on the station for the question that leads into the body
 lines = json.loads((here / 'shots/thumb-bg-crammed.json').read_text())['shots'][0]['overlays']
 for o in lines:
     o['draw'] = [23 / DURATION, 28 / DURATION]
@@ -112,7 +112,9 @@ shot = {
             {'t': 0, 'center': [139.7016, 35.6585], 'zoom': 16.7, 'pitch': 72, 'bearing': -25},
             {'t': 11 / DURATION, 'center': [139.7018, 35.6586], 'zoom': 16.5, 'pitch': 70, 'bearing': -10},
             {'t': 16 / DURATION, 'center': [139.7020, 35.6585], 'zoom': 16.0, 'pitch': 64, 'bearing': 5},
-            {'t': 1, 'center': [139.7020, 35.6585], 'zoom': 16.2, 'pitch': 64, 'bearing': 20},
+            {'t': 30 / DURATION, 'center': [139.7020, 35.6585], 'zoom': 16.2, 'pitch': 64, 'bearing': 20},
+            # the question is about changing trains at the station: close in on it
+            {'t': 1, 'center': [139.7017, 35.6583], 'zoom': 17.0, 'pitch': 60, 'bearing': 28},
         ],
         'lines': [  # each waits for the motion it talks about (at, seconds into the shot)
             {'at': 0.3, 'text': 'これは、いつもの渋谷駅の周りです。'},
@@ -123,6 +125,7 @@ shot = {
             {'at': 17.6, 'text': 'その谷の底に、ビルが詰め込まれています。'},
             {'at': 23.3, 'text': '鉄道と道路も、すべて谷の底の渋谷駅に集まります。'},
             {'at': 27.6, 'text': 'だから、渋谷駅は、複雑なのです。'},
+            {'at': 31.2, 'text': 'みなさんは、渋谷駅で、乗り換えに迷ったことはあるでしょうか？'},
         ],
         'overlays': lines + labels,
     }],
