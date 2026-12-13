@@ -17,7 +17,7 @@ import type { ShotSpec } from './types.js';
 import { layerFormat, previewZoomOffset, type RenderLayer } from './compose.js';
 import {
   downscaleFilter,
-  loudnormSecondPass,
+  loudnessGain,
   LOUDNORM_TARGET,
   MP3_AUDIO_ARGS,
   mp4EncodeArgs,
@@ -342,7 +342,7 @@ async function main(): Promise<void> {
         const m = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...inputs, '-filter_complex', `${mix},loudnorm=${LOUDNORM_TARGET}:print_format=json`, '-f', 'null', '-'], {
           encoding: 'utf8',
         });
-        const second = loudnormSecondPass(parseLoudnormJson(m.stderr));
+        const second = loudnessGain(parseLoudnormJson(m.stderr));
         ff.push(...inputs);
         audio = ['-filter_complex', `${mixFilter(1, 2)},${second}[a]`, '-map', '0:v', '-map', '[a]', ...MP3_AUDIO_ARGS];
       }

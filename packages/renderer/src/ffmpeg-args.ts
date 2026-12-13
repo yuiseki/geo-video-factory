@@ -51,6 +51,14 @@ export function parseLoudnormJson(stderr: string): Record<string, string> {
   return JSON.parse(stderr.slice(stderr.lastIndexOf('{'), stderr.lastIndexOf('}') + 1)) as Record<string, string>;
 }
 
-export function loudnormSecondPass(j: Record<string, string>): string {
-  return `loudnorm=${LOUDNORM_TARGET}:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`;
+// One fixed gain toward the target loudness (no more than the limiter can take cleanly), then a peak limiter. Not loudnorm's second pass: that
+// silently turns dynamic when a linear gain would break the ceiling (VOICEVOX peaks always do) and the level pumps.
+export const LOUDNESS_I = -14;
+export const PEAK_CEILING_DB = -1.5;
+export const MAX_LIMITING_DB = 3; // more than this and speech audibly breaks up
+
+export function loudnessGain(j: Record<string, string>): string {
+  const gain = Math.min(LOUDNESS_I - Number(j.input_i), PEAK_CEILING_DB - Number(j.input_tp) + MAX_LIMITING_DB);
+  const limit = Math.pow(10, PEAK_CEILING_DB / 20);
+  return `volume=${gain.toFixed(2)}dB,alimiter=limit=${limit.toFixed(4)}:level=false:latency=true`;
 }

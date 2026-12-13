@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loudnormSecondPass, MP3_AUDIO_ARGS, mp4EncodeArgs, parseLoudnormJson, stillsSheetArgs, transparentEncodeArgs } from '../src/ffmpeg-args.js';
+import { loudnessGain, MP3_AUDIO_ARGS, mp4EncodeArgs, parseLoudnormJson, stillsSheetArgs, transparentEncodeArgs } from '../src/ffmpeg-args.js';
 
 test('mp4EncodeArgs: h264 high profile, yuv420p, keyframe every 2 s, faststart, output last', () => {
   const a = mp4EncodeArgs(30, 'out.mp4');
@@ -29,12 +29,17 @@ test('parseLoudnormJson takes the last JSON block of ffmpeg stderr', () => {
   assert.equal(parseLoudnormJson(stderr).input_i, '-20.1');
 });
 
-test('loudnormSecondPass embeds the measured values and is linear', () => {
-  const s = loudnormSecondPass({ input_i: '-20.1', input_tp: '-3.0', input_lra: '5.2', input_thresh: '-30.5', target_offset: '0.4' });
-  assert.equal(
-    s,
-    'loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=-20.1:measured_TP=-3.0:measured_LRA=5.2:measured_thresh=-30.5:offset=0.4:linear=true',
-  );
+test('loudnessGain raises the whole track by one fixed gain, and never makes the limiter cut more than 3 dB', () => {
+  // loudnorm's second pass falls back to its dynamic mode when a linear gain would break the peak ceiling,
+  // and VOICEVOX narration always does: the level pumps and the peaks are crushed (heard as distortion).
+  // VOICEVOX at -23.5 LUFS with peaks at -4.4 dBTP: -14 LUFS would cut the peaks by 6.4 dB, so stop at +5.9 dB.
+  const s = loudnessGain({ input_i: '-23.45', input_tp: '-4.37' });
+  assert.equal(s, 'volume=5.87dB,alimiter=limit=0.8414:level=false:latency=true');
+  assert.ok(!s.includes('loudnorm'));
+  // quiet peaks: the full gain to -14 LUFS fits under the ceiling
+  assert.equal(loudnessGain({ input_i: '-20.0', input_tp: '-9.0' }), 'volume=6.00dB,alimiter=limit=0.8414:level=false:latency=true');
+  // already loud: turned down
+  assert.equal(loudnessGain({ input_i: '-12.0', input_tp: '-0.4' }), 'volume=-2.00dB,alimiter=limit=0.8414:level=false:latency=true');
 });
 
 import { downscaleFilter, parseSupersample, supersampledSize } from '../src/ffmpeg-args.js';
