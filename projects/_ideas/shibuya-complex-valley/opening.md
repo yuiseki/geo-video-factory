@@ -70,5 +70,5 @@
   - Under the Ginza platform in Shibuya.jpg: 地上の道路から見上げた、銀座線ホームの真下。タクシーが走っている。電車は写っていない。
   - Ginza line train entering Shibuya Mark City.jpg: 夜、黄色い銀座線の電車が高架の上を走る。電車は画面の中で小さい。
   - Shibuya's Ginza line seen from Hikarie 2.jpg: 渋谷ヒカリエから見下ろした M 字屋根と、その下の明治通り。
-- 点群から切り出した銀座線の高架の 3D (`trial/shots/viaduct-ginza-photo.json`、`viaduct-ginza-tint.json`)。谷の底から約 20 m の高さを高架が水平に渡り、東端が台地の斜面に届く。
+- 点群から切り出した銀座線の高架の 3D (`trial/shots/viaduct-ginza-photo.json`、`viaduct-ginza-tint.json`)。高架の上面は谷の底の地面から約 11〜18 m (明治通りの上の M 字屋根を含む) で、東端が台地の斜面に届く (2026-12-13 に測り直した。`research/reasons-facts.md` の [PC])。
 - 確かめた数: 銀座線の渋谷駅は地上 3 階、東横線と副都心線のホームは地下 5 階。点群で測った谷底は標高約 15 m、青山通りは約 34 m。
