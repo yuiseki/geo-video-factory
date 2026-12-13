@@ -1,0 +1,84 @@
+"""A PLATEAU++ scene (.blend from packages/pipeline/plateau_inf/pp_scene.py) from above, in two layers that are put
+together later (sun3d.py): the textures once (color.png; PLATEAU++ is drawn unlit, so it casts no shadow), and the
+winter-solstice sun alone on plain white buildings, one image per time (light_<i>.png, grey: 0 in shadow, 1 facing the
+sun), with the cast shadows.
+
+usage: blender -b <scene.blend> -P pp_sun3d_blender.py -- <out dir> <sun.json> <target e,n,z> <cam az,elev,dist>
+           [samples] [indices e.g. 0,6,12] [lens mm]
+
+sun.json: {"az": [...], "el": [...]} in degrees (azimuth clockwise from north), as skylines.npz keeps them.
+The camera stands at azimuth `cam az` (from the target, clockwise from north), `elev` degrees above the horizon,
+`dist` metres away, and looks at the target. Rendered on the CPU (the GPUs are usually full of resident LLMs).
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+argv = sys.argv[sys.argv.index("--") + 1:]
+out = Path(argv[0]); out.mkdir(parents=True, exist_ok=True)
+sun = json.loads(Path(argv[1]).read_text())
+tx, ty, tz = (float(v) for v in argv[2].split(","))
+caz, cel, cdist = (float(v) for v in argv[3].split(","))
+samples = int(argv[4]) if len(argv) > 4 else 16
+which = [int(v) for v in argv[5].split(",")] if len(argv) > 5 and argv[5] else list(range(len(sun["az"])))
+lens = float(argv[6]) if len(argv) > 6 else 35.0
+
+sc = bpy.context.scene
+sc.render.engine = "CYCLES"
+sc.cycles.device = "CPU"
+sc.cycles.samples = samples
+sc.cycles.use_denoising = True
+sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1920, 1080, 100
+sc.render.image_settings.file_format = "PNG"
+sc.render.film_transparent = False
+
+a, e = math.radians(caz), math.radians(cel)
+target = Vector((tx, ty, tz))
+pos = target + Vector((math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e))) * cdist
+cam = bpy.data.objects.new("cam3d", bpy.data.cameras.new("cam3d"))
+cam.data.lens = lens
+cam.data.clip_end = 5000
+cam.location = pos
+cam.rotation_euler = (target - pos).to_track_quat("-Z", "Y").to_euler()
+sc.collection.objects.link(cam)
+sc.camera = cam
+
+for o in list(sc.objects):                    # pp_scene's own sun and lamps: the solstice sun replaces them
+    if o.type == "LIGHT":
+        o.hide_render = True
+
+# 1. the textures, as pp_scene draws them
+if not (out / "color.png").exists():
+    sc.render.filepath = str(out / "color.png")
+    bpy.ops.render.render(write_still=True)
+
+# 2. the sun alone on white
+white = bpy.data.materials.new("white")
+white.use_nodes = True
+bsdf = white.node_tree.nodes.get("Principled BSDF")
+bsdf.inputs["Base Color"].default_value = (0.8, 0.8, 0.8, 1)
+bsdf.inputs["Roughness"].default_value = 1.0
+sc.view_layers[0].material_override = white
+w = sc.world or bpy.data.worlds.new("w")
+sc.world = w
+w.use_nodes = True
+bg = w.node_tree.nodes.get("Background")
+if bg is not None:
+    bg.inputs["Strength"].default_value = 0.0         # no sky light: what is not lit by the sun is 0
+light = bpy.data.objects.new("solstice", bpy.data.lights.new("solstice", "SUN"))
+light.data.energy = 3.14159                           # white diffuse 0.8 facing the sun comes out near 0.8
+light.data.angle = math.radians(0.53)
+light.data.use_shadow = True
+sc.collection.objects.link(light)
+sc.view_settings.view_transform = "Standard"
+for i in which:
+    az, el = math.radians(sun["az"][i]), math.radians(sun["el"][i])
+    to_sun = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
+    light.rotation_euler = to_sun.to_track_quat("Z", "Y").to_euler()   # a sun light shines along its -Z
+    sc.render.filepath = str(out / f"light_{i:02d}.png")
+    bpy.ops.render.render(write_still=True)
+print("done", out)
