@@ -8,8 +8,8 @@ Same areas, scene and views as the before project (its render_area), with the im
 
     --baked-look   PLATEAU++ v0.1.0 as baked (window pattern x wall colour, roof photo), lit windows at night
     --atlas-fade   atlases as opaque as their texels were well seen (quality.png)
-    --streets      aged asphalt and the zebra bars of OSM's marked crossings (plateau_inf/osm_crosswalks.py)
-    --trees        (opt-in, with a season) OSM's street trees drawn from code (plateau_inf/osm_street_trees.py)
+    --streets      aged asphalt and the zebra bars of OSM's marked crossings (scene/osm_crosswalks.py)
+    --trees        (opt-in, with a season) OSM's street trees drawn from code (scene/osm_street_trees.py)
 
 The atlases are atlas_after.py's (the before project's placements without the photos that had no roofline; with
 quality.png) when present, else the before project's; Shibuya's are rebuilt with quality.png by shibuya_atlases.sh
@@ -30,9 +30,9 @@ BEFORE = HERE.parent / "plateau-pp-ultra-before"
 spec = importlib.util.spec_from_file_location("before", BEFORE / "before.py")
 before = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(before)
-from plateau_inf.osm_crosswalks import crosswalks_file  # noqa: E402  (packages/pipeline, put on the path by before.py)
-from plateau_inf.osm_street_lamps import lamps_file  # noqa: E402
-from plateau_inf.osm_street_trees import trees_file  # noqa: E402
+from scene.osm_crosswalks import crosswalks_file  # noqa: E402  (packages/pipeline, put on the path by before.py)
+from scene.osm_street_lamps import lamps_file  # noqa: E402
+from scene.osm_street_trees import trees_file  # noqa: E402
 
 
 def after_layers(area: dict, t: str, bbox: list[float]) -> tuple[list[str], list[str], list[str]]:
@@ -53,7 +53,7 @@ def after_layers(area: dict, t: str, bbox: list[float]) -> tuple[list[str], list
             atlases = [str(p) for p in rebuilt] + [a for a in atlases if "/work/" + area["name"] + "/atlas_" in a]
     extra = ["--baked-look", "--atlas-fade", f"--streets={crosswalks_file(bbox)}",
              f"--lamps={lamps_file(bbox)}"] + (["--windows=1"] if t == "night" else [])
-    if SEASON:       # --trees=<season>: OSM's trees drawn from code, leaves of that season (plateau_inf/tree_shape.py)
+    if SEASON:       # --trees=<season>: OSM's trees drawn from code, leaves of that season (scene/tree_shape.py)
         extra += [f"--trees={trees_file(bbox)}", f"--season={SEASON}"]
     return extra, atlases, grounds
 

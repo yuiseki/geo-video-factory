@@ -7,7 +7,7 @@ The laser sees only the top. The slab takes the measured top and hangs down to `
 below the ground, so the street under a high viaduct stays open and a low end near a portal meets the ground. The
 top is the highest point of each cell, so it holds the platform roofs as they stand, not the rails.
 
-Written as PLATEAU tiles are (buildings.plateau_3d's manifest, format geo-video-factory.plateau-3d/1): one GLB whose
+Written as PLATEAU tiles are (plateau_pp.plateau_3d's manifest, format geo-video-factory.plateau-3d/1): one GLB whose
 positions are ECEF offsets from an RTC centre in glTF's Y-up order, kind "viaduct". Heights are above sea level, as
 the renderer's terrain is: give its plateauBuildings entry heightOffset 0 and appearance false.
 """

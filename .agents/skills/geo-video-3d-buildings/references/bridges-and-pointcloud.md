@@ -4,7 +4,7 @@
 
 ## PLATEAU の橋梁と道路 (東京都 2025 年度)
 
-- 区ごとにある。渋谷区は橋梁 LOD2 と道路 LOD3 の 3D Tiles。URL は PLATEAU のデータカタログ (`https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets`) の `type_en` が `brid`、`tran` のもの。`buildings/plateau_3d.py` でそのまま切り出せる。
+- 区ごとにある。渋谷区は橋梁 LOD2 と道路 LOD3 の 3D Tiles。URL は PLATEAU のデータカタログ (`https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets`) の `type_en` が `brid`、`tran` のもの。`plateau_pp/plateau_3d.py` でそのまま切り出せる。
 - 橋梁の種類 (`brid_function`) は「不明」が多い (渋谷駅の周りで 39 件中 30 件)。鉄道の高架はこの「不明」に入っている (渋谷駅の北の山手線、幅 20 m、長さ約 500 m)。「鉄道橋」と書かれたものが無いことを、鉄道の高架が無いことと読まない。
 - 種類の欄は、GLB の `EXT_structural_metadata` の property table にある。
 - 高さは楕円体高。地理院 DEM や点群 (標高) と並べるときはジオイド高を引く。渋谷は 36.87 m (日本のジオイド 2011、PROJ の EPSG:6667 から 6697、`PROJ_NETWORK=ON`)。これで道路の高架は点群の上面と 0.3 m 以内、橋梁は 1.6 m 低い (原因は未確認)。

@@ -1,4 +1,4 @@
-"""How far geo/photo_place.py puts a street photo from where it was taken, on Shibuya's SfM-aligned photos.
+"""How far localize/photo_place.py puts a street photo from where it was taken, on Shibuya's SfM-aligned photos.
 
     python projects/2026/11/26/plateau-pp-ultra-after/placement_eval.py <label> [--only=<n>] [--offset=20] [photo_place options]
 
@@ -37,7 +37,7 @@ def street_cams() -> list[tuple[str, dict]]:
 
 
 def main() -> None:
-    from geo import photo_place as pp
+    from localize import photo_place as pp
     from photos import photo_store
     label = sys.argv[1]
     opts = dict((a[2:].split("=", 1) + [""])[:2] for a in sys.argv[2:] if a.startswith("--"))

@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from plateau_inf import time_blend as tb
+from video import time_blend as tb
 
 
 class Weight(unittest.TestCase):

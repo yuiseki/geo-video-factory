@@ -1,6 +1,6 @@
 import unittest
 
-from plateau_inf import fill_frames as ff
+from video import fill_frames as ff
 
 
 class Plan(unittest.TestCase):

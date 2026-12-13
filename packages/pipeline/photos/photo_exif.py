@@ -4,7 +4,7 @@ pixels when the EXIF gives a 35 mm equivalent (by the diagonal, as the equivalen
 how the phone found it, the compass direction when there is one, and from these how far to search around the position.
 
 A focal length in millimetres without the sensor's size says nothing in pixels; then `fx` is None and the field of
-view is to be searched (geo/photo_place.py --fov-range). A network or cell-tower position is tens to hundreds of
+view is to be searched (localize/photo_place.py --fov-range). A network or cell-tower position is tens to hundreds of
 metres off, a satellite fix a few metres: the search radius follows GPSProcessingMethod."""
 import json
 import math

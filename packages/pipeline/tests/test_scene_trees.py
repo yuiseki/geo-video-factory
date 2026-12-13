@@ -3,7 +3,7 @@ import unittest
 
 from support import import_pipeline
 
-sct = import_pipeline("plateau_inf.scene_trees")
+sct = import_pipeline("scene.scene_trees")
 
 
 def tree(osm, lnglat):

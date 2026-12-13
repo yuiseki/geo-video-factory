@@ -1,4 +1,4 @@
-"""Two SfM tools' cameras on the same photos, against cameras geo.photo_solve placed (OpenSfM, visloc-rs).
+"""Two SfM tools' cameras on the same photos, against cameras localize.photo_solve placed (OpenSfM, visloc-rs).
 
     python sfm_compare.py <names.tsv> <truth dir> <tool>=<model dir> [<tool>=<model dir> ...] > report.json
 

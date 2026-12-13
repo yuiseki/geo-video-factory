@@ -89,8 +89,8 @@ LaMa は物を描き足さないが、実在の物を消すことはある。別
 人を消した写真の看板を、文字のない自前の絵に替える。
 
 ```bash
-python3 -I packages/pipeline/buildings/sign_regions.py <out_dir> <id> ...   # SAM の看板の層から 4 隅 -> <id>_signs.json
-python3 -I packages/pipeline/buildings/sign_replace.py <photo> <out_dir>/<id>_signs.json <out.png>
+python3 -I packages/pipeline/scene/sign_regions.py <out_dir> <id> ...   # SAM の看板の層から 4 隅 -> <id>_signs.json
+python3 -I packages/pipeline/scene/sign_replace.py <photo> <out_dir>/<id>_signs.json <out.png>
 ```
 
 - `sign_regions.py` は、看板の領域ごとに端の 4 点 (左上、右上、右下、左下) を取る。`fill` (領域の面積 ÷ 4 隅の四角形の面積) が 0.8 未満のもの、三角形のように 4 隅が取れないものは `skipped` に分ける。

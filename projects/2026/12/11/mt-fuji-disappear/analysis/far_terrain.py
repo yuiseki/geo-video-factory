@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 REPO = PROJECT.parents[4]
 sys.path.insert(0, str(REPO / 'packages/pipeline'))
-from buildings.gsi_footprints import DEM_URL, _cached, _decode_dem_png, _dem_tiles, _fractional_tile, default_fetch  # noqa: E402
+from plateau_pp.gsi_footprints import DEM_URL, _cached, _decode_dem_png, _dem_tiles, _fractional_tile, default_fetch  # noqa: E402
 from shared_cache import cache_root  # noqa: E402
 
 R = 6371000.0

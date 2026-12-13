@@ -70,8 +70,8 @@ def build(building, target, scene, cams, photo_meta, layer="day", pose_id="pose"
 
 
 def main(argv):  # pragma: no cover - reads PLATEAU++ and photos
-    from buildings.plateau_building import area_triangles, building_triangles
-    from buildings.plateau_pp import PLATEAU_PP_VERSION
+    from plateau_pp.plateau_building import area_triangles, building_triangles
+    from plateau_pp.plateau_pp import PLATEAU_PP_VERSION
     args = [a for a in argv if not a.startswith("--")]
     opts = dict(a[2:].split("=", 1) for a in argv if a.startswith("--") and "=" in a)
     if len(args) != 2 or "building" not in opts or "origin" not in opts:

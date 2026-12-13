@@ -1,6 +1,6 @@
 import unittest
 
-from plateau_inf import frame_jumps as fc
+from video import frame_jumps as fc
 
 
 class FrameCheck(unittest.TestCase):

@@ -9,8 +9,8 @@ from PIL import Image
 
 from support import import_pipeline
 
-gf = import_pipeline('buildings.gsi_footprints')
-dg = import_pipeline('buildings.gsi_dem_grid')
+gf = import_pipeline('plateau_pp.gsi_footprints')
+dg = import_pipeline('plateau_pp.gsi_dem_grid')
 
 
 def _varint(value: int) -> bytes:
@@ -246,7 +246,7 @@ class CachedTiles(unittest.TestCase):
     def test_two_threads_fetching_the_same_tile_do_not_trip_over_each_other(self):
         import tempfile
         import threading
-        from buildings import gsi_footprints as gf
+        from plateau_pp import gsi_footprints as gf
         root = Path(tempfile.mkdtemp())
         gate = threading.Barrier(4)
 

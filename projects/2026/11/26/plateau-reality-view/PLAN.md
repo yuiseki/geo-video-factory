@@ -39,7 +39,7 @@
 ### 手順 0-1: 入力データの準備と Hold-out 分離
 
 1. **PLATEAU++ の用意**:
-   `packages/pipeline` から `OVERPASS_URL=<自前の Overpass> python -m buildings.plateau_pp --bbox=139.6975,35.6575,139.7035,35.6615` を実行し、共有キャッシュ（`$GEO_VIDEO_CACHE`）上の `manifest.json` と `tris.npz`（`buildings/plateau_mesh.py`）を確認する。
+   `packages/pipeline` から `OVERPASS_URL=<自前の Overpass> python -m plateau_pp.plateau_pp --bbox=139.6975,35.6575,139.7035,35.6615` を実行し、共有キャッシュ（`$GEO_VIDEO_CACHE`）上の `manifest.json` と `tris.npz`（`plateau_pp/plateau_mesh.py`）を確認する。
 2. **写真とカメラ姿勢の選別**:
    既存の渋谷プロジェクト（`projects/2026/11/20/liminal-space-city-walk-with-bgm/`）で位置合わせ済みの `cams.json` から、`photos/photo_guard.py` を通過する CC0 / CC BY 写真だけを残す（昼レイヤーを第一対象とし、昼で成功するまで夜へ広げない）。
 3. **Hold-out 評価写真の隔離**:
@@ -49,7 +49,7 @@
 
 ### 手順 0-2: 標準カメラ軌道 3 本の定義 (`eval_tracks.py`)
 
-`plateau_inf/world_camera.py` の形式で、性質の異なる 3 本のカメラ軌道（各 24 fps × 10 秒 = 240 フレーム、解像度 `832×480` と `1280×720` の 2 系統）を定義する。
+`scene/world_camera.py` の形式で、性質の異なる 3 本のカメラ軌道（各 24 fps × 10 秒 = 240 フレーム、解像度 `832×480` と `1280×720` の 2 系統）を定義する。
 
 | 軌道 ID | カメラの動き | 確かめたいこと |
 |---|---|---|

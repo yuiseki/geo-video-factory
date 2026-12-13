@@ -9,7 +9,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from plateau_inf import sfm_to_world as sw  # noqa: E402
+from localize import sfm_to_world as sw  # noqa: E402
 
 ORIGIN = (139.7671, 35.6812)
 

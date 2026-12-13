@@ -1,6 +1,6 @@
 # plateau_inf: PLATEAU Infinite
 
-PLATEAU Infinite は、PLATEAU++ (`buildings/plateau_pp.py`) を前提に、CC0 の写真や利用者が撮った写真を当てて、
+PLATEAU Infinite は、PLATEAU++ (`plateau_pp/plateau_pp.py`) を前提に、CC0 の写真や利用者が撮った写真を当てて、
 建物をより高い解像度で、より現実らしくしたもの。形は PLATEAU++ をそのまま信じ、面ごとの見た目 (テクスチャ) を
 未知数にして、姿勢の分かった写真から読み戻す。時間は層 (昼、夕、夜、季節) に分けて別々に解く。
 

@@ -4,8 +4,8 @@ import unittest
 
 from support import import_pipeline
 
-ch = import_pipeline("buildings.cell_heights")
-jis = import_pipeline("buildings.jis_mesh")
+ch = import_pipeline("plateau_pp.cell_heights")
+jis = import_pipeline("geo.jis_mesh")
 
 CELL = "53394611"
 W, S, E, N = jis.mesh3_bounds(CELL)

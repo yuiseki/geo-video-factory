@@ -6,7 +6,7 @@ from PIL import Image
 
 from support import import_pipeline
 
-po = import_pipeline("geo.place_overlay")
+po = import_pipeline("localize.place_overlay")
 
 LOOKING_NORTH = np.array([[1.0, 0, 0], [0, 0, -1], [0, 1, 0]])        # x right, y down, z forward
 

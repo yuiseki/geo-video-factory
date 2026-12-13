@@ -7,7 +7,7 @@ import numpy as np
 
 from support import import_pipeline
 
-sr = import_pipeline("plateau_inf.sky_refine")
+sr = import_pipeline("localize.sky_refine")
 sa = import_pipeline("plateau_inf.surface_atlas")
 
 

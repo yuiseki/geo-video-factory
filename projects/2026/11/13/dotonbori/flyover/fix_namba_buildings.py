@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Replace oversized Namba station / Namba Parks PLATEAU blocks with GSI+OSM city-proxy buildings.
 
-Superseded: packages/pipeline/buildings/plateau_pp.py now finds these by their shape (buildings/plausibility.py)
+Superseded: packages/pipeline/plateau_pp/plateau_pp.py now finds these by their shape (plateau_pp/plausibility.py)
 for any box, without a hand-drawn rectangle. Kept as the record of how v0.2.x of this project was built."""
 from __future__ import annotations
 
@@ -22,10 +22,10 @@ SRC_CITY = SRC_AREA / "city"
 DST_CITY = FLYOVER / "assets/city/minami_fixed"
 
 sys.path.insert(0, str(ROOT / "packages/pipeline"))
-from buildings import glb_spatial
-from buildings.building_heights import calibrate_height_model, footprint_area_m2
-from buildings.city_proxy import build_city_proxy_tile
-from buildings.gsi_footprints import dem_sampler, fetch_gsi_buildings, orthophoto_texture
+from plateau_pp import glb_spatial
+from plateau_pp.building_heights import calibrate_height_model, footprint_area_m2
+from plateau_pp.city_proxy import build_city_proxy_tile
+from plateau_pp.gsi_footprints import dem_sampler, fetch_gsi_buildings, orthophoto_texture
 from shapely.geometry import Point, shape
 from shapely.strtree import STRtree
 

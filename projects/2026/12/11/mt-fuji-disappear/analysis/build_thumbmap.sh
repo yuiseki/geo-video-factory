@@ -10,7 +10,7 @@ PY=${PY:-python3}
 mkdir -p "$P/work"; : > "$P/work/thumbmap-manifests.txt"
 while read -r b; do
   echo "== box $b $(date +%H:%M:%S)"
-  out=$($LIMIT "$PY" -m buildings.plateau_pp --bbox="$b" 2>&1 | tail -2)
+  out=$($LIMIT "$PY" -m plateau_pp.plateau_pp --bbox="$b" 2>&1 | tail -2)
   echo "$out"
   echo "$out" | grep -o '/.*boxes/[0-9a-f]*' | tail -1 >> "$P/work/thumbmap-manifests.txt"
 done < "$P/analysis/thumbmap-boxes.txt"

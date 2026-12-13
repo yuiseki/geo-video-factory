@@ -1,4 +1,4 @@
-"""A PLATEAU++ scene (.blend from packages/pipeline/plateau_inf/pp_scene.py) from above, in two layers that are put
+"""A PLATEAU++ scene (.blend from packages/pipeline/scene/pp_scene.py) from above, in two layers that are put
 together later (sun3d.py): the textures once (color.png; PLATEAU++ is drawn unlit, so it casts no shadow), and the
 winter-solstice sun alone on plain white buildings, one image per time (light_<i>.png, grey: 0 in shadow, 1 facing the
 sun), with the cast shadows.

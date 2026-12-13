@@ -18,10 +18,10 @@ REPO = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(REPO / "packages/pipeline"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import placement_eval as pe
-from buildings import glb_spatial as gs
-from buildings.plateau_mesh import enu_frame
-from buildings.blender_geo import crosswalk_stripes
-from plateau_inf.osm_crosswalks import crosswalks_file
+from plateau_pp import glb_spatial as gs
+from plateau_pp.plateau_mesh import enu_frame
+from scene.blender_geo import crosswalk_stripes
+from scene.osm_crosswalks import crosswalks_file
 from photos import photo_store
 
 ORIGIN = (139.7005, 35.6595)

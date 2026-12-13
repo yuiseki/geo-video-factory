@@ -50,8 +50,8 @@ sys.path.insert(0, str(REPO / 'packages' / 'pipeline'))
 import numpy as np  # noqa: E402
 from pyproj import Geod, Transformer  # noqa: E402
 
-from buildings.glb_spatial import _feature_ecef_points  # noqa: E402
-from buildings.gsi_footprints import dem_sampler  # noqa: E402
+from plateau_pp.glb_spatial import _feature_ecef_points  # noqa: E402
+from plateau_pp.gsi_footprints import dem_sampler  # noqa: E402
 from shared_cache import cache_root  # noqa: E402
 
 G = Geod(ellps='WGS84')

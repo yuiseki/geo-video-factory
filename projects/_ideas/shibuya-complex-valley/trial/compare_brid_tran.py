@@ -20,7 +20,7 @@ from pyproj import Transformer
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3] / "packages" / "pipeline"))
-from buildings.plateau_mesh import enu_frame, manifest_triangles  # noqa: E402
+from plateau_pp.plateau_mesh import enu_frame, manifest_triangles  # noqa: E402
 from geo.lidar_ndsm import Grid  # noqa: E402
 
 PC = HERE / "out" / "pointcloud"

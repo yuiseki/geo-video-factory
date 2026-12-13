@@ -9,7 +9,17 @@ import importlib.abc
 import importlib.util
 import sys
 
-_OLD, _NEW = __name__, "plateau_inf"
+_OLD = __name__
+_TARGETS = ("plateau_inf", "localize", "scene", "video")
+
+
+def _resolve(fullname: str) -> str | None:
+    suffix = fullname[len(_OLD):]
+    for pkg in _TARGETS:
+        candidate = pkg + suffix
+        if importlib.util.find_spec(candidate) is not None:
+            return candidate
+    return None
 
 
 class _AliasLoader(importlib.abc.Loader):
@@ -22,7 +32,7 @@ class _AliasLoader(importlib.abc.Loader):
     def exec_module(self, module):
         pass
 
-    def get_code(self, fullname):          # python -m world_model.x runs plateau_inf.x's code
+    def get_code(self, fullname):          # python -m world_model.x runs the target module's code
         return importlib.util.find_spec(self.new).loader.get_code(self.new)
 
     def is_package(self, fullname):
@@ -33,8 +43,8 @@ class _AliasFinder(importlib.abc.MetaPathFinder):
     def find_spec(self, fullname, path, target=None):
         if not fullname.startswith(_OLD + "."):
             return None
-        new = _NEW + fullname[len(_OLD):]
-        if importlib.util.find_spec(new) is None:
+        new = _resolve(fullname)
+        if new is None:
             return None
         return importlib.util.spec_from_loader(fullname, _AliasLoader(new))
 

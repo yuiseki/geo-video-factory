@@ -170,12 +170,12 @@ def main() -> None:
     sota_manifest_path = sota_dir / "manifest.json"
 
     sys.path.insert(0, str(repository_dir / "packages/pipeline"))
-    from buildings.plateau_3d import prepare_tiles
-    from buildings.building_appearance import apply_orthophoto_palette
-    from buildings.building_heights import calibrate_height_model, footprint_area_m2
-    from buildings.city_proxy import build_city_proxy_tile, wall_hex
-    from buildings.glb_spatial import extract_glb_feature_heights
-    from buildings.gsi_footprints import dem_sampler, fetch_gsi_buildings, orthophoto_texture
+    from plateau_pp.plateau_3d import prepare_tiles
+    from plateau_pp.building_appearance import apply_orthophoto_palette
+    from plateau_pp.building_heights import calibrate_height_model, footprint_area_m2
+    from plateau_pp.city_proxy import build_city_proxy_tile, wall_hex
+    from plateau_pp.glb_spatial import extract_glb_feature_heights
+    from plateau_pp.gsi_footprints import dem_sampler, fetch_gsi_buildings, orthophoto_texture
 
     if not cache_is_complete(baseline_manifest_path):
         manifest = prepare_tiles(

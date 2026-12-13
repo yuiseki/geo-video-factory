@@ -1,6 +1,6 @@
 # photo-localize: placing a photo without the PLATEAU++ silhouette
 
-`geo.photo_solve` needs a position to start from: the EXIF GPS, within a few
+`localize.photo_solve` needs a position to start from: the EXIF GPS, within a few
 hundred metres. This project tries three outside tools that could give or check
 that position from the pixels alone, on the CC0 photos of
 `projects/2026/11/20/liminal-space-city-walk-with-bgm/` and the owner's own CC0
@@ -51,7 +51,7 @@ queries. Recall at 25 m, counting only queries with an eligible photo within 25 
 | AnyLoc (our vocabulary, half precision) | 0.30 / 0.45 / 0.50 | 0.39 | 0.36 |
 
 Two in five CC0 photos get a top-1 in another district (more than 1 km away). The
-database is too thin for retrieval to replace the GPS start of `geo.photo_solve`:
+database is too thin for retrieval to replace the GPS start of `localize.photo_solve`:
 most photos have no other photo of the same view, and the 25 m results of the
 literature come with street-view databases taken every few metres. MegaLoc ran in
 11 minutes for 1,182 photos on an 8 GB laptop GPU, AnyLoc in 31 minutes (ViT-G at
@@ -84,7 +84,7 @@ one PINHOLE camera per photo from the EXIF 35 mm focal length).
   photo shows the west face of the store, which stands south-east of the cameras,
   but the model looks north to north-west, about 130 degrees off. GPS noise as
   large as the capture cannot fix the heading; one camera placed by
-  `geo.photo_solve` could, and would then place the other 39.
+  `localize.photo_solve` could, and would then place the other 39.
 - Shibuya: 248 of 7,875 pairs verify. What registers is mostly one photographer's
   elevated views from Shibuya Stream, and the headings of the three checked by eye
   point at the station as the photos show. Night, crowds, construction and years between photos keep the
@@ -94,14 +94,14 @@ one PINHOLE camera per photo from the EXIF 35 mm focal length).
 
 The same street photos went through five SfM tools on equal terms: long side 1,600 px,
 SIFT up to 8,192 features, exhaustive pairs, one camera per photo from its EXIF. Each
-model is put on the photos' GPS and scored against 12 cameras that `geo.photo_solve`
+model is put on the photos' GPS and scored against 12 cameras that `localize.photo_solve`
 placed independently (`sfm_compare.py`; all components of a model are scored, a photo in
 two components taking the larger one's pose).
 
 | Tool | Version, licence | How GPS enters | Script |
 |---|---|---|---|
 | visloc-rs | f692931 | priors in bundle adjustment | `unordered_sfm_demo` (above) |
-| COLMAP | pycolmap 4.2.1, BSD-3-Clause | Sim(3) afterwards (`plateau_inf.sim3`) | `colmap_sfm.py` |
+| COLMAP | pycolmap 4.2.1, BSD-3-Clause | Sim(3) afterwards (`localize.sim3`) | `colmap_sfm.py` |
 | OpenSfM | 1d1f9a3 (last commit with green CI), BSD-2-Clause | priors in bundle adjustment | docker build of the repository |
 | AliceVision (Meshroom's engine) | 3.3.0 release binaries, MPL-2.0 | Sim(3) afterwards | `av_sfm.sh`, `av_intrinsics.py` |
 | openMVG | v2.1, MPL-2.0 | priors in bundle adjustment | `omvg_sfm.sh`, `omvg_tools.py` |
@@ -192,7 +192,7 @@ Two checks that do not use either heading agree with the logged camera axis, not
 - Against the EXIF heading the same COLMAP model looked turned by 90 to 170 deg and split into two groups
   about 90 deg apart. Both were the heading's portrait and landscape meanings, not the model.
 - So do not use a Pixel's EXIF heading as the camera's direction: not as a prior for SfM or
-  `geo.photo_place --heading`, and not to judge a model's heading. Use the photos (signs, SfM) or a sensor
+  `localize.photo_place --heading`, and not to judge a model's heading. Use the photos (signs, SfM) or a sensor
   log's rotation.
 
 tesseract 5.5.0 (Apache-2.0, with the jpn, jpn_vert and eng data) read the 176 full-size photos in

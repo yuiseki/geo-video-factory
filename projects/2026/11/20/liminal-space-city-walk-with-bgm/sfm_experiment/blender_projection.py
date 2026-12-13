@@ -61,7 +61,7 @@ sys.path.insert(0, str(repo / "packages/pipeline"))
 sys.path.insert(0, str(repo / "packages/blender"))
 import photo_projection  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from plateau_inf import ground_materials  # noqa: E402  (packages/pipeline, on the path above)
+from scene import ground_materials  # noqa: E402  (packages/pipeline, on the path above)
 
 out.mkdir(parents=True, exist_ok=True)
 for o in list(bpy.data.objects):
@@ -134,7 +134,7 @@ bpy.context.active_object.data.materials.append(ground_mat)
 
 def add_crosswalks(path, lon0=139.70055, lat0=35.65950):
     """Zebra bars from crosswalks.json (OSM lines in lon/lat + width) as faint emissive quads on the ground."""
-    from buildings import blender_geo as bg
+    from scene import blender_geo as bg
     k = math.cos(math.radians(lat0)) * 6378137 * math.pi / 180
     kn = 6378137 * math.pi / 180
     m = bpy.data.materials.new("zebra")

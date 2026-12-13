@@ -5,7 +5,7 @@ import numpy as np
 
 from support import import_pipeline
 
-pg = import_pipeline("geo.place_grid")
+pg = import_pipeline("localize.place_grid")
 
 
 class Seeded(unittest.TestCase):

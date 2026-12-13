@@ -13,8 +13,8 @@ sys.path.insert(0, str(ROOT / "packages/pipeline"))
 import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402
 
-from buildings.gsi_footprints import dem_sampler  # noqa: E402
-from buildings.plateau_mesh import GEOID_M, manifest_triangles  # noqa: E402
+from plateau_pp.gsi_footprints import dem_sampler  # noqa: E402
+from plateau_pp.plateau_mesh import GEOID_M, manifest_triangles  # noqa: E402
 from geo import sun_hours as sh  # noqa: E402
 
 

@@ -78,6 +78,6 @@
 
 - `geo/seasonal_ortho.py` は SCL (分類値) を線形補間で読むので、境界に実在しない分類値ができる。最近傍で読む引数が要る。
 - `photos/photo_catalog_sources.py` は取得の失敗を握りつぶす箇所がある。
-- `buildings/plateau_3d.py` のテクスチャ縮小は、縮めた画像を足すだけで元の画像を GLB に残す。
+- `plateau_pp/plateau_3d.py` のテクスチャ縮小は、縮めた画像を足すだけで元の画像を GLB に残す。
 - `video/scene_assembly.py`: `--night-from` が曲全体の雑音と残響を変える。夜の境界は 8 秒単位に丸まる。フレームの大きさは 1 枚目しか確かめない。
 - Commons の写真カタログを過去に作っていれば、CC BY を CC0 と記録した行が残っているかもしれない (取得のコードは修正済み)。ライセンス名が CC0 で URL が `licenses/by/` の行を探す。

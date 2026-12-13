@@ -5,7 +5,7 @@ import numpy as np
 
 from support import import_pipeline
 
-facade_tiles = import_pipeline("buildings.facade_tiles")
+facade_tiles = import_pipeline("plateau_pp.facade_tiles")
 
 
 class Tiles(unittest.TestCase):

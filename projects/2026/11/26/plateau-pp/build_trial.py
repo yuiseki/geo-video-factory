@@ -31,7 +31,7 @@ for area in json.loads((HERE / "areas.json").read_text(encoding="utf-8"))["areas
         shutil.rmtree(out)
     print(f"== {area['name']} {area['label']}", flush=True)
     bbox = ",".join(str(v) for v in area["bbox"])
-    code = subprocess.call([sys.executable, "-u", "-m", "buildings.plateau_pp", str(out), f"--bbox={bbox}",
+    code = subprocess.call([sys.executable, "-u", "-m", "plateau_pp.plateau_pp", str(out), f"--bbox={bbox}",
                             f"--cache={cache_root() / 'osm' / area['name']}"] + (["--no-bake"] if no_bake else []), cwd=PIPELINE)
     if code:
         failed.append(area["name"])

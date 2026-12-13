@@ -16,10 +16,10 @@ print(p['lon'], p['lat'], float(np.load('$OUT/panorama_rgba.npz')['eye_z']) + 36
 BOX=$("${LIM[@]}" uv run -q --no-project --with numpy --with pyproj --with shapely --with pillow --with DracoPy python -c "
 import sys; sys.path[:0] = ['$T', '$REPO/packages/pipeline']
 import svf_trial as tr
-from buildings import plateau_pp
+from plateau_pp import plateau_pp
 print(plateau_pp.cached(tr.bbox_around($LON, $LAT, 400)))" | tail -1)
 BLEND=$(mktemp -d)/scene.blend
-"${LIM[@]}" blender -b --factory-startup -P "$REPO/packages/pipeline/plateau_inf/pp_scene.py" -- "$BLEND" "$BOX/manifest.json" \
+"${LIM[@]}" blender -b --factory-startup -P "$REPO/packages/pipeline/scene/pp_scene.py" -- "$BLEND" "$BOX/manifest.json" \
   --origin="$LON,$LAT" --ground-z="$(python3 -c "print($EYE - 1.5)")" --centre=0,0 --radius=350 --baked-look --proxy-lift=36.7
 "${LIM[@]}" blender -b "$BLEND" -P "$T/pp_panorama_blender.py" -- "$OUT/panorama_plateau.png" "$EYE" 16 CPU
 python3 "$T/compose_panorama.py" "$LABEL" "$OUT/panorama_plateau.png"
