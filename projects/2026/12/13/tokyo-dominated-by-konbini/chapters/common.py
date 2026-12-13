@@ -197,8 +197,62 @@ def line_specs(lines, at):
     return [{'at': a, 'text': ln['text'], 'speech': ln['speech']} for ln, (a, _) in zip(lines, at)]
 
 
+# --- transitions
+def _kind(shot):
+    types = {o['type'] for o in shot.get('overlays', [])}
+    if types & {'bars', 'scatter', 'chart'}:
+        return 'chart'
+    if any(o['type'] == 'panel' and (o.get('fullscreen') or o.get('expand')) for o in shot.get('overlays', [])):
+        return 'photo'
+    return 'map'
+
+
+def _cam(shot):
+    c = shot.get('from') or shot.get('to') or {}
+    return c.get('center'), c.get('zoom', 0)
+
+
+def _km(a, b):
+    import math
+    dx = (a[0] - b[0]) * 111.32 * math.cos(math.radians((a[1] + b[1]) / 2))
+    return math.hypot(dx, (a[1] - b[1]) * 110.57)
+
+
+def transition(prev, shot):
+    """The shot's vfxIn from what changes since the previous shot (None: a plain cut, the camera carries on)."""
+    pk, k = _kind(prev), _kind(shot)
+    (pc, pz), (c, z) = _cam(prev), _cam(shot)
+    if k == 'photo':
+        return {'type': 'swipe', 'duration': 0.7}
+    if k == 'chart':
+        return {'type': 'tile', 'duration': 0.9, 'params': {'shape': 'hex', 'count': 12}} if pk != 'chart' else {'type': 'crossfade', 'duration': 0.5}
+    if pk != 'map':
+        return {'type': 'slit-scan', 'duration': 0.8}
+    if pc and c and _km(pc, c) > 1.5:
+        return {'type': 'circle', 'duration': 0.9, 'params': {'at': list(c)}}
+    if z - pz > 2:
+        return {'type': 'crosszoom', 'duration': 0.7}
+    return None
+
+
+def assign_transitions(shots):
+    """Replaces every shot's vfxIn by transition(); the first shot of a chapter has none. One kind never twice in a row."""
+    last = None
+    for i, s in enumerate(shots):
+        v = transition(shots[i - 1], s) if i else None
+        if v and last and v['type'] == last and v['type'] != 'crossfade':
+            v = {'type': 'crossfade', 'duration': 0.5}
+        if v:
+            s['vfxIn'] = v
+        else:
+            s.pop('vfxIn', None)
+        last = v['type'] if v else None
+    return shots
+
+
 # --- output
 def write(ch, shots, credits=()):
+    assign_transitions(shots)
     doc = {
         'width': 1920, 'height': 1080, 'fps': 30, 'base': 'seamlessphoto', 'world': False, 'dem': 'gsi',
         'exaggeration': 1, 'hillshade': False, 'saturation': -0.35, 'contrast': 0.05, 'creditBar': True, 'subtitles': False,
