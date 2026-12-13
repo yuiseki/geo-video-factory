@@ -1,0 +1,210 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "base": "seamlessphoto",
+ "world": false,
+ "dem": "gsi",
+ "exaggeration": 1,
+ "hillshade": false,
+ "saturation": -0.35,
+ "contrast": 0.05,
+ "creditBar": true,
+ "subtitles": false,
+ "credits": [
+  "店の位置：AllThePlaces (CC0)、歩いて5分の範囲：OpenStreetMap contributors (Valhalla)",
+  "人口：国勢調査 2020 (250m メッシュ)、昼の人：国土交通省 人流オープンデータ、乗降客数：国土数値情報 (駅別乗降客数)",
+  "区と町の境界：e-Stat 国勢調査 境界データ、用途地域：国土交通省 都市計画決定 GIS データ (CC BY 4.0)、声：VOICEVOX:雀松朱司"
+ ],
+ "voices": {
+  "n": {
+   "speaker": 52,
+   "name": "雀松朱司",
+   "speed": 1.0,
+   "color": "#ffffff"
+  }
+ },
+ "tts": {
+  "url": "http://127.0.0.1:50021",
+  "padStart": 0.0,
+  "pause": 0.0,
+  "padEnd": 0.6,
+  "wrap": 24
+ },
+ "shots": [
+  {
+   "duration": 24.39,
+   "from": {
+    "center": [
+     139.725,
+     35.7
+    ],
+    "zoom": 10.9,
+    "pitch": 58,
+    "bearing": 25
+   },
+   "to": {
+    "center": [
+     139.725,
+     35.7
+    ],
+    "zoom": 10.6,
+    "pitch": 58,
+    "bearing": -15
+   },
+   "ease": "smooth",
+   "lines": [
+    {
+     "at": 0.4,
+     "text": "歩いて五分という、一つの物差しで測るだけで、東京のコンビニは、町ごとに、まったく違う顔を見せました。",
+     "speech": "歩いて五分という、一つの物差しで測るだけで、東京のコンビニは、町ごとに、まったく違う顔を見せました。"
+    },
+    {
+     "at": 8.97,
+     "text": "住む人から見るか、働く人から見るか。大通りか、路地の奥か。それだけで、多いと少ないが、入れ替わります。",
+     "speech": "住む人から見るか、働く人から見るか。大通りか、路地の奥か。それだけで、多いと少ないが、入れ替わります。"
+    },
+    {
+     "at": 18.16,
+     "text": "みなさんの家から、歩いて五分の中に、コンビニは、何軒ありますか。",
+     "speech": "みなさんの家から、歩いて五分の中に、コンビニは、何軒ありますか。"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "choropleth",
+     "src": "work/opening/cells.geojson",
+     "property": "n",
+     "breaks": [
+      0,
+      1,
+      4,
+      8,
+      15,
+      25
+     ],
+     "colors": [
+      "#2b2f3a",
+      "#3b5b92",
+      "#4f8fc0",
+      "#7cc4c9",
+      "#f2d27a",
+      "#ff7a45"
+     ],
+     "extrude": true,
+     "heightProperty": "n",
+     "heightScale": 70,
+     "opacity": 0.92,
+     "outlineWidth": 0,
+     "legend": false,
+     "show": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "chapter",
+     "text": "みなさんの家から歩いて5分に、コンビニは何軒？",
+     "show": [
+      0.7364,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 18.03,
+   "from": {
+    "center": [
+     139.725,
+     35.7
+    ],
+    "zoom": 10.6,
+    "pitch": 58,
+    "bearing": -15
+   },
+   "to": {
+    "center": [
+     139.725,
+     35.7
+    ],
+    "zoom": 10.5,
+    "pitch": 58,
+    "bearing": -25
+   },
+   "tint": 0.6,
+   "vfxIn": {
+    "type": "crossfade",
+    "duration": 0.6
+   },
+   "lines": [
+    {
+     "at": 0.4,
+     "text": "最後まで見ていただき、ありがとうございました。",
+     "speech": "最後まで見ていただき、ありがとうございました。"
+    },
+    {
+     "at": 4.13,
+     "text": "この動画が面白いと思ったら、チャンネル登録と、高評価を、よろしくお願いします。",
+     "speech": "この動画が面白いと思ったら、チャンネル登録と、高評価を、よろしくお願いします。"
+    },
+    {
+     "at": 10.76,
+     "text": "こんな地理の調査もしてほしい、というアイデアがあったら、ぜひコメント欄に書いてください。",
+     "speech": "こんな地理の調査もしてほしい、というアイデアがあったら、ぜひコメント欄に書いてください。"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "choropleth",
+     "src": "work/opening/cells.geojson",
+     "property": "n",
+     "breaks": [
+      0,
+      1,
+      4,
+      8,
+      15,
+      25
+     ],
+     "colors": [
+      "#2b2f3a",
+      "#3b5b92",
+      "#4f8fc0",
+      "#7cc4c9",
+      "#f2d27a",
+      "#ff7a45"
+     ],
+     "extrude": true,
+     "heightProperty": "n",
+     "heightScale": 70,
+     "opacity": 0.92,
+     "outlineWidth": 0,
+     "legend": false,
+     "show": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "chapter",
+     "kicker": "ご視聴ありがとうございました",
+     "text": "チャンネル登録と高評価",
+     "show": [
+      0.218,
+      0.5801
+     ]
+    },
+    {
+     "type": "chapter",
+     "kicker": "コメント欄へ",
+     "text": "こんな地理の調査もしてほしい",
+     "show": [
+      0.5968,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}
