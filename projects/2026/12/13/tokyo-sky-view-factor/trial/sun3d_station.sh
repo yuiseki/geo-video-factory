@@ -5,7 +5,7 @@
 # usage: sun3d_station.sh <label as in stations_n02.geojson> [cam az,elev,dist]
 set -euo pipefail
 T=$(cd "$(dirname "$0")" && pwd)
-REPO=$(cd "$T/../../../.." && pwd)
+REPO=$(cd "$T/../../../../../.." && pwd)
 LABEL=$1; CAM=${2:-160,50,700}
 LIM=(systemd-run --user --scope -q -p MemoryMax=16G -p MemorySwapMax=0 -p CPUQuota=800% --)
 W=$(mktemp -d)

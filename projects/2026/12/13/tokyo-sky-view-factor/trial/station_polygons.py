@@ -2,7 +2,7 @@
 videos measure "near the station" alike.
 
     OVERPASS_URL=<own Overpass interpreter> uv run --no-project --with shapely --with pyproj python \
-        projects/_ideas/tokyo-sky-view-factor/trial/station_polygons.py <N02-25_Station.geojson (UTF-8)>
+        projects/2026/12/13/tokyo-sky-view-factor/trial/station_polygons.py <N02-25_Station.geojson (UTF-8)>
 
 A station polygon is the convex hull of the station segments of 国土数値情報 鉄道データ N02 (令和 7 年版) run by
 東日本旅客鉄道 under the station's name that lie within TRACK_M of the OSM 山手線 track. 京葉線 is dropped: at 東京 it

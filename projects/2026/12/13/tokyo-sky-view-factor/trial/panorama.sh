@@ -4,7 +4,7 @@
 # usage: panorama.sh <pc_dir> <label>      (out/open_sky/<label>/picks.json and skylines.npz must exist)
 set -euo pipefail
 T=$(cd "$(dirname "$0")" && pwd)
-REPO=$(cd "$T/../../../.." && pwd)
+REPO=$(cd "$T/../../../../../.." && pwd)
 PC=$1; LABEL=$2
 OUT=$T/out/open_sky/$LABEL
 LIM=(systemd-run --user --scope -q -p MemoryMax=16G -p MemorySwapMax=0 -p CPUQuota=800% --)

@@ -5,7 +5,7 @@
 # usage: [SUN3D_ORTHO_GAIN=0.6] [SUN3D_RES=960,1080] sun3d_ortho_trial.sh <label> [half m] [cam az,elev,dist]  (a gain writes <dir>_ortho_g<gain>/)
 set -euo pipefail
 T=$(cd "$(dirname "$0")" && pwd)
-REPO=$(cd "$T/../../../.." && pwd)
+REPO=$(cd "$T/../../../../../.." && pwd)
 LABEL=$1; HALF=${2:-900}; CAM=${3:-160,50,700}
 LIM=(systemd-run --user --scope -q -p MemoryMax=16G -p MemorySwapMax=0 -p CPUQuota=800% --)
 W=$(mktemp -d)

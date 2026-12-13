@@ -4,7 +4,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parents[3] / "packages" / "pipeline"))
+sys.path.insert(0, str(HERE.parents[5] / "packages" / "pipeline"))
 
 from open_sky import on_deck  # noqa: E402
 

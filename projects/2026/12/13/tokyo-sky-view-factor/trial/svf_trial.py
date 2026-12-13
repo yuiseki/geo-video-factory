@@ -1,7 +1,7 @@
 """Trial: sky view factor along the streets of two places, from PLATEAU++.
 
     OVERPASS_URL=<own Overpass interpreter> packages/pipeline/.venv/bin/python \
-        projects/_ideas/tokyo-sky-view-factor/trial/svf_trial.py [<site> ...]
+        projects/2026/12/13/tokyo-sky-view-factor/trial/svf_trial.py [<site> ...]
 
 For every site in sites.json: build (or reuse) the PLATEAU++ box of the inner square plus MARGIN_M on every side,
 take the OSM streets of the inner square at ground level, put an eye every STEP_M metres along them at EYE_M above
@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = HERE.parents[5]
 sys.path.insert(0, str(REPO / "packages" / "pipeline"))
 
 from buildings import plateau_pp  # noqa: E402

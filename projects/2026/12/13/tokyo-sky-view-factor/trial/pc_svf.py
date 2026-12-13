@@ -1,7 +1,7 @@
 """Trial: SVF from Tokyo's 2024 airborne laser point cloud, at the eyes of a PLATEAU trial site, side by side.
 
     uv run --no-project --with laspy --with numpy --with scipy --with pyproj --with matplotlib python \
-        projects/_ideas/tokyo-sky-view-factor/trial/pc_svf.py <site> <point cloud dir> <mesh list tsv> <area>
+        projects/2026/12/13/tokyo-sky-view-factor/trial/pc_svf.py <site> <point cloud dir> <mesh list tsv> <area>
 
 Reads out/<site>/eyes.csv (svf_trial.py), grids the highest point of every RES_M cell (a DSM) and the mean of the
 ground points (class 2, holes filled from the nearest ground) over the inner square plus RADIUS_M, and reads every
@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3] / "packages" / "pipeline"))
+sys.path.insert(0, str(HERE.parents[5] / "packages" / "pipeline"))
 
 from geo import sky_view as sv  # noqa: E402
 

@@ -2,7 +2,7 @@
 
     OVERPASS_URL=<own Overpass interpreter> uv run --no-project --with laspy --with numpy --with scipy \
         --with pyproj --with shapely --with matplotlib --with pillow --with DracoPy python \
-        projects/_ideas/tokyo-sky-view-factor/trial/open_sky.py <point cloud dir> <sheet index tsv> [<station> ...]
+        projects/2026/12/13/tokyo-sky-view-factor/trial/open_sky.py <point cloud dir> <sheet index tsv> [<station> ...]
 
 For every station in stations.json:
 
@@ -37,7 +37,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parents[3] / "packages" / "pipeline"))
+sys.path.insert(0, str(HERE.parents[5] / "packages" / "pipeline"))
 
 import pc_svf  # noqa: E402
 import svf_trial as tr  # noqa: E402

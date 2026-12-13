@@ -6,7 +6,7 @@ PLATEAU++ で東京の Sky View Factor (SVF) を計算できるかを、西新�
 
 ```sh
 OVERPASS_URL=<自前の Overpass の interpreter> packages/pipeline/.venv/bin/python \
-    projects/_ideas/tokyo-sky-view-factor/trial/svf_trial.py [<site> ...]
+    projects/2026/12/13/tokyo-sky-view-factor/trial/svf_trial.py [<site> ...]
 ```
 
 リポジトリのルートから、ホストの資源制限 (systemd-run の MemoryMax と CPUQuota) を掛けて流します。場所は `sites.json` にあります。成果物は `out/<site>/` に出ます (`eyes.csv`、`summary.json`、`map.png`、`lowest.png`)。`out/` は使い捨てです。
