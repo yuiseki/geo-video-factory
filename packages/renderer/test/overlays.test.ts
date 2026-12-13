@@ -222,6 +222,28 @@ test('chart overlay renders an svg path with one point per datum', () => {
   assert.ok(html.includes('class="pulse"'));
 });
 
+test('bars overlay draws one bar per label, masks labels with ？ and marks the highlighted bar', () => {
+  const shot: Shot = { duration: 6, overlays: [{ type: 'bars', labels: ['a', 'b', 'c'], values: [[1, 3, 2], [3, 1, 2]], steps: [2], mask: [1], highlight: [0], stepCaptions: ['x', 'y'] } as never] };
+  setup([shot]);
+  drawOverlays(0, shot, 0.95, 'dom');
+  const html = dom.overlay.children[0]!.innerHTML;
+  assert.equal(html.split('class="bar').length - 1, 3);
+  assert.equal(html.split('class="bar hi"').length - 1, 1);
+  assert.ok(html.includes('>？<'));
+  assert.ok(!html.includes('>b<'));
+  assert.ok(html.includes('>y<'));
+});
+
+test('scatter overlay drops every point in, then draws the diagonal and rings the highlighted points', () => {
+  const shot: Shot = { duration: 6, overlays: [{ type: 'scatter', points: [[1, 1], [2, 4], [3, 1]], diagonal: true, highlight: [2], highlightAt: 3, dropSec: 1 } as never] };
+  setup([shot]);
+  drawOverlays(0, shot, 0.95, 'dom');
+  const html = dom.overlay.children[0]!.innerHTML;
+  assert.equal(html.split('class="dot').length - 1, 3);
+  assert.equal(html.split('class="dot hi"').length - 1, 1);
+  assert.ok(html.includes('class="diag"'));
+});
+
 test('perf budget: drawing 300 labels for one frame stays under 500 ms', () => {
   const overlays = Array.from({ length: 300 }, (_, i) => ({ type: 'label' as const, text: `L${i}`, at: [i % 50, i % 30] as [number, number] }));
   const shot: Shot = { duration: 2, overlays };

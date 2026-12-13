@@ -89,3 +89,14 @@ html, body { margin: 0; background: #000; overflow: hidden; }
 .o.legend .legend-swatch { display: inline-block; width: 28px; height: 20px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.4); flex-shrink: 0; }
 .o.choropleth-label { transform: translate(-50%, -50%); font-size: 22px; font-weight: 700; color: #fff; white-space: nowrap;
   text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 0 3px rgba(0,0,0,0.95), 1px 1px 0 rgba(0,0,0,0.9), -1px -1px 0 rgba(0,0,0,0.9); }
+.o.chart .stepcap { fill: #f5f8ff; font-size: 28px; font-weight: 700; }
+.o.chart .lab { fill: #dbe4f3; font-size: 24px; font-weight: 600; text-anchor: end; }
+.o.chart .lab.hi { fill: #ffd23f; }
+.o.chart .val { fill: #dbe4f3; font-size: 22px; font-weight: 600; }
+.o.chart .axis { stroke: rgba(255,255,255,0.35); stroke-width: 2; }
+.o.chart .xlab, .o.chart .ylab { fill: #c9d6ea; font-size: 24px; font-weight: 600; text-anchor: middle; }
+.o.chart .dot { fill: rgba(214,226,245,0.6); }
+.o.chart .dot.hi { fill: #ffd23f; stroke: #121a2c; stroke-width: 2; }
+.o.chart .ring { fill: none; stroke: #ffd23f; stroke-width: 3; }
+.o.chart .diag { stroke: #f5f8ff; stroke-width: 3; stroke-dasharray: 10 8; }
+.o.chart .diaglab { fill: #f5f8ff; font-size: 22px; font-weight: 600; text-anchor: end; }

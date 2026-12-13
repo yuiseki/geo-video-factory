@@ -334,6 +334,68 @@ export interface HeatmapOverlay {
   fade?: number;
 }
 
+export interface BarsOverlay {
+  type: 'bars';
+  labels: string[];
+  /** One row per step: the bars grow to the first row, then move (length and rank) to each next row. */
+  values: number[][];
+  /** Seconds after the overlay opens when the move to row i + 1 begins. */
+  steps?: number[];
+  stepSec?: number;
+  /** Scale each row to its own maximum (rows in different units). */
+  normalize?: boolean;
+  /** Rank the bars by value, largest at the top. Default true. */
+  sort?: boolean;
+  /** Indices drawn in the accent colour. */
+  highlight?: number[];
+  /** Per-bar fill (chain colours, say); the accent still wins for highlighted bars. */
+  colors?: string[];
+  /** true: every label reads ？; or the indices to hide. */
+  mask?: boolean | number[];
+  /** A caption per row, swapped as the bars move. */
+  stepCaptions?: string[];
+  showValues?: boolean;
+  decimals?: number;
+  unit?: string;
+  caption?: string;
+  credit?: string;
+  width?: number;
+  height?: number;
+  screen?: [number, number];
+  show?: TimeWindow;
+  fade?: number;
+}
+
+export interface ScatterOverlay {
+  type: 'scatter';
+  points: [number, number][];
+  log?: boolean;
+  xmin?: number;
+  xmax?: number;
+  ymin?: number;
+  ymax?: number;
+  xlabel?: string;
+  ylabel?: string;
+  xticks?: [number, string][];
+  yticks?: [number, string][];
+  /** Draw y = x once the points have landed. */
+  diagonal?: boolean;
+  diagonalLabel?: string;
+  /** Indices ringed in the accent colour from highlightAt seconds. */
+  highlight?: number[];
+  highlightAt?: number;
+  /** Seconds over which the points drop in, left to right. */
+  dropSec?: number;
+  pointR?: number;
+  caption?: string;
+  credit?: string;
+  width?: number;
+  height?: number;
+  screen?: [number, number];
+  show?: TimeWindow;
+  fade?: number;
+}
+
 export type Overlay =
   | BaseOverlay
   | ImageOverlay
@@ -349,6 +411,8 @@ export type Overlay =
   | PhotoMarkerOverlay
   | PanelOverlay
   | ChartOverlay
+  | BarsOverlay
+  | ScatterOverlay
   | StickerOverlay
   | SubtitleOverlay
   | ReactionOverlay;

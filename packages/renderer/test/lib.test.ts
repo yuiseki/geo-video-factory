@@ -22,6 +22,7 @@ import {
   typeCount,
   chartGeometry,
 } from '../src/lib.js';
+import { barsFrame, scatterGeometry } from '../src/chart-geometry.js';
 import { buildingExaggerationAt, colorReliefRamp, exaggerationAt, keyedValue } from '../src/terrain.js';
 import { parseWav, writeWav } from '../src/voice.js';
 import { countValue, counterNumber, odometerColumns } from '../src/counter.js';
@@ -371,4 +372,33 @@ test('buildingExaggerationAt: buildings follow the terrain only when there is te
   assert.equal(buildingExaggerationAt({ exaggeration: [[0, 0], [10, 2]], plateauBuildings: {} }, 0), 0);   // flat, still terrain
   assert.equal(buildingExaggerationAt({ exaggeration: 0, plateauBuildings: {} }, 0), 1);                 // no terrain: true heights
   assert.equal(buildingExaggerationAt({ plateauBuildings: {} }, 0), 1);
+});
+
+test('barsFrame grows the bars to the first row, then moves length and rank to the next row', () => {
+  const values = [[1, 3, 2], [3, 1, 2]];
+  const at = (since: number) => barsFrame(values, since, { steps: [2], stepSec: 1, growSec: 1, delay: 0.3 });
+  const near = (a: number[], b: number[]) => a.forEach((v, i) => assert.ok(Math.abs(v - b[i]!) < 1e-9, `${a} vs ${b}`));
+  near(at(0).len, [0, 0, 0]);
+  near(at(0).slot, [2, 0, 1]);
+  near(at(1.5).len, [1 / 3, 1, 2 / 3]);
+  near(at(2.5).len, [2 / 3, 2 / 3, 2 / 3]);
+  near(at(2.5).slot, [1, 1, 1]);
+  near(at(5).len, [1, 1 / 3, 2 / 3]);
+  near(at(5).slot, [0, 2, 1]);
+  assert.equal(at(1.5).step, 0);
+  assert.equal(at(5).step, 1);
+});
+
+test('barsFrame scales each row to its own maximum with normalize, and keeps input order without sort', () => {
+  const f = barsFrame([[10, 5], [1, 2]], 9, { steps: [2], normalize: true, sort: false });
+  assert.deepEqual(f.len, [0.5, 1]);
+  assert.deepEqual(f.slot, [0, 1]);
+});
+
+test('scatterGeometry maps points linearly or on log axes into the plot box', () => {
+  const lin = scatterGeometry([[0, 0], [10, 20]], { w: 120, h: 220, pad: [10, 10, 10, 10] });
+  assert.deepEqual(lin.pts, [[10, 210], [110, 10]]);
+  const lg = scatterGeometry([[1, 1], [10, 10], [100, 100]], { w: 120, h: 120, pad: [10, 10, 10, 10], log: true });
+  assert.deepEqual(lg.pts.map((p: number[]) => p.map((v: number) => Math.round(v * 1000) / 1000)), [[10, 110], [60, 60], [110, 10]]);
+  assert.equal(Math.round(lg.x(10)), 60);
 });

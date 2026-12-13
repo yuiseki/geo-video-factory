@@ -7,6 +7,7 @@ import type { LngLat, Overlay, Shot } from '../types.js';
 import { clamp01, el, esc, type Inn, outCubic, ov, type Phase, scale } from './overlay-dom.js';
 import { afterVfxIn } from '../vfx-in.js';
 import { drawChart, drawPanel, drawPhotoMarker, drawReaction, rollingDigits } from './overlay-widgets.js';
+import { drawBars, drawScatter } from './overlay-charts.js';
 
 export { configureOverlayRenderer, setOverlayTime } from './overlay-dom.js';
 
@@ -190,6 +191,10 @@ function drawMotion(o: Overlay, ph: Phase, t: number, a: number, setTint: (v: nu
     drawPanel(o, ph, t, inn, out);
   } else if (o.type === 'chart') {
     drawChart(o, ph, inn, out);
+  } else if (o.type === 'bars') {
+    drawBars(o, ph.since, inn, out);
+  } else if (o.type === 'scatter') {
+    drawScatter(o, ph.since, inn, out);
   } else if (o.type === 'sticker') {
     const k = easeOutBack(entered(o.enter, inn(0.5)));
     const bob = Math.sin(ph.since * 2.2) * 6;
