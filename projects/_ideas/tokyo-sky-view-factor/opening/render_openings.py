@@ -105,6 +105,10 @@ def outline(t, size):
 _VIEWS = {}
 
 
+PLATEAU = "3D 都市モデル: PLATEAU (国土交通省) を加工"
+DRAWN = set()                  # sources drawn in the current frame beyond CREDIT; credit() appends them
+
+
 def view(name):
     """The composed panorama (trial/compose_panorama.py: PLATEAU++ walls, point cloud where it has none, sky above
     the skyline the hours came from), or None where it was not made."""
@@ -122,6 +126,7 @@ def panorama(ax, sky, az, el, t, lo=90, hi=270, top=62, name=None):
     ax.axhspan(0, 90, color=SKY, zorder=0)
     v = view(name) if name else None
     if v is not None:
+        DRAWN.add(PLATEAU)             # the composed panorama's walls are PLATEAU++: the credit bar must say so
         ax.imshow(v, extent=(90, 270, 0, 62), aspect="auto", interpolation="bilinear", zorder=3)
     else:
         ax.fill_between(deg[m], 0, sky[m], color=BLD, step="mid", zorder=3)
@@ -158,8 +163,13 @@ def caption(fig, text):
 
 
 def credit(fig, extra=None):
-    """The credit bar; a scene that shows more sources returns them (a string) and they are appended."""
-    fig.text(0.5, 0.012, CREDIT + (f"、{extra}" if extra else ""), color="#9aa6c8", fontsize=14, ha="center", va="bottom")
+    """The credit bar; a scene that shows more sources returns them (a string) and they are appended, as are the
+    sources the frame's drawing parts noted in DRAWN (PLATEAU for a composed panorama)."""
+    more = [x for x in sorted(DRAWN) if x not in CREDIT and not (extra and "PLATEAU" in extra and "PLATEAU" in x)]
+    if extra:
+        more.append(extra)
+    DRAWN.clear()
+    fig.text(0.5, 0.012, "、".join([CREDIT, *more]), color="#9aa6c8", fontsize=14, ha="center", va="bottom")
 
 
 def ease(u):
