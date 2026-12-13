@@ -46,6 +46,7 @@ def dots(d, eyes, lit_now):
 
 def main(frames, out, title, seconds=12.0, sunlit=None):
     frames = Path(frames)
+    credit = CREDIT + ("、地理院タイル (全国最新写真 シームレス) を加工" if (frames / "ortho_ground.png").exists() else "")
     color = np.asarray(Image.open(frames / "color.png").convert("RGB")).astype(float)
     lights = sorted(frames.glob("light_*.png"))
     L = [np.asarray(Image.open(p).convert("L")).astype(float) / 255 for p in lights]
@@ -75,7 +76,7 @@ def main(frames, out, title, seconds=12.0, sunlit=None):
         hh, mm = int(t), int(t % 1 * 60 // 10 * 10)
         text(d, (60, 50), title, 72)
         text(d, (1860, 50), f"{hh}:{mm:02d}", 80, anchor="ra")
-        text(d, (960, 1068), CREDIT, 22, fill="#c8d0f0", anchor="md")
+        text(d, (960, 1068), credit, 22, fill="#c8d0f0", anchor="md")
         ff.stdin.write(img.tobytes())
     ff.stdin.close()
     return ff.wait()
