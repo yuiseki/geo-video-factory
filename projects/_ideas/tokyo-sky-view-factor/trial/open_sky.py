@@ -57,6 +57,8 @@ REFINE = 150
 PICKS, APART_M = 3, 150.0
 HEADROOM_M = 2.5
 EYE_M = 1.5
+DECK_FLAT_M = 0.5        # a deck's surface rises and falls less than this over 3 m: tree crowns and roof edges more (上野
+                         # 2026-12-13: パンダ橋 0.02 m, a footbridge under trees 2.9 m, a building beside 両大師橋 8.3 m)
 WINTER_DAY = "2026-12-22"   # the winter solstice
 SUN_HOURS = (8, 16)         # true solar time (真太陽時): the hours the Building Standards Act counts for shade
 SUN_STEP_MIN = 10
@@ -312,7 +314,9 @@ def run(name, st, pc_dir: Path, index: Path, out: Path):
     surf = dsm[row, col]
     stand = np.where(deck & under, surf, ground)
     eyes = np.c_[px, py, stand + EYE_M]
-    ok = measured & np.where(deck, under | off_ground, ~under & ~off_ground)
+    from scipy import ndimage as ndi
+    rise_fall = (ndi.maximum_filter(dsm, 3) - ndi.minimum_filter(dsm, 3))[row, col]
+    ok = measured & np.where(deck, (under | off_ground) & (rise_fall <= DECK_FLAT_M), ~under & ~off_ground)
     from geo.sun_hours import day_positions
     _, sun_az, sun_el = day_positions(*origin, WINTER_DAY, *solar_window(*origin), SUN_STEP_MIN)
     svf = np.full(len(xy), np.nan)
