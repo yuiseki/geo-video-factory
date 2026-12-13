@@ -56,6 +56,14 @@ export function buildingOpacity(opacity: number | [number, number][] | undefined
   return Math.min(1, Math.max(0, raw));
 }
 
+/**
+ * Whether a group is drawn at all at this opacity. A group faded out draws nothing: its outlines (which do not fade
+ * with the faces) and its front-surface depth pass would otherwise stay, as white boxes and as holes in what is behind.
+ */
+export function groupDrawn(opacity: number): boolean {
+  return opacity > 0.001;
+}
+
 /** Meters east and north of origin, in the same local plane the city-proxy pipeline writes. */
 export function localMeters(point: [number, number], origin: [number, number]): [number, number] {
   const kx = 111_320 * Math.cos(origin[1] * Math.PI / 180);

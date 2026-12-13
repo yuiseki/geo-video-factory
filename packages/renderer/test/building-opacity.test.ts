@@ -1,10 +1,17 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import * as THREE from 'three';
-import { buildingOpacity } from '../src/page/city-timeline.js';
+import { buildingOpacity, groupDrawn } from '../src/page/city-timeline.js';
 import { applyBuildingOpacity, setBuildingDepthPass } from '../src/page/plateau-materials.js';
 
 describe('building opacity', () => {
+  it('draws nothing of a group faded out, not its outlines nor its depth', () => {
+    assert.equal(groupDrawn(0), false);
+    assert.equal(groupDrawn(0.0005), false);
+    assert.equal(groupDrawn(0.01), true);
+    assert.equal(groupDrawn(1), true);
+  });
+
   it('computes fixed, clamped, and keyframed building opacity', () => {
     assert.equal(buildingOpacity(undefined, 0), 1);
     assert.equal(buildingOpacity(0.45, 2), 0.45);

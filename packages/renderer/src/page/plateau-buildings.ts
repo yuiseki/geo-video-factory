@@ -13,7 +13,7 @@ import { applyBuildingAppearance, applyBuildingOpacity, neutralizePbr, resolveId
 import { createPlateauFacadeTextureUniforms, createPlateauRoofUniforms } from './plateau-facade-glsl.js';
 import { populatePlateauStreetScene } from './plateau-street-scene.js';
 import { createCityProxyMaterial, createCityShadowMaterial, createCityUniforms, type CityRoofPhoto, type CityUniforms } from './city-materials.js';
-import { buildingOpacity, cityLight, keyframeValue, localMeters, paintRadius, revealRadius } from './city-timeline.js';
+import { buildingOpacity, cityLight, groupDrawn, keyframeValue, localMeters, paintRadius, revealRadius } from './city-timeline.js';
 import { applyCityLight, createCityLightRig, usePhotoNeutralOutput, type CityLightRig } from './city-light-rig.js';
 
 interface ModelTile {
@@ -299,6 +299,7 @@ export async function addPlateauBuildings(
       const projection = args.defaultProjectionData.mainMatrix as unknown as number[];
       renderer.resetState();
       for (const group of groups) {
+        if (!groupDrawn(group.currentOpacity)) continue;
         camera.projectionMatrix.fromArray(projection).multiply(group.localToMercator);
         beginGroup(renderer, Boolean(group.config.xray));
         // faded-by-foot buildings skip the front-surface pass: a faint building in front must not hide a dense one behind
