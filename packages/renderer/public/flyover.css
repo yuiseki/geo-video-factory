@@ -92,7 +92,7 @@ html, body { margin: 0; background: #000; overflow: hidden; }
 .o.chart .stepcap { fill: #f5f8ff; font-size: 28px; font-weight: 700; }
 .o.chart .lab { fill: #dbe4f3; font-size: 24px; font-weight: 600; text-anchor: end; }
 .o.chart .lab.hi { fill: #ffd23f; }
-.o.chart .val { fill: #dbe4f3; font-size: 22px; font-weight: 600; }
+.o.chart .val { fill: #dbe4f3; font-size: 22px; font-weight: 600; text-anchor: start; }
 .o.chart .axis { stroke: rgba(255,255,255,0.35); stroke-width: 2; }
 .o.chart .xlab, .o.chart .ylab { fill: #c9d6ea; font-size: 24px; font-weight: 600; text-anchor: middle; }
 .o.chart .dot { fill: rgba(214,226,245,0.6); }

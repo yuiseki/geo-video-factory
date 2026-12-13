@@ -1,0 +1,587 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "base": "seamlessphoto",
+ "world": false,
+ "dem": "gsi",
+ "exaggeration": 1,
+ "hillshade": false,
+ "saturation": -0.35,
+ "contrast": 0.05,
+ "creditBar": true,
+ "subtitles": false,
+ "credits": [
+  "店の位置：AllThePlaces (CC0)、歩いて5分の範囲：OpenStreetMap contributors (Valhalla)",
+  "人口：国勢調査 2020 (250m メッシュ)、昼の人：国土交通省 人流オープンデータ、乗降客数：国土数値情報 (駅別乗降客数)",
+  "区と町の境界：e-Stat 国勢調査 境界データ、用途地域：国土交通省 都市計画決定 GIS データ (CC BY 4.0)、声：VOICEVOX:雀松朱司"
+ ],
+ "voices": {
+  "n": {
+   "speaker": 52,
+   "name": "雀松朱司",
+   "speed": 1.0,
+   "color": "#ffffff"
+  }
+ },
+ "tts": {
+  "url": "http://127.0.0.1:50021",
+  "padStart": 0.0,
+  "pause": 0.0,
+  "padEnd": 0.6,
+  "wrap": 24
+ },
+ "shots": [
+  {
+   "duration": 18.21,
+   "keys": [
+    {
+     "t": 0.0,
+     "center": [
+      139.735,
+      35.69
+     ],
+     "zoom": 10.35,
+     "pitch": 0,
+     "bearing": 0
+    },
+    {
+     "t": 0.0236,
+     "center": [
+      139.735,
+      35.69
+     ],
+     "zoom": 10.6,
+     "pitch": 35,
+     "bearing": 0
+    },
+    {
+     "t": 0.1887,
+     "center": [
+      139.725,
+      35.7
+     ],
+     "zoom": 11.1,
+     "pitch": 58,
+     "bearing": -28
+    },
+    {
+     "t": 0.8192,
+     "center": [
+      139.735,
+      35.7
+     ],
+     "zoom": 11.25,
+     "pitch": 60,
+     "bearing": -8
+    },
+    {
+     "t": 1,
+     "center": [
+      139.722,
+      35.722
+     ],
+     "zoom": 11.9,
+     "pitch": 62,
+     "bearing": 18
+    }
+   ],
+   "ease": "smooth",
+   "lines": [
+    {
+     "at": 0.4,
+     "text": "マスを、歩いて五分の店の数だけ、高く立ち上げました。",
+     "speech": "マスを、歩いて五分の店の数だけ、高く立ち上げました。"
+    },
+    {
+     "at": 5.21,
+     "text": "高い山は、大きな駅のまわりに集まっています。池袋、新宿、渋谷、上野、新橋。",
+     "speech": "高い山は、大きな駅のまわりに集まっています。池袋、新宿、渋谷、上野、新橋。"
+    },
+    {
+     "at": 13.72,
+     "text": "一番高い山がどこなのかは、最後にお見せします。",
+     "speech": "一番高い山がどこなのかは、最後にお見せします。"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "choropleth",
+     "src": "work/opening/cells.geojson",
+     "property": "n",
+     "breaks": [
+      0,
+      1,
+      4,
+      8,
+      15,
+      25
+     ],
+     "colors": [
+      "#2b2f3a",
+      "#3b5b92",
+      "#4f8fc0",
+      "#7cc4c9",
+      "#f2d27a",
+      "#ff7a45"
+     ],
+     "extrude": true,
+     "heightProperty": "n",
+     "heightScale": 70,
+     "opacity": 0.92,
+     "outlineWidth": 0,
+     "legend": {
+      "title": "歩いて5分で行けるコンビニ",
+      "unit": "店",
+      "labels": [
+       "0",
+       "1〜3",
+       "4〜7",
+       "8〜14",
+       "15〜24",
+       "25〜"
+      ],
+      "position": "top-left"
+     },
+     "rise": [
+      0.0439,
+      0.2724
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.707812,
+      35.732292
+     ],
+     "text": "池袋",
+     "offset": [
+      -190,
+      -60
+     ],
+     "leader": true,
+     "show": [
+      0.4706,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.704688,
+      35.696875
+     ],
+     "text": "新宿・歌舞伎町",
+     "offset": [
+      -230,
+      -10
+     ],
+     "leader": true,
+     "show": [
+      0.5261,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.698438,
+      35.659375
+     ],
+     "text": "渋谷・道玄坂",
+     "offset": [
+      -220,
+      10
+     ],
+     "leader": true,
+     "show": [
+      0.5772,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.773438,
+      35.709375
+     ],
+     "text": "上野",
+     "offset": [
+      170,
+      -30
+     ],
+     "leader": true,
+     "show": [
+      0.6255,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.757813,
+      35.667708
+     ],
+     "text": "新橋",
+     "offset": [
+      170,
+      30
+     ],
+     "leader": true,
+     "show": [
+      0.6787,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.770312,
+      35.678125
+     ],
+     "text": "日本橋・京橋",
+     "offset": [
+      230,
+      -10
+     ],
+     "leader": true,
+     "show": [
+      0.7122,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.714063,
+      35.730208
+     ],
+     "text": "？",
+     "style": "tag",
+     "color": "#ffd23f",
+     "offset": [
+      70,
+      -170
+     ],
+     "leader": true,
+     "show": [
+      0.7534,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 7.49,
+   "from": {
+    "center": [
+     139.64,
+     35.68
+    ],
+    "zoom": 11.15,
+    "pitch": 55,
+    "bearing": -40
+   },
+   "to": {
+    "center": [
+     139.8,
+     35.73
+    ],
+    "zoom": 11.15,
+    "pitch": 55,
+    "bearing": 20
+   },
+   "ease": "inOut",
+   "vfxIn": {
+    "type": "crossfade",
+    "duration": 0.6
+   },
+   "lines": [
+    {
+     "at": 0.4,
+     "text": "反対に、西の練馬区や世田谷区、東の足立区は、低い平原が広がります。",
+     "speech": "反対に、西の練馬区や世田谷区、東の足立区は、低い平原が広がります。"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "choropleth",
+     "src": "work/opening/cells.geojson",
+     "property": "n",
+     "breaks": [
+      0,
+      1,
+      4,
+      8,
+      15,
+      25
+     ],
+     "colors": [
+      "#2b2f3a",
+      "#3b5b92",
+      "#4f8fc0",
+      "#7cc4c9",
+      "#f2d27a",
+      "#ff7a45"
+     ],
+     "extrude": true,
+     "heightProperty": "n",
+     "heightScale": 70,
+     "opacity": 0.92,
+     "outlineWidth": 0,
+     "legend": {
+      "title": "歩いて5分で行けるコンビニ",
+      "unit": "店",
+      "labels": [
+       "0",
+       "1〜3",
+       "4〜7",
+       "8〜14",
+       "15〜24",
+       "25〜"
+      ],
+      "position": "top-left"
+     }
+    },
+    {
+     "type": "label",
+     "at": [
+      139.619927,
+      35.745859
+     ],
+     "text": "練馬区",
+     "style": "tag",
+     "color": "#ffffff",
+     "offset": [
+      0,
+      -40
+     ],
+     "show": [
+      0.275,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.658194,
+      35.636584
+     ],
+     "text": "世田谷区",
+     "style": "tag",
+     "color": "#ffffff",
+     "offset": [
+      0,
+      -40
+     ],
+     "show": [
+      0.3458,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.794578,
+      35.778035
+     ],
+     "text": "足立区",
+     "style": "tag",
+     "color": "#ffffff",
+     "offset": [
+      0,
+      -40
+     ],
+     "show": [
+      0.5474,
+      1
+     ]
+    },
+    {
+     "type": "label",
+     "at": [
+      139.851004,
+      35.753742
+     ],
+     "text": "葛飾区",
+     "style": "tag",
+     "color": "#ffffff",
+     "offset": [
+      0,
+      -40
+     ],
+     "show": [
+      0.6275,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "duration": 15.2,
+   "from": {
+    "center": [
+     139.735,
+     35.69
+    ],
+    "zoom": 10.5,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "to": {
+    "center": [
+     139.735,
+     35.69
+    ],
+    "zoom": 10.6,
+    "pitch": 0,
+    "bearing": 0
+   },
+   "tint": 0.75,
+   "vfxIn": {
+    "type": "swipe",
+    "duration": 0.5
+   },
+   "lines": [
+    {
+     "at": 0.4,
+     "text": "住む人から見ると、千代田区の人は、歩いて五分の中に、平均で十二店。練馬区の人は、二店半ほどです。",
+     "speech": "住む人から見ると、千代田区の人は、歩いて五分の中に、平均で十二店。練馬区の人は、二店半ほどです。"
+    },
+    {
+     "at": 9.75,
+     "text": "住んでいる区によって、コンビニの近さは、五倍ちがうのです。",
+     "speech": "住んでいる区によって、コンビニの近さは、五倍ちがうのです。"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "bars",
+     "labels": [
+      "千代田区",
+      "中央区",
+      "台東区",
+      "渋谷区",
+      "新宿区",
+      "港区",
+      "豊島区",
+      "墨田区",
+      "品川区",
+      "文京区",
+      "江東区",
+      "中野区",
+      "荒川区",
+      "大田区",
+      "目黒区",
+      "板橋区",
+      "北区",
+      "江戸川区",
+      "杉並区",
+      "葛飾区",
+      "世田谷区",
+      "足立区",
+      "練馬区"
+     ],
+     "values": [
+      [
+       12.2,
+       8.2,
+       7.9,
+       6.5,
+       6.3,
+       6.1,
+       6.1,
+       5.5,
+       5.4,
+       4.5,
+       4.3,
+       4.2,
+       4.2,
+       3.9,
+       3.7,
+       3.5,
+       3.3,
+       3.3,
+       3.2,
+       3.0,
+       2.9,
+       2.7,
+       2.5
+      ]
+     ],
+     "highlight": [
+      0
+     ],
+     "showValues": true,
+     "decimals": 1,
+     "unit": "店",
+     "caption": "住む人から見た、歩いて5分で行けるコンビニの平均",
+     "screen": [
+      1000,
+      40
+     ],
+     "width": 860,
+     "height": 960,
+     "show": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      90,
+      140
+     ],
+     "caption": "千代田区に住む人",
+     "value": 12.2,
+     "decimals": 1,
+     "unit": "店",
+     "countUp": [
+      0.1132,
+      0.1921
+     ],
+     "show": [
+      0.1,
+      1
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      90,
+      400
+     ],
+     "caption": "練馬区に住む人",
+     "value": 2.5,
+     "decimals": 1,
+     "unit": "店",
+     "countUp": [
+      0.4171,
+      0.4829
+     ],
+     "show": [
+      0.4039,
+      1
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      90,
+      660
+     ],
+     "caption": "千代田区と練馬区の、コンビニの近さの差",
+     "prefix": "約",
+     "value": 5,
+     "unit": "倍",
+     "scale": 1.25,
+     "show": [
+      0.8105,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}
