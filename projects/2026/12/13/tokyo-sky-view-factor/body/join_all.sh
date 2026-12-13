@@ -2,6 +2,7 @@
 # The whole video in the order of structure.md: opening, then the body sections, re-encoded into one file
 # (the sections' MP3 tracks differ in rate and channels). Writes body/out/full.mp4.
 # Section 8 is cut after 目白 so that 上野's 3D comes 3rd, between 目白 and 原宿.
+# CRF (default 20) sets the quality; the release uses CRF=17.
 # usage: join_all.sh [opening mp4, default opening/candidates/opening4-5.mp4]
 set -euo pipefail
 B=$(cd "$(dirname "$0")" && pwd)
@@ -22,6 +23,6 @@ done
 for i in "${!PARTS[@]}"; do F+="[v$i][a$i]"; done
 F+="concat=n=${#PARTS[@]}:v=1:a=1[v][a]"
 systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=600% -- \
-  ffmpeg -v error -y "${IN[@]}" -filter_complex "$F" -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 20 \
+  ffmpeg -v error -y "${IN[@]}" -filter_complex "$F" -map "[v]" -map "[a]" -c:v libx264 -preset slow -crf "${CRF:-20}" \
   -pix_fmt yuv420p -c:a libmp3lame -b:a 192k "$B/out/full.mp4"
 ffprobe -v error -show_entries format=duration -of csv=p=0 "$B/out/full.mp4"

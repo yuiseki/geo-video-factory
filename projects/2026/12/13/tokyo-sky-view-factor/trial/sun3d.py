@@ -47,6 +47,8 @@ def dots(d, eyes, lit_now):
 def main(frames, out, title, seconds=12.0, sunlit=None):
     frames = Path(frames)
     credit = CREDIT + ("、地理院タイル (全国最新写真 シームレス) を加工" if (frames / "ortho_ground.png").exists() else "")
+    if sunlit:                     # the walkway eyes stand on OpenStreetMap's walkways
+        credit += "、歩道: © OpenStreetMap contributors"
     color = np.asarray(Image.open(frames / "color.png").convert("RGB")).astype(float)
     lights = sorted(frames.glob("light_*.png"))
     L = [np.asarray(Image.open(p).convert("L")).astype(float) / 255 for p in lights]

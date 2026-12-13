@@ -106,6 +106,7 @@ _VIEWS = {}
 
 
 PLATEAU = "3D 都市モデル: PLATEAU (国土交通省) を加工"
+OSM = "地図: © OpenStreetMap contributors"
 DRAWN = set()                  # sources drawn in the current frame beyond CREDIT; credit() appends them
 
 
@@ -164,12 +165,15 @@ def caption(fig, text):
 
 def credit(fig, extra=None):
     """The credit bar; a scene that shows more sources returns them (a string) and they are appended, as are the
-    sources the frame's drawing parts noted in DRAWN (PLATEAU for a composed panorama)."""
+    sources the frame's drawing parts noted in DRAWN (PLATEAU for a composed panorama, OpenStreetMap for a map)."""
     more = [x for x in sorted(DRAWN) if x not in CREDIT and not (extra and "PLATEAU" in extra and "PLATEAU" in x)]
     if extra:
         more.append(extra)
     DRAWN.clear()
-    fig.text(0.5, 0.012, "、".join([CREDIT, *more]), color="#9aa6c8", fontsize=14, ha="center", va="bottom")
+    t = fig.text(0.5, 0.012, "、".join([CREDIT, *more]), color="#9aa6c8", fontsize=14, ha="center", va="bottom")
+    w = t.get_window_extent(renderer=fig.canvas.get_renderer()).width
+    if w > W - 40:                 # longer than the frame: shrink rather than run off both edges
+        t.set_fontsize(14 * (W - 40) / w)
 
 
 def ease(u):
@@ -359,6 +363,7 @@ class StationMap:
         plt.close(bg)
 
     def axes(self, fig):
+        DRAWN.add(OSM)                 # the streets and buildings drawn are OpenStreetMap's (ODbL)
         fig.figimage(self.bg, 0, 0, zorder=-1)            # under the axes, or it hides the eyes
         ax = fig.add_axes(self.rect); ax.patch.set_alpha(0)
         ax.set_xlim(*self.lim[:2]); ax.set_ylim(*self.lim[2:]); ax.set_aspect("equal"); ax.axis("off")
@@ -702,7 +707,7 @@ def scene_3d_pair(fig, u, line, left=("池袋" + WIDE, "池袋", "池袋駅前",
     fig.add_artist(plt.Rectangle((0, 0), 1, 0.035, color=BG, zorder=3))      # the credit bar's own band
     clock(fig, t, x=0.98, y=0.93, size=60)
     caption(fig, line)
-    return "PLATEAU (国土交通省)、地理院タイル (全国最新写真) を加工"
+    return "PLATEAU (国土交通省)、地理院タイル (全国最新写真) を加工、歩道: © OpenStreetMap contributors"
 
 
 def variant_4_5(lines, scenes):
