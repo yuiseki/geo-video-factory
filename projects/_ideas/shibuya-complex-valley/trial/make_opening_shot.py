@@ -86,6 +86,14 @@ for i, (text, colour, ways, key, names, bearing, r) in enumerate(LINES):
 # the 副都心線 tag would touch the 半蔵門線 tag's corner
 next(o for o in labels if o['text'].startswith('東京メトロ副都心線'))['offset'] = [-70, -18]
 
+
+def at(sec):
+    """A camera key's t for a moment in seconds. The renderer eases the shot's progress (inOut cubic) before it
+    looks up the keys, so a key written as sec / DURATION is reached at the wrong moment; giving the key the eased
+    value of sec / DURATION makes the camera reach it at sec."""
+    x = sec / DURATION
+    return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+
 shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False, 'dem': 'gsi5a',
@@ -103,18 +111,22 @@ shot = {
         'grow': {'level': [[7, 80], [11, 8], [16, 8], [23, 45]], 'width': 4},
     },
     'creditBar': True,
+    # no subtitle band: it hid the bottom of the picture (owner, 2026-12-13); the voice carries the words
+    'subtitles': False,
     # the narrator the owner chose for the Hakone video (2026-11)
     'voices': {'n': {'speaker': 52, 'name': '雀松朱司', 'speed': 0.95, 'color': '#ffffff'}},
     'tts': {'url': 'http://127.0.0.1:50021', 'padStart': 0.3, 'pause': 0.25, 'padEnd': 0.4, 'wrap': 24},
     'shots': [{
         'duration': DURATION,
         'keys': [
-            {'t': 0, 'center': [139.7016, 35.6585], 'zoom': 16.7, 'pitch': 72, 'bearing': -25},
-            {'t': 11 / DURATION, 'center': [139.7018, 35.6586], 'zoom': 16.5, 'pitch': 70, 'bearing': -10},
-            {'t': 16 / DURATION, 'center': [139.7020, 35.6585], 'zoom': 16.0, 'pitch': 64, 'bearing': 5},
-            {'t': 30 / DURATION, 'center': [139.7020, 35.6585], 'zoom': 16.2, 'pitch': 64, 'bearing': 20},
+            {'t': at(0), 'center': [139.7016, 35.6585], 'zoom': 16.7, 'pitch': 72, 'bearing': -25},
+            {'t': at(11), 'center': [139.7018, 35.6586], 'zoom': 16.5, 'pitch': 70, 'bearing': -10},
+            {'t': at(16), 'center': [139.7020, 35.6585], 'zoom': 16.0, 'pitch': 64, 'bearing': 5},
+            # hold the whole view while the last lines and their names arrive, then close in
+            {'t': at(27), 'center': [139.7020, 35.6585], 'zoom': 16.2, 'pitch': 64, 'bearing': 18},
+            {'t': at(31), 'center': [139.7020, 35.6585], 'zoom': 16.2, 'pitch': 64, 'bearing': 20},
             # the question is about changing trains at the station: close in on it
-            {'t': 1, 'center': [139.7017, 35.6583], 'zoom': 17.0, 'pitch': 60, 'bearing': 28},
+            {'t': at(DURATION), 'center': [139.7017, 35.6583], 'zoom': 17.0, 'pitch': 60, 'bearing': 28},
         ],
         'lines': [  # each waits for the motion it talks about (at, seconds into the shot)
             {'at': 0.3, 'text': 'これは、いつもの渋谷駅の周りです。'},
