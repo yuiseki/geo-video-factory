@@ -1,7 +1,7 @@
 import * as maplibregl from 'maplibre-gl';
 import { gsiToTerrarium, terrariumRGB } from '../lib.js';
 import { curvatureDropM, demCurvatureDrops, eyeCentredSource, syntheticHeight, tilePixelCentres, type SyntheticPeak } from '../earth.js';
-import { clearNoDataPixels, imageTileRect, parseImgTileUrl } from './tile-math.js';
+import { clearNoDataPixels, demFallback, fillGsiNoData, imageTileRect, parseImgTileUrl } from './tile-math.js';
 
 type AddProtocol = typeof maplibregl.addProtocol;
 
@@ -53,18 +53,31 @@ function curvatureDrops(url: string, options: MapProtocolOptions): number[] | nu
   return demCurvatureDrops(Number(m[1]), Number(m[2]), Number(m[3]), 256, c.origin, c.k ?? 0.13);
 }
 
+/** RGBA of a GSI elevation PNG, or null when the tile is missing. */
+async function gsiPixels(url: string, abort: AbortController): Promise<Uint8ClampedArray | null> {
+  const res = await fetch(url, { signal: abort.signal });
+  if (!res.ok) return null;
+  const ctx = new OffscreenCanvas(256, 256).getContext('2d', { willReadFrequently: true })!;
+  ctx.drawImage(await createImageBitmap(await res.blob()), 0, 0);
+  return ctx.getImageData(0, 0, 256, 256).data;
+}
+
 function registerGsiDem(add: AddProtocol, options: MapProtocolOptions): void {
   add('gsidem', async (params, abort) => {
     const url = params.url.replace('gsidem://', 'https://');
     const drops = curvatureDrops(url, options);
-    const res = await fetch(url, { signal: abort.signal });
+    let src = await gsiPixels(url, abort);
+    // A 5 m tile has holes where there was no laser survey, or is missing: fill them from the 10 m DEM.
+    const fallback = demFallback(url);
+    if (fallback && (!src || hasGsiNoData(src))) {
+      src ??= new Uint8ClampedArray(256 * 256 * 4).map((_, i) => (i % 4 === 0 ? 128 : 0));
+      const coarse = await gsiPixels(fallback.url, abort);
+      if (coarse) fillGsiNoData(src, coarse, fallback.dz, fallback.ox, fallback.oy);
+    }
     const canvas = new OffscreenCanvas(256, 256);
     const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
     const out = ctx.createImageData(256, 256);
-    if (res.ok) {
-      const bmp = await createImageBitmap(await res.blob());
-      ctx.drawImage(bmp, 0, 0);
-      const src = ctx.getImageData(0, 0, 256, 256).data;
+    if (src) {
       for (let i = 0; i < src.length; i += 4) {
         const h = gsiToTerrarium(src[i]!, src[i + 1]!, src[i + 2]!) - (drops ? drops[i >> 2]! : 0);
         const [r, g, b] = terrariumRGB(h);
@@ -91,6 +104,11 @@ function registerGsiDem(add: AddProtocol, options: MapProtocolOptions): void {
     const blob = await canvas.convertToBlob({ type: 'image/png' });
     return { data: await blob.arrayBuffer() };
   });
+}
+
+function hasGsiNoData(d: Uint8ClampedArray): boolean {
+  for (let i = 0; i < d.length; i += 4) if (d[i] === 128 && d[i + 1] === 0 && d[i + 2] === 0) return true;
+  return false;
 }
 
 // Old photo tiles in JPEG paint "no data" black (sea, gaps between flights). Make near-black transparent

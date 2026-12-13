@@ -36,7 +36,38 @@ def audio_parts(cut: dict) -> list:
     return parts
 
 
+CARRY_KEYS = ('type', 'text', 'src', 'screen', 'at', 'offset', 'color', 'width', 'style')
+
+
+def _carry_key(o: dict) -> str:
+    return json.dumps([o.get(k) for k in CARRY_KEYS], ensure_ascii=False)
+
+
+def mark_carry_over(cuts: list) -> None:
+    """Give enter 'none' to labels and stickers that were on screen at the end of the previous cut.
+
+    Movement draws the eye, so only what the viewer should look at pops in (owner, 2026-12-12). A tag that is
+    simply still there in the next cut, like the progress tag in the corner, must not pop in at every cut.
+    An explicit 'enter' is left alone.
+    """
+    prev = set()
+    for c in cuts:
+        c['overlays'] = [dict(o) for o in c['overlays']]  # cuts may share overlay dicts
+        here = set()
+        for o in c['overlays']:
+            if o.get('type') not in ('label', 'sticker'):
+                continue
+            show = o.get('show') or [0, 1]
+            key = _carry_key(o)
+            if show[1] >= 1:
+                here.add(key)
+            if show[0] <= 0 and key in prev and 'enter' not in o:
+                o['enter'] = 'none'
+        prev = here
+
+
 def build(name: str, cuts: list, base: dict) -> tuple:
+    mark_carry_over(cuts)
     shots = []
     for c in cuts:
         s = {'duration': cut_seconds(c), 'from': c['from'], 'to': c.get('to', c['from']),

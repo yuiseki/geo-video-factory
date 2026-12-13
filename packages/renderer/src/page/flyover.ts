@@ -3,6 +3,7 @@ import { creditBoxStyle, creditText, overlapPairs, type OverlayBox } from '../ov
 import * as maplibregl from 'maplibre-gl';
 import { cameraAt, locate, shotCameraKeys } from '../lib.js';
 import { farZPixels, floorTileZoom } from '../earth.js';
+import { buildingExaggerationAt, exaggerationAt, keyedValue } from '../terrain.js';
 import type { Shot, ShotSpec } from '../types.js';
 import { buildMapStyle } from './map-style.js';
 import { registerMapProtocols } from './map-protocols.js';
@@ -115,7 +116,8 @@ async function init(s: ShotSpec): Promise<'idle' | 'timeout'> {
     }
   }
   if (spec.plateauBuildings) {
-    buildings = await addPlateauBuildings(map as unknown as maplibregl.Map, spec.plateauBuildings);
+    // buildings stand on the raised ground, frame by frame
+    buildings = await addPlateauBuildings(map as unknown as maplibregl.Map, spec.plateauBuildings, (sec) => buildingExaggerationAt(spec, sec));
   }
   // the decoration layer has no map to transition
   if (spec.layer !== 'overlay' && spec.shots.some((shot) => shot.vfxIn)) {
@@ -182,6 +184,8 @@ async function frame(sec: number): Promise<'idle' | 'timeout'> {
     await shotVfx.hold(vfxIn.index, shot.vfxIn!, vfxIn.duration);
   }
   jumpToShot(index, t);
+  if (Array.isArray(spec.exaggeration) && spec.exaggeration.some(([, v]) => v > 0)) map.setTerrain({ source: 'dem', exaggeration: exaggerationAt(spec, sec) });
+  if (Array.isArray(spec.colorRelief?.opacity)) map.setPaintProperty('relief-tint', 'color-relief-opacity', keyedValue(spec.colorRelief.opacity, sec, 1));
   buildings?.update(sec);
   drawOverlays(index, shot, t, 'map');
   const result = await settle();

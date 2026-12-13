@@ -58,5 +58,6 @@ PLATEAU から取ったままのタイルと地理院タイルは、共有キャ
 - カメラ被覆と受入検証、写真から読み戻した見た目の比べ方: [validation.md](references/validation.md)
 - 建物と街を写真から読み戻すための撮り方 (足もとの路面、人の後ろ、高い視点の正解): [photo-capture.md](references/photo-capture.md)
 - 読んで見送った類似プロジェクトと、取り入れる考え方: [related-work.md](references/related-work.md)
+- 橋梁・道路・鉄道の高架と東京都の点群 (PLATEAU の「不明」の橋梁、ジオイド、点群の分類の癖): [bridges-and-pointcloud.md](references/bridges-and-pointcloud.md)
 
 必要な資料だけを読む。実装前に architecture、灰色・白い建物を直す場合は materials、暗すぎる・明るすぎる面を直す場合は tone、補完を作る場合は fallback-data、書き出し前は validation を参照する。

@@ -1,3 +1,4 @@
+import { addBuildingOutlines, applyFootOpacity, createMotionUniforms, markFeet, patchBuildingMotion, type MotionUniforms } from './terrain-lift.js';
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { isBakedGltf, prepareBakedScene } from './baked-tiles.js';
@@ -151,12 +152,14 @@ interface BuildingGroup {
   config: PlateauBuildingsConfig;
   currentOpacity: number;
   focus: FocusGroup[];
+  motion: MotionUniforms;
   totalTiles: number;
   loadedTiles: () => number;
 }
 
 /** One manifest: its own origin, lights and wave uniforms, so several cities can share a render. */
 async function loadGroup(config: PlateauBuildingsConfig): Promise<BuildingGroup> {
+  const motion = createMotionUniforms();
   const { manifest, url } = await readManifest(config.manifest);
   if (!manifest.center) throw new Error('PLATEAU manifest must define a WGS84 center');
   const center = manifest.center;
@@ -253,6 +256,10 @@ async function loadGroup(config: PlateauBuildingsConfig): Promise<BuildingGroup>
         tuneMaterials(gltf.scene);
       }
       if (config.focus && tile.ids?.length) focus.push(...focusBuildings(gltf.scene, tile.ids, config.focus));
+      markFeet(gltf.scene);
+      if (config.outline) addBuildingOutlines(gltf.scene, config.outline);
+      if (config.opacityByFoot) applyFootOpacity(gltf.scene, config.opacityByFoot);
+      patchBuildingMotion(gltf.scene, motion, Boolean(config.opacityByFoot));
       scene.add(gltf.scene);
       loadedTiles++;
     }
@@ -262,12 +269,13 @@ async function loadGroup(config: PlateauBuildingsConfig): Promise<BuildingGroup>
   } finally {
     draco.dispose();
   }
-  return { scene, localToMercator, lights, city, config, currentOpacity: 1, focus, totalTiles: manifest.tiles.length, loadedTiles: () => loadedTiles };
+  return { scene, localToMercator, lights, city, config, currentOpacity: 1, focus, motion, totalTiles: manifest.tiles.length, loadedTiles: () => loadedTiles };
 }
 
 export async function addPlateauBuildings(
   map: MapLibre,
   configs: PlateauBuildingsConfig | PlateauBuildingsConfig[],
+  exaggeration: (sec: number) => number = () => 1,
 ): Promise<PlateauBuildingsLayer> {
   const list = Array.isArray(configs) ? configs : [configs];
   const groups = await Promise.all(list.map((config) => loadGroup(config)));
@@ -289,7 +297,8 @@ export async function addPlateauBuildings(
       renderer.resetState();
       for (const group of groups) {
         camera.projectionMatrix.fromArray(projection).multiply(group.localToMercator);
-        if (group.currentOpacity < 0.999) {
+        // faded-by-foot buildings skip the front-surface pass: a faint building in front must not hide a dense one behind
+        if (group.currentOpacity < 0.999 && !group.config.opacityByFoot) {
           setBuildingDepthPass(group.scene, true);
           renderer.render(group.scene, camera);
           setBuildingDepthPass(group.scene, false);
@@ -314,6 +323,9 @@ export async function addPlateauBuildings(
     for (const group of groups) {
       group.city.uCityGrowRadius.value = revealRadius(group.config.reveal, sec);
       group.city.uCityPaintRadius.value = paintRadius(group.config.reveal, sec);
+      group.motion.uTerrainLift.value = exaggeration(sec) - 1;
+      group.motion.uGrowLevel.value = group.config.grow ? keyframeValue(group.config.grow.level, sec) : 1e9;
+      group.motion.uGrowWidth.value = group.config.grow?.width ?? 4;
       if (group.config.opacity !== undefined) {
         group.currentOpacity = buildingOpacity(group.config.opacity, sec);
         applyBuildingOpacity(group.scene, group.currentOpacity);

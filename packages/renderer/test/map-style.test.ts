@@ -66,6 +66,12 @@ test('buildMapStyle caps the low-zoom base source at zoom 12 and exaggeration fo
   assert.equal(style({ plateauBuildings: { manifest: 'm.json' }, exaggeration: 2 }).terrain.exaggeration, 2);
 });
 
+test('buildMapStyle starts keyed exaggeration at its first value and keeps terrain while any key is above 0', () => {
+  assert.deepEqual(style({ exaggeration: [[0, 1], [5, 4]] }).terrain, { source: 'dem', exaggeration: 1 });
+  assert.deepEqual(style({ exaggeration: [[0, 0], [5, 4]] }).terrain, { source: 'dem', exaggeration: 0 });
+  assert.equal('terrain' in style({ exaggeration: [[0, 0], [5, 0]] }), false);
+});
+
 test('buildMapStyle rejects unknown base layers and data-less choropleth/heatmap', () => {
   assert.throws(() => style(shotWith({ type: 'base', layer: 'nope' })), /unknown base layer: nope/);
   assert.throws(() => style(shotWith({ type: 'choropleth', property: 'p', breaks: [1, 2], colors: ['#fff', '#000'] })), /requires src or data/);
@@ -165,4 +171,15 @@ test('perf budget: building a 500-shot style takes well under a second', () => {
   buildMapStyle({ shots } as never);
   const ms = performance.now() - t0;
   assert.ok(ms < 1000, `buildMapStyle(500 shots) took ${ms.toFixed(0)} ms`);
+});
+
+test('buildMapStyle puts a color-relief tint from the DEM between the photo and the hillshade', () => {
+  const s = style({ colorRelief: { stops: [[10, '#1d4f91'], [40, '#d9a441']], opacity: [[6, 0], [8, 1]] } });
+  assert.deepEqual(ids(s), ['bg', 'world', 'baselo', 'base', 'relief-tint', 'shade']);
+  const tint = s.layers.find((l) => l.id === 'relief-tint')!;
+  assert.equal(tint.type, 'color-relief');
+  assert.equal(tint.source, 'demshade');
+  assert.deepEqual(tint.paint['color-relief-color'], ['interpolate', ['linear'], ['elevation'], 10, '#1d4f91', 40, '#d9a441']);
+  assert.equal(tint.paint['color-relief-opacity'], 0);
+  assert.equal(style({ colorRelief: { stops: [[0, '#000'], [1, '#fff']] } }).layers.find((l) => l.id === 'relief-tint')!.paint['color-relief-opacity'], 1);
 });

@@ -1,0 +1,30 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "base": "seamlessphoto",
+  "world": false,
+  "dem": "gsi5a",
+  "exaggeration": [[7, 1], [11, 4]],
+  "hillshade": 0.35,
+  "creditBar": true,
+  "credits": [
+    "建物：国土交通省 PLATEAU、国土地理院の建物外形から補完 (高さとテクスチャは推定を含む)",
+    "標高の強調：4 倍"
+  ],
+  "plateauBuildings": {
+    "manifest": "out/plateau/manifest.json",
+    "heightOffset": -39,
+    "workers": 3,
+    "opacity": [[3, 1], [7, 0]]
+  },
+  "shots": [
+    {
+      "duration": 16,
+      "ease": "linear",
+      "from": { "center": [139.7016, 35.6585], "zoom": 15.9, "pitch": 66, "bearing": -25 },
+      "to":   { "center": [139.7016, 35.6585], "zoom": 15.7, "pitch": 70, "bearing": 15 },
+      "overlays": []
+    }
+  ]
+}

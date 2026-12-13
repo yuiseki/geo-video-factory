@@ -82,6 +82,8 @@ export interface ReactionSegment {
 export interface LineSpec {
   voice?: string;
   text: string;
+  /** Earliest start, in seconds into the shot: the line waits for the motion it talks about. */
+  at?: number;
   speech?: string;
   face?: string;
   react?: string;
@@ -138,6 +140,8 @@ export interface LabelOverlay {
   style?: string;
   color?: string;
   dot?: boolean;
+  /** 'none': no entrance animation (an overlay carried over from the previous cut). Default 'pop'. */
+  enter?: 'pop' | 'none';
   show?: TimeWindow;
   fade?: number;
 }
@@ -251,6 +255,8 @@ export interface StickerOverlay {
   credit?: string;
   screen?: [number, number];
   width?: number;
+  /** 'none': no entrance animation (an overlay carried over from the previous cut). Default 'pop'. */
+  enter?: 'pop' | 'none';
   show?: TimeWindow;
   fade?: number;
 }
@@ -489,6 +495,23 @@ export interface PlateauBuildingsConfig {
   opacity?: number | [number, number][];
   /** Single buildings by id made see-through, tinted or hidden over time (page/building-focus.ts). */
   focus?: { ids: string[]; opacity?: number | [number, number][]; color?: string; glow?: [number, number][]; rise?: [number, number][] }[];
+  /** Faint edge lines on the buildings: colour (default white), opacity (default 0.35), crease angle in degrees (default 30). */
+  outline?: { color?: string; opacity?: number; angle?: number };
+  /** [foot metres above sea level, 0..1] keys: buildings standing lower stay denser (multiplies opacity). */
+  opacityByFoot?: [number, number][];
+  /**
+   * Buildings grow and wither by a level: [seconds, metres above sea level] keys; a building stands when its foot is
+   * below the level, over width metres (default 4). Raise the level from the valley floor to fill the valley.
+   */
+  grow?: { level: [number, number][]; width?: number };
+}
+
+/** Elevation tint drawn on the ground from the DEM (MapLibre color-relief), under the hillshade. */
+export interface ColorRelief {
+  /** [metres, CSS colour] stops in rising elevation; colours are interpolated between them. */
+  stops: [number, string][];
+  /** Opacity (0..1) or [seconds, 0..1] keyframes. Defaults to 1. */
+  opacity?: number | [number, number][];
 }
 
 export interface ShotSpec {
@@ -519,8 +542,10 @@ export interface ShotSpec {
   projection?: 'mercator' | 'globe' | 'vertical-perspective' | { type: string };
   base?: string;
   dem?: 'gsi' | 'mapterhorn' | string;
-  exaggeration?: number;
+  /** Terrain exaggeration, or [seconds, value] keys to raise and lower the terrain during the video. */
+  exaggeration?: number | [number, number][];
   hillshade?: number | false;
+  colorRelief?: ColorRelief;
   world?: string | false;
   worldFade?: [number, number];
   background?: string;

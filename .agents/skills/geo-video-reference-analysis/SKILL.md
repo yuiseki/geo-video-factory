@@ -16,7 +16,7 @@ description: 利用者が「良い」と感じた動画 (YouTube など) を受�
 5. 数字を読む: 再生数を登録者数や公開からの日数で割り、同じチャンネルの別の動画と並べる。[references/metrics.md](references/metrics.md)
 6. 報告する: 分析と、自分たちの動画への持ち帰りの候補を、テンプレートでできるか (○ △ ×) を添えて出す。どれを取り入れるかは利用者が決める。[references/report.md](references/report.md)
 
-複数本を分析したら、本数をまたいで共通すること、同じチャンネルの中で差が出たことを別にまとめる。これまでの分析で繰り返し見えた傾向は [references/findings.md](references/findings.md)。新しい分析でこの傾向が崩れたら、そこを書き直す。
+複数本を分析したら、本数をまたいで共通すること、同じチャンネルの中で差が出たことを別にまとめる。複数本にまたがる問いに答えたときも、保管庫の `findings/cross-<話題>.md` に書き残す ([references/report.md](references/report.md))。これまでの分析で繰り返し見えた傾向は [references/findings.md](references/findings.md)。新しい分析でこの傾向が崩れたら、そこを書き直す。
 
 ## 守ること
 

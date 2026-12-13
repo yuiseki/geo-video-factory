@@ -47,6 +47,13 @@ export const DEMS: Record<string, DemConfig> = {
     tileSize: 256,
     credit: '標高：合成 (検証用)',
   },
+  // 地理院 標高タイル(5 m メッシュ、航空レーザー測量)。z15 まで。測量の無い場所は 0 m になる
+  gsi5a: {
+    tiles: ['gsidem://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png'],
+    maxzoom: 15,
+    tileSize: 256,
+    credit: '標高：国土地理院(地理院タイル「標高タイル(5mメッシュ)」)を加工',
+  },
   // Mapterhorn (Copernicus GLO-30 等)。全球対応、tileSize 512、Terrarium 形式
   mapterhorn: {
     tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'],
@@ -239,49 +246,7 @@ export function fadeAlpha(win: TimeWindow | undefined, t: number, fade = 0.08): 
 }
 
 
-// One subtitle = one spoken line. Keep it to two rows: split a long line at the punctuation
-// closest to the middle (or at the middle when there is none). Existing line breaks are kept.
-export function wrapSubtitle(text: string, max = 26): string {
-  if (text.includes('\n') || [...text].length <= max) return text;
-  const chars = [...text];
-  const mid = chars.length / 2;
-  let best = -1;
-  chars.forEach((c, i) => {
-    if ('、。，,！？!?」）)'.includes(c) && i < chars.length - 1) {
-      if (best < 0 || Math.abs(i + 1 - mid) < Math.abs(best - mid)) best = i + 1;
-    }
-  });
-  if (best < 0 || Math.abs(best - mid) > chars.length * 0.3) best = Math.floor(mid);
-  return chars.slice(0, best).join('') + '\n' + chars.slice(best).join('');
-}
-
-const round6 = (x: number): number => Math.round(x * 1e6) / 1e6;
-
-// Lay spoken lines (their audio seconds) out in a shot: padStart, line, pause, line, ..., padEnd.
-// The shot is stretched when the lines need more time than `duration`. Subtitle windows are in
-// shot progress (0..1); each subtitle stays until the next line starts, the last one to the end.
-export function layoutLines(
-  secs: number[],
-  { duration = 0, padStart = 0.3, pause = 0.25, padEnd = 0.4 }: { duration?: number; padStart?: number; pause?: number; padEnd?: number } = {},
-): { duration: number; starts: number[]; windows: TimeWindow[] } {
-  if (!secs.length) return { duration, starts: [], windows: [] };
-  const starts: number[] = [];
-  let t = padStart;
-  secs.forEach((s, i) => {
-    starts.push(round6(t));
-    t += s + (i < secs.length - 1 ? pause : 0);
-  });
-  const need = round6(t + padEnd);
-  const d = Math.max(duration, need);
-  const windows: TimeWindow[] = starts.map((s, i) => [s / d, i < starts.length - 1 ? starts[i + 1]! / d : 1]);
-  return { duration: d, starts, windows };
-}
-
-// Rough speech time for drafts without a voice engine (characters per second, punctuation ignored).
-export function estimateSeconds(text: string, cps = 6.5): number {
-  const n = [...text.replace(/[\s、。，,．.！？!?「」『』（）()…・]/g, '')].length;
-  return Math.round((n / cps) * 100) / 100;
-}
+export { wrapSubtitle, layoutLines, estimateSeconds } from './narration-layout.js';
 
 // ---- motion graphics helpers (everything is a function of time, so frames are reproducible) ----
 
@@ -291,6 +256,13 @@ export function phase(win: TimeWindow | undefined, t: number, duration: number):
   const [t0, t1] = win ?? [0, 1];
   const r9 = (x: number) => Math.round(x * 1e9) / 1e9;
   return { since: r9((t - t0) * duration), until: t1 >= 1 ? Infinity : r9((t1 - t) * duration), on: t >= t0 && t <= t1 };
+}
+
+// How far an overlay's entrance has got. Movement draws the eye, so only what the viewer should look at pops in
+// (owner, 2026-12-12: 注目させたいものだけポップインさせるべき). An overlay carried over from the previous cut,
+// such as the progress tag in the corner, is given enter 'none' and is simply there.
+export function entered(enter: 'pop' | 'none' | undefined, progress: number): number {
+  return enter === 'none' ? 1 : progress;
 }
 
 export function easeOutBack(x: number): number {

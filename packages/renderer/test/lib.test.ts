@@ -18,9 +18,11 @@ import {
   estimateSeconds,
   phase,
   easeOutBack,
+  entered,
   typeCount,
   chartGeometry,
 } from '../src/lib.js';
+import { buildingExaggerationAt, colorReliefRamp, exaggerationAt, keyedValue } from '../src/terrain.js';
 import { parseWav, writeWav } from '../src/voice.js';
 import { countValue, counterNumber, odometerColumns } from '../src/counter.js';
 import type { CameraKey } from '../src/types.js';
@@ -48,6 +50,24 @@ test('demSourceSpec builds raster-dem config for gsi and mapterhorn', () => {
   assert.match(mh.credit, /Mapterhorn/);
 
   assert.throws(() => demSourceSpec('unknown-dem'));
+});
+
+test('demSourceSpec gsi5a reads the 5 m laser DEM (dem5a_png) up to zoom 15', () => {
+  const dem = demSourceSpec('gsi5a');
+  assert.equal(dem.source.tiles[0], 'gsidem://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png');
+  assert.equal(dem.source.maxzoom, 15);
+  assert.equal(dem.source.encoding, 'terrarium');
+  assert.match(dem.credit, /国土地理院/);
+});
+
+test('exaggerationAt: a number, [seconds, value] keys, and the default that follows plateau buildings', () => {
+  assert.equal(exaggerationAt({}, 3), 1.3);
+  assert.equal(exaggerationAt({ plateauBuildings: { manifest: 'm.json' } }, 3), 1);
+  assert.equal(exaggerationAt({ exaggeration: 2 }, 3), 2);
+  const keyed = { exaggeration: [[2, 1], [6, 5]] as [number, number][] };
+  assert.equal(exaggerationAt(keyed, 0), 1);
+  assert.equal(exaggerationAt(keyed, 4), 3);
+  assert.equal(exaggerationAt(keyed, 9), 5);
 });
 
 test('ease keeps ends and is monotonic', () => {
@@ -157,6 +177,21 @@ test('layoutLines puts lines one after another and stretches the shot to fit', (
   assert.equal(r.windows[1]![1], 1);
   assert.equal(layoutLines([1.0], { duration: 6, padStart: 0.5, pause: 0.25, padEnd: 0.5 }).duration, 6);
   assert.equal(layoutLines([], { duration: 3 }).duration, 3);
+});
+
+test('layoutLines starts a line no earlier than its own at, and clears the subtitle over the gap', () => {
+  // second line waits for 5 s; the first subtitle leaves padEnd after its line, not when the next line starts
+  const r = layoutLines([1.0, 2.0], { duration: 10, padStart: 0.5, pause: 0.25, padEnd: 0.5 }, [undefined, 5]);
+  assert.deepEqual(r.starts, [0.5, 5]);
+  assert.equal(r.duration, 10);
+  assert.ok(Math.abs(r.windows[0]![1] - 2.0 / 10) < 1e-9);
+  assert.ok(Math.abs(r.windows[1]![0] - 5 / 10) < 1e-9);
+  // an at earlier than where the line would start anyway changes nothing
+  assert.deepEqual(layoutLines([1.0, 2.0], { padStart: 0.5, pause: 0.25, padEnd: 0.5 }, [0, 1]).starts, [0.5, 1.75]);
+  // lines after an at follow it, and the shot still stretches to fit
+  const s = layoutLines([1.0, 1.0], { duration: 3, padStart: 0.5, pause: 0.25, padEnd: 0.5 }, [2.5]);
+  assert.deepEqual(s.starts, [2.5, 3.75]);
+  assert.equal(s.duration, 5.25);
 });
 
 test('estimateSeconds approximates speech time from characters', () => {
@@ -307,4 +342,33 @@ test('eyeCentredSource: a straight mercator line from the eye leads to the great
   // Fuji: the rhumb bearing is 246.42°, the great-circle one 246.73°
   assert.ok(Math.abs(gcBearingDeg(eye[0], eye[1], fuji[0], fuji[1]) - 246.726) < 0.01);
   assert.ok(Math.abs(rhumbBearingDeg(eye[0], eye[1], fuji[0], fuji[1]) - 246.423) < 0.01);
+});
+
+test('keyedValue holds the ends and falls back without a value', () => {
+  assert.equal(keyedValue(undefined, 1, 7), 7);
+  assert.equal(keyedValue([], 1, 7), 7);
+  assert.equal(keyedValue([[1, 0], [1, 1]], 1, 7), 0);
+  assert.equal(keyedValue([[0, 0], [2, 1], [4, 0]], 3, 7), 0.5);
+});
+
+test('colorReliefRamp interpolates elevation and rejects stops that do not rise', () => {
+  assert.deepEqual(colorReliefRamp([[10, '#000'], [40, '#fff']]), ['interpolate', ['linear'], ['elevation'], 10, '#000', 40, '#fff']);
+  assert.throws(() => colorReliefRamp([[10, '#000']]), /at least 2/);
+  assert.throws(() => colorReliefRamp([[10, '#000'], [10, '#fff']]), /rise/);
+});
+
+test('entered: a carried-over overlay (enter none) is already in place, a popping one follows its progress', () => {
+  assert.equal(entered('none', 0), 1);
+  assert.equal(entered('none', 0.3), 1);
+  assert.equal(entered(undefined, 0), 0);
+  assert.equal(entered(undefined, 0.3), 0.3);
+  assert.equal(entered('pop', 0.3), 0.3);
+});
+
+test('buildingExaggerationAt: buildings follow the terrain only when there is terrain', () => {
+  assert.equal(buildingExaggerationAt({ exaggeration: 2, plateauBuildings: {} }, 0), 2);
+  assert.equal(buildingExaggerationAt({ exaggeration: [[0, 1], [10, 3]], plateauBuildings: {} }, 5), 2);
+  assert.equal(buildingExaggerationAt({ exaggeration: [[0, 0], [10, 2]], plateauBuildings: {} }, 0), 0);   // flat, still terrain
+  assert.equal(buildingExaggerationAt({ exaggeration: 0, plateauBuildings: {} }, 0), 1);                 // no terrain: true heights
+  assert.equal(buildingExaggerationAt({ plateauBuildings: {} }, 0), 1);
 });

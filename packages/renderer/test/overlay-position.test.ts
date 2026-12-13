@@ -36,7 +36,7 @@ test('panelExpandProgress and lerpRect smoothly expand and collapse a map card',
 });
 
 test('credits stay a right-aligned block by default and become one thin line along the bottom edge with creditBar', async () => {
-  const { creditText, creditBoxStyle } = await import('../src/overlay-position.js');
+  const { creditText, creditBoxStyle, creditBarHeight, subtitleBottom } = await import('../src/overlay-position.js');
   assert.equal(creditText(['a', 'b'], false), 'a\nb');
   assert.equal(creditText(['a', 'b'], true), 'a / b');
   assert.equal(creditText(['a', 'a', 'b'], true), 'a / b');
@@ -54,5 +54,9 @@ test('credits stay a right-aligned block by default and become one thin line alo
   assert.equal(bar.right, '0px');
   assert.equal(bar.whiteSpace, 'nowrap');
   assert.equal(bar.maxWidth, 'none');
-  assert.equal(creditBoxStyle(true, true, false).bottom, '180px');
+  // the credit line is always the frame's bottom edge (owner, 2026-12-13); a subtitle sits on top of it
+  assert.equal(creditBoxStyle(true, true, false).bottom, '0px');
+  assert.equal(creditBarHeight, 22);
+  assert.equal(subtitleBottom(true), '22px');
+  assert.equal(subtitleBottom(false), '0px');
 });
