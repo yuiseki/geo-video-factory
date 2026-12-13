@@ -375,6 +375,63 @@ def scene_map_best(fig, m, u, line):
     caption(fig, line)
 
 
+SIDE_MAP = (0.01, 0.19, 0.42, 0.80)        # the map on the left when a panorama stands beside it
+SIDE_PANO = [0.45, 0.42, 0.53, 0.36]
+
+
+def view_fan(ax, p, r=45):
+    """The pick, and a south-facing half disc from it: what the panorama beside the map looks at."""
+    from matplotlib.patches import Wedge
+    ax.add_patch(Wedge((p["east"], p["north"]), r, 180, 360, color="white", alpha=0.28, lw=0, zorder=4))
+    ax.scatter([p["east"]], [p["north"]], s=1400, marker="v", color="#ff3b3b", edgecolor="white", lw=3, zorder=5)
+
+
+def scene_map_pano(fig, m, name, label, colour, u, line, at=None, best=False):
+    """The station's map on the left and its best spot's panorama on the right, on one clock. The clock runs 8 to 16
+    (reaching the hide time at fraction `at`, when given). With best, the map shows each walkway's hours and the
+    panorama's pick is announced with its hours; otherwise the walkways are lit yellow or shaded navy now."""
+    sky, az, el, hours = skyline(name)
+    on_sun = np.array([lit(sky, a, e) for a, e in zip(az, el)])
+    ts = 8 + np.arange(len(az)) * 10 / 60
+    if at is not None:
+        last = ts[np.nonzero(on_sun)[0][-1]] + 10 / 60
+        t = float(np.interp(u, [0, at, 1], [8, last, 16 - 1e-6]))
+    else:
+        t = float(np.interp(u, [0, 0.85], [8, 16 - 1e-6]))
+    ax = m.axes(fig)
+    if best:
+        ax.scatter(m.xy[:, 0], m.xy[:, 1], c=[hcol(h) for h in m.hours], s=30, lw=0, zorder=2)
+    else:
+        k = min(int((t - 8) * 6), m.lit.shape[1] - 1)
+        on = m.lit[:, k]
+        ax.scatter(m.xy[~on, 0], m.xy[~on, 1], s=22, color="#2b3d8f", lw=0, zorder=2)
+        ax.scatter(m.xy[on, 0], m.xy[on, 1], s=34, color=SUN, lw=0, zorder=3)
+    view_fan(ax, m.pick)
+    pax = fig.add_axes(SIDE_PANO)
+    panorama(pax, sky, az, el, t, name=name)
+    outline(fig.text(0.45, 0.88, label, color=colour, fontsize=52, weight="black", va="center"), 52)
+    clock(fig, t, x=0.98, y=0.88, size=60)
+    fig.text(0.45, 0.405, "東", color="white", fontsize=22, weight="bold", va="top")
+    fig.text(0.715, 0.405, "南", color="white", fontsize=22, weight="bold", va="top", ha="center")
+    fig.text(0.98, 0.405, "西", color="white", fontsize=22, weight="bold", va="top", ha="right")
+    p = m.pick
+    if best:
+        so_far = on_sun[ts <= t].sum() / 6
+        outline(fig.text(0.45, 0.27, f"日が当たる {so_far:.1f} 時間", color=SUN, fontsize=52, weight="black",
+                         va="center"), 52)
+        outline(fig.text(0.45, 0.20, f"{p['gate']}から歩いて {p['gate_on_foot_m']} m", color="white", fontsize=32,
+                         weight="bold", va="center"), 32)
+    else:
+        share = m.lit[:, min(int((t - 8) * 6), m.lit.shape[1] - 1)].mean()
+        outline(fig.text(0.45, 0.27, f"日なたの歩道 {share * 100:.0f}%", color=SUN, fontsize=44, weight="black",
+                         va="center"), 44)
+        if at is not None and t >= last - 1e-6 and not lit(sky, *sun_at(az, el, t)):
+            h, mm = int(last), int(round((last % 1) * 60))
+            outline(fig.text(0.98, 0.27, f"{h}:{mm:02d} ビルに隠れる", color="#8fa3ff", fontsize=40, weight="black",
+                             ha="right", va="center"), 40)
+    caption(fig, line)
+
+
 RING_LINE = "では、山手線の30駅で、駅前の日だまりが一番長いのは、どの駅でしょうか。"
 HEAD = ("山手線 30 駅", "冬の日だまり")
 
@@ -507,10 +564,27 @@ def variant_4_1(lines, scenes):
     return lines, scenes
 
 
+def variant_4_2(lines, scenes):
+    """4 with a panorama beside the map: Ueno's best spot after its pin drops, Shibuya's map and panorama on one clock."""
+    lines, scenes = list(lines), list(scenes)
+    maps = {}
+
+    def side(key, label):
+        if key not in maps:
+            maps[key] = StationMap(key, label, rect=SIDE_MAP)
+        return maps[key]
+    lines[2] = "渋谷駅前では、一番日の当たる場所に立っても、お昼の12時すぎには、太陽がビルに隠れてしまいます。"
+    scenes[1] = lambda f, u, l: scene_map_pano(f, side("ueno", "上野"), "ueno", "上野駅前の 1 位", SUN, u, l, best=True)
+    scenes[2] = lambda f, u, l: scene_map_pano(f, side("渋谷", "渋谷"), "渋谷", "渋谷駅前の 1 位", "#8fb4ff", u, l,
+                                               at=0.62)
+    return lines, scenes
+
+
 def main(argv):
     rows = stations()
     cands = {str(k): v for k, v in candidates(rows).items()}
     cands["4-1"] = variant_4_1(*cands["4"])
+    cands["4-2"] = variant_4_2(*cands["4"])
     rc = 0
     for n in argv or sorted(cands):
         rc |= render(n, *cands[n])
