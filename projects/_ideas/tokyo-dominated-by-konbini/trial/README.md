@@ -65,3 +65,4 @@ uv run --with 'duckdb>=1.5.5' python -I <スクリプト> <OSM の parquet の�
 - walk5_count.py: 到達圏ごとに、AllThePlaces の 5 チェーンの店を数え、チェーン別の数、HHI、先頭のチェーンを出す。`results/walk5_cells.csv` と `walk5_cells.geojson` (到達圏の形) に書く。
 - walk5_summary.py: 一番多い町、住む人あたり、1 社だけの町、競争の激しい町、コンビニ砂漠、区ごとの先頭のチェーンを `results/walk5_summary.md` に書く。砂漠は直線で一番近い店までの距離で決める。到達圏が 0.15 km² より小さいメッシュが 164 個あり (団地やタワーマンションの敷地の道が歩ける道のデータに無いとみられる。芝浦四丁目は 95 m 先に店があるのに到達圏に入らない)、徒歩 5 分圏の店が 0 というだけでは砂漠と言えないため。
 - walk5_zoning.py: メッシュの中心の用途地域 (mlit-toshi-keikaku-jp の fy2025 youto、CC BY 4.0) ごとに、徒歩 5 分圏の店の数の中央値と、一番近い店まで直線 400 m 以上に住む人の割合を出す。`results/walk5_zoning.csv` に書く。walk5_summary.py の後に流す。
+- walk5_wards.py: 23 区ごとに、店の数、面積あたり、住む人 1 万人あたり、平日の昼の人口 1 万人あたり、住む人から見た徒歩 5 分圏の店の数、400 m 以上に住む人の割合、チェーンの割合を `results/walk5_wards.csv` に書く。walk5_summary.py と daypop.py の後に流す。
