@@ -56,3 +56,6 @@ projects/trials/**/*
 
 # Python virtual environments
 .venv/
+
+# external skills and their clones, kept locally only (third-party, nested git repos)
+/skill-registry/
