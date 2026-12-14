@@ -20,6 +20,10 @@
 
 この 2 段階を通った企画だけが、`projects/YYYY/MM/DD/<slug>/` へ移って Production に進む。棄却、保留、差し戻しは正常な成果で、Reject の企画もディレクトリと `status.md` を消さずに残す。
 
+## 企画の在庫
+
+Exploration を通った企画は、`<slug>/status.md` を「段階: Packaging、判断: Go」にして、ここに残す。これが在庫で、Packaging から先を担うエージェントが選んで引き継ぐ。Ideation から Exploration を担うエージェントは、在庫を作るところで手を止め、題やサムネイルを作らない。
+
 ## backlog.md
 
 Ideation で出した企画は、`backlog.md` に 1 企画 1 行で足す。Selection の判断も同じ行に書き足す。
