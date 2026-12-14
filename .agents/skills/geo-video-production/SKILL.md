@@ -5,6 +5,8 @@ description: 地理・歴史解説動画を企画し、章別制作、素材管�
 
 # 地理動画の制作統括
 
+このスキルは、`AGENTS.md` の制作ファネルのうち Production、Review、Release を受け持つ。企画の発案と選別、予備分析、題とサムネイル、冒頭 30 秒の試作 (Ideation から Prototyping) は先に済んでいる前提で、通っていない企画の本編を作らない。下の Gate 1〜5 は Production の中の関門で、Gate 5 の最終 QA に Review の独立した検品が続く。
+
 動画全体の目的、視聴者、主張、章構成、必要素材、出典、完成条件を先に整理する。実装と素材の責務は次のスキルへ渡す。
 
 - 地図描画、ショットJSON、書き出し環境：`geo-video-renderer`
