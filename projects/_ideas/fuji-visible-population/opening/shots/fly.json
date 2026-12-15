@@ -1,0 +1,1 @@
+{"width": 1920, "height": 1080, "fps": 30, "base": "seamlessphoto", "dem": "gsi", "hillshade": 0.3, "creditBar": false, "exaggeration": 1.3, "shots": [{"duration": 6.349, "from": {"center": [139.15, 35.4], "zoom": 10.2, "pitch": 80, "bearing": -108}, "to": {"center": [138.73, 35.375], "zoom": 12.0, "pitch": 60, "bearing": -20}, "path": "fly", "ease": "inOut"}]}
