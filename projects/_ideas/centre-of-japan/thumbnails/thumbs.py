@@ -10,6 +10,8 @@ country appears as lights on black. No other map is drawn.
   B  「日本の中心」が、7つ？           seven '?' pins at the seven centres the video measures, unnamed
   C  日本の中心は、東京じゃない！？     a pin on Tokyo station, struck through
   D  この円に、日本人の半分。どこ？     a circle of radius 197.8 km off the coast, to be placed
+  E  「日本のへそ」は、本当に中心？      the 135 E meridian and 35 N parallel crossing at Nishiwaki's claimed navel
+  F  1億2614万人の真ん中は、どこ？      the lights and the census total, the size of the question
 
 No answer is written: no place names of the centres, no circle at its true place, no years.
 """
@@ -194,6 +196,29 @@ def make(ids, data):
         headline(d, ["この円に、", "日本人の半分。", "どこに置く？"], size=96, gap=10,
                  accent={1: ("半分", "#ffd23f"), 2: ("どこに置く？", "#ffd23f")})
         made.append(save(img, "D-half-circle"))
+    if "E" in ids:
+        img = lights(lat, lon, pop, WIDE)
+        d = ImageDraw.Draw(img)
+        # the navel is a claim the video tests (chapter 2), not one of its answers
+        x0, _ = WIDE.xy(35.0, 135.0)
+        _, y0 = WIDE.xy(35.0, 135.0)
+        x0, y0 = float(x0), float(y0)
+        for i in range(0, TH * SS, 24 * SS):
+            d.line([(x0, i), (x0, i + 14 * SS)], fill="#9fd8ff", width=4 * SS)
+        for i in range(0, TW * SS, 24 * SS):
+            d.line([(i, y0), (i + 14 * SS, y0)], fill="#9fd8ff", width=4 * SS)
+        pin(d, x0, y0, r=30, fill="#ffd23f", mark="?")
+        f = font(60)
+        d.text((x0 + 26 * SS, y0 + 14 * SS), "日本のへそ", font=f, fill="#ffffff", stroke_width=7 * SS,
+               stroke_fill="#05060c")
+        headline(d, ["「日本のへそ」は、", "本当に中心？"], size=104, accent={1: ("本当に", "#ffd23f")})
+        made.append(save(img, "E-navel"))
+    if "F" in ids:
+        img = lights(lat, lon, pop, WIDE)
+        d = ImageDraw.Draw(img)
+        assert round(pop.sum()) == 126_146_099
+        headline(d, ["1億2614万人の", "真ん中は、どこ？"], size=112, accent={0: ("1億2614万人", "#ffd23f")})
+        made.append(save(img, "F-everyone"))
     return made
 
 
@@ -207,7 +232,7 @@ def contact_sheet(paths):
 
 
 if __name__ == "__main__":
-    ids = set(sys.argv[2:]) or {"A", "B", "C", "D"}
+    ids = set(sys.argv[2:]) or {"A", "B", "C", "D", "E", "F"}
     made = make(ids, load(sys.argv[1]))
     contact_sheet(sorted(OUT.glob("[A-Z]-*.jpg")))
     for p in made:
