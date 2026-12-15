@@ -1,9 +1,10 @@
 """What every chapter of the body draws the same way: the tower, the sky, the Earth and the Moon, photos, subtitles,
 the credit bar, and the encoder. Chapters import this (sys.path gets body/); they do not import each other.
 
-The tower is the opening's (../opening/compose.py): the buildings of the 23 wards in one random order (seed 1),
+The tower is the opening's (../opening/compose.py): the buildings of the 23 wards (one per building: PLATEAU's parts
+of one building merged, the tallest part kept, ../trial/records.py) in one random order (seed 1),
 each block its measured height, its width the square root of its roof area (held at 28 px or more on screen).
-tower_data() caches the order with each block's use in out/tower_seed1.npz.
+
 """
 from __future__ import annotations
 
@@ -46,7 +47,8 @@ USE_COLOURS = {               # chapter 2 only, legend first
 USE_NAMES = ["住宅", "共同住宅", "店舗等併用住宅", "業務施設", "その他"]
 
 R_EARTH, R_MOON, MOON_KM = 6371.0, 1737.4, 384_400.0
-TOWER_KM = 17_755.0
+TOWER_KM = 17_137.4            # 1,871,391 buildings with a height (trial/records_summary_2025.json)
+ALL_BUILDINGS = 1_871_391
 G = 900                        # the ground line in a tower scene
 TX = 840                       # the tower's centre in a tower scene
 
@@ -161,29 +163,11 @@ def tower_data():
     global _tower
     if _tower is not None:
         return _tower
-    npz = BODY / "out" / "tower_seed1.npz"
-    if not npz.exists():
-        h, a, u = [], [], []
-        for p in sorted(CACHE.glob("131*.csv")):
-            with p.open() as f:
-                for r in csv.DictReader(f):
-                    try:
-                        hh = float(r["height_m"]); float(r["lon"]); float(r["lat"])
-                    except ValueError:
-                        continue
-                    if not (0 < hh < 700):
-                        continue
-                    try:
-                        aa = min(max(float(r["roof_area_m2"]), 1.0), 1e6)
-                    except ValueError:
-                        aa = 60.0
-                    use = r["usage"] if r["usage"] in USE_NAMES[:4] else "その他"
-                    h.append(hh), a.append(aa), u.append(USE_NAMES.index(use))
-        h, a, u = np.asarray(h, np.float32), np.asarray(a, np.float32), np.asarray(u, np.int8)
-        idx = np.random.default_rng(1).permutation(len(h))   # the same order as the opening (thumbs.load reads alike)
-        npz.parent.mkdir(parents=True, exist_ok=True)
-        np.savez(npz, h=h[idx], a=a[idx], u=u[idx])
-    z = np.load(npz)
+    sys.path.insert(0, str(PROJ / "trial"))
+    import records                                           # one row per building, parts merged (owner, 2026-12-15)
+    r = records.arrays()
+    idx = np.random.default_rng(1).permutation(len(r["h"]))   # the same order as the opening
+    z = {k: r[k][idx] for k in ("h", "a", "u")}
     h = z["h"].astype(np.float64)
     _tower = {"h": h, "w": np.clip(np.sqrt(z["a"].astype(np.float64)), 6, 40), "u": z["u"],
               "top": np.cumsum(h), "g": np.random.default_rng(5).uniform(0.72, 1.0, len(h))}
@@ -321,10 +305,10 @@ def tower_hud(d, hm, whole, alpha=1.0):
     text(d, (68, 100), fmt_h(hm), 100, alpha=alpha, stroke=6)
     text(d, (72, 236), f"積んだ建物  {whole:,} 棟", 40, alpha=alpha, stroke=4)
     bx, by, bw = 72, 300, 520
-    frac = whole / 1_963_285
+    frac = whole / ALL_BUILDINGS
     d.rounded_rectangle((bx, by, bx + bw, by + 26), 6, outline=PALE + (int(255 * alpha),), width=2)
     d.rectangle((bx + 2, by + 2, bx + 2 + max(2, (bw - 4) * frac), by + 24), fill=AMBER + (int(255 * alpha),))
-    text(d, (bx + bw + 16, by + 24), "196万棟", 30, fill=PALE, alpha=alpha, bold=True, stroke=3)
+    text(d, (bx + bw + 16, by + 24), "187万件", 30, fill=PALE, alpha=alpha, bold=True, stroke=3)
 
 
 # ---------------------------------------------------------------- the Earth and the Moon

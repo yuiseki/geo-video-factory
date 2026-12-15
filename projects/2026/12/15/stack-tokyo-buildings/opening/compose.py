@@ -4,12 +4,12 @@
     python3 compose.py [--stills 2]      # --stills: a contact sheet every N seconds instead of the video
 
 Cuts (each starts on its line):
-  count    every building of the 23 wards from above, lit as a counter runs to 1,963,285
+  count    every building of the 23 wards from above, lit as a counter runs to 1,871,391
   kinds    the same buildings from the south sky, each a stroke of its height (heights x9), a slow push in
   stack    one take from here: the first buildings drop onto one another, the camera pulls back as the tower grows
   pass     Tokyo Tower, Skytree, Mt Fuji, Everest drawn to the tower's scale beside it, passed on their words
   space    the edge of space (100 km); the sky has gone black
-  few      held at 100 km: only about 11,000 of the 1.96 million used (the bar at the top)
+  few      held at 100 km: only about 11,000 of the 1.87 million used (the bar at the top)
   where    the Earth, the tower a short spike from Tokyo, pulling back
   moon     the Earth and the Moon to one scale (the same picture as roads-to-the-moon), a dotted line, a "？"
   promise  the source: PLATEAU, the 3D city model of the Ministry
@@ -36,12 +36,14 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "thumbnails"))
 import thumbs  # noqa: E402
+sys.path.insert(0, str(HERE.parent / "trial"))
+import records  # noqa: E402
 
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 AMBER, WHITE, PALE = (255, 196, 92), (255, 255, 255), (205, 214, 232)
-ALL_BUILDINGS = 1_963_285            # PLATEAU 2025, the 23 wards (../trial/stack_summary_2025.json)
+ALL_BUILDINGS = 1_871_391            # PLATEAU 2025, the 23 wards, one per building with a height (../trial/records.py)
 R_EARTH, R_MOON, MOON_KM = 6371.0, 1737.4, 384_400
 G = 900                               # the ground line in the tower scene
 TX = 840                              # the tower's centre
@@ -84,7 +86,8 @@ class Opening:
     def __init__(self, timing):
         self.tl = timing
         self.L = {l["key"]: l for l in timing["lines"]}
-        d = thumbs.load()
+        d = records.arrays()             # one row per building (parts merged), not thumbs.load()
+        d = {k: d[k] for k in ("h", "a", "lon", "lat")}
         idx = np.random.default_rng(1).permutation(len(d["h"]))
         self.h = d["h"][idx].astype(np.float64)
         self.wm = np.clip(np.sqrt(d["a"][idx].astype(np.float64)), 6, 40)
@@ -358,21 +361,21 @@ class Opening:
             v = ALL_BUILDINGS * ease((t - c0) / (c1 - c0))
             text(d, (72, 66), "東京23区の建物", 36, fill=AMBER, alpha=a, stroke=4)
             text(d, (68, 108), f"{v:,.0f}", 108, alpha=a, stroke=6)
-            text(d, (76 + font(108).getlength(f"{ALL_BUILDINGS:,}"), 170), "棟", 52, alpha=a, stroke=4)
-        # the tower: its height, how many are on it, and how many of the 1.96 million that is
+            text(d, (76 + font(108).getlength(f"{ALL_BUILDINGS:,}"), 170), "件", 52, alpha=a, stroke=4)
+        # the tower: its height, how many are on it, and how many of the 1.87 million that is
         t_stack = self.at("stack", "イットオ")
         a = ramp(t, t_stack - 0.2) * (1 - ramp(t, self.at("where") + 0.2, 0.5))
         if a > 0:
             text(d, (72, 60), "塔の高さ", 36, fill=AMBER, alpha=a, stroke=4)
             text(d, (68, 100), fmt_h(hm), 100, alpha=a, stroke=6)
             text(d, (72, 236), f"積んだ建物  {whole:,} 棟", 40, alpha=a, stroke=4)
-            # the bar of the 1.96 million, with the part used so far
+            # the bar of the 1.87 million, with the part used so far
             bx, by, bw = 72, 300, 520
             frac = whole / ALL_BUILDINGS
             few = ramp(t, self.at("few", "マダ"), 0.4) * (1 - ramp(t, self.at("where") - 0.4, 0.4))
             d.rounded_rectangle((bx, by, bx + bw, by + 26), 6, outline=PALE + (int(255 * a),), width=2)
             d.rectangle((bx + 2, by + 2, bx + 2 + max(2, (bw - 4) * frac), by + 24), fill=AMBER + (int(255 * a),))
-            text(d, (bx + bw + 16, by + 24), "196万棟", 30, fill=PALE, alpha=a, bold=True, stroke=3)
+            text(d, (bx + bw + 16, by + 24), "187万件", 30, fill=PALE, alpha=a, bold=True, stroke=3)
             if few > 0:
                 pct = 100 * frac
                 text(d, (bx, by + 84), f"{pct:.2f} %", 56, fill=AMBER, alpha=few, stroke=5)

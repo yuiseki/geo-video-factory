@@ -267,7 +267,7 @@ def main():
     b = stars(seed=5, n=120)
     b.alpha_composite(dots(d, 760, 700), (500, 20))
     b.alpha_composite(m_big, (1150 - m_big.width // 2, 110 - m_big.height // 2))
-    title(b, [("196万棟を積んだら、", AMBER), ("月まで届く！？", WHITE)], size=100)
+    title(b, [("建物187万件を積んだら、", AMBER), ("月まで届く！？", WHITE)], size=100)
     made.append(save(b, "B-dots"))
 
     # C: the real buildings stacked into a tower rising from the city, out of the frame
