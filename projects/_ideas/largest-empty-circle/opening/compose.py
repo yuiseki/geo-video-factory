@@ -5,6 +5,8 @@ make_shots.py), the labels, subtitles, the credit bar and the narration.
     python3 compose.py [--stills 2]                 # --stills: a contact sheet every N seconds instead of the video
 
 Cuts (each starts on its line):
+  anomaly  the series' anomaly first: the national first circle from the air, close (make_shots.py hidaka), drawn
+           round; the tag of 地理異変探索室 top right; diameter: "直径 44 km の円の中、住人 0人" (43.6 km)
   half     Japan, all land red at first; the uninhabited 1 km cells turn white and the share runs to 52.4 %
   paint    the legend lights on its words (red = a 1 km square with residents), the source; a slow push to Kanto
   grow     into the hills west of Tokyo: a circle grows from one point until it touches the first red square
@@ -44,6 +46,7 @@ SEA, EMPTY, LIVED = np.array([16, 34, 66]), np.array([248, 243, 228]), np.array(
 RED = (255, 43, 43)
 RENDER_CREDIT = 34                                     # the renderer's credit bar (creditBar: true)
 RANK = json.loads((IDEA / "trial/out/rank.json").read_text())
+DIAMETER = 2 * RANK["japan_land_1km"][0]["r_land_1km"]   # 43.6 km, said as 44
 SHARE = RANK["share_uninhabited"]["1km"] * 100          # 52.4
 TOKYO = RANK["prefectures_land"]["13"][0]               # the circle grown in the "grow" cut (not named on screen)
 ALPS_R = RANK["prefectures_land"]["22"][0]["r_land_1km"]
@@ -92,6 +95,17 @@ def card(im, x, y, title, sub, alpha, title_col=WHITE, size=52):
     text(d, (x + 32, y + 22), title, size, fill=title_col, alpha=alpha)
     if sub:
         text(d, (x + 32, y + 30 + size + 12), sub, 30, fill=PALE, alpha=alpha, bold=True)
+
+
+def tag(im, alpha=1.0):
+    """The series' tag, top right (the same as the thumbnails' corner tag)."""
+    d = ImageDraw.Draw(im)
+    s, size = "地理異変探索室", 34
+    w = font(size).getlength(s)
+    x1, y0 = W - 56, 52
+    d.rounded_rectangle((x1 - w - 44, y0, x1, y0 + size + 30), 10, fill=(10, 12, 18, int(225 * alpha)),
+                        outline=YELLOW + (int(255 * alpha),), width=3)
+    text(d, (x1 - w - 22, y0 + 12), s, size, fill=YELLOW, alpha=alpha)
 
 
 # ---------------------------------------------------------------- the cell map
@@ -216,7 +230,7 @@ class Opening:
             v = lerp_view(JAPAN, KANTO, (t - t_paint - 1.0) / (t_grow - t_paint - 0.6))
         else:
             v = lerp_view(KANTO, self.grow_view, (t - t_grow + 0.3) / 2.2)
-        w0, w1 = self.at("half", "ハンブ") - 0.3, self.at("half", "ヒトリ") + 0.8
+        w0, w1 = self.at("half", "ハンブ") - 0.3, self.at("half", "ダ") + 0.8
         white = ease((t - w0) / (w1 - w0))
         im = self.map.view(v[0], v[1], v[2], white)
         d = ImageDraw.Draw(im)
@@ -240,7 +254,7 @@ class Opening:
                             outline=(0, 0, 0, int(255 * a)), width=3)
                 text(d, (x + 60, yy), label, 36, alpha=a, stroke=4)
         # the source, on its words
-        sa = ramp(t, self.at("paint", "コ"), 0.35) * (1 - ramp(t, t_grow - 0.6, 0.5))
+        sa = ramp(t, self.at("paint") + 0.6, 0.35) * (1 - ramp(t, t_grow - 0.6, 0.5))
         card(im, 72, 470, "令和2年 国勢調査", "1 km 四方のマスごとの人口 (総務省)", sa, size=44)
         # grow: one circle from one point until it touches the first inhabited square
         if t >= t_grow:
@@ -255,7 +269,7 @@ class Opening:
                 rpx = r / 110.95 * v[2]
                 for wdt, col in ((20, (0, 0, 0, 200)), (12, RED + (255,))):
                     d.ellipse((cx - rpx, cy - rpx, cx + rpx, cy + rpx), outline=col, width=wdt)
-                text(d, (cx, cy - rpx - 30), f"半径 {r:.1f} km", 48, anchor="ms", stroke=6)
+                text(d, (cx, cy - rpx - 30), f"直径 {2 * r:.1f} km", 48, anchor="ms", stroke=6)
             if t > g1:                                        # the square it touched, lit once
                 lon, lat, _ = self.touch
                 x0, y1 = CellMap.px(v, lon, lat)
@@ -281,16 +295,25 @@ class Opening:
             d = ImageDraw.Draw(im)
             text(d, (x + f.width / 2, 150), label, 56, anchor="ms", stroke=6)
             ra = ramp(t, t0 + 0.4 + 0.35 * i, 0.3)
-            text(d, (x + f.width / 2, 170 + f.height / 2 + 30), f"半径 {r:.1f} km", 84, anchor="ms",
+            text(d, (x + f.width / 2, 170 + f.height / 2 + 30), f"直径 {2 * r:.1f} km", 84, anchor="ms",
                  alpha=ra, stroke=7)
         d = ImageDraw.Draw(im)
         na = ramp(t, self.at("neither", "ド"), 0.3)
-        text(d, (W / 2, 1000 - 70), "どちらも、いちばん大きな円ではない", 52, fill=YELLOW, anchor="ms", alpha=na, stroke=6)
+        text(d, (W / 2, 1000 - 70), "どちらも、直径 44 km に届かない", 52, fill=YELLOW, anchor="ms", alpha=na, stroke=6)
         return im
 
     # -------- everything over the cuts
     def hud(self, t, im):
         d = ImageDraw.Draw(im)
+        # the anomaly: the series' tag, then the circle's diameter and nobody in it
+        ga = ramp(t, self.at("anomaly"), 0.4) * (1 - ramp(t, self.at("half") - 0.3, 0.3))
+        if ga > 0:
+            tag(im, ga)
+        da = ramp(t, self.at("diameter", "チョッケ") + 0.1, 0.35) * (1 - ramp(t, self.at("half") - 0.3, 0.3))
+        if da > 0:
+            text(d, (72, 60), "直径 44 km の円の中、", 72, alpha=da, stroke=7)
+            text(d, (72, 150), "住人", 72, alpha=da, stroke=7)
+            text(d, (72 + font(72).getlength("住人 "), 150), "0人", 72, fill=YELLOW, alpha=da, stroke=7)
         ja = ramp(t, self.at("guess", "フ") - 0.2, 0.3) * (1 - ramp(t, self.cuts["alps"]["start"] - 0.2, 0.25))
         card(im, 72, 60, "富士の樹海", "青木ヶ原 (山梨県)", ja, title_col=YELLOW)
         aa = ramp(t, self.at("guess", "ミナミ") - 0.2, 0.3) * (1 - ramp(t, self.at("neither") - 0.2, 0.25))
@@ -308,8 +331,8 @@ class Opening:
             dark = Image.new("RGBA", (W, H), (0, 0, 0, int(150 * qa)))
             im.alpha_composite(dark)
             d = ImageDraw.Draw(im)
-            text(d, (W / 2, 470), "誰も住んでいない", 96, anchor="ms", alpha=qa, stroke=8)
-            text(d, (W / 2, 600), "最大の円は、どこ？", 110, fill=YELLOW, anchor="ms", alpha=qa, stroke=8)
+            text(d, (W / 2, 470), "直径 44 km の", 96, anchor="ms", alpha=qa, stroke=8)
+            text(d, (W / 2, 600), "空白は、どこ？", 110, fill=YELLOW, anchor="ms", alpha=qa, stroke=8)
         # subtitles
         for l in self.tl["lines"]:
             if l["start"] - 0.05 <= t <= l["start"] + l["dur"] + 0.25:
@@ -323,8 +346,13 @@ class Opening:
     def frame(self, i):
         t = i / FPS
         cj, ca, ct = self.cuts["jukai"], self.cuts["alps"], self.cuts["tokuyama"]
-        if t < cj["start"]:
+        t_half = self.at("half")
+        if t < t_half:
+            im = self.cut("hidaka", t)
+        elif t < cj["start"]:
             im = self.map_frame(t)
+            if t < t_half + 0.4:                              # into the map
+                im = Image.blend(self.cut("hidaka", t), im, ease((t - t_half) / 0.4))
         elif t < ca["start"]:
             im = self.cut("jukai", t)
             if t < cj["start"] + 0.35:                         # out of the map

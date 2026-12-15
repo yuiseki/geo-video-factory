@@ -5,11 +5,12 @@
 The voice is 四国めたん (ノーマル) (the owner, 2026-12-15). Lines are cached by their text. The kana of every line
 must be read by a person (the factory's rule). RESPELL respells only the words VOICEVOX was heard to misread.
 
+The series 地理異変探索室 (docs/plans/monetization.md 18-23): the opening shows one anomaly first, the 44 km circle
+(diameter 43.6 km at 1 km cells, the national first), seen close from the air so the place cannot be told.
 What the opening promises and what it keeps back: more than half of Japan's land has nobody living on it (52.4% of
 the land lies in uninhabited 1 km cells, 2020 census), a circle is grown in the blank until it touches a person
 (the real Tokyo first, 5.2 km, not named as such), the naive guesses (Aokigahara, the Southern Alps) are both wrong,
-and the circles hold sunken villages and closed mines. Where the largest circle is (the Hidaka range) and how big
-(21.8 km) are the video's answers and are not shown.
+and the circles hold sunken villages and closed mines. Where the largest circle is (the Hidaka range) is the video's answer and is not shown.
 """
 from __future__ import annotations
 
@@ -26,14 +27,16 @@ OUT = HERE / "out" / "voice"
 VOICE, SPEED = 2, 1.0                # 四国めたん ノーマル
 VOICEVOX = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 GAP = 0.4
-GAPS = {"guess": 0.9, "neither": 0.7}   # a breath before the answer, and after it
+GAPS = {"anomaly": 0.5, "diameter": 0.8, "guess": 0.9, "neither": 0.7}   # a breath before the answer, and after it
 
 # (key, subtitle). The key names the cut the line belongs to (compose.py).
 LINES = [
-    ("half", "日本の陸地の、半分以上には、人が、ひとりも住んでいません。"),
-    ("paint", "2020年の国勢調査で、人の住む1キロ四方のマスを、赤く塗りました。"),
+    ("anomaly", "日本地図に、異変があります。"),
+    ("diameter", "直径44キロメートルの円の中に、誰も住んでいません。"),
+    ("half", "そもそも日本の陸地の、半分以上には、誰も住んでいません。"),
+    ("paint", "赤いのは、人の住む1キロ四方のマスです。"),
     ("grow", "この空白に、誰も住んでいない、できるだけ大きな円を描いてみましょう。"),
-    ("guess", "いちばん大きな円は、富士の樹海でしょうか。それとも、南アルプスでしょうか。"),
+    ("guess", "その円は、富士の樹海でしょうか。それとも、南アルプスでしょうか。"),
     ("neither", "実は、どちらでもありませんでした。"),
     ("inside", "そして円の中には、湖に沈んだ村や、閉山した鉱山の跡が、眠っていました。"),
 ]
@@ -41,6 +44,7 @@ LINES = [
 RESPELL: dict[str, str] = {
     "2020年": "にせんにじゅうねん",
     "1キロ四方": "いちキロしほう",
+    "直径44キロメートル": "ちょっけいよんじゅうよんキロメートル",
 }
 
 

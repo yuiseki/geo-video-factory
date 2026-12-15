@@ -154,8 +154,20 @@ def badge(im: Image.Image, s: str, cx: int, cy: int, size=86, col=(255, 255, 255
     d.text((cx - w / 2, cy - size * 0.68), s, font=f, fill=col)
 
 
+def tag(im: Image.Image) -> None:
+    """シリーズ「地理異変探索室」の札。右上の隅 (左上は見出し、右下は再生時間の札)。全部の案で同じ位置と形。"""
+    d = ImageDraw.Draw(im)
+    s, size = "地理異変探索室", 30
+    f = ImageFont.truetype(FONT, size, index=0)
+    w = d.textlength(s, font=f)
+    x1, y0 = im.width - 30, 30
+    d.rounded_rectangle((x1 - w - 36, y0, x1, y0 + size + 26), 9, fill=(10, 12, 18), outline=YELLOW, width=3)
+    d.text((x1 - w - 18, y0 + 9), s, font=f, fill=YELLOW)
+
+
 def save(im: Image.Image, name: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    tag(im)
     p = OUT / f"{name}.jpg"
     im.convert("RGB").save(p, quality=90)
     print(p.name, p.stat().st_size // 1024, "KB")
@@ -175,14 +187,14 @@ def main() -> None:
 
     if want("A"):  # 日高の 1 位の円を斜めから。「この円の中、住人0人」
         a = finish(frame("hidaka"))
-        text(a, [[("この円の中、", WHITE)], [("住人 ", WHITE), ("0人", YELLOW)]], size=110)
+        text(a, [[("直径44kmの円の中、", WHITE)], [("住人 ", WHITE), ("0人", YELLOW)]], size=100)
         save(a, "A-circle-zero")
 
-    if want("B"):  # 人の住むマスの日本全図。「誰も住まない 最大の円は？」
+    if want("B"):  # 人の住むマスの日本全図。「日本地図の異変は、どこ？」(異変の枠の案)
         ext = (30.0, 45.6, 128.4, 146.2)
         b = map_canvas(ext, ppd_lat=(H - 20) / 15.6, anchor_x=W - 1010)
         b = finish(b, crop_credit=False)
-        text(b, [[("誰も住まない", WHITE)], [("最大の", WHITE), ("円", YELLOW), ("は？", WHITE)]],
+        text(b, [[("日本地図の", WHITE)], [("異変", YELLOW), ("は、どこ？", WHITE)]],
              size=104, shade=False)
         save(b, "B-japan-cells")
 
