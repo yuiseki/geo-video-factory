@@ -1,0 +1,153 @@
+"""The 「異変」 mark of the series 地理異変探索室, and the series' headline lettering, for thumbnails.
+
+Every thumbnail of the series carries this two-character mark somewhere (the owner, 2026-12-16).
+Two looks, same words:
+
+  hanko    a red ink seal, as stamped on an investigation file: double border, rough ink, tilted
+  sticker  a round yellow sticker with red letters and a white rim, as stuck on a shop shelf
+
+    python ihen_stamp.py OUT_DIR            # writes ihen_hanko.png and ihen_sticker.png (RGBA, 600 px)
+
+From another script:
+
+    sys.path.insert(0, "<REPO>/.agents/skills/geo-video-thumbnail/assets")
+    from ihen_stamp import stamp, paste_stamp, headline
+    paste_stamp(img, "hanko", centre=(1090, 400), size=300)       # img is a 1280x720 RGB(A) PIL image
+    headline(img, ["日本の中心が", "7か所ある"], x=44, y=36, size=118)
+
+The headline is yellow letters with a red edge and a white outer edge (the owner's choice, 2026-12-15),
+in Dela Gothic One (SIL Open Font License, github.com/google/fonts ofl/delagothicone), fetched once into
+tmp/.cache/fonts/. Without the network it falls back to Noto Sans CJK JP Black.
+Do not imitate a game's or a brand's look: only the word and the idea of spotting an anomaly are used.
+"""
+from __future__ import annotations
+
+import math
+import sys
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+REPO = Path(__file__).resolve().parents[4]
+FONT_DIR = REPO / "tmp" / ".cache" / "fonts"
+DELA = FONT_DIR / "DelaGothicOne-Regular.ttf"
+DELA_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf"
+NOTO_SANS = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
+NOTO_SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"
+RED = (214, 18, 26)
+YELLOW = (255, 230, 0)
+WORD = "異変"
+
+
+def display_font(px: int) -> ImageFont.FreeTypeFont:
+    if not DELA.exists():
+        try:
+            FONT_DIR.mkdir(parents=True, exist_ok=True)
+            urllib.request.urlretrieve(DELA_URL, DELA)
+        except OSError:
+            return ImageFont.truetype(NOTO_SANS, px)
+    return ImageFont.truetype(str(DELA), px)
+
+
+def _ink(mask: Image.Image, seed: int) -> Image.Image:
+    """Make a clean mask look stamped: blotchy coverage and slightly eaten edges."""
+    rng = np.random.default_rng(seed)
+    w, h = mask.size
+    m = np.asarray(mask, np.float32) / 255
+    blot = Image.fromarray((rng.random((h // 6, w // 6)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+    blot = np.asarray(blot.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
+    grain = rng.random((h, w)).astype(np.float32)
+    edge = np.asarray(mask.filter(ImageFilter.GaussianBlur(2.2)), np.float32) / 255
+    keep = (edge > 0.35 + 0.25 * grain) & (blot > 0.18)
+    a = m * keep * (0.82 + 0.18 * blot)
+    return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+
+
+def _hanko(n: int, seed: int) -> Image.Image:
+    s = n
+    mask = Image.new("L", (s, s), 0)
+    d = ImageDraw.Draw(mask)
+    pad, r = int(s * 0.06), int(s * 0.12)
+    d.rounded_rectangle([pad, pad, s - pad, s - pad], radius=r, outline=255, width=int(s * 0.055))
+    p2 = int(s * 0.13)
+    d.rounded_rectangle([p2, p2, s - p2, s - p2], radius=int(r * 0.6), outline=255, width=int(s * 0.018))
+    f = ImageFont.truetype(NOTO_SERIF, int(s * 0.40))
+    tw = d.textlength(WORD, font=f)
+    box = d.textbbox((0, 0), WORD, font=f)
+    d.text(((s - tw) / 2, (s - (box[3] - box[1])) / 2 - box[1]), WORD, font=f, fill=255)
+    a = _ink(mask, seed)
+    # stamped on a cream paper slip, so the red reads on dark night maps as well as on photos
+    out = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    ImageDraw.Draw(out).rounded_rectangle([pad * 0.6, pad * 0.6, s - pad * 0.6, s - pad * 0.6], radius=r,
+                                          fill=(247, 240, 224, 240))
+    ink = Image.new("RGBA", (s, s), RED + (0,))
+    ink.putalpha(a)
+    out.alpha_composite(ink)
+    return out
+
+
+def _sticker(n: int) -> Image.Image:
+    s = n
+    out = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    shadow = Image.new("L", (s, s), 0)
+    ImageDraw.Draw(shadow).ellipse([s * 0.06, s * 0.09, s * 0.96, s * 0.99], fill=150)
+    out.putalpha(shadow.filter(ImageFilter.GaussianBlur(s * 0.025)))
+    d = ImageDraw.Draw(out)
+    d.ellipse([s * 0.03, s * 0.03, s * 0.93, s * 0.93], fill=(255, 255, 255, 255))
+    d.ellipse([s * 0.07, s * 0.07, s * 0.89, s * 0.89], fill=RED + (255,))
+    d.ellipse([s * 0.125, s * 0.125, s * 0.835, s * 0.835], fill=YELLOW + (255,))
+    f = display_font(int(s * 0.33))
+    cx = cy = s * 0.48
+    box = d.textbbox((0, 0), WORD, font=f, stroke_width=int(s * 0.018))
+    d.text((cx - (box[2] - box[0]) / 2 - box[0], cy - (box[3] - box[1]) / 2 - box[1]), WORD, font=f,
+           fill=RED + (255,), stroke_width=int(s * 0.018), stroke_fill=(255, 255, 255, 255))
+    return out
+
+
+def stamp(style: str = "hanko", size: int = 600, angle: float | None = None, seed: int = 7) -> Image.Image:
+    """The mark as an RGBA image `size` px wide, tilted (hanko -11 degrees, sticker +9 by default)."""
+    base = _hanko(size, seed) if style == "hanko" else _sticker(size)
+    angle = (-11 if style == "hanko" else 9) if angle is None else angle
+    return base.rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
+def paste_stamp(img: Image.Image, style: str = "hanko", centre=(1090, 400), size: int = 300, **kw) -> Image.Image:
+    """Paste the mark onto `img` (1280x720 coordinates scaled to the image), centred at `centre`."""
+    k = img.width / 1280
+    st = stamp(style, int(size * k * 2), **kw)
+    st = st.resize((int(st.width / 2), int(st.height / 2)), Image.LANCZOS)
+    x, y = int(centre[0] * k - st.width / 2), int(centre[1] * k - st.height / 2)
+    if img.mode != "RGBA":
+        base = img.convert("RGBA")
+        base.alpha_composite(st, (x, y))
+        img.paste(base.convert(img.mode))
+    else:
+        img.alpha_composite(st, (x, y))
+    return img
+
+
+def headline(img: Image.Image, lines, x=44, y=36, size=118, gap=10, colours=None):
+    """Yellow letters, red edge, white outer edge. `colours` maps a line index to a fill colour."""
+    k = img.width / 1280
+    d = ImageDraw.Draw(img)
+    f = display_font(int(size * k))
+    red_w, white_w = int(size * k * 0.10), int(size * k * 0.18)
+    yy = y * k
+    for i, line in enumerate(lines):
+        fill = (colours or {}).get(i, YELLOW)
+        d.text((x * k, yy), line, font=f, fill=(255, 255, 255), stroke_width=white_w, stroke_fill=(255, 255, 255))
+        d.text((x * k, yy), line, font=f, fill=RED, stroke_width=red_w, stroke_fill=RED)
+        d.text((x * k, yy), line, font=f, fill=fill)
+        yy += (size + gap) * k
+    return img
+
+
+if __name__ == "__main__":
+    out = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+    out.mkdir(parents=True, exist_ok=True)
+    for st in ("hanko", "sticker"):
+        p = out / f"ihen_{st}.png"
+        stamp(st).save(p)
+        print(p)
