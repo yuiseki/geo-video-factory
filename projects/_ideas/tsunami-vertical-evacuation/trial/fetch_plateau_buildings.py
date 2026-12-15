@@ -4,7 +4,8 @@
   type_en=bldg, lod=1 の tileset。b3dm の batch table に、計測高さ (bldg:measuredHeight)、地上階数、
   構造種別、用途、建物の中心 (_x, _y)、地面の標高 (_zmin)、津波浸水想定の浸水深 (「津波浸水想定_<図名>_浸水深」)
   が入っている。形状 (glTF) は読まない。
-方法: tileset.json を辿り、b3dm を全部取り (生の b3dm は CACHE/raw/ に保存)、batch table の JSON と
+方法: tileset.json を辿り、b3dm を全部取り (tileset と生の b3dm は共有キャッシュ REPO/tmp/.cache/plateau-raw/ に、
+  shared_cache.cached_fetch の決まりの名前で置く。ほかの企画と同じタイルを二度取らない)、batch table の JSON と
   binary を読んで 1 建物 1 行にする。津波の浸水深の列は図ごとに名前が違うので、名前が「津波浸水想定」で
   始まり「浸水深」で終わる列の最大値を tsunami_depth に、その図名を tsunami_src に入れる。
   階数 9999 や -9999 は不明として欠損にする。
@@ -32,9 +33,11 @@ CT = {"BYTE": ("b", 1), "UNSIGNED_BYTE": ("B", 1), "SHORT": ("h", 2), "UNSIGNED_
       "INT": ("i", 4), "UNSIGNED_INT": ("I", 4), "FLOAT": ("f", 4), "DOUBLE": ("d", 8)}
 
 
-def fetch(url, dest=None):
-    if dest is not None and dest.exists():
-        return dest.read_bytes()
+sys.path.insert(0, str(REPO / "packages" / "pipeline"))
+from shared_cache import cached_fetch, plateau_raw_dir  # noqa: E402
+
+
+def _download(url):
     for attempt in range(4):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=120) as r:
@@ -44,10 +47,10 @@ def fetch(url, dest=None):
             if attempt == 3:
                 raise
             time.sleep(3 * (attempt + 1))
-    if dest is not None:
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
     return data
+
+
+fetch = cached_fetch(_download, plateau_raw_dir())
 
 
 def leaf_uris(url):
@@ -142,8 +145,7 @@ def main():
             uris = leaf_uris(d["url"])
             print(code, d["name"], len(uris), "tiles", flush=True)
             def get(u):
-                key = u.split("/assets/", 1)[1].replace("/", "_")
-                return batch_rows(fetch(u, CACHE / "raw" / code / key))
+                return batch_rows(fetch(u))
             with ThreadPoolExecutor(4) as ex:
                 for rs in ex.map(get, uris):
                     rows.extend(row_of(r) for r in rs)
