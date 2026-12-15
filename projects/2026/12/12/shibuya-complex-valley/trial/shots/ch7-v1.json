@@ -1,0 +1,362 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "base": "seamlessphoto",
+ "world": false,
+ "dem": "gsi5a",
+ "exaggeration": 3,
+ "hillshade": 0.6,
+ "colorRelief": {
+  "stops": [
+   [
+    12,
+    "#1b3a6b"
+   ],
+   [
+    20,
+    "#2f7f9e"
+   ],
+   [
+    28,
+    "#9fc7a0"
+   ],
+   [
+    36,
+    "#e8d48a"
+   ],
+   [
+    44,
+    "#c9773c"
+   ]
+  ],
+  "opacity": 1
+ },
+ "plateauBuildings": {
+  "manifest": "out/plateau/manifest.json",
+  "heightOffset": -39,
+  "workers": 3,
+  "opacity": 0.32,
+  "outline": {
+   "color": "#ffffff",
+   "opacity": 0.45
+  },
+  "grow": {
+   "level": [
+    [
+     12.41,
+     80
+    ],
+    [
+     14.91,
+     8
+    ],
+    [
+     15.41,
+     8
+    ],
+    [
+     20.41,
+     45
+    ]
+   ],
+   "width": 4
+  }
+ },
+ "creditBar": true,
+ "subtitles": false,
+ "credits": [
+  "建物が沈んで生え直す動きは演出 (工事の順番ではない)"
+ ],
+ "voices": {
+  "n": {
+   "speaker": 52,
+   "name": "雀松朱司",
+   "speed": 0.95,
+   "color": "#ffffff"
+  }
+ },
+ "tts": {
+  "url": "http://127.0.0.1:50021",
+  "padStart": 0.3,
+  "pause": 0.25,
+  "padEnd": 0.4,
+  "wrap": 24
+ },
+ "shots": [
+  {
+   "duration": 68.23,
+   "keys": [
+    {
+     "t": 0.0,
+     "center": [
+      139.7018,
+      35.6585
+     ],
+     "zoom": 16.4,
+     "pitch": 64,
+     "bearing": -10
+    },
+    {
+     "t": 0.014206466318538584,
+     "center": [
+      139.7018,
+      35.6585
+     ],
+     "zoom": 16.0,
+     "pitch": 64,
+     "bearing": 0
+    },
+    {
+     "t": 0.1192603654046861,
+     "center": [
+      139.7018,
+      35.6585
+     ],
+     "zoom": 16.0,
+     "pitch": 64,
+     "bearing": 14
+    },
+    {
+     "t": 0.8905531646558983,
+     "center": [
+      139.7018,
+      35.6584
+     ],
+     "zoom": 16.6,
+     "pitch": 66,
+     "bearing": 24
+    },
+    {
+     "t": 1.0,
+     "center": [
+      139.7017,
+      35.6583
+     ],
+     "zoom": 16.9,
+     "pitch": 64,
+     "bearing": 32
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.3,
+     "text": "7つ目の理由は、工事です。"
+    },
+    {
+     "at": 3.23,
+     "text": "渋谷駅では、「100年に一度」といわれる、大規模な再開発が進んでいます。",
+     "speech": "渋谷駅では、「百年に一度」といわれる、大規模な再開発が進んでいます。"
+    },
+    {
+     "at": 10.41,
+     "text": "谷の底に、鉄道も、道路も、ビルも、詰め込んできた渋谷は、いま、駅をまるごと作り直しています。"
+    },
+    {
+     "at": 20.21,
+     "text": "JR東日本は、2015年に、渋谷駅の改良工事に取りかかりました。",
+     "speech": "JR東日本は、二千十五年に、渋谷駅の改良工事に取りかかりました。"
+    },
+    {
+     "at": 27.08,
+     "text": "2018年から2023年までには、線路を大きく切り換える工事を、5回行いました。",
+     "speech": "二千十八年から二千二十三年までには、線路を大きく切り換える工事を、五回行いました。"
+    },
+    {
+     "at": 34.88,
+     "text": "2020年1月には、銀座線のホームが、新しい場所へ移りました。",
+     "speech": "二千二十年一月には、銀座線のホームが、新しい場所へ移りました。"
+    },
+    {
+     "at": 41.5,
+     "text": "工事が進むたびに、通路や出口は、何度も切り替わってきました。"
+    },
+    {
+     "at": 47.67,
+     "text": "渋谷駅とその周りを作り直す「渋谷駅街区計画」が、すべて完成するのは、当初は2027年度の予定でした。",
+     "speech": "渋谷駅とその周りを作り直す「渋谷駅街区計画」が、すべて完成するのは、当初は二千二十七年度の予定でした。"
+    },
+    {
+     "at": 57.99,
+     "text": "いまは、2034年度の予定です。",
+     "speech": "いまは、二千三十四年度の予定です。"
+    },
+    {
+     "at": 62.26,
+     "text": "渋谷駅の迷路は、いまも形を変え続けているのです。"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "label",
+     "screen": [
+      1700,
+      34
+     ],
+     "style": "tag",
+     "color": "#ffffff",
+     "text": "理由 7/7  ●●●●●●●"
+    },
+    {
+     "type": "label",
+     "screen": [
+      180,
+      34
+     ],
+     "style": "tag",
+     "color": "#ffffff",
+     "text": "標高方向を3倍に強調",
+     "enter": "none"
+    },
+    {
+     "type": "label",
+     "text": "渋谷駅",
+     "at": [
+      139.7016,
+      35.6582
+     ],
+     "dot": true
+    },
+    {
+     "type": "quote",
+     "source": "東急 (2025-05-09)",
+     "screen": [
+      70,
+      150
+     ],
+     "width": 760,
+     "text": "100年に一度の大規模再開発",
+     "show": [
+      0.0547,
+      0.1547
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "assets/photos/Shibuya_station_redevelopment_2024.jpg",
+     "fullscreen": true,
+     "caption": "工事の続く渋谷駅 (2024年)",
+     "credit": "写真：Syced (Wikimedia Commons, CC0)",
+     "show": [
+      0.1547,
+      0.179
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      70,
+      130
+     ],
+     "caption": "JR東日本が渋谷駅の改良工事に着手",
+     "value": 2015,
+     "grouping": false,
+     "unit": "年",
+     "show": [
+      0.3109,
+      0.3969
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      70,
+      130
+     ],
+     "caption": "線路を大きく切り換えた工事 (2018〜2023年)",
+     "value": 5,
+     "unit": "回",
+     "countUp": [
+      0.4409,
+      0.4628
+     ],
+     "show": [
+      0.4057,
+      0.5112
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "assets/photos/Shibuyas_Ginza_line_seen_from_Hikarie_2.jpg",
+     "fullscreen": true,
+     "caption": "2020年1月に移った、銀座線の新しいホーム",
+     "credit": "写真：Syced (Wikimedia Commons, CC0)",
+     "show": [
+      0.5171,
+      0.6046
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      70,
+      130
+     ],
+     "caption": "銀座線のホームが新しい場所へ",
+     "value": "2020年1月",
+     "show": [
+      0.52,
+      0.6046
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "assets/photos/Tokyo_Metro_Giniza_Line_Shibuya_Station_Miyamasuzaka_District_Gate_(temporary_gate).jpeg",
+     "fullscreen": true,
+     "caption": "工事中の仮の改札 (銀座線、2016年)",
+     "credit": "写真：Kkairri (Wikimedia Commons, CC0)",
+     "show": [
+      0.6082,
+      0.6463
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "assets/photos/Views_from_Shibuya_Stream_2.jpg",
+     "fullscreen": true,
+     "caption": "工事の続く渋谷駅の東口 (2023年)",
+     "credit": "写真：Syced (Wikimedia Commons, CC0)",
+     "show": [
+      0.6463,
+      0.695
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      70,
+      130
+     ],
+     "caption": "「渋谷駅街区計画」の全体の完成 (当初の予定)",
+     "value": 2027,
+     "grouping": false,
+     "unit": "年度",
+     "show": [
+      0.75,
+      0.8499
+     ]
+    },
+    {
+     "type": "counter",
+     "screen": [
+      70,
+      130
+     ],
+     "caption": "「渋谷駅街区計画」の全体の完成 (いまの予定)",
+     "value": 2034,
+     "from": 2027,
+     "grouping": false,
+     "unit": "年度",
+     "countUp": [
+      0.8558,
+      0.8792
+     ],
+     "show": [
+      0.8499,
+      1.0
+     ]
+    }
+   ]
+  }
+ ]
+}
