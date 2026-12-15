@@ -122,7 +122,8 @@ def check(written: str, kana: str) -> list[str]:
     return bad
 
 
-def main() -> int:
+def main(only: set[str] | None = None) -> int:
+    """only: chapter numbers whose voice.wav and lines.json are rewritten (all when None)."""
     (OUT / "voice").mkdir(parents=True, exist_ok=True)
     chapters: dict[str, list] = {}
     report, fails = [], 0
@@ -135,6 +136,9 @@ def main() -> int:
     summary, total = [], 0.0
     for chap, ls in chapters.items():
         out = OUT / f"ch{int(chap):02d}"
+        if only and chap not in only:
+            total += json.loads((out / "lines.json").read_text())["total"]
+            continue
         out.mkdir(parents=True, exist_ok=True)
         frames, meta, t, params = [], [], LEAD, None
         for text, kana, wav in ls:
@@ -163,4 +167,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # python3 narration.py 5 7   # rewrite only chapters 5 and 7 (others may be rendering)
+    sys.exit(main(set(sys.argv[1:]) or None))

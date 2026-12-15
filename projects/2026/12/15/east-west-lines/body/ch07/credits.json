@@ -1,0 +1,24 @@
+[
+  {
+    "file": "tmp/.cache/east-west-lines/photos/ch07_escalator_umeda.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Escalator_in_Umeda.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Escalator_in_Umeda.jpg",
+    "author": "Kyoww",
+    "license": "CC0",
+    "edit": "縦長の原寸 (716x1032) を画面の高さに合わせ、両脇にぼかした同じ写真を敷いてゆっくり寄る (photo_frame)"
+  },
+  {
+    "file": "tmp/.cache/irasutoya/niku_gyu.png",
+    "source": "https://www.irasutoya.com/2014/05/blog-post_2373.html",
+    "author": "いらすとや",
+    "license": "いらすとやの利用規約",
+    "edit": "縮小"
+  },
+  {
+    "file": "tmp/.cache/irasutoya/niku_buta.png",
+    "source": "https://www.irasutoya.com/2014/05/blog-post_2384.html",
+    "author": "いらすとや",
+    "license": "いらすとやの利用規約",
+    "edit": "縮小"
+  }
+]

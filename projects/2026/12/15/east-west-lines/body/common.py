@@ -417,7 +417,7 @@ def east_pop(lid: str) -> int:
 
 def man(n: int) -> str:
     """1億926万人 / 6166万人"""
-    m = n // 10000
+    m = int(n / 10000 + 0.5)        # rounded, as the narration says them (64,485,038 -> 6449万人)
     return f"{m // 10000}億{m % 10000}万人" if m >= 10000 else f"{m}万人"
 
 
@@ -431,7 +431,7 @@ def chart(frame: Image.Image, lids: list[str], grow: dict | None = None, order: 
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
     X0, X1, Y0 = 430, 1300, 150
-    rowh = min(74, 760 / max(len(lids), 1))
+    rowh = min(74, 620 / max(len(lids), 1))   # the box ends above the subtitles (y 880) even with 11 bars
     d.rounded_rectangle((90, 70, 1490, Y0 + rowh * len(lids) + 90), radius=20, fill=(5, 7, 14, 215))
     d.text((130, 118), title, font=font(40), fill=(255, 255, 255), anchor="ls")
     yb = Y0 + rowh * len(lids) + 10

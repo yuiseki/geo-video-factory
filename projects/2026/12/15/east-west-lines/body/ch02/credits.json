@@ -1,0 +1,17 @@
+[
+  {
+    "file": "tmp/.cache/east-west-lines/photos/istl_fossa_magna_park_1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fossa_Maguna_Park-1.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Fossa_Maguna_Park-1.jpg/1920px-Fossa_Maguna_Park-1.jpg",
+    "author": "Saigen Jiro",
+    "license": "CC0",
+    "edit": "1920px の縮小版を、画面いっぱいに拡大してゆっくり寄る (photo_frame)"
+  },
+  {
+    "file": "tmp/.cache/irasutoya/mushi_hotaru.png",
+    "source": "https://www.irasutoya.com/2013/02/blog-post_5523.html",
+    "author": "いらすとや",
+    "license": "いらすとやの利用規約",
+    "edit": "縮小、西の 1 匹は左右反転、尾に光の円を重ねて点滅"
+  }
+]

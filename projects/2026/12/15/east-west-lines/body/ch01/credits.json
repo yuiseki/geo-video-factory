@@ -1,0 +1,23 @@
+[
+  {
+    "file": "tmp/.cache/east-west-lines/photos/ch01_fujikawa_crop.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_and_Fujikawa_Bridge_from_Fujikawa_Service_Area_-_Mar_27,_2016.jpg",
+    "author": "tomohisa suna",
+    "license": "CC BY 2.0",
+    "edit": "1920px 版を 16:9 に切り抜き (上下を削る)"
+  },
+  {
+    "file": "tmp/.cache/east-west-lines/photos/ch01_shinshinano_crop.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:新信濃変電所_-_panoramio_(4).jpg",
+    "author": "くろふね",
+    "license": "CC BY 3.0",
+    "edit": "1920px 版を 16:9 に切り抜き (上下を削る)"
+  },
+  {
+    "file": "tmp/.cache/irasutoya/light_hakunetsu.png",
+    "source": "https://www.irasutoya.com/2013/05/blog-post_6070.html",
+    "author": "いらすとや",
+    "license": "いらすとや 利用規約",
+    "edit": "縮小"
+  }
+]

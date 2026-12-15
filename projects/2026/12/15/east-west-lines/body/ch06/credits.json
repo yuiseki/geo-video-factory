@@ -1,0 +1,22 @@
+[
+ {
+  "kind": "kaku",
+  "file": "ch06_zoni_kaku.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Zoni_by_yoppy.jpg",
+  "author": "yoppy",
+  "license": "CC BY 2.0",
+  "edit": "左右の半分の枠に合わせて切り抜き、ゆっくり拡大",
+  "cropped": true,
+  "focus": [0.05, 0.5]
+ },
+ {
+  "kind": "maru",
+  "file": "ch06_zoni_maru.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%E9%9B%91%E7%85%AE_-_50791599527.jpg",
+  "author": "Nori Norisa",
+  "license": "CC BY 2.0",
+  "edit": "左右の半分の枠に合わせて切り抜き、ゆっくり拡大",
+  "cropped": true,
+  "focus": [0.5, 0.5]
+ }
+]
