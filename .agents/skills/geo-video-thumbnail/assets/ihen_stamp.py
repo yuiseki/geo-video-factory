@@ -207,3 +207,128 @@ def uneasy_headline(img: Image.Image, lines, x=40, y=40, size=130, gap=10, red=(
         yy += (size + gap) * k
     img.paste(rgba.convert(img.mode))
     return ends
+
+
+# --- Refined horror/mystery/documentary helpers (2026-12-16) ---
+# Three worldviews without loud POP strokes or toy stickers:
+#   - direct_hanko / paste_direct_hanko: unbacked red seal stamped directly onto paper or wall
+#   - alert_badge: stark crimson-bordered monitor warning tag for night-observation thumbnails
+#   - quiet_uneasy_headline: stroke-free serif/antique lettering with subtle per-character unease
+CRIMSON = (178, 18, 24)
+SHIPPORI = FONT_DIR / "ShipporiAntiqueB1-Regular.ttf"
+ZEN_ANTIQUE = FONT_DIR / "ZenAntique-Regular.ttf"
+YUJI_SYUKU = FONT_DIR / "YujiSyuku-Regular.ttf"
+
+
+def _serif_font(path: Path | str, px: int) -> ImageFont.FreeTypeFont:
+    try:
+        return ImageFont.truetype(str(path), px)
+    except OSError:
+        return ImageFont.truetype(NOTO_SERIF, px)
+
+
+def add_grain(arr: np.ndarray, strength: float = 0.03, seed: int = 42) -> np.ndarray:
+    """Add subtle film/paper grain to a float32 HxWx3 RGB array in [0, 1]."""
+    rng = np.random.default_rng(seed)
+    h, w = arr.shape[:2]
+    noise = rng.normal(0.0, strength, (h // 2, w // 2, 1)).astype(np.float32)
+    noise_up = np.repeat(np.repeat(noise, 2, axis=0), 2, axis=1)[:h, :w, :]
+    return np.clip(arr + noise_up, 0.0, 1.0)
+
+
+def vignette_mask(w: int, h: int, cx: float = 0.56, cy: float = 0.46,
+                  strength: float = 0.50, power: float = 1.7) -> np.ndarray:
+    """Return a float32 HxWx1 radial vignette multiplier."""
+    yy, xx = np.mgrid[0:h, 0:w]
+    r = np.hypot((xx / w - cx) * 1.15, (yy / h - cy) * 1.15)
+    v = 1.0 - strength * np.clip(r ** power, 0.0, 1.5)
+    return np.clip(v, 0.14, 1.0)[..., None].astype(np.float32)
+
+
+def direct_hanko(size: int = 360, angle: float = -8.5, color=CRIMSON, seed: int = 7) -> Image.Image:
+    """Sharp square red seal with no paper backing, for direct stamping onto maps or archival files."""
+    s = size
+    mask = Image.new("L", (s, s), 0)
+    d = ImageDraw.Draw(mask)
+    pad = int(s * 0.06)
+    d.rectangle([pad, pad, s - pad, s - pad], outline=255, width=max(2, int(s * 0.055)))
+    p2 = int(s * 0.14)
+    d.rectangle([p2, p2, s - p2, s - p2], outline=255, width=max(1, int(s * 0.018)))
+    f = ImageFont.truetype(NOTO_SERIF, int(s * 0.42))
+    box = d.textbbox((0, 0), WORD, font=f)
+    tw, th = box[2] - box[0], box[3] - box[1]
+    d.text(((s - tw) / 2 - box[0], (s - th) / 2 - box[1]), WORD, font=f, fill=255)
+    a = _ink(mask, seed)
+    ink = Image.new("RGBA", (s, s), color + (0,))
+    ink.putalpha(a)
+    return ink.rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
+def paste_direct_hanko(img: Image.Image, centre=(168, 570), size: int = 185,
+                       angle: float = -8.5, color=CRIMSON, seed: int = 7) -> Image.Image:
+    """Stamp `direct_hanko` onto `img` using 1280x720 coordinates."""
+    k = img.width / 1280
+    st = direct_hanko(int(size * k * 2), angle=angle, color=color, seed=seed)
+    st = st.resize((max(1, st.width // 2), max(1, st.height // 2)), Image.LANCZOS)
+    x, y = int(centre[0] * k - st.width / 2), int(centre[1] * k - st.height / 2)
+    base = img.convert("RGBA")
+    base.alpha_composite(st, (x, y))
+    img.paste(base.convert(img.mode))
+    return img
+
+
+def alert_badge(img: Image.Image, x: int = 58, y: int = 540, w: int = 250, h: int = 100,
+                label: str = "異 変", sub: str = "地理異変探索室") -> Image.Image:
+    """Draw a stark night-monitor warning badge in 1280x720 coordinates."""
+    k = img.width / 1280
+    base = img.convert("RGBA")
+    ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    bx, by, bw, bh = int(x * k), int(y * k), int(w * k), int(h * k)
+    d.rectangle([bx, by, bx + bw, by + bh], fill=(155, 16, 22, 225),
+                outline=(255, 72, 78, 240), width=max(2, int(4 * k)))
+    f = ImageFont.truetype(NOTO_SERIF, int(56 * k))
+    box = d.textbbox((0, 0), label, font=f)
+    tw, th = box[2] - box[0], box[3] - box[1]
+    d.text((bx + (bw - tw) / 2 - box[0], by + (bh - th) / 2 - box[1]), label, font=f, fill=(250, 245, 245, 255))
+    if sub:
+        f_sub = _serif_font("/usr/share/fonts/opentype/noto/NotoSerifCJK-Medium.ttc", int(26 * k))
+        d.text((bx + bw + int(22 * k), by + int(34 * k)), sub, font=f_sub, fill=(180, 190, 200, 215))
+    base.alpha_composite(ov)
+    img.paste(base.convert(img.mode))
+    return img
+
+
+def quiet_uneasy_headline(img: Image.Image, lines, x: int = 52, y: int = 96, size: int = 114,
+                          red=(), seed: int = 19, ink=(18, 18, 20), accent=CRIMSON) -> Image.Image:
+    """Stroke-free serif/antique lettering with subtle per-character scale/tilt unease (no POP white edge)."""
+    k = img.width / 1280
+    faces = [NOTO_SERIF, SHIPPORI, ZEN_ANTIQUE, NOTO_SERIF, YUJI_SYUKU]
+    rng = np.random.default_rng(seed)
+    base_rgba = img.convert("RGBA")
+    d = ImageDraw.Draw(base_rgba)
+    red_set = set(red)
+    base_size = size * k
+    yy = y * k
+    for li, line in enumerate(lines):
+        xx = x * k
+        for ci, ch in enumerate(line):
+            is_red = (li, ci) in red_set
+            scale = 1.24 if is_red else float(rng.uniform(0.86, 1.08))
+            ang = float(rng.uniform(-2.5, 2.5)) if is_red else float(rng.uniform(-4.5, 4.5))
+            dy = -14 * k if is_red else float(rng.uniform(-10, 12)) * k
+            fpath = NOTO_SERIF if is_red else faces[(li * 5 + ci) % len(faces)]
+            f = _serif_font(fpath, int(base_size * scale))
+            box = d.textbbox((0, 0), ch, font=f)
+            cw, chh = box[2] - box[0], box[3] - box[1]
+            pad = int(24 * k)
+            tile = Image.new("RGBA", (cw + pad * 2, chh + pad * 2), (0, 0, 0, 0))
+            dt = ImageDraw.Draw(tile)
+            col = accent + (255,) if is_red else ink + (248,)
+            dt.text((pad - box[0], pad - box[1]), ch, font=f, fill=col)
+            tile = tile.rotate(ang, resample=Image.BICUBIC, expand=True)
+            base_rgba.alpha_composite(tile, (int(xx - pad * 0.5), int(yy + (base_size - chh) * 0.55 + dy - pad * 0.5)))
+            xx += cw + int(rng.uniform(2, 14) * k)
+        yy += base_size * 1.28
+    img.paste(base_rgba.convert(img.mode))
+    return img
