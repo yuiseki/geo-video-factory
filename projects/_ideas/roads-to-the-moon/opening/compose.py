@@ -265,8 +265,9 @@ def hud(t, tl, space_geo):
     for l in tl["lines"]:
         if l["start"] - 0.05 <= t <= l["start"] + l["dur"] + 0.25:
             rows = [l["text"]]
-            if font(46).getlength(l["text"]) > W - 160:        # too wide: two rows, broken at the middle comma
-                cuts = [i + 1 for i, ch in enumerate(l["text"]) if ch == "、"]
+            if font(46).getlength(l["text"]) > W - 160:        # too wide: two rows
+                cuts = [i + 1 for i, ch in enumerate(l["text"][:-1]) if ch == "。"] or \
+                    [i + 1 for i, ch in enumerate(l["text"]) if ch == "、"]       # a full stop first, else a comma
                 k = min(cuts, key=lambda i: abs(i - len(l["text"]) / 2))
                 rows = [l["text"][:k], l["text"][k:]]
             for j, row in enumerate(rows):

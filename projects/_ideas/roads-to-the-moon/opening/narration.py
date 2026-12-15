@@ -24,13 +24,15 @@ OUT = HERE / "out" / "voice"
 VOICE, SPEED = 2, 0.95               # 四国めたん (ノーマル), the owner's choice (2026-12-15)
 VOICEVOX = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 GAP = 0.45                           # quiet after each line, seconds
-GAPS = {"roads": 0.8, "lap": 0.9, "all": 0.7}   # breaths: into the junction, after the drop, before the Moon
+GAPS = {"roads": 0.5, "anomaly": 0.8, "lap": 0.9, "all": 0.7}   # breaths: into the junction, after the drop, before the Moon
 
 # (key, text shown as the subtitle). The key names the cut the line belongs to (make_opening_shot.py).
 LINES = [
     # the second of two parts: where the first (stack-tokyo-buildings) ended, the Earth and the Moon to one scale
     ("recap", "前編では、東京の建物を全部積み上げましたが、月には届きませんでした。"),
     ("roads", "では、建物ではなく、道路ならどうでしょう。"),
+    # the series 地理異変探索室 (the owner, 2026-12-15): this episode's anomaly is one we cause ourselves, said plainly
+    ("anomaly", "今日は、こちらから日本に異変を起こします。道路を地図から剥がして、1本につなぎます。"),
     # up: the expressways look long enough
     ("network", "日本中に張りめぐらされた、高速道路。"),
     ("ask", "この高速道路を、全部つなげて1本の道にしたら、建物では届かなかった月にも、行けるはずです。"),
@@ -51,6 +53,7 @@ RESPELL: dict[str, str] = {
     "日本中": "ニホンジュウ",            # else ニッポンチュウ
     "日本のすべての": "ニホンのすべての",  # にほんの split it as ニ/ホンノ
     "日本の": "にほんの",                # else ニッポンノ
+    "日本に": "にほんに",                # else ニッポンニ
     "OpenStreetMap": "オープンストリートマップ",
 }
 
