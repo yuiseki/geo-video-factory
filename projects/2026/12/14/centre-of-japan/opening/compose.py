@@ -225,7 +225,8 @@ def centres():
 # ---------------------------------------------------------------- the photo
 class Photo:
     def __init__(self):
-        sys.path.insert(0, str(HERE.parents[3] / "packages" / "pipeline"))
+        root = next(p for p in HERE.parents if (p / "packages" / "pipeline").is_dir())
+        sys.path.insert(0, str(root / "packages" / "pipeline"))
         from photos import photo_store
         self.im = Image.open(photo_store.path(PHOTO_REF)).convert("RGB")
         assert self.im.size == (1920, 2880), self.im.size
