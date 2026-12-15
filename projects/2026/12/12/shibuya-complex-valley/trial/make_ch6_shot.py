@@ -151,7 +151,7 @@ shot = {
         X('river', [[S[12] + 3.0, 0], [S[12] + 4.2, 1]]),
     ],
     'creditBar': True, 'subtitles': False,
-    'credits': ['水色の範囲は標高による模式図(浸水の想定ではありません)。地下の施設は模式図(大きさは東急・UR都市機構・東京都の発表、位置は概略)。標高は3D点群(東京都デジタルツイン実現プロジェクト)'],
+    'credits': ['建物：国土交通省 PLATEAU (3D都市モデル) を加工', '水色の範囲は標高による模式図(浸水の想定ではありません)。地下の施設は模式図(大きさは東急・UR都市機構・東京都の発表、位置は概略)。標高は3D点群(東京都デジタルツイン実現プロジェクト)'],
     'voices': {'n': {'speaker': voice_times.SPEAKER, 'name': '雀松朱司', 'speed': voice_times.SPEED, 'color': '#ffffff'}},
     'tts': {'url': voice_times.URL, 'padStart': 0.3, 'pause': 0.25, 'padEnd': 0.4, 'wrap': 24},
     'shots': [{'duration': DURATION, 'keys': keys, 'lines': lines, 'overlays': overlays}],

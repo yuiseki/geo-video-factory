@@ -45,6 +45,7 @@
  "creditBar": true,
  "subtitles": false,
  "credits": [
+  "建物：国土交通省 PLATEAU (3D都市モデル) を加工",
   "鉄道の線はOpenStreetMap (地下の区間を含む)。点線は計画を示す模式図"
  ],
  "voices": {

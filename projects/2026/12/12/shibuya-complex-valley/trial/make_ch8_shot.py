@@ -108,7 +108,7 @@ shot = {
         'grow': {'level': [[SINK, 80], [SINK + 2.5, 8], [GROW, 8], [GROW + 6.0, 45], [GROW + 6.5, 80]], 'width': 4},
     },
     'creditBar': True, 'subtitles': False,
-    'credits': ['鉄道と道路の線はOpenStreetMap'],
+    'credits': ['建物：国土交通省 PLATEAU (3D都市モデル) を加工', '鉄道と道路の線はOpenStreetMap'],
     'voices': {'n': {'speaker': voice_times.SPEAKER, 'name': '雀松朱司', 'speed': voice_times.SPEED, 'color': '#ffffff'}},
     'tts': {'url': voice_times.URL, 'padStart': 0.3, 'pause': 0.25, 'padEnd': 0.4, 'wrap': 24},
     'shots': [{'duration': DURATION, 'keys': keys, 'lines': lines, 'overlays': overlays}],

@@ -104,7 +104,7 @@ shot = {
         'grow': {'level': [[G0, 80], [G0 + 2.5, 8], [G0 + 3.0, 8], [G0 + 8.0, 45]], 'width': 4},
     },
     'creditBar': True, 'subtitles': False,
-    'credits': ['建物が沈んで生え直す動きは演出 (工事の順番ではない)'],
+    'credits': ['建物：国土交通省 PLATEAU (3D都市モデル) を加工', '建物が沈んで生え直す動きは演出 (工事の順番ではない)'],
     'voices': {'n': {'speaker': voice_times.SPEAKER, 'name': '雀松朱司', 'speed': voice_times.SPEED, 'color': '#ffffff'}},
     'tts': {'url': voice_times.URL, 'padStart': 0.3, 'pause': 0.25, 'padEnd': 0.4, 'wrap': 24},
     'shots': [{'duration': DURATION, 'keys': keys, 'lines': lines, 'overlays': overlays}],

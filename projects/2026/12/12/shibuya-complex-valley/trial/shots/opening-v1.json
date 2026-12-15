@@ -91,6 +91,9 @@
   }
  },
  "creditBar": true,
+ "credits": [
+  "建物：国土交通省 PLATEAU (3D都市モデル) を加工"
+ ],
  "subtitles": false,
  "voices": {
   "n": {

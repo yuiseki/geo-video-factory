@@ -122,6 +122,7 @@ shot = {
         'grow': {'level': [[7, 80], [11, 8], [16, 8], [23, 45]], 'width': 4},
     },
     'creditBar': True,
+    'credits': ['建物：国土交通省 PLATEAU (3D都市モデル) を加工'],
     # no subtitle band: it hid the bottom of the picture (owner, 2026-12-13); the voice carries the words
     'subtitles': False,
     # the narrator the owner chose for the Hakone video (2026-11)

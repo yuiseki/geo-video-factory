@@ -268,6 +268,7 @@
  "creditBar": true,
  "subtitles": false,
  "credits": [
+  "建物：国土交通省 PLATEAU (3D都市モデル) を加工",
   "ホームの板と縦の通路は模式図 (どのビルの通路かは描いていない)。歩行者デッキはOpenStreetMap"
  ],
  "voices": {

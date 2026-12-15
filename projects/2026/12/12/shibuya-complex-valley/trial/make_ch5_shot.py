@@ -126,7 +126,7 @@ shot = {
         X('core', [[S[5] + 2.0, 0], [S[5] + 3.2, 1]]),
     ],
     'creditBar': True, 'subtitles': False,
-    'credits': ['ホームの板と縦の通路は模式図 (どのビルの通路かは描いていない)。歩行者デッキはOpenStreetMap'],
+    'credits': ['建物：国土交通省 PLATEAU (3D都市モデル) を加工', 'ホームの板と縦の通路は模式図 (どのビルの通路かは描いていない)。歩行者デッキはOpenStreetMap'],
     'voices': {'n': {'speaker': voice_times.SPEAKER, 'name': '雀松朱司', 'speed': voice_times.SPEED, 'color': '#ffffff'}},
     'tts': {'url': voice_times.URL, 'padStart': 0.3, 'pause': 0.25, 'padEnd': 0.4, 'wrap': 24},
     'shots': [{'duration': DURATION, 'keys': keys, 'lines': lines, 'overlays': overlays}],
