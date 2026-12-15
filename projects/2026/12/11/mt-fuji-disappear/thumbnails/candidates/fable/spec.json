@@ -131,6 +131,61 @@
      "size": 104
     }
    ]
+  },
+  {
+   "name": "f3-ihen-fujimizaka",
+   "panels": [
+    {
+     "t": 72,
+     "src": [
+      0,
+      60,
+      1813,
+      1020
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "dst": [
+      0,
+      0,
+      1280,
+      250
+     ],
+     "css": "linear-gradient(180deg,rgba(0,0,0,.82),rgba(0,0,0,0))"
+    },
+    {
+     "dst": [
+      0,
+      450,
+      1280,
+      270
+     ],
+     "css": "linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,0))"
+    }
+   ],
+   "svg": "<g><rect x='884' y='18' width='378' height='62' rx='12' fill='#e60012' stroke='#fff' stroke-width='5'/><text x='1073' y='63' font-size='40' fill='#fff' text-anchor='middle'>地理異常探索室</text></g>",
+   "texts": [
+    {
+     "html": "「富士見坂」なのに",
+     "x": 36,
+     "y": 100,
+     "size": 84
+    },
+    {
+     "html": "富士山が見えない",
+     "x": 36,
+     "y": 486,
+     "size": 96
+    },
+    {
+     "html": "東京の異変",
+     "x": 36,
+     "y": 596,
+     "size": 104
+    }
+   ]
   }
  ],
  "font": "../../../../../../../../tmp/.cache/fonts/DelaGothicOne-Regular.ttf"

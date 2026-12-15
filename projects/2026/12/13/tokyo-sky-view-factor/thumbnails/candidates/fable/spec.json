@@ -111,6 +111,76 @@
      "size": 108
     }
    ]
+  },
+  {
+   "name": "s3-ihen-winter-sun",
+   "panels": [
+    {
+     "t": 24,
+     "src": [
+      293,
+      175,
+      1333,
+      750
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "dst": [
+      0,
+      0,
+      1280,
+      190
+     ],
+     "css": "linear-gradient(180deg,rgba(0,0,0,.82),rgba(0,0,0,0))"
+    },
+    {
+     "dst": [
+      0,
+      450,
+      1280,
+      270
+     ],
+     "css": "linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,0))"
+    },
+    {
+     "dst": [
+      636,
+      0,
+      8,
+      720
+     ],
+     "css": "#fff"
+    }
+   ],
+   "svg": "<g><rect x='884' y='18' width='378' height='62' rx='12' fill='#e60012' stroke='#fff' stroke-width='5'/><text x='1073' y='63' font-size='40' fill='#fff' text-anchor='middle'>地理異常探索室</text></g>",
+   "texts": [
+    {
+     "html": "池袋",
+     "x": 30,
+     "y": 16,
+     "size": 84
+    },
+    {
+     "html": "渋谷",
+     "x": 672,
+     "y": 90,
+     "size": 84
+    },
+    {
+     "html": "山手線の駅前に",
+     "x": 36,
+     "y": 490,
+     "size": 84
+    },
+    {
+     "html": "冬の日なたの異変",
+     "x": 36,
+     "y": 590,
+     "size": 104
+    }
+   ]
   }
  ],
  "font": "../../../../../../../../tmp/.cache/fonts/DelaGothicOne-Regular.ttf"
