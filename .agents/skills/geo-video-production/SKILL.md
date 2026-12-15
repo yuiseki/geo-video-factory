@@ -23,6 +23,8 @@ description: 地理・歴史解説動画を企画し、章別制作、素材管�
 
 素材収集、写真のEXIFと撮影地点、章パイプライン、結合、公開、ハッシュとHTTP応答の確認が必要な場合は [references/production-workflow.md](references/production-workflow.md) を読む。
 
+企画、章の並べ方、演出、公開を、人の本能に訴えるゲーム制作の原則で点検するときは [references/game-design-principles.md](references/game-design-principles.md) を読む (平凡を避ける、数字を現実の物差しに置き換える、ギュッとしてパッと解消、山場と平地を交互に、明かす瞬間に止めて余韻を長く、ミニチュアに見せない)。
+
 地名の座標、川や路線の形、経路を調べるときは [references/osm-services.md](references/osm-services.md) (Nominatim、Overpass、Valhalla、ベクトルタイル)。報道や資料から台本を書くときは [references/script-from-sources.md](references/script-from-sources.md)、概要欄、チャプター、タグ、縦長版を作るときは [references/publishing.md](references/publishing.md) を読む。
 
 完成報告前に、音声付きの通し動画、章境界、出典、画像の重複、カメラ速度、ラベル、公開ファイルの一致を確認する。
