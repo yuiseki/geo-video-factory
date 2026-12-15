@@ -1,0 +1,117 @@
+{
+ "video": "../../../../../../../_release/2026-12/2026-12-15-tokyo-sunshine-sta/video.mp4",
+ "thumbs": [
+  {
+   "name": "s1-shibuya-vs-ikebukuro",
+   "panels": [
+    {
+     "t": 24,
+     "src": [
+      293,
+      175,
+      1333,
+      750
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "dst": [
+      0,
+      0,
+      1280,
+      190
+     ],
+     "css": "linear-gradient(180deg,rgba(0,0,0,.82),rgba(0,0,0,0))"
+    },
+    {
+     "dst": [
+      0,
+      470,
+      1280,
+      250
+     ],
+     "css": "linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0))"
+    },
+    {
+     "dst": [
+      636,
+      0,
+      8,
+      720
+     ],
+     "css": "#fff"
+    }
+   ],
+   "texts": [
+    {
+     "html": "池袋駅前",
+     "x": 30,
+     "y": 16,
+     "size": 84
+    },
+    {
+     "html": "渋谷駅前",
+     "x": 672,
+     "y": 16,
+     "size": 84
+    },
+    {
+     "html": "冬の日なた、多いのはどっち？",
+     "x": 36,
+     "y": 596,
+     "size": 84
+    }
+   ]
+  },
+  {
+   "name": "s2-shibuya-shade",
+   "panels": [
+    {
+     "t": 200,
+     "src": [
+      150,
+      215,
+      1380,
+      776
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "dst": [
+      0,
+      0,
+      1280,
+      260
+     ],
+     "css": "linear-gradient(180deg,rgba(0,0,0,.82),rgba(0,0,0,0))"
+    },
+    {
+     "dst": [
+      0,
+      480,
+      1280,
+      240
+     ],
+     "css": "linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0))"
+    }
+   ],
+   "texts": [
+    {
+     "html": "渋谷駅前は",
+     "x": 36,
+     "y": 20,
+     "size": 100
+    },
+    {
+     "html": "冬、ずっと日陰？",
+     "x": 36,
+     "y": 580,
+     "size": 108
+    }
+   ]
+  }
+ ],
+ "font": "../../../../../../../../tmp/.cache/fonts/DelaGothicOne-Regular.ttf"
+}

@@ -1,0 +1,85 @@
+{
+ "video": "../../../../../../../_release/2026-12/2026-12-14-tokyo-konbini/video.mp4",
+ "thumbs": [
+  {
+   "name": "k1-most-konbini-town",
+   "panels": [
+    {
+     "t": 145,
+     "src": [
+      420,
+      190,
+      1500,
+      844
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "dst": [
+      0,
+      440,
+      1280,
+      280
+     ],
+     "css": "linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,0))"
+    }
+   ],
+   "svg": "<path d='M 760 150 L 470 245' stroke='#ff3b30' stroke-width='16' fill='none' marker-end='url(#a)'/>",
+   "texts": [
+    {
+     "html": "東京でコンビニが",
+     "x": 36,
+     "y": 492,
+     "size": 88
+    },
+    {
+     "html": "一番多い町は？",
+     "x": 36,
+     "y": 590,
+     "size": 104
+    }
+   ]
+  },
+  {
+   "name": "k2-your-town",
+   "panels": [
+    {
+     "t": 141,
+     "src": [
+      420,
+      190,
+      1500,
+      844
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "dst": [
+      0,
+      440,
+      1280,
+      280
+     ],
+     "css": "linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,0))"
+    }
+   ],
+   "texts": [
+    {
+     "html": "あなたの町は、歩いて5分に",
+     "x": 36,
+     "y": 500,
+     "size": 78
+    },
+    {
+     "html": "コンビニ何軒？",
+     "x": 36,
+     "y": 590,
+     "size": 108
+    }
+   ]
+  }
+ ],
+ "font": "../../../../../../../../tmp/.cache/fonts/DelaGothicOne-Regular.ttf"
+}

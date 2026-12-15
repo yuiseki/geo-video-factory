@@ -1,0 +1,118 @@
+{
+ "video": "../../../../../../../_release/2026-12/2026-12-12-tokaido-hakone/video.mp4",
+ "thumbs": [
+  {
+   "name": "t1-ekiden-over-shinkansen-under",
+   "panels": [
+    {
+     "t": 80,
+     "src": [
+      0,
+      60,
+      1813,
+      1020
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "dst": [
+      0,
+      0,
+      1280,
+      230
+     ],
+     "css": "linear-gradient(180deg,rgba(0,0,0,.82),rgba(0,0,0,0))"
+    },
+    {
+     "dst": [
+      0,
+      500,
+      1280,
+      220
+     ],
+     "css": "linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0))"
+    }
+   ],
+   "texts": [
+    {
+     "html": "箱根駅伝は、なぜ山の上？",
+     "x": 36,
+     "y": 20,
+     "size": 92
+    },
+    {
+     "html": "新幹線は山の下",
+     "x": 70,
+     "y": 600,
+     "size": 62,
+     "kind": "w"
+    },
+    {
+     "html": "駅伝は山の上",
+     "x": 700,
+     "y": 600,
+     "size": 62,
+     "kind": "w"
+    }
+   ]
+  },
+  {
+   "name": "t2-how-to-cross-hakone",
+   "panels": [
+    {
+     "t": 92,
+     "src": [
+      0,
+      60,
+      1813,
+      1020
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "dst": [
+      0,
+      0,
+      1280,
+      200
+     ],
+     "css": "linear-gradient(180deg,rgba(0,0,0,.82),rgba(0,0,0,0))"
+    },
+    {
+     "dst": [
+      0,
+      470,
+      1280,
+      250
+     ],
+     "css": "linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0))"
+    }
+   ],
+   "svg": "<ellipse cx='730' cy='352' rx='125' ry='88' fill='none' stroke='#ff3b30' stroke-width='12'/><path d='M 1010 235 L 872 300' stroke='#ff3b30' stroke-width='16' fill='none' marker-end='url(#a)'/>",
+   "texts": [
+    {
+     "html": "箱根の山",
+     "x": 960,
+     "y": 130,
+     "size": 70,
+     "kind": "w"
+    },
+    {
+     "html": "東海道は、この山を",
+     "x": 36,
+     "y": 500,
+     "size": 84
+    },
+    {
+     "html": "どう越えた？",
+     "x": 36,
+     "y": 596,
+     "size": 104
+    }
+   ]
+  }
+ ],
+ "font": "../../../../../../../../tmp/.cache/fonts/DelaGothicOne-Regular.ttf"
+}
