@@ -14,6 +14,7 @@ nothing reaches the Moon, no length, no ward, no colour by use (the share of hou
 from __future__ import annotations
 
 import math
+import sys
 import random
 from pathlib import Path
 
@@ -234,7 +235,17 @@ def badge(im, text, xy, size=54, fill=RED):
     d.text(xy, text, font=f, fill=WHITE)
 
 
+# where each candidate carries the series mark 「異変」 (地理異変探索室, the owner, 2026-12-16): clear of the
+# headline, the tower, the Moon and the bottom-right corner (the duration badge)
+STAMP_AT = {"A-space": (170, 560), "B-dots": (170, 560), "C-tower": (170, 470), "D-skyline": (1010, 330),
+            "E-arrow-zenpen": (560, 190), "F-fuji": (1100, 420)}
+
+
 def save(im, name):
+    sys.path.insert(0, str(REPO / ".agents" / "skills" / "geo-video-thumbnail" / "assets"))
+    from ihen_stamp import paste_stamp
+    im = im.convert("RGB")
+    paste_stamp(im, "hanko", centre=STAMP_AT[name], size=220)
     OUT.mkdir(parents=True, exist_ok=True)
     p = OUT / f"{name}.jpg"
     im.convert("RGB").save(p, quality=90)
