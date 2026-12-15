@@ -359,7 +359,7 @@ class Opening:
         a = ramp(t, c0 - 0.2) * (1 - ramp(t, self.at("stack") - 0.5, 0.4))
         if a > 0:
             v = ALL_BUILDINGS * ease((t - c0) / (c1 - c0))
-            text(d, (72, 66), "東京23区の建物", 36, fill=AMBER, alpha=a, stroke=4)
+            text(d, (72, 66), "東京23区の、高さの分かる建物", 36, fill=AMBER, alpha=a, stroke=4)
             text(d, (68, 108), f"{v:,.0f}", 108, alpha=a, stroke=6)
             text(d, (76 + font(108).getlength(f"{ALL_BUILDINGS:,}"), 170), "件", 52, alpha=a, stroke=4)
         # the tower: its height, how many are on it, and how many of the 1.87 million that is
