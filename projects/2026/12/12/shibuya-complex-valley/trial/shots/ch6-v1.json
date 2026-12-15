@@ -2940,7 +2940,7 @@
      "outline": "#bfe6ff",
      "width": 1.5,
      "show": [
-      0.0499,
+      0.0461,
       0.287
      ],
      "fade": 0.02
@@ -4794,7 +4794,7 @@
      "outline": "#bfe6ff",
      "width": 1.5,
      "show": [
-      0.0628,
+      0.0554,
       0.287
      ],
      "fade": 0.02
@@ -7056,7 +7056,7 @@
      "outline": "#bfe6ff",
      "width": 1.5,
      "show": [
-      0.0758,
+      0.0647,
       0.287
      ],
      "fade": 0.02
@@ -9466,7 +9466,7 @@
      "outline": "#bfe6ff",
      "width": 1.5,
      "show": [
-      0.0888,
+      0.0739,
       0.287
      ],
      "fade": 0.02
@@ -9521,6 +9521,28 @@
      "show": [
       0.0028,
       0.3429
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "assets/photos/Shibuya_River_at_high_level_during_typhoon.jpg",
+     "fullscreen": true,
+     "caption": "台風で水かさの増した渋谷川 (2023年)",
+     "credit": "写真：Syced (Wikimedia Commons, CC0)",
+     "show": [
+      0.0824,
+      0.2021
+     ]
+    },
+    {
+     "type": "panel",
+     "src": "assets/photos/Shibuya_River_and_Shibuya_Stream.jpg",
+     "fullscreen": true,
+     "caption": "いまの渋谷川 (渋谷ストリームの横、2023年)",
+     "credit": "写真：Syced (Wikimedia Commons, CC0)",
+     "show": [
+      0.6521,
+      0.7379
      ]
     },
     {
@@ -9614,7 +9636,7 @@
      ],
      "offset": [
       0,
-      90
+      -120
      ],
      "leader": true,
      "show": [

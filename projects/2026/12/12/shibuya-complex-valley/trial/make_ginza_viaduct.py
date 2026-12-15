@@ -15,7 +15,7 @@ from pyproj import Transformer
 from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3] / "packages" / "pipeline"))
+sys.path.insert(0, str(HERE.parents[5] / "packages" / "pipeline"))
 from geo.lidar_viaduct import (BUFFER_M, MAX_HEIGHT, MIN_HEIGHT, MIN_SHARE, glb_from_ecef,  # noqa: E402
                                heightfield_triangles, line_cells, slab_bottom, smooth_top, viaduct_mask)
 

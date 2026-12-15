@@ -485,6 +485,17 @@
      ]
     },
     {
+     "type": "panel",
+     "src": "assets/photos/旧東急東横線渋谷駅_-_panoramio_(1).jpg",
+     "fullscreen": true,
+     "caption": "東急百貨店のビルから出てくる、銀座線の電車 (右端、2013年)",
+     "credit": "写真：kanesue (Wikimedia Commons, CC BY 3.0)",
+     "show": [
+      0.8279,
+      0.918
+     ]
+    },
+    {
      "type": "label",
      "text": "3階の高さ",
      "style": "tag",
@@ -499,7 +510,7 @@
      ],
      "leader": true,
      "show": [
-      0.8541,
+      0.918,
       1.0
      ]
     }

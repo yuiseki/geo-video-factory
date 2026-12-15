@@ -78,6 +78,7 @@ keys = [
     {'t': at(DURATION), **SIDE, 'zoom': 16.35, 'bearing': -33},                                  # the whole valley
 ]
 
+CREDITS = {r['file']: r['credit'] for r in json.loads((here.parent / 'research/photos.json').read_text())}
 PHOTO_CREDIT = '写真：Syced (Wikimedia Commons, CC0)'
 overlays = [
     # the reasons in the corner fill one slot
@@ -103,8 +104,11 @@ overlays = [
      'countUp': win(S[10] + 3.0, S[10] + 5.5), 'show': win(S[10] + 2.5, S[11] + 0.5)},
     {'type': 'label', 'text': '線路が空中に出る', 'style': 'tag', 'color': '#f39700', 'at': [139.7036, 35.6597],
      'offset': [0, -90], 'leader': True, 'show': win(S[12] + 2.5, S[13])},
+    {'type': 'panel', 'src': 'assets/photos/旧東急東横線渋谷駅_-_panoramio_(1).jpg', 'fullscreen': True,
+     'caption': '東急百貨店のビルから出てくる、銀座線の電車 (右端、2013年)',
+     'credit': CREDITS['旧東急東横線渋谷駅_-_panoramio_(1).jpg'], 'show': win(S[13], E[13] + 0.3)},
     {'type': 'label', 'text': '3階の高さ', 'style': 'tag', 'color': '#f39700', 'at': [139.7024, 35.6590],
-     'offset': [0, -100], 'leader': True, 'show': win(S[13] + 2.0, DURATION)},
+     'offset': [0, -100], 'leader': True, 'show': win(E[13] + 0.3, DURATION)},
 ]
 
 X = lambda manifest, opacity: {'manifest': manifest, 'heightOffset': 0, 'appearance': False,  # noqa: E731

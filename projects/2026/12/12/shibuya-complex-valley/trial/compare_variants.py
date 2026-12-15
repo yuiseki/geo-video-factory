@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[3]
+ROOT = HERE.parents[5]
 RENDER = ROOT / "packages" / "renderer" / "dist" / "src" / "render.js"
 DEMS = ["gsi", "gsi5a"]
 EXAGGERATIONS = [1, 3, 5]

@@ -17,7 +17,7 @@ import numpy as np
 from pyproj import Transformer
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3] / "packages" / "pipeline"))
+sys.path.insert(0, str(HERE.parents[5] / "packages" / "pipeline"))
 from plateau_pp.gsi_dem_grid import dem_grid_sampler  # noqa: E402
 from shared_cache import cache_root  # noqa: E402
 

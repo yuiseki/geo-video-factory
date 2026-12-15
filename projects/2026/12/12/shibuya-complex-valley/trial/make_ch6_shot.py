@@ -79,12 +79,13 @@ keys = [
     {'t': at(DURATION), **SIDE, 'zoom': 18.85, 'bearing': 98},
 ]
 
+CREDITS = {r['file']: r['credit'] for r in json.loads((here.parent / 'research/photos.json').read_text())}
 water = json.loads((here / 'out/water-levels.json').read_text())['levels']
 overlays = []
 for i, lv in enumerate(water):
     for ring in lv['rings']:
         overlays.append({'type': 'polygon', 'coords': ring, 'fill': '#3fa9f5', 'fillOpacity': 0.3,
-                         'outline': '#bfe6ff', 'width': 1.5, 'show': win(S[1] + 0.8 + 1.4 * i, S[5] + 0.8), 'fade': 0.02})
+                         'outline': '#bfe6ff', 'width': 1.5, 'show': win(S[1] + 0.8 + 1.0 * i, S[5] + 0.8), 'fade': 0.02})
 STORE = '#1f5fbf'   # rainwater storage, west and east alike
 overlays += [
     {'type': 'label', 'screen': [1700, 34], 'style': 'tag', 'color': '#ffffff', 'text': '理由 6/7  ●●●●●●○'},
@@ -93,6 +94,13 @@ overlays += [
     {'type': 'label', 'screen': [1640, 92], 'style': 'tag', 'color': '#ffffff', 'text': '模式図 (浸水の想定ではありません)',
      'show': win(S[1] + 0.8, S[5] + 0.8)},
     {'type': 'label', 'text': '渋谷駅', 'at': STATION, 'dot': True, 'show': win(0.3, S[6])},
+    # photos (fetch_photos.py, research/photos.json): the river in flood under the quote, the river before the side view
+    {'type': 'panel', 'src': 'assets/photos/Shibuya_River_at_high_level_during_typhoon.jpg', 'fullscreen': True,
+     'caption': '台風で水かさの増した渋谷川 (2023年)', 'credit': CREDITS['Shibuya_River_at_high_level_during_typhoon.jpg'],
+     'show': win(S[2], E[3] + 1.0)},
+    {'type': 'panel', 'src': 'assets/photos/Shibuya_River_and_Shibuya_Stream.jpg', 'fullscreen': True,
+     'caption': 'いまの渋谷川 (渋谷ストリームの横、2023年)', 'credit': CREDITS['Shibuya_River_and_Shibuya_Stream.jpg'],
+     'show': win(S[11], S[12] + 2.5)},
     {'type': 'quote', 'source': '東急・UR都市機構', 'date': '2020-08-19', 'screen': [70, 150], 'width': 820,
      'text': '渋谷駅周辺は、すり鉢状の地形であるため、降雨時の雨水が溜まりやすいという課題がありました。',
      'show': win(S[3], E[3] + 1.0)},
@@ -104,7 +112,7 @@ overlays += [
      'show': win(S[6] + 1.2, S[7] + 1.5)},
     {'type': 'counter', 'screen': [70, 130], 'caption': '西口の雨水貯留管 (2006年度)', 'prefix': '約', 'value': 4000, 'unit': 'm³',
      'countUp': win(S[6] + 3.5, S[6] + 5.5), 'show': win(S[6] + 3.0, S[7] + 0.3)},
-    {'type': 'label', 'text': '東口の貯留槽', 'style': 'tag', 'color': STORE, 'at': EAST, 'offset': [0, 90], 'leader': True,
+    {'type': 'label', 'text': '東口の貯留槽', 'style': 'tag', 'color': STORE, 'at': EAST, 'offset': [0, -120], 'leader': True,
      'show': win(S[7] + 2.2, S[9])},
     {'type': 'counter', 'screen': [70, 130], 'caption': '東口の雨水貯留槽 (2020年)、地下約25 m', 'prefix': '約', 'value': 4000,
      'unit': 'm³', 'countUp': win(S[8] + 3.5, S[8] + 5.5), 'show': win(S[8], S[9] + 0.2)},
