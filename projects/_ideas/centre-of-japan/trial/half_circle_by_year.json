@@ -1,0 +1,93 @@
+[
+ {
+  "year": "1920",
+  "total": 55962000,
+  "centre_lat": 35.4844,
+  "centre_lon": 137.4641,
+  "radius_km": 254.4
+ },
+ {
+  "year": "1940",
+  "total": 71932000,
+  "centre_lat": 35.6152,
+  "centre_lon": 137.6277,
+  "radius_km": 232.7
+ },
+ {
+  "year": "1950",
+  "total": 84113000,
+  "centre_lat": 35.4996,
+  "centre_lon": 137.4395,
+  "radius_km": 252.5
+ },
+ {
+  "year": "1960",
+  "total": 94301000,
+  "centre_lat": 35.6145,
+  "centre_lon": 137.6156,
+  "radius_km": 233.3
+ },
+ {
+  "year": "1970",
+  "total": 104663000,
+  "centre_lat": 35.3105,
+  "centre_lon": 137.5996,
+  "radius_km": 214.3
+ },
+ {
+  "year": "1980",
+  "total": 117058000,
+  "centre_lat": 35.3055,
+  "centre_lon": 137.6215,
+  "radius_km": 212.3
+ },
+ {
+  "year": "1990",
+  "total": 123612000,
+  "centre_lat": 35.2816,
+  "centre_lon": 137.6242,
+  "radius_km": 210.8
+ },
+ {
+  "year": "2000",
+  "total": 126926000,
+  "centre_lat": 35.2953,
+  "centre_lon": 137.6238,
+  "radius_km": 209.9
+ },
+ {
+  "year": "2010",
+  "total": 128054000,
+  "centre_lat": 36.1953,
+  "centre_lon": 138.4062,
+  "radius_km": 205.2
+ },
+ {
+  "year": "2020",
+  "total": 126146000,
+  "centre_lat": 36.2316,
+  "centre_lon": 138.3945,
+  "radius_km": 197.8
+ },
+ {
+  "year": "2030",
+  "total": 120118000,
+  "centre_lat": 36.0125,
+  "centre_lon": 138.4766,
+  "radius_km": 188.6
+ },
+ {
+  "year": "2040",
+  "total": 112834000,
+  "centre_lat": 35.9246,
+  "centre_lon": 138.3809,
+  "radius_km": 178.5
+ },
+ {
+  "year": "2050",
+  "total": 104688000,
+  "centre_lat": 35.893,
+  "centre_lon": 138.3406,
+  "radius_km": 170.7
+ }
+]
