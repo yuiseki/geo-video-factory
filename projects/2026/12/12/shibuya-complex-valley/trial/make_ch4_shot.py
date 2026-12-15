@@ -10,7 +10,7 @@ The layers are make_three_layers.py's (out/layer-{road,jr,shuto}). Each visual w
 - 「下から、国道、鉄道、高速道路」: the camera goes low, across Route 246, so the three stand one over another;
 - 「渋谷区の資料も」: the quote from 渋谷区's council paper ([N8]);
 - 「空中まで、混み合っている」: the photos (PHOTOS) from the street, if any were picked, then the whole valley again.
-The photos are not in git; research/photos-candidates-a.md (slot 4a, 4b) says where each comes from.
+The photos are not in git: fetch_photos.py takes them (slot 4a, 4b) and writes their credits to research/photos.json.
 """
 import json
 from pathlib import Path
@@ -36,7 +36,11 @@ LINES = [
 # what VOICEVOX reads where the text would be misread: 「上の空」 is ウワノソラ (absent-minded)
 SPEECH = {7: '渋谷区の資料も、国道246号の、うえのそらは、鉄道や首都高速の施設で塞がれている、と書いています。'}
 # (file in assets/photos/, caption, credit), shown full screen over the last line; filled in from photos-candidates-a.md
-PHOTOS = []
+CREDITS = {r['file']: r['credit'] for r in json.loads((here.parent / 'research/photos.json').read_text())}
+PHOTOS = [(f, c, CREDITS[f]) for f, c in (
+    ('Shibuya_station_redevelopment,_July_2026_(48965).jpg', '国道246号の上に、JR線と首都高速が重なる (2026年)'),
+    ('Shibuya_station_renewal,_April_2025_(42580).jpg', '国道246号の空を覆う、首都高速 (2025年)'),
+)]
 
 lines, t = [], 0.3
 secs = voice_times.seconds([SPEECH.get(i, text) for i, (text, _) in enumerate(LINES)])
