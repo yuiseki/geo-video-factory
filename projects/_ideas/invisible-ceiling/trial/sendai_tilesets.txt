@@ -1,0 +1,3 @@
+https://assets.cms.plateau.reearth.io/assets/09/6daefd-ecfb-4b0a-b95d-f5b4e6fd61ad/04100_sendai-shi_city_2024_citygml_1_op_bldg_3dtiles_04102_miyagino-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/35/d17bce-10fb-42b7-a31d-b6a37c55ed90/04100_sendai-shi_city_2024_citygml_1_op_bldg_3dtiles_04103_wakabayashi-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/ec/e80d4a-8b3a-4f88-ae4e-d29c9f3e9647/04100_sendai-shi_city_2024_citygml_1_op_bldg_3dtiles_04101_aoba-ku_lod1/tileset.json

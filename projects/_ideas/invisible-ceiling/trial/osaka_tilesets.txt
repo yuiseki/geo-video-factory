@@ -1,0 +1,11 @@
+https://assets.cms.plateau.reearth.io/assets/09/2491e2-5b7b-4908-b207-be3e5f645837/27203_toyonaka-shi_city_2020_citygml_7_op_bldg_3dtiles_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/01/9e98f9-121f-4a18-80c8-32b2c3fc071c/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27111_naniwa-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/37/00bcbf-5b8c-49be-9c89-76a68507aa61/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27106_nishi-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/43/2982ec-f91c-4d81-a70f-d13c997f520a/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27119_abeno-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/6e/cc10bb-07ec-4f6c-949d-aaace115b581/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27128_chuo-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/73/bc9017-e521-43f2-8777-2837eefd9795/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27127_kita-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/84/435ce6-00dd-47fe-87db-19958af5a6ac/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27109_tennoji-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/ba/a16b05-652a-491b-9e0e-b3550398e65f/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27114_higashiyodogawa-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/da/6340ff-d3c4-4e15-8577-975d0ba44446/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27123_yodogawa-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/db/dadcf8-1214-4161-bf22-a60d9142cfc7/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27103_fukushima-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/ea/520f01-415e-424f-a973-6a35856e6430/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27102_miyakojima-ku_lod1/tileset.json

@@ -1,0 +1,3 @@
+https://assets.cms.plateau.reearth.io/assets/1d/4cda01-9592-4d65-a8e7-c1388fde31c7/34100_hiroshima-shi_city_2024_citygml_1_op_bldg_3dtiles_34103_minami-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/9b/776f13-5dfc-4fc9-b358-2cf7a1067cc7/34100_hiroshima-shi_city_2024_citygml_1_op_bldg_3dtiles_34101_naka-ku_lod1/tileset.json
+https://assets.cms.plateau.reearth.io/assets/d3/c2581a-3e4d-4c8a-8720-0df22205699b/34100_hiroshima-shi_city_2024_citygml_1_op_bldg_3dtiles_34104_nishi-ku_lod1/tileset.json
