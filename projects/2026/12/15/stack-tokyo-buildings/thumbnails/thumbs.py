@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = next(p for p in HERE.parents if (p / "packages" / "pipeline").is_dir())
 CACHE = REPO / "tmp" / ".cache" / "plateau-heights" / "2025"
 OUT = HERE / "candidates"
 SHEETS = HERE / "out"
