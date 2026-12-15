@@ -7,7 +7,7 @@ description: 地理解説動画のVOICEVOX音声、複数話者の掛け合い�
 
 話者ごとの役割と口調を決め、1セリフで一つの情報を伝える。話題転換は次の章を予告する会話でつなぎ、章タイトルだけに接続を任せない。固有名詞や読み違いが起きる語には `speech` を指定する。
 
-- VOICEVOX、文字数、間、字幕色、キャッシュ： [references/narration.md](references/narration.md)
+- 1 人語りの声はチャンネル共通で四国めたん「ノーマル」(ID 2、2026-12-15〜、公開済みは変えない)。VOICEVOX、文字数、間、字幕色、キャッシュ： [references/narration.md](references/narration.md)
 - 立ち絵の共通仕様（配置、表情、口パク、まばたき）： [references/reaction.md](references/reaction.md)
 - ずんだもん・四国めたん（PSD + VOICEVOX）： [references/zunda-metan.md](references/zunda-metan.md)
 - ゆっくり霊夢・魔理沙（PNG パーツ + Open JTalk 等）： [references/yukkuri.md](references/yukkuri.md)
