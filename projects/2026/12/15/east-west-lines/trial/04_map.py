@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from shapely import wkb
 REPO = pathlib.Path('/home/yuiseki/Workspaces/repos/__yuiseki/geo-video-factory')
-HERE = REPO / 'projects/_ideas/east-west-lines/trial'
+HERE = REPO / 'projects/2026/12/15/east-west-lines/trial'
 sys.path.insert(0, str(HERE)); import lines as L
 font_manager.fontManager.addfont('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc')
 plt.rcParams['font.family'] = 'Noto Sans CJK JP'

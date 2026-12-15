@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = HERE.parents[5]
 CACHE = REPO / "tmp/.cache/east-west-lines"
 OUT = HERE.parent / "thumbnails" / "candidates"
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"

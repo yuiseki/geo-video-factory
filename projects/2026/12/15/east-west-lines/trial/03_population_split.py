@@ -17,7 +17,7 @@
 import json, math, pathlib, sys
 import duckdb, numpy as np
 REPO = pathlib.Path('/home/yuiseki/Workspaces/repos/__yuiseki/geo-video-factory')
-HERE = REPO / 'projects/_ideas/east-west-lines/trial'
+HERE = REPO / 'projects/2026/12/15/east-west-lines/trial'
 sys.path.insert(0, str(HERE))
 import lines as L
 

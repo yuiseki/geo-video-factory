@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = HERE.parents[5]
 BBOX = (127.5, 30.0, 146.5, 46.0)   # west, south, east, north (沖縄は入れない。本編の地図で別に扱う)
 RES = 0.01
 

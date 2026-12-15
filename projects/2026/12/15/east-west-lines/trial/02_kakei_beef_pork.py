@@ -11,7 +11,7 @@
 import json, pathlib, openpyxl
 REPO = pathlib.Path('/home/yuiseki/Workspaces/repos/__yuiseki/geo-video-factory')
 X = REPO / 'tmp/.cache/east-west-lines/dl_kakei/rank03.xlsx'
-OUT = REPO / 'projects/_ideas/east-west-lines/trial/out/kakei_beef_pork.json'
+OUT = REPO / 'projects/2026/12/15/east-west-lines/trial/out/kakei_beef_pork.json'
 CAP = {'札幌市':'01','青森市':'02','盛岡市':'03','仙台市':'04','秋田市':'05','山形市':'06','福島市':'07','水戸市':'08','宇都宮市':'09','前橋市':'10','さいたま市':'11','千葉市':'12','東京都区部':'13','横浜市':'14','新潟市':'15','富山市':'16','金沢市':'17','福井市':'18','甲府市':'19','長野市':'20','岐阜市':'21','静岡市':'22','名古屋市':'23','津市':'24','大津市':'25','京都市':'26','大阪市':'27','神戸市':'28','奈良市':'29','和歌山市':'30','鳥取市':'31','松江市':'32','岡山市':'33','広島市':'34','山口市':'35','徳島市':'36','高松市':'37','松山市':'38','高知市':'39','福岡市':'40','佐賀市':'41','長崎市':'42','熊本市':'43','大分市':'44','宮崎市':'45','鹿児島市':'46','那覇市':'47'}
 ws = openpyxl.load_workbook(X, read_only=True).worksheets[0]
 rows = list(ws.iter_rows(values_only=True))
