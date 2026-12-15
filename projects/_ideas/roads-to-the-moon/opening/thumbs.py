@@ -6,9 +6,9 @@
 
 The owner's direction (2026-12-15): lift, drop, lift again. The thumbnail and the title lift: "the expressways will
 surely take us to the Moon!". The video drops that (not even once round the Earth), then lifts again with every road.
-  A 宇宙   高速道路をつなげば、月まで行ける！  the Earth with Japan lit, an orange line leaving Japan for the Moon
-  B 網     この高速道路で、月まで行ける！      Japan's expressways lit orange (the opening at "行けるはずです"), the Moon
-  D 高速   高速道路で、月まで行ける！          the Suita junction lit orange (the opening's first seconds), the Moon
+  A 宇宙   高速道路をつなげば、月まで行ける！？ the Earth with Japan lit, an orange line leaving Japan for the Moon
+  B 網     この高速道路で、月まで行ける！？     Japan's expressways lit orange (the opening at "行けるはずです"), the Moon
+  D 高速   高速道路で、月まで行ける！？         the Suita junction lit orange (the opening's first seconds), the Moon
   C 路地   家の前の道で、月へ？                narrow streets lit white: the second lift, kept back (it gives it away)
 No answer is shown: no length past the Earth, nothing reaching the Moon, no distance to the Moon.
 """
@@ -140,7 +140,7 @@ def main() -> None:
         if u > 0.12:
             d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=(255, 255, 255, 210))
     d.line((jx, jy, jx + (1040 - jx) * 0.1, jy + (175 - jy) * 0.1), fill=orange + (255,), width=9)
-    title(a, [("高速道路をつなげば、", orange), ("月まで行ける！", white)], size=96)
+    title(a, [("高速道路をつなげば、", orange), ("月まで行ける！？", white)], size=96)
     save(a, "A-space")
 
     # B: Japan's roads all lit (the opening's last Japan frame), the Moon
@@ -151,7 +151,7 @@ def main() -> None:
                                                                        int(TW * 0.22) + TW, int(TH * 0.12) + TH))
     m = moon(84)
     b.alpha_composite(m, (1130 - m.width // 2, 130 - m.height // 2))
-    title(b, [("この高速道路で、", orange), ("月まで行ける！", white)])
+    title(b, [("この高速道路で、", orange), ("月まで行ける！？", white)])
     save(b, "B-network")
 
     # C: narrow streets lit white, the Moon above them
@@ -167,7 +167,7 @@ def main() -> None:
     dd = crop(frames[int(3.9 * 30)]).convert("RGBA")
     m = moon(96)
     dd.alpha_composite(m, (1100 - m.width // 2, 150 - m.height // 2))
-    title(dd, [("高速道路で、", orange), ("月まで行ける！", white)])
+    title(dd, [("高速道路で、", orange), ("月まで行ける！？", white)])
     save(dd, "D-junction")
 
 
