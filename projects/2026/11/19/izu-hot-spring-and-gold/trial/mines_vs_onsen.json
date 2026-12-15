@@ -1,0 +1,4151 @@
+{
+ "onsen_features": 10327,
+ "hot_springs": 270,
+ "deposits": 12981,
+ "by_mineral": {
+  "鉛, 亜鉛, マンガン, 鉄": {
+   "n": 1,
+   "median_km": 0.17,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 49.54,
+   "spring_within5": 0.0
+  },
+  "カオリン, 耐火粘土": {
+   "n": 1,
+   "median_km": 0.36,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 37.22,
+   "spring_within5": 0.0
+  },
+  "錫, ヒ素": {
+   "n": 1,
+   "median_km": 0.42,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 45.66,
+   "spring_within5": 0.0
+  },
+  "珪酸白土": {
+   "n": 5,
+   "median_km": 0.49,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 2.75,
+   "spring_within5": 1.0
+  },
+  "亜鉛, 鉛, 石膏": {
+   "n": 2,
+   "median_km": 0.74,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 56.89,
+   "spring_within5": 0.0
+  },
+  "耐火粘土, 亜炭": {
+   "n": 1,
+   "median_km": 0.8,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 32.51,
+   "spring_within5": 0.0
+  },
+  "硫化鉄, モリブデン": {
+   "n": 2,
+   "median_km": 0.81,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 15.13,
+   "spring_within5": 0.0
+  },
+  "石炭または亜炭": {
+   "n": 3,
+   "median_km": 1.02,
+   "within2": 0.6667,
+   "within5": 0.6667,
+   "median_spring_km": 10.28,
+   "spring_within5": 0.0
+  },
+  "珪華": {
+   "n": 4,
+   "median_km": 1.16,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 5.6,
+   "spring_within5": 0.0
+  },
+  "金, 銀, 銅, マンガン": {
+   "n": 1,
+   "median_km": 1.16,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 15.9,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 亜鉛, 金, 銀": {
+   "n": 1,
+   "median_km": 1.21,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 1.21,
+   "spring_within5": 1.0
+  },
+  "ろう石, 水銀": {
+   "n": 1,
+   "median_km": 1.22,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 45.51,
+   "spring_within5": 0.0
+  },
+  "硫黄, 珪石": {
+   "n": 2,
+   "median_km": 1.38,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 1.38,
+   "spring_within5": 1.0
+  },
+  "鉛鑛, 亞鉛鑛, 甑土": {
+   "n": 1,
+   "median_km": 1.39,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 51.43,
+   "spring_within5": 0.0
+  },
+  "ヨウ素, メタン": {
+   "n": 6,
+   "median_km": 1.43,
+   "within2": 0.8333,
+   "within5": 1.0,
+   "median_spring_km": 29.76,
+   "spring_within5": 0.0
+  },
+  "ガス井": {
+   "n": 4,
+   "median_km": 1.52,
+   "within2": 0.5,
+   "within5": 0.75,
+   "median_spring_km": 41.27,
+   "spring_within5": 0.0
+  },
+  "硫黄・硫化鉄": {
+   "n": 1,
+   "median_km": 1.53,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 7.96,
+   "spring_within5": 0.0
+  },
+  "アンチモン, 亜鉛, 砒素": {
+   "n": 1,
+   "median_km": 1.58,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 10.55,
+   "spring_within5": 0.0
+  },
+  "褐鉄鉱床": {
+   "n": 4,
+   "median_km": 1.58,
+   "within2": 0.75,
+   "within5": 1.0,
+   "median_spring_km": 27.14,
+   "spring_within5": 0.0
+  },
+  "メタン": {
+   "n": 1,
+   "median_km": 1.6,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 19.34,
+   "spring_within5": 0.0
+  },
+  "石灰華": {
+   "n": 6,
+   "median_km": 1.61,
+   "within2": 0.8333,
+   "within5": 0.8333,
+   "median_spring_km": 39.47,
+   "spring_within5": 0.0
+  },
+  "カリウム": {
+   "n": 1,
+   "median_km": 1.67,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 19.23,
+   "spring_within5": 0.0
+  },
+  "金, 銀, 砒素": {
+   "n": 1,
+   "median_km": 1.67,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 9.8,
+   "spring_within5": 0.0
+  },
+  "銀, マンガン": {
+   "n": 1,
+   "median_km": 1.74,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 31.79,
+   "spring_within5": 0.0
+  },
+  "軟珪石(人口珪砂)": {
+   "n": 1,
+   "median_km": 1.75,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 17.03,
+   "spring_within5": 0.0
+  },
+  "可燃性天然ガス": {
+   "n": 1,
+   "median_km": 1.79,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 1.79,
+   "spring_within5": 1.0
+  },
+  "珪石, 金": {
+   "n": 2,
+   "median_km": 1.8,
+   "within2": 0.5,
+   "within5": 1.0,
+   "median_spring_km": 31.41,
+   "spring_within5": 0.0
+  },
+  "加里": {
+   "n": 1,
+   "median_km": 1.8,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 19.05,
+   "spring_within5": 0.0
+  },
+  "ガス田": {
+   "n": 9,
+   "median_km": 1.86,
+   "within2": 0.5556,
+   "within5": 0.7778,
+   "median_spring_km": 42.07,
+   "spring_within5": 0.1111
+  },
+  "鉄, 硫黄": {
+   "n": 2,
+   "median_km": 1.89,
+   "within2": 0.5,
+   "within5": 1.0,
+   "median_spring_km": 23.8,
+   "spring_within5": 0.0
+  },
+  "輝石": {
+   "n": 2,
+   "median_km": 1.92,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 26.85,
+   "spring_within5": 0.0
+  },
+  "鉄, マンガン, 鉄明礬石": {
+   "n": 1,
+   "median_km": 2.0,
+   "within2": 1.0,
+   "within5": 1.0,
+   "median_spring_km": 28.38,
+   "spring_within5": 0.0
+  },
+  "ろう石, 珪石": {
+   "n": 1,
+   "median_km": 2.01,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 6.36,
+   "spring_within5": 0.0
+  },
+  "カリ": {
+   "n": 1,
+   "median_km": 2.03,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 18.9,
+   "spring_within5": 0.0
+  },
+  "銅, 錫, 金, 銀, 鉛, 亜鉛": {
+   "n": 7,
+   "median_km": 2.05,
+   "within2": 0.4286,
+   "within5": 1.0,
+   "median_spring_km": 46.01,
+   "spring_within5": 0.0
+  },
+  "ガス試掘井": {
+   "n": 1,
+   "median_km": 2.09,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 24.13,
+   "spring_within5": 0.0
+  },
+  "マンガン長石": {
+   "n": 2,
+   "median_km": 2.1,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 18.56,
+   "spring_within5": 0.0
+  },
+  "耐火粘土（木節粘土）": {
+   "n": 12,
+   "median_km": 2.17,
+   "within2": 0.5,
+   "within5": 0.75,
+   "median_spring_km": 48.96,
+   "spring_within5": 0.0
+  },
+  "金, 銀, マンガン, 鉛, 亜鉛": {
+   "n": 1,
+   "median_km": 2.29,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 51.18,
+   "spring_within5": 0.0
+  },
+  "ガス徴地": {
+   "n": 44,
+   "median_km": 2.3,
+   "within2": 0.4545,
+   "within5": 0.7727,
+   "median_spring_km": 27.96,
+   "spring_within5": 0.0455
+  },
+  "カオリン, 粘土": {
+   "n": 1,
+   "median_km": 2.34,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 6.48,
+   "spring_within5": 0.0
+  },
+  "鉄鉱, マンガン, 鉄明礬石": {
+   "n": 1,
+   "median_km": 2.36,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 28.46,
+   "spring_within5": 0.0
+  },
+  "珪石, カオリン": {
+   "n": 1,
+   "median_km": 2.39,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 11.62,
+   "spring_within5": 0.0
+  },
+  "甑土": {
+   "n": 76,
+   "median_km": 2.44,
+   "within2": 0.3553,
+   "within5": 0.9211,
+   "median_spring_km": 27.58,
+   "spring_within5": 0.0
+  },
+  "硫黄, 硫化鉄": {
+   "n": 6,
+   "median_km": 2.47,
+   "within2": 0.3333,
+   "within5": 0.8333,
+   "median_spring_km": 12.4,
+   "spring_within5": 0.3333
+  },
+  "銀鑛": {
+   "n": 2,
+   "median_km": 2.48,
+   "within2": 0.5,
+   "within5": 1.0,
+   "median_spring_km": 23.0,
+   "spring_within5": 0.0
+  },
+  "砂白金・砂クロム": {
+   "n": 1,
+   "median_km": 2.51,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 73.81,
+   "spring_within5": 0.0
+  },
+  "石材": {
+   "n": 12,
+   "median_km": 2.53,
+   "within2": 0.4167,
+   "within5": 0.75,
+   "median_spring_km": 19.3,
+   "spring_within5": 0.0
+  },
+  "トリウム": {
+   "n": 7,
+   "median_km": 2.55,
+   "within2": 0.4286,
+   "within5": 1.0,
+   "median_spring_km": 22.9,
+   "spring_within5": 0.0
+  },
+  "マンガン, 亜鉛, 鉛": {
+   "n": 1,
+   "median_km": 2.59,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 51.63,
+   "spring_within5": 0.0
+  },
+  "銅, 砒素": {
+   "n": 2,
+   "median_km": 2.61,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 47.52,
+   "spring_within5": 0.0
+  },
+  "カリ, アルミニウム": {
+   "n": 2,
+   "median_km": 2.68,
+   "within2": 0.5,
+   "within5": 1.0,
+   "median_spring_km": 14.41,
+   "spring_within5": 0.0
+  },
+  "燐": {
+   "n": 7,
+   "median_km": 2.68,
+   "within2": 0.2857,
+   "within5": 0.5714,
+   "median_spring_km": 47.72,
+   "spring_within5": 0.0
+  },
+  "ロウ石": {
+   "n": 14,
+   "median_km": 2.7,
+   "within2": 0.2143,
+   "within5": 0.7143,
+   "median_spring_km": 6.92,
+   "spring_within5": 0.3571
+  },
+  "ふっ石（沸石）": {
+   "n": 1,
+   "median_km": 2.72,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 15.36,
+   "spring_within5": 0.0
+  },
+  "金、銀": {
+   "n": 1,
+   "median_km": 2.75,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 15.7,
+   "spring_within5": 0.0
+  },
+  "ガス試堀井": {
+   "n": 1,
+   "median_km": 2.76,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 14.72,
+   "spring_within5": 0.0
+  },
+  "耐火粘土(木節粘土)": {
+   "n": 8,
+   "median_km": 2.77,
+   "within2": 0.25,
+   "within5": 0.875,
+   "median_spring_km": 43.92,
+   "spring_within5": 0.0
+  },
+  "浮石砂": {
+   "n": 10,
+   "median_km": 2.77,
+   "within2": 0.4,
+   "within5": 0.6,
+   "median_spring_km": 39.14,
+   "spring_within5": 0.0
+  },
+  "マンガン, 硫黄": {
+   "n": 1,
+   "median_km": 2.79,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 8.36,
+   "spring_within5": 0.0
+  },
+  "マンガン, 珪石": {
+   "n": 1,
+   "median_km": 2.79,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 9.35,
+   "spring_within5": 0.0
+  },
+  "褐鉄, 鉄明礬石": {
+   "n": 2,
+   "median_km": 2.81,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 11.05,
+   "spring_within5": 0.0
+  },
+  "砥石": {
+   "n": 6,
+   "median_km": 2.83,
+   "within2": 0.3333,
+   "within5": 1.0,
+   "median_spring_km": 30.45,
+   "spring_within5": 0.0
+  },
+  "銅, ニッケル": {
+   "n": 2,
+   "median_km": 2.84,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 16.4,
+   "spring_within5": 0.0
+  },
+  "長石及石英": {
+   "n": 1,
+   "median_km": 2.86,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 11.9,
+   "spring_within5": 0.0
+  },
+  "耐火粘土": {
+   "n": 97,
+   "median_km": 2.88,
+   "within2": 0.2887,
+   "within5": 0.7216,
+   "median_spring_km": 35.39,
+   "spring_within5": 0.0
+  },
+  "鉄鉱": {
+   "n": 19,
+   "median_km": 2.89,
+   "within2": 0.3684,
+   "within5": 0.6842,
+   "median_spring_km": 21.44,
+   "spring_within5": 0.0526
+  },
+  "金, 銀, アンチモン": {
+   "n": 3,
+   "median_km": 2.93,
+   "within2": 0.0,
+   "within5": 0.6667,
+   "median_spring_km": 17.56,
+   "spring_within5": 0.0
+  },
+  "硫黄鉱床": {
+   "n": 2,
+   "median_km": 2.93,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 24.76,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 亜鉛, 砒素": {
+   "n": 1,
+   "median_km": 2.98,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 30.52,
+   "spring_within5": 0.0
+  },
+  "かんらん岩": {
+   "n": 3,
+   "median_km": 2.98,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 101.78,
+   "spring_within5": 0.0
+  },
+  "金、銀および銅": {
+   "n": 5,
+   "median_km": 2.98,
+   "within2": 0.4,
+   "within5": 1.0,
+   "median_spring_km": 15.68,
+   "spring_within5": 0.0
+  },
+  "鐵鑛": {
+   "n": 13,
+   "median_km": 3.0,
+   "within2": 0.3846,
+   "within5": 0.8462,
+   "median_spring_km": 34.26,
+   "spring_within5": 0.0769
+  },
+  "陶土(蛙目粘土)": {
+   "n": 3,
+   "median_km": 3.04,
+   "within2": 0.3333,
+   "within5": 0.6667,
+   "median_spring_km": 43.86,
+   "spring_within5": 0.0
+  },
+  "アンチモン, 銅, 鉛, 亜鉛": {
+   "n": 2,
+   "median_km": 3.05,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 45.22,
+   "spring_within5": 0.0
+  },
+  "含滿俺鐵鑛": {
+   "n": 1,
+   "median_km": 3.07,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 15.75,
+   "spring_within5": 0.0
+  },
+  "アンチモニー鉱": {
+   "n": 1,
+   "median_km": 3.08,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 37.28,
+   "spring_within5": 0.0
+  },
+  "マンガン鉱山": {
+   "n": 1,
+   "median_km": 3.14,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 19.22,
+   "spring_within5": 0.0
+  },
+  "マンガン土": {
+   "n": 1,
+   "median_km": 3.15,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 45.08,
+   "spring_within5": 0.0
+  },
+  "マンガン, 鉛, 亜鉛, 金, 銀": {
+   "n": 2,
+   "median_km": 3.15,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 29.55,
+   "spring_within5": 0.0
+  },
+  "硫黄": {
+   "n": 241,
+   "median_km": 3.2,
+   "within2": 0.2863,
+   "within5": 0.7303,
+   "median_spring_km": 17.82,
+   "spring_within5": 0.1867
+  },
+  "銅, 鉛, 亜鉛, アンチモン": {
+   "n": 1,
+   "median_km": 3.21,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 45.1,
+   "spring_within5": 0.0
+  },
+  "硫黄鉱": {
+   "n": 14,
+   "median_km": 3.24,
+   "within2": 0.1429,
+   "within5": 0.8571,
+   "median_spring_km": 10.29,
+   "spring_within5": 0.2143
+  },
+  "硫化鐵鑛": {
+   "n": 8,
+   "median_km": 3.24,
+   "within2": 0.125,
+   "within5": 0.75,
+   "median_spring_km": 17.95,
+   "spring_within5": 0.0
+  },
+  "タングステン, 蒼鉛, 緑柱石": {
+   "n": 2,
+   "median_km": 3.24,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 19.78,
+   "spring_within5": 0.0
+  },
+  "カオリン": {
+   "n": 52,
+   "median_km": 3.26,
+   "within2": 0.2885,
+   "within5": 0.75,
+   "median_spring_km": 17.42,
+   "spring_within5": 0.2115
+  },
+  "金, 銀, 銅, 亜鉛": {
+   "n": 4,
+   "median_km": 3.27,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 19.24,
+   "spring_within5": 0.0
+  },
+  "カオリン, 金, 銀": {
+   "n": 1,
+   "median_km": 3.28,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 13.42,
+   "spring_within5": 0.0
+  },
+  "金, 銀, 銅, 鉛, 亜鉛, 硫化鉄": {
+   "n": 1,
+   "median_km": 3.28,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 9.15,
+   "spring_within5": 0.0
+  },
+  "褐鉄鉱及び鉄明礬石": {
+   "n": 2,
+   "median_km": 3.28,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 11.99,
+   "spring_within5": 0.0
+  },
+  "酸性白土": {
+   "n": 14,
+   "median_km": 3.29,
+   "within2": 0.1429,
+   "within5": 0.9286,
+   "median_spring_km": 17.18,
+   "spring_within5": 0.0
+  },
+  "マンガン鉱": {
+   "n": 12,
+   "median_km": 3.29,
+   "within2": 0.1667,
+   "within5": 0.6667,
+   "median_spring_km": 30.75,
+   "spring_within5": 0.0
+  },
+  "銀, 金, 銅": {
+   "n": 3,
+   "median_km": 3.34,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 7.55,
+   "spring_within5": 0.0
+  },
+  "白土": {
+   "n": 2,
+   "median_km": 3.34,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 25.0,
+   "spring_within5": 0.0
+  },
+  "陶石": {
+   "n": 290,
+   "median_km": 3.35,
+   "within2": 0.2207,
+   "within5": 0.7138,
+   "median_spring_km": 39.13,
+   "spring_within5": 0.1069
+  },
+  "カオリン, 金": {
+   "n": 1,
+   "median_km": 3.37,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 29.36,
+   "spring_within5": 0.0
+  },
+  "天然ガス": {
+   "n": 129,
+   "median_km": 3.41,
+   "within2": 0.3178,
+   "within5": 0.7674,
+   "median_spring_km": 33.38,
+   "spring_within5": 0.0
+  },
+  "銅, マンガン": {
+   "n": 3,
+   "median_km": 3.42,
+   "within2": 0.0,
+   "within5": 0.6667,
+   "median_spring_km": 26.09,
+   "spring_within5": 0.0
+  },
+  "鉄, 硫化鉄鉱": {
+   "n": 1,
+   "median_km": 3.46,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 3.59,
+   "spring_within5": 1.0
+  },
+  "粘土": {
+   "n": 200,
+   "median_km": 3.49,
+   "within2": 0.19,
+   "within5": 0.71,
+   "median_spring_km": 34.94,
+   "spring_within5": 0.01
+  },
+  "珪石, 石灰石": {
+   "n": 4,
+   "median_km": 3.51,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 25.87,
+   "spring_within5": 0.0
+  },
+  "陶土": {
+   "n": 98,
+   "median_km": 3.53,
+   "within2": 0.2347,
+   "within5": 0.6939,
+   "median_spring_km": 43.26,
+   "spring_within5": 0.0
+  },
+  "タングステン, 蒼鉛, ベリリウム": {
+   "n": 3,
+   "median_km": 3.53,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 19.4,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 亜鉛, 褐鉄鉱": {
+   "n": 1,
+   "median_km": 3.53,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 45.48,
+   "spring_within5": 0.0
+  },
+  "石灰石, 珪灰石": {
+   "n": 1,
+   "median_km": 3.54,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 78.3,
+   "spring_within5": 0.0
+  },
+  "磁鉄鉱": {
+   "n": 6,
+   "median_km": 3.55,
+   "within2": 0.1667,
+   "within5": 0.6667,
+   "median_spring_km": 20.75,
+   "spring_within5": 0.0
+  },
+  "亜炭および石炭": {
+   "n": 22,
+   "median_km": 3.56,
+   "within2": 0.1818,
+   "within5": 0.7727,
+   "median_spring_km": 39.81,
+   "spring_within5": 0.0
+  },
+  "石油": {
+   "n": 157,
+   "median_km": 3.59,
+   "within2": 0.2166,
+   "within5": 0.7261,
+   "median_spring_km": 45.47,
+   "spring_within5": 0.0064
+  },
+  "褐炭": {
+   "n": 93,
+   "median_km": 3.61,
+   "within2": 0.2151,
+   "within5": 0.7527,
+   "median_spring_km": 44.33,
+   "spring_within5": 0.0
+  },
+  "金, 鉛": {
+   "n": 3,
+   "median_km": 3.64,
+   "within2": 0.0,
+   "within5": 0.6667,
+   "median_spring_km": 30.33,
+   "spring_within5": 0.3333
+  },
+  "鉄, 硫化鉄": {
+   "n": 1,
+   "median_km": 3.71,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 3.82,
+   "spring_within5": 1.0
+  },
+  "石英砂": {
+   "n": 4,
+   "median_km": 3.71,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 46.35,
+   "spring_within5": 0.0
+  },
+  "陶土（蛙目粘土）": {
+   "n": 28,
+   "median_km": 3.76,
+   "within2": 0.1429,
+   "within5": 0.8571,
+   "median_spring_km": 44.72,
+   "spring_within5": 0.0
+  },
+  "銅, ウラン": {
+   "n": 3,
+   "median_km": 3.76,
+   "within2": 0.0,
+   "within5": 0.6667,
+   "median_spring_km": 38.11,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 金": {
+   "n": 2,
+   "median_km": 3.77,
+   "within2": 0.5,
+   "within5": 0.5,
+   "median_spring_km": 23.26,
+   "spring_within5": 0.0
+  },
+  "ベントナイト": {
+   "n": 45,
+   "median_km": 3.81,
+   "within2": 0.0889,
+   "within5": 0.5778,
+   "median_spring_km": 17.36,
+   "spring_within5": 0.0667
+  },
+  "珪砂, 粘土": {
+   "n": 4,
+   "median_km": 3.81,
+   "within2": 0.0,
+   "within5": 0.75,
+   "median_spring_km": 44.94,
+   "spring_within5": 0.0
+  },
+  "硫化鉄, 銅": {
+   "n": 6,
+   "median_km": 3.83,
+   "within2": 0.0,
+   "within5": 0.6667,
+   "median_spring_km": 33.5,
+   "spring_within5": 0.1667
+  },
+  "アンチモン, 金": {
+   "n": 4,
+   "median_km": 3.87,
+   "within2": 0.25,
+   "within5": 0.5,
+   "median_spring_km": 44.62,
+   "spring_within5": 0.0
+  },
+  "石膏, 鉛": {
+   "n": 1,
+   "median_km": 3.87,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 24.16,
+   "spring_within5": 0.0
+  },
+  "石膏, 金": {
+   "n": 2,
+   "median_km": 3.9,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 10.58,
+   "spring_within5": 0.0
+  },
+  "銅など": {
+   "n": 4,
+   "median_km": 3.91,
+   "within2": 0.0,
+   "within5": 0.75,
+   "median_spring_km": 34.75,
+   "spring_within5": 0.0
+  },
+  "金, 銀, 銅, 鉛, 亜鉛": {
+   "n": 33,
+   "median_km": 3.94,
+   "within2": 0.2121,
+   "within5": 0.6667,
+   "median_spring_km": 21.9,
+   "spring_within5": 0.0
+  },
+  "石灰石, 珪石": {
+   "n": 3,
+   "median_km": 3.94,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 30.8,
+   "spring_within5": 0.0
+  },
+  "粘土, 珪砂": {
+   "n": 8,
+   "median_km": 3.97,
+   "within2": 0.125,
+   "within5": 0.75,
+   "median_spring_km": 47.35,
+   "spring_within5": 0.0
+  },
+  "鉛, 銀, 亜鉛": {
+   "n": 1,
+   "median_km": 4.01,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 47.06,
+   "spring_within5": 0.0
+  },
+  "トリウム, 錫": {
+   "n": 1,
+   "median_km": 4.02,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 21.53,
+   "spring_within5": 0.0
+  },
+  "珪石, 明礬石": {
+   "n": 1,
+   "median_km": 4.02,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 11.64,
+   "spring_within5": 0.0
+  },
+  "金鑛": {
+   "n": 23,
+   "median_km": 4.04,
+   "within2": 0.1739,
+   "within5": 0.5652,
+   "median_spring_km": 25.18,
+   "spring_within5": 0.0
+  },
+  "砂白金, 砂クローム": {
+   "n": 2,
+   "median_km": 4.06,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 74.26,
+   "spring_within5": 0.0
+  },
+  "褐炭及び亜炭": {
+   "n": 3,
+   "median_km": 4.07,
+   "within2": 0.0,
+   "within5": 0.6667,
+   "median_spring_km": 47.27,
+   "spring_within5": 0.0
+  },
+  "金, 銅, 亜鉛": {
+   "n": 3,
+   "median_km": 4.09,
+   "within2": 0.0,
+   "within5": 0.6667,
+   "median_spring_km": 14.51,
+   "spring_within5": 0.3333
+  },
+  "鉛, 亜鉛, 銀": {
+   "n": 6,
+   "median_km": 4.1,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 22.04,
+   "spring_within5": 0.0
+  },
+  "マンガン, けい石": {
+   "n": 1,
+   "median_km": 4.11,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 77.39,
+   "spring_within5": 0.0
+  },
+  "鉄, 磁硫鉄鉱": {
+   "n": 1,
+   "median_km": 4.12,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 47.11,
+   "spring_within5": 0.0
+  },
+  "重石鑛": {
+   "n": 6,
+   "median_km": 4.13,
+   "within2": 0.1667,
+   "within5": 0.6667,
+   "median_spring_km": 11.57,
+   "spring_within5": 0.0
+  },
+  "銅, 亜鉛, 鉛": {
+   "n": 42,
+   "median_km": 4.16,
+   "within2": 0.1667,
+   "within5": 0.619,
+   "median_spring_km": 17.17,
+   "spring_within5": 0.0
+  },
+  "金, 銅, 石膏": {
+   "n": 1,
+   "median_km": 4.2,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 4.83,
+   "spring_within5": 1.0
+  },
+  "砒石": {
+   "n": 1,
+   "median_km": 4.22,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 32.65,
+   "spring_within5": 0.0
+  },
+  "ガス徴候地": {
+   "n": 3,
+   "median_km": 4.22,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 45.46,
+   "spring_within5": 0.0
+  },
+  "銀, 金": {
+   "n": 13,
+   "median_km": 4.27,
+   "within2": 0.2308,
+   "within5": 0.6154,
+   "median_spring_km": 15.63,
+   "spring_within5": 0.0769
+  },
+  "満俺": {
+   "n": 4,
+   "median_km": 4.28,
+   "within2": 0.0,
+   "within5": 0.75,
+   "median_spring_km": 32.24,
+   "spring_within5": 0.0
+  },
+  "砂鉄": {
+   "n": 74,
+   "median_km": 4.29,
+   "within2": 0.2027,
+   "within5": 0.5946,
+   "median_spring_km": 40.11,
+   "spring_within5": 0.0
+  },
+  "銅, 金, 銀": {
+   "n": 10,
+   "median_km": 4.3,
+   "within2": 0.1,
+   "within5": 0.8,
+   "median_spring_km": 21.59,
+   "spring_within5": 0.0
+  },
+  "金鑛, 銅鑛": {
+   "n": 5,
+   "median_km": 4.31,
+   "within2": 0.2,
+   "within5": 0.6,
+   "median_spring_km": 44.02,
+   "spring_within5": 0.0
+  },
+  "砂鉄, チタン": {
+   "n": 9,
+   "median_km": 4.34,
+   "within2": 0.3333,
+   "within5": 0.5556,
+   "median_spring_km": 13.45,
+   "spring_within5": 0.0
+  },
+  "耐火材料": {
+   "n": 2,
+   "median_km": 4.37,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 11.17,
+   "spring_within5": 0.0
+  },
+  "タングステン, 鉛, 亜鉛": {
+   "n": 3,
+   "median_km": 4.43,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 28.35,
+   "spring_within5": 0.0
+  },
+  "ざくろ石, 石灰岩": {
+   "n": 1,
+   "median_km": 4.45,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 9.02,
+   "spring_within5": 0.0
+  },
+  "重晶石, 金": {
+   "n": 1,
+   "median_km": 4.46,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 86.28,
+   "spring_within5": 0.0
+  },
+  "石炭ないし亜炭": {
+   "n": 1,
+   "median_km": 4.46,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 15.75,
+   "spring_within5": 0.0
+  },
+  "銅, 硫化鉄鉱": {
+   "n": 1,
+   "median_km": 4.46,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 15.65,
+   "spring_within5": 0.0
+  },
+  "珪砂": {
+   "n": 49,
+   "median_km": 4.48,
+   "within2": 0.1837,
+   "within5": 0.5918,
+   "median_spring_km": 29.42,
+   "spring_within5": 0.0612
+  },
+  "金, 銅, 亜鉛, バリウム": {
+   "n": 1,
+   "median_km": 4.49,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 12.99,
+   "spring_within5": 0.0
+  },
+  "珪砂, 耐火粘土": {
+   "n": 13,
+   "median_km": 4.51,
+   "within2": 0.1538,
+   "within5": 0.7692,
+   "median_spring_km": 49.29,
+   "spring_within5": 0.0
+  },
+  "石膏, 銅": {
+   "n": 3,
+   "median_km": 4.57,
+   "within2": 0.3333,
+   "within5": 0.6667,
+   "median_spring_km": 28.31,
+   "spring_within5": 0.0
+  },
+  "銀, 硫化鉄": {
+   "n": 1,
+   "median_km": 4.58,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 31.22,
+   "spring_within5": 0.0
+  },
+  "金, アンチモン": {
+   "n": 5,
+   "median_km": 4.58,
+   "within2": 0.2,
+   "within5": 0.6,
+   "median_spring_km": 17.01,
+   "spring_within5": 0.0
+  },
+  "銅, 亜鉛, 硫化鉄": {
+   "n": 1,
+   "median_km": 4.6,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 99.45,
+   "spring_within5": 0.0
+  },
+  "鉄, 金": {
+   "n": 1,
+   "median_km": 4.61,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 41.69,
+   "spring_within5": 0.0
+  },
+  "硫化鉄, 鉛, 亜鉛": {
+   "n": 3,
+   "median_km": 4.61,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 32.68,
+   "spring_within5": 0.0
+  },
+  "長石, 珪石": {
+   "n": 11,
+   "median_km": 4.62,
+   "within2": 0.2727,
+   "within5": 0.5455,
+   "median_spring_km": 34.42,
+   "spring_within5": 0.0
+  },
+  "亜鉛, バリウム": {
+   "n": 1,
+   "median_km": 4.64,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 12.87,
+   "spring_within5": 0.0
+  },
+  "苦灰石": {
+   "n": 1,
+   "median_km": 4.65,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 93.53,
+   "spring_within5": 0.0
+  },
+  "石墨": {
+   "n": 14,
+   "median_km": 4.66,
+   "within2": 0.0714,
+   "within5": 0.5,
+   "median_spring_km": 34.95,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 硫化鉄": {
+   "n": 3,
+   "median_km": 4.67,
+   "within2": 0.3333,
+   "within5": 0.6667,
+   "median_spring_km": 39.19,
+   "spring_within5": 0.0
+  },
+  "金, 錫": {
+   "n": 2,
+   "median_km": 4.68,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 42.33,
+   "spring_within5": 0.0
+  },
+  "蛍石, 銅": {
+   "n": 3,
+   "median_km": 4.7,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 21.25,
+   "spring_within5": 0.0
+  },
+  "亜炭": {
+   "n": 400,
+   "median_km": 4.7,
+   "within2": 0.1275,
+   "within5": 0.53,
+   "median_spring_km": 23.52,
+   "spring_within5": 0.01
+  },
+  "鉄鉱, 鉄明礬石, マンガン": {
+   "n": 1,
+   "median_km": 4.71,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 34.36,
+   "spring_within5": 0.0
+  },
+  "モリブデン": {
+   "n": 110,
+   "median_km": 4.71,
+   "within2": 0.2091,
+   "within5": 0.5273,
+   "median_spring_km": 22.98,
+   "spring_within5": 0.0091
+  },
+  "銅鉱, 亜鉛鉱": {
+   "n": 1,
+   "median_km": 4.71,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 21.7,
+   "spring_within5": 0.0
+  },
+  "銅, 銀": {
+   "n": 39,
+   "median_km": 4.73,
+   "within2": 0.1026,
+   "within5": 0.5128,
+   "median_spring_km": 19.19,
+   "spring_within5": 0.0769
+  },
+  "鉄": {
+   "n": 337,
+   "median_km": 4.75,
+   "within2": 0.1929,
+   "within5": 0.5371,
+   "median_spring_km": 28.56,
+   "spring_within5": 0.0772
+  },
+  "ガス徴": {
+   "n": 22,
+   "median_km": 4.78,
+   "within2": 0.0909,
+   "within5": 0.5455,
+   "median_spring_km": 44.9,
+   "spring_within5": 0.0
+  },
+  "銅, 亜鉛, モリブデン": {
+   "n": 1,
+   "median_km": 4.78,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 20.44,
+   "spring_within5": 0.0
+  },
+  "金, ろう石": {
+   "n": 1,
+   "median_km": 4.8,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 12.32,
+   "spring_within5": 0.0
+  },
+  "タングステン, モリブテン": {
+   "n": 2,
+   "median_km": 4.83,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 17.04,
+   "spring_within5": 0.0
+  },
+  "ペグマタイト": {
+   "n": 8,
+   "median_km": 4.83,
+   "within2": 0.125,
+   "within5": 0.5,
+   "median_spring_km": 20.99,
+   "spring_within5": 0.0
+  },
+  "亜鉛鉱": {
+   "n": 2,
+   "median_km": 4.84,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 25.36,
+   "spring_within5": 0.0
+  },
+  "亜炭, 炭質物": {
+   "n": 21,
+   "median_km": 4.84,
+   "within2": 0.0,
+   "within5": 0.5238,
+   "median_spring_km": 26.04,
+   "spring_within5": 0.0
+  },
+  "滿俺鑛": {
+   "n": 32,
+   "median_km": 4.88,
+   "within2": 0.0938,
+   "within5": 0.5625,
+   "median_spring_km": 36.52,
+   "spring_within5": 0.0312
+  },
+  "重晶石": {
+   "n": 18,
+   "median_km": 4.89,
+   "within2": 0.0556,
+   "within5": 0.5,
+   "median_spring_km": 41.86,
+   "spring_within5": 0.0
+  },
+  "鉛, 金": {
+   "n": 1,
+   "median_km": 4.89,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 23.54,
+   "spring_within5": 0.0
+  },
+  "リン": {
+   "n": 4,
+   "median_km": 4.92,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 40.49,
+   "spring_within5": 0.0
+  },
+  "パーライト": {
+   "n": 10,
+   "median_km": 4.93,
+   "within2": 0.1,
+   "within5": 0.5,
+   "median_spring_km": 20.96,
+   "spring_within5": 0.0
+  },
+  "モリブデン鉱, タングステン": {
+   "n": 2,
+   "median_km": 4.94,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 17.16,
+   "spring_within5": 0.0
+  },
+  "オパール": {
+   "n": 2,
+   "median_km": 4.97,
+   "within2": 0.0,
+   "within5": 1.0,
+   "median_spring_km": 36.11,
+   "spring_within5": 0.0
+  },
+  "ニッケル": {
+   "n": 24,
+   "median_km": 4.98,
+   "within2": 0.25,
+   "within5": 0.5,
+   "median_spring_km": 37.62,
+   "spring_within5": 0.0
+  },
+  "アンチモニ": {
+   "n": 7,
+   "median_km": 4.99,
+   "within2": 0.0,
+   "within5": 0.5714,
+   "median_spring_km": 98.94,
+   "spring_within5": 0.0
+  },
+  "珪藻土": {
+   "n": 66,
+   "median_km": 5.02,
+   "within2": 0.1212,
+   "within5": 0.4848,
+   "median_spring_km": 27.44,
+   "spring_within5": 0.0
+  },
+  "鉛, 亜鉛, 銅, 硫化鉄": {
+   "n": 4,
+   "median_km": 5.06,
+   "within2": 0.25,
+   "within5": 0.5,
+   "median_spring_km": 57.33,
+   "spring_within5": 0.0
+  },
+  "硫化鉄鉱": {
+   "n": 19,
+   "median_km": 5.06,
+   "within2": 0.1053,
+   "within5": 0.4737,
+   "median_spring_km": 44.12,
+   "spring_within5": 0.0
+  },
+  "金, 銀, 銅": {
+   "n": 36,
+   "median_km": 5.07,
+   "within2": 0.0833,
+   "within5": 0.5,
+   "median_spring_km": 29.78,
+   "spring_within5": 0.0
+  },
+  "ゼオライト": {
+   "n": 6,
+   "median_km": 5.08,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 12.48,
+   "spring_within5": 0.0
+  },
+  "鉛, 亜鉛, 銅": {
+   "n": 22,
+   "median_km": 5.09,
+   "within2": 0.2273,
+   "within5": 0.4545,
+   "median_spring_km": 28.3,
+   "spring_within5": 0.1364
+  },
+  "石灰石, ドロマイト": {
+   "n": 11,
+   "median_km": 5.12,
+   "within2": 0.0,
+   "within5": 0.3636,
+   "median_spring_km": 47.01,
+   "spring_within5": 0.0
+  },
+  "褐鉄鉱": {
+   "n": 55,
+   "median_km": 5.13,
+   "within2": 0.1636,
+   "within5": 0.4909,
+   "median_spring_km": 16.6,
+   "spring_within5": 0.2182
+  },
+  "タングステン, 銅": {
+   "n": 8,
+   "median_km": 5.15,
+   "within2": 0.125,
+   "within5": 0.5,
+   "median_spring_km": 32.74,
+   "spring_within5": 0.0
+  },
+  "硫化鉄, 金": {
+   "n": 1,
+   "median_km": 5.15,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 34.21,
+   "spring_within5": 0.0
+  },
+  "真珠岩": {
+   "n": 1,
+   "median_km": 5.16,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 71.57,
+   "spring_within5": 0.0
+  },
+  "滑石, アスベスト": {
+   "n": 1,
+   "median_km": 5.19,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 8.57,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 黄鉄鉱, 亜鉛": {
+   "n": 4,
+   "median_km": 5.21,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 10.48,
+   "spring_within5": 0.25
+  },
+  "磁硫鉄鉱, 黄鉄鉱, 黄銅鉱": {
+   "n": 1,
+   "median_km": 5.22,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 53.39,
+   "spring_within5": 0.0
+  },
+  "石膏": {
+   "n": 66,
+   "median_km": 5.22,
+   "within2": 0.1667,
+   "within5": 0.4848,
+   "median_spring_km": 20.71,
+   "spring_within5": 0.0909
+  },
+  "カオリン, ろう石": {
+   "n": 2,
+   "median_km": 5.23,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 15.4,
+   "spring_within5": 0.0
+  },
+  "マンガン, アンチモン": {
+   "n": 1,
+   "median_km": 5.24,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 100.07,
+   "spring_within5": 0.0
+  },
+  "硯石": {
+   "n": 4,
+   "median_km": 5.24,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 20.19,
+   "spring_within5": 0.0
+  },
+  "水銀": {
+   "n": 142,
+   "median_km": 5.3,
+   "within2": 0.1479,
+   "within5": 0.4577,
+   "median_spring_km": 46.12,
+   "spring_within5": 0.0211
+  },
+  "鏡鉄鉱": {
+   "n": 1,
+   "median_km": 5.31,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 93.01,
+   "spring_within5": 0.0
+  },
+  "銅, 金, 鉛, 亜鉛": {
+   "n": 2,
+   "median_km": 5.33,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 39.05,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, スズ": {
+   "n": 1,
+   "median_km": 5.33,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 75.57,
+   "spring_within5": 0.0
+  },
+  "銅, モリブデン": {
+   "n": 2,
+   "median_km": 5.34,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 36.35,
+   "spring_within5": 0.0
+  },
+  "錫, ヒ素, 亜鉛": {
+   "n": 1,
+   "median_km": 5.35,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 32.09,
+   "spring_within5": 0.0
+  },
+  "銀, 鉛, 亜鉛, 銅": {
+   "n": 1,
+   "median_km": 5.36,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 23.48,
+   "spring_within5": 0.0
+  },
+  "明礬石": {
+   "n": 6,
+   "median_km": 5.36,
+   "within2": 0.1667,
+   "within5": 0.5,
+   "median_spring_km": 24.91,
+   "spring_within5": 0.0
+  },
+  "銀": {
+   "n": 44,
+   "median_km": 5.37,
+   "within2": 0.0,
+   "within5": 0.4773,
+   "median_spring_km": 28.19,
+   "spring_within5": 0.0
+  },
+  "アンチモン, 硫化鉄": {
+   "n": 1,
+   "median_km": 5.38,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 40.79,
+   "spring_within5": 0.0
+  },
+  "硫黄, 鉄": {
+   "n": 4,
+   "median_km": 5.4,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 18.03,
+   "spring_within5": 0.0
+  },
+  "砒素, タングステン, ビスマス": {
+   "n": 1,
+   "median_km": 5.41,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 27.61,
+   "spring_within5": 0.0
+  },
+  "亜鉛": {
+   "n": 32,
+   "median_km": 5.42,
+   "within2": 0.1562,
+   "within5": 0.4062,
+   "median_spring_km": 29.97,
+   "spring_within5": 0.0
+  },
+  "砒素, タングステン, 蒼鉛": {
+   "n": 2,
+   "median_km": 5.43,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 27.6,
+   "spring_within5": 0.0
+  },
+  "粘土鉱物": {
+   "n": 8,
+   "median_km": 5.43,
+   "within2": 0.125,
+   "within5": 0.375,
+   "median_spring_km": 22.95,
+   "spring_within5": 0.0
+  },
+  "長石": {
+   "n": 109,
+   "median_km": 5.44,
+   "within2": 0.0642,
+   "within5": 0.4587,
+   "median_spring_km": 29.0,
+   "spring_within5": 0.0183
+  },
+  "亞鉛鑛": {
+   "n": 9,
+   "median_km": 5.46,
+   "within2": 0.1111,
+   "within5": 0.4444,
+   "median_spring_km": 31.06,
+   "spring_within5": 0.0
+  },
+  "タングステン, 金": {
+   "n": 4,
+   "median_km": 5.48,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 20.84,
+   "spring_within5": 0.0
+  },
+  "石綿": {
+   "n": 28,
+   "median_km": 5.49,
+   "within2": 0.0,
+   "within5": 0.3929,
+   "median_spring_km": 63.02,
+   "spring_within5": 0.0
+  },
+  "珪石、明ばん石": {
+   "n": 1,
+   "median_km": 5.51,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 9.08,
+   "spring_within5": 0.0
+  },
+  "螢石": {
+   "n": 17,
+   "median_km": 5.51,
+   "within2": 0.0588,
+   "within5": 0.3529,
+   "median_spring_km": 29.84,
+   "spring_within5": 0.1176
+  },
+  "石炭": {
+   "n": 902,
+   "median_km": 5.52,
+   "within2": 0.122,
+   "within5": 0.4335,
+   "median_spring_km": 40.7,
+   "spring_within5": 0.0188
+  },
+  "石油, 天然ガス": {
+   "n": 1,
+   "median_km": 5.52,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 56.19,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 錫, 砒素": {
+   "n": 1,
+   "median_km": 5.53,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 31.96,
+   "spring_within5": 0.0
+  },
+  "燐, 石灰石": {
+   "n": 2,
+   "median_km": 5.54,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 16.9,
+   "spring_within5": 0.0
+  },
+  "輝水鉛鉱": {
+   "n": 10,
+   "median_km": 5.55,
+   "within2": 0.1,
+   "within5": 0.4,
+   "median_spring_km": 11.83,
+   "spring_within5": 0.0
+  },
+  "油井": {
+   "n": 49,
+   "median_km": 5.57,
+   "within2": 0.0816,
+   "within5": 0.4694,
+   "median_spring_km": 21.27,
+   "spring_within5": 0.0
+  },
+  "黄鉄鉱, 黄銅鉱, 磁鉄鉱": {
+   "n": 1,
+   "median_km": 5.57,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 52.47,
+   "spring_within5": 0.0
+  },
+  "チタン, 鉄": {
+   "n": 15,
+   "median_km": 5.59,
+   "within2": 0.1333,
+   "within5": 0.4,
+   "median_spring_km": 33.31,
+   "spring_within5": 0.0667
+  },
+  "錫鑛": {
+   "n": 2,
+   "median_km": 5.62,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 22.91,
+   "spring_within5": 0.0
+  },
+  "珪石, 長石": {
+   "n": 77,
+   "median_km": 5.64,
+   "within2": 0.039,
+   "within5": 0.3636,
+   "median_spring_km": 29.18,
+   "spring_within5": 0.0649
+  },
+  "蝋石": {
+   "n": 13,
+   "median_km": 5.65,
+   "within2": 0.0,
+   "within5": 0.3846,
+   "median_spring_km": 33.14,
+   "spring_within5": 0.0
+  },
+  "モリブテン": {
+   "n": 10,
+   "median_km": 5.66,
+   "within2": 0.1,
+   "within5": 0.2,
+   "median_spring_km": 12.05,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 亜鉛, 金": {
+   "n": 1,
+   "median_km": 5.66,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 28.51,
+   "spring_within5": 0.0
+  },
+  "硫化鉄, 銅, 鉛, 亜鉛": {
+   "n": 4,
+   "median_km": 5.66,
+   "within2": 0.0,
+   "within5": 0.25,
+   "median_spring_km": 35.58,
+   "spring_within5": 0.0
+  },
+  "硫化鉄鉱, 鉄, 硫黄": {
+   "n": 1,
+   "median_km": 5.68,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 11.57,
+   "spring_within5": 0.0
+  },
+  "硫黄, 硫化鉄鉱, 鉄": {
+   "n": 1,
+   "median_km": 5.68,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 11.95,
+   "spring_within5": 0.0
+  },
+  "珪石": {
+   "n": 326,
+   "median_km": 5.7,
+   "within2": 0.0736,
+   "within5": 0.4018,
+   "median_spring_km": 30.54,
+   "spring_within5": 0.0092
+  },
+  "石油井": {
+   "n": 1,
+   "median_km": 5.73,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 211.71,
+   "spring_within5": 0.0
+  },
+  "全部": {
+   "n": 12981,
+   "median_km": 5.75,
+   "within2": 0.1206,
+   "within5": 0.4238,
+   "median_spring_km": 32.97,
+   "spring_within5": 0.0274
+  },
+  "陶石, 粘土": {
+   "n": 1,
+   "median_km": 5.76,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 132.5,
+   "spring_within5": 0.0
+  },
+  "耐火粘土, 珪砂": {
+   "n": 2,
+   "median_km": 5.76,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 31.79,
+   "spring_within5": 0.0
+  },
+  "ウラン": {
+   "n": 23,
+   "median_km": 5.77,
+   "within2": 0.0435,
+   "within5": 0.3478,
+   "median_spring_km": 11.31,
+   "spring_within5": 0.0435
+  },
+  "蛍石": {
+   "n": 36,
+   "median_km": 5.8,
+   "within2": 0.1111,
+   "within5": 0.3333,
+   "median_spring_km": 21.36,
+   "spring_within5": 0.0556
+  },
+  "石灰土": {
+   "n": 1,
+   "median_km": 5.82,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 42.06,
+   "spring_within5": 0.0
+  },
+  "アンチモン・金・銀": {
+   "n": 9,
+   "median_km": 5.83,
+   "within2": 0.3333,
+   "within5": 0.4444,
+   "median_spring_km": 59.49,
+   "spring_within5": 0.0
+  },
+  "銅, 亜鉛, 銀": {
+   "n": 2,
+   "median_km": 5.84,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 21.3,
+   "spring_within5": 0.0
+  },
+  "銅, 鉄": {
+   "n": 16,
+   "median_km": 5.85,
+   "within2": 0.125,
+   "within5": 0.3125,
+   "median_spring_km": 35.83,
+   "spring_within5": 0.0
+  },
+  "銅鑛": {
+   "n": 199,
+   "median_km": 5.89,
+   "within2": 0.0754,
+   "within5": 0.392,
+   "median_spring_km": 27.35,
+   "spring_within5": 0.0201
+  },
+  "金, 銀, マンガン": {
+   "n": 2,
+   "median_km": 5.91,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 23.87,
+   "spring_within5": 0.0
+  },
+  "銅, 硫化鉄": {
+   "n": 67,
+   "median_km": 5.92,
+   "within2": 0.1493,
+   "within5": 0.4179,
+   "median_spring_km": 19.73,
+   "spring_within5": 0.2537
+  },
+  "金, 銀, 鉛, 亜鉛": {
+   "n": 3,
+   "median_km": 5.94,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 24.71,
+   "spring_within5": 0.0
+  },
+  "鉛, 銅": {
+   "n": 1,
+   "median_km": 5.95,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 21.96,
+   "spring_within5": 0.0
+  },
+  "金, 銀, 鉛": {
+   "n": 2,
+   "median_km": 5.96,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 24.91,
+   "spring_within5": 0.0
+  },
+  "絹雲母": {
+   "n": 5,
+   "median_km": 5.97,
+   "within2": 0.4,
+   "within5": 0.4,
+   "median_spring_km": 34.09,
+   "spring_within5": 0.0
+  },
+  "アンチモン, 硫化鉄鉱": {
+   "n": 1,
+   "median_km": 6.01,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 40.2,
+   "spring_within5": 0.0
+  },
+  "金, 鉛, 亜鉛": {
+   "n": 3,
+   "median_km": 6.02,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 28.89,
+   "spring_within5": 0.0
+  },
+  "金, 銀, 銅, 鉛, 亜鉛, マンガン, 硫化鉄": {
+   "n": 1,
+   "median_km": 6.04,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 6.04,
+   "spring_within5": 0.0
+  },
+  "金, 亜鉛": {
+   "n": 2,
+   "median_km": 6.04,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 26.1,
+   "spring_within5": 0.0
+  },
+  "金": {
+   "n": 489,
+   "median_km": 6.04,
+   "within2": 0.1227,
+   "within5": 0.3906,
+   "median_spring_km": 29.49,
+   "spring_within5": 0.0082
+  },
+  "鉄, 硫化鉄, 硫黄": {
+   "n": 2,
+   "median_km": 6.04,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 64.26,
+   "spring_within5": 0.0
+  },
+  "銅, 亜鉛, 金": {
+   "n": 1,
+   "median_km": 6.06,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 60.25,
+   "spring_within5": 0.0
+  },
+  "銅": {
+   "n": 1306,
+   "median_km": 6.07,
+   "within2": 0.0919,
+   "within5": 0.3966,
+   "median_spring_km": 32.66,
+   "spring_within5": 0.0176
+  },
+  "セリサイト": {
+   "n": 20,
+   "median_km": 6.07,
+   "within2": 0.15,
+   "within5": 0.25,
+   "median_spring_km": 8.73,
+   "spring_within5": 0.2
+  },
+  "銀, 銅": {
+   "n": 30,
+   "median_km": 6.09,
+   "within2": 0.0,
+   "within5": 0.4,
+   "median_spring_km": 28.25,
+   "spring_within5": 0.0
+  },
+  "鉛, 亜鉛, 鉄": {
+   "n": 3,
+   "median_km": 6.1,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 20.26,
+   "spring_within5": 0.0
+  },
+  "含銅硫化鉄": {
+   "n": 33,
+   "median_km": 6.11,
+   "within2": 0.0909,
+   "within5": 0.4545,
+   "median_spring_km": 69.07,
+   "spring_within5": 0.0
+  },
+  "コバルト": {
+   "n": 3,
+   "median_km": 6.13,
+   "within2": 0.0,
+   "within5": 0.3333,
+   "median_spring_km": 10.08,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 鉛, 硫化鉄": {
+   "n": 1,
+   "median_km": 6.13,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 20.05,
+   "spring_within5": 0.0
+  },
+  "硫化鉄": {
+   "n": 129,
+   "median_km": 6.13,
+   "within2": 0.155,
+   "within5": 0.4031,
+   "median_spring_km": 34.31,
+   "spring_within5": 0.0465
+  },
+  "タングステン": {
+   "n": 85,
+   "median_km": 6.14,
+   "within2": 0.0588,
+   "within5": 0.4,
+   "median_spring_km": 24.21,
+   "spring_within5": 0.0235
+  },
+  "銀, 亜鉛": {
+   "n": 1,
+   "median_km": 6.16,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 21.32,
+   "spring_within5": 0.0
+  },
+  "石膏, 亜鉛, 鉛, 銅": {
+   "n": 11,
+   "median_km": 6.18,
+   "within2": 0.0,
+   "within5": 0.3636,
+   "median_spring_km": 28.12,
+   "spring_within5": 0.0
+  },
+  "銅, 亜鉛, 銀, 鉛": {
+   "n": 5,
+   "median_km": 6.19,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 15.11,
+   "spring_within5": 0.0
+  },
+  "硫化鉄, 硫黄": {
+   "n": 1,
+   "median_km": 6.2,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 65.06,
+   "spring_within5": 0.0
+  },
+  "放射性鉱物": {
+   "n": 3,
+   "median_km": 6.21,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 31.56,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 亜鉛, 硫化鉄": {
+   "n": 7,
+   "median_km": 6.22,
+   "within2": 0.1429,
+   "within5": 0.4286,
+   "median_spring_km": 46.49,
+   "spring_within5": 0.0
+  },
+  "鉄, チタン": {
+   "n": 18,
+   "median_km": 6.28,
+   "within2": 0.1667,
+   "within5": 0.4444,
+   "median_spring_km": 47.53,
+   "spring_within5": 0.1111
+  },
+  "銅, 亜鉛": {
+   "n": 113,
+   "median_km": 6.3,
+   "within2": 0.0531,
+   "within5": 0.354,
+   "median_spring_km": 26.45,
+   "spring_within5": 0.0
+  },
+  "金, 銀, 銅, 鉛": {
+   "n": 3,
+   "median_km": 6.3,
+   "within2": 0.0,
+   "within5": 0.3333,
+   "median_spring_km": 21.87,
+   "spring_within5": 0.0
+  },
+  "金, 銀": {
+   "n": 487,
+   "median_km": 6.3,
+   "within2": 0.1027,
+   "within5": 0.3696,
+   "median_spring_km": 29.58,
+   "spring_within5": 0.0103
+  },
+  "銅鑛, 鉛鑛, 亞鉛鑛": {
+   "n": 1,
+   "median_km": 6.31,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 45.14,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛": {
+   "n": 41,
+   "median_km": 6.32,
+   "within2": 0.0732,
+   "within5": 0.2927,
+   "median_spring_km": 28.31,
+   "spring_within5": 0.0244
+  },
+  "銀, 銅, 鉛, 亜鉛": {
+   "n": 5,
+   "median_km": 6.34,
+   "within2": 0.0,
+   "within5": 0.2,
+   "median_spring_km": 16.45,
+   "spring_within5": 0.0
+  },
+  "亜炭及び石炭": {
+   "n": 32,
+   "median_km": 6.35,
+   "within2": 0.0625,
+   "within5": 0.375,
+   "median_spring_km": 17.64,
+   "spring_within5": 0.0
+  },
+  "黒鉛": {
+   "n": 50,
+   "median_km": 6.37,
+   "within2": 0.08,
+   "within5": 0.42,
+   "median_spring_km": 38.94,
+   "spring_within5": 0.0
+  },
+  "錫, 銅": {
+   "n": 7,
+   "median_km": 6.37,
+   "within2": 0.1429,
+   "within5": 0.2857,
+   "median_spring_km": 31.6,
+   "spring_within5": 0.0
+  },
+  "雲母": {
+   "n": 1,
+   "median_km": 6.44,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 15.82,
+   "spring_within5": 0.0
+  },
+  "銀鉱, 銅鉱": {
+   "n": 1,
+   "median_km": 6.46,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 33.19,
+   "spring_within5": 0.0
+  },
+  "水鉛鑛": {
+   "n": 2,
+   "median_km": 6.47,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 34.94,
+   "spring_within5": 0.0
+  },
+  "ガス": {
+   "n": 16,
+   "median_km": 6.5,
+   "within2": 0.0,
+   "within5": 0.25,
+   "median_spring_km": 80.82,
+   "spring_within5": 0.0
+  },
+  "鉛, 金, 銀": {
+   "n": 1,
+   "median_km": 6.5,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 17.94,
+   "spring_within5": 0.0
+  },
+  "砒鉱": {
+   "n": 1,
+   "median_km": 6.57,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 41.76,
+   "spring_within5": 0.0
+  },
+  "硫化鉄, 亜鉛": {
+   "n": 2,
+   "median_km": 6.59,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 36.43,
+   "spring_within5": 0.0
+  },
+  "錫": {
+   "n": 9,
+   "median_km": 6.59,
+   "within2": 0.0,
+   "within5": 0.2222,
+   "median_spring_km": 50.75,
+   "spring_within5": 0.0
+  },
+  "滑石": {
+   "n": 110,
+   "median_km": 6.63,
+   "within2": 0.1273,
+   "within5": 0.4091,
+   "median_spring_km": 23.46,
+   "spring_within5": 0.0455
+  },
+  "アンチモン": {
+   "n": 65,
+   "median_km": 6.63,
+   "within2": 0.0308,
+   "within5": 0.1846,
+   "median_spring_km": 25.08,
+   "spring_within5": 0.0769
+  },
+  "石灰石": {
+   "n": 435,
+   "median_km": 6.65,
+   "within2": 0.0713,
+   "within5": 0.3609,
+   "median_spring_km": 39.12,
+   "spring_within5": 0.023
+  },
+  "ろう石": {
+   "n": 134,
+   "median_km": 6.66,
+   "within2": 0.1269,
+   "within5": 0.3731,
+   "median_spring_km": 33.74,
+   "spring_within5": 0.0373
+  },
+  "ざくろ石, 珪灰石, 透輝石": {
+   "n": 2,
+   "median_km": 6.68,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 35.89,
+   "spring_within5": 0.0
+  },
+  "銅, 石膏": {
+   "n": 2,
+   "median_km": 6.74,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 23.86,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 銀": {
+   "n": 2,
+   "median_km": 6.77,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 30.69,
+   "spring_within5": 0.0
+  },
+  "黄鉄鉱": {
+   "n": 8,
+   "median_km": 6.78,
+   "within2": 0.25,
+   "within5": 0.5,
+   "median_spring_km": 51.72,
+   "spring_within5": 0.125
+  },
+  "亜鉛, 鉛 ": {
+   "n": 1,
+   "median_km": 6.78,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 20.41,
+   "spring_within5": 0.0
+  },
+  "溶性燐肥": {
+   "n": 2,
+   "median_km": 6.79,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 38.03,
+   "spring_within5": 0.0
+  },
+  "黒曜石": {
+   "n": 2,
+   "median_km": 6.79,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 20.88,
+   "spring_within5": 0.0
+  },
+  "煉瓦粘土": {
+   "n": 1,
+   "median_km": 6.89,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 7.46,
+   "spring_within5": 0.0
+  },
+  "硫化鉄鉱, 銅": {
+   "n": 1,
+   "median_km": 6.9,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 11.92,
+   "spring_within5": 0.0
+  },
+  "水銀, 銅": {
+   "n": 1,
+   "median_km": 6.9,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 35.16,
+   "spring_within5": 0.0
+  },
+  "天然瓦斯": {
+   "n": 70,
+   "median_km": 6.9,
+   "within2": 0.0857,
+   "within5": 0.2714,
+   "median_spring_km": 38.25,
+   "spring_within5": 0.0
+  },
+  "金, クローム, アンチモニー": {
+   "n": 1,
+   "median_km": 6.91,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 25.35,
+   "spring_within5": 0.0
+  },
+  "鉛鑛, 亞鉛鑛": {
+   "n": 2,
+   "median_km": 6.94,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 41.0,
+   "spring_within5": 0.0
+  },
+  "安質母尼鑛": {
+   "n": 5,
+   "median_km": 6.95,
+   "within2": 0.0,
+   "within5": 0.4,
+   "median_spring_km": 7.73,
+   "spring_within5": 0.2
+  },
+  "水銀鑛": {
+   "n": 1,
+   "median_km": 6.96,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 127.95,
+   "spring_within5": 0.0
+  },
+  "銀, 鉛, 亜鉛": {
+   "n": 7,
+   "median_km": 6.96,
+   "within2": 0.1429,
+   "within5": 0.2857,
+   "median_spring_km": 18.39,
+   "spring_within5": 0.0
+  },
+  "ヒ素": {
+   "n": 1,
+   "median_km": 6.97,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 6.97,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 亜鉛, 石膏": {
+   "n": 2,
+   "median_km": 6.97,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 27.7,
+   "spring_within5": 0.0
+  },
+  "金, 銅, 鉛, 亜鉛": {
+   "n": 1,
+   "median_km": 6.97,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 11.99,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 鉛, 銀": {
+   "n": 2,
+   "median_km": 6.98,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 38.31,
+   "spring_within5": 0.0
+  },
+  "マンガン, 石膏": {
+   "n": 1,
+   "median_km": 6.99,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 36.01,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 銅": {
+   "n": 14,
+   "median_km": 6.99,
+   "within2": 0.0714,
+   "within5": 0.4286,
+   "median_spring_km": 22.02,
+   "spring_within5": 0.0714
+  },
+  "石灰岩": {
+   "n": 128,
+   "median_km": 6.99,
+   "within2": 0.0547,
+   "within5": 0.25,
+   "median_spring_km": 29.57,
+   "spring_within5": 0.0078
+  },
+  "柘榴石": {
+   "n": 1,
+   "median_km": 7.02,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 20.78,
+   "spring_within5": 0.0
+  },
+  "陶石, ろう石": {
+   "n": 3,
+   "median_km": 7.02,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 18.17,
+   "spring_within5": 0.0
+  },
+  "褐鉄": {
+   "n": 5,
+   "median_km": 7.02,
+   "within2": 0.0,
+   "within5": 0.2,
+   "median_spring_km": 10.38,
+   "spring_within5": 0.2
+  },
+  "銅鑛, 亞鉛鑛": {
+   "n": 5,
+   "median_km": 7.04,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 40.03,
+   "spring_within5": 0.0
+  },
+  "けい石, マンガン": {
+   "n": 1,
+   "median_km": 7.05,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 73.76,
+   "spring_within5": 0.0
+  },
+  "銅, 銀, 金": {
+   "n": 1,
+   "median_km": 7.06,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 18.73,
+   "spring_within5": 0.0
+  },
+  "銅, 金": {
+   "n": 32,
+   "median_km": 7.06,
+   "within2": 0.0312,
+   "within5": 0.3438,
+   "median_spring_km": 31.21,
+   "spring_within5": 0.0312
+  },
+  "アスベスト": {
+   "n": 8,
+   "median_km": 7.06,
+   "within2": 0.0,
+   "within5": 0.25,
+   "median_spring_km": 76.16,
+   "spring_within5": 0.0
+  },
+  "アンチモン, 銀": {
+   "n": 1,
+   "median_km": 7.07,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 63.85,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 亜鉛, 銀": {
+   "n": 5,
+   "median_km": 7.08,
+   "within2": 0.2,
+   "within5": 0.2,
+   "median_spring_km": 36.66,
+   "spring_within5": 0.0
+  },
+  "琥珀": {
+   "n": 1,
+   "median_km": 7.11,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 83.21,
+   "spring_within5": 0.0
+  },
+  "金, 銅": {
+   "n": 47,
+   "median_km": 7.15,
+   "within2": 0.0638,
+   "within5": 0.3404,
+   "median_spring_km": 28.52,
+   "spring_within5": 0.0
+  },
+  "銅および硫化鉄+E9422": {
+   "n": 1,
+   "median_km": 7.2,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 62.25,
+   "spring_within5": 0.0
+  },
+  "鉛, 銀": {
+   "n": 3,
+   "median_km": 7.2,
+   "within2": 0.3333,
+   "within5": 0.3333,
+   "median_spring_km": 22.91,
+   "spring_within5": 0.0
+  },
+  "銀, 鉛": {
+   "n": 3,
+   "median_km": 7.24,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 36.44,
+   "spring_within5": 0.0
+  },
+  "大理石": {
+   "n": 8,
+   "median_km": 7.26,
+   "within2": 0.0,
+   "within5": 0.125,
+   "median_spring_km": 40.2,
+   "spring_within5": 0.0
+  },
+  "石英および長石": {
+   "n": 4,
+   "median_km": 7.26,
+   "within2": 0.25,
+   "within5": 0.25,
+   "median_spring_km": 20.71,
+   "spring_within5": 0.0
+  },
+  "金・銀": {
+   "n": 9,
+   "median_km": 7.3,
+   "within2": 0.4444,
+   "within5": 0.4444,
+   "median_spring_km": 14.94,
+   "spring_within5": 0.0
+  },
+  "大理石, 石灰石": {
+   "n": 1,
+   "median_km": 7.31,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 39.89,
+   "spring_within5": 0.0
+  },
+  "ガスおよび石油試堀井": {
+   "n": 4,
+   "median_km": 7.33,
+   "within2": 0.0,
+   "within5": 0.25,
+   "median_spring_km": 44.32,
+   "spring_within5": 0.0
+  },
+  "マンガン, 金, 銀": {
+   "n": 2,
+   "median_km": 7.33,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 17.38,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 鉛": {
+   "n": 29,
+   "median_km": 7.41,
+   "within2": 0.069,
+   "within5": 0.2069,
+   "median_spring_km": 37.24,
+   "spring_within5": 0.0
+  },
+  "金鉱, 銀鉱": {
+   "n": 2,
+   "median_km": 7.42,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 22.76,
+   "spring_within5": 0.0
+  },
+  "鉛, 亜鉛": {
+   "n": 184,
+   "median_km": 7.49,
+   "within2": 0.1793,
+   "within5": 0.3261,
+   "median_spring_km": 31.83,
+   "spring_within5": 0.0707
+  },
+  "銅および硫化鉄": {
+   "n": 8,
+   "median_km": 7.57,
+   "within2": 0.125,
+   "within5": 0.375,
+   "median_spring_km": 46.51,
+   "spring_within5": 0.0
+  },
+  "硫化鉄, 鉛, 亜鉛, 銅": {
+   "n": 4,
+   "median_km": 7.57,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 42.77,
+   "spring_within5": 0.0
+  },
+  "鉄その他": {
+   "n": 3,
+   "median_km": 7.65,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 95.69,
+   "spring_within5": 0.0
+  },
+  "海緑石": {
+   "n": 5,
+   "median_km": 7.67,
+   "within2": 0.4,
+   "within5": 0.4,
+   "median_spring_km": 43.93,
+   "spring_within5": 0.0
+  },
+  "鉄, 砒素": {
+   "n": 2,
+   "median_km": 7.68,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 24.81,
+   "spring_within5": 0.0
+  },
+  "マンガン": {
+   "n": 1524,
+   "median_km": 7.69,
+   "within2": 0.0663,
+   "within5": 0.2631,
+   "median_spring_km": 35.98,
+   "spring_within5": 0.0059
+  },
+  "銅, 鉛, 亜鉛": {
+   "n": 281,
+   "median_km": 7.7,
+   "within2": 0.0925,
+   "within5": 0.2776,
+   "median_spring_km": 23.45,
+   "spring_within5": 0.0285
+  },
+  "金, アンチモン, ホウ素": {
+   "n": 1,
+   "median_km": 7.72,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 44.95,
+   "spring_within5": 0.0
+  },
+  "ひすい": {
+   "n": 7,
+   "median_km": 7.72,
+   "within2": 0.1429,
+   "within5": 0.1429,
+   "median_spring_km": 18.72,
+   "spring_within5": 0.0
+  },
+  "電気石": {
+   "n": 1,
+   "median_km": 7.73,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 43.63,
+   "spring_within5": 0.0
+  },
+  "ドロマイト": {
+   "n": 55,
+   "median_km": 7.79,
+   "within2": 0.0182,
+   "within5": 0.1818,
+   "median_spring_km": 43.42,
+   "spring_within5": 0.0
+  },
+  "ウラン, 硫黄": {
+   "n": 1,
+   "median_km": 7.84,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 69.08,
+   "spring_within5": 0.0
+  },
+  "鉛鑛": {
+   "n": 2,
+   "median_km": 7.84,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 30.96,
+   "spring_within5": 0.0
+  },
+  "銅, 金, 銀, 鉛": {
+   "n": 1,
+   "median_km": 7.85,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 7.85,
+   "spring_within5": 0.0
+  },
+  "鉛": {
+   "n": 16,
+   "median_km": 7.86,
+   "within2": 0.0625,
+   "within5": 0.3125,
+   "median_spring_km": 36.68,
+   "spring_within5": 0.0
+  },
+  "石灰岩, ドロマイト": {
+   "n": 1,
+   "median_km": 7.87,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 40.92,
+   "spring_within5": 0.0
+  },
+  "ガス微地": {
+   "n": 1,
+   "median_km": 7.97,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 35.13,
+   "spring_within5": 0.0
+  },
+  "銅, タングステン, 螢石": {
+   "n": 1,
+   "median_km": 8.0,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 43.75,
+   "spring_within5": 0.0
+  },
+  "銅, タングステン, 蛍石": {
+   "n": 1,
+   "median_km": 8.02,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 43.74,
+   "spring_within5": 0.0
+  },
+  "タングステン, 錫": {
+   "n": 8,
+   "median_km": 8.03,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 36.84,
+   "spring_within5": 0.0
+  },
+  "アンチモニー, 金, 銀": {
+   "n": 1,
+   "median_km": 8.05,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 29.5,
+   "spring_within5": 0.0
+  },
+  "カオリン, 水銀": {
+   "n": 1,
+   "median_km": 8.09,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 17.57,
+   "spring_within5": 0.0
+  },
+  "石英": {
+   "n": 2,
+   "median_km": 8.12,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 43.32,
+   "spring_within5": 0.0
+  },
+  "錫, 銅, 鉛, 亜鉛": {
+   "n": 26,
+   "median_km": 8.17,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 36.44,
+   "spring_within5": 0.0
+  },
+  "瀝青炭": {
+   "n": 11,
+   "median_km": 8.17,
+   "within2": 0.0,
+   "within5": 0.1818,
+   "median_spring_km": 25.86,
+   "spring_within5": 0.0
+  },
+  "油徴": {
+   "n": 196,
+   "median_km": 8.2,
+   "within2": 0.1122,
+   "within5": 0.2245,
+   "median_spring_km": 76.34,
+   "spring_within5": 0.0306
+  },
+  "金・銀・アンチモン": {
+   "n": 4,
+   "median_km": 8.2,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 61.56,
+   "spring_within5": 0.0
+  },
+  "けい石": {
+   "n": 9,
+   "median_km": 8.21,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 22.87,
+   "spring_within5": 0.0
+  },
+  "クローム鉄鉱": {
+   "n": 2,
+   "median_km": 8.29,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 72.88,
+   "spring_within5": 0.0
+  },
+  "錫, 硫化鉄": {
+   "n": 3,
+   "median_km": 8.3,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 40.83,
+   "spring_within5": 0.0
+  },
+  "とう石（陶石）": {
+   "n": 2,
+   "median_km": 8.3,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 28.31,
+   "spring_within5": 0.0
+  },
+  "銅・黄鉄鉱": {
+   "n": 57,
+   "median_km": 8.32,
+   "within2": 0.0351,
+   "within5": 0.2456,
+   "median_spring_km": 100.9,
+   "spring_within5": 0.0
+  },
+  "砒鑛": {
+   "n": 8,
+   "median_km": 8.33,
+   "within2": 0.0,
+   "within5": 0.375,
+   "median_spring_km": 40.82,
+   "spring_within5": 0.0
+  },
+  "金, 鉄": {
+   "n": 2,
+   "median_km": 8.34,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 32.87,
+   "spring_within5": 0.0
+  },
+  "ドロマイト, 石灰石": {
+   "n": 5,
+   "median_km": 8.47,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 41.8,
+   "spring_within5": 0.0
+  },
+  "銅, タングステン": {
+   "n": 6,
+   "median_km": 8.5,
+   "within2": 0.0,
+   "within5": 0.3333,
+   "median_spring_km": 16.21,
+   "spring_within5": 0.0
+  },
+  "金, 硫化鉄": {
+   "n": 3,
+   "median_km": 8.53,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 39.67,
+   "spring_within5": 0.0
+  },
+  "鉛, 亜鉛, 硫化鉄": {
+   "n": 6,
+   "median_km": 8.53,
+   "within2": 0.0,
+   "within5": 0.1667,
+   "median_spring_km": 35.51,
+   "spring_within5": 0.0
+  },
+  "ヒ素, 亜鉛": {
+   "n": 1,
+   "median_km": 8.54,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 30.52,
+   "spring_within5": 0.0
+  },
+  "鉛, 亜鉛, 硫化鉄鉱": {
+   "n": 3,
+   "median_km": 8.58,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 19.59,
+   "spring_within5": 0.0
+  },
+  "銀, 銅, 鉛": {
+   "n": 1,
+   "median_km": 8.6,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 53.78,
+   "spring_within5": 0.0
+  },
+  "銅, 錫": {
+   "n": 3,
+   "median_km": 8.6,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 40.58,
+   "spring_within5": 0.0
+  },
+  "石灰": {
+   "n": 11,
+   "median_km": 8.61,
+   "within2": 0.0,
+   "within5": 0.0909,
+   "median_spring_km": 28.54,
+   "spring_within5": 0.0
+  },
+  "鉛, 亜鉛, 銅, 金, 銀, 鉄": {
+   "n": 1,
+   "median_km": 8.63,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 19.9,
+   "spring_within5": 0.0
+  },
+  "砂チタン": {
+   "n": 5,
+   "median_km": 8.76,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 73.89,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 銅, 硫化鉄": {
+   "n": 2,
+   "median_km": 8.79,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 51.89,
+   "spring_within5": 0.0
+  },
+  "銅, 黄鉄鉱": {
+   "n": 7,
+   "median_km": 8.89,
+   "within2": 0.0,
+   "within5": 0.2857,
+   "median_spring_km": 24.35,
+   "spring_within5": 0.0
+  },
+  "石油・ガス井": {
+   "n": 18,
+   "median_km": 8.96,
+   "within2": 0.0556,
+   "within5": 0.2222,
+   "median_spring_km": 37.16,
+   "spring_within5": 0.0
+  },
+  "鉄, 銅": {
+   "n": 9,
+   "median_km": 8.97,
+   "within2": 0.2222,
+   "within5": 0.3333,
+   "median_spring_km": 41.65,
+   "spring_within5": 0.0
+  },
+  "砒素, 銅, 鉛": {
+   "n": 2,
+   "median_km": 9.03,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 24.72,
+   "spring_within5": 0.0
+  },
+  "タングステン, モリブデン": {
+   "n": 3,
+   "median_km": 9.17,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 41.86,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 錫": {
+   "n": 1,
+   "median_km": 9.21,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 36.13,
+   "spring_within5": 0.0
+  },
+  "モリブデン, 鉛, 亜鉛": {
+   "n": 4,
+   "median_km": 9.27,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 10.58,
+   "spring_within5": 0.0
+  },
+  "珪石, マンガン": {
+   "n": 2,
+   "median_km": 9.28,
+   "within2": 0.0,
+   "within5": 0.5,
+   "median_spring_km": 15.02,
+   "spring_within5": 0.5
+  },
+  "石膏, 亜鉛": {
+   "n": 1,
+   "median_km": 9.31,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 24.06,
+   "spring_within5": 0.0
+  },
+  "蝋石・陶石": {
+   "n": 7,
+   "median_km": 9.31,
+   "within2": 0.0,
+   "within5": 0.1429,
+   "median_spring_km": 36.9,
+   "spring_within5": 0.0
+  },
+  "タルク": {
+   "n": 7,
+   "median_km": 9.33,
+   "within2": 0.0,
+   "within5": 0.1429,
+   "median_spring_km": 21.2,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 石膏": {
+   "n": 1,
+   "median_km": 9.34,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 24.15,
+   "spring_within5": 0.0
+  },
+  "鉛, 亜鉛, 銅, 金, 銀": {
+   "n": 1,
+   "median_km": 9.36,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 117.07,
+   "spring_within5": 0.0
+  },
+  "マンガン, 鉛, 亜鉛, 銅": {
+   "n": 1,
+   "median_km": 9.46,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 18.74,
+   "spring_within5": 0.0
+  },
+  "マンガン, 鉛, 亜鉛": {
+   "n": 1,
+   "median_km": 9.47,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 18.79,
+   "spring_within5": 0.0
+  },
+  "マンガン, 銅, 鉛, 亜鉛": {
+   "n": 1,
+   "median_km": 9.53,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 18.77,
+   "spring_within5": 0.0
+  },
+  "鉛, 亜鉛, 銅, 銀": {
+   "n": 2,
+   "median_km": 9.59,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 66.02,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 銀, 鉛": {
+   "n": 1,
+   "median_km": 9.59,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 36.73,
+   "spring_within5": 0.0
+  },
+  "砒素": {
+   "n": 20,
+   "median_km": 9.77,
+   "within2": 0.0,
+   "within5": 0.25,
+   "median_spring_km": 34.14,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 銅, 鉛, 銀, 錫": {
+   "n": 1,
+   "median_km": 9.84,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 33.4,
+   "spring_within5": 0.0
+  },
+  "銀鉱": {
+   "n": 1,
+   "median_km": 9.85,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 28.12,
+   "spring_within5": 0.0
+  },
+  "砂金": {
+   "n": 5,
+   "median_km": 9.86,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 52.52,
+   "spring_within5": 0.0
+  },
+  "紫水晶": {
+   "n": 1,
+   "median_km": 9.89,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 19.63,
+   "spring_within5": 0.0
+  },
+  "瑪瑙": {
+   "n": 1,
+   "median_km": 9.9,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 135.36,
+   "spring_within5": 0.0
+  },
+  "アンチモニー": {
+   "n": 9,
+   "median_km": 9.93,
+   "within2": 0.0,
+   "within5": 0.2222,
+   "median_spring_km": 48.7,
+   "spring_within5": 0.0
+  },
+  "けい砂（珪砂）": {
+   "n": 1,
+   "median_km": 9.96,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 33.67,
+   "spring_within5": 0.0
+  },
+  "ヒ素, 銅": {
+   "n": 2,
+   "median_km": 10.04,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 43.67,
+   "spring_within5": 0.0
+  },
+  "鉛鉱": {
+   "n": 1,
+   "median_km": 10.08,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 24.0,
+   "spring_within5": 0.0
+  },
+  "鉄, 亜鉛": {
+   "n": 2,
+   "median_km": 10.14,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 41.84,
+   "spring_within5": 0.0
+  },
+  "石炭及び亜炭": {
+   "n": 3,
+   "median_km": 10.19,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 12.04,
+   "spring_within5": 0.0
+  },
+  "銅鉱": {
+   "n": 38,
+   "median_km": 10.27,
+   "within2": 0.1053,
+   "within5": 0.1316,
+   "median_spring_km": 20.22,
+   "spring_within5": 0.0
+  },
+  "銅鉱, 錫鉱": {
+   "n": 1,
+   "median_km": 10.29,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 24.5,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 鉛, 銅, 石膏": {
+   "n": 2,
+   "median_km": 10.3,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 12.87,
+   "spring_within5": 0.0
+  },
+  "砒鉱, 褐鉄鉱": {
+   "n": 1,
+   "median_km": 10.3,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 31.49,
+   "spring_within5": 0.0
+  },
+  "錫鉱, タングステン鉱": {
+   "n": 1,
+   "median_km": 10.33,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 25.61,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 鉄": {
+   "n": 3,
+   "median_km": 10.48,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 23.2,
+   "spring_within5": 0.0
+  },
+  "沸石": {
+   "n": 3,
+   "median_km": 10.51,
+   "within2": 0.0,
+   "within5": 0.3333,
+   "median_spring_km": 13.08,
+   "spring_within5": 0.0
+  },
+  "チタン": {
+   "n": 2,
+   "median_km": 10.56,
+   "within2": 0.5,
+   "within5": 0.5,
+   "median_spring_km": 44.23,
+   "spring_within5": 0.0
+  },
+  "金, 砒素": {
+   "n": 1,
+   "median_km": 10.57,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 53.46,
+   "spring_within5": 0.0
+  },
+  "亜鉛鉱, 鉛鉱": {
+   "n": 1,
+   "median_km": 10.59,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 24.38,
+   "spring_within5": 0.0
+  },
+  "金鑛, 銀鑛": {
+   "n": 4,
+   "median_km": 10.59,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 17.21,
+   "spring_within5": 0.0
+  },
+  "石膏, ベントナイト": {
+   "n": 1,
+   "median_km": 10.6,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 21.74,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 鉄, 銅, 鉛, マンガン": {
+   "n": 1,
+   "median_km": 10.61,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 24.28,
+   "spring_within5": 0.0
+  },
+  "蛍石, 珪石": {
+   "n": 2,
+   "median_km": 10.67,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 14.07,
+   "spring_within5": 0.0
+  },
+  "重晶石, カオリン": {
+   "n": 1,
+   "median_km": 10.69,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 32.14,
+   "spring_within5": 0.0
+  },
+  "クローム": {
+   "n": 52,
+   "median_km": 10.72,
+   "within2": 0.0192,
+   "within5": 0.1154,
+   "median_spring_km": 37.32,
+   "spring_within5": 0.0
+  },
+  "銅鑛, 鉛鑛": {
+   "n": 2,
+   "median_km": 10.75,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 33.25,
+   "spring_within5": 0.0
+  },
+  "銅, 硫化鉄, 鉛": {
+   "n": 1,
+   "median_km": 10.84,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 10.84,
+   "spring_within5": 0.0
+  },
+  "黒鉛, 磁硫鉄鉱": {
+   "n": 1,
+   "median_km": 10.86,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 126.78,
+   "spring_within5": 0.0
+  },
+  "クロム": {
+   "n": 106,
+   "median_km": 10.87,
+   "within2": 0.0283,
+   "within5": 0.1038,
+   "median_spring_km": 48.72,
+   "spring_within5": 0.0
+  },
+  "鉄, 銅, 亜鉛": {
+   "n": 1,
+   "median_km": 10.88,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 22.48,
+   "spring_within5": 0.0
+  },
+  "クローム鉱": {
+   "n": 7,
+   "median_km": 10.89,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 45.92,
+   "spring_within5": 0.0
+  },
+  "硫化鉄, 銅, 鉛": {
+   "n": 1,
+   "median_km": 10.89,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 10.89,
+   "spring_within5": 0.0
+  },
+  "磁硫鉄鉱": {
+   "n": 7,
+   "median_km": 10.97,
+   "within2": 0.0,
+   "within5": 0.2857,
+   "median_spring_km": 109.19,
+   "spring_within5": 0.0
+  },
+  "鉄, 銀": {
+   "n": 1,
+   "median_km": 10.97,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 31.94,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 亜鉛, マンガン, 硫化鉄": {
+   "n": 1,
+   "median_km": 11.09,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 13.75,
+   "spring_within5": 0.0
+  },
+  "鉛, 亜鉛, マンガン": {
+   "n": 3,
+   "median_km": 11.09,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 14.58,
+   "spring_within5": 0.0
+  },
+  "長石, カオリン": {
+   "n": 1,
+   "median_km": 11.13,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 13.67,
+   "spring_within5": 0.0
+  },
+  "砂クローム": {
+   "n": 4,
+   "median_km": 11.14,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 82.56,
+   "spring_within5": 0.0
+  },
+  "白金, 金": {
+   "n": 1,
+   "median_km": 11.17,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 122.76,
+   "spring_within5": 0.0
+  },
+  "亜鉛, 銅, 鉛, 錫, タングステン": {
+   "n": 1,
+   "median_km": 11.2,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 26.18,
+   "spring_within5": 0.0
+  },
+  "鉄, 銅, 石灰石": {
+   "n": 2,
+   "median_km": 11.28,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 31.66,
+   "spring_within5": 0.0
+  },
+  "金, 銅, 鉛": {
+   "n": 2,
+   "median_km": 11.29,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 51.85,
+   "spring_within5": 0.0
+  },
+  "金, タングステン": {
+   "n": 7,
+   "median_km": 11.35,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 43.13,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 亞鉛": {
+   "n": 1,
+   "median_km": 11.48,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 31.64,
+   "spring_within5": 0.0
+  },
+  "自然銅鉱床": {
+   "n": 1,
+   "median_km": 11.5,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 92.96,
+   "spring_within5": 0.0
+  },
+  "磁流鉄鉱": {
+   "n": 2,
+   "median_km": 11.74,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 70.64,
+   "spring_within5": 0.0
+  },
+  "銀, 銅, 亜鉛": {
+   "n": 1,
+   "median_km": 11.76,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 22.8,
+   "spring_within5": 0.0
+  },
+  "石灰石（結晶質）": {
+   "n": 2,
+   "median_km": 11.77,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 42.17,
+   "spring_within5": 0.0
+  },
+  "ニッケル, 黒鉛": {
+   "n": 1,
+   "median_km": 11.85,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 128.03,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 亜鉛, マンガン": {
+   "n": 2,
+   "median_km": 11.87,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 11.91,
+   "spring_within5": 0.0
+  },
+  "格魯謨鐵鑛": {
+   "n": 8,
+   "median_km": 11.91,
+   "within2": 0.125,
+   "within5": 0.125,
+   "median_spring_km": 117.13,
+   "spring_within5": 0.0
+  },
+  "かつ炭": {
+   "n": 1,
+   "median_km": 12.0,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 18.69,
+   "spring_within5": 0.0
+  },
+  "錫, 砒素": {
+   "n": 2,
+   "median_km": 12.34,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 41.32,
+   "spring_within5": 0.0
+  },
+  "鉛, 銅, 銀": {
+   "n": 3,
+   "median_km": 12.36,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 37.09,
+   "spring_within5": 0.0
+  },
+  "ガーネット": {
+   "n": 1,
+   "median_km": 12.43,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 47.44,
+   "spring_within5": 0.0
+  },
+  "ドロマイト, 石灰石, 大理石": {
+   "n": 1,
+   "median_km": 12.5,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 38.36,
+   "spring_within5": 0.0
+  },
+  "鉄, モリブデン": {
+   "n": 2,
+   "median_km": 12.58,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 54.21,
+   "spring_within5": 0.0
+  },
+  "クロム鉄鉱床": {
+   "n": 10,
+   "median_km": 12.64,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 66.23,
+   "spring_within5": 0.0
+  },
+  "アスベスト, 滑石": {
+   "n": 1,
+   "median_km": 12.79,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 50.91,
+   "spring_within5": 0.0
+  },
+  "モリブデン, タングステン": {
+   "n": 3,
+   "median_km": 12.93,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 15.2,
+   "spring_within5": 0.0
+  },
+  "鉄, マンガン": {
+   "n": 23,
+   "median_km": 12.99,
+   "within2": 0.0435,
+   "within5": 0.2174,
+   "median_spring_km": 57.9,
+   "spring_within5": 0.0
+  },
+  "マンガン, 銅": {
+   "n": 1,
+   "median_km": 13.04,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 37.97,
+   "spring_within5": 0.0
+  },
+  "ニッケル, クロム": {
+   "n": 1,
+   "median_km": 13.17,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 41.04,
+   "spring_within5": 0.0
+  },
+  "銅, 鉛, 亜鉛, バリューム": {
+   "n": 1,
+   "median_km": 13.18,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 13.18,
+   "spring_within5": 0.0
+  },
+  "モリブテン, タングステン": {
+   "n": 1,
+   "median_km": 13.27,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 15.26,
+   "spring_within5": 0.0
+  },
+  "ニッケル, クローム": {
+   "n": 3,
+   "median_km": 13.35,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 42.21,
+   "spring_within5": 0.0
+  },
+  "カオリン質ろう石": {
+   "n": 2,
+   "median_km": 13.43,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 13.47,
+   "spring_within5": 0.0
+  },
+  "クローム, 銅": {
+   "n": 2,
+   "median_km": 13.93,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 35.03,
+   "spring_within5": 0.0
+  },
+  "銅・黄鉄鉱, 滑石": {
+   "n": 1,
+   "median_km": 13.93,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 98.49,
+   "spring_within5": 0.0
+  },
+  "銅, 銀, 鉛": {
+   "n": 1,
+   "median_km": 14.03,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 35.13,
+   "spring_within5": 0.0
+  },
+  "金, 水銀": {
+   "n": 2,
+   "median_km": 14.05,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 40.54,
+   "spring_within5": 0.0
+  },
+  "鉄, 含マンガン赤鉄鉱": {
+   "n": 3,
+   "median_km": 14.21,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 54.64,
+   "spring_within5": 0.0
+  },
+  "石綿鉱床": {
+   "n": 1,
+   "median_km": 14.38,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 89.73,
+   "spring_within5": 0.0
+  },
+  "耐火粘土, 石炭": {
+   "n": 1,
+   "median_km": 14.6,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 71.95,
+   "spring_within5": 0.0
+  },
+  "鉄, マンガン鉱": {
+   "n": 27,
+   "median_km": 14.71,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 58.1,
+   "spring_within5": 0.0
+  },
+  "褐鉄鉱鉱徴地": {
+   "n": 1,
+   "median_km": 14.73,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 78.22,
+   "spring_within5": 0.0
+  },
+  "砂白金": {
+   "n": 11,
+   "median_km": 14.73,
+   "within2": 0.0,
+   "within5": 0.0909,
+   "median_spring_km": 65.75,
+   "spring_within5": 0.0
+  },
+  "鉄, ざくろ石": {
+   "n": 1,
+   "median_km": 15.26,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 83.48,
+   "spring_within5": 0.0
+  },
+  "マンガン, 亜鉛, 銀": {
+   "n": 1,
+   "median_km": 15.33,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 88.8,
+   "spring_within5": 0.0
+  },
+  "辰砂": {
+   "n": 1,
+   "median_km": 15.61,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 63.33,
+   "spring_within5": 0.0
+  },
+  "金, ニッケル": {
+   "n": 1,
+   "median_km": 15.79,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 77.36,
+   "spring_within5": 0.0
+  },
+  "硫化鉄鉱鉱徴地": {
+   "n": 1,
+   "median_km": 15.85,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 79.17,
+   "spring_within5": 0.0
+  },
+  "白金": {
+   "n": 2,
+   "median_km": 16.09,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 82.28,
+   "spring_within5": 0.0
+  },
+  "金, けい石": {
+   "n": 1,
+   "median_km": 16.66,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 20.89,
+   "spring_within5": 0.0
+  },
+  "金, ひ素": {
+   "n": 1,
+   "median_km": 16.9,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 36.83,
+   "spring_within5": 0.0
+  },
+  "含銅硫化鉄鉱": {
+   "n": 5,
+   "median_km": 17.39,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 61.85,
+   "spring_within5": 0.0
+  },
+  "砂白金, 砂クロム": {
+   "n": 2,
+   "median_km": 18.55,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 165.91,
+   "spring_within5": 0.0
+  },
+  "金, 珪石": {
+   "n": 2,
+   "median_km": 18.85,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 59.85,
+   "spring_within5": 0.0
+  },
+  "含銅硫化鉄鉱床": {
+   "n": 5,
+   "median_km": 18.95,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 86.95,
+   "spring_within5": 0.0
+  },
+  "チタン鉄鉱床": {
+   "n": 1,
+   "median_km": 20.13,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 66.44,
+   "spring_within5": 0.0
+  },
+  "ガス試堀": {
+   "n": 1,
+   "median_km": 22.14,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 28.55,
+   "spring_within5": 0.0
+  },
+  "オリビンサンド": {
+   "n": 1,
+   "median_km": 25.85,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 139.0,
+   "spring_within5": 0.0
+  },
+  "アンチモニー鉱床": {
+   "n": 1,
+   "median_km": 27.17,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 99.81,
+   "spring_within5": 0.0
+  },
+  "ざくろ石": {
+   "n": 2,
+   "median_km": 29.58,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 133.69,
+   "spring_within5": 0.0
+  },
+  "鉄, 亜鉛, 銅": {
+   "n": 1,
+   "median_km": 31.75,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 96.84,
+   "spring_within5": 0.0
+  },
+  "磁硫鉄鉱, 亜鉛, 銅": {
+   "n": 1,
+   "median_km": 31.79,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 96.79,
+   "spring_within5": 0.0
+  },
+  "グアノ(燐鉱床)": {
+   "n": 1,
+   "median_km": 82.41,
+   "within2": 0.0,
+   "within5": 0.0,
+   "median_spring_km": 82.41,
+   "spring_within5": 0.0
+  }
+ }
+}
