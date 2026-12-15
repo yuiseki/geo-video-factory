@@ -21,6 +21,13 @@
 
 この 2 段階を通った企画だけが、`projects/YYYY/MM/DD/<slug>/` へ移って Production に進む。棄却、保留、差し戻しは正常な成果で、Reject の企画もディレクトリと `status.md` を消さずに残す。
 
+移すと、フォルダの深さが 2 段増える (`_ideas/<slug>` から `YYYY/MM/DD/<slug>`)。移したあとに次を直す (2026-12-15、shibuya-complex-valley で起きた)。
+
+- 共有キャッシュ (`tmp/.cache/`) を指す相対の symlink: `out/` の建物の模型などが切れて、書き出しが 404 で止まる。`find <新しい場所> -xtype l` で探し、相対のリンク先の頭に `../../` を足す。
+- スクリプトの `Path(__file__).parents[N]` でリポジトリの根を探す所: N を 2 増やす。
+- ほかのファイルに書かれたパス (`backlog.md`、スキルの references など): `grep -rn "_ideas/<slug>"` で探す。
+- 画像や書き出しは git が無視しているので、`git mv` では動かない。フォルダごと `mv` してから、古い場所と新しい場所を `git add -A` する。
+
 ## 企画の在庫
 
 Exploration を通った企画は、`<slug>/status.md` を「段階: Packaging、判断: Go」にして、ここに残す。これが在庫で、Packaging から先を担うエージェントが選んで引き継ぐ。Ideation から Exploration を担うエージェントは、在庫を作るところで手を止め、題やサムネイルを作らない。
