@@ -23,8 +23,13 @@ export function labelAccent(color?: string): {
 }
 
 /** Return true when any overlay is a fullscreen panel that replaces the map view. */
-export function hasFullscreenPanel(overlays: Array<{ type: string; fullscreen?: boolean }> = []): boolean {
-  return overlays.some((o) => o.type === 'panel' && o.fullscreen === true);
+export function hasFullscreenPanel(
+  overlays: Array<{ type: string; fullscreen?: boolean; show?: [number, number] }> = [],
+  t?: number,
+): boolean {
+  // t is the shot's progress (0..1). Without it, any fullscreen panel counts (the panel fills the whole shot).
+  const onScreen = (show?: [number, number]) => t === undefined || !show || (t >= show[0] && t <= show[1]);
+  return overlays.some((o) => o.type === 'panel' && o.fullscreen === true && onScreen(o.show));
 }
 
 /** Compute clamped 0..1 expansion progress for a panel zooming from map card to fullscreen and back. */

@@ -22,6 +22,15 @@ test('hasFullscreenPanel detects when a fullscreen panel hides the underlying ma
   assert.equal(hasFullscreenPanel([{ type: 'panel', fullscreen: true }]), true);
 });
 
+test('hasFullscreenPanel hides the map credit only while the fullscreen panel is on screen', () => {
+  // a photo shown for a few seconds inside a long shot must not take the credit bar away for the whole shot
+  const photo = [{ type: 'panel', fullscreen: true, show: [0.4, 0.6] as [number, number] }];
+  assert.equal(hasFullscreenPanel(photo, 0.2), false);
+  assert.equal(hasFullscreenPanel(photo, 0.5), true);
+  assert.equal(hasFullscreenPanel(photo, 0.8), false);
+  assert.equal(hasFullscreenPanel([{ type: 'panel', fullscreen: true }], 0.8), true);
+});
+
 test('panelExpandProgress and lerpRect smoothly expand and collapse a map card', () => {
   assert.equal(panelExpandProgress(undefined, 0.5), 0);
   assert.equal(panelExpandProgress([0.2, 0.4], 0.1), 0);

@@ -89,11 +89,11 @@ export function drawOverlays(si: number, shot: Shot, t: number, pass: 'map' | 'd
   if (pass === 'dom') {
     const hasSub = (shot.overlays || []).some((o) => o.type === 'subtitle');
     const maxExpand = (shot.overlays || []).reduce((m, o) => {
-      if (o.type === 'panel' && o.fullscreen) return 1;
+      if (o.type === 'panel' && o.fullscreen) return hasFullscreenPanel([o], t) ? 1 : m;
       if (o.type === 'panel' && o.expand) return Math.max(m, ease('inOut', panelExpandProgress(o.expand, t, o.collapse)));
       return m;
     }, 0);
-    const hideMapCredit = hasFullscreenPanel(shot.overlays || []) || maxExpand >= 0.99;
+    const hideMapCredit = hasFullscreenPanel(shot.overlays || [], t) || maxExpand >= 0.99;
     const credit = document.getElementById('credit')!;
     credit.style.display = hideMapCredit ? 'none' : '';
     credit.style.opacity = hideMapCredit ? '0' : String(1 - maxExpand);
