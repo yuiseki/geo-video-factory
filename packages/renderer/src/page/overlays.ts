@@ -93,7 +93,8 @@ export function drawOverlays(si: number, shot: Shot, t: number, pass: 'map' | 'd
       if (o.type === 'panel' && o.expand) return Math.max(m, ease('inOut', panelExpandProgress(o.expand, t, o.collapse)));
       return m;
     }, 0);
-    const hideMapCredit = hasFullscreenPanel(shot.overlays || [], t) || maxExpand >= 0.99;
+    // the map layer is the picture only: its credit belongs to the decoration layer laid over at the end
+    const hideMapCredit = ov.spec.layer === 'map' || hasFullscreenPanel(shot.overlays || [], t) || maxExpand >= 0.99;
     const credit = document.getElementById('credit')!;
     credit.style.display = hideMapCredit ? 'none' : '';
     credit.style.opacity = hideMapCredit ? '0' : String(1 - maxExpand);

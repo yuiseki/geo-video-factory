@@ -124,6 +124,14 @@ test('subtitle moves the credit up and chapter darkens the tint', () => {
   assert.ok(classes().includes('o chapter'));
 });
 
+test('the map layer keeps the credit hidden (decorations are laid over at the end)', () => {
+  const shot: Shot = { duration: 2, overlays: [{ type: 'note', text: 'n' }] };
+  setup([shot], { layer: 'map' });
+  dom.credit.style.display = 'none';
+  drawOverlays(0, shot, 0.5, 'dom');
+  assert.equal(dom.credit.style.display, 'none');
+});
+
 test('credit stays at the bottom edge without a subtitle and follows the reaction side', () => {
   const shot: Shot = { duration: 2, overlays: [{ type: 'note', text: 'n' }] };
   setup([shot], { reaction: { side: 'right', characters: {} } as never });
