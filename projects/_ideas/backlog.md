@@ -70,7 +70,7 @@ Ideation で出した企画を 1 企画 1 行で足し、Selection の判断を�
 - 2026-12-14 D01 東京から富士山はなぜ消えたのか？ 既存: projects/2026/12/11/mt-fuji-disappear (2026-12-13 公開の枠)
 - 2026-12-14 D02 なぜ東京には富士見坂がたくさんあるのか？ 既存の mt-fuji-disappear で富士見坂を扱っている。独立した動画にするかは Selection で決める
 - 2026-12-14 D03 なぜ東海道は 3 つあったのか？ 既存: projects/2026/11/24/tokaido-hakone-video (2026-12-12 公開の枠)
-- 2026-12-14 D04 なぜ渋谷駅はあんなに複雑なのか？ 既存: projects/_ideas/shibuya-complex-valley (2026-12-17 の枠)
+- 2026-12-14 D04 なぜ渋谷駅はあんなに複雑なのか？ 既存: projects/2026/12/12/shibuya-complex-valley (2026-12-17 の枠)
 - 2026-12-14 D05 山手線の駅で、最もコンビニが多いのはどこなのか？ 既存: projects/2026/12/13/tokyo-dominated-by-konbini (2026-12-14 公開の枠)
 - 2026-12-14 D06 なぜ池袋にはファミリーマートが多いのか？ 既存の tokyo-dominated-by-konbini に調査あり (research_ikebukuro_familymart.md)。独立した動画にするかは Selection で決める
 - 2026-12-14 D07 山手線の駅で、最も日当たりが良いのはどこなのか？ 既存: projects/2026/12/13/tokyo-sky-view-factor (2026-12-15 の枠)

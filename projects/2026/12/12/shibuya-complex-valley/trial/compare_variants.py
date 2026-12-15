@@ -1,6 +1,6 @@
 """Render the tinted valley at the same camera for each DEM x exaggeration, and tile them into out/compare/sheet.jpg.
 
-    python projects/_ideas/shibuya-complex-valley/trial/compare_variants.py
+    python projects/2026/12/12/shibuya-complex-valley/trial/compare_variants.py
 
 Run it from the repository root, under the host's resource limits. Buildings are hidden and the tint is on.
 """

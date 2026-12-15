@@ -1,7 +1,7 @@
 """Where the ground lies below a level, at a few rising levels, for chapter 6's schematic of rain gathering in the
 valley (not a flood forecast, and drawn as 模式図):
 
-    python projects/_ideas/shibuya-complex-valley/trial/make_water_levels.py
+    python projects/2026/12/12/shibuya-complex-valley/trial/make_water_levels.py
 
 Out: trial/out/water-levels.json, {"levels": [{"level": m, "rings": [[[lon, lat], ...], ...]}, ...]}: the outer rings
 of the areas below each level that touch the valley floor at the station (pockets elsewhere, such as dips in the

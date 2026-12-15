@@ -1,6 +1,6 @@
 """The Ginza Line from Omotesando to Shibuya as one band at the height of its track (chapter 1), for x-ray:
 
-    python projects/_ideas/shibuya-complex-valley/trial/make_ginza_ribbon.py
+    python projects/2026/12/12/shibuya-complex-valley/trial/make_ginza_ribbon.py
 
 Out: trial/out/ginza-ribbon/ and trial/out/ginza-section/ (manifests, geo-video-factory.plateau-3d/1): the band, and a
 section wall of the ground along it. Give both xray: the section first, then the viaduct, then the band.

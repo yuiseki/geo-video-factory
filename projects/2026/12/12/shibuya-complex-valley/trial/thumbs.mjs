@@ -1,6 +1,6 @@
 // Thumbnails S2 (and S2 at 2x and 3x), S3, S7, S8, S8L and S9 of thumbs.md, from the backgrounds the renderer drew (shots/thumb-bg-*.json, --layer map):
 //
-//   node projects/_ideas/shibuya-complex-valley/trial/thumbs.mjs
+//   node projects/2026/12/12/shibuya-complex-valley/trial/thumbs.mjs
 //
 // Writes out/thumbnail/s2.html, s3.html and their 1280x720 PNGs; JPGs under 2 MB are made with ffmpeg afterwards.
 // The backgrounds are scaled up 6% from the top left so that the renderer's small credit line at the bottom right

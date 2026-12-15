@@ -1,7 +1,7 @@
 """The three layers where Route 246 crosses under the JR line and the Shuto Expressway, south of Shibuya Station
 (chapter 4), one GLB per layer, each its own plateauBuildings entry so they can come in one by one:
 
-    python projects/_ideas/shibuya-complex-valley/trial/make_three_layers.py
+    python projects/2026/12/12/shibuya-complex-valley/trial/make_three_layers.py
 
 Out: trial/out/layer-{road,jr,shuto}/manifest.json (geo-video-factory.plateau-3d/1).
 

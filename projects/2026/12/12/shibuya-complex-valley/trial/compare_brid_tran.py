@@ -1,6 +1,6 @@
 """Lay PLATEAU's bridges and roads (out/plateau-brid, out/plateau-tran, cut by plateau_3d.py) on the point cloud grid:
 
-    python projects/_ideas/shibuya-complex-valley/trial/compare_brid_tran.py
+    python projects/2026/12/12/shibuya-complex-valley/trial/compare_brid_tran.py
 
 For each, the top of its triangles per 1 m cell (EPSG:6677, heights above the ellipsoid), and then
 - PLATEAU's ellipsoidal heights brought to heights above sea level with the JGD2011 geoid at the box's centre

@@ -1,7 +1,7 @@
 """The Ginza Line's viaduct at Shibuya, cut out of the point cloud as geo.lidar_viaduct does, with its outline and
 top smoothed for chapter 1 (the 1 m cells left stair-stepped edges and the roofs' ribs):
 
-    python projects/_ideas/shibuya-complex-valley/trial/make_ginza_viaduct.py
+    python projects/2026/12/12/shibuya-complex-valley/trial/make_ginza_viaduct.py
 
 Out: trial/out/viaduct-ginza-smooth/manifest.json. The mask is closed and opened by 2 m, small pieces dropped, and the
 top is the median over 15 x 15 m, then a 5 m Gaussian; the slab hangs 6 m, never below the ground.

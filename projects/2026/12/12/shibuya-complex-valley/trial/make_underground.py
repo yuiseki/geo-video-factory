@@ -1,6 +1,6 @@
 """Write the models under the east exit of Shibuya Station for the x-ray trial (chapter 6), one GLB per object:
 
-    python projects/_ideas/shibuya-complex-valley/trial/make_underground.py
+    python projects/2026/12/12/shibuya-complex-valley/trial/make_underground.py
 
 Out: trial/out/underground/manifest.json (geo-video-factory.plateau-3d/1), all the boxes, and one manifest per object
 under trial/out/underground/<name>/ so chapter 6 can bring them in one by one: river, plaza, tank, pipe (the west

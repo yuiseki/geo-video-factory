@@ -1,6 +1,6 @@
 # 橋梁・道路・高架と、東京都の点群
 
-渋谷駅の周り (2026-12、`projects/_ideas/shibuya-complex-valley/trial/`) で確かめたこと。
+渋谷駅の周り (2026-12、`projects/2026/12/12/shibuya-complex-valley/trial/`) で確かめたこと。
 
 ## PLATEAU の橋梁と道路 (東京都 2025 年度)
 

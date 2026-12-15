@@ -138,7 +138,7 @@ bearing は近い向きに回る (350 度 → 10 度は 20 度だけ回る)。
 - 高さは頂点ごとに強調の倍率で伸びる。地形を 3 倍にすると、強調した地面からの深さも 3 倍になる。
 - 試作 (渋谷の東口の地下、2026-12-13): カメラが 80 度回っても、箱は同じ場所に留まった。真上に近い角度では、浅い箱が深い箱を隠す。深さを見せるときは、低い角度から見るか、浅い物から順に出す。
 - 地上の物にも使える。建物を透かした上で、強調したい構造物 (高架、橋) だけを色付きで重ねる。項目ごとに深度をクリアするので、配列の順がそのまま重なりの順になる (後の項目が上に描かれる)。渋谷の国道 246 号、JR、首都高の 3 層 (`trial/make_three_layers.py`、2026-12-13) では、下の層から順に並べ、`opacity` のキーで 1 層ずつ出した。
-- 模型は `projects/_ideas/shibuya-complex-valley/trial/make_underground.py` のように、箱の三角形を ECEF にして `geo.lidar_viaduct.glb_from_ecef` で書ける。
+- 模型は `projects/2026/12/12/shibuya-complex-valley/trial/make_underground.py` のように、箱の三角形を ECEF にして `geo.lidar_viaduct.glb_from_ecef` で書ける。
 
 ## 写真と地名の追加機能
 

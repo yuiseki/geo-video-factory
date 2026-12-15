@@ -1,6 +1,6 @@
 """Look at the 1 m point-cloud grids of the valley (out/pointcloud/valley_1m.npz, made by geo.lidar_ndsm):
 
-    python projects/_ideas/shibuya-complex-valley/trial/inspect_ndsm.py
+    python projects/2026/12/12/shibuya-complex-valley/trial/inspect_ndsm.py
 
 1. ndsm_rail.png: height above ground, with OSM railways (out/pointcloud/railways_osm.json) on it, viaducts in red.
 2. dem_diff.png and the printed numbers: the point cloud's ground minus GSI's 5 m DEM. If GSI's DEM held buildings,
