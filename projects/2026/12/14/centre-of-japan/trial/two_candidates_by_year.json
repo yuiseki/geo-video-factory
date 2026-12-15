@@ -1,0 +1,197 @@
+[
+ {
+  "year": "1920",
+  "根羽村のあたり": {
+   "lat": 35.484,
+   "lon": 137.464,
+   "radius_km": 254.4,
+   "on_box_edge": false
+  },
+  "佐久市のあたり": {
+   "lat": 35.95,
+   "lon": 138.05,
+   "radius_km": 273.1,
+   "on_box_edge": true
+  }
+ },
+ {
+  "year": "1940",
+  "根羽村のあたり": {
+   "lat": 35.508,
+   "lon": 137.636,
+   "radius_km": 232.8,
+   "on_box_edge": false
+  },
+  "佐久市のあたり": {
+   "lat": 35.95,
+   "lon": 138.05,
+   "radius_km": 265.8,
+   "on_box_edge": true
+  }
+ },
+ {
+  "year": "1950",
+  "根羽村のあたり": {
+   "lat": 35.504,
+   "lon": 137.442,
+   "radius_km": 252.5,
+   "on_box_edge": false
+  },
+  "佐久市のあたり": {
+   "lat": 35.95,
+   "lon": 138.05,
+   "radius_km": 271.6,
+   "on_box_edge": true
+  }
+ },
+ {
+  "year": "1960",
+  "根羽村のあたり": {
+   "lat": 35.524,
+   "lon": 137.634,
+   "radius_km": 233.4,
+   "on_box_edge": false
+  },
+  "佐久市のあたり": {
+   "lat": 35.95,
+   "lon": 138.05,
+   "radius_km": 265.1,
+   "on_box_edge": true
+  }
+ },
+ {
+  "year": "1970",
+  "根羽村のあたり": {
+   "lat": 35.31,
+   "lon": 137.6,
+   "radius_km": 214.3,
+   "on_box_edge": false
+  },
+  "佐久市のあたり": {
+   "lat": 35.95,
+   "lon": 138.05,
+   "radius_km": 248.1,
+   "on_box_edge": true
+  }
+ },
+ {
+  "year": "1980",
+  "根羽村のあたり": {
+   "lat": 35.304,
+   "lon": 137.622,
+   "radius_km": 212.3,
+   "on_box_edge": false
+  },
+  "佐久市のあたり": {
+   "lat": 35.952,
+   "lon": 138.05,
+   "radius_km": 238.2,
+   "on_box_edge": true
+  }
+ },
+ {
+  "year": "1990",
+  "根羽村のあたり": {
+   "lat": 35.282,
+   "lon": 137.624,
+   "radius_km": 210.8,
+   "on_box_edge": false
+  },
+  "佐久市のあたり": {
+   "lat": 36.05,
+   "lon": 138.152,
+   "radius_km": 229.8,
+   "on_box_edge": false
+  }
+ },
+ {
+  "year": "2000",
+  "根羽村のあたり": {
+   "lat": 35.28,
+   "lon": 137.632,
+   "radius_km": 209.9,
+   "on_box_edge": false
+  },
+  "佐久市のあたり": {
+   "lat": 36.166,
+   "lon": 138.476,
+   "radius_km": 220.1,
+   "on_box_edge": false
+  }
+ },
+ {
+  "year": "2010",
+  "根羽村のあたり": {
+   "lat": 35.258,
+   "lon": 137.642,
+   "radius_km": 208.2,
+   "on_box_edge": false
+  },
+  "佐久市のあたり": {
+   "lat": 36.198,
+   "lon": 138.404,
+   "radius_km": 205.2,
+   "on_box_edge": false
+  }
+ },
+ {
+  "year": "2020",
+  "根羽村のあたり": {
+   "lat": 35.384,
+   "lon": 137.91,
+   "radius_km": 206.7,
+   "on_box_edge": false
+  },
+  "佐久市のあたり": {
+   "lat": 36.232,
+   "lon": 138.394,
+   "radius_km": 197.8,
+   "on_box_edge": false
+  }
+ },
+ {
+  "year": "2030",
+  "根羽村のあたり": {
+   "lat": 35.55,
+   "lon": 137.95,
+   "radius_km": 201.8,
+   "on_box_edge": true
+  },
+  "佐久市のあたり": {
+   "lat": 36.006,
+   "lon": 138.484,
+   "radius_km": 188.6,
+   "on_box_edge": false
+  }
+ },
+ {
+  "year": "2040",
+  "根羽村のあたり": {
+   "lat": 35.55,
+   "lon": 137.95,
+   "radius_km": 195.7,
+   "on_box_edge": true
+  },
+  "佐久市のあたり": {
+   "lat": 35.95,
+   "lon": 138.392,
+   "radius_km": 178.5,
+   "on_box_edge": true
+  }
+ },
+ {
+  "year": "2050",
+  "根羽村のあたり": {
+   "lat": 35.548,
+   "lon": 137.95,
+   "radius_km": 190.3,
+   "on_box_edge": true
+  },
+  "佐久市のあたり": {
+   "lat": 35.95,
+   "lon": 138.322,
+   "radius_km": 171.0,
+   "on_box_edge": true
+  }
+ }
+]
