@@ -217,7 +217,8 @@ def make(ids, data):
         img = lights(lat, lon, pop, WIDE)
         d = ImageDraw.Draw(img)
         assert round(pop.sum()) == 126_146_099
-        headline(d, ["1億2614万人の", "真ん中は、どこ？"], size=112, accent={0: ("1億2614万人", "#ffd23f")})
+        headline(d, ["1億2614万人の", "真ん中は、どこ？"], size=112,
+                 accent={0: ("1億2614万人", "#ffd23f"), 1: ("真ん中", "#ff5a4a")})  # red: the owner, 2026-12-15
         made.append(save(img, "F-everyone"))
     return made
 
