@@ -17,6 +17,7 @@ description: 完成した地理動画から代表フレームを切り出し、1
 
 - サムネイルの構図基準・生成コマンド・検品項目： [references/thumbnail-design.md](references/thumbnail-design.md)
 - 1280×720 描画用の HTML テンプレート： [assets/thumbnail.html](assets/thumbnail.html)
+- 題とサムネイルの言葉と心の動き、組み合わせ、A/B テストの仮説と読み方 (marketingskills から置き換えた原則)： [references/marketing-principles.md](references/marketing-principles.md)
 
 ## 完了前の確認
 
