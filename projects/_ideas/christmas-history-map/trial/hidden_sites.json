@@ -1,0 +1,151 @@
+{
+ "sites": {
+  "原城跡": {
+   "lat": 32.6333,
+   "lon": 130.2565,
+   "osm_check": [
+    0.1856444622829399,
+    "原城二の丸"
+   ],
+   "height_m": 9.0,
+   "steep_share_500m": 0.176,
+   "sea_km": 0.22,
+   "pop_1km": 732,
+   "pop_3km": 4695
+  },
+  "春日集落": {
+   "lat": 33.3414,
+   "lon": 129.4472,
+   "osm_check": [
+    0.07794103695394614,
+    "春日の棚田"
+   ],
+   "height_m": 17.0,
+   "steep_share_500m": 0.711,
+   "sea_km": 0.45,
+   "pop_1km": 87,
+   "pop_3km": 1958
+  },
+  "中江ノ島": {
+   "lat": 33.3731,
+   "lon": 129.465,
+   "osm_check": null,
+   "height_m": 26.6,
+   "steep_share_500m": 0.788,
+   "sea_km": 0.03,
+   "pop_1km": 0,
+   "pop_3km": 15
+  },
+  "崎津集落": {
+   "lat": 32.3122,
+   "lon": 130.0258,
+   "osm_check": [
+    0.15644427867638963,
+    "崎津集落"
+   ],
+   "height_m": 2.7,
+   "steep_share_500m": 0.808,
+   "sea_km": 0.05,
+   "pop_1km": 245,
+   "pop_3km": 815
+  },
+  "出津集落": {
+   "lat": 32.8439,
+   "lon": 129.7009,
+   "osm_check": [
+    0.03782573066941763,
+    "出津愛児園"
+   ],
+   "height_m": 34.9,
+   "steep_share_500m": 0.659,
+   "sea_km": 0.3,
+   "pop_1km": 770,
+   "pop_3km": 2419
+  },
+  "大野集落": {
+   "lat": 32.8648,
+   "lon": 129.6859,
+   "osm_check": [
+    0.11053434577825168,
+    "大野集落"
+   ],
+   "height_m": 161.3,
+   "steep_share_500m": 0.682,
+   "sea_km": 0.46,
+   "pop_1km": 222,
+   "pop_3km": 1746
+  },
+  "黒島の集落": {
+   "lat": 33.1391,
+   "lon": 129.537,
+   "osm_check": [
+    0.2905751986020783,
+    "佐世保市立黒島小中学校"
+   ],
+   "height_m": 74.3,
+   "steep_share_500m": 0.372,
+   "sea_km": 0.3,
+   "pop_1km": 354,
+   "pop_3km": 384
+  },
+  "野崎島の集落跡": {
+   "lat": 33.1873,
+   "lon": 129.1297,
+   "osm_check": [
+    0.10093450856417756,
+    "野首"
+   ],
+   "height_m": 34.4,
+   "steep_share_500m": 0.815,
+   "sea_km": 0.26,
+   "pop_1km": 1,
+   "pop_3km": 2
+  },
+  "頭ヶ島の集落": {
+   "lat": 33.0124,
+   "lon": 129.1829,
+   "osm_check": null,
+   "height_m": 14.7,
+   "steep_share_500m": 0.827,
+   "sea_km": 0.2,
+   "pop_1km": 12,
+   "pop_3km": 171
+  },
+  "久賀島の集落": {
+   "lat": 32.8022,
+   "lon": 128.9038,
+   "osm_check": null,
+   "height_m": 2.4,
+   "steep_share_500m": 0.928,
+   "sea_km": 0.02,
+   "pop_1km": 3,
+   "pop_3km": 97
+  },
+  "江上集落": {
+   "lat": 32.8552,
+   "lon": 128.9041,
+   "osm_check": null,
+   "height_m": 6.8,
+   "steep_share_500m": 0.929,
+   "sea_km": 0.08,
+   "pop_1km": 11,
+   "pop_3km": 358
+  },
+  "大浦天主堂": {
+   "lat": 32.7571,
+   "lon": 129.8686,
+   "osm_check": null,
+   "height_m": 2.5,
+   "steep_share_500m": 0.311,
+   "sea_km": 0.16,
+   "pop_1km": 12117,
+   "pop_3km": 124036
+  }
+ },
+ "baseline": {
+  "points": 300,
+  "median_height_m": 35.9,
+  "median_steep_share_500m": 0.312,
+  "median_sea_km": 0.86
+ }
+}
