@@ -1,6 +1,6 @@
 """Chapter 4: 全員が集まる場所で測る (the geometric median, 長野県飯田市), drawn frame by frame, timed to the narration.
 
-    python3 render.py               # candidates/ch04.mp4 (1920x1080, 30 fps, H.264 crf 18 + MP3 192k)
+    python3 render.py               # (uv: --with duckdb numpy pillow shapely) candidates/ch04.mp4 (1920x1080, 30 fps, H.264 crf 18 + MP3 192k)
     python3 render.py --stills 2.5  # out/stills.jpg, a contact sheet of every 2.5 s
 
 Scenes (seconds come from ../out/ch04/lines.json):
@@ -12,7 +12,7 @@ Scenes (seconds come from ../out/ch04/lines.json):
   chart     horizontal bars from 0: mean straight-line distance per person; 飯田 yellow, 東京駅 white, others grey
   tokyo     photo: 東京駅 丸の内駅舎 (line 5, first half), then back to the chart with the "+27 km" tag
   diet      photo: 国会議事堂, moving in on the building (line 8)
-  council   map: the 1999 candidate regions, shaded by prefecture ("おおよその範囲"), next to the Iida pin (line 9)
+  council   map: the 1999 candidate regions, the municipalities the council listed ("おおよその範囲"), next to the Iida pin (line 9)
   measure   card: the council's measure, 全国からのアクセス容易性, with the walkers again (line 10)
 """
 from __future__ import annotations
@@ -59,13 +59,24 @@ CREDIT_ILLUST = "イラスト: いらすとや"
 CREDIT_IIDA = "写真: inunami「人形とけい塔ハミングパル 飯田市」/ Wikimedia Commons (CC BY 2.0)、切り抜き"
 CREDIT_TOKYO = "写真: Sarloj / Wikimedia Commons (CC0)、切り抜き"
 CREDIT_DIET = "写真: Daderot / Wikimedia Commons (CC0)、切り抜き"
-CREDIT_COUNCIL = "候補地: 国会等移転審議会 答申 (1999年) をもとに作成"
+CREDIT_COUNCIL = "候補地: 国会等移転審議会 答申 (1999年) の資料の市町村、境界: e-Stat 令和2年国勢調査 小地域境界データを加工して作成"
 
 # the lights, rebuilt here with the south (Okinawa and the Sakishima islands) included
 BASE_LON, BASE_LAT_MAX, BASE_LON_SPAN, BASE_LAT_SPAN = 121.5, 46.8, 36.0, 22.8
 BASE_K = 200.0
 COS0 = math.cos(math.radians(36.0))
-CANDIDATE_PREFS = (7, 9, 21, 23)     # 福島, 栃木, 岐阜, 愛知
+ADMIN = Path("/sata_hdd_24tb/hf_data/__published/jp-admin-2026-09/data/municipalities.parquet")
+# The council's material (国会等移転審議会 答申 資料, 第1編 2章 地域の設定, r_2_2_1.html) names the municipalities of 1999:
+#   栃木・福島地域: 概ね栃木県大田原市、黒磯市、那須町、西那須野町、塩原町、福島県白河市、須賀川市、表郷村、東村、中島村、
+#                   棚倉町、石川町、玉川村、平田村、浅川町にわたる地域
+#   岐阜・愛知地域: 概ね岐阜県多治見市、瑞浪市、恵那市、土岐市、可児市、御嵩町、笠原町、愛知県豊田市、藤岡町、小原村、
+#                   足助町、旭町にわたる地域
+# Mapped to today's municipalities (黒磯・西那須野・塩原 -> 那須塩原市, 表郷・東 -> 白河市, 笠原 -> 多治見市,
+# 藤岡・小原・足助・旭 -> 豊田市). Today's 大田原市, 白河市, 須賀川市, 恵那市, 可児市 and 豊田市 also hold towns merged
+# after 1999 that the list does not name, so the shape is a little larger than the list: "おおよその範囲".
+CANDIDATE_TOWNS = [("09", n) for n in ("大田原市", "那須塩原市", "那須町")] + \
+    [("07", n) for n in ("白河市", "須賀川市", "中島村", "棚倉町", "石川町", "玉川村", "平田村", "浅川町")] + \
+    [("21", n) for n in ("多治見市", "瑞浪市", "恵那市", "土岐市", "可児市", "御嵩町")] + [("23", "豊田市")]
 
 _fonts: dict = {}
 
@@ -151,15 +162,41 @@ def base_lights(lat, lon, pop) -> Image.Image:
     return out
 
 
-def candidate_mask(size, pref, lat, lon) -> Image.Image:
-    """The four prefectures, painted from their inhabited cells and grown over the gaps: a rough shape, not a border."""
-    bw, bh = size
-    x, y = cell_px(lat, lon)
-    sel = np.isin(pref, CANDIDATE_PREFS) & (x >= 0) & (x < bw) & (y >= 0) & (y < bh)
-    m = np.zeros((bh, bw), np.uint8)
-    m[y[sel], x[sel]] = 255
-    im = Image.fromarray(m).filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.MaxFilter(9))
-    return im.filter(ImageFilter.GaussianBlur(5))
+def candidate_polygons():
+    """The present-day municipalities that cover the council's own lists (in base pixels, one list of rings each)."""
+    import duckdb
+    import shapely
+    prefs = ", ".join(f"'{p}'" for p in sorted({p for p, _ in CANDIDATE_TOWNS}))
+    rows = duckdb.sql(f"SELECT pref_code, name, geometry::BLOB FROM read_parquet('{ADMIN}') "
+                      f"WHERE pref_code IN ({prefs})").fetchall()
+    got = {(p, n): bytes(g) for p, n, g in rows}
+    missing = [k for k in CANDIDATE_TOWNS if k not in got]
+    assert not missing, missing
+    out = []
+    for region in (("09", "07"), ("21", "23")):          # 栃木・福島, 岐阜・愛知: one outline each, not per town
+        u = shapely.unary_union([shapely.from_wkb(got[k]) for k in CANDIDATE_TOWNS if k[0] in region]).buffer(0)
+        for poly in getattr(u, "geoms", [u]):
+            if poly.area < 1e-4:                         # slivers left between towns
+                continue
+            rings = [poly.exterior] + list(poly.interiors)
+            out.append([[((lo - BASE_LON) * COS0 * BASE_K, (BASE_LAT_MAX - la) * BASE_K) for lo, la in r.coords]
+                        for r in rings])
+    return out
+
+
+def candidate_mask(size) -> tuple[Image.Image, Image.Image]:
+    """The fill (soft at the edge) and a thin outline of the candidate municipalities."""
+    fill = Image.new("L", size, 0)
+    line = Image.new("L", size, 0)
+    df, dl = ImageDraw.Draw(fill), ImageDraw.Draw(line)
+    polys = candidate_polygons()
+    for rings in polys:
+        df.polygon(rings[0], fill=255)
+        for hole in rings[1:]:
+            df.polygon(hole, fill=0)
+    for rings in polys:
+        dl.line(rings[0] + [rings[0][0]], fill=255, width=3)
+    return fill.filter(ImageFilter.GaussianBlur(1.5)), line
 
 
 # ---------------------------------------------------------------- camera
@@ -311,12 +348,13 @@ class Chapter:
         self.diff = nums["東京駅"] - nums["飯田 (幾何中央値)"]
 
         base = base_lights(lat, lon, pop)
-        mask = candidate_mask(base.size, pref, lat, lon)
-        shaded = Image.composite(Image.blend(base, Image.new("RGB", base.size, CANDIDATE), 0.42), base, mask)
+        mask, outline = candidate_mask(base.size)
+        shaded = Image.composite(Image.blend(base, Image.new("RGB", base.size, CANDIDATE), 0.55), base, mask)
+        shaded = Image.composite(Image.new("RGB", base.size, CANDIDATE), shaded, outline.point(lambda v: v * 0.8))
         self.bases = [(base, 1), (base.reduce(2), 2), (base.reduce(4), 4)]
         self.council_plain = COUNCIL.render([(base, 1)])
         self.council_shaded = COUNCIL.render([(shaded, 1)])
-        del shaded, mask
+        del shaded, mask, outline
 
         # 400 people, drawn in proportion to where people live
         rng = np.random.default_rng(4)
@@ -357,7 +395,7 @@ class Chapter:
             (self.t_tokyo_bar - 0.3, "chart", CREDIT_POP),
             (L[7]["start"] - 0.25, "diet", CREDIT_DIET),
             (L[8]["start"] - 0.25, "council", CREDIT_POP + "  /  " + CREDIT_COUNCIL),
-            (L[9]["start"] - 0.25, "measure", CREDIT_ILLUST + "  /  " + CREDIT_COUNCIL),
+            (L[9]["start"] - 0.25, "measure", CREDIT_ILLUST + "  /  評価項目: 国会等移転審議会 答申 (1999年)"),
         ]
         self.ends = [s[0] for s in self.scenes[1:]] + [self.total + 1]
 
@@ -562,8 +600,8 @@ class Chapter:
         d.rectangle((84, 88, 134, 138), fill=CANDIDATE + (int(255 * a),))
         text(d, (156, 92), "首都機能の移転先の候補地 (1999年)", 34, alpha=a, anchor="la")
         text(d, (156, 134), "おおよその範囲", 26, fill=(200, 206, 220), alpha=a, anchor="la", bold=True)
-        for la, lo, s, tt, anchor in ((36.72, 140.95, "栃木・福島地域", self.t_tochigi, "lm"),
-                                      (35.95, 136.55, "岐阜・愛知地域", self.t_gifu, "rm")):
+        for la, lo, s, tt, anchor in ((37.0, 140.75, "栃木・福島地域", self.t_tochigi, "lm"),
+                                      (35.25, 136.95, "岐阜・愛知地域", self.t_gifu, "rm")):
             x, y = cam.xy(la, lo)
             text(d, (x, y), s, 50, fill=CANDIDATE, alpha=ramp(t, tt, 0.3), anchor=anchor, stroke=7)
         earlier_pins(d, cam, 1.0, 1.0)

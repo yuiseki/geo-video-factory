@@ -49,7 +49,7 @@ K_CH = 2
 
 CR_POP = "人口: 政府統計の総合窓口(e-Stat)、令和2年国勢調査 1kmメッシュ (総務省統計局) を加工して作成"
 CR_LAND = "陸地: 政府統計の総合窓口(e-Stat)、令和2年国勢調査 小地域境界データ を加工して作成"
-CR_GOV = "国土の面積重心: 総務省「国土の中心」資料"
+CR_GOV = "国土の重心: 総務省「公的統計を通してセカイを見る！」"
 CR_PHOTO = "写真: くろふね「雨晴海岸（氷見線・立山連峰）」/ Wikimedia Commons (CC BY 4.0、切り抜き)"
 
 # the lights base (see STYLE.md) and the land card share one projection: x = (lon - lon0) cos 36 k, y = (lat0 - lat) k

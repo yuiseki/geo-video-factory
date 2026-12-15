@@ -63,7 +63,8 @@ ENDS = {
     "okinotori": dict(name="沖ノ鳥島", side="南の端", ll=(dms(20, 25, 31), dms(136, 4, 11)), on=False),
     "yonaguni": dict(name="与那国島", side="西の端", ll=(dms(24, 27, 5), dms(122, 55, 57)), on=True),
 }
-IZU = (34.78, 32.42, 140.0)  # a bracket from 伊豆大島 to 青ヶ島, just east of the islands, named on the word
+IZU = (34.78, 32.42, 140.9)  # a bracket from 伊豆大島 to 青ヶ島, east of the islands, named on the word
+IZU_SOUTH = [("八丈島", (33.11, 139.79)), ("青ヶ島", (32.46, 139.76))]   # dotted so the centre reads as south-west of them
 
 PANEL_NAMES = ["端の円", "陸の重心", "人口の重心", "集まる場所", "半分ずつ", "全員の円", "半分の円"]
 K_CHAPTER = 1
@@ -411,7 +412,7 @@ class Chapter:
         with wave.open(str(VOICE)) as w:
             self.total = w.getnframes() / w.getframerate()
         on = onsets(self.lines, VOICE)
-        for i, n in ((1, 3), (2, 5), (3, 2), (4, 3), (5, 8), (7, 3)):
+        for i, n in ((1, 3), (2, 5), (3, 2), (4, 3), (5, 8), (7, 3)):   # pauses the times below rely on
             assert len(on[i]) == n, (i, on[i])
         self.lights = Lights()
         self.photos = [Photo(p) for p in PHOTOS]
@@ -590,6 +591,11 @@ class Chapter:
                 c = tuple(col) + (int(255 * a),)
                 d.line([(x - 14, y0), (x, y0), (x, y1), (x - 14, y1)], fill=c, width=wdt, joint="curve")
             text(d, (x + 20, (y0 + y1) / 2), "伊豆諸島", 40, fill=WHITE, alpha=a, anchor="lm", stroke=6)
+            for name, ll in IZU_SOUTH:
+                ix, iy = cam.xy(*ll)
+                d.ellipse((ix - 7, iy - 7, ix + 7, iy + 7), fill=WHITE + (int(255 * a),), outline=(5, 6, 12, int(255 * a)),
+                          width=2)
+                text(d, (ix + 14, iy), name, 26, fill=WHITE, alpha=a, anchor="lm", bold=True, stroke=5)
         # the centre: a pin drops on 「円の中心は」
         if t >= self.t_pin:
             u = min((t - self.t_pin) / 0.45, 1)
