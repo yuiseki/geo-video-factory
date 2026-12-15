@@ -24,13 +24,17 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 W, H, FPS = 1920, 1080, 30
 R_EARTH, R_MOON, MOON_KM, EXPRESSWAY_KM = 6371.0, 1737.4, 384_400, 9_201
+# the first part's tower: the 23 wards' buildings stacked (stack-tokyo-buildings, PLATEAU 2025, counted by part; by
+# record it is 17,137 km, the same to the eye at this scale). Never written on screen.
+BUILDINGS_KM = 17_755
+AMBER = (255, 196, 92)                  # the buildings, as in the first part
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 COLOURS = {"expressway": (255, 122, 26), "national": (79, 195, 255), "prefectural": (123, 224, 123),
            "municipal": (240, 240, 240)}
 KINDS = [("expressway", "高速道路"), ("national", "国道"), ("prefectural", "都道府県道"), ("municipal", "市町村道")]
 # the distance to the Moon is used for the scale only, never shown (the owner, 2026-12-15)
-CREDIT = ("道路: © OpenStreetMap contributors (2026-08-31)、延長: 国土交通省「道路統計年報 2025」、"
+CREDIT = ("建物: 国土交通省 PLATEAU (2025 年度)、道路: © OpenStreetMap contributors (2026-08-31)、延長: 国土交通省「道路統計年報 2025」、"
           "空中写真・標高: 国土地理院、衛星画像: NASA Blue Marble (NASA GIBS)、月: NASA SVS「CGI Moon Kit」、"
           "VOICEVOX:四国めたん")
 # where the map's last frame puts the globe (measured on out/map-handoff): centre, radius, and the latitude at its
@@ -112,7 +116,8 @@ class Space:
         """The Earth handed over from the map, pulling back until the Moon is in frame, all to one scale."""
         tl = self.tl
         t0 = tl["handoff"]
-        u = ease((t - t0 - 0.1) / 2.4)
+        # before the map: the first part's last picture, already pulled back (u = 1)
+        u = 1.0 if t < tl["map_start"] else ease((t - t0 - 0.1) / 2.4)
         s0 = GLOBE_R / R_EARTH                                    # px per km at the hand-off
         ex_end, mx_end, y_end = 250.0, 1700.0, 640.0
         s1 = (mx_end - ex_end) / MOON_KM
@@ -153,7 +158,8 @@ def hud(t, tl, space_geo):
     gone = 1 - ramp(t, legend_on - 0.4, 0.4)                   # the first-half panel hands over to the legend
 
     # where we are (the opening's first seconds)
-    a = ramp(t, 0.6) * (1 - ramp(t, 4.4, 0.5))
+    m0 = tl["map_start"]
+    a = ramp(t, m0 + 0.6) * (1 - ramp(t, m0 + 4.4, 0.5))
     text(d, (72, 70), "吹田ジャンクション", 54, alpha=a, stroke=4)
     text(d, (76, 140), "大阪府吹田市", 30, fill=(220, 228, 240), alpha=a, bold=True, stroke=3)
 
@@ -188,31 +194,60 @@ def hud(t, tl, space_geo):
             val = f"{kms(EXPRESSWAY_KM)} km" if k == "expressway" else "？"
             text(d, (470, y + 6), val, 40, fill=c if on > 0.5 else (170, 170, 170), alpha=rowa, stroke=4)
 
-    # the Earth and the Moon: the line of expressways from the Earth, the gap to the Moon, the question
+    # the Earth and the Moon
     if space_geo is not None:
         ex, ey, s, mx = space_geo
-        sa = ramp(t, tl["handoff"] + 2.0, 0.6)
-        if sa > 0:
-            r = R_EARTH * s
-            x0 = ex + r + 2
-            grow = ease((t - tl["handoff"] - 2.1) / 0.8)
-            x1 = x0 + EXPRESSWAY_KM * s * grow
-            d.line((x0, ey, x1, ey), fill=COLOURS["expressway"] + (int(255 * sa),), width=7)
-            text(d, (x0 - 6, ey + 34), f"高速道路 {kms(EXPRESSWAY_KM)} km", 30, fill=COLOURS["expressway"],
-                 alpha=sa * grow, bold=True, stroke=3)
-            # the rest of the way, dotted
-            xs = np.arange(x1 + 18, mx - R_MOON * s - 14, 22)
-            for i, x in enumerate(xs):
-                if (x - x1) / max(1, mx - x1) <= ease((t - tl["handoff"] - 2.6) / 1.0):
-                    d.ellipse((x - 3, ey - 3, x + 3, ey + 3), fill=(200, 210, 230, int(200 * sa)))
-            text(d, (mx, ey - 46), "月", 44, alpha=sa, anchor="ms", stroke=4)
-            text(d, (ex, ey - 46), "地球", 44, alpha=sa, anchor="ms", stroke=4)
-            tq = max(at("where", "トドクデショオカ"), tl["handoff"] + 3.0)   # after the dots have reached the Moon
-            qa = ramp(t, tq, 0.3)
+        r = R_EARTH * s
+        x0 = ex + r + 2
+        yb = ey - 14                                            # the buildings' tower, just above the road line
+        if t < tl["map_start"]:
+            # where the first part ended: its tower of buildings stops far short of the Moon; then "道路なら？"
+            pa = ramp(t, 0.2, 0.6) * (1 - ramp(t, tl["map_start"] - 0.6, 0.5))
+            g0 = at("recap", "トオキョオノ")
+            grow = ease((t - g0) / 2.2)
+            xb = x0 + BUILDINGS_KM * s * grow
+            if grow > 0:
+                d.line((x0, yb, xb, yb), fill=AMBER + (int(255 * pa),), width=7)
+                text(d, (x0 - 6, ey + 34), "東京の建物を積んだ塔 (前編)", 30, fill=AMBER, alpha=pa * grow, bold=True,
+                     stroke=3)
+            xs = np.arange(x0 + BUILDINGS_KM * s + 18, mx - R_MOON * s - 14, 22)
+            dots = ease((t - g0 - 2.2) / 1.0)
+            for x in xs:
+                if dots > 0 and (x - xs[0]) / max(1, xs[-1] - xs[0]) <= dots:
+                    d.ellipse((x - 3, yb - 3, x + 3, yb + 3), fill=(200, 210, 230, int(200 * pa)))
+            text(d, (mx, ey - 46), "月", 44, alpha=pa, anchor="ms", stroke=4)
+            text(d, (ex, ey - 46), "地球", 44, alpha=pa, anchor="ms", stroke=4)
+            tq = at("roads", "ドオロナラ")
+            qa = ramp(t, tq, 0.3) * pa
             if qa > 0:
-                k = 0.7 + 0.3 * ease((t - tq) / 0.45)
-                text(d, ((x1 + mx) / 2, ey - 40), "？", int(190 * k), fill=(255, 255, 255), alpha=qa,
+                k = 0.8 + 0.2 * ease((t - tq) / 0.45)
+                text(d, ((x0 + mx) / 2, ey - 70), "道路なら？", int(120 * k), fill=COLOURS["expressway"], alpha=qa,
                      anchor="ms", stroke=6)
+        else:
+            # back from the map: the line of expressways from the Earth beside the buildings' tower, the gap to the
+            # Moon, the question
+            sa = ramp(t, tl["handoff"] + 2.0, 0.6)
+            if sa > 0:
+                d.line((x0, yb, x0 + BUILDINGS_KM * s, yb), fill=AMBER + (int(255 * sa),), width=7)
+                grow = ease((t - tl["handoff"] - 2.1) / 0.8)
+                x1 = x0 + EXPRESSWAY_KM * s * grow
+                d.line((x0, ey + 2, x1, ey + 2), fill=COLOURS["expressway"] + (int(255 * sa),), width=7)
+                text(d, (x0 - 6, ey + 38), f"高速道路 {kms(EXPRESSWAY_KM)} km", 30, fill=COLOURS["expressway"],
+                     alpha=sa * grow, bold=True, stroke=3)
+                text(d, (x0 - 6, ey + 76), "東京の建物を積んだ塔 (前編)", 26, fill=AMBER, alpha=sa, bold=True, stroke=3)
+                # the rest of the way, dotted
+                xs = np.arange(x1 + 18, mx - R_MOON * s - 14, 22)
+                for i, x in enumerate(xs):
+                    if (x - x1) / max(1, mx - x1) <= ease((t - tl["handoff"] - 2.6) / 1.0):
+                        d.ellipse((x - 3, ey - 1, x + 3, ey + 5), fill=(200, 210, 230, int(200 * sa)))
+                text(d, (mx, ey - 46), "月", 44, alpha=sa, anchor="ms", stroke=4)
+                text(d, (ex, ey - 46), "地球", 44, alpha=sa, anchor="ms", stroke=4)
+                tq = max(at("where", "トドクデショオカ"), tl["handoff"] + 3.0)   # after the dots have reached the Moon
+                qa = ramp(t, tq, 0.3)
+                if qa > 0:
+                    k = 0.7 + 0.3 * ease((t - tq) / 0.45)
+                    text(d, ((x1 + mx) / 2, ey - 40), "？", int(190 * k), fill=(255, 255, 255), alpha=qa,
+                         anchor="ms", stroke=6)
 
     # what was counted, on the words that name it
     if "promise" in L:
@@ -229,7 +264,13 @@ def hud(t, tl, space_geo):
     # subtitles
     for l in tl["lines"]:
         if l["start"] - 0.05 <= t <= l["start"] + l["dur"] + 0.25:
-            text(d, (W / 2, 1000), l["text"], 46, anchor="ms", stroke=5)
+            rows = [l["text"]]
+            if font(46).getlength(l["text"]) > W - 160:        # too wide: two rows, broken at the middle comma
+                cuts = [i + 1 for i, ch in enumerate(l["text"]) if ch == "、"]
+                k = min(cuts, key=lambda i: abs(i - len(l["text"]) / 2))
+                rows = [l["text"][:k], l["text"][k:]]
+            for j, row in enumerate(rows):
+                text(d, (W / 2, 1000 - 56 * (len(rows) - 1 - j)), row, 46, anchor="ms", stroke=5)
     # the credit bar, always at the bottom
     d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
     f = font(15, True)
@@ -265,19 +306,26 @@ def main():
     space = Space(tl)
     n = int(round(tl["total"] * FPS))
     fade0, fade1 = tl["handoff"], tl["handoff"] + 0.8
+    m0 = tl["map_start"]
+    in0 = m0 - 0.6                                       # the first part's picture cross-fades into the junction
+    j0 = int(round(m0 * FPS))
 
     def frame(i):
         t = i / FPS
-        geo = None
-        if t < fade1 and i < len(frames):
-            base = Image.open(frames[i]).convert("RGB")
-        else:
-            base = None
-        if t >= fade0:
+        geo, base = None, None
+        if in0 <= t < fade1:
+            j = min(max(i - j0, 0), len(frames) - 1)
+            base = Image.open(frames[j]).convert("RGB")
+        if t < m0 or t >= fade0:
             sp, geo = space.frame(t)
-            base = sp if base is None else Image.blend(base, sp, ease((t - fade0) / (fade1 - fade0)))
+            if base is None:
+                base = sp
+            elif t < m0:
+                base = Image.blend(sp, base, ease((t - in0) / (m0 - in0)))
+            else:
+                base = Image.blend(base, sp, ease((t - fade0) / (fade1 - fade0)))
         im = base.convert("RGBA")
-        im.alpha_composite(hud(t, tl, geo if t >= fade0 else None))
+        im.alpha_composite(hud(t, tl, geo))
         return im.convert("RGB")
 
     out = HERE / "candidates"

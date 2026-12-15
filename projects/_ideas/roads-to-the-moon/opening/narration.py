@@ -24,13 +24,16 @@ OUT = HERE / "out" / "voice"
 VOICE, SPEED = 2, 0.95               # 四国めたん (ノーマル), the owner's choice (2026-12-15)
 VOICEVOX = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 GAP = 0.45                           # quiet after each line, seconds
-GAPS = {"lap": 0.9, "all": 0.7}      # a longer breath after the drop, and before the Earth and the Moon
+GAPS = {"roads": 0.8, "lap": 0.9, "all": 0.7}   # breaths: into the junction, after the drop, before the Moon
 
 # (key, text shown as the subtitle). The key names the cut the line belongs to (make_opening_shot.py).
 LINES = [
+    # the second of two parts: where the first (stack-tokyo-buildings) ended, the Earth and the Moon to one scale
+    ("recap", "前編では、東京の建物を全部積み上げましたが、月には届きませんでした。"),
+    ("roads", "では、建物ではなく、道路ならどうでしょう。"),
     # up: the expressways look long enough
     ("network", "日本中に張りめぐらされた、高速道路。"),
-    ("ask", "この高速道路を、全部つなげて1本の道にしたら、月まで行けるはずです。"),
+    ("ask", "この高速道路を、全部つなげて1本の道にしたら、建物では届かなかった月にも、行けるはずです。"),
     ("peel", "では、高速道路を地図から剥がして、1本につないでみましょう。"),
     # down
     ("total", "あれ？ 高速道路は、全部つなげても、9,201キロメートルしかありません。"),
@@ -39,7 +42,7 @@ LINES = [
     ("but", "でも、あきらめるのは、まだ早いです。日本の道は、高速道路だけではありません。"),
     ("kinds", "国道、都道府県道、そして、家の前の細い道。"),
     ("all", "日本の道を、全部剥がして、つないでしまいましょう。"),
-    ("where", "日本のすべての道をつないだ1本の道は、月まで届くでしょうか。"),
+    ("where", "建物では届かなかった月に、日本のすべての道をつないだ1本の道なら、届くでしょうか。"),
     ("promise", "国の統計とOpenStreetMapで、日本の道の長さを、全部数えました。"),
 ]
 

@@ -105,6 +105,16 @@ def title(im: Image.Image, lines: list[tuple[str, tuple]], xy=(48, 40), size=104
         y += int(size * 1.2)
 
 
+def badge(im: Image.Image, label="後編", xy=(48, 26)) -> None:
+    """The red tag the first part (stack-tokyo-buildings) wears as 前編."""
+    d = ImageDraw.Draw(im, "RGBA")
+    f = ImageFont.truetype(FONT, 58, index=0)
+    w = f.getlength(label)
+    d.rounded_rectangle((xy[0], xy[1], xy[0] + w + 36, xy[1] + 84), 14, fill=(214, 28, 36, 255),
+                        outline=(255, 255, 255, 255), width=4)
+    d.text((xy[0] + 18, xy[1] + 6), label, font=f, fill=(255, 255, 255))
+
+
 def save(im: Image.Image, name: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     p = OUT / f"{name}.jpg"
@@ -121,37 +131,56 @@ def main() -> None:
     white, orange = (255, 255, 255), COLOURS["expressway"]
 
     # A: the Earth, Japan lit, a line leaving Japan toward a far Moon
-    sp = Space(tl)
-    big = np.zeros((1080, 1920, 3), np.float32)
-    cx, cy, r, lon0, lat0 = 560, 1300, 820, 136.6, 2.0          # Japan near the top of the visible cap
-    Space.sphere(big, sp.earth * 1.6, cx, cy, r, lon0, lat0, light=(-0.4, -0.5, 0.8), amb=0.45)
-    a = Image.fromarray((np.clip(big, 0, 1) * 255).astype(np.uint8)).resize((TW, TH), Image.LANCZOS).convert("RGBA")
-    d = ImageDraw.Draw(a)
-    m = moon(70)
-    a.alpha_composite(m, (1060 - m.width // 2, 150 - m.height // 2))
-    # Japan (Suita) on this Earth, by the same orthographic projection, in thumbnail pixels
-    p0, l = np.radians(lat0), np.radians(SUITA_LL[0] - lon0)
-    ph = np.radians(SUITA_LL[1])
-    jx = (cx + r * np.cos(ph) * np.sin(l)) * TW / 1920
-    jy = (cy - r * (np.cos(p0) * np.sin(ph) - np.sin(p0) * np.cos(ph) * np.cos(l))) * TH / 1080
-    for i in range(26):
-        u = i / 26
-        x, y = jx + (1040 - jx) * u, jy + (175 - jy) * u
-        if u > 0.12:
-            d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=(255, 255, 255, 210))
-    d.line((jx, jy, jx + (1040 - jx) * 0.1, jy + (175 - jy) * 0.1), fill=orange + (255,), width=9)
-    title(a, [("高速道路をつなげば、", orange), ("月まで行ける！？", white)], size=96)
+    def earth_and_moon(road=0.1, tower=0.0):
+        """The Earth from space, the Moon upper right, a dotted way between; an orange road `road` of the way, an
+        amber tower of buildings `tower` of the way just beside it (the first part)."""
+        sp = Space(tl)
+        big = np.zeros((1080, 1920, 3), np.float32)
+        cx, cy, r, lon0, lat0 = 560, 1300, 820, 136.6, 2.0          # Japan near the top of the visible cap
+        Space.sphere(big, sp.earth * 1.6, cx, cy, r, lon0, lat0, light=(-0.4, -0.5, 0.8), amb=0.45)
+        im = Image.fromarray((np.clip(big, 0, 1) * 255).astype(np.uint8)).resize((TW, TH), Image.LANCZOS).convert(
+            "RGBA")
+        d = ImageDraw.Draw(im)
+        m = moon(70)
+        im.alpha_composite(m, (1060 - m.width // 2, 150 - m.height // 2))
+        # Japan (Suita) on this Earth, by the same orthographic projection, in thumbnail pixels
+        p0, l = np.radians(lat0), np.radians(SUITA_LL[0] - lon0)
+        ph = np.radians(SUITA_LL[1])
+        jx = (cx + r * np.cos(ph) * np.sin(l)) * TW / 1920
+        jy = (cy - r * (np.cos(p0) * np.sin(ph) - np.sin(p0) * np.cos(ph) * np.cos(l))) * TH / 1080
+        for i in range(26):
+            u = i / 26
+            x, y = jx + (1040 - jx) * u, jy + (175 - jy) * u
+            if u > max(road, tower) + 0.02:
+                d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=(255, 255, 255, 210))
+        if tower:
+            n = np.array([-(175 - jy), 1040 - jx]); n = n / np.hypot(*n) * 16
+            d.line((jx + n[0], jy + n[1], jx + n[0] + (1040 - jx) * tower, jy + n[1] + (175 - jy) * tower),
+                   fill=(255, 196, 92, 255), width=9)
+        d.line((jx, jy, jx + (1040 - jx) * road, jy + (175 - jy) * road), fill=orange + (255,), width=9)
+        return im
+
+    a = earth_and_moon()
+    title(a, [("高速道路をつなげば、", orange), ("月まで行ける！？", white)], xy=(48, 124), size=96)
+    badge(a)
     save(a, "A-space")
+
+    # E: the two parts in one picture: the buildings' tower stopped short, the roads going on toward the Moon
+    e = earth_and_moon(road=0.34, tower=0.16)
+    title(e, [("ビルでは届かない月に、", white), ("道路なら届く！？", orange)], xy=(48, 124), size=92)
+    badge(e)
+    save(e, "E-buildings-then-roads")
 
     # B: Japan's roads all lit (the opening's last Japan frame), the Moon
     L = {l["key"]: l for l in tl["lines"]}
-    i = int((L["peel"]["start"] - 0.4) * 30)          # Japan with every expressway lit, before they are peeled
+    i = int((L["peel"]["start"] - 0.4 - tl["map_start"]) * 30)          # Japan with every expressway lit, before they are peeled
     b = crop(frames[min(i, len(frames) - 1)]).convert("RGBA")
     b = b.resize((int(TW * 1.25), int(TH * 1.25)), Image.LANCZOS).crop((int(TW * 0.22), int(TH * 0.12),
                                                                        int(TW * 0.22) + TW, int(TH * 0.12) + TH))
     m = moon(84)
     b.alpha_composite(m, (1130 - m.width // 2, 130 - m.height // 2))
-    title(b, [("この高速道路で、", orange), ("月まで行ける！？", white)])
+    title(b, [("この高速道路で、", orange), ("月まで行ける！？", white)], xy=(48, 124))
+    badge(b)
     save(b, "B-network")
 
     # C: narrow streets lit white, the Moon above them
@@ -164,10 +193,11 @@ def main() -> None:
         save(c, "C-lanes")
 
     # D: the Suita junction lit orange, the Moon
-    dd = crop(frames[int(3.9 * 30)]).convert("RGBA")
+    dd = crop(frames[int(3.9 * 30)]).convert("RGBA")          # map frames count from the map's own start
     m = moon(96)
     dd.alpha_composite(m, (1100 - m.width // 2, 150 - m.height // 2))
-    title(dd, [("高速道路で、", orange), ("月まで行ける！？", white)])
+    title(dd, [("高速道路で、", orange), ("月まで行ける！？", white)], xy=(48, 124))
+    badge(dd)
     save(dd, "D-junction")
 
 

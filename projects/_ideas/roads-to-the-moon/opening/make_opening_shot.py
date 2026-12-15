@@ -2,6 +2,8 @@
 
     python3 make_opening_shot.py [--osm planet_osm_line.parquet]
 
+The opening starts (recap, roads) on the Earth and the Moon where the first part ended, drawn by compose.py; the map
+shot starts at T0, just before "network", and every time below is from the start of the whole opening.
 The camera, one take:
   network  the Suita junction (名神, 中国道, 近畿道) from the air, its carriageways drawn in orange
   ask      up and out to the whole of Japan; the map dims and every expressway lights orange ("should reach the Moon")
@@ -98,9 +100,10 @@ def main() -> None:
     def end(key):
         return L[key]["start"] + L[key]["dur"]
 
+    T0 = at("network") - 0.4                   # the map shot starts here (compose.py cross-fades into it)
     handoff = at("all", "ツナイデ") + 1.0      # the globe is out at HANDOFF_ZOOM here; the cross-fade starts
-    D = handoff + 0.9                          # the map half runs on under the cross-fade
-    f = lambda s: round(max(0.0, min(1.0, s / D)), 5)
+    D = handoff + 0.9 - T0                     # the map half runs on under the cross-fade
+    f = lambda s: round(max(0.0, min(1.0, (s - T0) / D)), 5)
 
     # layers, copied where the renderer serves them (the project root is this directory)
     roads = HERE / "assets" / "roads"
@@ -122,7 +125,7 @@ def main() -> None:
 
     ov = []
     # the dark veil and the four kinds of road; each kind comes in on its word
-    far = 7.8          # the camera is out past zoom 8 here: the road layers are made for the far view only
+    far = T0 + 7.8          # the camera is out past zoom 8 here: the road layers are made for the far view only
     ov.append({"type": "image", "src": "assets/roads/dim.png", "bbox": [-180, -85, 180, 85], "maxzoom": 6,
                "show": [f(far - 1.0), 1], "fade": f(1.6)})
     lit = {"expressway": t_back, "national": at("kinds", "コクドオ"),
@@ -138,7 +141,7 @@ def main() -> None:
     # the junction's carriageways
     for c in suita_lines(args.osm):
         ov.append({"type": "line", "coords": c, "color": "#ff7a1a", "width": 5,
-                   "draw": [f(0.8), f(3.8)], "show": [f(0.8), f(far + 1.0)], "fade": f(1.0)})
+                   "draw": [f(T0 + 0.8), f(T0 + 3.8)], "show": [f(T0 + 0.8), f(far + 1.0)], "fade": f(1.0)})
     # one lap, and the expressways laid along it
     # the rest of the lap as a faint line baked into a whole-world image (a line overlay has a white casing; a polygon's
     # closing edge cut across the globe)
@@ -164,9 +167,9 @@ def main() -> None:
     # the camera
     head = lambda u: arc[min(len(arc) - 1, int(u * (len(arc) - 1)))]
     keys = [
-        (0.0, SUITA, 15.7, 52, -32),
-        (4.8, [SUITA[0] + 0.001, SUITA[1] + 0.001], 15.1, 46, -18),
-        (at("ask", "ツキマデ"), JAPAN, 5.15, 0, 0),
+        (T0, SUITA, 15.7, 52, -32),
+        (T0 + 4.8, [SUITA[0] + 0.001, SUITA[1] + 0.001], 15.1, 46, -18),
+        (T0 + 7.9, JAPAN, 5.15, 0, 0),        # the pull-out of the first version, which looked right
         (at("peel", "チズカラ"), JAPAN, 5.0, 0, 0),
         # Japan at one side, the end of the line at the other, the rest of the lap running on to the limb
         (t_arc0 + 0.6, [head(0.45)[0], head(0.45)[1] + 2], 2.45, 0, 0),
@@ -176,7 +179,7 @@ def main() -> None:
         (at("kinds") - 0.1, JAPAN, 5.1, 0, 0),
         (t_strip, JAPAN, 5.35, 0, 0),
         (handoff, JAPAN, HANDOFF_ZOOM, 0, 0),
-        (D, JAPAN, HANDOFF_ZOOM, 0, 0),
+        (T0 + D, JAPAN, HANDOFF_ZOOM, 0, 0),
     ]
     spec = {
         "width": 1920, "height": 1080, "fps": 30,
@@ -194,13 +197,13 @@ def main() -> None:
     (HERE / "shots").mkdir(exist_ok=True)
     (HERE / "shots" / "opening.json").write_text(json.dumps(spec, ensure_ascii=False))
     timeline = {
-        "map_end": D, "handoff": handoff, "handoff_zoom": HANDOFF_ZOOM, "japan": JAPAN,
+        "map_start": T0, "map_end": T0 + D, "handoff": handoff, "handoff_zoom": HANDOFF_ZOOM, "japan": JAPAN,
         "total": timing["total"] + 1.6,
         "lit": lit, "arc": [t_arc0, t_arc1], "lap_frac": lap_frac, "strip": t_strip,
         "lines": [{k: l[k] for k in ("key", "text", "wav", "start", "dur", "phrases")} for l in timing["lines"]],
     }
     (HERE / "out" / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=1))
-    print(f"map half {D:.2f} s, hand-off at {handoff:.2f} s, whole {timeline['total']:.2f} s, "
+    print(f"map half {T0:.2f}-{T0 + D:.2f} s, hand-off at {handoff:.2f} s, whole {timeline['total']:.2f} s, "
           f"{len(ov)} overlays, lap {lap_frac:.3f}")
 
 
