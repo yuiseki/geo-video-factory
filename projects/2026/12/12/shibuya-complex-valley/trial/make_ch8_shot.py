@@ -1,4 +1,4 @@
-"""Chapters 8 and 9 (the seven reasons again, the message, the closing words) as one shot: shots/ch8-v1.json.
+"""Chapters 8 and 9 (the seven reasons again, the message, the anomaly's reason, the closing words) as one shot: shots/ch8-v1.json.
 
     python3 make_ch8_shot.py        # needs VOICEVOX at 127.0.0.1:50021 to time the lines (voice_times.py)
 
@@ -37,9 +37,10 @@ LINES = [  # (text, speech or None, extra pause before it)
     ('渋谷は、谷である。', None, 1.0),
     ('その谷に、100年以上かけて、鉄道と、道路と、ビルを、詰め込んできた。', 'その谷に、百年以上かけて、鉄道と、道路と、ビルを、詰め込んできた。', 0.8),
     ('だから、渋谷駅は、こんなに複雑になったのです。', None, 0.6),
+    ('異変の理由は、谷でした。', None, 0.8),
     ('最後まで見ていただき、ありがとうございました。', None, 1.2),
     ('この動画が面白いと思ったら、チャンネル登録と、高評価を、よろしくお願いします。', None, 0.4),
-    ('こんな地理の調査もしてほしい、というアイデアがあったら、ぜひコメント欄に書いてください。', None, 0.4),
+    ('あなたの街の異変を、コメントで教えてください。', None, 0.4),
 ]
 lines, t = [], 0.3
 secs = voice_times.seconds([speech or text for text, speech, _ in LINES])
@@ -64,17 +65,17 @@ def win(a, b):
 
 CREDITS = {r['file']: r['credit'] for r in json.loads((here.parent / 'research/photos.json').read_text())}
 SINK, GROW = S[11] - 0.3, S[12] + 0.3        # 「渋谷は、谷である」 / 「その谷に…詰め込んできた」
-RAMP = (S[14], S[14] + 4.0)                  # the closing words: back to life size and the aerial photo
+RAMP = (S[15], S[15] + 4.0)                  # the closing words: back to life size and the aerial photo
 
 # the opening's railways and roads (shots/thumb-bg-crammed.json): on at first, gone with the buildings, back with them
 crammed = json.loads((here / 'shots/thumb-bg-crammed.json').read_text())['shots'][0]['overlays']
 overlays = [{**o, 'show': win(0, SINK + 1.5), 'fade': 0.02} for o in crammed]
 overlays += [{**o, 'draw': win(GROW + 3.0, GROW + 6.0), 'show': win(GROW + 3.0, RAMP[0] + 1.5), 'fade': 0.02} for o in crammed]
 overlays += [
-    {'type': 'label', 'screen': [1700, 34], 'style': 'tag', 'color': '#ffffff', 'text': '理由 7/7  ●●●●●●●', 'show': win(0, S[14])},
+    {'type': 'label', 'screen': [1700, 34], 'style': 'tag', 'color': '#ffffff', 'text': '理由 7/7  ●●●●●●●', 'show': win(0, S[15])},
     {'type': 'label', 'screen': [180, 34], 'style': 'tag', 'color': '#ffffff', 'text': '標高方向を3倍に強調', 'enter': 'none',
      'show': win(0, RAMP[1])},
-    {'type': 'label', 'text': '渋谷駅', 'at': STATION, 'dot': True, 'show': win(0, S[14])},
+    {'type': 'label', 'text': '渋谷駅', 'at': STATION, 'dot': True, 'show': win(0, S[15])},
 ]
 for i, text in enumerate(REASONS):
     overlays.append({'type': 'label', 'screen': [1640, 100 + 58 * i], 'style': 'tag', 'color': '#ffffff',

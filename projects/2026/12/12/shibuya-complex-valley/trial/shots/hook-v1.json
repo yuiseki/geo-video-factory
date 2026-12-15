@@ -1,0 +1,75 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "base": "seamlessphoto",
+ "world": false,
+ "creditBar": true,
+ "subtitles": false,
+ "voices": {
+  "n": {
+   "speaker": 52,
+   "name": "雀松朱司",
+   "speed": 0.95,
+   "color": "#ffffff"
+  }
+ },
+ "tts": {
+  "url": "http://127.0.0.1:50021",
+  "padStart": 0.3,
+  "pause": 0.25,
+  "padEnd": 0.4,
+  "wrap": 24
+ },
+ "shots": [
+  {
+   "duration": 7.29,
+   "keys": [
+    {
+     "t": 0,
+     "center": [
+      139.7016,
+      35.6585
+     ],
+     "zoom": 16.7,
+     "pitch": 72,
+     "bearing": -25
+    },
+    {
+     "t": 1,
+     "center": [
+      139.7016,
+      35.6585
+     ],
+     "zoom": 16.7,
+     "pitch": 72,
+     "bearing": -25
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.3,
+     "text": "渋谷駅に、異変があります。"
+    },
+    {
+     "at": 3.2,
+     "text": "地下鉄が、地上3階を走っています。",
+     "speech": "地下鉄が、地上三階を走っています。"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "panel",
+     "src": "assets/photos/Under_the_Ginza_platform_in_Shibuya.jpg",
+     "fullscreen": true,
+     "caption": "道路の上を渡る、銀座線の渋谷駅のホーム",
+     "credit": "写真：Syced (Wikimedia Commons, CC0)",
+     "show": [
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}
