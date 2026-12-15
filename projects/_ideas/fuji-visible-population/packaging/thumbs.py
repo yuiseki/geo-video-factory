@@ -350,6 +350,39 @@ def map_E() -> Image.Image:
     return im
 
 
+# ---- シリーズ「地理異変探索室」の印と、異変の 2 案 (G、H) ----
+
+def series_badge(im: Image.Image) -> None:
+    """右上の隅のシリーズの印 (docs/plans/monetization.md の 20: 印はサムネイルの隅の札にそろえる)。"""
+    f = ImageFont.truetype(FONT, 60, index=0)
+    d = ImageDraw.Draw(im)
+    s = "地理異変探索室"
+    w = d.textlength(s, font=f)
+    x1, y0 = W - 36, 30
+    d.rounded_rectangle((x1 - w - 56, y0, x1, y0 + 96), radius=18, fill=(140, 16, 20), outline=(0, 0, 0), width=6)
+    d.text((x1 - w - 28, y0 + 10), s, font=f, fill=WHITE)
+
+
+def map_H() -> Image.Image:
+    """中部の陰影図に、伊勢市から富士山への白い破線だけ (距離は見出しで言う)。名古屋は描かない。"""
+    lon0, lat0, lon1, lat1 = 135.55, 33.95, 139.25, 36.05
+    tx0, ty0 = tile_xy(lon0, lat1, 10)
+    tx1, ty1 = tile_xy(lon1, lat0, 10)
+    im = relief(lon0, lat0, lon1, lat1, W, H)
+
+    def P(p):
+        x, y = tile_xy(p[0], p[1], 10)
+        return ((x - tx0) / (tx1 - tx0) * W, (y - ty0) / (ty1 - ty0) * H)
+
+    dr = ImageDraw.Draw(im)
+    f, i = P(FUJI), P(ISE)
+    dashed(dr, i, f, WHITE, 12, casing=(0, 0, 0))
+    dr.ellipse((i[0] - 26, i[1] - 26, i[0] + 26, i[1] + 26), fill=WHITE, outline=(0, 0, 0), width=7)
+    dr.polygon([(f[0], f[1] - 44), (f[0] - 42, f[1] + 28), (f[0] + 42, f[1] + 28)], fill=WHITE, outline=(0, 0, 0),
+               width=6)
+    return im
+
+
 # ---- 本体 ----
 
 def main() -> None:
@@ -389,6 +422,23 @@ def main() -> None:
         text(f, [[("あなたの", WHITE), ("家", YELLOW), ("から", WHITE)], [("富士山", YELLOW), ("は見える？", WHITE)]], size=110,
              y=24, shade_alpha=120)
         save(finish(f), "F-your-home")
+    if want("G"):  # 異変の枠: 愛川町から富士山へ赤い矢印と ×。「56kmなのに 富士山が 見えない町」
+        g = frame("aikawa")
+        dg = ImageDraw.Draw(g)
+        for sgn in (1, -1):
+            seg = [(1018 - 46, 392 - 46 * sgn), (1018 + 46, 392 + 46 * sgn)]
+            dg.line(seg, fill=(0, 0, 0), width=30)
+            dg.line(seg, fill=RED, width=20)
+        text(g, [[("56km", YELLOW), ("なのに", WHITE)], [("富士山", YELLOW), ("が", WHITE)], [("見えない町", WHITE)]],
+             size=110, y=190, width_frac=0.55)
+        series_badge(g)
+        save(finish(g), "G-anomaly-56km")
+    if want("H"):  # 異変の枠: 伊勢市から富士山へ。「208km先から 富士山が 見える町」
+        h = map_H()
+        text(h, [[("208km", YELLOW), ("先から", WHITE)], [("富士山", YELLOW), ("が", WHITE)], [("見える町", WHITE)]],
+             size=110, y=170, shade=True, shade_alpha=120, width_frac=0.5)
+        series_badge(h)
+        save(finish(h, crop_credit=False), "H-anomaly-208km")
 
 
 if __name__ == "__main__":

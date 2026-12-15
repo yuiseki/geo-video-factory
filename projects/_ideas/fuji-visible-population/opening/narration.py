@@ -2,11 +2,11 @@
 
     python3 narration.py            # writes out/voice/<hash>.wav and out/voice/timing.json, prints the kana
 
-The opening (fuji-visible-population): a real photo of Fuji over Tokyo, the question (what share of the people of
-Japan live where the summit can be seen), the naive guess (nearer is better), and two towns that break it: 愛川町,
-56 km away, sees nothing (丹沢 is in the way); 伊勢市, 208 km away, sees it over the sea. Then the promise (terrain
-and the Earth's curve, all of Japan) and the question again as a number of people. The answer (30.7%) is kept for
-the body.
+The opening (fuji-visible-population), an episode of the series 「地理異変探索室」 (a "found" anomaly, docs/plans/
+monetization.md 18-23): a real photo of Fuji over Tokyo, the hook (what share of the people of Japan live where the
+summit can be seen), the naive guess (nearer is better), then the anomaly: 愛川町, 56 km away, cannot see it; 伊勢市,
+208 km away, mostly can. The reason (the mountains in front) is kept for the closing line. The promise is to visit
+the towns. The answer (30.7%) is kept for the body.
 
 Lines are cached by their text. The kana must be read by a person for every line (the factory's rule): VOICEVOX
 misreads place names and numbers. RESPELL respells only the words VOICEVOX was heard to misread.
@@ -26,18 +26,18 @@ OUT = HERE / "out" / "voice"
 VOICE, SPEED = 2, 0.95               # 四国めたん (ノーマル), the owner's choice (2026-12-15)
 VOICEVOX = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 GAP = 0.45                           # quiet after each line, seconds
-GAPS = {"near": 0.6, "tanzawa": 0.7, "ise": 0.7}   # a breath before each turn
+GAPS = {"near": 0.5, "anomaly": 0.5, "ise": 0.6, "calc": 0.5}   # a breath before each turn
 
 # (key, text shown as the subtitle). The key names the cut the line belongs to (compose.py).
 LINES = [
     ("tokyo", "東京のビルの向こうに、富士山が見えます。"),
-    ("ask", "では、富士山の山頂が見える場所に、日本人の何割が住んでいるでしょうか。"),
+    ("ask", "富士山の山頂が見える場所に、日本人の何割が住んでいるのでしょうか。"),
     ("near", "富士山に近い町ほど、よく見えそうですね。"),
-    ("aikawa", "ところが、富士山まで56kmの、神奈川県愛川町からは、富士山の山頂が見えません。"),
-    ("tanzawa", "間に、丹沢の山々が立ちはだかっているからです。"),
-    ("ise", "反対に、208km離れた、三重県伊勢市の多くの場所からは、海をこえて富士山が見えます。"),
+    ("anomaly", "ところが、富士山のまわりには、異変があります。"),
+    ("aikawa", "富士山まで56kmしか離れていないのに、神奈川県愛川町からは、富士山の山頂が見えません。"),
+    ("ise", "反対に、208kmも離れているのに、三重県伊勢市の多くの場所からは、富士山が見えます。"),
     ("calc", "地形と、地球の丸みまで入れて、富士山が見える場所を、日本中で計算しました。"),
-    ("count", "1億2600万人のうち、富士山が見える場所に住む人は、何人でしょうか。"),
+    ("promise", "近いのに見えない町と、遠いのに見える町。富士山のまわりの異変を、訪ねていきましょう。"),
 ]
 
 RESPELL: dict[str, str] = {

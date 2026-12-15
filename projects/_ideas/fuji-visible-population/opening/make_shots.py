@@ -10,12 +10,13 @@ Then render each (from the repository root, under the host's resource caps):
 Cuts (keys from narration.py; each cut starts a little before its first line):
   photo    tokyo            a real photo (CC0) of Fuji beyond Shibuya, slow push toward the summit
   fly      ask              aerial flight from over Tokyo Bay to Fuji; the "?割" card pops on 何割
-  rings    near             census mesh dots, rings at 100, 200, 300 km grow from Fuji
+  rings    near, anomaly    census mesh dots, rings at 100, 200, 300 km grow from Fuji; on 異変 a red ring and "？"
+                            at 愛川町, inside the 100 km ring
   aikawa   aikawa           aerial, 愛川町 to Fuji: the red arrow draws on "富士山まで56km", a × on "見えません"
-  block    tanzawa          profile 愛川町 to Fuji: the line of sight stops at 丹沢
-  ise      ise              profile 伊勢市 to Fuji: the line clears the sea and the Earth's curve
+  ise      ise              relief map: a line runs from Fuji to 伊勢市 (208 km), a ring on "見えます"
   sweep    calc             a beam turns around Fuji like a lighthouse, red where the summit is seen
-  count    count            the card: 1億2600万人, "？人"
+  promise  promise          the two towns on the map, × and ○, and the series name
+The reason (丹沢 in front of 愛川町) is not shown here: the series says it in the closing line.
 """
 from __future__ import annotations
 
@@ -27,8 +28,8 @@ HERE = Path(__file__).resolve().parent
 W, H, FPS = 1920, 1080, 30
 FUJI = [138.72742, 35.36064]
 AIKAWA = [139.3247, 35.5283]          # 愛川町役場
-CUTS = [("photo", "tokyo"), ("fly", "ask"), ("rings", "near"), ("aikawa", "aikawa"), ("block", "tanzawa"),
-        ("ise", "ise"), ("sweep", "calc"), ("count", "count")]
+CUTS = [("photo", "tokyo"), ("fly", "ask"), ("rings", "near"), ("aikawa", "aikawa"), ("ise", "ise"),
+        ("sweep", "calc"), ("promise", "promise")]
 LEAD = 0.25                           # a cut starts this long before its first line
 
 CAM_BAY = {"center": [139.15, 35.40], "zoom": 10.2, "pitch": 80, "bearing": -108}

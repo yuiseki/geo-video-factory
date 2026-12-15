@@ -33,6 +33,7 @@ REPO = IDEA.parents[2]
 sys.path.insert(0, str(IDEA / "packaging"))
 import thumbs as T  # noqa: E402  (relief map, distances)
 
+
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
@@ -244,7 +245,7 @@ class RingsMap:
         fx, fy = self.fuji
         d.polygon([(fx, fy - 34), (fx - 30, fy + 20), (fx + 30, fy + 20)], fill=RED + (255,), outline=(0, 0, 0, 255),
                   width=5)
-        text(d, (fx + 40, fy - 30), "富士山", 50, anchor="ls", stroke=5)
+        text(d, (fx - 40, fy - 20), "富士山", 50, anchor="rs", stroke=5)
         im.alpha_composite(lay)
         return im.convert("RGB")
 
@@ -425,6 +426,21 @@ class Sweep:
         return im.convert("RGB")
 
 
+class IseMap:
+    """Relief of central Japan (GSI zoom 10): a line runs from Fuji to 伊勢市, then a ring on the town."""
+    BOX = (135.55, 33.95, 139.25, 36.05)       # the thumbnail D's extent
+
+    def __init__(self):
+        lon0, lat0, lon1, lat1 = self.BOX
+        self.tx0, self.ty0 = T.tile_xy(lon0, lat1, 10)
+        self.tx1, self.ty1 = T.tile_xy(lon1, lat0, 10)
+        self.bg = T.relief(lon0, lat0, lon1, lat1, W, H)
+
+    def P(self, p):
+        x, y = T.tile_xy(p[0], p[1], 10)
+        return ((x - self.tx0) / (self.tx1 - self.tx0) * W, (y - self.ty0) / (self.ty1 - self.ty0) * H)
+
+
 # ---------------------------------------------------------------- assembly
 class Opening:
     def __init__(self):
@@ -434,21 +450,12 @@ class Opening:
         rays = Rays()
         self.photo = Photo()
         self.rings = RingsMap()
-        az_a = T.azimuth(FUJI, AIKAWA)
-        ia = rays.index(az_a)
-        ja = int(np.argmin(np.abs(rays.d - T.dist_km(FUJI, AIKAWA))))
-        self.block = Profile(rays, ia, ja, True, -0.3, 4.3, "愛川町", "56km")
-        assert self.block.block is not None and not rays.vis[ia, ja], "愛川町 should not see the summit"
-        ii, ji = ise_point(rays)
-        self.ise = Profile(rays, ii, ji, False, -3.4, 4.4, "伊勢市", "208km")
-        assert self.ise.block is None, "the chosen 伊勢市 point should see the summit"
-        print(f"愛川町: blocked {self.block.block:.1f} km from Fuji; 伊勢市 point at {rays.d[ji]:.1f} km")
+        self.isemap = IseMap()
         self.sweep = Sweep(rays)
         del rays
         self.fly = sorted((HERE / "out" / "fly" / "frames").glob("*.jpg"))
         self.aik = sorted((HERE / "out" / "aikawa" / "frames").glob("*.jpg"))
-        self.count_bg = Image.fromarray((np.asarray(self.sweep.bg).astype(np.float32) * 0.5).astype(np.uint8)).filter(
-            ImageFilter.GaussianBlur(8))
+        self.end_bg = Image.fromarray((np.asarray(self.sweep.bg).astype(np.float32) * 0.8).astype(np.uint8))
 
     def at(self, key, kana=None, end=False):
         l = self.L[key]
@@ -489,6 +496,29 @@ class Opening:
                 text(d, (cx, cy + bh / 2 - 34 * s), "？割", int(170 * s), fill=YELLOW, anchor="ms", stroke=8)
         elif name == "rings":
             base = self.rings.frame(t, a, b)
+            # on "異変" the map closes in on Fuji, and 愛川町 gets a red ring and "？"
+            t_in = self.at("anomaly")
+            z = 1 + 2.2 * ease((t - t_in) / 1.4)
+            fx, fy = self.rings.fuji
+            cx, cy = 960 + (fx - 960) * min(1, z - 1), 540 + (fy - 540) * min(1, z - 1)
+            if z > 1.001:
+                w, h = W / z, H / z
+                box = (fx - (fx - (cx - w / 2)) , cy - h / 2)
+                x0 = fx - (fx - 0) / z if False else fx - w / 2
+                y0 = fy - h / 2
+                base = base.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.LANCZOS)
+            else:
+                x0, y0 = 0.0, 0.0
+
+            def S(p):
+                return ((p[0] - x0) * z, (p[1] - y0) * z)
+
+            ta = self.at("anomaly", "イヘンガ")
+            if t >= ta:
+                x, y = S(tuple(float(v) for v in self.rings.P(*AIKAWA)))
+                ring(d, x, y, 60 * pop(t, ta), alpha=ramp(t, ta, 0.12), width=10)
+                text(d, (x + 70, y - 30), "？", int(130 * pop(t, ta)), fill=RED, anchor="ls",
+                     alpha=ramp(t, ta, 0.12), stroke=8)
         elif name == "aikawa":
             k = min(int(round((t - a) * FPS)), len(self.aik) - 1)
             base = Image.open(self.aik[k]).convert("RGB")
@@ -513,28 +543,58 @@ class Opening:
             tm = self.at("aikawa", "ミエマセン")
             x, y = S((1018, 392))
             cross(d, x, y, 44 * pop(t, tm), alpha=ramp(t, tm, 0.12))
-        elif name == "block":
-            tmk = self.at("tanzawa", "タンザワノ")
-            base, _ = self.block.frame(t, a + 0.2, tmk, tmk, a)
-            if t >= tmk and self.block.block is not None:
-                bx = self.block.X(self.block.block)
-                by = self.block.Y(np.interp(self.block.block, self.block.d, self.block.app))
-                text(d, (bx - 30, by - 70), "丹沢", 72, fill=YELLOW, anchor="rs",
-                     alpha=ramp(t, self.at("tanzawa", "タンザワノ"), 0.2), stroke=6)
         elif name == "ise":
-            t0 = self.at("ise", "ウミオ")
-            base, _ = self.ise.frame(t, t0 - 0.2, t0 + 1.6, 1e9, a)
+            base = self.isemap.bg.copy()
+            f, i_ = self.isemap.P(FUJI), self.isemap.P(ISE)
+            t0, t1 = self.at("ise", "ニヒャク"), self.at("ise", "ハナレテ") + 0.4
+            u = ease((t - t0) / (t1 - t0))
+            if u > 0:
+                p1 = (f[0] + (i_[0] - f[0]) * u, f[1] + (i_[1] - f[1]) * u)
+                dashed(d, f, p1, WHITE, 10)
+            d.polygon([(f[0], f[1] - 40), (f[0] - 38, f[1] + 26), (f[0] + 38, f[1] + 26)], fill=WHITE + (255,),
+                      outline=(0, 0, 0, 255), width=6)
+            text(d, (f[0], f[1] + 90), "富士山", 64, anchor="ms", stroke=6)
+            if u > 0.3:
+                mx, my = (f[0] + i_[0]) / 2, (f[1] + i_[1]) / 2
+                text(d, (mx + 30, my + 90), "208km", 80, fill=YELLOW, anchor="ms", alpha=ramp(t, t0 + 0.4, 0.3),
+                     stroke=7)
+            tn = self.at("ise", "ミエケン")
+            d.ellipse((i_[0] - 18, i_[1] - 18, i_[0] + 18, i_[1] + 18), fill=WHITE + (int(255 * ramp(t, tn, 0.2)),),
+                      outline=(0, 0, 0, int(255 * ramp(t, tn, 0.2))), width=6)
+            text(d, (i_[0], i_[1] + 92), "三重県伊勢市", 72, anchor="ms", alpha=ramp(t, tn, 0.25), stroke=6)
+            tm = self.at("ise", "ミエマス")
+            ring(d, i_[0], i_[1], 50 * pop(t, tm), alpha=ramp(t, tm, 0.12))
         elif name == "sweep":
             base = self.sweep.frame(t, a, b)
-        else:  # count
-            base = self.count_bg.copy()
-            a1 = ramp(t, a + 0.1, 0.4)
-            text(d, (W / 2, 330), "1億2600万人", 150, anchor="ms", alpha=a1, stroke=8)
-            tw = self.at("count", "フジサンガ")
-            text(d, (W / 2, 470), "富士山が見える場所に住む人は", 72, anchor="ms", alpha=ramp(t, tw, 0.3), stroke=6)
-            tq = self.at("count", "ナンニン")
-            if t >= tq:
-                text(d, (W / 2, 770), "？人", int(240 * pop(t, tq)), fill=YELLOW, anchor="ms", stroke=10)
+        else:  # promise: the two towns, and the series' name
+            base = self.end_bg.copy()
+            sw = self.sweep
+            lon0, lat0, lon1, lat1 = sw.BOX
+
+            def P(p):
+                tx0, ty0 = T.tile_xy(lon0, lat1, 10)
+                tx1, ty1 = T.tile_xy(lon1, lat0, 10)
+                x, y = T.tile_xy(p[0], p[1], 10)
+                return ((x - tx0) / (tx1 - tx0) * W, (y - ty0) / (ty1 - ty0) * H)
+
+            fx, fy = P(FUJI)
+            d.polygon([(fx, fy - 30), (fx - 26, fy + 18), (fx + 26, fy + 18)], fill=WHITE + (255,),
+                      outline=(0, 0, 0, 255), width=5)
+            ax, ay = P(AIKAWA)
+            ix, iy = P(ISE)
+            tA, tI = self.at("promise", "チカイ"), self.at("promise", "トオイ")
+            cross(d, ax, ay, 30 * pop(t, tA), alpha=ramp(t, tA, 0.12), width=14)
+            text(d, (ax + 50, ay + 20), "愛川町 56km", 56, anchor="ls", alpha=ramp(t, tA, 0.2), stroke=6)
+            ring(d, ix, iy, 34 * pop(t, tI), alpha=ramp(t, tI, 0.12), width=10)
+            text(d, (ix, iy + 90), "伊勢市 208km", 56, anchor="ms", alpha=ramp(t, tI, 0.2), stroke=6)
+            ts = self.at("promise", "フジサンノ")
+            if t >= ts:
+                k = pop(t, ts)
+                cx, cy = W / 2, 190
+                bw, bh = 900 * k, 170 * k
+                d.rounded_rectangle((cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2), 26,
+                                    fill=(140, 16, 20, int(235 * ramp(t, ts, 0.12))), outline=(0, 0, 0, 255), width=6)
+                text(d, (cx, cy + 40 * k), "地理異変探索室", int(110 * k), anchor="ms", stroke=7)
         im = base.convert("RGBA")
         # subtitles
         for l in self.tl["lines"]:
