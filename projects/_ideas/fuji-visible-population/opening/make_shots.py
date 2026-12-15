@@ -5,7 +5,7 @@
 Then render each (from the repository root, under the host's resource caps):
     node packages/renderer/dist/src/render.js projects/_ideas/fuji-visible-population/opening/shots/<name>.json \
          --project projects/_ideas/fuji-visible-population/opening \
-         --out projects/_ideas/fuji-visible-population/opening/out/<name> --no-voice
+         --out projects/_ideas/fuji-visible-population/opening/out/<name> --no-voice --layer map
 
 Cuts (keys from narration.py; each cut starts a little before its first line):
   photo    tokyo            a real photo (CC0) of Fuji beyond Shibuya, slow push toward the summit

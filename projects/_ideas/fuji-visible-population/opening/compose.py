@@ -41,11 +41,12 @@ CACHE = REPO / "tmp" / ".cache" / "fuji-visible-population"
 WHITE, YELLOW, RED = (255, 255, 255), (255, 226, 40), (255, 50, 40)
 FUJI = T.FUJI
 AIKAWA = (139.3247, 35.5283)
+AIKAWA_PX = (899, 884)          # 空中写真の aikawa のカットで、拡大する前の愛川町 (赤い矢印の根元) の画素
 ISE = T.ISE
 R = 6371000.0
 K = 0.13
 REFF_KM = R / (1 - K) / 1000
-CREDIT = ("写真: Syced / Wikimedia Commons (CC0)、空中写真・標高: 国土地理院、人口: 総務省統計局「令和2年国勢調査」"
+CREDIT = ("写真: Syced / Wikimedia Commons (CC0)、空中写真・標高: 国土地理院、衛星画像: NASA Blue Marble (NASA GIBS)、人口: 総務省統計局「令和2年国勢調査」"
           "1kmメッシュ、境界: jp-admin-2026-09、VOICEVOX:四国めたん")
 
 _fonts: dict = {}
@@ -73,11 +74,19 @@ def pop(t, a, d=0.3):
     return 1 + 0.18 * math.sin(math.pi * u) if u < 1 else 1.0
 
 
-def text(d, xy, s, size, fill=WHITE, anchor="la", bold=False, alpha=1.0, stroke=0):
+def text(d, xy, s, size, fill=WHITE, anchor="la", bold=False, alpha=1.0, stroke=0, ink=None):
+    """ink を "lm" のように渡すと、xy を書体の外形でなく、縁取りを含めたインクの外形の点として扱う
+    (1 文字目 l/m/r が横、2 文字目 t/m/b が縦)。印の横や下に文字を添えるときに使う。"""
     if alpha <= 0.01:
         return
     fill = tuple(fill[:3]) + (int(255 * alpha),)
-    d.text(xy, s, font=font(size, bold), fill=fill, anchor=anchor, stroke_width=stroke,
+    f = font(size, bold)
+    if ink:
+        x0, y0, x1, y1 = T.ink(s, f, stroke)
+        ix = {"l": x0, "m": (x0 + x1 + 1) / 2, "r": x1 + 1}[ink[0]]
+        iy = {"t": y0, "m": (y0 + y1 + 1) / 2, "b": y1 + 1}[ink[1]]
+        xy, anchor = (int(round(xy[0] - ix)), int(round(xy[1] - iy))), "ls"
+    d.text(xy, s, font=f, fill=fill, anchor=anchor, stroke_width=stroke,
            stroke_fill=(0, 0, 0, int(230 * alpha)) if stroke else None)
 
 
@@ -487,13 +496,24 @@ class Opening:
             base = Image.open(self.fly[k]).convert("RGB")
             tq = self.at("ask", "ナンワリ")
             if t >= tq:
-                s = pop(t, tq)
+                k = pop(t, tq)
+                f1, f2 = font(int(56 * k)), font(int(170 * k))
+                s1, s2 = "日本人の", "？割"
+                i1, i2 = T.ink(s1, f1, 5), T.ink(s2, f2, 8)
+                h1, h2 = i1[3] - i1[1] + 1, i2[3] - i2[1] + 1
+                w_ = max(i1[2] - i1[0] + 1, i2[2] - i2[0] + 1)
+                gap = int(round(0.35 * h1))
+                block_h = h1 + gap + h2
+                pad = int(round(0.6 * h1))
+                bw, bh = w_ + 2 * int(round(pad * 1.6)) + 12, block_h + 2 * pad + 12
                 cx, cy = 1450, 330
-                bw, bh = 520 * s, 300 * s
-                d.rounded_rectangle((cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2), 30,
+                x0, y0 = int(round(cx - bw / 2)), int(round(cy - bh / 2))
+                d.rounded_rectangle((x0, y0, x0 + bw - 1, y0 + bh - 1), int(0.12 * bh),
                                     fill=(12, 20, 36, int(225 * ramp(t, tq, 0.12))), outline=(0, 0, 0, 255), width=6)
-                text(d, (cx, cy - bh / 2 + 70 * s), "日本人の", int(56 * s), anchor="ms", stroke=5)
-                text(d, (cx, cy + bh / 2 - 34 * s), "？割", int(170 * s), fill=YELLOW, anchor="ms", stroke=8)
+                top = y0 + 6 + pad
+                T.centred(d, s1, f1, x0 + bw / 2, top + h1 / 2, WHITE + (255,), stroke=5, stroke_fill=(0, 0, 0, 230))
+                T.centred(d, s2, f2, x0 + bw / 2, top + h1 + gap + h2 / 2, YELLOW + (255,), stroke=8,
+                          stroke_fill=(0, 0, 0, 230))
         elif name == "rings":
             base = self.rings.frame(t, a, b)
             # on "異変" the map closes in on Fuji, and 愛川町 gets a red ring and "？"
@@ -532,14 +552,11 @@ class Opening:
             if t >= tk:
                 s = pop(t, tk)
                 x, y = S((1330, 600))
-                f = font(int(76 * s))
-                w = f.getlength("56km")
-                d.rounded_rectangle((x - w / 2 - 22, y - 56 * s, x + w / 2 + 22, y + 46 * s), 18,
-                                    fill=(220, 30, 30, 255), outline=(0, 0, 0, 255), width=6)
-                text(d, (x, y + 28 * s), "56km", int(76 * s), anchor="ms")
+                T.boxed(d, "56km", font(int(76 * s)), cx=x, cy=y, fill=(220, 30, 30, 255), col=WHITE + (255,),
+                        outline=(0, 0, 0, 255))
             tn = self.at("aikawa", "カナガワケン")
-            x, y = S((905, 790))
-            text(d, (x, y + 70), "神奈川県愛川町", 64, anchor="ms", alpha=ramp(t, tn, 0.25), stroke=6)
+            x, y = S(AIKAWA_PX)
+            text(d, (x + 40, y), "神奈川県愛川町", 64, ink="lm", alpha=ramp(t, tn, 0.25), stroke=6)
             tm = self.at("aikawa", "ミエマセン")
             x, y = S((1018, 392))
             cross(d, x, y, 44 * pop(t, tm), alpha=ramp(t, tm, 0.12))
@@ -584,17 +601,14 @@ class Opening:
             ix, iy = P(ISE)
             tA, tI = self.at("promise", "チカイ"), self.at("promise", "トオイ")
             cross(d, ax, ay, 30 * pop(t, tA), alpha=ramp(t, tA, 0.12), width=14)
-            text(d, (ax + 50, ay + 20), "愛川町 56km", 56, anchor="ls", alpha=ramp(t, tA, 0.2), stroke=6)
+            text(d, (ax + 30 + 22, ay), "愛川町 56km", 56, ink="lm", alpha=ramp(t, tA, 0.2), stroke=6)
             ring(d, ix, iy, 34 * pop(t, tI), alpha=ramp(t, tI, 0.12), width=10)
-            text(d, (ix, iy + 90), "伊勢市 208km", 56, anchor="ms", alpha=ramp(t, tI, 0.2), stroke=6)
+            text(d, (ix, iy + 34 + 22), "伊勢市 208km", 56, ink="mt", alpha=ramp(t, tI, 0.2), stroke=6)
             ts = self.at("promise", "フジサンノ")
             if t >= ts:
                 k = pop(t, ts)
-                cx, cy = W / 2, 190
-                bw, bh = 900 * k, 170 * k
-                d.rounded_rectangle((cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2), 26,
-                                    fill=(140, 16, 20, int(235 * ramp(t, ts, 0.12))), outline=(0, 0, 0, 255), width=6)
-                text(d, (cx, cy + 40 * k), "地理異変探索室", int(110 * k), anchor="ms", stroke=7)
+                T.boxed(d, "地理異変探索室", font(int(110 * k)), cx=W / 2, cy=190,
+                        fill=(140, 16, 20, int(235 * ramp(t, ts, 0.12))), col=WHITE + (255,), outline=(0, 0, 0, 255))
         im = base.convert("RGBA")
         # subtitles
         for l in self.tl["lines"]:
@@ -606,7 +620,7 @@ class Opening:
         d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
         f = font(15, True)
         size = 15 if f.getlength(CREDIT) < W - 40 else int(15 * (W - 40) / f.getlength(CREDIT))
-        text(d, (W / 2, H - 9), CREDIT, size, fill=(160, 172, 196), anchor="ms", bold=True)
+        T.centred(d, CREDIT, font(size, True), W / 2, H - 15, (160, 172, 196, 255))
         im.alpha_composite(lay)
         return im.convert("RGB")
 

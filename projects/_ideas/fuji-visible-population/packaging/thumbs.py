@@ -3,7 +3,7 @@
     空中写真の 3 案 (A、C、F) は、先にレンダラーで描く (リポジトリの根で):
         node packages/renderer/dist/src/render.js projects/_ideas/fuji-visible-population/packaging/shots/<name>.json \
              --project projects/_ideas/fuji-visible-population/packaging \
-             --out projects/_ideas/fuji-visible-population/packaging/out/<name> --stills 1 --no-voice
+             --out projects/_ideas/fuji-visible-population/packaging/out/<name> --stills 1 --no-voice --layer map
         (<name> = fuji、aikawa、tokyobay)
     python thumbs.py [A B ...]  # ../thumbnails/candidates/<id>.jpg を合成する (B、D、E はここで描く)
 
@@ -40,7 +40,6 @@ OUT = IDEA / "thumbnails" / "candidates"
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 W, H = 1920, 1080
 TW, TH = 1280, 720
-CREDIT = 34                     # レンダラーの出典の帯の高さ (切り落とす)
 WHITE, YELLOW, RED = (255, 255, 255), (255, 226, 40), (255, 50, 40)
 FUJI = (138.72742, 35.36064)
 FAR = (135.849, 33.694)          # 計算の最遠点 (那智勝浦町、322.3 km)
@@ -66,49 +65,102 @@ def azimuth(a, b):
 
 # ---- 合成の部品 ----
 
+MARGIN = 40                     # 画面の端から文字のインクや札の箱までの余白 (1920x1080 で)
+
 def frame(name: str) -> Image.Image:
     fs = sorted((HERE / "out" / name / "frames").glob("*.jpg"))
     return Image.open(fs[0]).convert("RGB").resize((W, H), Image.LANCZOS)
 
 
-def finish(im: Image.Image, crop_credit=True) -> Image.Image:
-    if crop_credit:
-        im = im.crop((0, 0, W, H - CREDIT))
+def finish(im: Image.Image) -> Image.Image:
+    """1920x1080 を 1280x720 へ。縦横の比を崩さない (空中写真は出典の帯なしで描き、出典は概要欄に書く)。"""
+    assert im.size == (W, H), im.size
     return im.convert("RGB").resize((TW, TH), Image.LANCZOS)
 
 
-def text(im: Image.Image, rows, size=104, x=48, y=40, shade=True, shade_alpha=170, width_frac=0.66) -> None:
-    """rows = [[(文字, 色), ...], ...]。白黒の太い縁取りで左上に置く。"""
+def text(im: Image.Image, rows, size=104, x=None, y=None, shade=True, shade_alpha=170, width_frac=0.66) -> None:
+    """rows = [[(文字, 色), ...], ...]。白黒の太い縁取りで左上に置く。
+    x と y は、縁取りを含めたインクの左端と上端 (1 行目の上端、各行の左端)。行の間隔は基準線から基準線まで size * 1.2。"""
+    x = MARGIN if x is None else x
+    y = MARGIN if y is None else y
     f = ImageFont.truetype(FONT, size, index=0)
+    sw = max(6, size // 11)
+    lead = int(round(size * 1.2))
+    d = ImageDraw.Draw(im)
+    inks = [ink("".join(s for s, _ in row), f, sw) for row in rows]
+    base0 = y - inks[0][1]                       # 1 行目のインクの上端が y に来る基準線
+    bottom = base0 + lead * (len(rows) - 1) + inks[-1][3]
     if shade:
         g = Image.new("L", im.size, 0)
         gd = ImageDraw.Draw(g)
-        gd.rectangle((0, max(0, y - 60), im.size[0] * width_frac, y + len(rows) * size * 1.25 + 30), fill=shade_alpha)
+        gd.rectangle((0, max(0, y - 60), im.size[0] * width_frac, bottom + 60), fill=shade_alpha)
         g = g.filter(ImageFilter.GaussianBlur(60))
         im.paste(Image.new("RGB", im.size, (0, 0, 0)), (0, 0), g)
-    d = ImageDraw.Draw(im)
-    for row in rows:
-        cx = x
+    for i, (row, k) in enumerate(zip(rows, inks)):
+        cx = x - k[0]                            # 行のインクの左端が x に来る
+        by = base0 + lead * i
         for s, col in row:
-            d.text((cx, y), s, font=f, fill=col, stroke_width=max(6, size // 11), stroke_fill=(0, 0, 0))
+            d.text((cx, by), s, font=f, fill=col, anchor="ls", stroke_width=sw, stroke_fill=(0, 0, 0))
             cx += d.textlength(s, font=f)
-        y += int(size * 1.2)
+
+
+def ink(s: str, f: ImageFont.FreeTypeFont, stroke=0):
+    """文字を基準点 (0, 0)、anchor="ls" で描いたときのインクの外形 (x0, y0, x1, y1)。両端を含む整数の画素。
+    書体の外形 (getbbox) ではなく、実際に描いた画素 (濃さ 128 以上) を測る。"""
+    l, t, r, b = f.getbbox(s, anchor="ls", stroke_width=stroke)
+    m = 8
+    im = Image.new("L", (int(r - l) + 2 * m, int(b - t) + 2 * m), 0)
+    ImageDraw.Draw(im).text((m - l, m - t), s, font=f, fill=255, anchor="ls", stroke_width=stroke, stroke_fill=255)
+    bb = im.point(lambda v: 255 if v >= 128 else 0).getbbox()
+    ox, oy = m - l, m - t
+    return bb[0] - ox, bb[1] - oy, bb[2] - 1 - ox, bb[3] - 1 - oy
+
+
+def centred(d: ImageDraw.ImageDraw, s: str, f: ImageFont.FreeTypeFont, cx: float, cy: float, fill,
+            stroke=0, stroke_fill=None):
+    """インクの外形の中心を (cx, cy) に置く (整数の画素で)。インクの外形 (両端を含む) を返す。"""
+    x0, y0, x1, y1 = ink(s, f, stroke)
+    ox = int(round(cx - (x0 + x1 + 1) / 2))
+    oy = int(round(cy - (y0 + y1 + 1) / 2))
+    d.text((ox, oy), s, font=f, fill=fill, anchor="ls", stroke_width=stroke, stroke_fill=stroke_fill)
+    return ox + x0, oy + y0, ox + x1, oy + y1
+
+
+def boxed(d: ImageDraw.ImageDraw, s: str, f: ImageFont.FreeTypeFont, *, cx=None, cy=None, right=None, top=None,
+          fill=(220, 30, 30), col=WHITE, outline=(0, 0, 0), ow=6, pad=0.36, radius=0.3):
+    """角の丸い箱に文字を 1 行。インクの上下の余白を等しく、左右の余白も等しくする (整数の画素で)。
+    pad はインクの高さに対する縦の余白の比 (横はその 1.6 倍)。right と top を渡すと、箱の右上の角をそこに合わせる。
+    箱は rounded_rectangle の (x0, y0, x1, y1) で、両端の画素を含む。枠 (ow) は箱の内側に描かれる。"""
+    x0, y0, x1, y1 = ink(s, f)
+    w, h = x1 - x0 + 1, y1 - y0 + 1
+    py = int(round(pad * h))
+    px = int(round(py * 1.6))
+    bw, bh = w + 2 * (px + ow), h + 2 * (py + ow)
+    if right is not None:
+        cx = right - bw / 2
+    if top is not None:
+        cy = top + bh / 2
+    rx0, ry0 = int(round(cx - bw / 2)), int(round(cy - bh / 2))
+    rect = (rx0, ry0, rx0 + bw - 1, ry0 + bh - 1)
+    d.rounded_rectangle(rect, radius=int(radius * bh), fill=fill, outline=outline, width=ow)
+    ox, oy = rx0 + ow + px - x0, ry0 + ow + py - y0
+    d.text((ox, oy), s, font=f, fill=col, anchor="ls")
+    return rect
 
 
 def badge(im: Image.Image, s: str, cx: int, cy: int, size=80, col=WHITE, bg=(220, 30, 30)) -> None:
-    f = ImageFont.truetype(FONT, size, index=0)
-    d = ImageDraw.Draw(im)
-    w = d.textlength(s, font=f)
-    pad = size * 0.28
-    d.rounded_rectangle((cx - w / 2 - pad, cy - size * 0.62 - pad / 2, cx + w / 2 + pad, cy + size * 0.62 + pad / 2),
-                        radius=int(size * 0.25), fill=bg, outline=(0, 0, 0), width=6)
-    d.text((cx - w / 2, cy - size * 0.68), s, font=f, fill=col)
+    boxed(ImageDraw.Draw(im), s, ImageFont.truetype(FONT, size, index=0), cx=cx, cy=cy, fill=bg, col=col)
 
 
 def label(im: Image.Image, s: str, x: int, y: int, size=64, col=WHITE, anchor="mm") -> None:
+    """縁取りつきの名前や距離。anchor が "mm" ならインクの中心を (x, y) に置く。"""
     f = ImageFont.truetype(FONT, size, index=0)
-    ImageDraw.Draw(im).text((x, y), s, font=f, fill=col, anchor=anchor, stroke_width=max(5, size // 10),
-                            stroke_fill=(0, 0, 0))
+    sw = max(5, size // 10)
+    d = ImageDraw.Draw(im)
+    if anchor == "mm":
+        centred(d, s, f, x, y, col, stroke=sw, stroke_fill=(0, 0, 0))
+    else:
+        d.text((x, y), s, font=f, fill=col, anchor=anchor, stroke_width=sw, stroke_fill=(0, 0, 0))
 
 
 def ring(im: Image.Image, cx, cy, r, width=14, col=RED) -> None:
@@ -353,14 +405,10 @@ def map_E() -> Image.Image:
 # ---- シリーズ「地理異変探索室」の印と、異変の 2 案 (G、H) ----
 
 def series_badge(im: Image.Image) -> None:
-    """右上の隅のシリーズの印 (docs/plans/monetization.md の 20: 印はサムネイルの隅の札にそろえる)。"""
-    f = ImageFont.truetype(FONT, 60, index=0)
-    d = ImageDraw.Draw(im)
-    s = "地理異変探索室"
-    w = d.textlength(s, font=f)
-    x1, y0 = W - 36, 30
-    d.rounded_rectangle((x1 - w - 56, y0, x1, y0 + 96), radius=18, fill=(140, 16, 20), outline=(0, 0, 0), width=6)
-    d.text((x1 - w - 28, y0 + 10), s, font=f, fill=WHITE)
+    """右上の隅のシリーズの印 (docs/plans/monetization.md の 20: 印はサムネイルの隅の札にそろえる)。
+    箱の右上の角を、画面の右端と上端から MARGIN の所に置く (見出しの左と上の余白と同じ)。"""
+    boxed(ImageDraw.Draw(im), "地理異変探索室", ImageFont.truetype(FONT, 60, index=0), right=W - MARGIN, top=MARGIN,
+          fill=(140, 16, 20))
 
 
 def map_H() -> Image.Image:
@@ -399,7 +447,7 @@ def main() -> None:
     if want("B"):  # 322 km の断面。「322km先から 富士山は見える？」
         b = profile_B()
         text(b, [[("322km", YELLOW), ("先から", WHITE)], [("富士山", YELLOW), ("は見える？", WHITE)]], size=112, shade=False)
-        save(finish(b, crop_credit=False), "B-322km-profile")
+        save(finish(b), "B-322km-profile")
     if want("C"):  # 愛川町から富士山へ赤い矢印。「この町から 富士山は見える？」「たった56km」
         c = frame("aikawa")
         text(c, [[("この", WHITE), ("町", YELLOW), ("から", WHITE)], [("富士山", YELLOW), ("は見える？", WHITE)]], size=110,
@@ -410,12 +458,12 @@ def main() -> None:
         d = map_D()
         text(d, [[("富士山", YELLOW), ("が", WHITE)], [("見えるのは", WHITE)], [("どっち", YELLOW), ("？", WHITE)]], size=108,
              shade=True, shade_alpha=120, width_frac=0.42)
-        save(finish(d, crop_credit=False), "D-nagoya-or-ise")
+        save(finish(d), "D-nagoya-or-ise")
     if want("E"):  # 人口の点と距離の輪。「1億2600万人 富士山が見えるのは 何人？」
         e = map_E()
         text(e, [[("1億2600万人", YELLOW)], [("富士山が", WHITE)], [("見えるのは", WHITE)], [("何人", YELLOW), ("？", WHITE)]],
              size=100, shade=False)
-        save(finish(e, crop_credit=False), "E-population-dots")
+        save(finish(e), "E-population-dots")
     if want("F"):  # 東京湾の向こうの富士山を赤い丸で。「あなたの家から 富士山は見える？」
         f = frame("tokyobay")
         ring(f, 1040, 418, 70)
@@ -430,15 +478,15 @@ def main() -> None:
             dg.line(seg, fill=(0, 0, 0), width=30)
             dg.line(seg, fill=RED, width=20)
         text(g, [[("56km", YELLOW), ("なのに", WHITE)], [("富士山", YELLOW), ("が", WHITE)], [("見えない町", WHITE)]],
-             size=110, y=190, width_frac=0.55)
+             size=110, width_frac=0.55)
         series_badge(g)
         save(finish(g), "G-anomaly-56km")
     if want("H"):  # 異変の枠: 伊勢市から富士山へ。「208km先から 富士山が 見える町」
         h = map_H()
         text(h, [[("208km", YELLOW), ("先から", WHITE)], [("富士山", YELLOW), ("が", WHITE)], [("見える町", WHITE)]],
-             size=110, y=170, shade=True, shade_alpha=120, width_frac=0.5)
+             size=110, shade=True, shade_alpha=120, width_frac=0.5)
         series_badge(h)
-        save(finish(h, crop_credit=False), "H-anomaly-208km")
+        save(finish(h), "H-anomaly-208km")
 
 
 if __name__ == "__main__":

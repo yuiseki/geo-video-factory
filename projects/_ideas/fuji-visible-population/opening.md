@@ -38,6 +38,12 @@
 
 色は 1 色 1 意味: 赤は「ここを見て」(丸、矢印、×、見える所の光)、黄色は距離と問いの言葉、白は見通しの線と富士山の印。シリーズの札は濃い赤の地に白 (サムネイルの隅の札と同じ)。
 
+## 組版
+
+- 札の箱の中の文字は、書体の外形でなく実際に描いたインクの外形で、上下と左右の余白をそれぞれ画素単位で等しくする (packaging/thumbs.py の boxed と centred、確かめは packaging/test_centring.py)。
+- 印 (×、○、矢印の根元) に添える町の名前は、インクの上下の中心を印の中心にそろえて横に置くか、インクの上端を印の下に置く (compose.py の text の ink)。
+- 空中写真の 2 カットは、レンダラーの地図だけの層 (--layer map) で書き出し、隅の出典を焼き込まない。出典は下端の帯にまとめる (衛星画像の NASA Blue Marble を含む)。
+
 ## 確かめた数
 
 - 愛川町は、ズーム 10 と 11、屈折 k = 0、0.13、0.2 のどれでも見える人 0%。
@@ -47,7 +53,7 @@
 ## 作り方
 
 - 語り: `opening/narration.py`。読みの直し: 日本人 → ニホンジン (直さないとニッポンジン)、富士山まで → フジサンまで (フジヤママデ)、日本中 → ニホンジュウ (ニッポンチュウ)。全 8 行のカナを読んで確かめた (異変はイヘン)。
-- 空中写真の 2 カット: `python3 make_shots.py` のあと、`shots/fly.json` と `shots/aikawa.json` をレンダラーで書き出す (make_shots.py の冒頭に手順)。
+- 空中写真の 2 カット: `python3 make_shots.py` のあと、`shots/fly.json` と `shots/aikawa.json` をレンダラーで `--layer map` を付けて書き出す (make_shots.py の冒頭に手順)。
 - 合成: `compose.py`。光の帯は `REPO/tmp/.cache/fuji-visible-population/viewshed_z11_k0.13.npz` (trial/viewshed.py) から、人口の点は mesh.parquet から、陰影図は地理院の標高タイル (ズーム 10) から描く。packaging/thumbs.py の部品を使う。
 - 写真の原本: https://commons.wikimedia.org/wiki/File:Shibuya_and_Mount_Fuji_seen_from_Roppongi_Hills.jpg (3840 px の縮小版を `opening/assets/` に置いた。JPG は git の対象外なので、取り直すときはこの URL から)。
 
