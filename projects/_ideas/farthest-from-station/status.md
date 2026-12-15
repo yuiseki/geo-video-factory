@@ -1,12 +1,13 @@
 # 駅からいちばん遠い町はどこ？
 
-- 段階: Exploration
-- 判断: Pending (雑学を imozuru で掘っている)
-- 理由: 日本人の半分は駅から 1.0 km 以内。本土の人口 10 万人の鹿屋市は駅が無く平均 22.6 km、沖縄市 (14 万人) は 13 km。どの町にも廃線や鉄道の来なかった歴史が付く。
-- 確かめた成果物: research/findings.md、trial/station_distance.py、trial/station_distance_2020.json
-- 未解決の課題: 雑学の鉱脈と 10 分を超える章の案。
-- 次の役割と作業: リサーチャー (私) が雑学を受けて章の案を書く。
+- 段階: Packaging
+- 判断: Go
+- 理由: 日本人の半分は駅から 1.0 km 以内。駅の無い市町村は 494 で、沖縄市 (14.3 万人) が最大、本土では鹿屋市 (10.1 万人)。首都圏にも神栖市、綾瀬市、武蔵村山市がある。廃線 (国鉄再建法、白糠線の輸送密度 94 人、駿遠線)、来なかった鉄道 (坂東市の土飯線の築堤)、沖縄の 58 年など、章ごとに歴史が付く。9 章の案を research/findings.md に書いた。
+- 確かめた成果物: research/findings.md、research/trivia.md (約 83 項目)、trial/station_distance.py と trial/station_distance_2020.json、trial/no_station_cities.py
+- 未解決の課題: 各町の鉄道史は二次資料での照合 (trivia.md)。直線距離で道のりではない。駅データ.jp の利用規約に沿った出典の表記を確かめる。
+- 次の役割と作業: Packaging (クリエイティブディレクター) が題とサムネイルの候補を作る。答え (沖縄市、鹿屋市) を題とサムネイルで明かさない。
 
 ## 履歴
 
 - 2026-12-15 Ideation と Selection Go: 平凡度 4/5 の主題。駅データと 1 km メッシュがすぐ使える
+- 2026-12-15 Exploration Go: 駅の無い市町村 494、首都圏にも 3 市。雑学約 83 項目、9 章の案
