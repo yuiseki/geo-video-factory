@@ -32,7 +32,7 @@ KINDS = [("expressway", "高速道路"), ("national", "国道"), ("prefectural",
 # the distance to the Moon is used for the scale only, never shown (the owner, 2026-12-15)
 CREDIT = ("道路: © OpenStreetMap contributors (2026-08-31)、延長: 国土交通省「道路統計年報 2025」、"
           "空中写真・標高: 国土地理院、衛星画像: NASA Blue Marble (NASA GIBS)、月: NASA SVS「CGI Moon Kit」、"
-          "VOICEVOX:雀松朱司")
+          "VOICEVOX:四国めたん")
 # where the map's last frame puts the globe (measured on out/map-handoff): centre, radius, and the latitude at its
 # centre (MapLibre's low-zoom globe sits Japan above the centre)
 GLOBE_C, GLOBE_R, GLOBE_LAT = (957.0, 538.5), 155.5, -12.3

@@ -21,7 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out" / "voice"
-VOICE, SPEED = 52, 0.95              # 雀松朱司, the channel's narrator
+VOICE, SPEED = 2, 0.95               # 四国めたん (ノーマル), the owner's choice (2026-12-15)
 VOICEVOX = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 GAP = 0.45                           # quiet after each line, seconds
 GAPS = {"lap": 0.9, "all": 0.7}      # a longer breath after the drop, and before the Earth and the Moon
