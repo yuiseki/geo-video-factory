@@ -9,7 +9,7 @@
 データ: REPO/tmp/.cache/largest-empty-circle/land_muni.npy (trial/01_land_raster.py)、
         国勢調査 2020 の 1 km メッシュ T001100 (行のあるマスを有人とする)、trial/out/rank.json。
 答えを出さない: 地名、半径の数字、順位、どの円が 1 位かを描かない。円は日高の 1 位と岐阜の 1 位の実際の円
-(中心と半径は rank.json) を使うが、どこの円かは書かない。富士の樹海の円は「素朴な説」の模式で、計算した円ではない。
+(中心と半径は rank.json) を使うが、どこの円かは書かない。富士の樹海の円は、樹海の中に中心を置いた実際の最大の円 (半径 2.75 km、opening/make_shots.py)。
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ CREDIT = 34                # レンダラーの出典の帯の高さ (切り落�
 RANK = json.loads((IDEA / "trial/out/rank.json").read_text())
 HIDAKA = RANK["japan_land_1km"][0]           # 全国 1 位 (書かない)
 GIFU = RANK["prefectures_land"]["21"][0]     # 岐阜の 1 位 (徳山湖の上流、書かない)
-JUKAI = {"lon": 138.655, "lat": 35.466, "r_land_1km": 2.2}   # 樹海の模式の円 (計算した円ではない)
+JUKAI = {"lon": 138.6453, "lat": 35.4531, "r_land_1km": 2.75}   # 樹海の中に中心を置いた最大の円 (opening/make_shots.py)
 OKINOTORI = (136.0814, 20.4253)
 
 
