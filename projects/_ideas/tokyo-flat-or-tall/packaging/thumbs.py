@@ -242,14 +242,14 @@ def a_kanto() -> None:
         t = math.radians(deg)
         arrow(d, cx + r0 * math.cos(t), cy - r0 * math.sin(t), cx + r1 * math.cos(t), cy - r1 * math.sin(t), w=20, head=56)
     im = finish(im)
-    text(im, [[("東京", YELLOW), ("を全部", WHITE)], [("平屋", YELLOW), ("にしたら？", WHITE)]], size=104)
+    text(im, [[("平屋の東京", YELLOW), ("は", WHITE)], [("どこまで広がる？", WHITE)]], size=104)
     save(im, "A-kanto-arrows")
 
 
 def b_shinjuku() -> None:
     """B 自前: 西新宿の超高層ビル街 (PLATEAU++)。「このビル街を全部 1 階建てに」。"""
     im = finish(frame("shinjuku"))
-    text(im, [[("このビル街", YELLOW), ("を", WHITE)], [("全部", WHITE), ("1階建て", YELLOW), ("に！？", WHITE)]], size=104)
+    text(im, [[("このビル街", YELLOW), ("が", WHITE)], [("1階建て", YELLOW), ("になったら？", WHITE)]], size=104)
     save(im, "B-shinjuku-3d")
 
 
