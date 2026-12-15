@@ -4,7 +4,8 @@
 
 Run make_shots.py with numpy, scipy and scikit-image (it imports packaging/thumbs.py for the divide lines).
 
-Cuts (the divide is the factory's own, from trial/watershed.py, yellow with a black casing as in the thumbnails):
+Cuts (the divide is the factory's own; the first cut is the series' anomaly, docs/plans/monetization.md 23, from trial/watershed.py, yellow with a black casing as in the thumbnails):
+  airport    the anomaly: the divide across the north end of New Chitose airport, a red arrow to each side
   flight     Japan from above while the divide draws itself from Soya to Sata (on the line "line"), then a flight
              down to the north of Lake Biwa, where a red arrow runs 5 km from the basin's rim to Tsuruga bay
   ishiu      the valley of Ishiu (Tamba, Hyogo), the divide crossing the town, a red arrow at the pass (95.9 m)
@@ -33,6 +34,9 @@ JAPAN_A = cam([137.6, 37.7], 5.0, 28, -12)
 JAPAN_B = cam([137.5, 37.6], 5.12, 30, -12)
 BIWA_A = cam([136.14, 35.575], 10.55, 50, -15)
 BIWA_B = cam([136.13, 35.59], 10.8, 52, -15)
+AIRPORT_AT = (141.675, 42.806)     # near the north end of New Chitose's runways (the divide, 19.9 m in the data)
+AIRPORT_A = cam([141.695, 42.80], 12.3, 0, 0)   # straight above at one zoom: other views and zooms mix photo vintages here
+AIRPORT_B = cam([141.685, 42.80], 12.3, 0, 0)
 ISHIU_A = cam([135.04, 35.125], 12.2, 52, -4)
 ISHIU_B = cam([135.035, 35.135], 12.6, 56, 0)
 
@@ -77,10 +81,23 @@ def main() -> None:
     bl = divide_lines("main_e", (135.85, 35.35, 136.45, 35.85), "side", step=1)
     il = divide_lines("main_w", (134.9, 35.03, 135.25, 35.28), "side", step=1)
 
-    # flight: 3 shots (Japan, the descent, Lake Biwa)
+    # airport: the anomaly first (the divide across the north end of New Chitose airport, not named on screen)
+    al = divide_lines("hokkaido", (141.55, 42.70, 141.90, 42.95), "side", step=1)
+    t_f = at("line") - 0.3
+    da = t_f + 0.4
+    w0 = (at("anomaly", "フタツ") - 0.2) / da
+    pt = min((p for ln in al for p in ln), key=lambda p: (p[0] - AIRPORT_AT[0]) ** 2 + (p[1] - AIRPORT_AT[1]) ** 2)
+    seas = []
+    for tip in ((pt[0] - 0.030, pt[1] + 0.022), (pt[0] + 0.030, pt[1] - 0.022)):   # north-west (Ishikari), south-east (Bibi)
+        seas += [dict(o, show=[w0, 1]) for o in arrow(tuple(pt), tip, width=18, head_km=0.6)]
+    airport = [{"duration": round(da, 3), "from": AIRPORT_A, "to": AIRPORT_B, "ease": "linear",
+                "overlays": plain(al, 12) + seas}]
+    print("airport divide point", pt)
+
+    # flight: 3 shots (Japan, the descent, Lake Biwa), from the line "line"
     t_fly = at("biwa") - 0.2
-    d1 = t_fly
-    l0, l1 = at("line", "セ") - 0.2, at("line") + L["line"]["dur"]
+    d1 = t_fly - t_f
+    l0, l1 = at("line", "アメノ") - 0.2 - t_f, at("line") + L["line"]["dur"] - t_f
     d2 = at("biwa", "ビワ") + 0.3 - t_fly
     t_a = at("biwa", "ニホ")          # the arrow runs on 日本海, ahead of the badge on たった
     d3 = at("sign") - (t_fly + d2) + 0.4
@@ -111,11 +128,11 @@ def main() -> None:
     de = tl["total"] - t_e + 0.3
     end = [{"duration": round(de, 3), "from": JAPAN_B, "to": JAPAN_A, "ease": "linear", "overlays": plain(jl, 6)}]
 
-    cuts = {"flight": (0.0, flight), "ishiu": (t_i, ishiu), "japan_end": (t_e, end)}
+    cuts = {"airport": (0.0, airport), "flight": (t_f, flight), "ishiu": (t_i, ishiu), "japan_end": (t_e, end)}
     (HERE / "shots").mkdir(exist_ok=True)
     out = {}
     for name, (t0, shots) in cuts.items():
-        ex = 1.6 if name != "japan_end" else 1.0
+        ex = {"japan_end": 1.0, "airport": 1.3}.get(name, 1.6)
         spec = {"width": 1920, "height": 1080, "fps": 30, "base": "seamlessphoto", "dem": "gsi", "hillshade": 0.3,
                 "exaggeration": ex, "creditBar": True, "subtitles": False, "shots": shots}
         (HERE / "shots" / f"{name}.json").write_text(json.dumps(spec))

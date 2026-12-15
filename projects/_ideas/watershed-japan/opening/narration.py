@@ -5,7 +5,9 @@
 The voice is 四国めたん (ノーマル) (the owner, 2026-12-15). Lines are cached by their text. The kana of every line
 must be read by a person (the factory's rule). RESPELL respells only the words VOICEVOX was heard to misread.
 
-What the opening promises and what it keeps back: the line that splits Japan's rain between the two seas is drawn
+The series 地理異変探索室 (docs/plans/monetization.md 23): the opening shows one anomaly first, here the divide
+crossing the edge of an airport (New Chitose; the airport is not named, and that it is the lowest point of the
+line is kept back). What the opening promises and what it keeps back: the line that splits Japan's rain between the two seas is drawn
 from Soya to Sata (the factory's own basins), it passes 5 km from the Sea of Japan north of Lake Biwa (where that
 rain goes is kept back), the place signposted as the lowest divide (Ishiu, Tamba) is not the lowest on the line
 (where the lowest is, Chitose, is kept back), and the population split of the two sides is asked, not answered.
@@ -25,12 +27,12 @@ OUT = HERE / "out" / "voice"
 VOICE, SPEED = 2, 1.0                # 四国めたん ノーマル
 VOICEVOX = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 GAP = 0.4
-GAPS = {"where": 0.9, "not": 0.8}   # a breath after each open question
+GAPS = {"anomaly": 0.7, "where": 0.9, "not": 0.8}   # a breath after each open question
 
 # (key, subtitle). The key names the cut the line belongs to (compose.py).
 LINES = [
-    ("house", "あなたの家に降った雨は、太平洋と日本海の、どちらへ行くでしょうか。"),
-    ("line", "雨の行き先が分かれる線を、標高から、日本列島に引いてみました。"),
+    ("anomaly", "空港のすぐそばに、異変があります。ここに降った雨は、2つの海に分かれます。"),
+    ("line", "あなたの家の雨は、どちらの海へ行くのか。雨の行き先が分かれる線を、日本列島に引きました。"),
     ("biwa", "この線は、ときに海のすぐそばを通ります。琵琶湖の北の山から日本海までは、たった5キロ。"),
     ("where", "では、この山に降った雨は、どこの海へ行くのでしょう。"),
     ("sign", "兵庫県丹波市には、日本一低い分水界、と案内される場所があります。"),

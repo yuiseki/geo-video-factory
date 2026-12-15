@@ -147,6 +147,13 @@ def views():
     lines = divide_lines("main_w", (134.9, 35.03, 135.25, 35.28), "side", step=1)
     v["ishiu"] = ({"center": [135.035, 35.135], "zoom": 12.6, "pitch": 55, "bearing": 0},
                   line_ovs(lines, 12) + arrow((ISHIU[0], ISHIU[1] - 0.022), ISHIU, width=22, head_km=0.6), 1.8)
+    # G: the series' anomaly, the divide across the north end of New Chitose airport (not named)
+    lines = divide_lines("hokkaido", (141.55, 42.70, 141.90, 42.95), "side", step=1)
+    pt = (141.70715, 42.80397)
+    ov = line_ovs(lines, 12)
+    for tip in ((pt[0] - 0.030, pt[1] + 0.022), (pt[0] + 0.030, pt[1] - 0.022)):
+        ov += arrow(pt, tip, width=20, head_km=0.6)
+    v["airport"] = ({"center": [141.685, 42.80], "zoom": 12.3, "pitch": 0, "bearing": 0}, ov, 1.0)   # straight above at one zoom (photo vintages mix otherwise)
     return v
 
 
@@ -200,6 +207,15 @@ def badge(im: Image.Image, s: str, cx: int, cy: int, size=80, col=(255, 255, 255
     d.rounded_rectangle((cx - w / 2 - pad, cy - size * 0.62 - pad / 2, cx + w / 2 + pad, cy + size * 0.62 + pad / 2),
                         radius=int(size * 0.25), fill=bg, outline=(0, 0, 0), width=6)
     d.text((cx - w / 2, cy - size * 0.68), s, font=f, fill=col)
+
+
+def series_tag(im: Image.Image, s: str) -> None:
+    """シリーズの印。左上の隅の札 (右下は再生時間の札と重なるので避ける)。全部の案に付けられる形にしてある。"""
+    f = ImageFont.truetype(FONT, 34, index=0)
+    d = ImageDraw.Draw(im)
+    w = d.textlength(s, font=f)
+    d.rectangle((0, 0, w + 44, 56), fill=(200, 24, 24))
+    d.text((22, 6), s, font=f, fill=(255, 255, 255))
 
 
 def save(im: Image.Image, name: str) -> None:
@@ -358,6 +374,13 @@ def main() -> None:
         text(e, [[("長野", YELLOW), ("の", WHITE), ("雨", YELLOW), ("は", WHITE)], [("日本海？", WHITE)], [("太平洋？", WHITE)]],
              size=108, shade=False)
         save(e, "E-nagano")
+
+    if want("G"):  # シリーズの異変の枠。空港の北の端の分水界と 2 本の矢印。「雨が2つの海に 分かれる異変」、隅にシリーズの札
+        g = finish(frame("airport"))
+        text(g, [[("雨", YELLOW), ("が", WHITE), ("2つの海", YELLOW), ("に", WHITE)], [("分かれる", WHITE), ("異変", RED)]],
+             size=108, y=430)
+        series_tag(g, "地理異変探索室")
+        save(g, "G-airport-anomaly")
 
     if want("F"):  # 自前の地形図と分水界。「日本海側と太平洋側 住む人は半々？」
         f_ = finish(map_F(), crop_credit=False)

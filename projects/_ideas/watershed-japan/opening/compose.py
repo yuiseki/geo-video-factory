@@ -5,8 +5,8 @@ the credit bar and the narration.
     python compose.py [--stills 2]                  # --stills: a contact sheet every N seconds instead of the video
 
 Cuts (each starts on its line):
-  house    Japan from above; the question of the video, and the two seas named on the water
-  line     the divide draws itself from Soya to Sata; its legend (kept until the end, in one place) and the source
+  anomaly  the series' first beat: the divide across the edge of an airport, an arrow to each sea (not named)
+  line     the question of the video; the divide draws itself from Soya to Sata; its legend (kept until the end, in one place) and the source
   biwa     the flight down to the north of Lake Biwa; the red arrow runs to Tsuruga bay; "たった5km"
   where    the question, held open (where that rain goes is kept back)
   sign     Ishiu, Tamba: the signposted "lowest" divide (Hyogo's figure, 95.45 m)
@@ -37,6 +37,8 @@ RENDER_CREDIT = 34                                     # the renderer's credit b
 CREDIT = ("空中写真と標高: 国土地理院、衛星画像: NASA Blue Marble (NASA GIBS)、分水界: 国土地理院の標高タイル (約 125 m) から計算、VOICEVOX:四国めたん")
 
 # where things sit on the screen (px of the 1920x1080 frame, read off the rendered frames)
+AIR_JAPAN = (880, 215)        # beside the north-west arrow (the airport view)
+AIR_PACIFIC = (1270, 745)     # beside the south-east arrow (the airport view)
 SEA_JAPAN = (560, 470)        # the Sea of Japan in the Japan view
 SEA_PACIFIC = (1430, 760)     # the Pacific in the Japan view
 BADGE_5KM = (1250, 270)       # beside the red arrow to Tsuruga bay (the Biwa view)
@@ -120,9 +122,14 @@ class Opening:
         return im.crop(((W - w) / 2, 0, (W + w) / 2, h)).resize((W, H), Image.LANCZOS)
 
     def picture(self, t):
-        ti, te = self.cuts["ishiu"]["start"], self.cuts["japan_end"]["start"]
+        tf, ti, te = self.cuts["flight"]["start"], self.cuts["ishiu"]["start"], self.cuts["japan_end"]["start"]
+        if t < tf:
+            return self.cut("airport", t)
         if t < ti:
-            return self.cut("flight", t)
+            im = self.cut("flight", t)
+            if t < tf + 0.4:
+                im = Image.blend(self.cut("airport", t), im, ease((t - tf) / 0.4))
+            return im
         if t < te:
             im = self.cut("ishiu", t)
             if t < ti + 0.4:
@@ -139,23 +146,34 @@ class Opening:
 
     def hud(self, t, im):
         d = ImageDraw.Draw(im)
-        # house: the question and the two seas
-        qa = ramp(t, 0.4, 0.4) * (1 - ramp(t, self.at("line") - 0.3, 0.3))
+        # anomaly: the series' first beat (the airport is not named)
+        an = ramp(t, self.at("anomaly", "イヘン") - 0.1, 0.3) * (1 - ramp(t, self.at("line") - 0.3, 0.3))
+        if an > 0:
+            pop = 1 + 0.25 * math.exp(-max(0.0, t - self.at("anomaly", "イヘン")) * 6)
+            badge(im, "異変", 150, 610, an, size=72, scale=pop)   # lower left: the arrows run up the middle
+        sp = ramp(t, self.at("anomaly", "ココニ") - 0.1, 0.35) * (1 - ramp(t, self.at("line") - 0.3, 0.3))
+        text(d, (72, 690), "ここに降った雨は、", 64, alpha=sp, stroke=7)
+        text(d, (72, 770), "2つの海に分かれる", 80, fill=YELLOW, alpha=sp, stroke=8)
+        ar = ramp(t, self.at("anomaly", "フタツ"), 0.3) * (1 - ramp(t, self.at("line") - 0.3, 0.3))
+        text(d, AIR_JAPAN, "日本海へ", 60, anchor="mm", alpha=ar, stroke=6)
+        text(d, AIR_PACIFIC, "太平洋へ", 60, anchor="mm", alpha=ar, stroke=6)
+        # line: the question of the video, and the two seas
+        qa = ramp(t, self.at("line") + 0.1, 0.4) * (1 - ramp(t, self.at("line", "アメノ") - 0.1, 0.3))
         text(d, (72, 60), "あなたの家の雨は、", 80, alpha=qa, stroke=8)
         text(d, (72, 160), "どっちの海へ？", 96, fill=YELLOW, alpha=qa, stroke=8)
-        sa = ramp(t, self.at("house", "タイヘ") - 0.1, 0.3) * (1 - ramp(t, self.at("biwa") - 0.4, 0.3))
-        sb = ramp(t, self.at("house", "ニホ") - 0.1, 0.3) * (1 - ramp(t, self.at("biwa") - 0.4, 0.3))
+        sa = ramp(t, self.at("line") + 0.3, 0.3) * (1 - ramp(t, self.at("biwa") - 0.4, 0.3))
+        sb = sa
         text(d, SEA_PACIFIC, "太平洋", 64, fill=PALE, anchor="mm", alpha=sa, stroke=6)
         text(d, SEA_JAPAN, "日本海", 64, fill=PALE, anchor="mm", alpha=sb, stroke=6)
         # the legend of the yellow line: from its first stroke to the end, always top right
-        la = ramp(t, self.at("line", "セ") - 0.2, 0.3)
+        la = ramp(t, 0.6, 0.3)                       # the line is on screen from the first cut
         if la > 0:
             x, y = W - 640, 48
             d.rounded_rectangle((x, y, W - 48, y + 76), 14, fill=(8, 14, 28, int(200 * la)))
             d.line((x + 24, y + 38, x + 104, y + 38), fill=(0, 0, 0, int(255 * la)), width=16)
             d.line((x + 24, y + 38, x + 104, y + 38), fill=DIVIDE + (int(255 * la),), width=9)
             text(d, (x + 124, y + 38), "雨の行き先が分かれる線", 36, anchor="lm", alpha=la, stroke=4)
-        ca = ramp(t, self.at("line", "ヒョ") - 0.1, 0.3) * (1 - ramp(t, self.at("biwa") - 0.4, 0.3))
+        ca = ramp(t, self.at("line", "アメノ") - 0.1, 0.3) * (1 - ramp(t, self.at("biwa") - 0.4, 0.3))
         card(im, 72, 640, "国土地理院の標高から計算", "降った雨が、どの海岸に出るかを全国でたどった", ca, size=44)
         # biwa: 5 km, on its words
         b0 = self.at("biwa", "タッタ")
