@@ -30,7 +30,7 @@ REPO = HERE.parents[5]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / ".agents/skills/geo-video-thumbnail/assets"))
 import thumbs  # noqa: E402
-from ihen_stamp import headline, paste_stamp  # noqa: E402
+from ihen_stamp import headline, paste_stamp, uneasy_headline  # noqa: E402
 
 OUT = REPO / "projects/_release/2026-12/2026-12-16-centre-of-japan/thumbnails/anomaly"
 TW, TH, SS = thumbs.TW, thumbs.TH, thumbs.SS
@@ -76,6 +76,22 @@ def base(lat, lon, pop, mask, edge) -> Image.Image:
     return Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
 
 
+def pale(lat, lon, pop, mask, edge) -> Image.Image:
+    """A pale grey room: a soft light in the middle, Japan as a grey land with a dark coast, where people
+    live in darker ink. The same frame and data as base()."""
+    W, H = TW * SS, TH * SS
+    yy, xx = np.mgrid[0:H, 0:W]
+    r = np.hypot((xx - W * 0.62) / W, (yy - H * 0.45) / H)
+    room = np.clip(0.93 - 0.32 * r ** 1.4, 0, 1)[..., None] * np.array([1.0, 1.0, 1.01])
+    lit = np.asarray(thumbs.lights(lat, lon, pop, FRAME), np.float32).max(axis=2, keepdims=True) / 255
+    m = (np.asarray(mask, np.float32) / 255)[..., None]
+    e = (np.asarray(edge, np.float32) / 255)[..., None]
+    img = room * (1 - 0.22 * m)            # the land a shade darker than the room
+    img = img * (1 - 0.75 * np.clip(lit - 0.04, 0, 1))   # people as ink
+    img = img * (1 - 0.6 * e)              # the coast
+    return Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
+
+
 def tokyo_cross(img: Image.Image):
     d = ImageDraw.Draw(img)
     x, y = (float(v) for v in FRAME.xy(*thumbs.TOKYO_STATION))
@@ -115,8 +131,22 @@ def main(parquet: str):
             headline(img, lines, x=36, y=28, size=size_, gap=6)
             paste_stamp(img, mark, centre=centre, size=size)
             made.append(save(img, f"{name}-{mark}"))
+    # "something is off" (the owner, 2026-12-16): a pale room instead of the night, Japan in ink, and letters
+    # that do not sit right; no blood
+    uneasy = [
+        ("4-off-something", ["日本地図が", "何かおかしい"], {(1, 0)}, False),
+        ("5-off-seven", ["日本の中心が", "7か所ある"], {(1, 0)}, False),
+        ("6-off-no-tokyo", ["日本の中心に", "東京が無い"], {(1, 3)}, True),
+    ]
+    for name, lines, red, cross in uneasy:
+        img = pale(lat, lon, pop, mask, edge)
+        if cross:
+            tokyo_cross(img)
+        uneasy_headline(img, lines, x=40, y=34, size=124, gap=14, red=red, seed=len(name))
+        paste_stamp(img, "hanko", centre=(215, 548), size=290)
+        made.append(save(img, name))
     small = [Image.open(p).resize((320, 180), Image.LANCZOS) for p in made]
-    sheet = Image.new("RGB", (340 * 2 + 20, 200 * 3 + 20), "#ffffff")
+    sheet = Image.new("RGB", (340 * 2 + 20, 200 * ((len(small) + 1) // 2) + 20), "#ffffff")
     for i, s in enumerate(small):
         sheet.paste(s, (20 + 340 * (i % 2), 20 + 200 * (i // 2)))
     sheet.save(OUT / "_small.png")

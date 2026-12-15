@@ -151,3 +151,59 @@ if __name__ == "__main__":
         p = out / f"ihen_{st}.png"
         stamp(st).save(p)
         print(p)
+
+
+# --- the "something is off" lettering (the owner, 2026-12-16: blood is too much; the unease should come from
+# the letters themselves). Each character gets its own typeface, size, tilt and baseline, black with a white
+# edge, and one or two characters in red. Generic ransom-note grammar; no show's or game's logo is copied.
+YUSEI = FONT_DIR / "YuseiMagic-Regular.ttf"
+YUSEI_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/yuseimagic/YuseiMagic-Regular.ttf"
+INK = (22, 22, 26)
+
+
+def marker_font(px: int) -> ImageFont.FreeTypeFont:
+    if not YUSEI.exists():
+        try:
+            FONT_DIR.mkdir(parents=True, exist_ok=True)
+            urllib.request.urlretrieve(YUSEI_URL, YUSEI)
+        except OSError:
+            return display_font(px)
+    return ImageFont.truetype(str(YUSEI), px)
+
+
+def _faces(px: int):
+    return [ImageFont.truetype(NOTO_SERIF, px), marker_font(px), display_font(px), ImageFont.truetype(NOTO_SANS, px)]
+
+
+def uneasy_headline(img: Image.Image, lines, x=40, y=40, size=130, gap=10, red=(), seed=11, jitter=1.0,
+                    ink=INK, edge=(255, 255, 255)):
+    """Letters that do not sit right: per character a different face, size (0.8-1.2), tilt (up to 9 degrees)
+    and baseline. `red` is a set of (line, character) to paint red. Returns the right edge of each line."""
+    rng = np.random.default_rng(seed)
+    k = img.width / 1280
+    rgba = img.convert("RGBA")
+    ends, yy = [], y * k
+    for li, line in enumerate(lines):
+        xx = x * k
+        for ci, ch in enumerate(line):
+            sc = 1 + jitter * rng.uniform(-0.2, 0.2)
+            is_red = (li, ci) in set(red)
+            if is_red:
+                sc = max(sc, 1.22)  # the red character is the one the eye should land on
+            px = int(size * k * sc)
+            f = _faces(px)[int(rng.integers(0, 4))]
+            box = f.getbbox(ch)
+            w, h = box[2] - box[0], box[3] - box[1]
+            pad = int(px * 0.25)
+            tile = Image.new("RGBA", (w + 2 * pad, int(px * 1.5) + 2 * pad), (0, 0, 0, 0))
+            d = ImageDraw.Draw(tile)
+            col = RED if is_red else ink
+            d.text((pad - box[0], pad), ch, font=f, fill=col, stroke_width=max(2, int(px * 0.07)), stroke_fill=edge)
+            tile = tile.rotate(jitter * rng.uniform(-9, 9), resample=Image.BICUBIC, expand=True)
+            dy = jitter * rng.uniform(-0.08, 0.08) * size * k + (size * k - px) * 0.5
+            rgba.alpha_composite(tile, (int(xx - pad), int(yy + dy - pad)))
+            xx += w + size * k * (0.04 + jitter * rng.uniform(-0.02, 0.05))
+        ends.append(xx)
+        yy += (size + gap) * k
+    img.paste(rgba.convert(img.mode))
+    return ends
