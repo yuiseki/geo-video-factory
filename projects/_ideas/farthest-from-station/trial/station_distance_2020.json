@@ -1,0 +1,439 @@
+{
+ "people": 126146099,
+ "stations": 10465,
+ "bands": {
+  "0-1km": {
+   "people": 62727991,
+   "share": 0.4973
+  },
+  "1-2km": {
+   "people": 34023068,
+   "share": 0.2697
+  },
+  "2-5km": {
+   "people": 20913250,
+   "share": 0.1658
+  },
+  "5-10km": {
+   "people": 4881742,
+   "share": 0.0387
+  },
+  "10-20km": {
+   "people": 2239426,
+   "share": 0.0178
+  },
+  "20-50km": {
+   "people": 863631,
+   "share": 0.0068
+  },
+  "50-infkm": {
+   "people": 496991,
+   "share": 0.0039
+  }
+ },
+ "prefectures": {
+  "1": {
+   "share_over_5km": 0.1242,
+   "mean_km": 4.16
+  },
+  "2": {
+   "share_over_5km": 0.1636,
+   "mean_km": 3.2
+  },
+  "3": {
+   "share_over_5km": 0.1339,
+   "mean_km": 2.74
+  },
+  "4": {
+   "share_over_5km": 0.132,
+   "mean_km": 2.42
+  },
+  "5": {
+   "share_over_5km": 0.1323,
+   "mean_km": 2.5
+  },
+  "6": {
+   "share_over_5km": 0.0867,
+   "mean_km": 2.22
+  },
+  "7": {
+   "share_over_5km": 0.1125,
+   "mean_km": 2.52
+  },
+  "8": {
+   "share_over_5km": 0.1749,
+   "mean_km": 2.91
+  },
+  "9": {
+   "share_over_5km": 0.0947,
+   "mean_km": 2.36
+  },
+  "10": {
+   "share_over_5km": 0.0568,
+   "mean_km": 2.1
+  },
+  "11": {
+   "share_over_5km": 0.0093,
+   "mean_km": 1.26
+  },
+  "12": {
+   "share_over_5km": 0.0279,
+   "mean_km": 1.26
+  },
+  "13": {
+   "share_over_5km": 0.002,
+   "mean_km": 1.03
+  },
+  "14": {
+   "share_over_5km": 0.0071,
+   "mean_km": 1.06
+  },
+  "15": {
+   "share_over_5km": 0.1145,
+   "mean_km": 3.31
+  },
+  "16": {
+   "share_over_5km": 0.0269,
+   "mean_km": 1.53
+  },
+  "17": {
+   "share_over_5km": 0.1154,
+   "mean_km": 3.19
+  },
+  "18": {
+   "share_over_5km": 0.0852,
+   "mean_km": 2.03
+  },
+  "19": {
+   "share_over_5km": 0.0923,
+   "mean_km": 2.19
+  },
+  "20": {
+   "share_over_5km": 0.0756,
+   "mean_km": 2.04
+  },
+  "21": {
+   "share_over_5km": 0.1039,
+   "mean_km": 2.34
+  },
+  "22": {
+   "share_over_5km": 0.0972,
+   "mean_km": 2.47
+  },
+  "23": {
+   "share_over_5km": 0.0149,
+   "mean_km": 1.27
+  },
+  "24": {
+   "share_over_5km": 0.0575,
+   "mean_km": 1.7
+  },
+  "25": {
+   "share_over_5km": 0.0418,
+   "mean_km": 1.72
+  },
+  "26": {
+   "share_over_5km": 0.0235,
+   "mean_km": 1.11
+  },
+  "27": {
+   "share_over_5km": 0.0023,
+   "mean_km": 0.79
+  },
+  "28": {
+   "share_over_5km": 0.0568,
+   "mean_km": 1.72
+  },
+  "29": {
+   "share_over_5km": 0.0272,
+   "mean_km": 1.2
+  },
+  "30": {
+   "share_over_5km": 0.0486,
+   "mean_km": 1.76
+  },
+  "31": {
+   "share_over_5km": 0.0815,
+   "mean_km": 2.15
+  },
+  "32": {
+   "share_over_5km": 0.1785,
+   "mean_km": 5.15
+  },
+  "33": {
+   "share_over_5km": 0.0798,
+   "mean_km": 2.12
+  },
+  "34": {
+   "share_over_5km": 0.1033,
+   "mean_km": 2.15
+  },
+  "35": {
+   "share_over_5km": 0.0728,
+   "mean_km": 1.98
+  },
+  "36": {
+   "share_over_5km": 0.0584,
+   "mean_km": 2.09
+  },
+  "37": {
+   "share_over_5km": 0.0589,
+   "mean_km": 2.1
+  },
+  "38": {
+   "share_over_5km": 0.0991,
+   "mean_km": 2.38
+  },
+  "39": {
+   "share_over_5km": 0.1623,
+   "mean_km": 2.94
+  },
+  "40": {
+   "share_over_5km": 0.0328,
+   "mean_km": 1.39
+  },
+  "41": {
+   "share_over_5km": 0.1398,
+   "mean_km": 2.52
+  },
+  "42": {
+   "share_over_5km": 0.2352,
+   "mean_km": 9.48
+  },
+  "43": {
+   "share_over_5km": 0.2038,
+   "mean_km": 4.18
+  },
+  "44": {
+   "share_over_5km": 0.1135,
+   "mean_km": 2.72
+  },
+  "45": {
+   "share_over_5km": 0.149,
+   "mean_km": 3.23
+  },
+  "46": {
+   "share_over_5km": 0.3411,
+   "mean_km": 23.31
+  },
+  "47": {
+   "share_over_5km": 0.5309,
+   "mean_km": 35.76
+  }
+ },
+ "populous_far": [
+  {
+   "code": 39274605,
+   "place": "沖縄県沖縄市",
+   "people": 9741,
+   "km": 13.1,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 39274604,
+   "place": "沖縄県沖縄市",
+   "people": 8926,
+   "km": 12.4,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 39274615,
+   "place": "沖縄県沖縄市",
+   "people": 8887,
+   "km": 13.9,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 39273686,
+   "place": "沖縄県沖縄市",
+   "people": 8491,
+   "km": 12.5,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 36244103,
+   "place": "沖縄県石垣市",
+   "people": 8246,
+   "km": 407.2,
+   "nearest": "赤嶺"
+  },
+  {
+   "code": 39274616,
+   "place": "沖縄県うるま市",
+   "people": 8081,
+   "km": 14.6,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 36244112,
+   "place": "沖縄県石垣市",
+   "people": 7654,
+   "km": 407.8,
+   "nearest": "赤嶺"
+  },
+  {
+   "code": 39273696,
+   "place": "沖縄県沖縄市",
+   "people": 7618,
+   "km": 13.2,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 39273693,
+   "place": "沖縄県沖縄市",
+   "people": 7572,
+   "km": 11.0,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 39273694,
+   "place": "沖縄県沖縄市",
+   "people": 7477,
+   "km": 11.6,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 39274626,
+   "place": "沖縄県うるま市",
+   "people": 7341,
+   "km": 15.3,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 39274625,
+   "place": "沖縄県沖縄市",
+   "people": 7232,
+   "km": 14.7,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 39274658,
+   "place": "沖縄県うるま市",
+   "people": 7124,
+   "km": 19.1,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 39273683,
+   "place": "沖縄県沖縄市",
+   "people": 6632,
+   "km": 10.2,
+   "nearest": "てだこ浦西"
+  },
+  {
+   "code": 39273695,
+   "place": "沖縄県沖縄市",
+   "people": 6560,
+   "km": 12.4,
+   "nearest": "てだこ浦西"
+  }
+ ],
+ "farthest": [
+  {
+   "code": 36533758,
+   "place": null,
+   "people": 9,
+   "km": 1784.9,
+   "nearest": "御宿"
+  },
+  {
+   "code": 37411235,
+   "place": "東京都小笠原村",
+   "people": 359,
+   "km": 1106.0,
+   "nearest": "串本"
+  },
+  {
+   "code": 39427153,
+   "place": null,
+   "people": 1,
+   "km": 946.6,
+   "nearest": "伊豆急下田"
+  },
+  {
+   "code": 39427163,
+   "place": "東京都小笠原村",
+   "people": 1,
+   "km": 945.8,
+   "nearest": "伊豆急下田"
+  },
+  {
+   "code": 39427162,
+   "place": "東京都小笠原村",
+   "people": 317,
+   "km": 945.4,
+   "nearest": "伊豆急下田"
+  },
+  {
+   "code": 39427172,
+   "place": "東京都小笠原村",
+   "people": 128,
+   "km": 944.5,
+   "nearest": "伊豆急下田"
+  },
+  {
+   "code": 40424176,
+   "place": "東京都小笠原村",
+   "people": 101,
+   "km": 902.2,
+   "nearest": "伊豆急下田"
+  },
+  {
+   "code": 40424186,
+   "place": "東京都小笠原村",
+   "people": 136,
+   "km": 901.4,
+   "nearest": "伊豆急下田"
+  },
+  {
+   "code": 40424196,
+   "place": null,
+   "people": 2,
+   "km": 900.5,
+   "nearest": "伊豆急下田"
+  },
+  {
+   "code": 40425116,
+   "place": "東京都小笠原村",
+   "people": 428,
+   "km": 898.7,
+   "nearest": "伊豆急下田"
+  },
+  {
+   "code": 40425115,
+   "place": "東京都小笠原村",
+   "people": 667,
+   "km": 898.3,
+   "nearest": "伊豆急下田"
+  },
+  {
+   "code": 40425126,
+   "place": null,
+   "people": 131,
+   "km": 897.9,
+   "nearest": "伊豆急下田"
+  },
+  {
+   "code": 40425125,
+   "place": null,
+   "people": 649,
+   "km": 897.4,
+   "nearest": "伊豆急下田"
+  },
+  {
+   "code": 36225735,
+   "place": "沖縄県与那国町",
+   "people": 125,
+   "km": 512.1,
+   "nearest": "那覇空港"
+  },
+  {
+   "code": 36225745,
+   "place": "沖縄県与那国町",
+   "people": 475,
+   "km": 511.7,
+   "nearest": "那覇空港"
+  }
+ ],
+ "median_km_per_person": 1.01
+}
