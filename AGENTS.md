@@ -123,7 +123,7 @@ YouTube の収益化ポリシー (https://support.google.com/youtube/answer/1311
 
 - 入力: Review を通った動画。
 - 責務: 公開物をそろえ、まだ埋まっていない日付の枠に入れ、持ち主の公開判断にかける。YouTube への投稿は、公開担当のエージェントが行う。1 日 1 本の上限を守る。
-- 成果物: `projects/_release/<YYYY-MM>/<YYYY-MM-DD>-<slug>/` (日付は公開日) の `video.mp4`、`description.txt`、`titles.md`、`thumbnails/` (A/B テストに出す 3 案だけ)。公開した版のタグ。手順は `geo-video-production` の `references/publishing.md`。
+- 成果物: `projects/_release/<YYYY-MM>/<YYYY-MM-DD>-<slug>/` (日付は公開日) の `video.mp4`、`description.txt`、`titles.md`、`thumbnails/` (A/B テストに出す 3 案だけ)。公開した版のタグ。手順は `geo-video-production` の `references/publishing.md`。A/B テストは常にサムネイルを先にする (題を 1 つに固定してサムネイルの 3 案を比べ、勝ったサムネイルに固定してから題の 3 案を比べる)。視聴者の画面では、サムネイルが常に題より大きな面積を占めるから (持ち主、2026-12-15)。
 - 通過条件: 公開物どうし (動画、チャプター、出典、題、サムネイル) が一致し、持ち主が公開を決めた。
 - 停止条件: 持ち主が保留にした。
 
