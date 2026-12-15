@@ -112,12 +112,12 @@ def main(argv: list[str]) -> int:
     for chap, text in lines_from_script((HERE.parent / "script.md").read_text()):
         if prev is not None and chap != prev:
             t += CHAPTER_GAP
-        wav, kana, _ = op.synth(text)
+        wav, kana, phrases = op.synth(text)
         d = op.seconds(wav)
         bad = check(text, kana)
         fails += bool(bad)
         rows.append({"chapter": chap, "text": text, "spoken": op.spoken(text), "kana": kana, "start": round(t, 2),
-                     "dur": round(d, 2), "wav": str(wav.relative_to(HERE))})
+                     "dur": round(d, 2), "wav": str(wav.relative_to(HERE)), "phrases": phrases})
         report.append(f"{'NG' if bad else 'ok'} {chap} {t:7.1f} {d:5.1f}  {text}\n   {kana}" + (f"\n   {bad}" if bad else ""))
         t += d + GAP
         prev = chap
