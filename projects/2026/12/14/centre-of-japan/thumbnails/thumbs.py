@@ -13,6 +13,11 @@ country appears as lights on black. No other map is drawn.
   E  「日本のへそ」は、本当に中心？      the 135 E meridian and 35 N parallel crossing at Nishiwaki's claimed navel
   F  1億2614万人の真ん中は、どこ？      the lights and the census total, the size of the question
 
+The series 「地理異変探索室」 (2026-12-15) re-words A, C and F round the anomaly, on the same pictures:
+  G  日本地図に異変！ 日本の中心が、7か所？   A's lights alone
+  H  日本の中心が、7か所。東京は、1つも無い！？  C's Tokyo struck through
+  I  1億2614万人の真ん中が、7か所！？        F's lights, 「真ん中」 red as the owner asked for F
+
 No answer is written: no place names of the centres, no circle at its true place, no years.
 """
 from __future__ import annotations
@@ -220,6 +225,33 @@ def make(ids, data):
         headline(d, ["1億2614万人の", "真ん中は、どこ？"], size=112,
                  accent={0: ("1億2614万人", "#ffd23f"), 1: ("真ん中", "#ff5a4a")})  # red: the owner, 2026-12-15
         made.append(save(img, "F-everyone"))
+    if "G" in ids:
+        img = lights(lat, lon, pop, WIDE)
+        d = ImageDraw.Draw(img)
+        headline(d, ["日本地図に異変！", "日本の中心が、7か所？"], size=100, accent={1: ("7か所？", "#ffd23f")})
+        made.append(save(img, "G-anomaly-seven"))
+    if "H" in ids:
+        img = lights(lat, lon, pop, WIDE)
+        d = ImageDraw.Draw(img)
+        x, y = (float(v) for v in WIDE.xy(*TOKYO_STATION))
+        pin(d, x, y, r=34, fill="#ffffff", mark="")
+        s_, cy = 44 * SS, y - 71 * SS
+        for dx in (-1, 1):
+            d.line([(x - s_, cy - dx * s_), (x + s_, cy + dx * s_)], fill="#05060c", width=26 * SS)
+        for dx in (-1, 1):
+            d.line([(x - s_, cy - dx * s_), (x + s_, cy + dx * s_)], fill="#ff3b3b", width=15 * SS)
+        f = font(72)
+        d.text((x + 52 * SS, cy - 46 * SS), "東京", font=f, fill="#ffffff", stroke_width=7 * SS, stroke_fill="#05060c")
+        headline(d, ["日本の中心が、7か所。", "東京は、1つも無い！？"], size=100,
+                 accent={0: ("7か所", "#ffd23f"), 1: ("1つも無い！？", "#ff5a4a")})
+        made.append(save(img, "H-anomaly-tokyo"))
+    if "I" in ids:
+        img = lights(lat, lon, pop, WIDE)
+        d = ImageDraw.Draw(img)
+        assert round(pop.sum()) == 126_146_099
+        headline(d, ["1億2614万人の", "真ん中が、7か所！？"], size=112,
+                 accent={0: ("1億2614万人", "#ffd23f"), 1: ("真ん中", "#ff5a4a")})
+        made.append(save(img, "I-anomaly-everyone"))
     return made
 
 
@@ -233,7 +265,7 @@ def contact_sheet(paths):
 
 
 if __name__ == "__main__":
-    ids = set(sys.argv[2:]) or {"A", "B", "C", "D", "E", "F"}
+    ids = set(sys.argv[2:]) or {"A", "B", "C", "D", "E", "F", "G", "H", "I"}
     made = make(ids, load(sys.argv[1]))
     contact_sheet(sorted(OUT.glob("[A-Z]-*.jpg")))
     for p in made:

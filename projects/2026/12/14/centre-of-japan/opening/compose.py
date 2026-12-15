@@ -282,6 +282,7 @@ class Opening:
         self.drop = []
         for key, _ in self.centres:
             self.drop.append(drops[key].pop(0))
+        self.t_seven = at("seven", "ナナカ")        # the seven pins counted, one pulse each
         self.t_tokyo = self.L["tokyo"]["start"]
         self.t_circle = at("circle", "イチバン")
         self.t_years0 = at("move", "コノ")
@@ -359,13 +360,15 @@ class Opening:
                  alpha=a * ramp(t, self.t_map + 0.8, 0.4), stroke=5)
         # the seven centres, dropped on their words; dimmed when the circle asks its own question
         dim = 1 - 0.5 * ramp(t, self.t_circle - 0.2, 0.5)
-        for (key, (la, lo)), t0 in sorted(zip(self.centres, self.drop), key=lambda c: c[0][1][0]):
+        for k, ((key, (la, lo)), t0) in enumerate(sorted(zip(self.centres, self.drop), key=lambda c: c[0][1][0])):
             if t < t0:
                 continue
             u = min((t - t0) / 0.45, 1)
             fall = (1 - ease(u)) * 140 - 10 * math.sin(math.pi * min(max((t - t0 - 0.45) / 0.2, 0), 1))
             x, y = cam.xy(la, lo)
-            pin(d, x, y - fall, r=20, alpha=ramp(t, t0, 0.15) * dim)
+            ts = self.t_seven + 0.12 * k      # 「7か所」: counted north to south
+            pop = 1 + 0.45 * math.sin(math.pi * min(max((t - ts) / 0.35, 0), 1))
+            pin(d, x, y - fall, r=20 * pop, alpha=ramp(t, t0, 0.15) * dim)
         # where each pin fell, said once in big letters
         names = {"gifu": "岐阜県", "nagano": "長野県", "shizuoka": "静岡県", "sea": "海の上"}
         shown = set()

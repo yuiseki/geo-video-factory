@@ -4,13 +4,14 @@
     python3 render.py --stills 2.5  # out/stills.jpg, a contact sheet of frames every 2.5 s
 
 Scenes (seconds of ../out/ch09/voice.wav):
-  0.0-35.4   map   the lights of Japan, the camera slowly pulling back. The seven centres wait as faint pins and
+  0.0-35.7   map   the lights of Japan, the camera slowly pulling back. The seven centres wait as faint pins and
                    light on their words: the three at sea on 「海の上が3つ」, each land centre on its place name.
                    On 「陸の上の4つの中心は」 a dashed yellow outline gathers the four land pins, and 「最大141km」
                    comes on 「150キロメートル」. Tokyo (white pin, red X) is there throughout; its X pulses once on
                    「東京は」.
-  35.4-40.1  card  the question: あなたにとっての日本の中心は、どの測り方？
-  40.1-54.1  card  the asks in big words: チャンネル登録と高評価を / 地理の調査のアイデアをコメント欄へ
+  35.7-40.9  map   the anomaly's reason (「異変の理由は、測り方でした」): the panel's frame and 「測り方」 turn yellow.
+  40.9-45.5  card  the question: あなたにとっての日本の中心は、どの測り方？
+  45.5-60.1  card  the asks in big words: チャンネル登録と高評価を / あなたの街の異変をコメント欄へ
 The panel 「測り方 7/7」 (top right) is all lit and never moves. Subtitles and the credit bar as body/STYLE.md says.
 
 Word times inside a line are not in lines.json; they were read off voice.wav (pauses of 0.1 s or more under an
@@ -66,13 +67,16 @@ LIGHT = {0: 7.30, 1: 7.45, 5: 7.60, 2: 8.75, 3: 10.20, 4: 11.15, 6: 14.30}
 T_GROUP = 15.55          # 陸の上の4つの中心は
 T_141 = 21.55            # ヒャクゴジュッキロメートル
 T_TOKYO = 25.42          # 東京は
-T_CARD = 35.35           # the question card fades in
-T_END = 40.05            # the end card fades in
-T_ASK2 = 46.95           # the second ask (comment) replaces the first
+# after the Tokyo line, the times come from lines.json (line 5 the anomaly's reason, 6 the question, 7 and 8 the asks)
+_L = json.loads(LINES.read_text())["lines"]
+T_REASON = _L[4]["start"]          # 異変の理由は、測り方でした: the panel's 「測り方」 is marked
+T_CARD = _L[5]["start"] - 0.3      # the question card fades in
+T_END = _L[6]["start"] - 0.3       # the end card fades in
+T_ASK2 = _L[7]["start"] - 0.3      # the second ask (comment) replaces the first
 
 START = (34.05, 138.35, 100.0)    # (lat, lon, px per degree of latitude): all the pins above the subtitles
 FINISH = (35.3, 138.1, 74.0)      # wider: Kyushu to Tohoku, the southern pin still above the subtitles
-T_PULL0, T_PULL1 = 0.0, 35.4
+T_PULL0, T_PULL1 = 0.0, T_CARD
 
 _fonts: dict = {}
 
@@ -295,18 +299,24 @@ class Chapter:
             text(d, (W / 2, 650), "高評価を", 120, anchor="ms", alpha=a, stroke=8)
         a = ramp(t, T_ASK2 + 0.2, 0.5)
         if a > 0:
-            text(d, (W / 2, 480), "地理の調査のアイデアを", 110, anchor="ms", alpha=a, stroke=8)
+            text(d, (W / 2, 480), "あなたの街の異変を", 110, anchor="ms", alpha=a, stroke=8)
             text(d, (W / 2, 650), "コメント欄へ", 120, anchor="ms", alpha=a, stroke=8)
         return img
 
     # ------------------------------------------------------------ always on
-    def panel(self, d):
-        """Top right, the same place in every scene: 測り方 7/7, all seven lit."""
+    def panel(self, d, t=0.0):
+        """Top right, the same place in every scene: 測り方 7/7, all seven lit. On the anomaly's reason
+        (「異変の理由は、測り方でした」) its frame and the word 「測り方」 turn yellow until the question card."""
         x0, y0, x1 = 1594, 34, 1886
         row = 41
         y1 = y0 + 70 + row * 7 + 6
         d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(5, 7, 14, 175))
+        m = ramp(t, T_REASON + 3.75, 0.3) * (1 - ramp(t, T_CARD, 0.4))   # on 「ハカリカタ」
+        if m > 0:
+            d.rounded_rectangle((x0, y0, x1, y1), radius=16, outline=YELLOW + (int(255 * m),), width=5)
         text(d, (x0 + 20, y0 + 52), "測り方", 36, anchor="ls")
+        if m > 0:
+            text(d, (x0 + 20, y0 + 52), "測り方", 36, fill=YELLOW, anchor="ls", alpha=m)
         text(d, (x1 - 20, y0 + 54), "7/7", 44, fill=YELLOW, anchor="rs")
         for k, name in enumerate(MEASURES):
             cy = y0 + 70 + row * k + row / 2
@@ -333,7 +343,7 @@ class Chapter:
             img = Image.blend(self.map_frame(t), self.card_frame(t), fade)
         hud = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(hud)
-        self.panel(d)
+        self.panel(d, t)
         self.subtitles(d, t)
         d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
         text(d, (W / 2, H - 9), CREDIT, 15, fill=(160, 172, 196), anchor="ms", bold=True)
