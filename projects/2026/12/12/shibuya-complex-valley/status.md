@@ -14,9 +14,8 @@
   - 西口の貯留管は、位置、深さ、太さが模式。
   - 読み上げの「雨水」(アマミズ) と「3階」を耳で確かめる。
   - 第 5 章の縦の通路 (長いエスカレーター) と、東口の地下広場の写真が、基準内 (CC0、PD、CC BY) で見つからない。
-  - サムネイルは thumbs.md に 9 案あるが、絵にしたのは thumbnails/ の 3 枚。A/B に出す題とサムネイルの 3 案ずつは未確定。
-- 公開物: projects/_release/2026-12/2026-12-17-shibuya-complex-valley/ (video.mp4、description.txt、titles.md、thumbnails/ の 3 枚、ab-result.md)。題の 3 案 (U1、U3、U4) は持ち主の確定がまだ。
-- 次の役割と作業: 持ち主が通しの動画と題の 3 案を確かめ、公開を決める
+- 公開物: projects/_release/2026-12/2026-12-17-shibuya-complex-valley/ (video.mp4、description.txt、titles.md、thumbnails/ の 3 枚、ab-result.md)。題の 3 案 (U1、U3、U4) は持ち主が 2026-12-15 に確定した。
+- 次の役割と作業: 持ち主が書き直した通しの動画を確かめ、公開を決める
 
 ## 履歴
 

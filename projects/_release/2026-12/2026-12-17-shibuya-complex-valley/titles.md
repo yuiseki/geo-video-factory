@@ -1,6 +1,6 @@
 # 題 (3 案) とサムネイル (3 案)
 
-YouTube Studio の A/B テストで比べる 3 案ずつ。サムネイルの S2x3、S8、S8L は、持ち主が 2026-12-12 に選んだ。題の U1、U3、U4 は、制作の置き場の titles.md (v0.2) が最初のテストに挙げた 3 案で、持ち主の確定はまだ。案の名前と見送った案は、制作の置き場の titles.md と thumbs.md (projects/2026/12/12/shibuya-complex-valley/)。
+YouTube Studio の A/B テストで比べる 3 案ずつ。サムネイルの S2x3、S8、S8L は、持ち主が 2026-12-12 に選んだ。題の U1、U3、U4 は、制作の置き場の titles.md (v0.2) が最初のテストに挙げた 3 案で、持ち主が 2026-12-15 に確定した。案の名前と見送った案は、制作の置き場の titles.md と thumbs.md (projects/2026/12/12/shibuya-complex-valley/)。
 
 ## 1. 渋谷駅が迷路になった理由は、谷にあった
 
