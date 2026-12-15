@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Join the opening and the nine chapters into one preview: body/candidates/full.mp4 (1080p30, H.264 + MP3 48 kHz 192k).
+# Join the opening and the ten chapters into one preview: body/candidates/full.mp4 (1080p30, H.264 + MP3 48 kHz 192k).
 # Each chapter is rendered alone by body/chNN/render.py; this only concatenates their candidates.
-# The ending (the bridge to roads-to-the-moon) is held by the owner (2026-12-15) and is not part of the preview yet.
+# Chapter 10 is the close and the bridge to roads-to-the-moon: its last picture is that video's first.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 parts=("$here/../opening/candidates/opening.mp4")
-for n in 01 02 03 04 05 06 07 08 09; do parts+=("$here/ch$n/candidates/ch$n.mp4"); done
+for n in 01 02 03 04 05 06 07 08 09 10; do parts+=("$here/ch$n/candidates/ch$n.mp4"); done
 args=(); filt=""
 for i in "${!parts[@]}"; do
   test -s "${parts[$i]}" || { echo "missing ${parts[$i]}" >&2; exit 1; }

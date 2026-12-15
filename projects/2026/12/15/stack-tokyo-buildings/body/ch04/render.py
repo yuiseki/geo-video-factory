@@ -8,13 +8,14 @@ Scenes (each starts on its line of the narration, found by its words):
              beside the commonest house (7 m)
   ryounkaku  photo: Ryōunkaku over the pond, pushing in; the lift that stopped only at floors 1 and 8
   heights    a ruler to scale: the house, the fire-watch tower, Ryōunkaku as a band from 52 m to 67 m (both kept);
-             1919: 100 shaku (about 31 m), the red wall line drawn here and kept to the end of the chapter;
-             "no clear ground" for the number
+             1919: 100 shaku (about 31 m), the red wall line drawn here; "no clear ground" for the number
   quake      photo: Tokyo after the 1923 earthquake
   ibj        photo: the Industrial Bank of Japan, "almost no damage"
   1924       a timeline card: 1919, 1923, 1924 (the first seismic force in law, the white paper says)
   forty      blocks of buildings filling forty years, every one under the red line
-The red line keeps one height on screen from the moment it appears: y = WALL_Y.
+The red line is drawn only where it measures something: on the ruler (heights) and over the forty years of buildings
+(forty), at one height, y = WALL_Y, so it lands where chapter 5 picks it up. It is not drawn over the photos of
+1923 or the 1924 card: they have no scale, so a line there means nothing (the owner, 2026-12-16).
 """
 from __future__ import annotations
 
@@ -77,12 +78,13 @@ def fit(img, scale=1.35):
     return img.resize((int(iw * k), int(ih * k)), Image.LANCZOS) if k < 1 else img
 
 
-def wall(d, t, label="31 m の壁"):
-    """The red line, at one height, from 1919 on."""
-    a = ramp(t, T_WALL, 0.4)
+def wall(d, t, label="31 m の壁", t0=None):
+    """The red line, at one height, drawn in from t0 (1919 by default)."""
+    t0 = T_WALL if t0 is None else t0
+    a = ramp(t, t0, 0.4)
     if a <= 0:
         return
-    u = ease((t - T_WALL) / 0.8)
+    u = ease((t - t0) / 0.8)
     d.line((0, WALL_Y, W * u, WALL_Y), fill=RED + (int(255 * a),), width=6)
     text(d, (60, WALL_Y - 14), label, 44, fill=RED, anchor="ls", alpha=a, stroke=4)
 
@@ -259,7 +261,6 @@ class QuakeScene:
             C.card(d, (1180, 640, 1860, 860), alpha=b)
             text(d, (1520, 730), "凌雲閣は上の階が崩れ", 48, anchor="ms", alpha=b)
             text(d, (1520, 815), "取り壊された", 56, anchor="ms", alpha=b)
-        wall(d, t)
         return im, (CREDIT_QUAKE,)
 
 
@@ -286,7 +287,6 @@ class IbjScene:
             c = ramp(t, self.t_ok, 0.3)
             k = 0.85 + 0.15 * ease((t - self.t_ok) / 0.3)
             text(d, (1500, 830), "ほとんど無傷", int(64 * k), fill=AMBER, anchor="ms", alpha=b * c)
-        wall(d, t)
         return im, (CREDIT_IBJ,)
 
 
@@ -303,7 +303,7 @@ class LawOf1924:
     def __call__(self, t):
         im = backdrop()
         d = ImageDraw.Draw(im, "RGBA")
-        # above the wall: the law
+        # the law
         a = ramp(t, self.t_force, 0.4)
         C.card(d, (260, 150, 1660, 500), alpha=ramp(t, self.t0, 0.4))
         text(d, (960, 250), "1924年", 56, anchor="ms", alpha=ramp(t, self.t0 + 0.3, 0.4))
@@ -313,7 +313,7 @@ class LawOf1924:
         text(d, (960, 455), "世界で初めて", int(72 * k), fill=AMBER, anchor="ms", alpha=b)
         c = ramp(t, self.t_white, 0.4)
         text(d, (1640, 545), "令和5年版 防災白書", 40, fill=PALE, anchor="rs", alpha=c)
-        # below the wall: the timeline
+        # the timeline
         x0, x1, y = 300, 1700, 760
         d.line((x0 - 40, y, x1 + 40, y), fill=PALE + (255,), width=3)
         for k_, (yr, lab) in enumerate(self.YEARS):
@@ -323,7 +323,6 @@ class LawOf1924:
             d.ellipse((x - 12, y - 12, x + 12, y + 12), fill=(AMBER if lit else col) + (255,))
             text(d, (x, y - 30), f"{yr}年", 44, anchor="ms", fill=AMBER if lit else col)
             text(d, (x, y + 66), lab, 40, anchor="ms", fill=PALE)
-        wall(d, t)
         return im, ()
 
 
@@ -356,7 +355,7 @@ class FortyYears:
             hp = self.h[i] * PXM
             d.rectangle((x + 3, GROUND - hp, x + step - 3, GROUND), fill=AMBER + (255,),
                         outline=(70, 48, 24, 255), width=2)
-        wall(d, t)
+        wall(d, t, t0=self.t0 + 0.2)
         return im, ()
 
 
