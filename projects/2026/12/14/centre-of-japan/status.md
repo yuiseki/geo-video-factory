@@ -22,3 +22,4 @@
 - 2026-12-15 Prototyping Pending: 冒頭 v0.1 (約 59 秒)。看板の写真、光る日本、7 本のピン、東京の ✕、半分の円と 100 年の問い
 - 2026-12-15 Prototyping Go: 持ち主が冒頭 v0.1 を見て、続きを見たいと選んだ
 - 2026-12-15 Packaging の 3 案: サムネイル A、C、F (F の「真ん中」は赤)、題 T1、T2、T5 (持ち主)。projects/2026/12/14/centre-of-japan/ へ移して Production へ
+- 2026-12-15 Production: 台本 v0.1 (script.md、9 章、約 12 分、チャート 5 本、場面ごとの画と写真)、写真 29 枚 (photos.md)。半分の円の 2010 年の跳びは、北の佐久の候補が南の根羽の候補を追い越したため (trial/two_candidates_by_year.py)。次は VOICEVOX の全行のカナ確認と、章ごとの画の試作
