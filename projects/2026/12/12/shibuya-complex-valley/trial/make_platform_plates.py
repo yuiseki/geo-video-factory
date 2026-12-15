@@ -2,7 +2,8 @@
 
     python3 make_platform_plates.py
 
-Out: trial/out/plates/<name>/manifest.json, one plate per line, and out/plates/section (a wall of earth behind them).
+Out: trial/out/plates/<name>/manifest.json, one plate per line, out/plates/section (a wall of earth behind them) and
+out/plates/core (chapter 5's vertical passage).
 
 The floors come from research/reasons-facts.md [N9]: 3F 銀座線; 2F JR 山手線, JR 埼京線, 京王井の頭線; B3 半蔵門線・田園都市線;
 B5 副都心線・東横線. A company's 「何階」 is not a shared height, so the plates stand at equal steps per floor
@@ -35,6 +36,9 @@ PLATES = [
     ("hanzomon", -3, 0, "#8f76d6"),
     ("fukutoshin", -5, 30, "#9c5e31"),
 ]
+# chapter 5: a vertical passage (an urban core, schematic: not any one building), from the deepest platform up to the
+# uplands' height; centre [lon, lat], side m, top m above sea level; pink like the opening's pedestrian decks
+CORE = ([139.7030, 35.6588], 10.0, 34.0, "#ff6ec7")
 WALL = (0.00025, 110.0, -25.0)   # north of the station deg, half its length m, its base m
 
 
@@ -73,6 +77,11 @@ def main():
         top = g + (floor - 0.5) * FLOOR_M if floor > 0 else g + floor * FLOOR_M
         write(name, box(sx + east, sy, LENGTH, WIDTH, top - THICK, top), colour, to_ecef, STATION)
         print(f"{name}: floor {floor}, top {top:.1f} m (ground {g:.1f} m)")
+    (clon, clat), side, ctop, colour = CORE
+    cx, cy = to_xy.transform(clon, clat)
+    bottom = g - 5 * FLOOR_M - THICK
+    write("core", box(cx, cy, side, side, bottom, ctop), colour, to_ecef, [clon, clat])
+    print(f"core: {bottom:.1f} to {ctop:.1f} m")
     north, half, base = WALL
     wx, wy = to_xy.transform(STATION[0], STATION[1] + north)
     xs = np.linspace(wx - half, wx + half, int(2 * half / 2))
