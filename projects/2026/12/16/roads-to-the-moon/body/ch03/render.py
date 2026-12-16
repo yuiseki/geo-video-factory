@@ -45,8 +45,6 @@ PHOTOS = [  # (ref, credit, label, focus)
 ]
 ORANGE, BLUE, GREEN, MUNI = ROAD["expressway"], ROAD["national"], ROAD["prefectural"], ROAD["municipal"]
 PIECES = [(ORANGE, KM["expressway"]), (BLUE, KM["national"]), (GREEN, KM["prefectural"]), (MUNI, KM["municipal"])]
-LEG = C.leg_km()                       # the Earth's surface to the Moon's, at the picture's scale
-TOUCH_FRAC = (LEG - CUM_KM["prefectural"]) / KM["municipal"]     # how much of the municipal roads reach the Moon
 
 
 def line(words):
@@ -155,11 +153,64 @@ class PhotoScene:
         return im, (credit,)
 
 
+# ---------------------------------------------------------------- this chapter's folded line (road_line's idea)
+# common.road_line folds 18 px lower with a 7 px line: too thin to tell the legs apart. Here the line is 11 px and
+# each fold runs 40 px lower, and the legs run from the Earth's surface to the Moon's surface (touching it).
+FOLD_DY = 40
+LINE_W = 11
+X0 = EX + C.R_EARTH * C.SCALE                # the Earth's surface (world px, the opening's composition)
+X1 = MX - C.R_MOON * C.SCALE                 # the Moon's surface
+
+
+def fold_xy(km, x0=X0, x1=X1, y0=EY, dy=FOLD_DY):
+    leg = (X1 - X0) / C.SCALE
+    k = int(km // leg)
+    u = (km - k * leg) / leg
+    x = x0 + (x1 - x0) * u if k % 2 == 0 else x1 - (x1 - x0) * u
+    return x, y0 + dy * k
+
+
+def fold_line(d, pieces, upto_km=None, width=LINE_W, alpha=1.0, xf=lambda p: p, start_km=0.0, **geo):
+    """Pieces [(colour, km), ...] one after another, folding at the Moon and the Earth (FOLD_DY lower each time).
+    xf maps the picture's (world) point to the screen (the camera). Returns the tip on the screen."""
+    leg = (X1 - X0) / C.SCALE
+    pos = start_km
+    tip = xf(fold_xy(pos, **geo))
+    for colour, km in pieces:
+        end = pos + km if upto_km is None else min(pos + km, upto_km)
+        if end > pos:
+            pts = [fold_xy(pos, **geo)]
+            k = int(pos // leg) + 1
+            while k * leg < end:
+                pts += [fold_xy(k * leg - 1e-6, **geo), fold_xy(k * leg + 1e-6, **geo)]
+                k += 1
+            pts.append(fold_xy(end - 1e-6, **geo))
+            pts = [xf(p) for p in pts]
+            d.line(pts, fill=tuple(colour) + (int(255 * alpha),), width=width, joint="curve")
+            tip = pts[-1]
+        pos += km
+        if upto_km is not None and pos >= upto_km:
+            break
+    return tip
+
+
+LEG = (X1 - X0) / C.SCALE                                        # the Earth's surface to the Moon's, at this scale
+TOUCH_FRAC = (LEG - CUM_KM["prefectural"]) / KM["municipal"]     # how much of the municipal roads reach the Moon
+
+
 # ---------------------------------------------------------------- scene: the Earth and the Moon, folded
 class SpaceScene:
+    """The full picture (the opening's), then the camera flies to the Moon as the line arrives (redrawn at the
+    closer scale, not enlarged pixels), the Moon bounces and the white line glows, the camera flies back out, and the
+    line folds: back to the Earth, out to the Moon again, and stops a little past the second Moon, ringed."""
+    Z_MAX = 20.0                       # the Moon 262 px across
+    S_END = (1300.0, 650.0)            # where the Moon sits on the screen when the camera is close
+
     def __init__(self, t0):
         self.t0 = t0
         self.bg = C.space_scene()
+        self.earth_tex = np.clip(C.texture("earth") * 2.3, 0, 1)
+        self.moon_tex = np.clip(C.texture("moon") * 1.5, 0, 1)
         self.t_grow = at("つないだ道が、月へ", "ツナイダ")
         self.t_touch = at("まだ5分の1", "トドキマシタ")
         self.t_reached = at("日本の道は、月まで")
@@ -169,62 +220,103 @@ class SpaceScene:
         self.t_earth = at("地球へ引き返します", "モドルト")
         self.t_out0 = at("地球へ引き返します", "モオイチド")
         self.t_moon2 = at("2度目の月", "ツキオ")
-        self.t_end = at("2度目の月", "ツキマシタ")
-        r = 14
-        self.moon = self.bg.crop((int(MX - r), int(EY - r), int(MX + r), int(EY + r)))
-        # the white flash, drawn once: the white from the green's tip to the Moon, blurred
-        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        road = ImageDraw.Draw(lay, "RGBA")
-        C.road_line(road, [(MUNI, LEG - CUM_KM["prefectural"])], start_km=CUM_KM["prefectural"], width=22)
-        self.glow = lay.filter(ImageFilter.GaussianBlur(10))
+        self.t_stop = at("2度目の月", "ヤット") - 0.1              # the line runs out; the ring comes in
+        # the camera: in over 2.2 s before the touch, out after "日本の道は、月まで届きました"
+        self.z_in = (self.t_touch - 2.8, self.t_touch - 0.5)
+        self.z_out = (self.t_reached + 2.6, self.t_reached + 3.9)
+        self.t_card = max(self.t_left - 0.1, self.z_out[1] - 0.1)
+        r = 12
+        self.moon_px = self.bg.crop((int(MX - r), int(EY - r), int(MX + r), int(EY + r)))
+        self.D_SLOW = 30_000                                       # the last km, flown slower under the camera
+
+    # ---- the camera: zoom z and where the Moon's centre is on the screen
+    def cam(self, t):
+        u = ease((t - self.z_in[0]) / (self.z_in[1] - self.z_in[0])) * (1 - ease((t - self.z_out[0]) / (self.z_out[1] - self.z_out[0])))
+        z = math.exp(math.log(self.Z_MAX) * u)
+        # the screen point follows the zoom's own progress (log), so the Moon glides in steadily
+        v = math.log(z) / math.log(self.Z_MAX)
+        sx = MX + (self.S_END[0] - MX) * v
+        sy = EY + (self.S_END[1] - EY) * v
+        return z, (sx, sy)
 
     def upto(self, t):
         pre = CUM_KM["prefectural"]
-        if t < self.t_touch:            # the first leg, quickening into the Moon
-            u = min(max((t - (self.t_grow + 0.2)) / (self.t_touch - self.t_grow - 0.2), 0), 1)
-            return pre + (LEG - pre) * u ** 1.5
+        tz = self.z_in[0]
+        if t < tz:                       # the first leg, towards the Moon
+            u = min(max((t - (self.t_grow + 0.2)) / (tz - self.t_grow - 0.2), 0), 1)
+            return pre + (LEG - self.D_SLOW - pre) * (u ** 1.2)
+        if t < self.t_touch:             # the last stretch, under the camera, quickening into the Moon
+            u = (t - tz) / (self.t_touch - tz)
+            return LEG - self.D_SLOW + self.D_SLOW * u ** 1.25
         if t < self.t_back0:
             return LEG
-        if t < self.t_earth:            # back to the Earth
+        if t < self.t_earth:             # back to the Earth
             return LEG + LEG * ease((t - self.t_back0) / (self.t_earth - self.t_back0))
         if t < self.t_out0:
             return 2 * LEG
-        if t < self.t_moon2:            # out to the Moon again
+        if t < self.t_moon2:             # out to the Moon again
             return 2 * LEG + LEG * ease((t - self.t_out0) / (self.t_moon2 - self.t_out0))
-        # a little past the second Moon, until the municipal roads run out
-        return 3 * LEG + (TOTAL_KM - 3 * LEG) * ease((t - self.t_moon2) / (self.t_end - self.t_moon2))
+        # past the second Moon, folding back, until the municipal roads run out
+        return 3 * LEG + (TOTAL_KM - 3 * LEG) * ease((t - self.t_moon2) / (self.t_stop - self.t_moon2))
 
     def __call__(self, t):
-        im = self.bg.copy()
-        d = ImageDraw.Draw(im, "RGBA")
+        z, s = self.cam(t)
+        xf = lambda p: (s[0] + (p[0] - MX) * z, s[1] + (p[1] - EY) * z)
         km = self.upto(t)
-        if km < LEG - 1:
-            tip = C.km_to_xy(km)
-            C.dots_to_moon(d, tip[0])
-        C.road_line(d, PIECES, upto_km=km)
-        # the flash: once, as the line touches the Moon
-        f = max(0.0, 1 - abs(t - self.t_touch - 0.15) / 0.55)
+        s_t = t - self.t_touch                                     # since the touch
+        bounce = 1 + 0.2 * math.exp(-3.2 * s_t) * abs(math.sin(math.pi * s_t / 0.45)) if 0 <= s_t < 1.4 else 1
+        rm = C.R_MOON * C.SCALE * z
+        re_ = C.R_EARTH * C.SCALE * z
+        ex, ey = xf((EX, EY))
+        close = z > 1.02
+        if close:                                                  # redraw both bodies at the camera's scale
+            img = np.zeros((H, W, 3), np.float32)
+            C.sphere(img, self.earth_tex, ex, ey, re_, 136.6, 20.0)
+            C.sphere(img, self.moon_tex, s[0], s[1], rm * bounce, 0, 0, amb=0.45)
+            im = C.to_image(img)
+        else:
+            im = self.bg.copy()
+        d = ImageDraw.Draw(im, "RGBA")
+        width = int(round(LINE_W * z ** 0.24))                     # 11 px far, 22 px close
+        if km < LEG - 1:                                           # the dotted way still to go
+            tip = xf(fold_xy(km))
+            gap = 26
+            ms = (s[0] - rm, s[1])
+            n = int((ms[0] - tip[0] - 30) // gap)
+            for i in range(max(0, n)):
+                x = tip[0] + 30 + i * gap
+                if 0 <= x <= W:
+                    rr = 3 + (z > 3)
+                    d.ellipse((x - rr, tip[1] - rr, x + rr, tip[1] + rr), fill=SPACE + (200,))
+        # the flash: once, as the line touches the Moon (blurred white, then the white line thicker)
+        f = max(0.0, 1 - abs(s_t - 0.15) / 0.6)
         if f > 0:
-            im.alpha_composite(fade_img(self.glow, f))
-            im.alpha_composite(fade_img(self.glow, f * 0.6))
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            fold_line(ImageDraw.Draw(lay, "RGBA"), [(MUNI, LEG - CUM_KM["prefectural"])], width=width * 3, xf=xf,
+                      start_km=CUM_KM["prefectural"])
+            glow = lay.filter(ImageFilter.GaussianBlur(16))
+            im.alpha_composite(fade_img(glow, f))
+            im.alpha_composite(fade_img(glow, f * 0.7))
             d = ImageDraw.Draw(im, "RGBA")
-            C.road_line(d, [(MUNI, LEG - CUM_KM["prefectural"])], start_km=CUM_KM["prefectural"], width=int(7 + 4 * f))
-        # the Moon bounces as it is touched
-        s = t - self.t_touch
-        if 0 <= s < 1.2:
-            k = 1 + 1.6 * math.exp(-3.2 * s) * abs(math.sin(math.pi * s / 0.45))
-            mm = self.moon.resize((int(self.moon.width * k), int(self.moon.height * k)), Image.LANCZOS)
+        tip = fold_line(d, PIECES, upto_km=km, width=int(width + 8 * f), xf=xf)
+        if not close:                                              # the Moon over the line's end, bouncing again
+            s2 = t - self.t_moon2
+            k = 1 + 1.4 * math.exp(-3.2 * s2) * abs(math.sin(math.pi * s2 / 0.45)) if 0 <= s2 < 1.2 else 1
+            mm = self.moon_px if k == 1 else self.moon_px.resize((int(24 * k), int(24 * k)), Image.LANCZOS)
             im.alpha_composite(mm, (int(MX - mm.width / 2), int(EY - mm.height / 2)))
             d = ImageDraw.Draw(im, "RGBA")
-        C.space_labels(d)
-        # 日本の道は、月に届いた
-        a = ramp(t, self.t_reached - 0.1, 0.35) * (1 - ramp(t, self.t_left - 0.2, 0.3))
+        # the names, where the bodies are
+        if -200 < ex + re_ and ex < W:
+            text(d, (ex, ey - re_ - 40), "地球", 44, anchor="ms", stroke=4)
+        text(d, (s[0], s[1] - rm * bounce - 40), "月", int(44 + 16 * math.log(z) / math.log(self.Z_MAX)), anchor="ms", stroke=4)
+        # 日本の道は、月に届いた (while the camera is close)
+        a = ramp(t, self.t_reached - 0.1, 0.35) * (1 - ramp(t, self.z_out[0] - 0.2, 0.3))
         if a > 0:
-            text(d, (1290, 300), "日本の道は、", 64, alpha=a, anchor="ms", stroke=5)
-            text(d, (1290, 420), "月に届いた", int(104 * pop(t, self.t_reached - 0.1)), alpha=a, anchor="ms",
+            text(d, (s[0], 200), "日本の道は、", 64, alpha=a, anchor="ms", stroke=5)
+            text(d, (s[0], 330), "月に届いた", int(104 * pop(t, self.t_reached - 0.1)), alpha=a, anchor="ms",
                  stroke=6)
         # 市町村道は、まだ 8 割以上残っている: one white bar of the municipal roads, the part used filled
-        b = ramp(t, self.t_left - 0.1, 0.35) * (1 - ramp(t, self.t_back0 - 0.3, 0.3))
+        b = ramp(t, self.t_card, 0.35) * (1 - ramp(t, self.t_back0 - 0.3, 0.3))
         if b > 0:
             C.card(d, (960, 120, 1840, 440), alpha=b)
             text(d, (1000, 200), "市町村道は", 48, alpha=b, anchor="ls")
@@ -239,10 +331,18 @@ class SpaceScene:
                 text(d, ((xu + x1) / 2, 400), "まだ 8 割以上 残っている", int(52 * pop(t, self.t_rest)), alpha=b * c,
                      anchor="ms")
             text(d, ((x0 + xu) / 2, 400), "月まで", 44, fill=PALE, alpha=b, anchor="ms")
+        # where the municipal roads run out: a ring on the tip, and its name
+        g = ramp(t, self.t_stop, 0.3)
+        if g > 0 and not close:
+            rr = 26 * pop(t, self.t_stop, 0.35)
+            d.ellipse((tip[0] - rr, tip[1] - rr, tip[0] + rr, tip[1] + rr), outline=C.YELLOW + (int(255 * g),),
+                      width=5)
+            text(d, (tip[0], tip[1] + rr + 58), "市町村道が、ここで尽きた", 44, alpha=g, anchor="ms", stroke=4)
         return im, (C.CREDIT_ROADS, C.CREDIT_EARTH)
 
 
 # ---------------------------------------------------------------- scene: the total and the four kinds' shares
+MINI = {"x0": 260, "x1": 1660, "y0": 470, "dy": 40}     # the small folded line under the number
 class TotalScene:
     def __init__(self, t0):
         self.t0 = t0
@@ -250,9 +350,32 @@ class TotalScene:
         self.t_band = at("そのうち、市町村道は", "ニホンノ")
         self.t_84 = at("そのうち、市町村道は", "ハチジュウ")
         self.bg = backdrop()
+        # the small Earth and Moon at the ends of the small folded line
+        img = np.asarray(self.bg.convert("RGB")).astype(np.float32) / 255
+        C.sphere(img, np.clip(C.texture("earth") * 2.3, 0, 1), MINI["x0"] - 34, MINI["y0"], 30, 136.6, 20.0)
+        C.sphere(img, np.clip(C.texture("moon") * 1.5, 0, 1), MINI["x1"] + 14, MINI["y0"], 14, 0, 0, amb=0.45)
+        self.bg_mini = C.to_image(img)
+
+    def mini(self, im, t, alpha):
+        """The whole road again, small: the four colours from the Earth, folding at the Moon, growing until the
+        total is spoken; the white glows when the municipal roads' length goes into the panel."""
+        if alpha <= 0.01:
+            return
+        lay = self.bg_mini.copy()
+        d = ImageDraw.Draw(lay, "RGBA")
+        geo = dict(x0=MINI["x0"], x1=MINI["x1"], y0=MINI["y0"], dy=MINI["dy"])
+        u = ease((t - self.t0 - 0.2) / (self.t_num - 0.1 - self.t0 - 0.2))
+        fold_line(d, PIECES, upto_km=max(1.0, TOTAL_KM * u), width=10, **geo)
+        g = max(0.0, 1 - abs(t - T_FILL - 0.3) / 0.7)
+        if g > 0:
+            fold_line(d, [(MUNI, KM["municipal"])], start_km=CUM_KM["prefectural"], width=int(10 + 8 * g), **geo)
+        text(d, (MINI["x0"] - 34, MINI["y0"] - 46), "地球", 40, fill=SPACE, anchor="ms")
+        text(d, (MINI["x1"] + 14, MINI["y0"] - 30), "月", 40, fill=SPACE, anchor="ms")
+        im.alpha_composite(fade_img(lay.crop((0, 380, W, 680)), alpha), (0, 380))
 
     def __call__(self, t):
         im = self.bg.copy()
+        self.mini(im, t, 1 - ramp(t, self.t_band - 0.6, 0.4))
         d = ImageDraw.Draw(im, "RGBA")
         a = ramp(t, self.t0 + 0.1, 0.4)
         text(d, (1840, 150), "日本の道を全部つないだ 1 本の道", 52, alpha=a, anchor="rs")
@@ -313,7 +436,7 @@ class TowerScene:
     def __call__(self, t):
         im = self.bg.copy()
         d = ImageDraw.Draw(im, "RGBA")
-        C.road_line(d, PIECES)
+        fold_line(d, PIECES)
         # the tower comes in on "東京の建物" and glows while it is named
         a = ramp(t, self.t_tower - 0.2, 0.4)
         if a > 0:
@@ -327,8 +450,8 @@ class TowerScene:
             d.line((x_tip - 30, EY - 62, x_tip - 30, EY - 22), fill=AMBER + (int(255 * a),), width=3)
         b = ramp(t, self.t_road - 0.2, 0.4)
         if b > 0:
-            text(d, (1000, EY + 130), "日本の道の全部", 44, alpha=b, anchor="ms", stroke=4)
-            d.line((1000, EY + 88, 1000, EY + 62), fill=PALE + (int(255 * b),), width=3)
+            text(d, (1000, EY + 3 * FOLD_DY + 80), "日本の道の全部", 44, alpha=b, anchor="ms", stroke=4)
+            d.line((1000, EY + 3 * FOLD_DY + 36, 1000, EY + 3 * FOLD_DY + 12), fill=PALE + (int(255 * b),), width=3)
         C.space_labels(d)
         c = ramp(t, self.t_72 - 0.15, 0.35)
         if c > 0:
@@ -374,7 +497,7 @@ def main():
     c = Chapter3()
     sp = c.scenes[2]
     print("scenes", [round(s, 2) for s in c.starts], "touch", round(sp.t_touch, 2), "moon2", round(sp.t_moon2, 2),
-          "end", round(sp.t_end, 2), "touch_frac", round(TOUCH_FRAC, 3), "total", round(CH.total, 2))
+          "stop", round(sp.t_stop, 2), "touch_frac", round(TOUCH_FRAC, 3), "total", round(CH.total, 2))
     if args.at:
         (HERE / "out").mkdir(exist_ok=True)
         for t in args.at:
