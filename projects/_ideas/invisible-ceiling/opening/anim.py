@@ -5,13 +5,15 @@
       (ホストの規則: systemd-run で MemoryMax と CPUQuota を掛ける。1 カット 5～10 分)
 
 カット (時刻は out/voice/timing.json の語りに合わせる):
-  city   0 秒～: 百道から天神を南西の低い空から。「面」で赤い天井の面が現れ、「そろって」で頭が触れた建物が
-         手前から奥へ黄色に変わる。「調べました」の間に、街の西半分を見渡す高さへ上がる。空港は画面の外。
-  flat   「平らな面」: 博多駅の方位の扇形を、空港からの距離で並べ直した断面 (1.5～4.6 km)。平らな赤い線。
+  plate  0 秒～「坂」の前: 実寸の PLATEAU++ (空港の西から天神) を、博多の東の上空から西へ見る。空港はカメラの後ろ。
+         「見えない」で面の等高線 (赤) が現れ、「そろって」で頭が触れたビルの屋根が手前から黄色に変わる。
+         「平らな面」で地面に黒い板が現れ、「5125棟」の後の 4 秒の間に、板 (面を下にずらした形) が水のように上がり、面の 6 m 下に着くと坂の所も面の形に
+         沿って上がる。往復して「44 棟」の句で面の 1 m 上に止まる。札の数は語りと同じ集まり (out/plate/state.json)。
+         見せ方の約束は ../look.md。
   slope  「坂」: 西の扇形の断面 (1.5～11 km)。平らな所から左の坂へ流れ、百道のタワーで止まる。
   what   「正体は」: 百道の低い空から、タワーの上の赤い面を見上げる。
-色: 赤は見えない面、黄は面に頭が触れた建物 (thumbs.md と同じ)。高さの誇張: city と what は 3 倍、flat は 14 倍、
-slope は 16 倍。倍率は compose.py が画面の隅に出す。
+色: 赤は見えない面、黄は面に頭が触れた建物 (thumbs.md と同じ)、黒は面の高さまで上がる板。高さの誇張: plate は実寸、
+what は 3 倍、slope は 16 倍。倍率は compose.py が画面の隅に出す。
 """
 from __future__ import annotations
 import json
@@ -23,6 +25,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'packaging'))
+sys.path.insert(0, str(HERE))
 import scene  # noqa: E402
 from scene import RED, ceiling_xy, ground_image, load_buildings, ceiling_surface, xy  # noqa: E402
 
@@ -52,7 +55,7 @@ def timing():
 
 def cuts():
     tl, L, at = timing()
-    c = {'city': (0.0, at('flat') - 0.2), 'flat': (at('flat') - 0.2, at('slope') - 0.2),
+    c = {'plate': (0.0, at('slope') - 0.2),
          'slope': (at('slope') - 0.2, at('what') - 0.3), 'what': (at('what') - 0.3, tl['total'])}
     return {k: {'start': round(a, 3), 'end': round(b, 3)} for k, (a, b) in c.items()}
 
@@ -95,61 +98,133 @@ def frames_of(name, a, b):
     return d, n
 
 
-def city():
-    """百道から天神へ。面が現れ、頭が黄色に変わり、西半分を見渡す高さへ上がる。"""
+PP_BBOX = [130.385, 33.565, 130.452, 33.610]     # 空港の西から天神まで (PLATEAU++ v0.3.1)
+GROUND_TP = 2.0                                   # 地面の写真の高さ (博多と天神の建物の足もとの中央値、T.P.)
+NEAR, SWING = -6.0, [-6.0, 1.0, -6.0, 1.0]       # 板は面の 6 m 下まで上がり、1 m 上との間を往復して、1 m 上で止まる
+
+
+def disc_tops():
+    """語りの数と同じ集まり: 平らな面 (水平表面) の円の中、高さ 20 m 以上、地盤 20 m 未満。頂部 (T.P.) を返す。"""
+    import pyarrow.parquet as pq
+    t = pq.read_table(scene.CACHE / 'invisible-ceiling' / 'fukuoka_margin.parquet', columns=['surface', 'zmin', 'top'])
+    s = np.array(t.column('surface').to_pylist())
+    zmin, top = t.column('zmin').to_numpy(), t.column('top').to_numpy()
+    sel = (s == '水平表面') & (top - zmin >= 20) & (zmin < 20)
+    return top[sel]
+
+
+def plate():
+    """実寸の PLATEAU++ を博多の東の上空から西へ見る。面の等高線が現れ、頭が触れたビルの屋根が黄色に変わり、
+    「平らな面」で黒い板 (面を下にずらした形) が水のように地面から上がって、面の 1 m 上で止まる。"""
+    import pyvista as pv
+    import pp_load
     _, L, at = timing()
-    c = cuts()['city']
-    zs = 3.0
-    mx, my = xy(130.3600, 33.5890)
-    ap, bld = load_buildings('fukuoka', zs)
-    rgb0 = bld.cell_data['rgb'].copy()
-    touch = bld.cell_data['touch'].astype(bool)
-    white = (np.array(scene.BLDG)[None, :] * bld.cell_data['shade'][:, None] * 255).astype(np.uint8)
-    # 黄に変わる順: 建物の中心のカメラからの距離 (手前から奥へ)
-    cen = bld.cell_centers().points
-    cam0 = np.array((mx - 2200, my - 4200, 900))
-    dist = np.hypot(cen[:, 0] - cam0[0], cen[:, 1] - cam0[1])
+    c = cuts()['plate']
+    ap = scene.AIRPORTS['RJFF']
+    parts = pp_load.load(pp_load.find_box(PP_BBOX))
+    keys, top, bx, by = pp_load.building_tops(parts)
+    pmargin = top - ceiling_xy(ap, bx, by)
+    dtop = disc_tops()
+    flat_tp = float(np.nanmin(ceiling_xy(ap, np.array([-1000.0]), np.array([0.0]))))   # 平らな面の高さ 54.1 m
+    print('PLATEAU++ buildings', len(keys), 'disc tall', len(dtop), 'above flat+1', int((dtop > flat_tp + 1).sum()), file=sys.stderr)
     p = plotter()
-    add_ground(p, ap)
-    bld.cell_data['rgb'] = white.copy()
-    p.add_mesh(bld, scalars='rgb', rgb=True, lighting=True, ambient=0.35, diffuse=0.7, specular=0.05)
-    surf = ceiling_surface(ap, zs, 11500.0)
-    sa = p.add_mesh(surf, color=RED, opacity=0.0, lighting=False)
-    cont = surf.contour(isosurfaces=list(range(60, 300, 10)), scalars='c')
+    gx0, gy0, gx1, gy1 = -12000, -5000, 0, 7000
+    img = ground_image(ap, gx0, gy0, gx1, gy1, z=17).point(lambda v: int(v * 0.8))
+    g = pv.Plane(center=((gx0 + gx1) / 2, (gy0 + gy1) / 2, GROUND_TP), direction=(0, 0, 1), i_size=gx1 - gx0,
+                 j_size=gy1 - gy0, i_resolution=1, j_resolution=1)
+    g.active_texture_coordinates = np.c_[(g.points[:, 0] - gx0) / (gx1 - gx0), (g.points[:, 1] - gy0) / (gy1 - gy0)]
+    p.add_mesh(g, texture=pv.Texture(np.asarray(img).copy()), lighting=False)
+    # PLATEAU++ の外 (大濠、百道など) は分析と同じ LOD1 を実寸で、写真の無い灰色で
+    ex0, ey0 = xy(PP_BBOX[0], PP_BBOX[1]); ex1, ey1 = xy(PP_BBOX[2], PP_BBOX[3])
+    out = lambda cc: (((cc[:, 0] < ex0) | (cc[:, 0] > ex1) | (cc[:, 1] < ey0) | (cc[:, 1] > ey1))
+                      & (cc[:, 0] > gx0) & (cc[:, 0] < gx1) & (cc[:, 1] > gy0) & (cc[:, 1] < gy1))
+    _, far = load_buildings('fukuoka', 1.0, out, touch_m=-1)
+    far.cell_data['rgb'] = (np.array([0.62, 0.6, 0.58])[None, :] * far.cell_data['shade'][:, None] * 255).astype(np.uint8)
+    p.add_mesh(far, scalars='rgb', rgb=True, ambient=0.45, diffuse=0.6)
+    for poly, im, _, _ in parts:
+        kw = dict(scalars='rgb', rgb=True) if 'rgb' in poly.point_data else dict(color='white')
+        if im is not None:
+            kw['texture'] = pv.Texture(im)
+        p.add_mesh(poly, ambient=0.45, diffuse=0.65, **kw)
+    # 頭が面に触れた建物 (差 2.5 m の内、30 m 超) の屋根
+    index = {k: i for i, k in enumerate(keys)}
+    touch = (np.abs(pmargin) <= scene.TOUCH_M) & (top > 30)
+    rp = []
+    for pi, (poly, _, _, ids) in enumerate(parts):
+        tri = poly.faces.reshape(-1, 4)[:, 1:]; v = poly.points[tri]
+        bi = np.array([index[ids[u] if u < len(ids) else (pi, int(u))] for u in poly.point_data['bid'][tri[:, 0]]])
+        nrm = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); nz = nrm[:, 2] / (np.linalg.norm(nrm, axis=1) + 1e-9)
+        sel = touch[bi] & (nz > 0.7) & (v[:, :, 2].min(1) > top[bi] - 3.0)
+        if sel.any():
+            r = pv.PolyData(v[sel].reshape(-1, 3) + (0, 0, 0.4), np.c_[np.full(sel.sum(), 3), np.arange(sel.sum() * 3).reshape(-1, 3)].ravel())
+            r.cell_data['m'] = pmargin[bi[sel]]
+            rp.append(r)
+    roofs = pv.merge(rp)
+    print('touching', int(touch.sum()), 'roof triangles', roofs.n_cells, file=sys.stderr)
+    # 見えない面: 平らな面の縁 (円) と坂の 10 m ごとの等高線
+    surf = ceiling_surface(ap, 1.0, extent=(gx0, gy0, gx1, gy1), step=40.0)
+    cont = surf.contour(isosurfaces=[flat_tp + 0.3] + list(range(60, 130, 10)), scalars='c')
+    cont.points[:, 2] += 0.5
     ca = p.add_mesh(cont, color=RED, line_width=3, opacity=0.0, lighting=False)
-    p.enable_depth_peeling(12)
+    plate_m = surf.copy()
+    z_true = plate_m.points[:, 2].copy()
+    pa = p.add_mesh(plate_m, color=(0.03, 0.03, 0.04), ambient=0.3, diffuse=0.4, specular=0.15)
     p.enable_anti_aliasing('ssaa')
-    t_face, t_soro, t_meas = at('face', 'ミエ'), at('face', 'ソロ'), at('measure')
-    d, n = frames_of('city', *c.values())
-    # カメラ: 0 秒から「調べました」の前までゆっくり右へ流れ、そこから西半分を見渡す高さへ上がる
-    p0, f0 = (mx - 2200, my - 4200, 900), (mx + 1500, my + 2500, 150)
-    p1, f1 = (mx - 1500, my - 4400, 820), (mx + 2100, my + 2400, 160)
-    p2, f2 = (-12500, -9500, 3500), (-8000, 3000, 300)
+    hak = xy(130.4206, 33.5897)
+    cam0 = np.array((-800.0, -1600.0, 700.0))
+    rc = roofs.cell_centers().points
+    rdist = np.hypot(rc[:, 0] - cam0[0], rc[:, 1] - cam0[1])
+    t_face, t_soro, t_meas, t_flat = at('face', 'ミエ'), at('face', 'ソロ'), at('measure'), at('flat')
+    t_gose = at('flat', 'ゴセ')
+    t44 = at('over', 'ヨンジュウ')
+    t_r = L['flat']['start'] + L['flat']['dur']   # 「5125棟」を言い終えてから上がる
+    t_l1 = t_r + 1.5                         # 水位が平らな面の 6 m 下に着く
+    t_l2 = t_l1 + 0.8                        # 坂の所も面の 6 m 下の形に着く
+    zmax = float(z_true.max())
+    d, n = frames_of('plate', *c.values())
+    keys_cam = [(0.0, cam0, (-3800, 450, 40), 40), (t_meas, (-900, -1500, 680), (-3900, 500, 40), 40),
+                (t_flat, (-700, -1900, 820), (-4000, 500, 30), 40), (t_r, (-800, -1800, 780), (-4000, 500, 30), 40),
+                (c['end'], (-2000, -700, 430), (hak[0] - 500, hak[1] + 300, 50), 40)]
+    state = []
     for i in range(n):
         t = c['start'] + i / FPS
-        if t < t_meas:
-            u = ease(t / t_meas)
-            pos, foc, fov = lerp(p0, p1, u), lerp(f0, f1, u), 42
+        j = max(k for k in range(len(keys_cam) - 1) if keys_cam[k][0] <= t) if t >= keys_cam[0][0] else 0
+        u = ease((t - keys_cam[j][0]) / (keys_cam[j + 1][0] - keys_cam[j][0]))
+        set_cam(p, lerp(keys_cam[j][1], keys_cam[j + 1][1], u), lerp(keys_cam[j][2], keys_cam[j + 1][2], u),
+                keys_cam[j][3] + (keys_cam[j + 1][3] - keys_cam[j][3]) * u)
+        ca.GetProperty().SetOpacity(0.9 * ease((t - (t_face - 0.2)) / 0.8))
+        # 板: 高さ = min(面 + e, 水位)
+        if t < t_flat:
+            lvl, e = GROUND_TP - 5.0, NEAR
+        elif t < t_r:
+            lvl, e = GROUND_TP - 1.0, NEAR            # 板は地面の下で待つ (地面の写真とちらつかないよう)
+        elif t < t_l1:
+            lvl, e = GROUND_TP + (flat_tp + NEAR - GROUND_TP) * ease((t - t_r) / (t_l1 - t_r)), NEAR
+        elif t < t_l2:
+            lvl, e = flat_tp + NEAR + (zmax - flat_tp - NEAR) * ease((t - t_l1) / (t_l2 - t_l1)), NEAR
+        elif t < t44:
+            w = (t - t_l2) / (t44 - t_l2) * (len(SWING) - 1)
+            k = min(int(w), len(SWING) - 2)
+            lvl, e = 1e9, SWING[k] + (SWING[k + 1] - SWING[k]) * (1 - math.cos(math.pi * (w - k))) / 2
         else:
-            u = ease((t - t_meas) / (c['end'] - t_meas))
-            pos, foc, fov = lerp(p1, p2, u), lerp(f1, f2, u), 42 - 8 * u
-        set_cam(p, pos, foc, fov)
-        a = ease((t - (t_face - 0.2)) / 0.8)
-        sa.GetProperty().SetOpacity(0.06 * a)
-        ca.GetProperty().SetOpacity(0.9 * a)
-        # 頭の黄: 「そろって」から 1.6 秒で手前から奥へ
+            lvl, e = 1e9, SWING[-1]
+        plate_m.points[:, 2] = np.minimum(z_true + e, lvl)
+        pa.SetVisibility(t >= t_flat)
+        h = min(flat_tp + e, lvl)
+        # 黄: 「そろって」から 1.6 秒で手前から奥へ。板より上にあるものだけ見える (板の下は隠れる)
         w = (t - t_soro) / 1.6
         if w > 0:
-            lim = np.percentile(dist[touch], min(100, w * 100)) if w < 1 else np.inf
-            on = touch & (dist <= lim)
-            rgb = white.copy()
-            rgb[on] = rgb0[on]
-            bld.cell_data['rgb'] = rgb
+            lim = np.percentile(rdist, min(100, w * 100)) if w < 1 else np.inf
+            lit = roofs.extract_cells(np.flatnonzero(rdist <= lim))
+            p.add_mesh(lit, color=scene.YELLOW, ambient=0.7, diffuse=0.4, name='lit')
+        state.append({'t': round(t, 3), 'plate': bool(t >= t_flat), 'h': round(h, 2),
+                      'n': int((dtop > h).sum()), 'total': int(len(dtop))})
         if i % STEP == 0:
             p.render()   # screenshot だけでは描き直さず、前のフレームを返す
             p.screenshot(str(d / f'{i:05d}.png'))
         if i % 60 == 0:
-            print('city', i, n, file=sys.stderr)
+            print('plate', i, n, round(h, 1), state[-1]['n'], file=sys.stderr)
+    (OUT / 'plate' / 'state.json').write_text(json.dumps(state))
     p.close()
 
 
@@ -190,13 +265,6 @@ def profile(name, warp, r_min, r_max, zs, cam_keys, keep_r=None, flash=None):
     _ = line, flash
 
 
-def flat():
-    c = cuts()['flat']
-    dur = c['end'] - c['start']
-    profile('flat', (278.0, 40.0), 1500.0, 4600.0, 14.0,
-            [(0.0, -3300, 640, 820), (dur, -2900, 640, 880)], keep_r=(1500, 4600))
-
-
 def slope():
     c = cuts()['slope']
     _, L, at = timing()
@@ -234,7 +302,7 @@ def what():
     p.close()
 
 
-ALL = dict(city=city, flat=flat, slope=slope, what=what)
+ALL = dict(plate=plate, slope=slope, what=what)
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)

@@ -132,3 +132,12 @@ def building_tops(parts):
     keys = list(top)
     return (keys, np.array([top[k] for k in keys]), np.array([sx[k] / sn[k] for k in keys]),
             np.array([sy[k] / sn[k] for k in keys]))
+
+
+def find_box(bbox, version='0.3.1'):
+    """PLATEAU++ の範囲を bbox_degrees で探す (作った範囲の鍵はハッシュなので)。"""
+    root = HERE.parents[3] / 'tmp' / '.cache' / 'plateau-pp' / f'v{version}' / 'boxes'
+    for m in sorted(root.glob('*/manifest.json')):
+        if [round(v, 6) for v in json.loads(m.read_text())['bbox_degrees']] == [round(v, 6) for v in bbox]:
+            return m.parent
+    raise FileNotFoundError(f'PLATEAU++ v{version} {bbox} がまだ無い')

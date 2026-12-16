@@ -3,7 +3,7 @@
     python3 narration.py && ./render_all.sh   # 語りとフレーム
     python compose.py [--stills 2]            # --stills: N 秒ごとの一覧画像 (動画の代わり)
 
-カット: city (異変、面、黄の頭、26 万棟を数える) → flat (平らな面、5,044 棟のうち 44 棟) → slope (坂、タワーたち)
+カット: plate (異変、面、黄の頭、26 万棟を数える、黒い板が上がり 5,125 棟のうち 44 棟が残る、実寸) → slope (坂、タワーたち)
        → what (面の正体は？)。答えの空港と航空法は出さない。
 色: 赤は見えない面、黄は面に頭が触れたビル (凡例は右上の同じ場所)。
 書き出し: candidates/opening.mp4 (1920x1080、30 fps、H.264 と MP3。VS Code で再生できる形)。
@@ -27,9 +27,9 @@ FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 WHITE, YELLOW, PALE = (255, 255, 255), (255, 214, 30), (205, 214, 232)
 RED = (230, 36, 36)
-CREDIT = "建物: 国土交通省 PLATEAU (福岡市 2024 年度、LOD1)、空中写真: 国土地理院"
-SPLIT = {"flat": "メンカラ", "slope": "フクオカデ"}   # 字幕を分ける文と、後半が始まる句
-ZS = {"city": 3, "flat": 14, "slope": 16, "what": 3}
+CREDIT = "建物: 国土交通省 PLATEAU 建築物モデル (福岡市 2024 年度、LOD1・LOD2) を PLATEAU++ で表示、空中写真: 国土地理院 (地理院タイル)"
+SPLIT = {"slope": "フクオカデ"}   # 字幕を分ける文と、後半が始まる句
+ZS = {"plate": 1, "slope": 16, "what": 3}
 
 _fonts: dict = {}
 
@@ -92,6 +92,7 @@ class Opening:
         self.tl, self.cuts = tl, cuts
         self.L = {l["key"]: l for l in tl["lines"]}
         self.frames = {n: sorted((HERE / "out" / n / "frames").glob("*.png")) for n in cuts}
+        self.state = json.loads((HERE / "out" / "plate" / "state.json").read_text())
 
     def at(self, key, kana=None):
         l = self.L[key]
@@ -140,7 +141,8 @@ class Opening:
             d.rectangle((x + 46, y + 80, x + 82, y + 116), fill=YELLOW + (int(255 * la),))
             text(d, (x + 124, y + 98), "面に頭が触れたビル", 36, anchor="lm", alpha=la, stroke=4)
         # 高さの誇張: 凡例の下、凡例と一緒に出す
-        text(d, (W - 44, 214), f"高さは {ZS[n]} 倍に強調", 30, fill=PALE, anchor="ra", bold=True, stroke=4, alpha=la)
+        text(d, (W - 44, 262), "高さは実寸" if ZS[n] == 1 else f"高さは {ZS[n]} 倍に強調", 30, fill=PALE, anchor="ra", bold=True,
+             stroke=4, alpha=la)
         # measure: 26 万棟を数える
         t_m = self.at("measure")
         ma = ramp(t, t_m + 0.1, 0.3) * (1 - ramp(t, self.at("flat") - 0.4, 0.3))
@@ -149,19 +151,26 @@ class Opening:
             text(d, (72, 70), "調べた建物", 52, fill=PALE, alpha=ma, stroke=6)
             text(d, (72, 140), f"{int(262357 * u):,} 棟", 120, fill=WHITE, alpha=ma, stroke=9)
             text(d, (76, 300), "福岡市の 6 区、1 棟ずつの高さ", 40, fill=PALE, alpha=ma, bold=True, stroke=5)
-        # flat: 平らな面の下の 5,044 棟と 44 棟
-        if n == "flat" or self.cut_of(t + 0.4) == "flat":
-            fl = ramp(t, self.at("flat") - 0.1, 0.35) * (1 - ramp(t, self.at("slope") - 0.4, 0.3))
-            card(im, 72, 300, "建物を、ある 1 点からの距離で並べ直し、横から見た", None, fl, size=40)
-            c1 = ramp(t, self.at("flat", "ゴセ") - 0.1, 0.3) * (1 - ramp(t, self.at("slope") - 0.4, 0.3))
-            text(d, (72, 60), "平らな面の下の 20 m 以上のビル", 48, fill=PALE, alpha=c1, stroke=6)
-            text(d, (72, 120), "5,044 棟", 112, alpha=c1, stroke=9)
-            # 「44 棟だけ」: 2 つ目の「ヨンジュウ」の句 (5044 の中にも 1 つある)
-            ph = [tt for k, tt in self.L["flat"]["phrases"] if k.startswith("ヨンジュウ")]
-            t44 = self.L["flat"]["start"] + (ph[-1] if ph else 6.0)
+        # plate: 黒い板より上に出ているビルの数、割合、板の高さ (anim.py の plate が out/plate/state.json に書く)
+        st = self.state[min(len(self.state) - 1, int(round(t * FPS)))] if n == "plate" else None
+        if st and st["plate"]:
+            pa = ramp(t, self.at("flat") - 0.1, 0.35) * (1 - ramp(t, self.at("slope") - 0.4, 0.3))
+            # 凡例に黒い板を足す (上の 2 行は動かさない)
+            x, y = W - 560, 44
+            d.rounded_rectangle((x, y + 140, W - 44, y + 200), 14, fill=(8, 14, 28, int(200 * pa)))
+            d.rectangle((x + 40, y + 154, x + 88, y + 186), fill=(8, 8, 10, int(255 * pa)), outline=RED + (int(255 * pa),), width=3)
+            text(d, (x + 124, y + 170), "面の形の板", 36, anchor="lm", alpha=pa, stroke=4)
+            pct = 100 * st["n"] / st["total"]
+            text(d, (72, 60), "黒い板より上に出ている 20 m 以上のビル", 44, fill=PALE, alpha=pa, stroke=6)
+            s1 = f"{st['n']:,} 棟"
+            text(d, (72, 116), s1, 112, alpha=pa, stroke=9)
+            text(d, (72 + font(112).getlength(s1) + 28, 170), f"({pct:.2f}%)" if pct < 1 else f"({pct:.1f}%)", 60, alpha=pa, stroke=6)
+            if st["h"] > 2.5:
+                text(d, (72, 262), "板の高さ (平らな所)", 40, fill=PALE, alpha=pa, stroke=5)
+                text(d, (72, 310), f"海抜 {st['h']:.1f} m", 96, alpha=pa, stroke=8)
+            t44 = self.at("over", "ヨンジュウ")
             c2 = ramp(t, t44 - 0.1, 0.25) * (1 - ramp(t, self.at("slope") - 0.4, 0.3))
-            text(d, (640, 120), "→", 112, fill=PALE, alpha=c2, stroke=9)
-            badge(im, "はみ出すのは 44 棟", 1130, 182, c2, size=76, scale=pop(t, t44))
+            badge(im, "はみ出すのは 44 棟", 470, 540, c2, size=76, scale=pop(t, t44))
         # slope: 坂と、いちばん高いタワーたち
         if n == "slope":
             sl = ramp(t, self.at("slope", "サカ") - 0.1, 0.35) * (1 - ramp(t, self.at("what") - 0.4, 0.3))
