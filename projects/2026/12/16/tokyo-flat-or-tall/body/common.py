@@ -155,14 +155,15 @@ def layout_tag(d, n, alpha=1.0):
         return
     name, cov, _, _ = LAYOUTS[n - 1]
     x1, y0 = W - 48, 40
-    card(d, (x1 - 420, y0, x1, y0 + 118), alpha)
-    text(d, (x1 - 396, y0 + 50), f"並べ方 {n}/4", 40, fill=AMBER, alpha=alpha)
-    pips = x1 - 140
+    x0 = x1 - 660
+    card(d, (x0, y0, x1, y0 + 124), alpha)
+    text(d, (x0 + 26, y0 + 58), f"並べ方 {n}/4", 42, fill=AMBER, alpha=alpha, anchor="ls")
+    pips = x1 - 150
     for k in range(4):
         c = AMBER if k < n else (70, 80, 100)
-        d.ellipse((pips + k * 30, y0 + 26, pips + k * 30 + 18, y0 + 44), fill=c + (int(255 * alpha),))
+        d.ellipse((pips + k * 30, y0 + 28, pips + k * 30 + 18, y0 + 46), fill=c + (int(255 * alpha),))
     cov_s = "100 %" if cov == 100 else f"{cov} %"
-    text(d, (x1 - 396, y0 + 100), f"{name}  建物が覆う地面 {cov_s}", 28, fill=PALE, alpha=alpha, bold=True)
+    text(d, (x0 + 26, y0 + 104), f"{name}  建物が覆う地面 {cov_s}", 30, fill=PALE, alpha=alpha, bold=True, anchor="ls")
 
 
 def hbars(d, x, y, w, rows, vmax, *, row_h=78, size=34, fmt="{:.1f} %", alpha=1.0, grow=1.0, label_w=330):
