@@ -5,9 +5,9 @@
 
 Scenes (each starts on its line of the narration):
   map      Japan's roads (the opening's map, flat), the total; then the bar of the three kinds of surface appears
-  firm     photo: an asphalt road, card 355,594 km; the bar's first part is yellow
-  thin     photo: a narrow thinly paved road, card 668,054 km; the bar's second part is yellow
-  unpaved  photo: a gravel road, card 207,684 km; the bar's third part is yellow
+  firm     photo: a two-lane paved town street with a centre line, card 355,594 km; the bar's first part is yellow
+  thin     photo: a narrow paved lane in a village (Sado), card 668,054 km; the bar's second part is yellow
+  unpaved  photo: a gravel forest road (Kami, Hyogo), card 207,684 km; the bar's third part is yellow
   earth    the Earth large, five rings round it (the unpaved roads' length, 5.18 laps)
   space    the Earth and the Moon to one scale; a thin yellow line (the legend first: "しっかり舗装された道") grows
            and stops just short of the Moon: "あと少し" (no distance is written)
@@ -44,10 +44,10 @@ PCT = [round(100 * k / sum(PARTS)) for k in PARTS]          # 29, 54, 17
 assert sum(PCT) == 100
 
 PHOTOS = {
-    "firm": ("commons:MyougiArafune001.jpg", (0.5, 0.9), "写真: D700master / Wikimedia Commons (CC BY 3.0)"),
-    "thin": ("commons:Asacho_Oaza_Kuchi,_Asakita_Ward,_Hiroshima,_Hiroshima_Prefecture_731-3362,_Japan_-_panoramio_(6).jpg",
-             (0.5, 1.0), "写真: warabi hatogaya / Wikimedia Commons (CC BY 3.0)"),
-    "unpaved": ("commons:Futakuchi_28042007.JPG", (0.5, 0.7), "写真: Kumamushi / Wikimedia Commons (CC BY 3.0)"),
+    "firm": ("commons:Ibaraki_Prefectural_Road_and_Chiba_Prefectural_Road_Route_2.jpg", (0.5, 0.75),
+             "写真: Syced / Wikimedia Commons (CC0)"),
+    "thin": ("commons:北戎集落_01.jpg", (0.5, 1.0), "写真: Indiana jo / Wikimedia Commons (CC0)"),
+    "unpaved": ("commons:Shizukawa_hinoyama_rindou.jpg", (0.5, 0.8), "写真: Navian / Wikimedia Commons (パブリックドメイン)"),
 }
 
 

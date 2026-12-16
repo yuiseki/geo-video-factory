@@ -8,7 +8,7 @@ Scenes (each starts on its line of the narration, found by its words):
   card     a number card: "約 69 万か所" on the number, then 13,862 km counting up
   chart    two bars from 0: the bridges joined (yellow, the one talked about) and the expressways (orange),
            both named left of the bars; on "長くなります" the difference
-  photo2   a road tunnel's mouth (Wakato Tunnel), a card over it: about 11,000 places, 5,025 km
+  photo2   a mountain road tunnel's mouth (Kinpachi Tunnel, Hokkaido), a card over it: about 11,000 places, 5,025 km
   earth    the Earth large: the joined tunnels laid along a parallel, one eighth of a lap (ticks every eighth)
   photo3   the Aqua-Line (a bridge and a tunnel) to close
 """
@@ -28,12 +28,12 @@ from common import GREY, H, KM, LAP_KM, PALE, ROAD, W, WHITE, YELLOW, ease, ramp
 
 CH = C.Chapter(7)
 BRIDGE_KM, TUNNEL_KM = 13_862, 5_025                      # 道路統計年報 2025 表3
-TUNNEL = (190, 150, 255)                                  # the joined tunnels, named beside the line when shown
+TUNNEL = YELLOW                                           # the joined tunnels: the thing talked about (purple is chapter 9's OSM only)
 PH_BRIDGE = "commons:Kurushima-Kaikyo_Bridge_02.jpg"
-PH_TUNNEL = "commons:Wakato_Tunnel_Portal_Tobata.jpg"
+PH_TUNNEL = "commons:Kinpachi_tunnel02.JPG"
 PH_END = "commons:Ukishima_interchange,_Aqualine_entrance_3.jpg"
 CR_BRIDGE = "写真: ノボホショコロトソ / Wikimedia Commons (CC BY 4.0)"
-CR_TUNNEL = "写真: Wiki591801 / Wikimedia Commons (CC BY 3.0)"
+CR_TUNNEL = "写真: 221.20 / Wikimedia Commons (パブリックドメイン)"
 CR_END = "写真: Syced / Wikimedia Commons (CC0)"
 
 
@@ -218,7 +218,7 @@ class Chapter7:
             Photo(PH_BRIDGE, 0, self.starts[1] + 1.0, CR_BRIDGE, focus=(0.5, 0.75), zoom=(1.0, 1.14)),
             NumberCard(),
             BarChart(),
-            TunnelPhoto(PH_TUNNEL, self.starts[3], self.starts[4], CR_TUNNEL, focus=(0.5, 0.55), zoom=(1.0, 1.12)),
+            TunnelPhoto(PH_TUNNEL, self.starts[3], self.starts[4], CR_TUNNEL, focus=(0.5, 0.6), zoom=(1.0, 1.12)),
             EarthEighth(),
             Photo(PH_END, self.starts[5], CH.total, CR_END, focus=(0.5, 0.5), zoom=(1.0, 1.1)),
         ]

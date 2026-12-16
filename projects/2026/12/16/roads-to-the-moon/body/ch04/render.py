@@ -8,8 +8,8 @@ Scenes (each starts on its line of the narration; the chapter does not open on t
   chart    horizontal bars of the road's length by width (axis from 0); the bar talked about is yellow,
            the others grey; "0.3 %" and "7 割超" cards                                             (lines 1-3)
   pass     the top view of two cars passing on a road 5.5 m wide (the irasutoya car, to scale)     (line 4)
-  alley    photo: a narrow alley (Yakitori alley, Shinjuku), pushing in                             (line 5)
-  mountain photo: a narrow road between old houses in the mountains (Magome-juku), pushing in      (line 6, to the number)
+  alley    photo: a narrow residential street, about one car wide (Haneda 3-chome, Ota), pushing in (line 5)
+  mountain photo: a one-lane paved road winding through the mountains (Asakita, Hiroshima)        (line 6, to the number)
   trucks   the number card 137,310 km; then the Earth large with the line wound 3.4 times round it  (lines 6-7)
   house    the irasutoya house with the narrow road in front of it                                  (line 8)
 The class boundaries (19.5 m, 13 m, 5.5 m) and the lengths are read from trial/road_breakdown_mlit2025.json.
@@ -33,10 +33,10 @@ from common import GREY, H, PALE, ROAD, SPACE, W, WHITE, YELLOW, ease, font, ram
 CH = C.Chapter(4)
 BK = json.loads((C.PROJ / "trial" / "road_breakdown_mlit2025.json").read_text())["breakdown_km"]
 ILLUST = "イラスト: いらすとや"
-PH_ALLEY = "commons:Yakitori_alley,_Shinjuku-ku,_Japan_(Unsplash).jpg"
-PH_MOUNTAIN = "commons:Looking_down_the_Nakasendō_in_the_northern_part_of_the_village,_Magome-juku,_Nakatsugawa,_2016.jpg"
-CREDIT_ALLEY = "写真: Alexandre Chambon / Wikimedia Commons (CC0)"
-CREDIT_MOUNTAIN = "写真: DimiTalen / Wikimedia Commons (CC0)"
+PH_ALLEY = "commons:羽田３丁目_-_panoramio.jpg"
+PH_MOUNTAIN = "commons:Asacho_Oaza_Kuchi,_Asakita_Ward,_Hiroshima,_Hiroshima_Prefecture_731-3362,_Japan_-_panoramio_(6).jpg"
+CREDIT_ALLEY = "写真: alonfloc / Wikimedia Commons (CC BY 3.0)"
+CREDIT_MOUNTAIN = "写真: warabi hatogaya / Wikimedia Commons (CC BY 3.0)"
 
 
 # ---------------------------------------------------------------- the numbers, from the json
@@ -264,7 +264,12 @@ class PassScene:
 # ---------------------------------------------------------------- scenes: the photos
 class PhotoScene:
     def __init__(self, ref, t0, t1, credit, focus=(0.5, 0.5)):
-        self.img, self.t0, self.t1, self.focus = C.photo(ref), t0, t1, focus
+        img = C.photo(ref)
+        h = int(img.width * 9 / 16)                    # a 16:9 piece of the photo (at focus), so it fills the frame
+        if h < img.height:
+            y = int((img.height - h) * focus[1])
+            img, focus = img.crop((0, y, img.width, y + h)), (focus[0], 0.5)
+        self.img, self.t0, self.t1, self.focus = img, t0, t1, focus
         self.credit = C.credits(credit)
 
     def __call__(self, t):
@@ -349,8 +354,8 @@ def build():
     sc = [(0.0, T_SPLIT, MapScene()),
           (T_SPLIT, T_PASS, ChartScene()),
           (T_PASS, T_ALLEY, PassScene()),
-          (T_ALLEY, T_MOUNTAIN, PhotoScene(PH_ALLEY, T_ALLEY, T_MOUNTAIN, CREDIT_ALLEY, focus=(0.5, 0.45))),
-          (T_MOUNTAIN, T_CARD, PhotoScene(PH_MOUNTAIN, T_MOUNTAIN, T_CARD, CREDIT_MOUNTAIN, focus=(0.5, 0.6))),
+          (T_ALLEY, T_MOUNTAIN, PhotoScene(PH_ALLEY, T_ALLEY, T_MOUNTAIN, CREDIT_ALLEY, focus=(0.5, 0.6))),
+          (T_MOUNTAIN, T_CARD, PhotoScene(PH_MOUNTAIN, T_MOUNTAIN, T_CARD, CREDIT_MOUNTAIN, focus=(0.5, 0.75))),
           (T_CARD, T_END, TruckScene()),
           (T_END, end + 1, HouseScene())]
     # the photo of the mountain road lingers a little under the number card's first second, then the card takes over

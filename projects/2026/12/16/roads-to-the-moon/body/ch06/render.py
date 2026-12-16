@@ -6,7 +6,7 @@
 Scenes (each cut found by the narration's own words):
   chart   a line chart by year from 0: all roads (white), paved roads incl. light paving (yellow), the way to the
           Moon as a dotted line labelled only "月" (no number on the axis, none on a label)
-  gravel  いらすとや: a gravel road, full screen (no public-domain photo of an unpaved road of the 1950s was found)
+  gravel  photo: a muddy gravel prefectural road in Hyogo, 1951 (Ministry of Construction, public domain), full screen
   apollo  NASA's photo of Aldrin on the Moon, full screen
 Chart events: white 1953 -> 2023 on "92万"; yellow dot at 1953 on "舗装された道は"; the 1969 mark and the yellow line
 to 1969 after the Apollo photo; the yellow line crossing the dotted line and the card "1976 年度" (bounces on its
@@ -31,7 +31,8 @@ from common import GREY, H, PALE, SPACE, W, WHITE, YELLOW, ease, font, ramp, tex
 CH = C.Chapter(6)
 CSV = C.PROJ / "trial" / "paved_by_year_mlit2025.csv"
 APOLLO_REF = "commons:Aldrin_Apollo_11_original.jpg"
-CREDIT_GRAVEL = "イラスト: いらすとや"
+GRAVEL_REF = "commons:Dorotoha_nabakari_dorotanoyouna_jyarimichi.png"
+CREDIT_GRAVEL = "写真: 建設省 (1951 年) / Wikimedia Commons (パブリックドメイン)"
 CREDIT_APOLLO = "写真: NASA (Neil A. Armstrong) / Wikimedia Commons (パブリックドメイン)"
 MOON = C.MOON_KM                         # for the scale only; never written
 
@@ -298,8 +299,12 @@ def fade_over(under, over, a):
 def gravel(t):
     global _gravel
     if _gravel is None:
-        _gravel = C.irasutoya("bg_yamamichi.jpg", 1000).convert("RGB")
-    return C.photo_frame(_gravel, t, T_GRAVEL0, T_GRAVEL1, zoom=(1.0, 1.12), focus=(0.55, 0.6))
+        g = C.photo(GRAVEL_REF)
+        g = g.crop((int(g.width * 0.02), int(g.height * 0.02), int(g.width * 0.98), int(g.height * 0.98)))   # the scan's edges
+        h = int(g.width * 9 / 16)                      # a 16:9 piece (the vehicles and the road), so it fills the frame
+        y = int((g.height - h) * 0.2)
+        _gravel = g.crop((0, y, g.width, y + h))
+    return C.photo_frame(_gravel, t, T_GRAVEL0, T_GRAVEL1, zoom=(1.0, 1.1), focus=(0.5, 0.3))
 
 
 def apollo(t):
