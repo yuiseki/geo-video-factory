@@ -8,8 +8,8 @@
  "subtitles": false,
  "voices": {
   "n": {
-   "speaker": 52,
-   "name": "雀松朱司",
+   "speaker": 2,
+   "name": "四国めたん",
    "speed": 0.95,
    "color": "#ffffff"
   }
@@ -23,7 +23,7 @@
  },
  "shots": [
   {
-   "duration": 7.29,
+   "duration": 7.18,
    "keys": [
     {
      "t": 0,
@@ -52,7 +52,7 @@
      "text": "渋谷駅に、異変があります。"
     },
     {
-     "at": 3.2,
+     "at": 3.15,
      "text": "地下鉄が、地上3階を走っています。",
      "speech": "地下鉄が、地上三階を走っています。"
     }

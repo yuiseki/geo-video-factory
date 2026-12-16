@@ -9,6 +9,8 @@ appears; 16-23 buildings grow back from the valley floor up; 23-30 the railways 
 import json
 from pathlib import Path
 
+import voice_times
+
 here = Path(__file__).parent
 DURATION = 41.5  # 30 s of motion, then the camera closes in on the station for the question and the count of reasons
 REASON_TOTAL = 7  # the body's reasons (body.md); said here and kept in the corner through the body
@@ -125,8 +127,8 @@ shot = {
     'credits': ['建物：国土交通省 PLATEAU (3D都市モデル) を加工'],
     # no subtitle band: it hid the bottom of the picture (owner, 2026-12-13); the voice carries the words
     'subtitles': False,
-    # the narrator the owner chose for the Hakone video (2026-11)
-    'voices': {'n': {'speaker': 52, 'name': '雀松朱司', 'speed': 0.95, 'color': '#ffffff'}},
+    # the channel's narrator (voice_times.py)
+    'voices': {'n': {'speaker': voice_times.SPEAKER, 'name': voice_times.NAME, 'speed': voice_times.SPEED, 'color': '#ffffff'}},
     'tts': {'url': 'http://127.0.0.1:50021', 'padStart': 0.3, 'pause': 0.25, 'padEnd': 0.4, 'wrap': 24},
     'shots': [{
         'duration': DURATION,

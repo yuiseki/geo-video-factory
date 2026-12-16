@@ -29,7 +29,7 @@ shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False,
     'creditBar': True, 'subtitles': False,
-    'voices': {'n': {'speaker': voice_times.SPEAKER, 'name': '雀松朱司', 'speed': voice_times.SPEED, 'color': '#ffffff'}},
+    'voices': {'n': {'speaker': voice_times.SPEAKER, 'name': voice_times.NAME, 'speed': voice_times.SPEED, 'color': '#ffffff'}},
     'tts': {'url': voice_times.URL, 'padStart': 0.3, 'pause': 0.25, 'padEnd': 0.4, 'wrap': 24},
     'shots': [{
         'duration': DURATION,

@@ -1,6 +1,6 @@
-"""Seconds each narration line takes in VOICEVOX, with the opening's narrator (speaker 52, speed 0.95), so a shot's
+"""Seconds each narration line takes in VOICEVOX, with the channel's narrator (四国めたん ノーマル, speaker 2, speed 0.95; owner, 2026-12-16), so a shot's
 motion can be timed to its lines before the render: voice_times.seconds(["1つ目の理由は、銀座線です。", ...]).
-Cached by text in out/voice-times.json."""
+Cached by text in out/voice-times-<speaker>.json."""
 import io
 import json
 import urllib.parse
@@ -8,8 +8,8 @@ import urllib.request
 import wave
 from pathlib import Path
 
-URL, SPEAKER, SPEED = "http://127.0.0.1:50021", 52, 0.95
-CACHE = Path(__file__).parent / "out" / "voice-times.json"
+URL, SPEAKER, SPEED, NAME = "http://127.0.0.1:50021", 2, 0.95, "四国めたん"
+CACHE = Path(__file__).parent / "out" / f"voice-times-{SPEAKER}.json"  # per speaker: the voices take different times
 
 
 def _one(text):

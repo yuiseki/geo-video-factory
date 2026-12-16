@@ -136,7 +136,7 @@ shot = {
     ],
     'creditBar': True, 'subtitles': False,
     'credits': ['建物：国土交通省 PLATEAU (3D都市モデル) を加工', '3層の形と標高は3D点群(東京都デジタルツイン実現プロジェクト)とOpenStreetMapから作成した模式図'],
-    'voices': {'n': {'speaker': voice_times.SPEAKER, 'name': '雀松朱司', 'speed': voice_times.SPEED, 'color': '#ffffff'}},
+    'voices': {'n': {'speaker': voice_times.SPEAKER, 'name': voice_times.NAME, 'speed': voice_times.SPEED, 'color': '#ffffff'}},
     'tts': {'url': voice_times.URL, 'padStart': 0.3, 'pause': 0.25, 'padEnd': 0.4, 'wrap': 24},
     'shots': [{'duration': DURATION, 'keys': keys, 'lines': lines, 'overlays': overlays}],
 }
