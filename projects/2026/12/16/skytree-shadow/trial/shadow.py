@@ -11,7 +11,7 @@
     地面の標高 (dem_png z12) 以下になった最初の d を影の先とする。150 km まで当たらなければ空へ抜ける。
   - 本影と半影: 太陽の視直径 0.533 度。幅 w の帯が太陽の円盤を隠す割合は、x = (w/2) / (s * tan(0.2665 度)) として
     (2/π)(asin x + x sqrt(1 - x^2)) (s は塔から地面までの光線の長さ)。隠す割合 100% が本影、50% 以上を「暗く見える影」とする。
-  - 塔の幅 w(h) は仮定 (TOWER_WIDTH、根元の三角形の一辺 68 m から細くなる。数字は research/trivia.md の照合待ち)。
+  - 塔の幅 w(h) は LOD3 の模型 (packages/pipeline/landmarks/tokyo_skytree) を朝の太陽の方位 125 度から見た、鋼材の不透明な幅 (tower_width.py が out/tower_width.csv に書く)。
 使い方: python -I shadow.py  (uv run --no-project --with numpy,pillow,duckdb,shapely)。trial/out/ に CSV と要約を書く。
 """
 from __future__ import annotations
@@ -39,14 +39,40 @@ K_REFR = 0.13
 SUN_HALF = math.radians(0.2665)
 LAT0, LON0 = SKYTREE
 
-# 塔の幅の仮定 (高さ m, 見かけの幅 m)。根元は一辺 68 m の正三角形 (平均の見かけの幅は約 60 m)、
-# 上へ行くほど円に近づき細くなる。ゲイン塔 (約 495 m から上) は細い。照合待ちの仮定。
-TOWER_WIDTH = [(0, 60.0), (100, 52.0), (200, 45.0), (300, 40.0), (350, 40.0), (450, 34.0), (495, 18.0), (500, 8.0), (634, 3.0)]
+# 塔の幅 (高さ m, 鋼材の不透明な幅 m): LOD3 の模型を方位 125 度から見た値 (tower_width.py)。2026-12-16 までは仮定
+# [(0, 60), (100, 52), (200, 45), (300, 40), (350, 40), (450, 34), (495, 18), (500, 8), (634, 3)] を使っていた。
+_TW = np.loadtxt(OUT / 'tower_width.csv', delimiter=',', skiprows=1)
+TOWER_WIDTH = list(zip(_TW[:, 0], _TW[:, 1]))
 
 
 def width_at(h):
-    hs, ws = zip(*TOWER_WIDTH)
-    return np.interp(h, hs, ws, left=60.0, right=0.0)
+    return np.interp(h, _TW[:, 0], _TW[:, 1], left=_TW[0, 1], right=0.0)
+
+
+# 遠い影では、太陽の円盤は塔の上で縦にも広がる (半径 s tan(0.2665 度) / cos(高度))。不透明な幅はリングの高さで
+# とがるので、その広がりの中で円盤の重み (半円) をつけて平均した幅で、隠す割合を出す。半径 0〜120 m の表を先に作る。
+def _seen_table(max_rv=120):
+    w = _TW[:, 1]
+    pad = np.concatenate([np.full(max_rv, w[0]), w, np.zeros(max_rv)])
+    rows = [w.copy()]
+    for rv in range(1, max_rv + 1):
+        k = np.arange(-rv, rv + 1)
+        wt = np.sqrt(np.clip(1 - (k / (rv + 0.5)) ** 2, 0, 1))
+        rows.append(np.convolve(pad, wt / wt.sum(), mode='same')[max_rv:max_rv + len(w)])
+    return np.array(rows)
+
+
+_SEEN = _seen_table()
+
+
+def width_seen(h, s, alt_deg):
+    """高さ h を通って長さ s の光線が地面に届くとき、太陽の円盤の広がりでならした塔の幅。"""
+    h = np.clip(np.asarray(h, dtype=float), 0, len(_TW) - 1.001)
+    rv = np.asarray(s, dtype=float) * math.tan(SUN_HALF) / math.cos(math.radians(alt_deg))
+    ri = np.clip(np.rint(rv), 0, len(_SEEN) - 1).astype(int)
+    i0 = np.floor(h).astype(int)
+    fr = h - i0
+    return _SEEN[ri, i0] * (1 - fr) + _SEEN[ri, i0 + 1] * fr
 
 
 def dest(lat, lon, bearing_deg, dist_m):
@@ -107,7 +133,7 @@ def visible_end(alt_deg, thresh):
     hs = np.arange(1, 635, 1.0)
     D = hs / math.tan(math.radians(alt_deg))
     s = hs / math.sin(math.radians(alt_deg))
-    f = blocked_fraction(width_at(hs), s)
+    f = blocked_fraction(width_seen(hs, s, alt_deg), s)
     ok = f >= thresh
     if not ok.any():
         return 0.0, 0.0

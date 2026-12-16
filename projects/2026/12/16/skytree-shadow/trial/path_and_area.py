@@ -28,7 +28,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from shadow import LAT0, LON0, OUT, REPO, SUN_HALF, dem, dest, trace, width_at, blocked_fraction  # noqa: E402
+from shadow import LAT0, LON0, OUT, REPO, SUN_HALF, dem, dest, trace, width_at, width_seen, blocked_fraction  # noqa: E402
 from sun import sun_series  # noqa: E402
 
 KX = 111320 * math.cos(math.radians(LAT0))
@@ -124,7 +124,7 @@ def main():
         a = math.radians(row[2])
         hs = np.arange(1, 635, 1.0)
         D = hs / math.tan(a)
-        f = blocked_fraction(width_at(hs), hs / math.sin(a))
+        f = blocked_fraction(width_seen(hs, hs / math.sin(a), row[2]), hs / math.sin(a))
         ok = np.nonzero(f >= 0.5)[0]
         Dv = float(D[ok.max()]) if len(ok) else 0.0
         Dv = min(Dv, row[3])
@@ -179,7 +179,7 @@ def main():
         ok = (along > 0) & (h <= 634)
         s = np.where(ok, along / math.cos(math.radians(ap)), 1.0)
         r = s * math.tan(SUN_HALF)
-        f = np.where(ok, frac_strip(cross, width_at(np.clip(h, 0, 634)) / 2, r), 0)
+        f = np.where(ok, frac_strip(cross, width_seen(np.clip(h, 0, 634), s, ap) / 2, r), 0)
         day_ok = 480 <= mm2 <= 960
         if day_ok:
             shade50 += (f >= 0.5) * 20 / 60
