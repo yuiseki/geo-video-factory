@@ -1,0 +1,78 @@
+"""実寸の PLATEAU++ (福岡の中心部) を、本物の面の形をした黒い板が下からせり上がって飲み込む試し。
+
+板は面 (scene.ceiling_surface、建物のある範囲だけ) を下にずらしたもの。ずれ d を、板の全体が地面の下にある所から面の 6 m 下まで上げ、面の 6 m 下と 1 m 上の間を 2 往復して、0 m で止める。
+左上に「板より上に出ている建物」の数を出す。建物は pp_load.building_tops で ID ごとに数える。
+out/pp-rise/ にフレーム、candidates/pp-rise.mp4 (1080p30、H.264 と無音の MP3) に書き出す。
+    python pp_rise.py            # 全部
+    RISE_STEP=30 python pp_rise.py   # 1 秒に 1 枚だけ (試し)
+"""
+import os, sys, time, subprocess, numpy as np
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+O = Path(__file__).resolve().parent
+BOX = O.parents[3] / 'tmp/.cache/plateau-pp/v0.3.1/boxes/25d35851a4fd9e22'   # --bbox=130.390,33.580,130.425,33.597
+sys.path.insert(0, str(O))
+import pp_load, anim, scene, pyvista as pv
+FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
+GROUND_TP, GROUND_Z = 2.0, 17
+FPS, RISE_S, SWING_S, HOLD_S = 30, 8.0, 7.0, 1.5
+NEAR = -6.0
+KEYS = [NEAR, 1.0, -6.0, 1.0, 0.0]   # 消える高さの手前まで上げ、面の 6 m 下と 1 m 上の間を往復して、面の高さで止める
+STEP = int(os.environ.get('RISE_STEP', '1'))
+OUT = O / 'out' / 'pp-rise'; OUT.mkdir(parents=True, exist_ok=True)
+ap = scene.AIRPORTS['RJFF']
+t0 = time.time()
+parts = pp_load.load(BOX)
+keys, top, bx, by = pp_load.building_tops(parts)
+margin = top - scene.ceiling_xy(ap, bx, by)
+print('buildings', len(keys), 'above at d=0', int((margin > 0).sum()), file=sys.stderr)
+
+p = anim.plotter()
+gx0, gy0, gx1, gy1 = -7000, -2000, -1000, 4000
+img = scene.ground_image(ap, gx0, gy0, gx1, gy1, z=GROUND_Z).point(lambda v: int(v * 0.8))
+g = pv.Plane(center=((gx0 + gx1) / 2, (gy0 + gy1) / 2, GROUND_TP), direction=(0, 0, 1), i_size=gx1 - gx0, j_size=gy1 - gy0,
+             i_resolution=1, j_resolution=1)
+g.active_texture_coordinates = np.c_[(g.points[:, 0] - gx0) / (gx1 - gx0), (g.points[:, 1] - gy0) / (gy1 - gy0)]
+p.add_mesh(g, texture=pv.Texture(np.asarray(img).copy()), lighting=False)
+for poly, im, _, _ in parts:
+    kw = dict(scalars='rgb', rgb=True) if 'rgb' in poly.point_data else dict(color='white')
+    if im is not None:
+        kw['texture'] = pv.Texture(im)
+    p.add_mesh(poly, ambient=0.45, diffuse=0.65, **kw)
+ex0, ey0 = scene.xy(130.390, 33.580); ex1, ey1 = scene.xy(130.425, 33.597)
+plate = scene.ceiling_surface(ap, 1.0, extent=(ex0 - 300, ey0 - 300, ex1 + 300, ey1 + 300), step=40.0)   # 建物のある範囲だけ
+z_true = plate.points[:, 2].copy()
+D0 = -(z_true.max() - GROUND_TP + 1.0)              # 板の全体が地面の下から始まる
+p.add_mesh(plate, color=(0.03, 0.03, 0.04), ambient=0.3, diffuse=0.4, specular=0.15)
+p.enable_anti_aliasing('ssaa')
+tx, ty = scene.xy(130.4040, 33.5895)
+font_l, font_n = ImageFont.truetype(FONT, 40, index=0), ImageFont.truetype(FONT, 96, index=0)
+n_rise, n_swing = int(RISE_S * FPS), int(SWING_S * FPS)
+n_all = n_rise + n_swing + int(HOLD_S * FPS)
+for f in range(0, n_all, STEP):
+    if f < n_rise:
+        u = f / n_rise
+        d = NEAR + (D0 - NEAR) * (1 - u) ** 2.2     # 終わりほどゆっくり
+    elif f < n_rise + n_swing:
+        w = (f - n_rise) / n_swing * (len(KEYS) - 1)  # キーの間を余弦でなめらかにつなぐ
+        i = min(int(w), len(KEYS) - 2); e = (1 - np.cos(np.pi * (w - i))) / 2
+        d = KEYS[i] + (KEYS[i + 1] - KEYS[i]) * e
+    else:
+        d = 0.0
+    plate.points[:, 2] = z_true + d
+    k = (f / n_all) ** 1.5                          # 終わりにかけて天神に寄る (残る頭を大きく)
+    anim.set_cam(p, (tx - 1900 + 1000 * k, ty - 2700 + 1400 * k, 800 - 450 * k), (tx + 300 - 300 * k, ty + 300 - 100 * k, 30 + 20 * k), 40)
+    p.render()
+    a = Image.fromarray(p.screenshot(return_img=True))
+    dr = ImageDraw.Draw(a)
+    n = int((margin > d).sum())
+    dr.text((70, 60), '黒い板より上に出ている建物', font=font_l, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+    dr.text((70, 110), f'{n:,} 棟', font=font_n, fill=(255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0))
+    a.save(OUT / f'{f:04d}.png')
+print('frames', round(time.time() - t0, 1), 's', file=sys.stderr)
+if STEP == 1:
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', str(OUT / '%04d.png'),
+                    '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest', '-c:v', 'libx264', '-crf', '18',
+                    '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'libmp3lame', '-b:a', '128k',
+                    str(O / 'candidates' / 'pp-rise.mp4')], check=True)
+    print('done', round(time.time() - t0, 1), 's', file=sys.stderr)

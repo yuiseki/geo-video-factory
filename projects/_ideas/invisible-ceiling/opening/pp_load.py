@@ -112,3 +112,23 @@ def load(box: Path, ap=AIRPORTS['RJFF']):
                     else np.zeros(len(pts), np.int32)
                 parts.append((poly, img, kind, tile.get('ids', [])))
     return parts
+
+
+def building_tops(parts):
+    """建物ごとの頂部 (T.P.) と中心 (x, y)。建物は部品をまたいでもタイルの ID (無ければ (部品, _BATCHID)) でまとめる。"""
+    top, sx, sy, sn = {}, {}, {}, {}
+    for pi, (poly, _, _, ids) in enumerate(parts):
+        tri = poly.faces.reshape(-1, 4)[:, 1:]
+        v = poly.points[tri]
+        b = poly.point_data['bid'][tri[:, 0]]
+        order = np.argsort(b, kind='stable')
+        ub, start = np.unique(b[order], return_index=True)
+        for u, s, e in zip(ub, start, list(start[1:]) + [len(order)]):
+            vv = v[order[s:e]].reshape(-1, 3)
+            k = ids[u] if u < len(ids) else (pi, int(u))
+            top[k] = max(top.get(k, -1e9), float(vv[:, 2].max()))
+            sx[k] = sx.get(k, 0.0) + float(vv[:, 0].sum()); sy[k] = sy.get(k, 0.0) + float(vv[:, 1].sum())
+            sn[k] = sn.get(k, 0) + len(vv)
+    keys = list(top)
+    return (keys, np.array([top[k] for k in keys]), np.array([sx[k] / sn[k] for k in keys]),
+            np.array([sy[k] / sn[k] for k in keys]))
