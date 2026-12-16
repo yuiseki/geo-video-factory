@@ -1,0 +1,6 @@
+out/
+candidates/
+ch*/out/
+ch*/candidates/
+__pycache__/
+data/model_turntable/
