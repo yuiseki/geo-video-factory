@@ -1,6 +1,6 @@
 """The winter-solstice shadow of Tokyo Skytree in 3D: a PLATEAU++ scene (.blend from packages/pipeline/scene/pp_scene.py)
 with PLATEAU's Skytree (a 57 m cylinder up to about 610 m) replaced by a model whose width follows
-research/skytree_profile.csv (a triangle of side 68 m at the foot rounding into a circle by 320 m, the two decks, the
+packages/pipeline/landmarks/tokyo_skytree/data/profile.csv (a triangle of side 68 m at the foot rounding into a circle by 320 m, the two decks, the
 6 m gain tower and its 8 m antennas), and a sun light 0.53 degrees across, so the tower's shadow blurs with distance as the real one does.
 
 Two layers, put together by compose.py (as tokyo-sky-view-factor's sun3d did): color.png (the textures, unlit) and
@@ -33,11 +33,11 @@ samples = int(argv[4]) if len(argv) > 4 else 32
 which = [int(v) for v in argv[5].split(",")] if len(argv) > 5 and argv[5] else list(range(len(sun["az"])))
 lens = float(argv[6]) if len(argv) > 6 and argv[6] else 35.0
 
-# the tower's width seen from the side every 5 m (research/skytree_profile.csv, measured on a public-domain silhouette
+# the tower's width seen from the side every 5 m (packages/pipeline/landmarks/tokyo_skytree/data/profile.csv, measured on a public-domain silhouette
 # and checked against the published diameters); the section is an equilateral triangle at the foot (side 68 m, one side
 # running east-west on the south) that rounds into a circle by 320 m (ja.wikipedia)
 PROFILE = [tuple(float(v) for v in l.split(",")) for l in
-           (Path(__file__).resolve().parent.parent / "research" / "skytree_profile.csv").read_text().splitlines()
+           (Path(__file__).resolve().parents[4] / "packages" / "pipeline" / "landmarks" / "tokyo_skytree" / "data" / "profile.csv").read_text().splitlines()
            if l and l[0].isdigit()]
 GROUND = float(os.environ.get("SUN3D_GROUND", tz))   # the tower's foot on the ellipsoid (default: the target's z)
 
