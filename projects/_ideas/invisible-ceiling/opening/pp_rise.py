@@ -1,6 +1,7 @@
 """実寸の PLATEAU++ (福岡の中心部) を、本物の面の形をした黒い板が下からせり上がって飲み込む試し。
 
 板は面 (scene.ceiling_surface、建物のある範囲だけ) を下にずらしたもの。ずれ d を、板の全体が地面の下にある所から面の 6 m 下まで上げ、面の 6 m 下と 1 m 上の間を 2 往復して、0 m で止める。
+本物の面との差が 2.5 m の内の建物 (冒頭の黄色と同じ) の屋根を、往復が始まってから黄色に灯す (板に覆われると見えない)。板の縁は赤。
 左上に「板より上に出ている建物」の数とその割合 (この範囲の全部の建物に対して) と、板の平らな部分の海抜 (地面から出てから) を出す。建物は pp_load.building_tops で ID ごとに数える。
 out/pp-rise/ にフレーム、candidates/pp-rise.mp4 (1080p30、H.264 と無音の MP3) に書き出す。
     python pp_rise.py            # 全部
@@ -45,6 +46,26 @@ z_true = plate.points[:, 2].copy()
 D0 = -(z_true.max() - GROUND_TP + 1.0)              # 板の全体が地面の下から始まる
 FLAT = float(z_true.min())                          # 板の平らな部分 (水平表面) の海抜、54.1 m
 p.add_mesh(plate, color=(0.03, 0.03, 0.04), ambient=0.3, diffuse=0.4, specular=0.15)
+rim = plate.extract_feature_edges(boundary_edges=True, feature_edges=False, manifold_edges=False, non_manifold_edges=False)
+rim_z = rim.points[:, 2].copy()
+p.add_mesh(rim, color=scene.RED, line_width=5, lighting=False)      # 赤 = 見えない面。板はその面を見えるようにしたもの
+
+# 屋根 (各建物の頂部から 3 m の内の、上を向いた三角形)。板との差が TOUCH_M の内に入った屋根を黄色に灯す
+index = {k: i for i, k in enumerate(keys)}
+roof_parts = []
+for pi, (poly, _, _, ids) in enumerate(parts):
+    tri = poly.faces.reshape(-1, 4)[:, 1:]; v = poly.points[tri]
+    b = poly.point_data['bid'][tri[:, 0]]
+    bi = np.array([index[ids[u] if u < len(ids) else (pi, int(u))] for u in b])
+    nrm = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); nz = nrm[:, 2] / (np.linalg.norm(nrm, axis=1) + 1e-9)
+    sel = (nz > 0.7) & (v[:, :, 2].min(1) > top[bi] - 3.0)
+    if sel.any():
+        vv = v[sel].reshape(-1, 3) + (0, 0, 0.4)
+        r = pv.PolyData(vv, np.c_[np.full(sel.sum(), 3), np.arange(sel.sum() * 3).reshape(-1, 3)].ravel())
+        r.cell_data['m'] = margin[bi[sel]]
+        roof_parts.append(r)
+roofs = pv.merge(roof_parts)
+print('roof triangles', roofs.n_cells, file=sys.stderr)
 p.enable_anti_aliasing('ssaa')
 tx, ty = scene.xy(130.4040, 33.5895)
 font_l, font_n = ImageFont.truetype(FONT, 40, index=0), ImageFont.truetype(FONT, 96, index=0)
@@ -62,6 +83,13 @@ for f in range(0, n_all, STEP):
     else:
         d = 0.0
     plate.points[:, 2] = z_true + d
+    rim.points[:, 2] = rim_z + d + 0.3
+    m_ = roofs.cell_data['m']                       # 黄色は本物の面に触れた建物 (差 2.5 m の内) だけ。往復が始まってから、板より上にあるとき
+    lit = roofs.extract_cells(np.flatnonzero((np.abs(m_) <= scene.TOUCH_M) & (m_ - d >= 0))) if f >= n_rise else None
+    if lit is not None and lit.n_cells:
+        p.add_mesh(lit, color=scene.YELLOW, ambient=0.7, diffuse=0.4, name='lit')
+    else:
+        p.remove_actor('lit')
     k = (f / n_all) ** 1.5                          # 終わりにかけて天神に寄る (残る頭を大きく)
     anim.set_cam(p, (tx - 1900 + 1000 * k, ty - 2700 + 1400 * k, 800 - 450 * k), (tx + 300 - 300 * k, ty + 300 - 100 * k, 30 + 20 * k), 40)
     p.render()
