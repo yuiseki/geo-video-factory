@@ -28,7 +28,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = next(p for p in HERE.parents if (p / "packages" / "pipeline").is_dir())
 sys.path.insert(0, str(REPO / ".agents" / "skills" / "geo-video-thumbnail" / "assets"))
 from ihen_stamp import stamp  # noqa: E402
 

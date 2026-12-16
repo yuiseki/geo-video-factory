@@ -4,7 +4,7 @@
       uv run --no-project --with 'duckdb>=1.5.5' --with numpy --with pillow --with shapely \
       python thumbs.py
 
-Writes 6 candidates into projects/_ideas/santa-delivers-japan/thumbnails/candidates/
+Writes 6 candidates into projects/2026/12/16/santa-delivers-japan/thumbnails/candidates/
 and a mobile-scale contact sheet into thumbnails/candidates/_small.png:
 
   A-monitor-radar.jpg      夜間観測モニター型: NORADレーダー風 + 日本列島127,058マスの実測最短ルート

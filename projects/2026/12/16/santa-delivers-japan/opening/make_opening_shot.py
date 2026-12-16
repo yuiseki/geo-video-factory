@@ -26,7 +26,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = next(p for p in HERE.parents if (p / "packages" / "pipeline").is_dir())
 ROUTE = REPO / "tmp" / ".cache" / "santa-route" / "route.csv"
 JAPAN = [137.0, 35.6]
 YONAGUNI = [122.975, 24.458]
