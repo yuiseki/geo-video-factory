@@ -74,15 +74,12 @@ def glb_triangles(payload, rtc):
     return np.concatenate(parts) if parts else np.zeros((0, 3, 3))
 
 
-GEOID_M = 36.7   # ellipsoid minus orthometric height around Tokyo: filled-in tiles stand at orthometric heights
-
-
 def manifest_triangles(buildings_dir, lon, lat):
     """Every triangle of every tile of a manifest, in the east-north-up frame at lon, lat: (n, 3, 3) float32.
 
     PLATEAU tiles are y-up around their RTC centre in ECEF. Filled-in tiles (frame "enu", city_proxy.py) are y-up
     local metres (east, up, -north) around the manifest centre at orthometric heights: they are put on the same
-    frame with GEOID_M added. Shadow tiles (city-shadow) are a ground veil, not geometry, and are left out."""
+    frame with the geoid height of the manifest centre (plateau_pp.geoid) added. Shadow tiles (city-shadow) are a ground veil, not geometry, and are left out."""
     folder = Path(buildings_dir)
     origin, frame = enu_frame(lon, lat)
     manifest = json.loads((folder / "manifest.json").read_text())
@@ -91,10 +88,12 @@ def manifest_triangles(buildings_dir, lon, lat):
         if tile.get("kind") == "city-shadow":
             continue
         if tile.get("frame") == "enu":
+            from plateau_pp import geoid
+            n = geoid.geoid_height(*manifest["center"])
             c = np.asarray(gs._ecef(*manifest["center"], 0.0)) - origin
             ce, cn, cu = frame @ c
             for pos, faces in _local_parts((folder / tile["glb"]).read_bytes()):
-                enu = np.c_[ce + pos[:, 0], cn - pos[:, 2], cu + pos[:, 1] + GEOID_M]
+                enu = np.c_[ce + pos[:, 0], cn - pos[:, 2], cu + pos[:, 1] + n]
                 tris.append(enu[faces])
             continue
         for ecef, faces in glb_parts((folder / tile["glb"]).read_bytes(), tile["rtc"]):

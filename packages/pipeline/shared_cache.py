@@ -10,6 +10,7 @@ The root is $GEO_VIDEO_CACHE, or tmp/.cache at the top of this repository (tmp/ 
                    photos' cut-outs (added, never rewritten) and the fused results by revision and time layer.
     gsi/           GSI tiles by kind/z/x/y (building footprints, DEM, photo), as plateau_pp.gsi_footprints
                    lays them out. An empty file records 'no tile here'.
+    geoid/         GSI's GSIGEO2011 geoid grid as PROJ-data's GeoTIFF (plateau_pp.geoid), fetched once.
 
 Everything here can be fetched again, so deleting a directory only costs the download.
 """

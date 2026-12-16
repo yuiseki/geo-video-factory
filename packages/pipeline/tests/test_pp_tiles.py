@@ -119,7 +119,15 @@ class Proxy(unittest.TestCase):
 
         def to_rtc(raw, lon0, lat0, geoid):
             self.rtc_calls.append((lon0, lat0))
+            self.geoids.append(geoid)
             return raw + b"-ecef", [9.0, 9.0, 9.0]
+
+        self.geoids = []
+        self.geoid_places = []
+
+        def geoid_height(lon, lat):
+            self.geoid_places.append((lon, lat))
+            return 32.55
 
         patches = [
             mock.patch("plateau_pp.gsi_footprints.fetch_gsi_buildings", return_value=[self.mine, self.next]),
@@ -129,6 +137,7 @@ class Proxy(unittest.TestCase):
             mock.patch("plateau_pp.city_proxy.build_city_proxy_tile", side_effect=proxy),
             mock.patch("plateau_pp.pp_bake.bake_proxy", side_effect=lambda raw, ids, photo, bounds: raw + b"-baked"),
             mock.patch("plateau_pp.enu_rtc.to_rtc", side_effect=to_rtc),
+            mock.patch("plateau_pp.geoid.geoid_height", side_effect=geoid_height),
             mock.patch("plateau_pp.plateau_pp.cell_models", return_value=lambda lon, lat: {}),
             mock.patch.object(pt, "osm_around", return_value=[]),
         ]
@@ -153,6 +162,13 @@ class Proxy(unittest.TestCase):
         self.assertTrue(all("frame" not in e and e["rtc"] == [9.0, 9.0, 9.0] for e in entries))
         self.assertEqual((pt.store() / entries[0]["glb"]).read_bytes(), b"city-proxy-baked-ecef")
         self.assertTrue((pt.store() / entries[0]["buildings"]).exists())
+
+    def test_filled_in_tiles_use_the_geoid_height_of_their_own_place(self):
+        # one Tokyo value (36.7 m) floated filled-in buildings about 4 m above PLATEAU's in Fukuoka
+        pt.proxy_tile(self.x, self.y, "tileset", Path("/gsi"), "plateau-pp", lambda u: b"")
+        w, s, e, n = gsf.tile_bbox(16, self.x, self.y)
+        self.assertEqual(self.geoid_places[0], ((w + e) / 2, (s + n) / 2))
+        self.assertEqual(set(self.geoids), {32.55})
 
 
 class Assemble(unittest.TestCase):

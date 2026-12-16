@@ -139,7 +139,7 @@ def proxy_tile(x: int, y: int, tileset: str, gsi: Path, seed: str, fetch) -> lis
     from plateau_pp.enu_rtc import to_rtc
     from plateau_pp.gsi_footprints import dem_sampler, fetch_gsi_buildings, orthophoto_texture, tile_bbox
     from plateau_pp.plateau_3d import _leaf_items
-    from plateau_pp.plateau_mesh import GEOID_M
+    from plateau_pp import geoid
     from plateau_pp.plateau_pp import CONTEXT_M, cell_models, grow
     box = tile_bbox(PROXY_ZOOM, x, y)
     context = grow(box, CONTEXT_M)
@@ -168,12 +168,13 @@ def proxy_tile(x: int, y: int, tileset: str, gsi: Path, seed: str, fetch) -> lis
                 shadow_casters=[(mine[i], h) for i, h in sorted(casters.items())],
                 roof_texture=("roof-photo.jpg", roof_bounds))
             lon0, lat0 = m["center"]
+            n = geoid.geoid_height(lon0, lat0)      # the geoid of this place: one Tokyo value floated Fukuoka's 4 m
             for tile in m["tiles"]:
                 raw = (work / tile["glb"]).read_bytes()
                 if tile.get("kind") == "city-proxy":
                     raw = pp_bake.bake_proxy(raw, [str(i) for i in tile.get("ids", [])], roof,
                                              (tile.get("roof_texture") or m["roof_texture"])["bounds_m"])
-                glb, rtc = to_rtc(raw, lon0, lat0, GEOID_M)
+                glb, rtc = to_rtc(raw, lon0, lat0, n)
                 name = Path(tile["glb"]).name
                 _write_once(folder / name, glb)
                 entry = {"kind": tile.get("kind"), "glb": f"{folder.relative_to(store()).as_posix()}/{name}",

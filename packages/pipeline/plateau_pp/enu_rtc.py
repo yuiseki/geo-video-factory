@@ -4,7 +4,7 @@ city_proxy writes the filled-in buildings and their ground shadow in a local fra
 GSI DEM), z south, in metres around a centre. PLATEAU's tiles are ECEF offsets from an RTC centre in glTF's Y-up
 order (ecef = rtc + (x, -z, y)). Turned into the same form, a filled-in tile is placed by every consumer as a
 PLATEAU tile is, needs no box centre, and can be kept once per tile for every box (plateau_pp.pp_tiles). Heights go
-from orthometric to the ellipsoid with the geoid height (plateau_mesh.GEOID_M around Tokyo), as PLATEAU's are.
+from orthometric to the ellipsoid with the geoid height of the tile's centre (plateau_pp.geoid), as PLATEAU's are.
 """
 from __future__ import annotations
 

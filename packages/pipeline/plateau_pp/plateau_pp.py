@@ -33,7 +33,7 @@ from pathlib import Path
 
 
 TOKYO_2025 = "https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13-bldg-lod2-texture-2025/tileset.json"
-PLATEAU_PP_VERSION = "0.3.0"   # raise when a change alters what a build looks like: cached builds live under it
+PLATEAU_PP_VERSION = "0.3.1"   # raise when a change alters what a build looks like: cached builds live under it
 
 
 def overpass_endpoint() -> str:

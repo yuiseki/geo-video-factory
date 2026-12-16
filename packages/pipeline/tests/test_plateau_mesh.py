@@ -4,6 +4,7 @@ import struct
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -128,9 +129,11 @@ class ManifestTests(unittest.TestCase):
             (tmp / "manifest.json").write_text(json.dumps({"center": [139.0, 35.0], "tiles": [
                 {"glb": "p.glb", "rtc": RTC, "frame": "enu", "kind": "city-proxy"},
                 {"glb": "s.glb", "rtc": RTC, "frame": "enu", "kind": "city-shadow"}]}))
-            tris = pm.manifest_triangles(tmp, 139.0, 35.0)
+            with mock.patch("plateau_pp.geoid.geoid_height", return_value=32.55) as geoid:
+                tris = pm.manifest_triangles(tmp, 139.0, 35.0)
         self.assertEqual(tris.shape, (1, 3, 3))
-        np.testing.assert_allclose(tris[0, 0], [10, 30, 20 + pm.GEOID_M], atol=0.05)   # east, north, up from the ellipsoid
+        geoid.assert_called_with(139.0, 35.0)     # the geoid of the manifest's own place, not one Tokyo value
+        np.testing.assert_allclose(tris[0, 0], [10, 30, 20 + 32.55], atol=0.05)   # east, north, up from the ellipsoid
 
     def test_a_manifest_without_triangles_is_an_error(self):
         with tempfile.TemporaryDirectory() as tmp:
