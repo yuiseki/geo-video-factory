@@ -1,9 +1,9 @@
 """サムネイルの 6 案 (../thumbs.md) を 1280x720 の JPG に描く。
 
     python3 thumbs.py shots      # packaging/shots/*.json を書く。続けてレンダラーで空中写真を描く (リポジトリの根で):
-        node packages/renderer/dist/src/render.js projects/_ideas/largest-empty-circle/packaging/shots/<name>.json \
-             --project projects/_ideas/largest-empty-circle/packaging \
-             --out projects/_ideas/largest-empty-circle/packaging/out/<name> --stills 1 --no-voice
+        node packages/renderer/dist/src/render.js projects/2026/12/16/largest-empty-circle/packaging/shots/<name>.json \
+             --project projects/2026/12/16/largest-empty-circle/packaging \
+             --out projects/2026/12/16/largest-empty-circle/packaging/out/<name> --stills 1 --no-voice
     python3 thumbs.py            # ../thumbnails/candidates/<id>.jpg を合成する (地図の 2 案はここで描く)
 
 データ: REPO/tmp/.cache/largest-empty-circle/land_muni.npy (trial/01_land_raster.py)、
@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 IDEA = HERE.parent
-REPO = HERE.parents[3]
+REPO = HERE.parents[5]
 CACHE = REPO / "tmp/.cache/largest-empty-circle"
 MESH = "/sata_hdd_24tb/hf_data/__published/estat-census-mesh-2020/data/parquet/T001100.parquet"
 OUT = IDEA / "thumbnails" / "candidates"

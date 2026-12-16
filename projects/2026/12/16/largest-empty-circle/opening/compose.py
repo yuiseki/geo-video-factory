@@ -35,7 +35,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 HERE = Path(__file__).resolve().parent
 IDEA = HERE.parent
-REPO = HERE.parents[3]
+REPO = HERE.parents[5]
 CACHE = REPO / "tmp/.cache/largest-empty-circle"
 MESH = "/sata_hdd_24tb/hf_data/__published/estat-census-mesh-2020/data/parquet/T001100.parquet"
 W, H, FPS = 1920, 1080, 30

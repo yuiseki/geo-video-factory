@@ -75,7 +75,7 @@ def main() -> None:
                                              **({"draw": DRAW} if name == "hidaka" else {}))]}]}
         (HERE / "shots" / f"{name}.json").write_text(json.dumps(spec))
         out[name] = {"start": round(t0, 3), "dur": round(dur, 3)}
-        rel = "projects/_ideas/largest-empty-circle/opening"
+        rel = "projects/2026/12/16/largest-empty-circle/opening"
         print(f"node packages/renderer/dist/src/render.js {rel}/shots/{name}.json --project {rel} "
               f"--out {rel}/out/{name} --no-voice --layer map")
     (HERE / "out" / "cuts.json").write_text(json.dumps(out, indent=1))

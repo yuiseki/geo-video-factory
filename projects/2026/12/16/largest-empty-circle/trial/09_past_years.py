@@ -22,7 +22,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 REPO = Path('/home/yuiseki/Workspaces/repos/__yuiseki/geo-video-factory')
-HERE = REPO / 'projects/_ideas/largest-empty-circle/trial'
+HERE = REPO / 'projects/2026/12/16/largest-empty-circle/trial'
 CACHE = REPO / 'tmp/.cache/largest-empty-circle'
 P = '/sata_hdd_24tb/hf_data/__published/'
 LAT0, LON0, DLAT, DLON = 46.0, 122.0, 1 / 480, 1 / 320
