@@ -1,8 +1,9 @@
 """Writes places.json: where the narration's places sit on the map, from the research's own numbers.
 
-Stations and towns are the geometric shadow tip at the minute the research found (path_and_area.json, stations and
+Stations are the station's own point (駅データ.jp, the research's source: the tip passes within 150 m of it). Towns are
+the geometric shadow tip at the minute the research found (path_and_area.json, stations and
 municipalities_sequence; the tip of winter_minutes.json interpolated). The ends of the dark shadow are findings.md's.
-usage: python3 data/make_places.py   (from body/)
+usage: uv run --no-project --with duckdb python data/make_places.py   (from body/)
 """
 import json
 from pathlib import Path
@@ -22,9 +23,15 @@ def tip(m):
     return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
 
 
+import duckdb  # noqa: E402
+
+EKI = "/sata_hdd_24tb/hf_data/__published/ekidata-jp/data/parquet/2026-10-05/station.2026-07-31.parquet"
 places = {"東京スカイツリー": {"lon": 139.8107, "lat": 35.710063}}
 for name, m, _, dist in pa["stations"]:
-    lon, lat = tip(m)
+    tl, ta = tip(m)
+    rows = duckdb.sql(f"""select avg(lon), avg(lat) from read_parquet('{EKI}') where e_status = 0 and station_name = '{name}'
+                          group by station_g_cd""").fetchall()
+    lon, lat = min(rows, key=lambda r: (r[0] - tl) ** 2 + (r[1] - ta) ** 2)   # the one on the path
     places[name + "駅"] = {"lon": lon, "lat": lat, "jst_min": m, "dist_m": dist}
 for name, m, dist in pa["municipalities_sequence"]:
     key = name.replace("埼玉県", "").replace("東京都", "").replace("千葉県", "").replace("茨城県", "")

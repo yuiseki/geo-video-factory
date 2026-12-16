@@ -10,7 +10,7 @@
   - 文字と動き: `font`、`text` (`ink_at="lm"` でインクの箱に合わせる)、`boxed`、`ease`、`ramp`、`pop`、`ring` (赤の輪)、`question` (赤の「？」)、`dashed` (点線)、`clock_label(d, jst_min)` (右上の日付と時刻、冒頭と同じ)。
   - 3D の街 (PLATEAU++、描き直さない): `city("morning")` (南東から塔ごし、7:25〜8:03)、`city("day")` (塔の真上、8:10〜15:50 の 10 分ごと)、`city("evening")` (南西から塔ごしに北東、15:20〜16:28 の 2 分ごと、`out/sun3d_eve`)。`.at(jst_min)` で その時刻の絵 (コマの間は混ぜる)、`.point(jst_min, 0)` で太陽の半分が隠れる影の先の画素、`.point(jst_min, 1)` で本影の先の画素 (morning と day)。`push()` と `zoom_crop()` で寄る。
   - LOD3 のスカイツリーの模型だけの回転: `turntable(k)` (k は 0〜239 で 1 回転、暗い背景、`data/model_turntable/`)。
-  - 関東の地図 (冒頭と同じ空中写真): `kanto().view((lon, lat), 横幅 km)` が (下地、`P(lon, lat)` で画素、1 画素の m) を返す。`kanto().row(jst_min)` は研究の 1 分ごとの値 (bearing、app_alt、half_end など)、`kanto().tip(jst_min)` は計算上の影の先 (地形と地球の丸みを入れた)。`tower_mark(d, P)` は塔の白い三角と名前。`place(d, P, key)` は場所の点と名前 (key は `data/places.json`)。`seen_shadow(d, P, jst_min)` は目に見える影の黒い帯 (冒頭と同じ表し方、LOD3 の模型の幅から)。
+  - 関東の地図 (冒頭と同じ空中写真): `kanto().view((lon, lat), 横幅 km)` が (下地、`P(lon, lat)` で画素、1 画素の m) を返す。`kanto().row(jst_min)` は研究の 1 分ごとの値 (bearing、app_alt、half_end など)、`kanto().tip(jst_min)` は計算上の影の先 (地形と地球の丸みを入れた)。 ただし夕方の 16:24:54 より後は影の先が地面を離れて空へ抜けるので、tip は地面ではない点 (平らな地面の式の値) を返す。その時刻より後に使わない。地面に触れる最後の点は places.json の「行方市の端」(79.7 km)。`tower_mark(d, P)` は塔の白い三角と名前。`place(d, P, key)` は場所の点と名前 (key は `data/places.json`)。`seen_shadow(d, P, jst_min)` は目に見える影の黒い帯 (冒頭と同じ表し方、LOD3 の模型の幅から)。
   - 札とチャート: `proof_tag(d, n)` (理由 n/2、7 章と 8 章だけ)、`card`、`hbars` (横棒、軸は 0 から)、`dark_bg`。
   - 写真とイラスト: `photo(ファイル名)` と `photo_frame()`、`irasutoya(name, height)` と `bob()`。
   - 字幕と出典: `subtitles(d, t, ch)`、`credit_bar(d, credits(...))`。書き出し `render(frame, ch, out)`、一覧 `contact_sheet()`。
@@ -40,7 +40,7 @@
   - 凡例が要るときは先に出す。
 - 字幕と出典の帯: フレームの最後に `subtitles(d, t, ch)` と `credit_bar(d, credits(...))` を描く。出典の帯は常に最下部 (y 1050〜1080)。字幕は帯の上。場面で使っている素材の出典を帯に書く (3D の街は `CREDIT_PP` と `CREDIT_TOWER` と `CREDIT_SUN`、地図は `CREDIT_GSI`、影の計算は `CREDIT_TOWER` と `CREDIT_SUN`、ほかは自分で書く)。
 - 右上の時計 `clock_label`: 時刻に意味がある場面だけ。出すときは右上 (x 1500〜1880、y 60〜190)。7 章と 8 章は右上に理由の札を出すので、時計は出さない (8 章で時刻を言うときは、時刻を画面の中のカードか地図の札で見せる)。
-- 理由の札: 7 章で「2つあります」の語から `proof_tag(d, 1)` を出し、8 章の頭から `proof_tag(d, 2)`、8 章の終わりまで消さない、動かさない。ほかの章では出さない。札の場所 (右上、x 1452〜1872、y 40〜140) に別の物を置かない。
+- 理由の札: 7 章で「2つあります」の語から `proof_tag(d, 1)` を出し、8 章の頭から `proof_tag(d, 2)`、8 章の終わりまで消さない、動かさない。ほかの章では出さない。札の場所 (右上、x 1452〜1872、y 40〜170) に別の物を置かない。
 - 地図は位置と形を見せるときだけ: 影の先の線、場所の札、黒い帯。数字はカードかチャートで見せる。地図の場面は続けて 2 つまで。
 - 場面の型を散らす: 3D の街、地図、チャート、数字のカード、断面の図、模型の回転、いらすとや、画面いっぱいの写真。
 - 写真は画面いっぱいに大きく、ゆっくり寄る (`photo_frame`)。

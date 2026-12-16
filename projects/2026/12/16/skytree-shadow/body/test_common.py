@@ -39,6 +39,18 @@ class TestCommon(unittest.TestCase):
         self.assertLess(y1, 200)
         self.assertGreater(x0, C.W / 2)
 
+    def test_proof_tag_lines_do_not_overlap(self):
+        from PIL import Image, ImageDraw
+        import numpy as np
+        im = Image.new("RGBA", (C.W, C.H), (0, 0, 0, 0))
+        C.proof_tag(ImageDraw.Draw(im), 1)
+        a = np.asarray(im)[..., :3].astype(int)
+        red = (a[..., 0] > 200) & (a[..., 1] < 80)                  # 理由 1/2 (and the pips)
+        pale = (abs(a[..., 0] - 205) < 25) & (abs(a[..., 2] - 232) < 25) & (a[..., 1] > 180)   # the reason's name
+        ry = np.nonzero(red[:, :C.W - 120].any(axis=1))[0]
+        py = np.nonzero(pale.any(axis=1))[0]
+        self.assertLess(ry.max(), py.min())
+
     def test_seen_shadow_reaches_about_10km_in_the_morning(self):
         K = C.kanto()
         bg, P, mpp = K.view(C.SKYTREE, 40)

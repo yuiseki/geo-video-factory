@@ -127,19 +127,19 @@ def seen_shadow(d, P, jst_min, length_m=30000.0, width=18, alpha=1.0):
 
 
 def proof_tag(d, n, alpha=1.0):
-    """The corner tag of the two reasons (chapters 7 and 8): 理由 n/2 with two pips. Always the same place
-    (top right, x 1452 to 1872, y 40 to 140); it does not move between scenes."""
+    """The corner tag of the two reasons (chapters 7 and 8): 理由 n/2 with two pips, and the reason's name below.
+    Always the same place (top right, x 1452 to 1872, y 40 to 170); it does not move between scenes."""
     if alpha <= 0.01:
         return
     x1, y0 = W - 48, 40
     x0 = x1 - 420
-    card(d, (x0, y0, x1, y0 + 100), alpha)
+    card(d, (x0, y0, x1, y0 + 130), alpha)
     names = {1: "太陽の大きさ", 2: "塔の太さ"}
-    text(d, (x0 + 26, y0 + 50), f"理由 {n}/2", 40, fill=RED, alpha=alpha, ink_at="lm")
+    text(d, (x0 + 26, y0 + 22), f"理由 {n}/2", 40, fill=RED, alpha=alpha, ink_at="lt")
     for k in range(2):
         c = RED if k < n else (70, 80, 100)
-        d.ellipse((x1 - 92 + k * 34, y0 + 22, x1 - 92 + k * 34 + 22, y0 + 44), fill=c + (int(255 * alpha),))
-    text(d, (x0 + 26, y0 + 84), names[n], 28, fill=PALE, alpha=alpha, bold=True, anchor="ls")
+        d.ellipse((x1 - 92 + k * 34, y0 + 30, x1 - 92 + k * 34 + 22, y0 + 52), fill=c + (int(255 * alpha),))
+    text(d, (x0 + 26, y0 + 108), names[n], 30, fill=PALE, alpha=alpha, bold=True, ink_at="lb")
 
 
 def turntable(k):
