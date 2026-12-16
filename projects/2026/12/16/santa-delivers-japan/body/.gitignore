@@ -1,0 +1,7 @@
+out/
+candidates/
+__pycache__/
+ch*/out/
+ch*/candidates/
+ch*/assets/
+data/route_pref.json

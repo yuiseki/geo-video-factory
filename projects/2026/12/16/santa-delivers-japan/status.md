@@ -15,3 +15,4 @@
 - 2026-12-16 Packaging Go: クリエイティブディレクターとして、全角 40 文字ルール準拠の題 7 案 (titles.md) と、実測 127,058 マスのルート (`route.csv`) から描いた洗練 3 世界観 × 2 案ずつのサムネイル 6 案 (thumbs.md、packaging/thumbs.py、thumbnails/candidates/A〜F + _small.png) を作成・目視検品した。答え (地球 4.9 周、時速 1.6 万 km、小笠原等) を明かさず、この段階では 3 案に絞らず Prototyping へ渡す。
 - 2026-12-16 Prototyping v0.1: 演出家として冒頭 60 秒を書き出した (opening.md、opening/candidates/opening.mp4)。子どものマスが光り、与那国島から出発した道が大東島で太平洋へ飛び出して画面の外へ消え、3 つの謎 (行き先、道の長さ、12 時間) を答えなしで並べる。答えは明かしていない。
 - 2026-12-16 Prototyping Go、アイデア卒業: 持ち主が冒頭 v0.1 を見て「良い感じです。アイデア卒業です。」。projects/_ideas/ から projects/2026/12/16/ へ移した。
+- 2026-12-16 Production の場: 脚本家として台本 v0.1 (script.md、9 章、語り 78 行 3,571 字、本編 11.4 分、冒頭と合わせて約 12.4 分) を書き、語りを合成して全行のカナを読んだ (body/narration.py、body/out/kana_all.txt)。章ごとの音声 (body/split_chapters.py)、共有の部品 (body/common.py)、章の決めごと (body/STYLE.md)、共有の数 (body/prep_data.py、body/data/)、結合 (body/join.sh)、章の雛形 (body/ch01〜ch09) を用意した。章はサブエージェントが 1 章ずつ担う。

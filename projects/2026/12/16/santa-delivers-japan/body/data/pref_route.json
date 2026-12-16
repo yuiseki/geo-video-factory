@@ -1,0 +1,425 @@
+{
+ "沖縄県": {
+  "squares": 1069,
+  "children": 243246,
+  "first": 0,
+  "last": 127057,
+  "entries": 2,
+  "clock_first": "18:00",
+  "clock_last": "05:59"
+ },
+ "東京都": {
+  "squares": 1489,
+  "children": 1574912,
+  "first": 803,
+  "last": 54130,
+  "entries": 80,
+  "clock_first": "18:11",
+  "clock_last": "23:11"
+ },
+ "静岡県": {
+  "squares": 3260,
+  "children": 438569,
+  "first": 911,
+  "last": 71544,
+  "entries": 23,
+  "clock_first": "18:15",
+  "clock_last": "00:46"
+ },
+ "神奈川県": {
+  "squares": 1705,
+  "children": 1079999,
+  "first": 1482,
+  "last": 54413,
+  "entries": 47,
+  "clock_first": "18:18",
+  "clock_last": "23:13"
+ },
+ "山梨県": {
+  "squares": 1247,
+  "children": 91603,
+  "first": 2000,
+  "last": 57095,
+  "entries": 16,
+  "clock_first": "18:21",
+  "clock_last": "23:27"
+ },
+ "埼玉県": {
+  "squares": 2785,
+  "children": 856320,
+  "first": 2455,
+  "last": 54005,
+  "entries": 84,
+  "clock_first": "18:23",
+  "clock_last": "23:10"
+ },
+ "群馬県": {
+  "squares": 2352,
+  "children": 224097,
+  "first": 2973,
+  "last": 53775,
+  "entries": 54,
+  "clock_first": "18:25",
+  "clock_last": "23:09"
+ },
+ "栃木県": {
+  "squares": 3508,
+  "children": 228408,
+  "first": 3117,
+  "last": 53416,
+  "entries": 53,
+  "clock_first": "18:26",
+  "clock_last": "23:07"
+ },
+ "千葉県": {
+  "squares": 4108,
+  "children": 734120,
+  "first": 4940,
+  "last": 50198,
+  "entries": 68,
+  "clock_first": "18:35",
+  "clock_last": "22:52"
+ },
+ "茨城県": {
+  "squares": 4516,
+  "children": 333183,
+  "first": 7103,
+  "last": 51340,
+  "entries": 80,
+  "clock_first": "18:45",
+  "clock_last": "22:57"
+ },
+ "福島県": {
+  "squares": 4682,
+  "children": 206152,
+  "first": 10560,
+  "last": 43854,
+  "entries": 27,
+  "clock_first": "19:02",
+  "clock_last": "22:20"
+ },
+ "宮城県": {
+  "squares": 3534,
+  "children": 268463,
+  "first": 12469,
+  "last": 20530,
+  "entries": 30,
+  "clock_first": "19:12",
+  "clock_last": "19:54"
+ },
+ "山形県": {
+  "squares": 2536,
+  "children": 120091,
+  "first": 15201,
+  "last": 39294,
+  "entries": 6,
+  "clock_first": "19:26",
+  "clock_last": "21:56"
+ },
+ "岩手県": {
+  "squares": 4413,
+  "children": 132410,
+  "first": 17513,
+  "last": 36536,
+  "entries": 33,
+  "clock_first": "19:38",
+  "clock_last": "21:39"
+ },
+ "青森県": {
+  "squares": 2607,
+  "children": 129117,
+  "first": 21507,
+  "last": 34345,
+  "entries": 12,
+  "clock_first": "20:00",
+  "clock_last": "21:28"
+ },
+ "北海道": {
+  "squares": 9100,
+  "children": 555804,
+  "first": 22024,
+  "last": 31123,
+  "entries": 1,
+  "clock_first": "20:03",
+  "clock_last": "21:09"
+ },
+ "秋田県": {
+  "squares": 2957,
+  "children": 92673,
+  "first": 32496,
+  "last": 38175,
+  "entries": 6,
+  "clock_first": "21:17",
+  "clock_last": "21:49"
+ },
+ "新潟県": {
+  "squares": 4163,
+  "children": 247449,
+  "first": 38912,
+  "last": 61261,
+  "entries": 14,
+  "clock_first": "21:53",
+  "clock_last": "23:50"
+ },
+ "長野県": {
+  "squares": 3849,
+  "children": 242903,
+  "first": 46301,
+  "last": 70209,
+  "entries": 25,
+  "clock_first": "22:33",
+  "clock_last": "00:39"
+ },
+ "富山県": {
+  "squares": 1465,
+  "children": 115167,
+  "first": 60950,
+  "last": 66510,
+  "entries": 14,
+  "clock_first": "23:48",
+  "clock_last": "00:18"
+ },
+ "石川県": {
+  "squares": 1560,
+  "children": 137083,
+  "first": 62302,
+  "last": 78099,
+  "entries": 13,
+  "clock_first": "23:55",
+  "clock_last": "01:21"
+ },
+ "福井県": {
+  "squares": 1444,
+  "children": 95560,
+  "first": 64125,
+  "last": 79086,
+  "entries": 12,
+  "clock_first": "00:05",
+  "clock_last": "01:26"
+ },
+ "岐阜県": {
+  "squares": 3073,
+  "children": 240672,
+  "first": 64310,
+  "last": 74535,
+  "entries": 49,
+  "clock_first": "00:06",
+  "clock_last": "01:01"
+ },
+ "愛知県": {
+  "squares": 3378,
+  "children": 973772,
+  "first": 64514,
+  "last": 74164,
+  "entries": 52,
+  "clock_first": "00:07",
+  "clock_last": "00:59"
+ },
+ "三重県": {
+  "squares": 2462,
+  "children": 211068,
+  "first": 71765,
+  "last": 81070,
+  "entries": 36,
+  "clock_first": "00:47",
+  "clock_last": "01:37"
+ },
+ "滋賀県": {
+  "squares": 1555,
+  "children": 191386,
+  "first": 72951,
+  "last": 80385,
+  "entries": 23,
+  "clock_first": "00:53",
+  "clock_last": "01:33"
+ },
+ "京都府": {
+  "squares": 1858,
+  "children": 293502,
+  "first": 75174,
+  "last": 89476,
+  "entries": 55,
+  "clock_first": "01:04",
+  "clock_last": "02:22"
+ },
+ "奈良県": {
+  "squares": 1124,
+  "children": 153962,
+  "first": 75212,
+  "last": 83383,
+  "entries": 38,
+  "clock_first": "01:04",
+  "clock_last": "01:50"
+ },
+ "和歌山県": {
+  "squares": 1425,
+  "children": 105319,
+  "first": 76684,
+  "last": 83057,
+  "entries": 21,
+  "clock_first": "01:13",
+  "clock_last": "01:48"
+ },
+ "兵庫県": {
+  "squares": 4222,
+  "children": 659907,
+  "first": 79306,
+  "last": 91015,
+  "entries": 41,
+  "clock_first": "01:28",
+  "clock_last": "02:31"
+ },
+ "大阪府": {
+  "squares": 1386,
+  "children": 1030053,
+  "first": 79484,
+  "last": 84434,
+  "entries": 38,
+  "clock_first": "01:28",
+  "clock_last": "01:55"
+ },
+ "徳島県": {
+  "squares": 1252,
+  "children": 77138,
+  "first": 85304,
+  "last": 99952,
+  "entries": 12,
+  "clock_first": "01:59",
+  "clock_last": "03:21"
+ },
+ "高知県": {
+  "squares": 1720,
+  "children": 74940,
+  "first": 85895,
+  "last": 102340,
+  "entries": 13,
+  "clock_first": "02:02",
+  "clock_last": "03:35"
+ },
+ "香川県": {
+  "squares": 1210,
+  "children": 113754,
+  "first": 86477,
+  "last": 95450,
+  "entries": 12,
+  "clock_first": "02:06",
+  "clock_last": "02:54"
+ },
+ "岡山県": {
+  "squares": 3389,
+  "children": 229409,
+  "first": 87036,
+  "last": 96552,
+  "entries": 27,
+  "clock_first": "02:09",
+  "clock_last": "03:00"
+ },
+ "鳥取県": {
+  "squares": 1286,
+  "children": 68089,
+  "first": 90599,
+  "last": 96837,
+  "entries": 20,
+  "clock_first": "02:28",
+  "clock_last": "03:02"
+ },
+ "島根県": {
+  "squares": 2419,
+  "children": 81881,
+  "first": 92337,
+  "last": 115110,
+  "entries": 31,
+  "clock_first": "02:38",
+  "clock_last": "04:49"
+ },
+ "愛媛県": {
+  "squares": 2064,
+  "children": 153753,
+  "first": 94936,
+  "last": 112865,
+  "entries": 24,
+  "clock_first": "02:52",
+  "clock_last": "04:36"
+ },
+ "広島県": {
+  "squares": 3592,
+  "children": 352514,
+  "first": 95457,
+  "last": 114700,
+  "entries": 36,
+  "clock_first": "02:55",
+  "clock_last": "04:47"
+ },
+ "大分県": {
+  "squares": 2460,
+  "children": 135387,
+  "first": 102853,
+  "last": 109732,
+  "entries": 23,
+  "clock_first": "03:38",
+  "clock_last": "04:18"
+ },
+ "宮崎県": {
+  "squares": 2267,
+  "children": 139842,
+  "first": 103238,
+  "last": 124411,
+  "entries": 27,
+  "clock_first": "03:40",
+  "clock_last": "05:40"
+ },
+ "鹿児島県": {
+  "squares": 3739,
+  "children": 205305,
+  "first": 104837,
+  "last": 126791,
+  "entries": 21,
+  "clock_first": "03:49",
+  "clock_last": "05:56"
+ },
+ "熊本県": {
+  "squares": 3208,
+  "children": 228341,
+  "first": 106096,
+  "last": 124338,
+  "entries": 37,
+  "clock_first": "03:56",
+  "clock_last": "05:39"
+ },
+ "福岡県": {
+  "squares": 3199,
+  "children": 661743,
+  "first": 107171,
+  "last": 119460,
+  "entries": 50,
+  "clock_first": "04:03",
+  "clock_last": "05:13"
+ },
+ "山口県": {
+  "squares": 2379,
+  "children": 153729,
+  "first": 110413,
+  "last": 115474,
+  "entries": 20,
+  "clock_first": "04:21",
+  "clock_last": "04:52"
+ },
+ "佐賀県": {
+  "squares": 1526,
+  "children": 108615,
+  "first": 117209,
+  "last": 122144,
+  "entries": 45,
+  "clock_first": "05:00",
+  "clock_last": "05:27"
+ },
+ "長崎県": {
+  "squares": 2516,
+  "children": 164282,
+  "first": 118716,
+  "last": 122533,
+  "entries": 22,
+  "clock_first": "05:08",
+  "clock_last": "05:29"
+ }
+}
