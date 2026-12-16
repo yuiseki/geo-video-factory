@@ -156,6 +156,11 @@ def load_buildings(city, zs, keep=None, touch_m=TOUCH_M, touch_color=YELLOW, war
     faces = np.c_[np.full(len(tris), 3), np.arange(len(tris) * 3).reshape(-1, 3)].ravel()
     mesh = pv.PolyData(pts, faces)
     mesh.cell_data['rgb'] = (np.clip(col, 0, 1) * 255).astype(np.uint8)
+    if warp is not None:
+        touch, b, shade = touch[inside], b[inside], shade[inside]
+    mesh.cell_data['touch'] = touch.astype(np.uint8)            # 冒頭の動き (opening/anim.py) で色を変えるため
+    mesh.cell_data['bid'] = b
+    mesh.cell_data['shade'] = shade[:, 0].astype(np.float32)
     print(f'{len(tris)} faces, {len(np.unique(b[touch]))} touching buildings', file=sys.stderr)
     return ap, mesh
 
