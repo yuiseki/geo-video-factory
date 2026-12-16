@@ -4,7 +4,7 @@
       uv run --no-project --with 'duckdb>=1.5.5' --with numpy --with pillow --with shapely \
       python thumbs.py
 
-Writes 6 candidates into projects/_ideas/skytree-shadow/thumbnails/candidates/
+Writes 6 candidates into projects/2026/12/16/skytree-shadow/thumbnails/candidates/
 and a mobile-scale contact sheet into thumbnails/candidates/_small.png:
 
   A-archive-vanish.jpg     公的調査ファイル型: 関東古地図 + 途中で消える実測の影 + 黒塗り伏字バー

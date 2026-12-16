@@ -4,7 +4,7 @@
 # Writes out/work/ (scene, photos, sun), out/sun3d_b/ (the morning past the tower) and out/sun3d_day/ (the day from above).
 set -euo pipefail
 O=$(cd "$(dirname "$0")" && pwd)
-REPO=$(cd "$O/../../../.." && pwd)
+REPO=$(git -C "$O" rev-parse --show-toplevel)
 LIM=(systemd-run --user --scope -q -p MemoryMax=24G -p MemorySwapMax=0 -p CPUQuota=800% --)
 PY=(uv run -q --no-project --with numpy --with pyproj --with shapely --with pillow --with DracoPy python)
 W=$O/out/work
@@ -20,7 +20,7 @@ read -r LON LAT GZ BOX < <("${LIM[@]}" "${PY[@]}" "$O/prep.py" "$W" 3000 "$TIMES
 # the day's sun, every 10 minutes from 8:10 to 15:50
 "${PY[@]}" - "$W/sun_day.json" <<'PYEOF'
 import datetime as dt, json, sys
-sys.path.insert(0, "projects/_ideas/skytree-shadow/trial")
+sys.path.insert(0, "projects/2026/12/16/skytree-shadow/trial")
 import numpy as np
 from sun import SKYTREE, sun_series
 m, az, alt, app = sun_series(dt.date(2026, 12, 22), *SKYTREE, step_min=1 / 6)

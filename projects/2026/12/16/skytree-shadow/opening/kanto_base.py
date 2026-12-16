@@ -13,7 +13,7 @@ from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = next(p for p in HERE.parents if (p / "packages" / "pipeline").is_dir())
 CACHE = REPO / "tmp" / ".cache" / "gsi" / "photo"
 Z = 12
 WEST, EAST, SOUTH, NORTH = 138.95, 140.75, 35.30, 36.30      # 毛呂山町 (139.28 E) to 行方市 (140.5 E) with room

@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = next(p for p in HERE.parents if (p / "packages" / "pipeline").is_dir())
 sys.path.insert(0, str(REPO / "packages" / "pipeline"))
 sys.path.insert(0, str(HERE.parent / "trial"))
 from sun import SKYTREE, sun_series  # noqa: E402
