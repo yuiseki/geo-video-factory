@@ -72,7 +72,9 @@ def load(box: Path, ap=AIRPORTS['RJFF']):
     parts = []
     for tile in man['tiles']:
         path = box / tile['glb']
-        kind = 'proxy' if 'proxy' in path.name else 'plateau'
+        if tile.get('kind') == 'city-shadow' or 'city-shadow' in path.name:
+            continue                              # 影は地面にかける幕で、形ではない (plateau_mesh.py と同じく外す)
+        kind = 'proxy' if tile.get('kind') == 'city-proxy' or 'proxy' in path.name else 'plateau'
         doc, binary = _glb(path)
         imgs = []
         for im in doc.get('images', []):
