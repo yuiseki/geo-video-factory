@@ -1,11 +1,11 @@
 # サンタは一晩で日本の子ども全員に届けられるか？
 
-- 段階: Production
-- 判断: Go (持ち主が冒頭 v0.1 を見て「良い感じ」、2026-12-16。アイデアを卒業)
-- 理由: 子どものいる 127,058 マスを回る道は約 20 万 km (地球 4.9 周)。日本の夜 12 時間で時速 1 万 6,000 km、1 人 3 ミリ秒。いちばん遠回りさせるのは小笠原の子どもで、北大東村から 1,083 km。平凡な主題 (5 体とも出した) だが、実際の子どもの分布で道を引いた答えと、日本のコンビニ 4 万店の巡回の記録、三太九郎、NORAD の起源話などの雑学で厚みが出る。9 章の案を research/findings.md に書いた。クリスマス (12 月 20〜25 日ごろ) に公開する。
-- 確かめた成果物: research/findings.md、research/trivia.md、trial/santa_route.py、trial/route_summary_census2020.json (道の全マスの順は tmp/.cache/santa-route/route.csv、コミットしない)、titles.md (全角 40 文字ルール準拠の 7 案)、thumbs.md、packaging/thumbs.py、thumbnails/candidates/ (A〜F の 6 案 + _small.png、すべて 1280x720 JPG、2 MB 未満)
-- 未解決の課題: 分けて解いた道が最短からどれだけ長いか (数 % と見込む)。trivia.md の未照合の項目 (NORAD の公式資料、三太九郎の原典、トナカイの速さ)。道を地図に描く絵の作り方 (Prototyping)。
-- 次の役割と作業: Production (脚本家、映像制作者)。冒頭 v0.1 (opening.md、opening/candidates/opening.mp4、60 秒) を本編の頭に使い、research/findings.md の 9 章の案から 10 分を超える本編を作る。冒頭が残した 3 つの謎 (遠回りの行き先、道の長さ、12 時間で間に合うか) を本編で順に回収する。A/B テストの題とサムネイルの 3 案ずつの選択と仕上げは専門のエージェント (2026-12-16 から)。公開枠は projects/_release/2026-12/2026-12-24-santa-delivers-jp/。
+- 段階: Release
+- 判断: Go (持ち主が本編 v0.1 の通しを見て「確認しました」、2026-12-16。公開枠へ置くよう指示)
+- 理由: 冒頭と 9 章の通し (12 分 24 秒) で、冒頭の 3 つの謎 (遠回りの行き先は小笠原の母島、道は 19 万 7,367 km、12 時間なら音速の 13 倍) を順に回収した。
+- 確かめた成果物: projects/_release/2026-12/2026-12-24-santa-delivers-jp/ の video.mp4 (12 分 24 秒、1920x1080 30 fps、H.264 と MP3、-15.2 LUFS、True Peak -1.7 dBTP)、description.txt (下書き、チャプター 10、3,300 字ほど)、titles.md (申し送り、本編で答える所の時刻)、空の ab-result.md
+- 未解決の課題: 台本の数字のうち出典に当たり直していないもの (子どもの割合、1955 年の子どもの数、音速と宇宙ステーションの速さ、サンタの物理の 3,000 倍)。戦闘機の写真と冬の雌のトナカイの写真は入っていない。BGM と効果音は無い。
+- 次の役割と作業: 題、サムネイル (thumbnails/ は空)、概要欄の仕上げは専門のエージェント。公開は持ち主が決めてから公開担当のエージェントへ。
 
 ## 履歴
 
@@ -17,3 +17,4 @@
 - 2026-12-16 Prototyping Go、アイデア卒業: 持ち主が冒頭 v0.1 を見て「良い感じです。アイデア卒業です。」。projects/_ideas/ から projects/2026/12/16/ へ移した。
 - 2026-12-16 Production の場: 脚本家として台本 v0.1 (script.md、9 章、語り 78 行 3,571 字、本編 11.4 分、冒頭と合わせて約 12.4 分) を書き、語りを合成して全行のカナを読んだ (body/narration.py、body/out/kana_all.txt)。章ごとの音声 (body/split_chapters.py)、共有の部品 (body/common.py)、章の決めごと (body/STYLE.md)、共有の数 (body/prep_data.py、body/data/)、結合 (body/join.sh)、章の雛形 (body/ch01〜ch09) を用意した。章はサブエージェントが 1 章ずつ担う。
 - 2026-12-16 本編 v0.1: 9 章をサブエージェントが 1 章ずつ書き出し、章をまとめる側で静止画を見て手直しを頼んだ (字幕と札の重なり、空の画面、色の意味)。字幕の部品は長い行を 3 行まで折り返し、それでも長い行は 1 文ずつにした。冒頭と 9 章をつないだ通しは body/candidates/full.mp4 (12 分 24 秒)。
+- 2026-12-16 枠の Release: 持ち主が通しを見て「確認しました」。projects/_release/2026-12/2026-12-24-santa-delivers-jp/ に video.mp4 (body/candidates/full.mp4 の音声だけを 2 パスの loudnorm で -24.8 から -15.2 LUFS へ、True Peak -1.7 dBTP、映像はそのまま)、description.txt (下書き、チャプターは書き出した冒頭と各章の実際の長さを足した時刻)、titles.md (申し送り)、空の ab-result.md を置いた。題、サムネイル、概要欄の仕上げは専門のエージェント。
