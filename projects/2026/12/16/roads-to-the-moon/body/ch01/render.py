@@ -98,16 +98,27 @@ MX = C.MX
 class Space0:
     """The opening's last picture, unchanged: tower, orange line, its labels, the dots, "？"."""
 
+    # the opening ends 1.03x in (compose.py: s *= 1 + 0.03 * ease((t - promise) / 6), promise at 71.6 s of a 79.9 s
+    # opening, so the push has finished). The picture and the lines are zoomed about the Earth's centre (EX, EY);
+    # the labels keep their size and follow the zoomed positions. The zoom eases back to 1.0 as the chapter starts.
+    PUSH, PUSH_T = 0.03, 1.8
+
     def __call__(self, t):
+        k = 1 + self.PUSH * (1 - ease(t / self.PUSH_T))
         im = space_bg()
         d = ImageDraw.Draw(im, "RGBA")
         C.tower_line(d)
         tip = C.road_line(d, [(ORANGE, EXP_KM)])
         C.dots_to_moon(d, tip[0])
-        C.space_labels(d)
-        text(d, (X0 - 6, EY + 38), f"高速道路 {kms(EXP_KM)} km", 30, fill=ORANGE, bold=True, stroke=3)
-        text(d, (X0 - 6, EY + 76), "東京の建物を積んだ塔 (前編)", 26, fill=AMBER, bold=True, stroke=3)
-        text(d, ((tip[0] + MX) / 2, EY - 40), "？", 190, anchor="ms", stroke=6)
+        if k > 1.00001:
+            im = im.transform(im.size, Image.AFFINE, (1 / k, 0, EX - EX / k, 0, 1 / k, EY - EY / k), Image.BICUBIC)
+        d = ImageDraw.Draw(im, "RGBA")
+        zx = lambda x: EX + (x - EX) * k
+        text(d, (EX, EY - 46), "地球", 44, anchor="ms", stroke=4)
+        text(d, (zx(MX), EY - 46), "月", 44, anchor="ms", stroke=4)
+        text(d, (zx(X0) - 6, EY + 38), f"高速道路 {kms(EXP_KM)} km", 30, fill=ORANGE, bold=True, stroke=3)
+        text(d, (zx(X0) - 6, EY + 76), "東京の建物を積んだ塔 (前編)", 26, fill=AMBER, bold=True, stroke=3)
+        text(d, (zx((tip[0] + MX) / 2), EY - 40), "？", 190, anchor="ms", stroke=6)
         return im, SPACE_CREDIT
 
 

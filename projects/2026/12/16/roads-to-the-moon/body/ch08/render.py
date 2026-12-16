@@ -6,7 +6,7 @@
 
 Scenes (each starts on its line of the narration):
   map      the 47 prefectures on the flat map of Japan; the legend first, the colours hidden while the question is
-           asked, then filled by the length of their roads (one new colour, violet); Hokkaido, then Ibaraki, outlined
+           asked, then filled by the length of their roads (one new colour, pink); Hokkaido, then Ibaraki, outlined
            in yellow with their cards                                                                   (lines 0-2)
   ibaraki  Ibaraki's shape, the cards "面積 24 位" and "人が住める土地の広さ 4 位", then its roads (OSM)    (line 3)
   chart    47 horizontal bars, longest first, axis from 0; the prefecture talked about yellow; Tokyo 23rd (line 4)
@@ -45,7 +45,7 @@ RINGS = {k: v["rings"] for k, v in SHAPES["prefectures"].items()}
 assert set(RINGS) == set(KM_OF), set(RINGS) ^ set(KM_OF)
 
 # ---------------------------------------------------------------- new colours (legend shown before they mean anything)
-PREF = (186, 132, 255)        # a prefecture's roads' length, on the map (violet; light = long)
+PREF = C.PREF_PINK            # a prefecture's roads' length, on the map (pink; light = long)
 LAND = (92, 104, 128)         # a prefecture's land, a shape (slate)
 ROADLAND = (232, 198, 140)    # the land under all the roads, gathered (sand)
 
@@ -135,7 +135,7 @@ def fade(im: Image.Image, a: float) -> Image.Image:
 
 
 def legend(d, x, y, a):
-    """The violet's meaning, shown before the colours: dark = short, light = long."""
+    """The pink's meaning, shown before the colours: dark = short, light = long."""
     if a <= 0:
         return
     C.card(d, (x - 24, y - 84, x + 460, y + 116), alpha=a)
@@ -148,8 +148,8 @@ def legend(d, x, y, a):
 
 
 def pref_colour(u):
-    """u: a prefecture's roads' length over the longest's (0..1), from dark violet to light."""
-    return mix((40, 26, 72), (226, 200, 255), 0.06 + 0.94 * u)
+    """u: a prefecture's roads' length over the longest's (0..1), from dark pink to light."""
+    return mix((52, 18, 36), (255, 170, 210), 0.06 + 0.94 * u)
 
 
 # ---------------------------------------------------------------- scene: the map of the 47 prefectures

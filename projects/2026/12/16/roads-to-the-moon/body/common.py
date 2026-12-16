@@ -324,7 +324,8 @@ def dots_to_moon(d, from_x, y=EY + 2, alpha=1.0, upto=1.0):
 
 # ---------------------------------------------------------------- the four kinds of road (the opening's panel)
 def kinds_panel(d, filled: dict, alpha=1.0, highlight=None):
-    """Top left, where the opening left it. filled: kind -> km shown (None = "？"). highlight: a kind to strengthen."""
+    """Top left, where the opening left it. filled: kind -> km shown (None = "？", in the kind's colour as the opening
+    ends with every kind lit). highlight: a kind to strengthen."""
     for i, (k, name) in enumerate(KINDS):
         y = 70 + i * 74
         c = ROAD[k]
@@ -333,7 +334,7 @@ def kinds_panel(d, filled: dict, alpha=1.0, highlight=None):
         text(d, (132, y + 2), name, 44, alpha=alpha, stroke=4)
         v = filled.get(k)
         val = f"{kms(v)} km" if v is not None else "？"
-        text(d, (470, y + 6), val, 40, fill=c if v is not None else (170, 170, 170), alpha=alpha, stroke=4,
+        text(d, (470, y + 6), val, 40, fill=c, alpha=alpha, stroke=4,
              bold=k == highlight)
 
 
