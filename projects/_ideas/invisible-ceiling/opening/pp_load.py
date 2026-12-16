@@ -2,8 +2,8 @@
 
 座標は packaging/scene.py と同じ (空港の標点を原点とする x 東、y 北、z は T.P.)。GLB の頂点は RTC 中心からの
 ECEF のずれで、glTF の Y-up の順 (ecef = rtc + (x, -z, y))。PLATEAU の建物の高さは楕円体高なので、
-福岡のジオイド高 (mesh.py で測った中央値 32.55 m) を引く。補った建物 (proxy) は PLATEAU++ v0.3.0 が
-東京のジオイド高 36.7 m で楕円体高にしているので、その分 (36.7 m) を引く。
+福岡のジオイド高 (mesh.py で測った中央値 32.55 m) を引く。補った建物 (proxy) は、PLATEAU++ v0.3.0 までは
+東京のジオイド高 36.7 m で楕円体高にしていたので、その版の範囲ではその分を引く (v0.3.1 で直った)。
 
     load(box_dir) -> [(pv.PolyData (tcoords と 'rgb' つき), np.ndarray 画像 or None, kind), ...]
 """
@@ -24,7 +24,7 @@ sys.path.insert(0, str(HERE.parent / 'trial'))
 from ceiling import AIRPORTS, _local  # noqa: E402
 
 GEOID_FUKUOKA = 32.55
-GEOID_PP_PROXY = 36.7       # plateau_pp.plateau_mesh.GEOID_M (東京の値)
+GEOID_PP_PROXY = 36.7       # PLATEAU++ v0.3.0 までの補完の建物 (東京の値)
 _CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 _N = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
@@ -68,6 +68,7 @@ def _acc(doc, binary, i):
 def load(box: Path, ap=AIRPORTS['RJFF']):
     import pyvista as pv
     man = json.loads((box / 'manifest.json').read_text())
+    old_proxy = man.get('plateau_pp', {}).get('version') == '0.3.0'
     parts = []
     for tile in man['tiles']:
         path = box / tile['glb']
@@ -79,7 +80,7 @@ def load(box: Path, ap=AIRPORTS['RJFF']):
             data = binary[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]
             imgs.append(np.asarray(Image.open(io.BytesIO(data)).convert('RGB')))
         rtc = np.array(tile['rtc'])
-        geoid = GEOID_PP_PROXY if kind == 'proxy' else GEOID_FUKUOKA
+        geoid = GEOID_PP_PROXY if kind == 'proxy' and old_proxy else GEOID_FUKUOKA
         for mesh in doc['meshes']:
             for prim in mesh['primitives']:
                 at = prim['attributes']

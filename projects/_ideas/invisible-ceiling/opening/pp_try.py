@@ -2,7 +2,7 @@ import sys, time, numpy as np
 from pathlib import Path
 """PLATEAU++ (福岡の中心部、天神～博多駅) を実寸で 3 枚試し描きする。out/pp-try/ に書く。"""
 O = Path(__file__).resolve().parent
-BOX = O.parents[3] / 'tmp/.cache/plateau-pp/v0.3.0/boxes/25d35851a4fd9e22'   # --bbox=130.390,33.580,130.425,33.597
+BOX = O.parents[3] / 'tmp/.cache/plateau-pp/v0.3.1/boxes/25d35851a4fd9e22'   # --bbox=130.390,33.580,130.425,33.597
 sys.path.insert(0, str(O))
 import pp_load, anim, scene, pyvista as pv
 t0 = time.time()
