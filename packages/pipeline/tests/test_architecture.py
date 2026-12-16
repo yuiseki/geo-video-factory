@@ -16,6 +16,7 @@ ALLOWED_DEPS: dict[str, set[str]] = {
     "geo": set(),
     "photos": set(),
     "narration": set(),
+    "landmarks": set(),
     "plateau_pp": {"geo"},
     "plateau_inf": {"plateau_pp", "photos"},
     "localize": {"geo", "photos", "plateau_pp", "plateau_inf"},
