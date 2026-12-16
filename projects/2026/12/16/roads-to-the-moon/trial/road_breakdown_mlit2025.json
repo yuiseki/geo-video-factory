@@ -1,0 +1,445 @@
+{
+ "breakdown_km": {
+  "total": 1231332.8,
+  "improved_19_5m_plus": 3900.3,
+  "improved_13_19_5m": 23225.8,
+  "improved_5_5_13m": 324432.9,
+  "improved_5_5m_plus": 351559.1,
+  "improved_under_5_5m": 444177.9,
+  "improved": 795737.0,
+  "unimproved_5_5m_plus": 8992.4,
+  "unimproved_3_5_5_5m": 59635.8,
+  "unimproved_under_3_5m": 366967.7,
+  "no_motor_traffic": 137310.4,
+  "unimproved": 435595.9,
+  "paved_cement": 55378.8,
+  "paved_asphalt": 300214.9,
+  "paved": 355593.7,
+  "light_paved": 668054.0,
+  "unpaved": 207684.0,
+  "road_excl_bridges_tunnels": 1212446.5,
+  "bridges_n_within": 691668,
+  "bridges_n_border": 748,
+  "bridges_km": 13862.5,
+  "tunnels_n_within": 10532,
+  "tunnels_n_border": 320,
+  "tunnels_km": 5024.5,
+  "under_5_5m": 870781.4
+ },
+ "prefectures": [
+  {
+   "name": "北海道",
+   "km": 90742.5,
+   "road_area_km2": 1518.44,
+   "cities": [
+    "札幌市"
+   ],
+   "moon": 0.2361,
+   "laps": 2.264
+  },
+  {
+   "name": "茨城県",
+   "km": 55655.0,
+   "road_area_km2": 336.75,
+   "cities": [],
+   "moon": 0.1448,
+   "laps": 1.389
+  },
+  {
+   "name": "愛知県",
+   "km": 50767.5,
+   "road_area_km2": 384.96,
+   "cities": [
+    "名古屋市"
+   ],
+   "moon": 0.1321,
+   "laps": 1.267
+  },
+  {
+   "name": "長野県",
+   "km": 48095.4,
+   "road_area_km2": 310.4,
+   "cities": [],
+   "moon": 0.1251,
+   "laps": 1.2
+  },
+  {
+   "name": "埼玉県",
+   "km": 47511.0,
+   "road_area_km2": 297.44,
+   "cities": [
+    "さいたま市"
+   ],
+   "moon": 0.1236,
+   "laps": 1.186
+  },
+  {
+   "name": "千葉県",
+   "km": 41272.3,
+   "road_area_km2": 294.14,
+   "cities": [
+    "千葉市"
+   ],
+   "moon": 0.1074,
+   "laps": 1.03
+  },
+  {
+   "name": "福島県",
+   "km": 39579.0,
+   "road_area_km2": 402.41,
+   "cities": [],
+   "moon": 0.103,
+   "laps": 0.988
+  },
+  {
+   "name": "福岡県",
+   "km": 38062.4,
+   "road_area_km2": 297.33,
+   "cities": [
+    "北九州市",
+    "福岡市"
+   ],
+   "moon": 0.099,
+   "laps": 0.95
+  },
+  {
+   "name": "新潟県",
+   "km": 37778.2,
+   "road_area_km2": 328.78,
+   "cities": [
+    "新潟市"
+   ],
+   "moon": 0.0983,
+   "laps": 0.943
+  },
+  {
+   "name": "静岡県",
+   "km": 37203.4,
+   "road_area_km2": 287.15,
+   "cities": [
+    "静岡市",
+    "浜松市"
+   ],
+   "moon": 0.0968,
+   "laps": 0.928
+  },
+  {
+   "name": "兵庫県",
+   "km": 36921.0,
+   "road_area_km2": 307.02,
+   "cities": [
+    "神戸市"
+   ],
+   "moon": 0.096,
+   "laps": 0.921
+  },
+  {
+   "name": "群馬県",
+   "km": 34994.2,
+   "road_area_km2": 226.85,
+   "cities": [],
+   "moon": 0.091,
+   "laps": 0.873
+  },
+  {
+   "name": "岩手県",
+   "km": 33701.7,
+   "road_area_km2": 334.05,
+   "cities": [],
+   "moon": 0.0877,
+   "laps": 0.841
+  },
+  {
+   "name": "岡山県",
+   "km": 32546.7,
+   "road_area_km2": 232.15,
+   "cities": [
+    "岡山市"
+   ],
+   "moon": 0.0847,
+   "laps": 0.812
+  },
+  {
+   "name": "岐阜県",
+   "km": 30946.9,
+   "road_area_km2": 219.68,
+   "cities": [],
+   "moon": 0.0805,
+   "laps": 0.772
+  },
+  {
+   "name": "広島県",
+   "km": 29374.4,
+   "road_area_km2": 252.62,
+   "cities": [
+    "広島市"
+   ],
+   "moon": 0.0764,
+   "laps": 0.733
+  },
+  {
+   "name": "鹿児島県",
+   "km": 27540.8,
+   "road_area_km2": 267.26,
+   "cities": [],
+   "moon": 0.0716,
+   "laps": 0.687
+  },
+  {
+   "name": "熊本県",
+   "km": 26243.3,
+   "road_area_km2": 224.66,
+   "cities": [
+    "熊本市"
+   ],
+   "moon": 0.0683,
+   "laps": 0.655
+  },
+  {
+   "name": "神奈川県",
+   "km": 25950.9,
+   "road_area_km2": 189.82,
+   "cities": [
+    "横浜市",
+    "川崎市",
+    "相模原市"
+   ],
+   "moon": 0.0675,
+   "laps": 0.648
+  },
+  {
+   "name": "宮城県",
+   "km": 25630.9,
+   "road_area_km2": 256.27,
+   "cities": [
+    "仙台市"
+   ],
+   "moon": 0.0667,
+   "laps": 0.64
+  },
+  {
+   "name": "三重県",
+   "km": 25628.2,
+   "road_area_km2": 190.35,
+   "cities": [],
+   "moon": 0.0667,
+   "laps": 0.64
+  },
+  {
+   "name": "栃木県",
+   "km": 25164.8,
+   "road_area_km2": 198.8,
+   "cities": [],
+   "moon": 0.0655,
+   "laps": 0.628
+  },
+  {
+   "name": "東京都",
+   "km": 24458.5,
+   "road_area_km2": 190.22,
+   "cities": [],
+   "moon": 0.0636,
+   "laps": 0.61
+  },
+  {
+   "name": "秋田県",
+   "km": 23928.1,
+   "road_area_km2": 222.86,
+   "cities": [],
+   "moon": 0.0622,
+   "laps": 0.597
+  },
+  {
+   "name": "宮崎県",
+   "km": 20288.6,
+   "road_area_km2": 187.3,
+   "cities": [],
+   "moon": 0.0528,
+   "laps": 0.506
+  },
+  {
+   "name": "青森県",
+   "km": 20215.9,
+   "road_area_km2": 177.72,
+   "cities": [],
+   "moon": 0.0526,
+   "laps": 0.504
+  },
+  {
+   "name": "大阪府",
+   "km": 19986.1,
+   "road_area_km2": 177.53,
+   "cities": [
+    "大阪市",
+    "堺市"
+   ],
+   "moon": 0.052,
+   "laps": 0.499
+  },
+  {
+   "name": "大分県",
+   "km": 18693.4,
+   "road_area_km2": 177.01,
+   "cities": [],
+   "moon": 0.0486,
+   "laps": 0.466
+  },
+  {
+   "name": "愛媛県",
+   "km": 18456.5,
+   "road_area_km2": 162.95,
+   "cities": [],
+   "moon": 0.048,
+   "laps": 0.461
+  },
+  {
+   "name": "島根県",
+   "km": 18317.0,
+   "road_area_km2": 147.14,
+   "cities": [],
+   "moon": 0.0477,
+   "laps": 0.457
+  },
+  {
+   "name": "長崎県",
+   "km": 18119.8,
+   "road_area_km2": 141.74,
+   "cities": [],
+   "moon": 0.0471,
+   "laps": 0.452
+  },
+  {
+   "name": "山形県",
+   "km": 17014.2,
+   "road_area_km2": 186.0,
+   "cities": [],
+   "moon": 0.0443,
+   "laps": 0.425
+  },
+  {
+   "name": "山口県",
+   "km": 16835.0,
+   "road_area_km2": 155.52,
+   "cities": [],
+   "moon": 0.0438,
+   "laps": 0.42
+  },
+  {
+   "name": "京都府",
+   "km": 15784.9,
+   "road_area_km2": 130.59,
+   "cities": [
+    "京都市"
+   ],
+   "moon": 0.0411,
+   "laps": 0.394
+  },
+  {
+   "name": "徳島県",
+   "km": 15423.9,
+   "road_area_km2": 104.17,
+   "cities": [],
+   "moon": 0.0401,
+   "laps": 0.385
+  },
+  {
+   "name": "高知県",
+   "km": 14378.6,
+   "road_area_km2": 118.17,
+   "cities": [],
+   "moon": 0.0374,
+   "laps": 0.359
+  },
+  {
+   "name": "富山県",
+   "km": 14095.5,
+   "road_area_km2": 129.68,
+   "cities": [],
+   "moon": 0.0367,
+   "laps": 0.352
+  },
+  {
+   "name": "和歌山県",
+   "km": 13952.9,
+   "road_area_km2": 103.67,
+   "cities": [],
+   "moon": 0.0363,
+   "laps": 0.348
+  },
+  {
+   "name": "石川県",
+   "km": 13238.5,
+   "road_area_km2": 129.18,
+   "cities": [],
+   "moon": 0.0344,
+   "laps": 0.33
+  },
+  {
+   "name": "奈良県",
+   "km": 12816.4,
+   "road_area_km2": 90.38,
+   "cities": [],
+   "moon": 0.0333,
+   "laps": 0.32
+  },
+  {
+   "name": "滋賀県",
+   "km": 12767.8,
+   "road_area_km2": 118.02,
+   "cities": [],
+   "moon": 0.0332,
+   "laps": 0.319
+  },
+  {
+   "name": "山梨県",
+   "km": 11347.3,
+   "road_area_km2": 86.31,
+   "cities": [],
+   "moon": 0.0295,
+   "laps": 0.283
+  },
+  {
+   "name": "福井県",
+   "km": 11154.6,
+   "road_area_km2": 101.3,
+   "cities": [],
+   "moon": 0.029,
+   "laps": 0.278
+  },
+  {
+   "name": "佐賀県",
+   "km": 11089.2,
+   "road_area_km2": 100.01,
+   "cities": [],
+   "moon": 0.0288,
+   "laps": 0.277
+  },
+  {
+   "name": "香川県",
+   "km": 10370.3,
+   "road_area_km2": 83.67,
+   "cities": [],
+   "moon": 0.027,
+   "laps": 0.259
+  },
+  {
+   "name": "鳥取県",
+   "km": 9019.8,
+   "road_area_km2": 88.86,
+   "cities": [],
+   "moon": 0.0235,
+   "laps": 0.225
+  },
+  {
+   "name": "沖縄県",
+   "km": 8269.6,
+   "road_area_km2": 85.49,
+   "cities": [],
+   "moon": 0.0215,
+   "laps": 0.206
+  }
+ ],
+ "prefectures_sum_km": 1231332.9,
+ "road_area_km2": 10752.8,
+ "longest_first_prefectures_to_reach_moon": 8
+}
