@@ -32,7 +32,7 @@ for name, m, dist in pa["municipalities_sequence"]:
         lon, lat = tip(m + 0.2)
         places[key] = {"lon": lon, "lat": lat, "jst_min": m, "dist_m": dist, "pref_name": name}
 f, l = pa["tip_first"], pa["tip_last"]
-places["毛呂山町の丘"] = {"lon": f[5], "lat": f[4], "jst_min": f[0], "dist_m": f[3]}
+places["ときがわ町の尾根"] = {"lon": f[5], "lat": f[4], "jst_min": f[0], "dist_m": f[3]}
 places["行方市の端"] = {"lon": l[5], "lat": l[4], "jst_min": l[0], "dist_m": l[3]}
 places["十条駅のあたり"] = {"lon": 139.7158, "lat": 35.7558, "jst_min": 7 * 60 + 1, "dist_m": 9960,
                       "note": "the dark (half-sun) shadow's farthest point in the morning (findings.md)"}

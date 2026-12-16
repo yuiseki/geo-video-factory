@@ -108,7 +108,8 @@ def dem(lat, lon, z=12):
 def trace(H, base_z, alt_deg, bearing, max_d=150000.0, step=30.0):
     """塔の高さ H の点から下る光線が地面に当たる水平距離 (m)。当たらなければ NaN。"""
     d = np.arange(step, max_d + step, step)
-    ray = H + base_z - d * math.tan(math.radians(alt_deg)) - d * d * (1 - K_REFR) / (2 * R_EARTH)
+    # the ground drops below the tangent plane by d^2/2R, refraction bends the ray down by k of that (test_trace.py)
+    ray = H + base_z - d * math.tan(math.radians(alt_deg)) + d * d * (1 - K_REFR) / (2 * R_EARTH)
     # 光線が地面より十分高い間は標高を見なくてよい (関東の山は 2600 m 未満)
     cand = ray < 2600
     if not cand.any():

@@ -23,7 +23,7 @@ class TestCommon(unittest.TestCase):
         self.assertLess(ch.at(0), ch.at(0, "スカイツリ"))
 
     def test_places_the_script_names(self):
-        for k in ["毛呂山町の丘", "志木駅", "板橋本町駅", "西ケ原駅", "田端駅", "台東区", "葛飾区", "松戸市", "市川市",
+        for k in ["ときがわ町の尾根", "毛呂駅", "志木駅", "飛鳥山駅", "西ケ原駅", "田端駅", "台東区", "葛飾区", "松戸市", "市川市",
                   "北国分駅", "元山駅", "柏市", "我孫子市", "行方市の端", "十条駅のあたり", "矢切駅のあたり"]:
             self.assertIn(k, C.PLACES)
 

@@ -14,7 +14,7 @@
   - 札とチャート: `proof_tag(d, n)` (理由 n/2、7 章と 8 章だけ)、`card`、`hbars` (横棒、軸は 0 から)、`dark_bg`。
   - 写真とイラスト: `photo(ファイル名)` と `photo_frame()`、`irasutoya(name, height)` と `bob()`。
   - 字幕と出典: `subtitles(d, t, ch)`、`credit_bar(d, credits(...))`。書き出し `render(frame, ch, out)`、一覧 `contact_sheet()`。
-- 場所: `common.PLACES` (`data/places.json`、研究の影の先の点。駅は `志木駅` のように「駅」つき、市区町村は `板橋区`、ほかに `毛呂山町の丘`、`行方市の端`、`十条駅のあたり`、`矢切駅のあたり`、`東京スカイツリー`)。
+- 場所: `common.PLACES` (`data/places.json`、研究の影の先の点。駅は `志木駅` のように「駅」つき、市区町村は `板橋区`、ほかに `ときがわ町の尾根`、`行方市の端`、`十条駅のあたり`、`矢切駅のあたり`、`東京スカイツリー`)。
 - 数字: `common.SUMMARY` (`../trial/out/summary.json`)、`common.PATH_AREA` (`../trial/out/path_and_area.json`)、`../trial/out/winter_minutes.json`、`../research/findings.md`、`../research/trivia.md`、模型は `packages/pipeline/landmarks/tokyo_skytree/` (README.md と research/sources.md)。台本の数字と違ったら、台本ではなく報告に書く。
 - 新しい 3D が要ると思ったら、作らずに報告に書く。Blender を動かさない。
 - 写真: Wikimedia Commons の CC0、パブリックドメイン、CC BY だけ。CC BY-SA と NC は使わない (ハッシュでも止められる)。1 章 3 枚まで。取ったファイルは `<repo>/tmp/.cache/skytree-shadow/photos/` に置き、ページの URL、作者、ライセンスを報告に書く。CC BY は出典の帯に「写真: 作者 / Wikimedia Commons (CC BY x.x)」、切り抜いたら「切り抜き」と添える。米国政府 (NASA など) の著作物はパブリックドメインとして使ってよい。写真が見つからなければ図で描く。

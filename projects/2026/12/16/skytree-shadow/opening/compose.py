@@ -11,7 +11,7 @@ Cuts (keys from narration.py):
   city3d   anomaly, tower   3D, 7:25 to 8:03: the tower's shadow runs away from the camera and shortens; it is dark
                             at the foot and fades out partway. On 消える, a red ring and "？" where half the sun is hidden.
   kanto    far, fade, speed the Kanto photo map at 6:50: the geometric shadow (white dashes) draws out to the hill in
-                            毛呂山町, 55 km; then the shadow one sees (black, as dark as the share of the sun it hides) and
+                            ときがわ町の尾根, 65 km; then the shadow one sees (black, as dark as the share of the sun it hides) and
                             a red ring and "？" where it fades; then the clock runs and the tip races back to the city.
   day3d    calc             3D from above, 8:10 to 15:50: the shadow turns from north-west to north-east (a sundial).
   promise  promise          back to the 3D morning, slow push to the tower; the series' name.
@@ -43,7 +43,7 @@ WHITE, YELLOW, RED = (255, 255, 255), (255, 214, 64), (235, 36, 36)
 SUN = np.array([255, 216, 74], float)
 SHADE = np.array([43, 61, 143], float)
 SKYTREE = (139.8107, 35.710063)              # lon, lat
-MOROYAMA = (139.28065717, 35.94761854)       # the tip at 6:49:48 (winter_minutes.json, terrain_634_pt)
+MOROYAMA = (139.18070114, 35.99199748)       # the tip at 6:49:48: the ridge in Tokigawa (winter_minutes.json, terrain_634_pt)
 TOWNS = [("川越市", (139.4856, 35.9251)), ("志木市", (139.5803, 35.8366)), ("和光市", (139.6125, 35.7812)),
          ("板橋区", (139.7094, 35.7512))]     # the city and ward offices on the morning's path (findings.md)
 LEAD = 0.25                                  # a cut starts this long before its first line
@@ -385,8 +385,8 @@ class Opening:
         tf, tfa, tsp = self.at("far"), self.at("fade"), self.at("speed")
         # the window: the whole line from the tower to 毛呂山町, then a little closer for the race
         zin = ease((t - tsp) / 1.2)
-        centre = (139.53 + 0.08 * zin, 35.835 - 0.03 * zin)
-        bg, P, m_per_px = K.view(centre, 86 - 22 * zin)
+        centre = (139.48 + 0.06 * zin, 35.855 - 0.02 * zin)
+        bg, P, m_per_px = K.view(centre, 100 - 18 * zin)
         st = P(*SKYTREE)
         # time: 6:50 until the race; the race runs the clock 6:50 -> 7:40 (slow at first: the tip is fast then)
         race_u = ease((t - (tsp + self.L["speed"]["phrases"][2][1] - 0.2)) / 4.6)
@@ -396,7 +396,7 @@ class Opening:
         tip_ll = K.tip(max(jm, 6 * 60 + 50))
         tip = P(*tip_ll)
         # 1. the geometric shadow: white dashes from the tower to the tip, drawn on "埼玉県の丘まで"
-        t0, t1 = self.at("far", "サイタマ") - 1.2, self.at("far", "ゴジュウ") + 0.3
+        t0, t1 = self.at("far", "サイタマ") - 1.2, self.at("far", "ロクジュウ") + 0.3
         u = ease((t - t0) / (t1 - t0))
         if u > 0:
             end = (st[0] + (tip[0] - st[0]) * u, st[1] + (tip[1] - st[1]) * u)
@@ -427,11 +427,11 @@ class Opening:
         # labels of the far phase
         if u > 0.3 and t < tsp - 0.2:
             mx, my = (st[0] + tip[0]) / 2, (st[1] + tip[1]) / 2
-            text(d, (mx + 10, my - 40), "55km", 84, fill=YELLOW, anchor="ms", alpha=ramp(t, t1 - 0.5, 0.3), stroke=7)
+            text(d, (mx + 10, my - 40), "65km", 84, fill=YELLOW, anchor="ms", alpha=ramp(t, t1 - 0.5, 0.3), stroke=7)
             text(d, (mx - 120, my + 70), "計算上の影の先", 40, alpha=ramp(t, t1 - 0.3, 0.3), stroke=5, anchor="ms")
         tn = self.at("far", "サイタマ")
         if tn <= t < tsp - 0.2:
-            text(d, (tip[0], tip[1] - 34), "埼玉県毛呂山町", 56, anchor="ms", alpha=ramp(t, tn, 0.25), stroke=6)
+            text(d, (tip[0], tip[1] - 34), "埼玉県ときがわ町", 56, anchor="ms", alpha=ramp(t, tn, 0.25), stroke=6)
         # 3. the race: the tip (red, look here) with a short trail, and the dashes shrink behind it
         if t >= tsp - 0.2:
             trail = [P(*K.tip(max(jm - k * 0.6, 6 * 60 + 50))) for k in range(6)]

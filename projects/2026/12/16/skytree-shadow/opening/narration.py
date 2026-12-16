@@ -4,7 +4,7 @@
 
 The opening (skytree-shadow), an episode of the series 「地理異変探索室」 (an anomaly of one day, docs/plans/
 monetization.md 18-23): on the winter solstice the shadow of Tokyo Skytree crosses the city and fades away partway.
-The geometric shadow reaches a hill in Saitama 55 km away; the dark shadow one sees ends far short of it; the tip
+The geometric shadow reaches a ridge in Saitama 65 km away; the dark shadow one sees ends far short of it; the tip
 races like a Shinkansen just after sunrise. The reason (the sun is a disc, the tower is thin) is kept for the
 closing line, and the visible length (about 15 km) for the body.
 
@@ -36,7 +36,7 @@ GAPS = {"tower": 0.5, "far": 0.5, "fade": 0.6, "speed": 0.5, "calc": 0.5}   # a 
 LINES = [
     ("anomaly", "冬至の東京に、年に一度の異変が起きます。"),
     ("tower", "東京でいちばん高い塔、スカイツリーの影が、街を横切り、途中で消えるのです。"),
-    ("far", "高さ634mの塔なら、冬至の朝、影の先は、埼玉県の丘まで、55kmも伸びるはずです。"),
+    ("far", "高さ634mの塔なら、冬至の朝、影の先は、埼玉県の山まで、65kmも伸びるはずです。"),
     ("fade", "ところが、目に見える黒い影は、ずっと手前で、ぼやけて消えてしまいます。"),
     ("speed", "しかも、日の出の直後、影の先は、新幹線のような速さで、街を駆け抜けます。"),
     ("calc", "冬至の一日の太陽と、地形と、地球の丸みから、影を計算しました。"),
