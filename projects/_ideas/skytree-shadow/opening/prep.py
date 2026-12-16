@@ -29,7 +29,7 @@ def bbox_around(lon, lat, half):
 def main(work, half, times):
     from plateau_pp import plateau_pp
     from plateau_pp.gsi_dem_grid import dem_grid_sampler
-    from plateau_pp.plateau_mesh import GEOID_M
+    from plateau_pp.geoid import geoid_height
     from shared_cache import gsi_dir
     work = Path(work); work.mkdir(parents=True, exist_ok=True)
     lat, lon = SKYTREE
@@ -39,10 +39,11 @@ def main(work, half, times):
     e = [float(np.interp(x, m, app)) for x in mins]
     (work / "sun.json").write_text(json.dumps({"az": a, "el": e, "jst_min": mins}))
     ground = float(dem_grid_sampler(bbox_around(lon, lat, 200), gsi_dir())(np.array([lon]), np.array([lat]))[0])
-    box = plateau_pp.cached(bbox_around(lon, lat, float(half)))
+    # the buildings are only needed to build the scene; once it exists, do not rebuild them for a newer PLATEAU++
+    box = "-" if (work / "scene.blend").exists() else plateau_pp.cached(bbox_around(lon, lat, float(half)))
     for x, aa, ee in zip(mins, a, e):
         print(f"{x // 60}:{x % 60:02d} az {aa:.2f} el {ee:.2f}", file=sys.stderr)
-    print(lon, lat, round(ground + GEOID_M, 2), box)
+    print(lon, lat, round(ground + geoid_height(lon, lat), 2), box)
 
 
 if __name__ == "__main__":

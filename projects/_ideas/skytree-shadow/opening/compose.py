@@ -50,8 +50,11 @@ LEAD = 0.25                                  # a cut starts this long before its
 CREDIT = ("3D 都市モデル: PLATEAU (国土交通省) を加工 (スカイツリーは太さを仮定した模型)、空中写真: 地理院タイル (全国最新写真) を加工、"
           "太陽: NOAA の式で計算、VOICEVOX:四国めたん")
 SUN_HALF = math.radians(0.2665)
-# trial/shadow.py TOWER_WIDTH, the same assumption as the 3D model
-TOWER_WIDTH = [(0, 60.0), (100, 52.0), (200, 45.0), (300, 40.0), (350, 40.0), (450, 34.0), (495, 18.0), (500, 8.0), (634, 3.0)]
+# the opaque (steel) width of the LOD3 Skytree seen from the morning sun (azimuth 125 degrees), every 1 m: a far shadow
+# blurs into the average of the lattice, so its darkness follows the steel, not the outline (render.sh writes it with
+# landmarks.tokyo_skytree.silhouette)
+_TW = np.loadtxt(Path(__file__).resolve().parent / "out" / "work" / "tower_width_az125.csv", delimiter=",", skiprows=1)
+TOWER_WIDTH = list(zip(_TW[:, 0], _TW[:, 1]))
 
 _fonts: dict = {}
 

@@ -28,6 +28,20 @@ mins = list(range(8 * 60 + 10, 15 * 60 + 51, 10))
 json.dump({"az": [float(np.interp(x, m, az)) for x in mins], "el": [float(np.interp(x, m, app)) for x in mins],
            "jst_min": mins}, open(sys.argv[1], "w"))
 PYEOF
+# the LOD3 Skytree (always rebuilt: it is quick, and the model may have changed)
+(cd packages/pipeline && "${LIM[@]}" "${PY[@]}" -m landmarks.tokyo_skytree.build "$W/skytree_lod3.glb")
+# its opaque width seen from the morning sun, for the map's visible shadow (compose.py)
+(cd packages/pipeline && "${LIM[@]}" "${PY[@]}" - "$W/tower_width_az125.csv" <<'PYEOF'
+import sys
+import numpy as np
+from landmarks.tokyo_skytree import silhouette
+hs = np.arange(0, 634.5, 1.0)
+op, ou = silhouette.opaque_width(125.0, hs), silhouette.outer_width(125.0, hs)
+with open(sys.argv[1], "w") as f:
+    f.write("height_m,opaque_m,outline_m\n")
+    f.writelines(f"{h:.0f},{a:.3f},{b:.3f}\n" for h, a, b in zip(hs, op, ou))
+PYEOF
+)
 export SUN3D_ORTHO=$W/ortho.png,4500 SUN3D_FAR=$W/far.png,40000
 # the morning, 7:25 to 9:40 (indices 11.. of sun.json), from the south-east past the tower
 SUN3D_POINTS=$W/points.json "${LIM[@]}" blender -b "$W/scene.blend" -P "$O/sun3d_blender.py" -- "$O/out/sun3d_b" "$W/sun.json" \
