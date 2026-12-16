@@ -9,6 +9,7 @@ road.json: 北海道道111号 静内中札内線 (日高横断道路) from the O
 The unbuilt length (21.3 km) is the 北海道開発局's (script.md, chapter 9), not the straight line between the ends.
 """
 import json
+from collections import Counter
 import math
 from pathlib import Path
 
@@ -35,10 +36,13 @@ def main():
         pts = [[round(float(x), 6), round(float(y), 6)] for x, y in
                (p.split() for p in wkt.replace("LINESTRING (", "").replace(")", "").split(","))]
         lines.append({"osm_id": oid, "access": acc, "coords": pts})
-    ends = sorted({tuple(p) for l in lines for p in (l["coords"][0], l["coords"][-1]) if 142.6 < p[0] < 143.0})
-    best = max(((ends[i + 1][0] - ends[i][0], ends[i], ends[i + 1]) for i in range(len(ends) - 1)))
-    west, east = best[1], best[2]
+    # A dead end is an endpoint that touches only one way. The two dead ends nearest the circle's centre
+    # are the ends of the built road either side of the unbuilt middle. (Sorting all endpoints by longitude
+    # and taking the widest jump picked a point 4.5 km short of the Shizunai dead end.)
     centre = (C["lon"], C["lat"])
+    touch = Counter(tuple(p) for l in lines for p in (l["coords"][0], l["coords"][-1]))
+    dead = sorted((p for p, n in touch.items() if n == 1), key=lambda p: km(p, centre))[:2]
+    west, east = sorted(dead)
     out = {"source": "OSM Japan extract 2026-08-31", "name": "北海道道111号 静内中札内線",
            "circle": {"lon": C["lon"], "lat": C["lat"], "r_km": C["r_land_1km"]},
            "gap": {"shizunai_end": list(west), "nakasatsunai_end": list(east),
