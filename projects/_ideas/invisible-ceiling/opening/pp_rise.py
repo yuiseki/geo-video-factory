@@ -1,7 +1,7 @@
 """実寸の PLATEAU++ (福岡の中心部) を、本物の面の形をした黒い板が下からせり上がって飲み込む試し。
 
 板は面 (scene.ceiling_surface、建物のある範囲だけ) を下にずらしたもの。ずれ d を、板の全体が地面の下にある所から面の 6 m 下まで上げ、面の 6 m 下と 1 m 上の間を 2 往復して、0 m で止める。
-左上に「板より上に出ている建物」の数を出す。建物は pp_load.building_tops で ID ごとに数える。
+左上に「板より上に出ている建物」の数とその割合 (この範囲の全部の建物に対して) と、板の平らな部分の海抜 (地面から出てから) を出す。建物は pp_load.building_tops で ID ごとに数える。
 out/pp-rise/ にフレーム、candidates/pp-rise.mp4 (1080p30、H.264 と無音の MP3) に書き出す。
     python pp_rise.py            # 全部
     RISE_STEP=30 python pp_rise.py   # 1 秒に 1 枚だけ (試し)
@@ -43,10 +43,12 @@ ex0, ey0 = scene.xy(130.390, 33.580); ex1, ey1 = scene.xy(130.425, 33.597)
 plate = scene.ceiling_surface(ap, 1.0, extent=(ex0 - 300, ey0 - 300, ex1 + 300, ey1 + 300), step=40.0)   # 建物のある範囲だけ
 z_true = plate.points[:, 2].copy()
 D0 = -(z_true.max() - GROUND_TP + 1.0)              # 板の全体が地面の下から始まる
+FLAT = float(z_true.min())                          # 板の平らな部分 (水平表面) の海抜、54.1 m
 p.add_mesh(plate, color=(0.03, 0.03, 0.04), ambient=0.3, diffuse=0.4, specular=0.15)
 p.enable_anti_aliasing('ssaa')
 tx, ty = scene.xy(130.4040, 33.5895)
 font_l, font_n = ImageFont.truetype(FONT, 40, index=0), ImageFont.truetype(FONT, 96, index=0)
+font_p = ImageFont.truetype(FONT, 56, index=0)
 n_rise, n_swing = int(RISE_S * FPS), int(SWING_S * FPS)
 n_all = n_rise + n_swing + int(HOLD_S * FPS)
 for f in range(0, n_all, STEP):
@@ -68,6 +70,13 @@ for f in range(0, n_all, STEP):
     n = int((margin > d).sum())
     dr.text((70, 60), '黒い板より上に出ている建物', font=font_l, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
     dr.text((70, 110), f'{n:,} 棟', font=font_n, fill=(255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0))
+    pct = 100 * n / len(margin)                     # この範囲の全部の建物に対する割合
+    x_pct = 70 + dr.textlength(f'{n:,} 棟', font=font_n) + 30
+    dr.text((x_pct, 150), f'({pct:.2f}%)' if pct < 1 else f'({pct:.1f}%)', font=font_p, fill=(255, 255, 255), stroke_width=5, stroke_fill=(0, 0, 0))
+    h = FLAT + d                                    # 板の平らな部分の海抜 (T.P.)
+    if h > GROUND_TP + 0.5:                         # 地面から出てから出す
+        dr.text((70, 250), '板の高さ', font=font_l, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+        dr.text((70, 300), f'海抜 {h:.1f} m', font=font_n, fill=(255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0))
     a.save(OUT / f'{f:04d}.png')
 print('frames', round(time.time() - t0, 1), 's', file=sys.stderr)
 if STEP == 1:
