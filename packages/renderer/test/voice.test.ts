@@ -43,6 +43,8 @@ test('prepareNarration in draft mode lays out subtitles, reactions and credits d
   const result = await prepareNarration(spec, tmp, { noVoice: true, projectDir: tmp });
   assert.equal(result.wav, null);
   assert.deepEqual(result.credits, ['音声：VOICEVOX:ずんだもん', '音声：VOICEVOX:四国めたん']);
+  // the voice is credited in the description (credits.txt), not on screen: VOICEVOX's terms accept either (owner, 2026-12-16)
+  assert.equal(spec.credits, undefined);
   assert.equal(spec.shots[0]!.duration, 2.6);
   const overlays = spec.shots[0]!.overlays!;
   assert.equal(overlays.filter((o) => o.type === 'subtitle').length, 2);

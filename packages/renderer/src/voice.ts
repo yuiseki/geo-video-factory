@@ -323,7 +323,8 @@ export async function prepareNarration(
       }),
     ),
   ];
-  spec.credits = [...(spec.credits ?? []), ...credits];
+  // The voice credit goes to credits.txt for the description, not into the credit bar: VOICEVOX's terms accept the
+  // description or the video (owner, 2026-12-16: a stricter rule of our own was not wanted).
   fs.writeFileSync(path.join(outDir, 'credits.txt'), credits.join('\n') + '\n');
   if (noVoice) return { wav: null, credits };
 
