@@ -8,7 +8,7 @@ Exploration data trial/out/winter_minutes.json (trial/shadow.py: the sun and the
 Writes candidates/opening.mp4 (1920x1080, 30 fps, H.264 + MP3 so VS Code can play it).
 
 Cuts (keys from narration.py):
-  city3d   anomaly, tower   3D, 7:25 to 9:40: the tower's shadow runs away from the camera and shortens; it is dark
+  city3d   anomaly, tower   3D, 7:25 to 8:03: the tower's shadow runs away from the camera and shortens; it is dark
                             at the foot and fades out partway. On 消える, a red ring and "？" where half the sun is hidden.
   kanto    far, fade, speed the Kanto photo map at 6:50: the geometric shadow (white dashes) draws out to the hill in
                             毛呂山町, 55 km; then the shadow one sees (black, as dark as the share of the sun it hides) and
@@ -306,11 +306,11 @@ class Opening:
         name = list(self.cuts)[-1]
         return name, *self.cuts[name]
 
-    # 3D morning: 7:25 at the start, 9:40 at the end of the cut, faster at first (the shadow is long and slow to move
-    # on screen), then slower as the tip comes into the frame
+    # 3D morning: 7:25 to 8:03, slowing toward the end; after about 8:10 the shortened shadow hides behind the tower
+    # in this view, so the ring on 消える lands near 8:00 while the shadow's end is still in sight above the tower
     def morning_min(self, t, a, b):
         u = (t - a) / (b - a)
-        return 7 * 60 + 25 + (9 * 60 + 40 - (7 * 60 + 25)) * (1 - (1 - u) ** 1.6)
+        return 7 * 60 + 25 + 38 * (1 - (1 - u) ** 1.4)
 
     def frame(self, i):
         t = i / FPS
@@ -331,11 +331,11 @@ class Opening:
         elif name == "day3d":
             u = (t - a) / (b - a)
             jm = min(8 * 60 + 10 + 460 * ease(u * 1.05), 15 * 60 + 50)
-            base = self.day.at(jm) if self.day else self.morning.at(9 * 60 + 40)
+            base = self.day.at(jm) if self.day else self.morning.at(8 * 60 + 3)
             clock_label(d, jm)
         else:  # promise: the morning's last image, a slow push to the tower, and the series' name
             u = (t - a) / (b - a)
-            base = zoom_crop(self.morning.at(9 * 60 + 40), 1 + 0.25 * ease(u), 1015, 760)
+            base = zoom_crop(self.morning.at(8 * 60 + 3), 1 + 0.25 * ease(u), 965, 560)
             ts = self.at("promise", "イヘンオ")
             if t >= ts:
                 k = pop(t, ts)
