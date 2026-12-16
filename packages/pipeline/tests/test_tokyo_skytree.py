@@ -11,6 +11,7 @@ from support import import_pipeline
 shell = import_pipeline("landmarks.tokyo_skytree.shell")
 mesh = import_pipeline("landmarks.tokyo_skytree.mesh")
 gltf = import_pipeline("landmarks.tokyo_skytree.gltf")
+build = import_pipeline("landmarks.tokyo_skytree.build")
 
 
 def extent(points, azimuth_deg):
@@ -112,6 +113,22 @@ class GltfTests(unittest.TestCase):
         pos = doc["accessors"][doc["meshes"][0]["primitives"][0]["attributes"]["POSITION"]]
         self.assertEqual(pos["max"], [1.0, 1.0, 0.0])   # glTF is y-up: z (up) becomes y, y (north) becomes -z
         self.assertEqual(pos["min"], [0.0, 0.0, -1.0])
+
+
+class BuildTests(unittest.TestCase):
+    def test_the_build_writes_a_credited_glb(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "skytree.glb"
+            build.main([str(out)])
+            blob = out.read_bytes()
+        jlen = struct.unpack("<I", blob[12:16])[0]
+        doc = json.loads(blob[20:20 + jlen])
+        self.assertIn("public domain", doc["asset"]["extras"]["credit"])
+        self.assertEqual([m["name"] for m in doc["meshes"]], ["envelope"])
+        top = doc["accessors"][0]["max"][1]
+        self.assertAlmostEqual(top, 634.0, places=3)
 
 
 if __name__ == "__main__":
