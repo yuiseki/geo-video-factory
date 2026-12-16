@@ -50,10 +50,9 @@ LEAD = 0.25                                  # a cut starts this long before its
 CREDIT = ("3D 都市モデル: PLATEAU (国土交通省) を加工、スカイツリー: 公開資料の寸法から作成した模型、空中写真: 地理院タイル (全国最新写真) を加工、"
           "太陽: NOAA の式で計算、VOICEVOX:四国めたん")
 SUN_HALF = math.radians(0.2665)
-# the opaque (steel) width of the LOD3 Skytree seen from the morning sun (azimuth 125 degrees), every 1 m: a far shadow
-# blurs into the average of the lattice, so its darkness follows the steel, not the outline (render.sh writes it with
-# landmarks.tokyo_skytree.silhouette)
-_TW = np.loadtxt(Path(__file__).resolve().parent / "out" / "work" / "tower_width_az125.csv", delimiter=",", skiprows=1)
+# the opaque (steel) width of the LOD3 Skytree seen from the morning sun (azimuth 125 degrees), every 1 m, as the
+# research uses it (../trial/tower_width.py writes it, ../trial/shadow.py width_seen smooths it over the sun's disc)
+_TW = np.loadtxt(Path(__file__).resolve().parent.parent / "trial" / "out" / "tower_width.csv", delimiter=",", skiprows=1)
 TOWER_WIDTH = list(zip(_TW[:, 0], _TW[:, 1]))
 
 _fonts: dict = {}
@@ -165,11 +164,35 @@ def blocked_fraction(w, s):
     return (2 / math.pi) * (np.arcsin(x) + x * np.sqrt(1 - x * x))
 
 
+def _seen_table(max_rv=120):
+    """trial/shadow.py's: the width averaged over the sun's disc as it spreads up and down the tower (radius 0..120 m)."""
+    w = _TW[:, 1]
+    pad = np.concatenate([np.full(max_rv, w[0]), w, np.zeros(max_rv)])
+    rows = [w.copy()]
+    for rv in range(1, max_rv + 1):
+        k = np.arange(-rv, rv + 1)
+        wt = np.sqrt(np.clip(1 - (k / (rv + 0.5)) ** 2, 0, 1))
+        rows.append(np.convolve(pad, wt / wt.sum(), mode="same")[max_rv:max_rv + len(w)])
+    return np.array(rows)
+
+
+_SEEN = _seen_table()
+
+
+def width_seen(h, s, alt_deg):
+    h = np.clip(np.asarray(h, dtype=float), 0, len(_TW) - 1.001)
+    rv = np.asarray(s, dtype=float) * math.tan(SUN_HALF) / math.cos(math.radians(alt_deg))
+    ri = np.clip(np.rint(rv), 0, len(_SEEN) - 1).astype(int)
+    i0 = np.floor(h).astype(int)
+    fr = h - i0
+    return _SEEN[ri, i0] * (1 - fr) + _SEEN[ri, i0 + 1] * fr
+
+
 def seen_darkness(D, alt_deg):
     """The share of the sun's disc hidden at ground distance D (m) from the foot, flat ground, apparent altitude."""
     h = np.asarray(D, float) * math.tan(math.radians(alt_deg))
     s = np.maximum(h / math.sin(math.radians(alt_deg)), 1e-6)
-    f = blocked_fraction(width_at(h), s)
+    f = blocked_fraction(width_seen(h, s, alt_deg), s)
     return np.where(h <= 634, f, 0.0)
 
 
