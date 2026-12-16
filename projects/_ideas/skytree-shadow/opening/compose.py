@@ -47,7 +47,7 @@ MOROYAMA = (139.28065717, 35.94761854)       # the tip at 6:49:48 (winter_minute
 TOWNS = [("川越市", (139.4856, 35.9251)), ("志木市", (139.5803, 35.8366)), ("和光市", (139.6125, 35.7812)),
          ("板橋区", (139.7094, 35.7512))]     # the city and ward offices on the morning's path (findings.md)
 LEAD = 0.25                                  # a cut starts this long before its first line
-CREDIT = ("3D 都市モデル: PLATEAU (国土交通省) を加工 (スカイツリーは太さを仮定した模型)、空中写真: 地理院タイル (全国最新写真) を加工、"
+CREDIT = ("3D 都市モデル: PLATEAU (国土交通省) を加工、スカイツリー: 公開資料の寸法から作成した模型、空中写真: 地理院タイル (全国最新写真) を加工、"
           "太陽: NOAA の式で計算、VOICEVOX:四国めたん")
 SUN_HALF = math.radians(0.2665)
 # the opaque (steel) width of the LOD3 Skytree seen from the morning sun (azimuth 125 degrees), every 1 m: a far shadow
