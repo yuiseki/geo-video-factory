@@ -42,6 +42,8 @@ AMBER = (255, 196, 92)        # the first part's tower of Tokyo's buildings
 SPACE = (200, 210, 230)       # the dotted way to the Moon, the Moon's and the Earth's labels
 YELLOW = (255, 214, 64)       # the bar being talked about in a chart (only in charts)
 GREY = (150, 158, 176)        # the other bars in a chart
+OSM_PURPLE = (190, 150, 255)  # roads drawn on OpenStreetMap beyond the four kinds (paths, tracks, footways): chapter 9 only
+PREF_PINK = (255, 120, 180)   # the prefectures shaded by road length (chapter 8 only), darker = shorter
 WHITE = (255, 255, 255)
 PALE = (205, 214, 232)        # small text
 DARK = (4, 8, 18)             # the background of space and of the map's veil
