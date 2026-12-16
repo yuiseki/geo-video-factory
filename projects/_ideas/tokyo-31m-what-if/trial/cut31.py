@@ -1,6 +1,6 @@
 """What if Tokyo's 31 m (百尺) height limit had never been lifted? Floor above 31 m in the 23 wards (PLATEAU 2025).
 
-Data: the per-ward CSVs of projects/_ideas/tokyo-flat-or-tall/trial/fetch_floor_attrs.py
+Data: the per-ward CSVs of projects/2026/12/16/tokyo-flat-or-tall/trial/fetch_floor_attrs.py
 (REPO/tmp/.cache/tokyo-flat-or-tall/floor/131xx.csv: gml_id, height_m, storeys_above, usage, roof_area_m2,
 floor_factor, far_pct, bcr_pct, lon, lat). Rows are read with read_ward of tokyo-flat-or-tall/trial/floor_area.py,
 which merges the parts of one survey record (same roof_area_m2, storeys and usage within 300 m) into one.

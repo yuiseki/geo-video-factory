@@ -2,7 +2,7 @@
 survey record's roof area, storeys and use on every part. Parts with the same (roof-area string, storeys, use)
 within 300 m are one record; the record's height is its tallest part's (the owner's decision, 2026-12-15:
 the video stacks 1.87 million buildings, 17,137 km, not the 1.96 million parts, 17,755 km).
-The grouping is the one in projects/_ideas/tokyo-flat-or-tall/trial/floor_area.py (read_ward).
+The grouping is the one in projects/2026/12/16/tokyo-flat-or-tall/trial/floor_area.py (read_ward).
 
     python3 records.py    # writes records_summary_2025.json: every number the script says, from records
 """

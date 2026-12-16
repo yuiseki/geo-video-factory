@@ -1,8 +1,8 @@
 """冒頭の 3D の区切り (西新宿の超高層ビル街が 1 階ずつ地面へ沈む) の撮影の指定を書く。
 
     python3 make_shot.py        # shots/sink.json を書く (out/voice/timing.json が先に要る)
-    node packages/renderer/dist/src/render.js projects/_ideas/tokyo-flat-or-tall/opening/shots/<sink|kanto>.json \
-         --project projects/_ideas/tokyo-flat-or-tall/opening --out projects/_ideas/tokyo-flat-or-tall/opening/out/<sink|kanto> \
+    node packages/renderer/dist/src/render.js projects/2026/12/16/tokyo-flat-or-tall/opening/shots/<sink|kanto>.json \
+         --project projects/2026/12/16/tokyo-flat-or-tall/opening --out projects/2026/12/16/tokyo-flat-or-tall/opening/out/<sink|kanto> \
          --no-voice                 (kanto は --stills 1 でよい)
 
 建物: PLATEAU++ v0.3.0 の共有キャッシュの 2 範囲 (out/plateau-w、out/plateau-e は相対リンク)。高さは Exploration で
@@ -26,7 +26,7 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = HERE.parents[5]
 FLOOR = REPO / "tmp/.cache/tokyo-flat-or-tall/floor"
 BOXES = {"w": "44e60508b6e29861", "e": "200b3f76fbcc4a5a"}
 CAM_FROM = {"center": [139.6955, 35.6905], "zoom": 15.45, "pitch": 62, "bearing": 48}
@@ -42,7 +42,7 @@ def links() -> None:
     for k, box in BOXES.items():
         p = HERE / "out" / f"plateau-{k}"
         if not p.exists():
-            p.symlink_to(Path("../../../../../tmp/.cache/plateau-pp/v0.3.0/boxes") / box)
+            p.symlink_to(Path("../../../../../../../tmp/.cache/plateau-pp/v0.3.0/boxes") / box)
 
 
 def at(tl, key, kana=None) -> float:

@@ -1,6 +1,6 @@
 """Where would the floor above 31 m go? From cut31.py's totals and tokyo-flat-or-tall's circles.
 
-Inputs: trial/out/cut31.json (this idea) and projects/_ideas/tokyo-flat-or-tall/trial/out/land_by_radius.csv
+Inputs: trial/out/cut31.json (this idea) and projects/2026/12/16/tokyo-flat-or-tall/trial/out/land_by_radius.csv
 (land inside a circle of radius r km around the Imperial Palace, the sea not counted).
 
 Scenarios for the lost floor F (method 'prop'; the range of k8..k10 is also given):

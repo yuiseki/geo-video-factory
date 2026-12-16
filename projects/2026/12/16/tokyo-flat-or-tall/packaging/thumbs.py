@@ -2,8 +2,8 @@
 
     python3 thumbs.py data       # 23 区の形と関東の 1 km メッシュ人口を REPO/tmp/.cache/tokyo-flat-or-tall/packaging/ に書く
     python3 thumbs.py shots      # packaging/shots/*.json を書く。続けてレンダラーで画を描く (README の通り、上限を掛けて):
-        node packages/renderer/dist/src/render.js projects/_ideas/tokyo-flat-or-tall/packaging/shots/<name>.json \
-             --project projects/_ideas/tokyo-flat-or-tall/packaging --out projects/_ideas/tokyo-flat-or-tall/packaging/out/<name> \
+        node packages/renderer/dist/src/render.js projects/2026/12/16/tokyo-flat-or-tall/packaging/shots/<name>.json \
+             --project projects/2026/12/16/tokyo-flat-or-tall/packaging --out projects/2026/12/16/tokyo-flat-or-tall/packaging/out/<name> \
              --stills 1 --no-voice
     python3 thumbs.py            # ../thumbnails/candidates/<id>.jpg を合成する
 
@@ -23,7 +23,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = HERE.parents[5]
 CACHE = REPO / "tmp/.cache/tokyo-flat-or-tall/packaging"
 OUT = HERE.parent / "thumbnails" / "candidates"
 ADMIN = "/sata_hdd_24tb/hf_data/__published/jp-admin-2026-09/data/municipalities.parquet"
