@@ -374,7 +374,7 @@ BEEF_LO, BEEF_HI = 4666, 8604          # 万人
 def band(frame, n, a):
     if a <= 0:
         return
-    rowh = min(74, 620 / n)          # as common.chart
+    rowh = chart_rowh(n)
     i = ORDER.index("beef")
     cy = Y0 + rowh * i + rowh / 2
     tot = SPLIT["beef"]["east"] + SPLIT["beef"]["west"] + SPLIT["beef"]["mixed"] + SPLIT["beef"]["undefined"]

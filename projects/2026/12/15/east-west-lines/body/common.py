@@ -421,6 +421,12 @@ def man(n: int) -> str:
     return f"{m // 10000}億{m % 10000}万人" if m >= 10000 else f"{m}万人"
 
 
+def chart_rowh(n: int) -> float:
+    """The height of one bar's row in chart(): the box ends above the subtitles (y 880) even with 11 bars.
+    Scenes that mark a bar (boxes, brackets, bands) must use this, not a copy of the number."""
+    return min(74, 620 / max(n, 1))
+
+
 def chart(frame: Image.Image, lids: list[str], grow: dict | None = None, order: list[str] | None = None,
           move: float = 1.0, prev_order: list[str] | None = None, title: str = "東の人口の割合",
           alpha: float = 1.0) -> None:
@@ -431,7 +437,7 @@ def chart(frame: Image.Image, lids: list[str], grow: dict | None = None, order: 
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
     X0, X1, Y0 = 430, 1300, 150
-    rowh = min(74, 620 / max(len(lids), 1))   # the box ends above the subtitles (y 880) even with 11 bars
+    rowh = chart_rowh(len(lids))
     d.rounded_rectangle((90, 70, 1490, Y0 + rowh * len(lids) + 90), radius=20, fill=(5, 7, 14, 215))
     d.text((130, 118), title, font=font(40), fill=(255, 255, 255), anchor="ls")
     yb = Y0 + rowh * len(lids) + 10

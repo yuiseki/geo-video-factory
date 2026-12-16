@@ -336,7 +336,7 @@ def scene_chart(t):
     if u > 0:
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
-        rowh = min(74, 760 / len(LIT))
+        rowh = chart_rowh(len(LIT))
         y0, y1 = 150 + rowh * 5 + 10, 150 + rowh * 7 - 10
         x = 1170
         a = int(255 * u)

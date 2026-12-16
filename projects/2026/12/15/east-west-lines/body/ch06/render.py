@@ -297,7 +297,7 @@ def scene_chart(t):
     # 60 % line, and the four bars past it, each boxed as it is named
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
-    X0, X1, Y0, rowh = 430, 1300, 150, min(74, 760 / len(LIT))
+    X0, X1, Y0, rowh = 430, 1300, 150, chart_rowh(len(LIT))
     a = ramp(t, T_60, T_60 + 0.4)
     if a > 0:
         x60 = X0 + (X1 - X0) * 0.6
