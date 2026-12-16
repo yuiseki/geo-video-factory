@@ -5,7 +5,8 @@ Reads table 1-1 (paved, excluding light paving) and table 1-2 (paved, including 
   https://www.mlit.go.jp/road/ir/ir-data/tokei-nen/2025/xlsx/d_genkyou01-1.xlsx
   https://www.mlit.go.jp/road/ir/ir-data/tokei-nen/2025/xlsx/d_genkyou01-2.xlsx
 Older rows are in km, recent rows in metres although the header says km; a row whose general
-roads exceed 1e7 is taken as metres. Years are S (Showa), H (Heisei), R (Reiwa); (初) is the start of the fiscal year.
+roads exceed 1e7 is taken as metres. One row (H17(初)) mixes the two: general roads in km, the rest in
+metres; any other cell over 2e6 (no Japanese road class is that long in km) is taken as metres too. Years are S (Showa), H (Heisei), R (Reiwa); (初) is the start of the fiscal year.
 
 Usage: uv run --no-project --with openpyxl python paved_by_year.py <table1-1.xlsx> <table1-2.xlsx> [out.csv]
 """
@@ -46,9 +47,10 @@ def rows(path):
             continue
         label, prev = year_label(r[0], prev)
         scale = 1000 if r[26] > 1e7 else 1  # recent rows are in metres
-        express = (num(r[1]) or 0.0) / scale
-        paved = num(r[28])
-        out.append((label, express, r[26] / scale, None if paved is None else paved / scale))
+        km = lambda v: None if v is None else v / (scale if scale > 1 or v <= 2e6 else 1000)
+        express = km(num(r[1]) or 0.0)
+        paved = km(num(r[28]))
+        out.append((label, express, km(float(r[26])), paved))
     return out
 
 
