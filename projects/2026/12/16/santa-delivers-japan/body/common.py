@@ -102,7 +102,9 @@ def kms(v):
 
 
 def canvas(colour=DARK):
-    """A new RGBA frame and its drawer. Always draw with ImageDraw.Draw(im, "RGBA") so alpha blends."""
+    """A new RGBA frame and its drawer. Careful: on an RGBA image a translucent fill REPLACES the pixels (no blend).
+    For translucency draw on an RGB image (im.convert("RGB")) with ImageDraw.Draw(im, "RGBA"), or on a transparent
+    layer that is then alpha_composite'd (STYLE.md)."""
     im = Image.new("RGBA", (W, H), colour + (255,))
     return im, ImageDraw.Draw(im, "RGBA")
 
@@ -146,17 +148,31 @@ class Chapter:
 
 
 # ---------------------------------------------------------------- furniture: subtitles and the credit bar
+def subtitle_rows(s: str, size: int = 46) -> list[str]:
+    """Break a line at the full stop or comma nearest the middle, again and again, until every row fits."""
+    if font(size).getlength(s) <= W - 160:
+        return [s]
+    cuts = [i + 1 for i, c in enumerate(s[:-1]) if c in "、。"]
+    if not cuts:
+        return [s]
+    k = min(cuts, key=lambda i: abs(i - len(s) / 2))
+    return subtitle_rows(s[:k], size) + subtitle_rows(s[k:], size)
+
+
 def subtitles(d, t, ch: Chapter):
-    """The line being spoken, above the credit bar (the opening's look). A line too wide is broken at the full stop
-    or comma nearest the middle."""
+    """The line being spoken, above the credit bar (the opening's look). A long line takes two or three rows."""
     for l in ch.lines:
         if l["start"] - 0.05 <= t <= l["start"] + l["dur"] + 0.25:
-            s = l["text"]
-            rows = [s]
-            if font(46).getlength(s) > W - 160:
-                cuts = [i + 1 for i, c in enumerate(s[:-1]) if c in "、。"]
-                k = min(cuts, key=lambda i: abs(i - len(s) / 2))
-                rows = [s[:k], s[k:]]
+            rows = subtitle_rows(l["text"])
+            if len(rows) > 3:  # a very long line: show it sentence by sentence, timed by the share of characters
+                sents = [x + "。" for x in l["text"].split("。") if x]
+                f = (t - l["start"]) / max(l["dur"], 0.1)
+                acc = 0
+                for x in sents:
+                    acc += len(x) / len(l["text"])
+                    if f <= acc or x is sents[-1]:
+                        rows = subtitle_rows(x)
+                        break
             for j, row in enumerate(rows):
                 size = 46 if font(46).getlength(row) <= W - 120 else 40
                 text(d, (W / 2, 1000 - 56 * (len(rows) - 1 - j)), row, size, anchor="ms", stroke=5)

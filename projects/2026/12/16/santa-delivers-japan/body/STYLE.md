@@ -39,7 +39,7 @@
 - チャートの軸は 0 から。棒の差は札で見せる。
 - 地名を画面に出すときは、語りがその地名を言う瞬間に出す。
 - 文字は大きく: 本文 40 px 以上、札の大きな数は 80〜120 px。フォントは common.font。
-- 描くときは `ImageDraw.Draw(im, "RGBA")` で作る。RGBA の画像に `ImageDraw.Draw(im)` で半透明の色を書くと、混ざらずに透明度ごと置き換わり、フェードが効かない。
+- 半透明の描き方: RGBA の画像に `ImageDraw.Draw(im, "RGBA")` で半透明の色を描くと、下の画と混ざらずに色が透明度ごと置き換わる (書き出しで RGB にすると不透明に見える)。混ぜるのは次のどちらか。(a) 背景を `im = im.convert("RGB")` にしてから `ImageDraw.Draw(im, "RGBA")` で描く (RGB の画像なら混ざる)。(b) 透明な層 `Image.new("RGBA", (W, H), (0, 0, 0, 0))` に描いて `im.alpha_composite(層)` で重ねる。`common.mysteries(veil=True)` や `card()` の半透明も同じ。
 
 ## 進め方
 
