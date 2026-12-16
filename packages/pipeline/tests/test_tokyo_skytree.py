@@ -34,8 +34,9 @@ class ProfileTests(unittest.TestCase):
     def test_the_width_at_the_foot_is_the_published_triangle(self):
         self.assertAlmostEqual(shell.width(0.0), 68.0, places=6)
 
-    def test_the_correction_fades_out_by_320_m(self):
+    def test_the_correction_fades_out_by_315_m(self):
         raw = dict(shell.load_profile())
+        self.assertEqual(shell.ROUND_AT, 315.0)   # 大林組 2013 (the builder, the newest of 300, 315 and 320 m)
         self.assertAlmostEqual(shell.width(320.0), raw[320.0], places=6)
         self.assertAlmostEqual(shell.width(360.0), raw[360.0], places=6)
 
@@ -54,8 +55,8 @@ class SectionTests(unittest.TestCase):
         self.assertAlmostEqual(np.ptp(south[:, 0]), 68.0, delta=0.5)   # the whole side lies on the southern line
         self.assertAlmostEqual(extent(pts, 180), 68.0, delta=0.05)     # seen from the south: the side, 68 m
 
-    def test_the_section_is_round_from_320_m(self):
-        for h in (320.0, 400.0, 600.0):
+    def test_the_section_is_round_from_315_m(self):
+        for h in (315.0, 400.0, 600.0):
             pts = shell.section(h)
             r = np.hypot(pts[:, 0], pts[:, 1])
             self.assertLess(np.ptp(r) / r.mean(), 1e-9, h)
@@ -65,9 +66,14 @@ class SectionTests(unittest.TestCase):
         def roundness(h):
             r = np.hypot(*shell.section(h).T)
             return r.min() / r.max()
-        values = [roundness(h) for h in (0, 80, 160, 240, 320)]
+        values = [roundness(h) for h in (0, 80, 160, 240, 315)]
         self.assertEqual(values, sorted(values))
         self.assertAlmostEqual(values[0], 0.5, delta=0.01)
+
+    def test_the_radius_at_any_bearing_matches_the_section(self):
+        pts = shell.section(100.0)
+        th = np.arctan2(pts[:, 1], pts[:, 0])
+        self.assertTrue(np.allclose(shell.radius_at(100.0, th), np.hypot(pts[:, 0], pts[:, 1])))
 
     def test_the_section_can_be_turned(self):
         a = shell.section(0.0)
@@ -126,7 +132,7 @@ class BuildTests(unittest.TestCase):
         jlen = struct.unpack("<I", blob[12:16])[0]
         doc = json.loads(blob[20:20 + jlen])
         self.assertIn("public domain", doc["asset"]["extras"]["credit"])
-        self.assertEqual([m["name"] for m in doc["meshes"]], ["envelope"])
+        self.assertEqual([m["name"] for m in doc["meshes"]], ["steel", "core", "decks", "gain_solids"])
         top = doc["accessors"][0]["max"][1]
         self.assertAlmostEqual(top, 634.0, places=3)
 

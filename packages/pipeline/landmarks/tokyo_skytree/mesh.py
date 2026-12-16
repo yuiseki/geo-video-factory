@@ -23,3 +23,36 @@ def loft(rings, heights, cap: bool = True):
         last = (len(rings) - 1) * n
         faces.append(np.stack([np.full(n, top_c), last + j, last + (j + 1) % n], axis=1))
     return verts, np.vstack(faces).astype(np.int64)
+
+
+def tube(a, b, diameter: float, sides: int = 8):
+    """A closed prism of `sides` faces around the segment a-b, as wide as `diameter` across its corners."""
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    axis = b - a
+    w = axis / np.linalg.norm(axis)
+    helper = np.array([1.0, 0.0, 0.0]) if abs(w[0]) < 0.9 else np.array([0.0, 1.0, 0.0])
+    u = np.cross(w, helper)
+    u /= np.linalg.norm(u)
+    v = np.cross(w, u)
+    th = 2 * np.pi * np.arange(sides) / sides
+    ring = (np.cos(th)[:, None] * u + np.sin(th)[:, None] * v) * diameter / 2
+    verts = np.vstack([a + ring, b + ring, a, b])
+    j = np.arange(sides)
+    j1 = (j + 1) % sides
+    faces = np.vstack([
+        np.stack([j, j1, sides + j1], axis=1),
+        np.stack([j, sides + j1, sides + j], axis=1),
+        np.stack([np.full(sides, 2 * sides), j1, j], axis=1),
+        np.stack([np.full(sides, 2 * sides + 1), sides + j, sides + j1], axis=1),
+    ])
+    return verts, faces.astype(np.int64)
+
+
+def merge(pieces):
+    """Join (vertices, triangles) pairs into one mesh."""
+    verts, faces, n = [], [], 0
+    for v, f in pieces:
+        verts.append(v)
+        faces.append(f + n)
+        n += len(v)
+    return np.vstack(verts), np.vstack(faces)
