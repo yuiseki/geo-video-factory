@@ -9,7 +9,7 @@ Tanzawa, is a run of pre-drawn frames (ch02_profile.py) shown as fullscreen pane
 fades in over 0.2 s on top of the previous one, which fades out underneath, so the bend moves without changing the
 renderer. The map cuts only place Nippori, Tanzawa and Fuji.
 
-Colours: yellow (#ffd84a) is the line along which Fuji is really seen (the sightline in the profile, the true
+Colours: yellow (#ffee54) is the line along which Fuji is really seen (the sightline in the profile, the true
 direction in the sketch); light blue (#6fb7ff) is the direction measured on the flat map; orange is the counter style.
 """
 import importlib.util
@@ -30,7 +30,7 @@ CARD = 0.72
 IRA = 'イラスト：いらすとや'
 COMMONS = {c['file']: c['credit_text'] for c in json.loads((P / 'cowrite/credits-commons.json').read_text())}
 PROF = 'work/ch02-profile'
-YELLOW = '#ffd84a'
+YELLOW = '#ffee54'
 MAPBLUE = '#6fb7ff'
 
 NIPPORI = [139.767368, 35.729886]

@@ -213,7 +213,7 @@ def scene_d(t):
     px_km = 1520 / 43.0
     Lk = L1 + (L2 - L1) * u
     tip = tx - Lk * px_km
-    d.line([(160, gy), (tx, gy)], fill=(60, 70, 90, 255), width=3)
+    d.line([(160, gy), (tx, gy)], fill=(73, 73, 80, 255), width=3)
     if u > 0:                                                                            # where the tip was
         C.dashed(d, (tx - L1 * px_km, gy), (tip, gy), C.GREY, 6, alpha=0.9)
         C.text(d, (tx - L1 * px_km, gy + 36), f"約 {L1:.0f} km", 44, fill=C.GREY, ink_at="mt")
@@ -249,7 +249,7 @@ def chart_axes():
         lay, d = layer()
         C.text(d, (100, 130), "スカイツリーの影の先の速さ", 52, ink_at="lm", stroke=5)
         for v in (100, 200, 300, 400):
-            d.line([(PX0, cy(v)), (PX1, cy(v))], fill=(60, 70, 92, 255), width=2)
+            d.line([(PX0, cy(v)), (PX1, cy(v))], fill=(74, 74, 81, 255), width=2)
             C.text(d, (PX0 - 18, cy(v)), f"時速 {v} km", 36, fill=C.PALE, ink_at="rm")
         C.text(d, (PX0 - 18, cy(0)), "0", 36, fill=C.PALE, ink_at="rm")
         d.line([(PX0, PY0 - 10), (PX0, PY1)], fill=(200, 210, 230, 255), width=3)

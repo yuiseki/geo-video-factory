@@ -162,7 +162,7 @@ def scene_bars(t):
     xs = lambda v: AX0 + (AX1 - AX0) * v / AXMAX
     c.text(d, (W / 2, 70), "都道府県の子どもの数 (0〜14歳)", 52, anchor="mm", bold=True, stroke=3)
     for v, lab in [(0, "0"), (500_000, "50万人"), (1_000_000, "100万人"), (1_500_000, "150万人")]:
-        d.line((xs(v), 170, xs(v), 800), fill=(70, 80, 105, 255), width=2)
+        d.line((xs(v), 170, xs(v), 800), fill=(85, 85, 92, 255), width=2)
         c.text(d, (xs(v), 815), lab, 36, anchor="ma", fill=PALE)
     grow = c.ramp(t, C0 + 1.2, 1.2)
     for i, p in enumerate(BARS):
@@ -192,7 +192,7 @@ PY = 80
 @lru_cache(maxsize=2)
 def pref_panel(pref, code, lon_c, lat_c):
     w, h = PANEL
-    im = Image.new("RGBA", (w, h), (14, 20, 36, 255))
+    im = Image.new("RGBA", (w, h), (22, 22, 29, 255))
     d = ImageDraw.Draw(im, "RGBA")
     kx = 111.32 * math.cos(math.radians(lat_c)) / KMPX
     ky = 111.32 / KMPX
@@ -226,7 +226,7 @@ def scene_pair(t):
         c.text(d, (x0 + 24, PY + 16), pref, 60, bold=True, stroke=5, alpha=pa)
         v = PREF[pref]
         xr, yb = x0 + PANEL[0] - 24, PY + PANEL[1] - 20
-        c.card(d, (xr - 470, yb - 190, xr + 14, yb + 14), pa * 0.9, fill=(14, 20, 36))
+        c.card(d, (xr - 470, yb - 190, xr + 14, yb + 14), pa * 0.9, fill=(22, 22, 29))
         ca = c.ramp(t, tm - 0.1, 0.3)
         n = f"{count_up(t, tm, v['squares']):,}"
         c.text(d, (xr, yb - 70), "マス", 48, anchor="rs", alpha=ca, stroke=3)
@@ -265,7 +265,7 @@ def scene_share(t):
         k = c.pop(t, tv, 0.4)
         c.text(d, (x0 + 390, 440), f"{pct:.1f}%", int(180 * k), anchor="mm", bold=True, fill=HILITE if hot else WHITE, alpha=va, stroke=4)
         bx0, bx1, by = x0 + 60, x0 + 720, 600
-        d.rectangle((bx0, by, bx1, by + 56), fill=(40, 50, 75, int(255 * a)))
+        d.rectangle((bx0, by, bx1, by + 56), fill=(55, 55, 62, int(255 * a)))
         d.rectangle((bx0, by, bx0 + (bx1 - bx0) * pct / 20 * c.ease((t - tv) / 0.9), by + 56), fill=col + (int(255 * va),))
         c.text(d, (bx0, by + 70), "0", 34, fill=PALE, alpha=a)
         c.text(d, (bx1, by + 70), "20%", 34, anchor="ra", fill=PALE, alpha=a)
@@ -284,7 +284,7 @@ def scene_history(t):
     y0, ytop, vmax = 800, 270, 3000
     ys = lambda v: y0 - (y0 - ytop) * v / vmax
     for v in (0, 1000, 2000, 3000):
-        d.line((300, ys(v), 1700, ys(v)), fill=(70, 80, 105, 255), width=2)
+        d.line((300, ys(v), 1700, ys(v)), fill=(85, 85, 92, 255), width=2)
         c.text(d, (280, ys(v)), "0" if v == 0 else f"{v}万人", 34, anchor="rm", fill=PALE)
     bars = [(1955, 2980, T(6, "ゴネンニ")), (2020, 1503, T(6, "ニジュウネンニワ"))]
     for yr, v, ta in bars:

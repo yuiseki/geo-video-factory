@@ -21,7 +21,7 @@ DEFAULT_FONT_PATHS = {
     "sans": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
 }
 FONT_VARIABLES = {"serif": "FONT_SERIF", "sans": "FONT_SANS"}
-BACKGROUND = (6, 7, 10)
+BACKGROUND = (22, 22, 29)
 END_CARD_HEADING, END_CARD_LINE, END_CARD_GAP = 0.095, 0.047, 0.02  # fractions of the frame height
 END_CARD_MAX = 0.9
 

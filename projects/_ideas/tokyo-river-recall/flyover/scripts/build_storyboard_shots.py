@@ -145,7 +145,7 @@ def main() -> None:
     C_CULV = "#38bdf8"
     C_VAL = "#7dd3fc"
     C_CANAL = "#0ea5e9"
-    C_AQUED = "#f59e0b"
+    C_AQUED = "#ff791a"
     C_FORMER = "#818cf8"
     C_FLOOD = "#fb7185"
 

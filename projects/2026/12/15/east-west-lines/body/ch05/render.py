@@ -171,7 +171,7 @@ def _plain() -> Image.Image:
     x = np.linspace(-1, 1, W)[None, :]
     r = np.sqrt(x ** 2 * 0.6 + (y - 0.45) ** 2)
     k = np.clip(1.25 - r, 0.5, 1.0)[..., None]
-    top = np.array([16, 24, 44], np.float32)
+    top = np.array([22, 22, 29], np.float32)
     return Image.fromarray((np.ones((H, W, 1), np.float32) * top * k).astype(np.uint8))
 
 

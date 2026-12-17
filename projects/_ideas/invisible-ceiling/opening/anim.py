@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'packaging'))
 sys.path.insert(0, str(HERE))
 import scene  # noqa: E402
-from scene import RED, ceiling_xy, ground_image, load_buildings, ceiling_surface, xy  # noqa: E402
+from scene import RED, ceiling_xy, ceiling_surface, xy  # noqa: E402
 
 W, H, FPS = 1920, 1080, 30
 STEP = int(__import__('os').environ.get('ANIM_STEP', '1'))   # 試し描き: N フレームおきに描く
@@ -60,10 +60,46 @@ def cuts():
     return {k: {'start': round(a, 3), 'end': round(b, 3)} for k, (a, b) in c.items()}
 
 
-def plotter(bg_top='#2a3f66'):
+YELLOW = tuple(c / 255 for c in (255, 238, 84))
+
+
+def load_buildings(*args, **kwargs):
+    return scene.load_buildings(*args, touch_color=YELLOW, **kwargs)
+
+
+def ground_image(ap, x0, y0, x1, y1, z=14):
+    """[x0, x1] x [y0, y1] (m) の範囲の写真を、東西南北に等間隔の画像にして返す (PIL、上が北)。"""
+    from PIL import Image
+    lon0, lat0 = scene.to_lonlat(ap, x0, y0)
+    lon1, lat1 = scene.to_lonlat(ap, x1, y1)
+    tx0, ty1 = scene.tile_xy(lon0, lat0, z)
+    tx1, ty0 = scene.tile_xy(lon1, lat1, z)
+    ix0, ix1, iy0, iy1 = int(tx0), int(tx1), int(ty0), int(ty1)
+    W, H = (ix1 - ix0 + 1) * 256, (iy1 - iy0 + 1) * 256
+    mosaic = Image.new('RGB', (W, H), (31, 79, 85))   # 写真の無いタイル (沖の海) は海の色
+    for tx in range(ix0, ix1 + 1):
+        for ty in range(iy0, iy1 + 1):
+            try:
+                mosaic.paste(Image.open(scene.gsi_photo(z, tx, ty)).convert('RGB'), ((tx - ix0) * 256, (ty - iy0) * 256))
+            except Exception as e:  # noqa: BLE001  海の上など写真の無いタイル
+                print('no photo', z, tx, ty, e, file=sys.stderr)
+    # 等間隔 (正距円筒) に取り直す。範囲が 30 km 程度なのでメルカトルとの差は小さいが、行ごとに合わせる。
+    out_w, out_h = 4096, int(4096 * (y1 - y0) / (x1 - x0))
+    lons = np.linspace(lon0, lon1, out_w)
+    lats = np.linspace(lat1, lat0, out_h)
+    px = ((lons + 180) / 360 * 2 ** z - ix0) * 256
+    py = ((1 - np.arcsinh(np.tan(np.radians(lats))) / np.pi) / 2 * 2 ** z - iy0) * 256
+    a = np.asarray(mosaic).copy()
+    dark = a.max(axis=2) < 12                      # 写真の無い所 (黒) は海の色で埋める
+    a[dark] = (31, 79, 85)
+    img = a[np.clip(py.astype(int), 0, H - 1)][:, np.clip(px.astype(int), 0, W - 1)]
+    return Image.fromarray(img)
+
+
+def plotter(bg_top='#45454c'):
     import pyvista as pv
     p = pv.Plotter(off_screen=True, window_size=(W, H))
-    p.set_background('#0b1424', top=bg_top)
+    p.set_background('#16161d', top=bg_top)
     return p
 
 
@@ -216,7 +252,7 @@ def plate():
         if w > 0:
             lim = np.percentile(rdist, min(100, w * 100)) if w < 1 else np.inf
             lit = roofs.extract_cells(np.flatnonzero(rdist <= lim))
-            p.add_mesh(lit, color=scene.YELLOW, ambient=0.7, diffuse=0.4, name='lit')
+            p.add_mesh(lit, color=YELLOW, ambient=0.7, diffuse=0.4, name='lit')
         state.append({'t': round(t, 3), 'plate': bool(t >= t_flat), 'h': round(h, 2),
                       'n': int((dtop > h).sum()), 'total': int(len(dtop))})
         if i % STEP == 0:

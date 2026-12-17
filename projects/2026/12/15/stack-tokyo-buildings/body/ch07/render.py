@@ -29,7 +29,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, GREY, H, PALE, SPACE, W, WHITE, ease, font, ramp, text  # noqa: E402
+from common import CORAL, GREY, H, PALE, SPACE, W, WHITE, ease, font, ramp, text  # noqa: E402
 
 CH = C.Chapter(7)
 ISS_KM = 400.0
@@ -75,7 +75,7 @@ def at(words, kana=None, frac=0.0):
 
 def backdrop():
     g = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([10, 16, 32]), np.array([4, 6, 14])
+    top, bot = np.array([36, 36, 44]), np.array([17, 17, 22])
     arr = (top + (bot - top) * g) * np.ones((1, W, 1))
     return Image.fromarray(arr.astype(np.uint8)).convert("RGB")
 
@@ -90,7 +90,7 @@ class MapScene:
     MW, MH, OX, OY = 1300, 1040, 560, 10
 
     def __init__(self):
-        lon0, lon1, lat0, lat1 = 139.55, 139.93, 35.515, 35.83          # thumbs.dots's frame
+        lon0, lon1, lat0, lat1 = 139.55, 139.93, 35.515, 35.83          # building_views.dots's frame
         kx = math.cos(math.radians(35.68))
         s = min(self.MW / ((lon1 - lon0) * kx), self.MH / (lat1 - lat0))
         proj = lambda lon, lat: (((lon - lon0) * kx * s + (self.MW - (lon1 - lon0) * kx * s) / 2),
@@ -120,9 +120,9 @@ class MapScene:
         self.v = np.clip(v * 0.95 + glow * 0.6, 0, 1).astype(np.float32)
         self.wid = wid
         self.codes = codes
-        self.bg = Image.new("RGBA", (W, H), (2, 4, 10, 255))
-        import thumbs
-        self.bg.alpha_composite(thumbs.stars(seed=5, n=160).resize((W, H)))
+        self.bg = Image.new("RGBA", (W, H), (22, 22, 29, 255))
+        import building_views
+        self.bg.alpha_composite(building_views.stars(seed=5, n=160).resize((W, H)))
         self.bg = self.bg.convert("RGB")
         self.t_q = at("どの区の塔", "ドノ")
         self.t_chiyoda = at("超高層ビルの集まる、千代田区", "チヨダクヤ")
@@ -140,7 +140,7 @@ class MapScene:
         # odd and even wards a little apart, so the wards show
         f *= np.array([1.0 if k % 2 == 0 else 0.85 for k in range(len(self.codes))], np.float32)
         val = self.v * f[self.wid]
-        rgb = np.stack([val * 255, val * 196, val * 100], -1)
+        rgb = val[..., None] * np.array(CORAL, np.float32)
         im = self.bg.copy().convert("RGBA")
         im.alpha_composite(Image.fromarray(np.dstack([rgb, self.v * 255]).astype(np.uint8)), (self.OX, self.OY))
         im = im.convert("RGB")
@@ -149,8 +149,8 @@ class MapScene:
         text(d, (72, 150), "23区それぞれの建物だけで", 48, anchor="ls", alpha=a, stroke=4)
         text(d, (72, 220), "塔を作ったら", 48, anchor="ls", alpha=a, stroke=4)
         b = ramp(t, self.t_q, 0.4)
-        text(d, (72, 340), "どの区の塔が", 64, fill=AMBER, anchor="ls", alpha=b, stroke=5)
-        text(d, (72, 420), "いちばん高い？", 64, fill=AMBER, anchor="ls", alpha=b, stroke=5)
+        text(d, (72, 340), "どの区の塔が", 64, fill=CORAL, anchor="ls", alpha=b, stroke=5)
+        text(d, (72, 420), "いちばん高い？", 64, fill=CORAL, anchor="ls", alpha=b, stroke=5)
         for c, tc in ((CODE["千代田区"], self.t_chiyoda), (CODE["港区"], self.t_minato)):
             e = ramp(t, tc, 0.3)
             if e > 0:
@@ -202,7 +202,7 @@ class Bars:
             x = self.x(k)
             hp = KM[c] * self.pxkm * g
             v = self.lit(t, c)
-            col = tuple(int(GREY[j] + (AMBER[j] - GREY[j]) * v) for j in range(3))
+            col = tuple(int(GREY[j] + (CORAL[j] - GREY[j]) * v) for j in range(3))
             if g > 0:
                 d.rectangle((x, self.BASE - max(2, hp), x + self.BW, self.BASE), fill=col + (255,))
                 for j, ch in enumerate(NAMES[c]):
@@ -212,7 +212,7 @@ class Bars:
         xt = self.x(0)
         a = self.note(t, "top")
         if a > 0:
-            text(d, (xt, self.BASE - KM[TOP] * self.pxkm - 20), f"{KM[TOP]:,.0f} km", 52, fill=AMBER, anchor="ls",
+            text(d, (xt, self.BASE - KM[TOP] * self.pxkm - 20), f"{KM[TOP]:,.0f} km", 52, fill=CORAL, anchor="ls",
                  alpha=a)
         a = self.note(t, "x4")
         if a > 0:
@@ -222,15 +222,15 @@ class Bars:
         if a > 0:
             km3 = min(KM[c] for c in ORDER[1:4])
             y = self.BASE - max(KM[c] for c in ORDER[1:4]) * self.pxkm - 24
-            d.line((self.x(1), y, self.x(3) + self.BW, y), fill=AMBER + (int(255 * a),), width=4)
-            text(d, (self.x(4), y + 10), f"どれも {math.floor(km3 / 10) * 10:,.0f} km超え", 52, fill=AMBER,
+            d.line((self.x(1), y, self.x(3) + self.BW, y), fill=CORAL + (int(255 * a),), width=4)
+            text(d, (self.x(4), y + 10), f"どれも {math.floor(km3 / 10) * 10:,.0f} km超え", 52, fill=CORAL,
                  anchor="ls", alpha=a, stroke=4)
         for kind, c in (("low", LOW), ("low2", ORDER[-2])):
             a = self.note(t, kind)
             if a > 0 and self.lit(t, c) > 0.3:
                 k = ORDER.index(c)
                 text(d, (self.x(k) + self.BW, self.BASE - KM[c] * self.pxkm - 20), f"{KM[c]:,.0f} km", 52,
-                     fill=AMBER, anchor="rs", alpha=a, stroke=6)
+                     fill=CORAL, anchor="rs", alpha=a, stroke=6)
         return im, (C.CREDIT_BUILDINGS,)
 
 
@@ -273,7 +273,7 @@ class CountCard:
         u = ease((t - t_in) / 0.6)
         text(d, (self.X0 - 30, y + 60), NAMES[c], 56, anchor="rs", alpha=a)
         L = self.L * N[c] / N[MOST] * u
-        d.rectangle((self.X0, y, self.X0 + max(2, L), y + 80), fill=AMBER + (int(255 * a),))
+        d.rectangle((self.X0, y, self.X0 + max(2, L), y + 80), fill=CORAL + (int(255 * a),))
         text(d, (self.X0 + L + 24, y + 62), f"{N[c]:,} 棟", 56, anchor="ls", alpha=a * min(1, u * 2))
 
     def __call__(self, t):
@@ -316,8 +316,8 @@ class ProductCard:
         for j, c in enumerate((LOW, TOP)):
             y = 480 + 200 * j
             text(d, (120, y), NAMES[c], 64, anchor="ls", alpha=b)
-            colh = tuple(int(WHITE[i] + (AMBER[i] - WHITE[i]) * hh) for i in range(3))
-            coln = tuple(int(WHITE[i] + (AMBER[i] - WHITE[i]) * nn) for i in range(3))
+            colh = tuple(int(WHITE[i] + (CORAL[i] - WHITE[i]) * hh) for i in range(3))
+            coln = tuple(int(WHITE[i] + (CORAL[i] - WHITE[i]) * nn) for i in range(3))
             dim_h = 1 - 0.5 * nn
             text(d, (hx, y), f"{MEAN[c]:.1f} m", 72, fill=colh, anchor="ms", alpha=b * dim_h)
             text(d, (830, y), "×", 64, fill=PALE, anchor="ms", alpha=b)
@@ -358,7 +358,7 @@ class Chapter7:
                      notes=[("low2", at("下から2番目", "サンビャク"))])
         set_lines = [(t_set + 0.3, f"{NAMES[MOST]}の建物", 52, WHITE),
                      (at("世田谷区には", "ニジュウ"), "23区でいちばん多い", 44, PALE),
-                     (at("世田谷区には", "ジュウキュウマンゴセン"), f"{N[MOST]:,} 棟", 96, AMBER)]
+                     (at("世田谷区には", "ジュウキュウマンゴセン"), f"{N[MOST]:,} 棟", 96, CORAL)]
         pal_lines = [(t_palace + 0.3, f"{NAMES[LOW]}", 52, WHITE),
                      (at("皇居", "コオキョヤ"), "皇居と丸の内 (空から)", 44, PALE)]
         self.scenes = [MapScene(), bars1,

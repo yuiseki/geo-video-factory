@@ -29,7 +29,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, GREY, H, PALE, RED, W, WHITE, ease, font, ramp, text  # noqa: E402
+from common import CORAL, GREY, H, PALE, RED, W, WHITE, ease, font, ramp, text  # noqa: E402
 
 CH = C.Chapter(4)
 TD = C.tower_data()
@@ -67,7 +67,7 @@ T_WALL = at("1919年", "ヒャクシャク")
 
 def backdrop():
     g = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([10, 16, 32]), np.array([4, 6, 14])
+    top, bot = np.array([36, 36, 44]), np.array([17, 17, 22])
     arr = (top + (bot - top) * g) * np.ones((1, W, 1))
     return Image.fromarray(arr.astype(np.uint8)).convert("RGB")
 
@@ -135,7 +135,7 @@ class EdoScene:
             ill.putalpha(Image.eval(ill.getchannel("A"), lambda v: int(v * c)))
             im.paste(ill, (int(self.XH - ill.width / 2), int(self.G - ill.height)), ill)
             d = ImageDraw.Draw(im, "RGBA")
-            text(d, (self.XH, self.G - COMMONEST_M * self.S - 24), f"{COMMONEST_M} m台", 56, fill=AMBER, anchor="ms",
+            text(d, (self.XH, self.G - COMMONEST_M * self.S - 24), f"{COMMONEST_M} m台", 56, fill=CORAL, anchor="ms",
                  alpha=c)
             text(d, (self.XH, self.G + 52), "いまの家", 40, anchor="ms", alpha=c)
         return im, (CREDIT_EDO, ILLUST if c > 0 else None)
@@ -160,7 +160,7 @@ class RyounkakuScene:
             C.card(d, (60, 60, 700, 300), alpha=a)
             text(d, (100, 150), "1890年 (明治23年)、浅草", 48, anchor="ls", alpha=a)
             b = ramp(t, self.t_name, 0.35)
-            text(d, (100, 260), "凌雲閣 12階建て", 72, fill=AMBER, anchor="ls", alpha=a * b)
+            text(d, (100, 260), "凌雲閣 12階建て", 72, fill=CORAL, anchor="ls", alpha=a * b)
         a = ramp(t, self.t_lift, 0.4)
         if a > 0:
             C.card(d, (60, 60, 640, 900), alpha=a)
@@ -201,25 +201,25 @@ class HeightsScene:
         # the axis, metres from 0
         for m in range(0, 80, 10):
             y = GROUND - m * PXM
-            d.line((self.XAX - 10, y, 1040, y), fill=(60, 70, 92, 255) if m else PALE + (255,), width=1 if m else 3)
+            d.line((self.XAX - 10, y, 1040, y), fill=(74, 74, 81, 255) if m else PALE + (255,), width=1 if m else 3)
             text(d, (self.XAX - 22, y), f"{m} m", 36, fill=PALE, anchor="rm", bold=True)
         # the commonest house (7 m) and the fire-watch tower (9 m)
-        d.rectangle((self.XHOUSE - 40, GROUND - COMMONEST_M * PXM, self.XHOUSE + 40, GROUND), fill=AMBER + (255,))
+        d.rectangle((self.XHOUSE - 40, GROUND - COMMONEST_M * PXM, self.XHOUSE + 40, GROUND), fill=CORAL + (255,))
         text(d, (self.XHOUSE, GROUND + 48), "家", 40, anchor="ms")
         fire_tower(d, self.XFIRE, GROUND, PXM)
         text(d, (self.XFIRE, GROUND + 48), "火の見", 40, anchor="ms")
         # Ryōunkaku: 52 m for sure in the drawing, up to 67 m as a band
         a = ramp(t, self.t0 + 0.2, 0.5)
-        d.rectangle((self.XRYO - 60, GROUND - RYO_LO * PXM, self.XRYO + 60, GROUND), fill=AMBER + (int(255 * a),))
+        d.rectangle((self.XRYO - 60, GROUND - RYO_LO * PXM, self.XRYO + 60, GROUND), fill=CORAL + (int(255 * a),))
         b = ramp(t, self.t67, 0.4)
         if b > 0:
             y0, y1 = GROUND - RYO_HI * PXM, GROUND - RYO_LO * PXM
-            d.rectangle((self.XRYO - 60, y0, self.XRYO + 60, y1), fill=AMBER + (int(90 * b),))
+            d.rectangle((self.XRYO - 60, y0, self.XRYO + 60, y1), fill=CORAL + (int(90 * b),))
             for y in np.arange(y0 + 6, y1, 16):
-                d.line((self.XRYO - 60, y, self.XRYO + 60, y), fill=AMBER + (int(200 * b),), width=3)
-            text(d, (self.XRYO + 84, y0), f"約{RYO_HI} m", 48, fill=AMBER, anchor="lm", alpha=b)
+                d.line((self.XRYO - 60, y, self.XRYO + 60, y), fill=CORAL + (int(200 * b),), width=3)
+            text(d, (self.XRYO + 84, y0), f"約{RYO_HI} m", 48, fill=CORAL, anchor="lm", alpha=b)
         c = ramp(t, self.t52, 0.4)
-        text(d, (self.XRYO + 84, GROUND - RYO_LO * PXM), f"約{RYO_LO} m", 48, fill=AMBER, anchor="lm", alpha=c)
+        text(d, (self.XRYO + 84, GROUND - RYO_LO * PXM), f"約{RYO_LO} m", 48, fill=CORAL, anchor="lm", alpha=c)
         text(d, (self.XRYO, GROUND + 48), "凌雲閣", 40, anchor="ms", alpha=a)
         # 1919
         e = ramp(t, self.t1919, 0.4)
@@ -286,7 +286,7 @@ class IbjScene:
             text(d, (1500, 730), "壁で揺れに耐える工夫", 48, anchor="ms", alpha=b)
             c = ramp(t, self.t_ok, 0.3)
             k = 0.85 + 0.15 * ease((t - self.t_ok) / 0.3)
-            text(d, (1500, 830), "ほとんど無傷", int(64 * k), fill=AMBER, anchor="ms", alpha=b * c)
+            text(d, (1500, 830), "ほとんど無傷", int(64 * k), fill=CORAL, anchor="ms", alpha=b * c)
         return im, (CREDIT_IBJ,)
 
 
@@ -310,7 +310,7 @@ class LawOf1924:
         text(d, (960, 350), "建物が耐えるべき地震の力を、法律で定める", 56, anchor="ms", alpha=a)
         b = ramp(t, self.t_first, 0.35)
         k = 0.85 + 0.15 * ease((t - self.t_first) / 0.3)
-        text(d, (960, 455), "世界で初めて", int(72 * k), fill=AMBER, anchor="ms", alpha=b)
+        text(d, (960, 455), "世界で初めて", int(72 * k), fill=CORAL, anchor="ms", alpha=b)
         c = ramp(t, self.t_white, 0.4)
         text(d, (1640, 545), "令和5年版 防災白書", 40, fill=PALE, anchor="rs", alpha=c)
         # the timeline
@@ -320,8 +320,8 @@ class LawOf1924:
             x = x0 + (x1 - x0) * (yr - 1919) / (1924 - 1919)
             lit = k_ == 2 and t >= self.t0
             col = WHITE
-            d.ellipse((x - 12, y - 12, x + 12, y + 12), fill=(AMBER if lit else col) + (255,))
-            text(d, (x, y - 30), f"{yr}年", 44, anchor="ms", fill=AMBER if lit else col)
+            d.ellipse((x - 12, y - 12, x + 12, y + 12), fill=(CORAL if lit else col) + (255,))
+            text(d, (x, y - 30), f"{yr}年", 44, anchor="ms", fill=CORAL if lit else col)
             text(d, (x, y + 66), lab, 40, anchor="ms", fill=PALE)
         return im, ()
 
@@ -353,7 +353,7 @@ class FortyYears:
         for i in range(int(self.n * u)):
             x = self.X0 + i * step
             hp = self.h[i] * PXM
-            d.rectangle((x + 3, GROUND - hp, x + step - 3, GROUND), fill=AMBER + (255,),
+            d.rectangle((x + 3, GROUND - hp, x + step - 3, GROUND), fill=CORAL + (255,),
                         outline=(70, 48, 24, 255), width=2)
         wall(d, t, t0=self.t0 + 0.2)
         return im, ()

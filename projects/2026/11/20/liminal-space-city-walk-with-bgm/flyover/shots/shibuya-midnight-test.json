@@ -7,7 +7,7 @@
   "dem": "gsi",
   "hillshade": false,
   "sky": {
-    "sky-color": "#090b16",
+    "sky-color": "#16161d",
     "horizon-color": "#1c1333",
     "fog-color": "#161029",
     "sky-horizon-blend": 0.6,

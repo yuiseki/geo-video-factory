@@ -34,13 +34,14 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 TRIAL = HERE.parent / "trial"
 sys.path.insert(0, str(TRIAL))
-from thumbs import hcol, stations  # noqa: E402
+from sun_palette import hcol  # noqa: E402
+from thumbs import stations  # noqa: E402
 
 W, H, FPS = 1920, 1080, 30
 VOICE, SPEED = 52, 0.95                       # 雀松朱司 (VOICEVOX), as in the Hakone video
 VOICEVOX = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 GAP = 0.5                                     # seconds of quiet after each line
-BG, SKY, BLD, SUN, HID = "#0e1630", "#5fb0ff", "#111111", "#ffd84a", "#9a9a9a"
+BG, SKY, BLD, SUN, HID = "#16161d", "#5fb0ff", "#111111", "#ffee54", "#9a9a9a"
 SHADE = "#2b3d8f"          # behind the buildings: the navy of opening 4's shaded walkways, one colour one meaning
 CREDIT = "3D 点群: 東京都デジタルツイン実現プロジェクト (2024)、駅: 国土数値情報 鉄道データ (国土交通省) を加工、VOICEVOX:雀松朱司"
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
@@ -230,9 +231,9 @@ def scene_ring(fig, u, line, rows, filled=(), headline=("山手線 30 駅", "日
         if r["name"] in hidden:
             ax.scatter(xi, yi, s=900, color=BG, edgecolor=SUN, lw=4, zorder=3)
             ax.text(xi, yi, "?", ha="center", va="center", fontsize=22, weight="black", color=SUN, zorder=5)
-        col = hcol(r["hours"]) if full else ("white" if on else "#3a4266")
+        col = hcol(r["hours"]) if full else ("white" if on else "#4b4b52")
         if r["name"] not in hidden:
-            ax.scatter(xi, yi, s=900 if full else (360 if on else 160), color=col, edgecolor="white" if on else "#3a4266",
+            ax.scatter(xi, yi, s=900 if full else (360 if on else 160), color=col, edgecolor="white" if on else "#4b4b52",
                        lw=3 if full else 2, zorder=3)
         if full:
             ax.text(xi, yi, f"{r['hours']:.1f}", ha="center", va="center", fontsize=13, weight="black",
@@ -336,7 +337,7 @@ class StationMap:
         pad = 30
         self.lim = (self.xy[:, 0].min() - pad, self.xy[:, 0].max() + pad, self.xy[:, 1].min() - pad, self.xy[:, 1].max() + pad)
         bg = plt.figure(figsize=(W / 100, H / 100), dpi=100, facecolor=BG)
-        ax = bg.add_axes(rect); ax.set_facecolor("#111827")
+        ax = bg.add_axes(rect); ax.set_facecolor("#16161d")
         osm = max(d.glob("osm_*.json"), key=lambda f: f.stat().st_size)
         for w in json.loads(osm.read_text())["elements"]:
             g = w.get("geometry")
@@ -345,9 +346,9 @@ class StationMap:
             q = tr.to_enu([p["lon"] for p in g], [p["lat"] for p in g], origin)[:, :2]
             t = w.get("tags", {})
             if "building" in t:
-                ax.fill(q[:, 0], q[:, 1], color="#2a3245", lw=0)
+                ax.fill(q[:, 0], q[:, 1], color="#36363d", lw=0)
             elif "highway" in t:
-                ax.plot(q[:, 0], q[:, 1], color="#3d4660", lw=2 if t["highway"] in ("footway", "path", "pedestrian") else 4)
+                ax.plot(q[:, 0], q[:, 1], color="#4c4c53", lw=2 if t["highway"] in ("footway", "path", "pedestrian") else 4)
         poly = station_polygon(label, origin)
         if poly.geom_type == "Polygon":
             xs, ys = poly.exterior.xy

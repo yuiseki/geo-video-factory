@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, FPS, G, H, MOON_KM, PALE, R_EARTH, R_MOON, SPACE, TX, W, WHITE, ease, ramp, text  # noqa: E402
+from common import CORAL, FPS, G, H, MOON_KM, PALE, R_EARTH, R_MOON, SPACE, TX, W, WHITE, ease, ramp, text  # noqa: E402
 
 CH = C.Chapter(10)
 TOWER_KM = C.TOWER_KM
@@ -76,7 +76,7 @@ class Ending:
     def __init__(self):
         self.base9 = space(EX9, EY9)
         d9 = ImageDraw.Draw(self.base9, "RGBA")             # chapter 9's tower, left as it ended
-        d9.line((EX9 + RE9, EY9, EX9 + RE9 + TOWER_KM * S, EY9), fill=AMBER + (255,), width=8)
+        d9.line((EX9 + RE9, EY9, EX9 + RE9 + TOWER_KM * S, EY9), fill=CORAL + (255,), width=8)
         self.dim9 = Image.eval(self.base9, lambda v: int(v * 0.35))
         self.base2 = space(EX2, EY2)
         self.black2 = space(EX2, EY2, stars=False)
@@ -121,7 +121,7 @@ class Ending:
             text(d, (1360, y), verdict, 52, fill=col, anchor="rs", alpha=a * b)
         c = ramp(t, self.t_km, 0.35)
         k = 0.85 + 0.15 * ease((t - self.t_km) / 0.3)
-        text(d, (960, 760), f"{TOWER_KM:,.0f} km", int(120 * k), fill=AMBER, anchor="ms", alpha=a * c, stroke=4)
+        text(d, (960, 760), f"{TOWER_KM:,.0f} km", int(120 * k), fill=CORAL, anchor="ms", alpha=a * c, stroke=4)
 
     def ask(self, t, d):
         a = ramp(t, self.t_ask + 0.3, 0.35)
@@ -136,7 +136,7 @@ class Ending:
         text(d, (960, 650), "あなたの街の異変、調べてほしい地理のアイデアを", 46, anchor="ms", alpha=c)
         e = ramp(t, self.t_com2, 0.35)
         k = 0.85 + 0.15 * ease((t - self.t_com2) / 0.3)
-        text(d, (960, 760), "コメント欄へ", int(68 * k), fill=AMBER, anchor="ms", alpha=c * e)
+        text(d, (960, 760), "コメント欄へ", int(68 * k), fill=CORAL, anchor="ms", alpha=c * e)
 
     def tower(self, d, t, alpha):
         x0 = EX2 + R_EARTH * S
@@ -146,8 +146,8 @@ class Ending:
         for x in np.arange(x0 + seg + 14, mx - rm - 14, 22):
             d.ellipse((x - 3, EY2 - 3, x + 3, EY2 + 3), fill=(200, 210, 230, int(220 * alpha)))
         pulse = 1 + 0.6 * max(0.0, 1 - abs(t - self.t_build - 0.6) / 0.6)
-        d.line((x0, EY2, x0 + seg, EY2), fill=AMBER + (int(255 * alpha),), width=int(8 * pulse))
-        text(d, (x0 - 6, EY2 + 70), "東京の塔", 44, fill=AMBER, anchor="ls", alpha=alpha, stroke=4)
+        d.line((x0, EY2, x0 + seg, EY2), fill=CORAL + (int(255 * alpha),), width=int(8 * pulse))
+        text(d, (x0 - 6, EY2 + 70), "東京の塔", 44, fill=CORAL, anchor="ls", alpha=alpha, stroke=4)
         text(d, (EX2, EY2 - 46), "地球", 44, anchor="ms", alpha=alpha, stroke=4)
         text(d, (mx, EY2 - 46), "月", 44, anchor="ms", alpha=alpha, stroke=4)
 

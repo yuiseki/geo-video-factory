@@ -38,7 +38,7 @@ W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 CACHE = REPO / "tmp" / ".cache" / "fuji-visible-population"
-WHITE, YELLOW, RED = (255, 255, 255), (255, 226, 40), (255, 50, 40)
+WHITE, YELLOW, RED = (255, 255, 255), (255, 238, 84), (255, 50, 40)
 FUJI = T.FUJI
 AIKAWA = (139.3247, 35.5283)
 AIKAWA_PX = (899, 884)          # 空中写真の aikawa のカットで、拡大する前の愛川町 (赤い矢印の根元) の画素
@@ -50,6 +50,19 @@ CREDIT = ("写真: Syced / Wikimedia Commons (CC0)、空中写真・標高: 国�
           "1kmメッシュ、境界: jp-admin-2026-09、VOICEVOX:四国めたん")
 
 _fonts: dict = {}
+
+
+def relief(lon0, lat0, lon1, lat1, out_w, out_h):
+    dem = T.dem_mosaic(lon0, lat0, lon1, lat1)
+    px_m = (lon1 - lon0) * 111320 * math.cos(math.radians((lat0 + lat1) / 2)) / dem.shape[1]
+    hs = T.shade(dem, px_m)
+    land = dem > 0
+    t = np.clip(dem / 2500.0, 0, 1)[..., None]
+    low, high = np.array((214, 220, 196), float), np.array((150, 132, 108), float)
+    col = (low * (1 - t) + high * t) * (0.45 + 0.55 * hs[..., None])
+    img = np.where(land[..., None], col, np.array((26, 83, 88), float))
+    im = Image.fromarray(img.clip(0, 255).astype(np.uint8)).resize((out_w, out_h), Image.LANCZOS)
+    return im
 
 
 def font(size, bold=False):
@@ -217,7 +230,7 @@ class RingsMap:
         dd = ImageDraw.Draw(dots)
         for x, y, v in zip(xs, ys, np.log10(popn[o])):
             r = 0.7 + 0.45 * v
-            dd.ellipse((x - r, y - r, x + r, y + r), fill=(20, 40, 90, int(np.clip(30 + 60 * v, 30, 255))))
+            dd.ellipse((x - r, y - r, x + r, y + r), fill=(36, 92, 118, int(np.clip(30 + 60 * v, 30, 255))))
         im.paste(dots, (0, 0), dots)
         self.bg = im
         self.fuji = tuple(float(v) for v in P(*FUJI))
@@ -377,7 +390,7 @@ class Sweep:
         lon0, lat0, lon1, lat1 = self.BOX
         tx0, ty0 = T.tile_xy(lon0, lat1, 10)
         tx1, ty1 = T.tile_xy(lon1, lat0, 10)
-        rel = T.relief(lon0, lat0, lon1, lat1, W, H)
+        rel = relief(lon0, lat0, lon1, lat1, W, H)
         self.bg = Image.fromarray((np.asarray(rel).astype(np.float32) * 0.55).astype(np.uint8))
 
         def P(lon, lat):
@@ -443,7 +456,7 @@ class IseMap:
         lon0, lat0, lon1, lat1 = self.BOX
         self.tx0, self.ty0 = T.tile_xy(lon0, lat1, 10)
         self.tx1, self.ty1 = T.tile_xy(lon1, lat0, 10)
-        self.bg = T.relief(lon0, lat0, lon1, lat1, W, H)
+        self.bg = relief(lon0, lat0, lon1, lat1, W, H)
 
     def P(self, p):
         x, y = T.tile_xy(p[0], p[1], 10)
@@ -509,7 +522,7 @@ class Opening:
                 cx, cy = 1450, 330
                 x0, y0 = int(round(cx - bw / 2)), int(round(cy - bh / 2))
                 d.rounded_rectangle((x0, y0, x0 + bw - 1, y0 + bh - 1), int(0.12 * bh),
-                                    fill=(12, 20, 36, int(225 * ramp(t, tq, 0.12))), outline=(0, 0, 0, 255), width=6)
+                                    fill=(22, 22, 29, int(225 * ramp(t, tq, 0.12))), outline=(0, 0, 0, 255), width=6)
                 top = y0 + 6 + pad
                 T.centred(d, s1, f1, x0 + bw / 2, top + h1 / 2, WHITE + (255,), stroke=5, stroke_fill=(0, 0, 0, 230))
                 T.centred(d, s2, f2, x0 + bw / 2, top + h1 + gap + h2 / 2, YELLOW + (255,), stroke=8,
@@ -617,7 +630,7 @@ class Opening:
                 size = 46 if font(46).getlength(s) < W - 120 else int(46 * (W - 120) / font(46).getlength(s))
                 text(d, (W / 2, 1010), s, size, anchor="ms", stroke=5)
         # the credit bar, always at the bottom
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         f = font(15, True)
         size = 15 if f.getlength(CREDIT) < W - 40 else int(15 * (W - 40) / f.getlength(CREDIT))
         T.centred(d, CREDIT, font(size, True), W / 2, H - 15, (160, 172, 196, 255))

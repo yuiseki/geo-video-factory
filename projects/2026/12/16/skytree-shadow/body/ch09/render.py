@@ -243,7 +243,7 @@ def building_icon(d, cx, by, a):
         for c in range(3):
             x = cx - 66 + c * 50
             y = by - 276 + r * 46
-            d.rectangle((x, y, x + 32, y + 26), fill=(40, 52, 80, A))
+            d.rectangle((x, y, x + 32, y + 26), fill=(57, 57, 64, A))
 
 
 def tower_icon(d, cx, by, a):

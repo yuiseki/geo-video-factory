@@ -32,7 +32,7 @@ def tile_xy(lon, lat):
 
 def hours_rgb(v):
     from matplotlib.colors import to_rgb
-    from thumbs import hcol
+    from sun_palette import hcol
     return tuple(int(255 * q) for q in to_rgb(hcol(v)))
 
 

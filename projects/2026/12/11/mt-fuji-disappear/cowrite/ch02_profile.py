@@ -42,8 +42,8 @@ EYE = 21.73
 R, K = 6371000.0, 0.13
 W, H, DPI = 1824, 920, 100
 
-BG = '#0e1726'
-EARTH = '#2b3445'
+BG = '#16161d'
+EARTH = '#37373e'
 GROUND = '#7d8a5c'
 HEAD = '#ffffff'
 SEA = '#6fb7ff'
@@ -87,8 +87,8 @@ def frame(c, lift=0.0, path=None, arrow=False, title=None, what_if=False):
     ax.fill_between(x, np.where(head, line, hh), hh, where=head, color=HEAD, lw=0)
     if c > 0 or lift > 0:
         ax.plot(x, HGT, color=DIM, lw=1.6, ls=(0, (3, 3)), alpha=0.8)
-    ax.plot(x, line, color='#ffd84a', lw=3, ls=(0, (8, 6)))
-    ax.plot([0], [EYE], 'o', color='#ffd84a', ms=14, mec=BG, mew=2, clip_on=False)
+    ax.plot(x, line, color='#ffee54', lw=3, ls=(0, (8, 6)))
+    ax.plot([0], [EYE], 'o', color='#ffee54', ms=14, mec=BG, mew=2, clip_on=False)
     # labels
     ax.text(0.8, 380, '日暮里', color=TXT, fontsize=26, ha='left', va='bottom', weight='bold')
     ax.text(x[I_TANZ], hh[I_TANZ] + 260, '丹沢' if not what_if else '丹沢 (もしも)', color=TXT, fontsize=26,
@@ -110,7 +110,7 @@ def frame(c, lift=0.0, path=None, arrow=False, title=None, what_if=False):
     p0, p1 = ax.transData.transform([(0, line[0]), (x[-1], line[-1])])
     rot = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))
     j = int(np.searchsorted(x, 30))
-    ax.text(x[j], line[j] + 120, '日暮里から富士山を見通す線', color='#ffd84a', fontsize=21, ha='center', va='bottom',
+    ax.text(x[j], line[j] + 120, '日暮里から富士山を見通す線', color='#ffee54', fontsize=21, ha='center', va='bottom',
             rotation=rot, rotation_mode='anchor')
     ax.set_xticks([0, 25, 50, 75, 100])
     ax.set_xticklabels(['0 km', '25 km', '50 km', '75 km', '100 km'])
@@ -159,7 +159,7 @@ def direction_sketch(path):
     a1, a2 = mid + (rhumb - mid) * wide, mid + (geo - mid) * wide
     p1, p2 = ray(a1), ray(a2)
     ax.annotate('', xy=p1, xytext=o, arrowprops=dict(arrowstyle='-|>', color='#6fb7ff', lw=6, mutation_scale=40))
-    ax.annotate('', xy=p2, xytext=o, arrowprops=dict(arrowstyle='-|>', color='#ffd84a', lw=6, mutation_scale=40))
+    ax.annotate('', xy=p2, xytext=o, arrowprops=dict(arrowstyle='-|>', color='#ffee54', lw=6, mutation_scale=40))
     ax.plot(*o, 'o', color=TXT, ms=20)
     ax.text(o[0] + 10, o[1] + 40, '日暮里', color=TXT, fontsize=32, ha='center', va='bottom', weight='bold')
     def along(a_deg, f, off, text, color):
@@ -171,7 +171,7 @@ def direction_sketch(path):
                 rotation_mode='anchor')
 
     along(a1, 0.75, np.array([30, -62]), '地図アプリの上で測った方角', '#6fb7ff')
-    along(a2, 0.6, np.array([-25, 55]), '本当に富士山が見える方角', '#ffd84a')
+    along(a2, 0.6, np.array([-25, 55]), '本当に富士山が見える方角', '#ffee54')
     r = 700
     th = np.radians(np.linspace(a1, a2, 50))
     ax.plot(o[0] + r * np.sin(th), o[1] + r * np.cos(th), color=TXT, lw=3)

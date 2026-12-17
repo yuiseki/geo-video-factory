@@ -39,7 +39,7 @@ TRIAL = HERE.parent / "trial"
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-YELLOW, CYAN, RED, WHITE = (255, 210, 63), (120, 214, 255), (255, 70, 60), (255, 255, 255)
+YELLOW, CYAN, RED, WHITE = (255, 238, 84), (120, 214, 255), (255, 70, 60), (255, 255, 255)
 R_KM = 6371.0
 TOKYO_STATION = (35.6812, 139.7671)
 NAVEL = (35.0, 135.0)
@@ -80,7 +80,7 @@ def text(d, xy, s, size, fill=WHITE, anchor="la", bold=False, alpha=1.0, stroke=
     if alpha <= 0.01:
         return
     d.text(xy, s, font=font(size, bold), fill=tuple(fill[:3]) + (int(255 * alpha),), anchor=anchor,
-           stroke_width=stroke, stroke_fill=(5, 6, 12, int(230 * alpha)) if stroke else None)
+           stroke_width=stroke, stroke_fill=(22, 22, 29, int(230 * alpha)) if stroke else None)
 
 
 # ---------------------------------------------------------------- the lights
@@ -115,7 +115,7 @@ def base_lights(parquet) -> Image.Image:
     rgb = (c[..., None] * np.array([1.0, 0.95, 0.82], np.float32)
            + g[..., None] * np.array([1.6, 1.0, 0.35], np.float32) * 0.9
            + h[..., None] * np.array([0.9, 0.35, 0.08], np.float32) * 1.2)
-    img = np.clip(np.array([0.02, 0.03, 0.07], np.float32) + rgb, 0, 1)
+    img = np.clip(np.array([22 / 255, 22 / 255, 29 / 255], np.float32) + rgb, 0, 1)
     out = Image.fromarray((img * 255).astype(np.uint8))
     cache.parent.mkdir(parents=True, exist_ok=True)
     out.save(cache)
@@ -153,7 +153,7 @@ class Camera:
         cx = (self.lon - BASE_LON) * COS0 * BASE_K
         cy = (BASE_LAT_MAX - self.lat) * BASE_K
         box = (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s)
-        return crop_resize(base, box, fill=(5, 8, 18))
+        return crop_resize(base, box, fill=(22, 22, 29))
 
 
 def fly(a: Camera, b: Camera, u: float) -> Camera:
@@ -170,11 +170,11 @@ HONSHU = Camera(35.9, 137.9, 150.0)       # where the four pins on land fall, fa
 
 
 # ---------------------------------------------------------------- marks
-def pin(d, px, py, r=22, fill=YELLOW, mark="?", alpha=1.0, mark_fill=(10, 12, 24)):
+def pin(d, px, py, r=22, fill=YELLOW, mark="?", alpha=1.0, mark_fill=(22, 22, 29)):
     if alpha <= 0.01:
         return
     a = int(255 * alpha)
-    f, o = tuple(fill[:3]) + (a,), (5, 6, 12, a)
+    f, o = tuple(fill[:3]) + (a,), (22, 22, 29, a)
     cx, cy = px, py - r * 2.1
     d.polygon([(px, py), (cx - r * 0.78, cy + r * 0.6), (cx + r * 0.78, cy + r * 0.6)], fill=f, outline=o, width=3)
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=f, outline=o, width=3)
@@ -232,7 +232,7 @@ class Photo:
         assert self.im.size == (1920, 2880), self.im.size
         cover = W / self.im.width
         bg = self.im.resize((W, int(self.im.height * cover))).crop((0, 600, W, 600 + H))
-        self.bg = Image.blend(bg.filter(ImageFilter.GaussianBlur(28)), Image.new("RGB", (W, H), (4, 5, 10)), 0.55)
+        self.bg = Image.blend(bg.filter(ImageFilter.GaussianBlur(28)), Image.new("RGB", (W, H), (22, 22, 29)), 0.55)
 
     def frame(self, u):
         """u: 0 the whole sign at full height, 1 close on its lettering."""
@@ -319,7 +319,7 @@ class Opening:
                 g = ramp(t, t0, 0.9)
                 if g > 0:
                     a, b = to(side, y0), to(side, y0 + (y1 - y0) * g)
-                    d.line([a, b], fill=(5, 6, 12, 255), width=17)
+                    d.line([a, b], fill=(22, 22, 29, 255), width=17)
                     d.line([a, b], fill=colour + (255,), width=11)
         if fade > 0:
             cam = self.camera(t)
@@ -334,7 +334,7 @@ class Opening:
         for l in self.tl["lines"]:
             if l["start"] - 0.05 <= t <= l["start"] + l["dur"] + 0.25:
                 text(d, (W / 2, 1006), l["text"], 46, anchor="ms", stroke=6)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         f = font(15, True)
         size = 15 if f.getlength(CREDIT) < W - 40 else int(15 * (W - 40) / f.getlength(CREDIT))
         text(d, (W / 2, H - 9), CREDIT, size, fill=(160, 172, 196), anchor="ms", bold=True)
@@ -389,7 +389,7 @@ class Opening:
             k = 30 * ease((t - self.t_tokyo - 0.25) / 0.3)
             cy = y - 50
             for s in (-1, 1):
-                d.line([(x - k, cy - s * k), (x + k, cy + s * k)], fill=(5, 6, 12, int(255 * a)), width=17)
+                d.line([(x - k, cy - s * k), (x + k, cy + s * k)], fill=(22, 22, 29, int(255 * a)), width=17)
             for s in (-1, 1):
                 d.line([(x - k, cy - s * k), (x + k, cy + s * k)], fill=RED + (int(255 * a),), width=10)
             text(d, (x + 40, y - 78), "東京", 48, alpha=a, stroke=6)
@@ -413,7 +413,7 @@ class Opening:
             d.line([(x0, y), (x1, y)], fill=(200, 205, 220, int(200 * a)), width=6)
             d.line([(x0, y), (x0 + (x1 - x0) * u, y)], fill=YELLOW + (int(255 * a),), width=8)
             d.ellipse((x0 + (x1 - x0) * u - 14, y - 14, x0 + (x1 - x0) * u + 14, y + 14), fill=YELLOW + (int(255 * a),),
-                      outline=(5, 6, 12, int(255 * a)), width=3)
+                      outline=(22, 22, 29, int(255 * a)), width=3)
             text(d, (x0, y - 30), "1920年", 34, alpha=a, stroke=5)
             text(d, (x1, y - 30), "2020年", 34, alpha=a, stroke=5, anchor="rs")
             yr = 1920 + int(100 * u)
@@ -425,7 +425,7 @@ class Opening:
         if a <= 0:
             return
         x, y = 56, 44
-        d.ellipse((x, y + 8, x + 30, y + 38), fill=(255, 200, 110, int(255 * a)))
+        d.ellipse((x, y + 8, x + 30, y + 38), fill=(255, 222, 202, int(255 * a)))
         text(d, (x + 44, y), "光 = 人が住んでいる場所", 34, alpha=a, stroke=5)
         b = ramp(t, self.t_pop, 0.4)
         if b > 0:

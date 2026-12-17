@@ -23,6 +23,8 @@ from PIL import Image
 
 P = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(P / 'thumbnail'))
+sys.path.insert(0, str(P / "opening"))
+from map_style import CSS  # noqa: E402
 import make_maps as mm  # noqa: E402
 
 T = json.loads((P / 'opening/timeline.json').read_text())
@@ -42,25 +44,25 @@ def maps() -> None:
 
 SUB = """<div style="position:absolute;left:0;right:0;bottom:72px;text-align:center">
 <span style="display:inline-block;max-width:1100px;font-size:38px;font-weight:900;color:#fff;line-height:1.3;
- padding:4px 18px;border-radius:8px;background:rgba(16,22,34,0.55);word-break:keep-all">{}</span></div>"""
+ padding:4px 18px;border-radius:8px;background:rgba(22,22,29,0.55);word-break:keep-all">{}</span></div>"""
 TAG = '<div class="tag" style="left:{}px;top:{}px;font-size:{}px">{}</div>'
 
 
 def page(body: str) -> str:
-    return mm.CSS.replace('background: #fff;', 'background: transparent;') + mm.NODOT + body + '</body></html>'
+    return CSS.replace('background: #fff;', 'background: transparent;') + mm.NODOT + body + '</body></html>'
 
 
 def overlays() -> None:
     O.mkdir(parents=True, exist_ok=True)
     pages = {}
     pages['photo'] = page(
-        '<div class="kick" style="left:24px;top:22px;font-size:34px;background:rgba(16,22,34,0.75);color:#fff">日暮里富士見坂 (荒川区西日暮里)</div>'
+        '<div class="kick" style="left:24px;top:22px;font-size:34px;background:rgba(22,22,29,0.75);color:#fff">日暮里富士見坂 (荒川区西日暮里)</div>'
         )
     cred = '<div class="credit" style="left:12px;bottom:6px;top:auto;font-size:{fs}px">{text}</div>'
     pages['credit-cc0'] = page(cred.format(fs=13, text='写真: Higa4 (Wikimedia Commons、CC0)、2021 年 12 月'))
     pages['credit-mon'] = page(cred.format(fs=15, text='標識の写真: ryota_n「富士見坂」Monumento、2023 年 3 月 (monumen.to/spots/15878) より引用'))
     quote = ('<div class="abs" style="left:36px;top:{top}px;width:600px;padding:16px 22px;border-radius:10px;'
-             'background:rgba(16,22,34,0.82);color:#fff;border-left:10px solid {bar}">'
+             'background:rgba(22,22,29,0.82);color:#fff;border-left:10px solid {bar}">'
              '<div style="font-size:20px;font-weight:700;opacity:0.85">{who}</div>'
              '<div style="font-size:38px;font-weight:900;line-height:1.3;word-break:keep-all">{text}</div></div>')
     pages['quote1'] = page(quote.format(top=150, bar='#9fc3ea', who='標識 (荒川区教育委員会)',
@@ -68,17 +70,17 @@ def overlays() -> None:
     pages['quote2'] = page(quote.format(top=330, bar='#ff5fae', who='本文の横に貼り足された紙',
                                         text=mm.headline(['「最近まで地上から', '富士山が見える坂でした」'], '\0', '#fff')))
     pages['eye-a'] = page(
-        '<div class="kick" style="left:24px;top:22px;font-size:34px;background:rgba(16,22,34,0.75);color:#fff">日暮里富士見坂の上から</div>'
+        '<div class="kick" style="left:24px;top:22px;font-size:34px;background:rgba(22,22,29,0.75);color:#fff">日暮里富士見坂の上から</div>'
         + TAG.format(24, 84, 20, '計算図 (地形と 3D 都市モデル)')
         )
     lab = mm.labels('V-with', 0, 0, ['足立区', '荒川区', '台東区', '墨田区', '北区', '文京区', '豊島区', '葛飾区'],
                     ['日暮里', '北千住', '池袋'], 34, 22)
-    for k, (text, bg, fg) in {'map-without': ('建物なし', '#fff', '#14203a'), 'map-with': ('建物あり', '#14203a', '#fff')}.items():
+    for k, (text, bg, fg) in {'map-without': ('建物なし', '#fff', '#16161d'), 'map-with': ('建物あり', '#16161d', '#fff')}.items():
         pages[k] = page(lab
-                        + f'<div class="kick" style="left:20px;top:20px;font-size:40px;background:{bg};color:{fg};border:4px solid #14203a">{text}</div>'
+                        + f'<div class="kick" style="left:20px;top:20px;font-size:40px;background:{bg};color:{fg};border:4px solid #16161d">{text}</div>'
                         + f'<div class="leg" style="left:20px;top:96px"><span class="sw" style="background:{mm.MAGENTA_A};border:3px solid #8f0050"></span>富士山が見える場所</div>'
                         + f'<div class="credit" style="left:12px;bottom:6px;top:auto;font-size:13px">{mm.CREDIT}</div>')
-    pages['card'] = page('<div class="abs" style="left:0;top:250px;width:1280px;height:220px;background:rgba(16,22,34,0.82)"></div>'
+    pages['card'] = page('<div class="abs" style="left:0;top:250px;width:1280px;height:220px;background:rgba(22,22,29,0.82)"></div>'
                          '<div class="h" style="left:0;top:296px;width:1280px;text-align:center;font-size:84px;color:#fff">'
                          + mm.headline(['どのビルが、', '富士山を隠した？'], '富士山', '#ff5fae').replace('<br>', '') + '</div>')
     for line in T['lines']:

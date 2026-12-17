@@ -34,7 +34,7 @@ from ihen_stamp import stamp  # noqa: E402
 
 W, H, FPS = 1920, 1080, 30
 CHILDREN, SQUARES = 14_955_692, 127_058
-YELLOW, RED = (255, 214, 92), (255, 59, 59)
+YELLOW, RED = (255, 238, 84), (255, 59, 59)
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 CREDIT = ("子ども: 総務省統計局「令和2年国勢調査」1kmメッシュ (0〜14歳)、道: 127,058マスを LKH で巡回 (地理動画工場)、"
@@ -184,7 +184,7 @@ class Hud:
         # the three questions
         if t >= q0:
             veil = ramp(t, q0, 0.6)
-            d.rectangle((0, 0, W, H), fill=(3, 6, 15, int(170 * veil)))
+            d.rectangle((0, 0, W, H), fill=(22, 22, 29, int(170 * veil)))
             rows = [("q1", "この遠回りの行き先は？", "？"), ("q2", "道の長さは全部で？", "？ km"),
                     ("q3", "日本の夜12時間で間に合う？", "？")]
             text(d, (W / 2, 170), "3つの謎", 44, fill=(220, 228, 240), anchor="ms", alpha=veil, bold=True, stroke=3)
@@ -194,19 +194,19 @@ class Hud:
                 if ra <= 0:
                     continue
                 y = 230 + i * 160 + 20 * (1 - ra)
-                d.rounded_rectangle((300, y, W - 300, y + 128), 18, fill=(16, 22, 40, int(235 * ra)),
+                d.rounded_rectangle((300, y, W - 300, y + 128), 18, fill=(22, 22, 29, int(235 * ra)),
                                     outline=RED + (int(255 * ra),), width=3)
                 d.ellipse((330, y + 30, 398, y + 98), fill=RED + (int(255 * ra),))
                 text(d, (364, y + 66), str(i + 1), 46, anchor="mm", alpha=ra)
                 text(d, (430, y + 66), q, 58, anchor="lm", alpha=ra, stroke=0)
-                d.rounded_rectangle((W - 560, y + 22, W - 330, y + 106), 12, fill=(6, 9, 18, int(255 * ra)),
+                d.rounded_rectangle((W - 560, y + 22, W - 330, y + 106), 12, fill=(22, 22, 29, int(255 * ra)),
                                     outline=(150, 160, 190, int(255 * ra)), width=2)
                 text(d, (W - 445, y + 66), ans, 52, fill=(200, 205, 220), anchor="mm", alpha=ra)
             # what was counted
             pa = ramp(t, at("promise", "コクセエ"), 0.4)
             if pa > 0:
                 y = 740 + 14 * (1 - pa)
-                d.rounded_rectangle((W / 2 - 520, y, W / 2 + 520, y + 110), 14, fill=(14, 22, 40, int(235 * pa)),
+                d.rounded_rectangle((W / 2 - 520, y, W / 2 + 520, y + 110), 14, fill=(22, 22, 29, int(235 * pa)),
                                     outline=YELLOW + (int(255 * pa),), width=2)
                 text(d, (W / 2, y + 48), "令和2年国勢調査 1kmメッシュ (0〜14歳)", 38, anchor="ms", alpha=pa)
                 text(d, (W / 2, y + 92), "子どものいる 127,058 マスを、1本の道で実際に巡回", 26, fill=(200, 210, 228),
@@ -223,7 +223,7 @@ class Hud:
                 for j, row in enumerate(rows):
                     text(d, (W / 2, 1000 - 56 * (len(rows) - 1 - j)), row, 46, anchor="ms", stroke=5)
         # the credit bar, always at the bottom
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         f = font(15, True)
         size = 15 if f.getlength(CREDIT) < W - 40 else int(15 * (W - 40) / f.getlength(CREDIT))
         text(d, (W / 2, H - 9), CREDIT, size, fill=(160, 172, 196), anchor="ms", bold=True)

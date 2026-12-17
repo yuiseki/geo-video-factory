@@ -47,7 +47,7 @@ def roofs_of_touching(parts, touch_m=scene.TOUCH_M):
 
 p = anim.plotter()
 gx0, gy0, gx1, gy1 = -7000, -2000, -1000, 4000
-img = scene.ground_image(ap, gx0, gy0, gx1, gy1, z=GROUND_Z).point(lambda v: int(v * 0.8))
+img = anim.ground_image(ap, gx0, gy0, gx1, gy1, z=GROUND_Z).point(lambda v: int(v * 0.8))
 plane = pv.Plane(center=((gx0 + gx1) / 2, (gy0 + gy1) / 2, GROUND_TP), direction=(0, 0, 1), i_size=gx1 - gx0, j_size=gy1 - gy0,
                  i_resolution=1, j_resolution=1)
 plane.active_texture_coordinates = np.c_[(plane.points[:, 0] - gx0) / (gx1 - gx0), (plane.points[:, 1] - gy0) / (gy1 - gy0)]
@@ -60,7 +60,7 @@ for poly, img_, kind, _ in parts:
     p.add_mesh(poly, ambient=0.45, diffuse=0.65, **kw)
 roofs = roofs_of_touching(parts)
 if roofs is not None:
-    p.add_mesh(roofs, color=scene.YELLOW, ambient=0.6, diffuse=0.5)
+    p.add_mesh(roofs, color=anim.YELLOW, ambient=0.6, diffuse=0.5)
 surf = scene.ceiling_surface(ap, 1.0, 6000.0, 40.0)
 p.add_mesh(surf, color=scene.RED, opacity=0.05, lighting=False)
 p.add_mesh(surf.contour(isosurfaces=list(range(55, 120, 5)), scalars='c'), color=scene.RED, line_width=3, opacity=0.9, lighting=False)

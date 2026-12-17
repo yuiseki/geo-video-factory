@@ -4360,7 +4360,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.05,
       1
@@ -5873,7 +5873,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.1,
       1
@@ -7735,7 +7735,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.15,
       1
@@ -7756,7 +7756,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.3,
       1
@@ -9045,7 +9045,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.45,
       1
@@ -12081,7 +12081,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.4,
       1
@@ -12102,7 +12102,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.5,
       1
@@ -31511,7 +31511,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.15,
       1
@@ -36334,7 +36334,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.1,
       1
@@ -36355,7 +36355,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.4,
       1
@@ -37674,7 +37674,7 @@
        35.119397
       ]
      ],
-     "color": "#f7c948",
+     "color": "#ffee54",
      "width": 8,
      "fade": 0
     },
@@ -42395,7 +42395,7 @@
        35.112536717895395
       ]
      ],
-     "fill": "#f7c948",
+     "fill": "#ffee54",
      "fillOpacity": 0.28,
      "show": [
       0.35,
@@ -45962,7 +45962,7 @@
        35.111815798579634
       ]
      ],
-     "fill": "#f7c948",
+     "fill": "#ffee54",
      "fillOpacity": 0.28,
      "show": [
       0.35,
@@ -47101,7 +47101,7 @@
        35.119397
       ]
      ],
-     "color": "#f7c948",
+     "color": "#ffee54",
      "width": 5,
      "fade": 0
     },
@@ -52918,7 +52918,7 @@
        35.119397
       ]
      ],
-     "color": "#f7c948",
+     "color": "#ffee54",
      "width": 6,
      "fade": 0
     },
@@ -58970,7 +58970,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.65,
       1
@@ -65978,7 +65978,7 @@
        35.11952
       ]
      ],
-     "color": "#f7c948",
+     "color": "#ffee54",
      "width": 12,
      "fade": 0
     },
@@ -66449,7 +66449,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#f7c948"
+     "color": "#ffee54"
     },
     {
      "type": "label",

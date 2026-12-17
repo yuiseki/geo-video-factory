@@ -34,7 +34,7 @@ def main() -> None:
     g1 = np.asarray(core.filter(ImageFilter.GaussianBlur(1.5)), np.float32) / 255
     g2 = np.asarray(core.filter(ImageFilter.GaussianBlur(5)), np.float32) / 255
     light = np.clip(c * 0.9 + g1 * 1.3 + g2 * 0.9, 0, 1.6)
-    warm = np.array([255, 190, 100], np.float32)
+    warm = np.array([255, 170, 104], np.float32)
     white = np.array([255, 248, 230], np.float32)
     L = light[..., None]
     rgb = np.clip(warm + np.clip(L - 0.7, 0, 1) * (white - warm), 0, 255)

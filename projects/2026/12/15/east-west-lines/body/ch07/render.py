@@ -204,7 +204,7 @@ def corner_note(frame, rows, alpha=1.0):
     d = ImageDraw.Draw(ov)
     f = font(32)
     wmax = max(d.textlength(t, font=f) for t, _ in rows)
-    d.rounded_rectangle((40, 36, 40 + wmax + 48, 36 + 52 * len(rows) + 24), radius=14, fill=(5, 7, 14, 200))
+    d.rounded_rectangle((40, 36, 40 + wmax + 48, 36 + 52 * len(rows) + 24), radius=14, fill=(22, 22, 29, 200))
     for i, (t, c) in enumerate(rows):
         d.text((64, 36 + 12 + 52 * i + 26), t, font=f, fill=c, anchor="lm")
     if alpha < 1:
@@ -218,7 +218,7 @@ def _plain() -> Image.Image:
     x = np.linspace(-1, 1, W)[None, :]
     r = np.sqrt(x ** 2 * 0.6 + (y - 0.45) ** 2)
     k = np.clip(1.25 - r, 0.5, 1.0)[..., None]
-    top = np.array([16, 24, 44], np.float32)
+    top = np.array([22, 22, 29], np.float32)
     return Image.fromarray((np.ones((H, W, 1), np.float32) * top * k).astype(np.uint8))
 
 
@@ -282,13 +282,13 @@ def scene_meat(t):
         ov.paste(im2, (int(cx - im.width / 2), 170), im2)
         u = ramp(t, ts, ts + 0.3) * (1 - ramp(t, T_NAT_B - 0.8, T_NAT_B - 0.3))
         if u > 0:
-            text_box(d, (cx, 110), say, size=48, fill=(255, 255, 255, int(255 * u)), bg=(5, 7, 14, int(200 * u)))
+            text_box(d, (cx, 110), say, size=48, fill=(255, 255, 255, int(255 * u)), bg=(22, 22, 29, int(200 * u)))
     # national spending per year, as two bars
     nb, npk = KAKEI["national"]
     ua = ramp(t, T_NAT_B - 0.6, T_NAT_B - 0.1)
     if ua > 0:
         text_box(d, ((xl + xr) / 2, 110), "全国の1世帯が1年に使うお金", size=44, fill=(255, 255, 255, int(255 * ua)),
-                 bg=(5, 7, 14, int(200 * ua)))
+                 bg=(22, 22, 29, int(200 * ua)))
     f.paste(ov, (0, 0), ov)
     d2 = ImageDraw.Draw(f, "RGBA")
     for cx, val, ts, name in ((xl, nb, T_NAT_B, "牛肉"), (xr, npk, T_NAT_P, "豚肉")):
@@ -300,7 +300,7 @@ def scene_meat(t):
         d2.rounded_rectangle((cx - 260, 620, cx - 260 + wbar, 676), radius=8, fill=(235, 238, 245, 235))
     if t >= T_MORE:
         a = ramp(t, T_MORE, T_MORE + 0.4)
-        d2.text((xr, 740), "豚肉のほうが多い", font=font(46), fill=(255, 214, 120, int(255 * a)), anchor="mm")
+        d2.text((xr, 740), "豚肉のほうが多い", font=font(46), fill=(255, 227, 213, int(255 * a)), anchor="mm")
     return f, "イラスト: いらすとや / " + KAKEI_SRC
 
 

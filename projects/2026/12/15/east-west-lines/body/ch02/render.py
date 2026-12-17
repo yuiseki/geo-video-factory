@@ -153,7 +153,7 @@ CAM_DIAG = (138.6, 39.0, 75)
 @lru_cache(None)
 def diag_base() -> Image.Image:
     """Flat land on dark blue, no population lights: a diagram, not the night map."""
-    img = Image.new("RGB", (W, H), (10, 16, 32))
+    img = Image.new("RGB", (W, H), (36, 36, 44))
     d = ImageDraw.Draw(img)
     gj = json.loads((C.CACHE / "land.geojson").read_text())
     for f in gj["features"]:
@@ -162,7 +162,7 @@ def diag_base() -> Image.Image:
         for poly in polys:
             ring = [to_screen(CAM_DIAG, *c) for c in poly[0]]
             if len(ring) > 2:
-                d.polygon(ring, fill=(48, 58, 82), outline=(78, 90, 120))
+                d.polygon(ring, fill=(63, 63, 70), outline=(78, 90, 120))
     return img
 
 
@@ -197,16 +197,16 @@ def sc_diag(t):
         dotted(d, part, (255, 255, 255), width=6)
     a = int(255 * ramp(t, T_DIAG + 1.6, T_DIAG + 2.2))
     if a:
-        text_box(d, (470, 560), "ユーラシアプレート", size=44, fill=(255, 255, 255, a), bg=(5, 7, 14, int(a * 0.75)))
-        text_box(d, (1220, 640), "北アメリカプレート", size=44, fill=(255, 255, 255, a), bg=(5, 7, 14, int(a * 0.75)))
+        text_box(d, (470, 560), "ユーラシアプレート", size=44, fill=(255, 255, 255, a), bg=(22, 22, 29, int(a * 0.75)))
+        text_box(d, (1220, 640), "北アメリカプレート", size=44, fill=(255, 255, 255, a), bg=(22, 22, 29, int(a * 0.75)))
         x, y = to_screen(cam, 139.3, 41.0)
         text_box(d, (x - 30, y), "白の点線: プレートの境目だ、という説", size=34, fill=(255, 255, 255, a),
-                 bg=(5, 7, 14, int(a * 0.8)), anchor="rm")
+                 bg=(22, 22, 29, int(a * 0.8)), anchor="rm")
     # 2018: the northernmost part is not a plate boundary
     b = ramp(t, T_2018, T_2018 + 0.4)
     if b:
         text_box(d, (560, 130), "2018年 産業技術総合研究所と名古屋大学の発表", size=36,
-                 fill=(255, 255, 255, int(255 * b)), bg=(5, 7, 14, int(220 * b)))
+                 fill=(255, 255, 255, int(255 * b)), bg=(22, 22, 29, int(220 * b)))
     c = ramp(t, T_NORTH, T_NORTH + 0.5)
     if c:
         x, y = to_screen(cam, *NORTH_PART)
@@ -216,9 +216,9 @@ def sc_diag(t):
         d.line((x - k, y - k, x + k, y + k), fill=(255, 255, 255, int(255 * c)), width=8)
         d.line((x - k, y + k, x + k, y - k), fill=(255, 255, 255, int(255 * c)), width=8)
         text_box(d, (x - r - 24, y + 12), "糸魚川のあたりの最北部は、", size=36, fill=(255, 255, 255, int(255 * c)),
-                 bg=(5, 7, 14, int(225 * c)), anchor="rs")
+                 bg=(22, 22, 29, int(225 * c)), anchor="rs")
         text_box(d, (x - r - 24, y + 34), "プレートの境目ではない", size=36, fill=(255, 255, 255, int(255 * c)),
-                 bg=(5, 7, 14, int(225 * c)), anchor="rt")
+                 bg=(22, 22, 29, int(225 * c)), anchor="rt")
     f.paste(ov, (0, 0), ov)
     return f
 
@@ -235,7 +235,7 @@ def glow_sprite(r=170) -> Image.Image:
     g = Image.new("L", (r * 2, r * 2), 0)
     ImageDraw.Draw(g).ellipse((r * 0.55, r * 0.55, r * 1.45, r * 1.45), fill=255)
     g = g.filter(ImageFilter.GaussianBlur(r * 0.28))
-    sp = Image.new("RGBA", (r * 2, r * 2), (255, 236, 120, 0))
+    sp = Image.new("RGBA", (r * 2, r * 2), (255, 246, 151, 0))
     sp.putalpha(g)
     return sp
 
@@ -249,7 +249,7 @@ def blink(t, t0, period):
 
 
 def sc_fire(t):
-    f = Image.new("RGB", (W, H), (6, 10, 22))
+    f = Image.new("RGB", (W, H), (22, 22, 29))
     d = ImageDraw.Draw(f)
     # the fault between them, in its own colour
     d.line((960, 170, 960, 700), fill=(0, 0, 0), width=11)

@@ -1,4 +1,4 @@
-"""The LOD3 Tokyo Skytree alone, turning slowly on a dark background (chapter 8 of the body).
+"""The LOD3 Tokyo Skytree alone, turning slowly over transparency (chapter 8 of the body).
 
 usage: blender -b --factory-startup -P turntable_blender.py -- <skytree_lod3.glb> <out dir> [frames] [samples]
 Writes <out dir>/frame_0000.png ... : 1920x1080, one full turn over the frames, the camera rising a little.
@@ -22,8 +22,10 @@ sc.cycles.samples = samples
 sc.cycles.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
 sc.render.image_settings.file_format = "PNG"
+sc.render.image_settings.color_mode = "RGBA"
+sc.render.film_transparent = True  # composite in sRGB after Blender's view transform
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
-w.node_tree.nodes["Background"].inputs[0].default_value = (0.012, 0.016, 0.03, 1)
+w.node_tree.nodes["Background"].inputs[0].default_value = (0.008023, 0.008023, 0.012286, 1)
 w.node_tree.nodes["Background"].inputs[1].default_value = 1.0
 
 bpy.ops.import_scene.gltf(filepath=glb)

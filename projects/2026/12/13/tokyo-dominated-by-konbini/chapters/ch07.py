@@ -48,7 +48,7 @@ def walk(x, y, d, r=14, show=ALL, draw=None):
     ln = {'type': 'line', 'coords': [pt(x, y), pt(nx, ny)], 'color': ACCENT, 'width': 7 if r < 20 else 5, 'show': show}
     if draw:
         ln['draw'] = draw
-    return [ln, dot(x, y, '#ffffff', r, '#182338', show), dot(nx, ny, COL.get(ch, COL['other']), r, show=show)]
+    return [ln, dot(x, y, '#ffffff', r, '#16161d', show), dot(nx, ny, COL.get(ch, COL['other']), r, show=show)]
 
 
 # --- data

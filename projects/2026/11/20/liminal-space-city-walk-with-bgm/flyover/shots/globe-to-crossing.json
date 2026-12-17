@@ -9,9 +9,9 @@
   8,
   9.5
  ],
- "background": "#040812",
+ "background": "#16161d",
  "sky": {
-  "sky-color": "#0b192e",
+  "sky-color": "#25252f",
   "horizon-color": "#4f86b8",
   "fog-color": "#c9d8e8",
   "sky-horizon-blend": 0.6,

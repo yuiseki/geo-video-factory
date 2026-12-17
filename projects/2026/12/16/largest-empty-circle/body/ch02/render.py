@@ -52,7 +52,7 @@ def aerials():
     peak_cam = c.cam(PEAK, 12.3, 62, 205)
     # the peak's ring is drawn by the renderer itself, so it sits on the real peak (projected with the terrain)
     def ring(draw):
-        o = {"type": "line", "coords": c.circle_coords(PEAK[0], PEAK[1], 0.45), "color": "#ffe228", "width": 9}
+        o = {"type": "line", "coords": c.circle_coords(PEAK[0], PEAK[1], 0.45), "color": "#ffee54", "width": 9}
         if draw:
             o["draw"] = draw
         return o

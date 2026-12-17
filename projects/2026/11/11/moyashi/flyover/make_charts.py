@@ -8,7 +8,7 @@ import datetime as dt
 FONT = [f for f in fm.findSystemFonts() if "NotoSansCJK-Regular" in f or "NotoSansCJKjp-Regular" in f]
 if FONT:
     fm.fontManager.addfont(FONT[0]); plt.rcParams["font.family"] = fm.FontProperties(fname=FONT[0]).get_name()
-SURF, INK, MUTED, GRID, SERIES = "#121a2c", "#f2f4f8", "#aab4c8", "#2a3550", "#ff9a3c"
+SURF, INK, MUTED, GRID, SERIES = "#16161d", "#f2f4f8", "#aab4c8", "#3a3a41", "#ff9a3c"
 
 def chart(points, path, ylim, yfmt, note, label_idx):
     xs = [dt.date(y, m, 15) for (y, m, v) in points]; ys = [v for (_, _, v) in points]

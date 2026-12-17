@@ -267,7 +267,7 @@ _sky = None
 def sky():
     global _sky
     if _sky is None:
-        top, bot = np.array([6, 10, 22]), np.array([22, 40, 78])
+        top, bot = np.array([22, 22, 29]), np.array([47, 47, 54])
         ys = np.linspace(0, 1, H)[:, None]
         col = (top * (1 - ys) + bot * ys).astype(np.uint8)
         _sky = Image.fromarray(np.repeat(col[:, None, :], W, axis=1))
@@ -279,7 +279,7 @@ def tide_pic(t):
     d = ImageDraw.Draw(im, "RGBA")
     t_rise = ch.at(2, "マンチョオノ")
     lvl = 650 - 95 * ease((t - t_rise) / 3.2)               # water surface y: low tide 650, high tide 555
-    d.polygon([(180, 1010), (420, 640), (520, 622), (1400, 622), (1500, 640), (1740, 1010)], fill=(66, 84, 108, 255))
+    d.polygon([(180, 1010), (420, 640), (520, 622), (1400, 622), (1500, 640), (1740, 1010)], fill=(86, 86, 93, 255))
     for cx in (780, 1160):                                  # the two islets (tiny; drawn large enough to read)
         d.polygon([(cx - 70, 626), (cx - 38, 536), (cx - 8, 512), (cx + 22, 520), (cx + 52, 560), (cx + 78, 626)],
                   fill=EMPTY + (255,), outline=(0, 0, 0, 255))

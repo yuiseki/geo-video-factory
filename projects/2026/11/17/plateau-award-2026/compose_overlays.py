@@ -80,7 +80,7 @@ def build_s08_overlay(fps: int = 30) -> Path:
         # Stage 1 (0.3s - 10.6s): Prompt card at top-left
         if 0.3 <= t <= 10.6:
             alpha = int(245 * min(1.0, (t - 0.3) / 0.35))
-            draw_round_rect(d, [90, 80, 950, 290], 18, (14, 22, 36, alpha), outline=(96, 175, 255, alpha), width=3)
+            draw_round_rect(d, [90, 80, 950, 290], 18, (22, 22, 29, alpha), outline=(96, 175, 255, alpha), width=3)
             d.text((125, 106), "自然言語での制作依頼", font=f_small, fill=(130, 200, 255, alpha))
             d.text((125, 152), "「富士山の大沢崩れについて、", font=f_body, fill=(245, 248, 252, alpha))
             d.text((125, 204), " 2人の掛け合いで3分の解説動画を作ってください」", font=f_body, fill=(245, 248, 252, alpha))
@@ -88,7 +88,7 @@ def build_s08_overlay(fps: int = 30) -> Path:
         # Stage 2 (3.2s - 10.6s): Shot JSON card at bottom-left
         if 3.2 <= t <= 10.6:
             alpha = int(245 * min(1.0, (t - 3.2) / 0.35))
-            draw_round_rect(d, [90, 330, 950, 680], 18, (16, 20, 28, alpha), outline=(120, 220, 170, alpha), width=3)
+            draw_round_rect(d, [90, 330, 950, 680], 18, (22, 22, 29, alpha), outline=(120, 220, 170, alpha), width=3)
             d.text((125, 354), "AIエージェントが生成するショット定義 (shots/fuji.json)", font=f_small, fill=(120, 230, 175, alpha))
             y = 402
             for line in json_lines:
@@ -98,8 +98,8 @@ def build_s08_overlay(fps: int = 30) -> Path:
         # Stage 3 (5.8s - 10.6s): Rendered video frame preview on right
         if 5.8 <= t <= 10.6:
             alpha = int(250 * min(1.0, (t - 5.8) / 0.4))
-            draw_round_rect(d, [1020, 160, 1830, 680], 20, (14, 22, 36, alpha), outline=(255, 210, 90, alpha), width=3)
-            d.text((1055, 186), "レンダラーが再現可能に描画 (1920×1080 MP4)", font=f_small, fill=(255, 220, 110, alpha))
+            draw_round_rect(d, [1020, 160, 1830, 680], 20, (22, 22, 29, alpha), outline=(255, 238, 84, alpha), width=3)
+            d.text((1055, 186), "レンダラーが再現可能に描画 (1920×1080 MP4)", font=f_small, fill=(255, 243, 155, alpha))
             if fuji_img is not None:
                 f_copy = fuji_img.copy()
                 f_copy.putalpha(alpha)
@@ -109,7 +109,7 @@ def build_s08_overlay(fps: int = 30) -> Path:
         if 3.5 <= t <= 10.6:
             msg = "書くのは、AIエージェント。" if t < 6.0 else "書くのは、AIエージェント。  動画は、ソフトウェアが描く。"
             alpha = int(240 * min(1.0, (t - 3.5) / 0.3))
-            draw_round_rect(d, [90, 880, 1460, 970], 14, (10, 16, 28, alpha))
+            draw_round_rect(d, [90, 880, 1460, 970], 14, (22, 22, 29, alpha))
             d.text((125, 898), msg, font=f_title, fill=(255, 255, 255, alpha))
 
         img.save(frames_dir / f"{i:05d}.png")

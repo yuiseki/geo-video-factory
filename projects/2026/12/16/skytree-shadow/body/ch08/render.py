@@ -75,7 +75,7 @@ def time_card(d, title, hhmm, alpha=1.0):
 # ---------------------------------------------------------------- A: the model turning
 TT_S = 0.84                 # the turntable frame scaled so the foot stays above the subtitles
 TT_X = 640                  # where the tower's axis goes (the right side keeps the cyan sizes)
-TT_BG = (21, 29, 42)        # the turntable's own background (measured at the frame's corner)
+TT_BG = (22, 22, 29)        # Eigengrau behind the transparent turntable
 MARKS_JSON = HERE / "out" / "turntable_marks.json"
 # bands of rows in the original 1920x1080 turntable frame (read off a row-by-row width profile of frame 0):
 # the foot's widest rows, the Tembo Deck's bulge, the gain tower's shaft, the Tembo Galleria's bulge
@@ -83,7 +83,10 @@ BANDS = {"base": (1015, 1040), "deck": (455, 480), "gain": (100, 140), "gallery"
 
 
 def silhouette(k):
-    a = np.asarray(C.turntable(k).convert("RGB")).astype(int)
+    frame = C.turntable(k)
+    if frame.getpixel((0, 0))[3] == 0:
+        return np.asarray(frame.getchannel("A")) > 40
+    a = np.asarray(frame.convert("RGB")).astype(int)
     return np.abs(a - np.array(TT_BG)).sum(2) > 40
 
 
@@ -124,7 +127,7 @@ def turntable_bg(t):
     k = int(t * C.FPS) % 240                    # one turn in 8 s
     im = C.turntable(k).resize((int(W * TT_S), int(H * TT_S)), Image.BILINEAR)
     base = Image.new("RGBA", (W, H), TT_BG + (255,))
-    base.paste(im, (int(round(TT_DX)), 0))
+    base.alpha_composite(im, (int(round(TT_DX)), 0))
     return base
 
 

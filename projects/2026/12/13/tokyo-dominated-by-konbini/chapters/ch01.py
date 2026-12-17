@@ -141,7 +141,7 @@ cell_sq = [pt(cx - 1 / 640, cy - 1 / 960), pt(cx + 1 / 640, cy - 1 / 960), pt(cx
 g0, g1 = say_at(at, 0, 0.35), at[0][1]  # the reach grows while 「実際の道を歩いて五分で行ける範囲」 is said
 STEPS = 8
 ov = [{'type': 'polygon', 'coords': cell_sq, 'fill': '#ffffff', 'fillOpacity': 0.25, 'outline': '#ffffff', 'width': 3, 'show': [f(0.2), 1]},
-      dot(cx, cy, '#ffffff', r=10, outline='#182338', show=[f(0.2), 1])]
+      dot(cx, cy, '#ffffff', r=10, outline='#16161d', show=[f(0.2), 1])]
 for k in range(1, STEPS + 1):
     sc = k / STEPS
     rg = [pt(cx + (x - cx) * sc, cy + (y - cy) * sc) for x, y in reach_ring]

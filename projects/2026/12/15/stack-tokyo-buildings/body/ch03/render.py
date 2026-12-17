@@ -4,8 +4,8 @@
     python3 render.py --stills 2   # out/stills.jpg
 
 Scenes (each starts on its line of the narration, found by its words):
-  hist     the buildings counted per metre of height (0-45 m), axis from 0; 7 m in amber with a two-storey house,
-           then the cliff from 9 m to 10 m (9 m and 10 m in amber, "a third")
+  hist     the buildings counted per metre of height (0-45 m), axis from 0; 7 m in coral with a two-storey house,
+           then the cliff from 9 m to 10 m (9 m and 10 m in coral, "a third")
   law      a card: low-rise residential zones, 10 m or 12 m (Building Standards Act, Article 55)
   hist2    the histogram again, a white line at 10 m: the houses are under it anyway (rule or shape?)
   skytree  photo (CC0): Skytree, the true 634 m and the data's 355 m drawn across it; the top 5 % left out
@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, GREY, H, PALE, RED, W, WHITE, ease, font, ramp, text  # noqa: E402
+from common import CORAL, GREY, H, PALE, RED, W, WHITE, ease, font, ramp, text  # noqa: E402
 
 CH = C.Chapter(3)
 TD = C.tower_data()
@@ -59,7 +59,7 @@ def at(words, kana=None, frac=0.0):
 
 def backdrop():
     g = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([10, 16, 32]), np.array([4, 6, 14])
+    top, bot = np.array([36, 36, 44]), np.array([17, 17, 22])
     arr = (top + (bot - top) * g) * np.ones((1, W, 1))
     return Image.fromarray(arr.astype(np.uint8)).convert("RGB")
 
@@ -99,7 +99,7 @@ class Hist:
         v = 0
         while v <= ymax * 1.001:
             y = self.yof(view, v)
-            d.line((self.X0 - 10, y, self.X1, y), fill=(60, 70, 92, 255) if v else PALE + (255,), width=1 if v else 3)
+            d.line((self.X0 - 10, y, self.X1, y), fill=(74, 74, 81, 255) if v else PALE + (255,), width=1 if v else 3)
             text(d, (self.X0 - 20, y), count_label(v) if v else "0", 36, fill=PALE, anchor="rm", bold=True)
             v += gs
         text(d, (self.X0 - 20, self.TOP - 50), "棟", 36, fill=PALE, anchor="rm", bold=True)
@@ -113,7 +113,7 @@ class Hist:
                 continue
             hgt = (self.BASE - self.yof(view, COUNT[m])) * grow
             v = lit_v if m in lit else 0.0
-            col = tuple(int(GREY[j] + (AMBER[j] - GREY[j]) * v) for j in range(3))
+            col = tuple(int(GREY[j] + (CORAL[j] - GREY[j]) * v) for j in range(3))
             d.rectangle((x0, self.BASE - max(1, hgt), x1, self.BASE), fill=col + (int(255 * dim),))
         # metres along the bottom, every 5 m
         for m in range(0, 50, 5):
@@ -164,7 +164,7 @@ class HistScene:
         if a > 0:
             x, y = HIST.bar_top(HIST.full, 7)
             text(d, (x, y - 70), "7 m台", 44, anchor="ms", alpha=a)
-            text(d, (x, y - 14), f"{man(COUNT[7])}棟", 56, fill=AMBER, anchor="ms", alpha=a)
+            text(d, (x, y - 14), f"{man(COUNT[7])}棟", 56, fill=CORAL, anchor="ms", alpha=a)
         a = ramp(t, self.t_house, 0.4) * (1 - ramp(t, self.t_cliff - 0.2, 0.3))
         if a > 0:
             ill = self.house.copy()
@@ -184,17 +184,17 @@ class HistScene:
         if b > 0:
             x, y = HIST.bar_top(HIST.full, 9)
             x10 = HIST.bar_top(HIST.full, 10)[0]
-            text(d, (x10 + 90, y - 30), f"9 m台 {man(COUNT[9])}棟", 48, fill=AMBER, anchor="lm", alpha=b)
+            text(d, (x10 + 90, y - 30), f"9 m台 {man(COUNT[9])}棟", 48, fill=CORAL, anchor="lm", alpha=b)
         b = ramp(t, self.t10, 0.3)
         if b > 0:
             x, y = HIST.bar_top(HIST.full, 10)
-            text(d, (x + 90, y - 30), f"10 m台 {man(COUNT[10])}棟", 48, fill=AMBER, anchor="lm", alpha=b)
+            text(d, (x + 90, y - 30), f"10 m台 {man(COUNT[10])}棟", 48, fill=CORAL, anchor="lm", alpha=b)
         b = ramp(t, self.t_third, 0.3)
         if b > 0:
             C.card(d, (1240, 240, 1820, 470), alpha=b)
             text(d, (1530, 320), "10 m台は 9 m台の", 44, anchor="ms", alpha=b)
             k = 0.8 + 0.2 * ease((t - self.t_third) / 0.3)
-            text(d, (1530, 440), f"{100 * COUNT[10] / COUNT[9]:.0f} %", int(100 * k), fill=AMBER, anchor="ms",
+            text(d, (1530, 440), f"{100 * COUNT[10] / COUNT[9]:.0f} %", int(100 * k), fill=CORAL, anchor="ms",
                  alpha=b)
         return im, (C.CREDIT_BUILDINGS, ILLUST)
 
@@ -302,8 +302,8 @@ class SkytreeScene:
             text(d, (1380, y634), f"本当は {SKYTREE_M} m", 56, anchor="lm", alpha=b, stroke=5)
         c = ramp(t, self.t_355, 0.35)
         if c > 0:
-            d.line((640, y355, 1360, y355), fill=AMBER + (int(255 * c),), width=6)
-            text(d, (1380, y355), f"データでは {math.floor(TALLEST)} m", 56, fill=AMBER, anchor="lm", alpha=c, stroke=5)
+            d.line((640, y355, 1360, y355), fill=CORAL + (int(255 * c),), width=6)
+            text(d, (1380, y355), f"データでは {math.floor(TALLEST)} m", 56, fill=CORAL, anchor="lm", alpha=c, stroke=5)
         f = ramp(t, self.t_5, 0.4)
         if f > 0:
             C.card(d, (60, 520, 640, 800), alpha=f)
@@ -353,9 +353,9 @@ class ZoomScene:
                 C.card(d, (1240, 200, 1800, 530), alpha=b)
                 text(d, (1520, 280), "目立つ段差は無い", 52, anchor="ms", alpha=b)
                 for k, m in enumerate((30, 31, 32)):
-                    text(d, (1300, 360 + 62 * k), f"{m} m台", 44, fill=AMBER if m == 31 else WHITE, anchor="ls",
+                    text(d, (1300, 360 + 62 * k), f"{m} m台", 44, fill=CORAL if m == 31 else WHITE, anchor="ls",
                          alpha=b)
-                    text(d, (1740, 360 + 62 * k), f"{COUNT[m]:,} 棟", 44, fill=AMBER if m == 31 else WHITE,
+                    text(d, (1740, 360 + 62 * k), f"{COUNT[m]:,} 棟", 44, fill=CORAL if m == 31 else WHITE,
                          anchor="rs", alpha=b)
         return im, (C.CREDIT_BUILDINGS,)
 

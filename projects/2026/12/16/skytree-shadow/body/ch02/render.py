@@ -100,7 +100,7 @@ def compass_bg():
     if _compass_bg is None:
         img = C.dark_bg()
         lay, d = layer()
-        d.ellipse((CX - CRAD, CY - CRAD, CX + CRAD, CY + CRAD), fill=(78, 88, 108, 255), outline=(170, 180, 200, 255),
+        d.ellipse((CX - CRAD, CY - CRAD, CX + CRAD, CY + CRAD), fill=(91, 91, 98, 255), outline=(170, 180, 200, 255),
                   width=4)
         for b in range(0, 360, 45):
             d.line([pol(CX, CY, CRAD - 22, b), pol(CX, CY, CRAD, b)], fill=(170, 180, 200, 255), width=4)
@@ -235,7 +235,7 @@ def dial_bg():
     if _dial_bg is None:
         img = C.dark_bg()
         g = np.linspace(0, 1, H - HOR)[:, None]
-        top, bot = np.array([66, 74, 92]), np.array([40, 46, 60])
+        top, bot = np.array([77, 77, 84]), np.array([49, 49, 56])
         arr = (top * (1 - g) + bot * g)[:, None, :].repeat(W, 1).astype(np.uint8)
         img.paste(Image.fromarray(arr.reshape(H - HOR, W, 3)).convert("RGBA"), (0, HOR))
         lay, d = layer()
@@ -335,7 +335,7 @@ def scene_erato(t, d):
         _dark = C.dark_bg()
     base = _dark.copy()
     tz, tn, tc = ch.at(7, "ボオノ"), ch.at(7, "ナナテン"), ch.at(7, "チキュウノ")
-    d.ellipse((EC[0] - ER, EC[1] - ER, EC[0] + ER, EC[1] + ER), fill=(40, 70, 110, 255), outline=(150, 180, 220, 255),
+    d.ellipse((EC[0] - ER, EC[1] - ER, EC[0] + ER, EC[1] + ER), fill=(33, 124, 159, 255), outline=(150, 180, 220, 255),
               width=5)
     for x in range(620, 1900, 100):             # sunlight: parallel rays from above
         d.line([(x, 50), (x, 150)], fill=SUN + (170,), width=4)

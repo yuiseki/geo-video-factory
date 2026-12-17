@@ -39,8 +39,8 @@ Image.MAX_IMAGE_PIXELS = None
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-WHITE, YELLOW, RED = (255, 255, 255), (255, 214, 64), (235, 36, 36)
-SUN = np.array([255, 216, 74], float)
+WHITE, YELLOW, RED = (255, 255, 255), (255, 238, 84), (235, 36, 36)
+SUN = np.array([255, 238, 84], float)
 SHADE = np.array([43, 61, 143], float)
 SKYTREE = (139.8107, 35.710063)              # lon, lat
 MOROYAMA = (139.18070114, 35.99199748)       # the tip at 6:49:48: the ridge in Tokigawa (winter_minutes.json, terrain_634_pt)
@@ -260,7 +260,7 @@ class Kanto:
         self.z, self.px0, self.py0 = meta["z"], meta["px0"], meta["py0"]
         src = np.asarray(Image.open(HERE / "out" / "kanto_photo.png").convert("RGB")).astype(np.float32)
         grey = src.mean(axis=2, keepdims=True)
-        dark = (src * 0.6 + grey * 0.4) * 0.85 + np.array([6, 10, 20], np.float32)
+        dark = (src * 0.6 + grey * 0.4) * 0.85 + np.array([22, 22, 29], np.float32)
         self.img = Image.fromarray(np.clip(dark, 0, 255).astype(np.uint8))
         self.wm = json.loads((IDEA / "trial" / "out" / "winter_minutes.json").read_text())
 
@@ -373,7 +373,7 @@ class Opening:
                 s = l["text"]
                 size = 46 if font(46).getlength(s) < W - 120 else int(46 * (W - 120) / font(46).getlength(s))
                 text(d, (W / 2, 1010), s, size, anchor="ms", stroke=5)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         f = font(15, True)
         size = 15 if f.getlength(CREDIT) < W - 40 else int(15 * (W - 40) / f.getlength(CREDIT))
         text(d, (W / 2, H - 15), CREDIT, size, fill=(160, 172, 196), anchor="mm", bold=True)

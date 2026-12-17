@@ -138,15 +138,15 @@ def card(
     width, height = size
     sx, sy = width / 1920, height / 1080
     scale = min(sx, sy)
-    img = Image.new('RGB', (width, height), '#101c2e')
+    img = Image.new('RGB', (width, height), '#16161d')
     draw = ImageDraw.Draw(img)
     font_path = find_font(font)
     small, large = ImageFont.truetype(font_path, max(12, round(36 * scale))), ImageFont.truetype(font_path, max(16, round(72 * scale)))
     if series:
-        draw.text((960 * sx, 350 * sy), series, font=small, anchor='mm', fill='#e7b462')
+        draw.text((960 * sx, 350 * sy), series, font=small, anchor='mm', fill='#f5f7fa')
     draw.text((960 * sx, 455 * sy), f'第 {number} 章', font=small, anchor='mm', fill='#d5e0ed')
     draw.text((960 * sx, 560 * sy), title, font=large, anchor='mm', fill='white')
-    draw.line((600 * sx, 650 * sy, 1320 * sx, 650 * sy), fill='#e7b462', width=max(1, round(4 * scale)))
+    draw.line((600 * sx, 650 * sy, 1320 * sx, 650 * sy), fill='#f5f7fa', width=max(1, round(4 * scale)))
     img.save(image)
     run(
         [

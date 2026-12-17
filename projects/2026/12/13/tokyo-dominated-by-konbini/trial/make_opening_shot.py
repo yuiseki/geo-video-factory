@@ -16,7 +16,7 @@ os.makedirs(WORK, exist_ok=True)
 c = duckdb.connect('chocho.duckdb', read_only=True)
 c.sql("load spatial; set geometry_always_xy=true")
 COL = {'familymart': '#139a48', 'seven': '#f0662a', 'lawson': '#2a6fd6', 'other': '#8b949e'}  # same as thumbs.mjs
-ACCENT = '#ffd23f'  # the renderer's accent for highlighted bars and points
+ACCENT = '#ffee54'  # the renderer's accent for highlighted bars and points
 rows = lambda p: list(csv.DictReader(open(os.path.join(PROJ, 'results', p), encoding='utf-8')))
 to4326 = lambda g: f"ST_Transform({g},'EPSG:6677','EPSG:4326')"
 in6677 = lambda x, y: f"ST_Transform(ST_Point({x},{y}),'EPSG:4326','EPSG:6677')"
@@ -119,7 +119,7 @@ line = lambda i: [{'at': PAD0, 'text': TEXT[i]}]
 fr = lambda i, s: round(min(1, max(0, s / D[i])), 4)  # seconds into shot i -> shot progress
 TOKYO = {'center': [139.735, 35.69], 'zoom': 10.35, 'pitch': 0, 'bearing': 0}
 CELLS = {'type': 'choropleth', 'src': 'work/opening/cells.geojson', 'property': 'n', 'breaks': [0, 1, 4, 8, 15, 25],
-         'colors': ['#2b2f3a', '#3b5b92', '#4f8fc0', '#7cc4c9', '#f2d27a', '#ff7a45'], 'extrude': True, 'heightProperty': 'n',
+         'colors': ['#303039', '#3b5b92', '#4f8fc0', '#7cc4c9', '#f2eeba', '#ff7a45'], 'extrude': True, 'heightProperty': 'n',
          'heightScale': 70, 'opacity': 0.92, 'outlineWidth': 0,
          'legend': {'title': '歩いて5分で行けるコンビニ', 'unit': '店', 'labels': ['0', '1〜3', '4〜7', '8〜14', '15〜24', '25〜'], 'position': 'top-left'}}
 shots = []
@@ -190,7 +190,7 @@ shots.append({'duration': D[6], 'from': {'center': mid, 'zoom': 15.6, 'pitch': 0
               'to': {'center': mid, 'zoom': 15.9, 'pitch': 30, 'bearing': -10}, 'vfxIn': {'type': 'crossfade', 'duration': 0.5},
               'lines': line(6), 'overlays': [
     {'type': 'polygon', 'coords': ring(c.sql(f"select ST_AsGeoJSON({to4326(f'ST_Buffer({in6677(fx, fy)},14,6)')})").fetchall()[0][0]),
-     'fill': '#ffffff', 'fillOpacity': 1, 'outline': '#182338', 'width': 3, 'show': [0, 1]},
+     'fill': '#ffffff', 'fillOpacity': 1, 'outline': '#16161d', 'width': 3, 'show': [0, 1]},
     {'type': 'polygon', 'coords': ring(c.sql(f"select ST_AsGeoJSON({to4326(f'ST_Buffer({in6677(nx, ny)},14,6)')})").fetchall()[0][0]),
      'fill': COL.get(nch, COL['other']), 'fillOpacity': 1, 'outline': '#ffffff', 'width': 3, 'show': [fr(6, t_go + 2.2), 1]},
     {'type': 'line', 'coords': [pt(fx, fy), pt(nx, ny)], 'color': ACCENT, 'width': 7, 'draw': [fr(6, t_go), fr(6, t_go + 2.2)], 'show': [0, 1]},

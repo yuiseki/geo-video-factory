@@ -37,7 +37,7 @@ PREFS = Path("/sata_hdd_24tb/hf_data/__published/jp-admin-2026-09/data/prefectur
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-YELLOW, CYAN, RED, WHITE = (255, 210, 63), (120, 214, 255), (255, 70, 60), (255, 255, 255)
+YELLOW, CYAN, RED, WHITE = (255, 238, 84), (120, 214, 255), (255, 70, 60), (255, 255, 255)
 GREY = (150, 156, 170)
 TOKYO_STATION = (35.6812, 139.7671)
 PREV = [("端の円", (32.0412, 138.5193))]                   # chapter 1's centre, kept on the maps
@@ -85,7 +85,7 @@ def text(d, xy, s, size, fill=WHITE, anchor="la", bold=False, alpha=1.0, stroke=
     if alpha <= 0.01:
         return
     d.text(xy, s, font=font(size, bold), fill=tuple(fill[:3]) + (int(255 * alpha),), anchor=anchor,
-           stroke_width=stroke, stroke_fill=(5, 6, 12, int(230 * alpha)) if stroke else None)
+           stroke_width=stroke, stroke_fill=(22, 22, 29, int(230 * alpha)) if stroke else None)
 
 
 def crop_resize(im: Image.Image, box, size=(W, H), resample=Image.BILINEAR, fill=(0, 0, 0)):
@@ -118,7 +118,7 @@ class Camera:
         s = BASE_K / self.z
         cx = (self.lon - BASE_LON) * COS0 * BASE_K
         cy = (BASE_LAT_MAX - self.lat) * BASE_K
-        return crop_resize(base, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(5, 8, 18))
+        return crop_resize(base, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(22, 22, 29))
 
     def render_mask(self, mask: Image.Image) -> Image.Image:
         s = M_K / self.z
@@ -143,16 +143,16 @@ def pin(d, px, py, r=22, fill=YELLOW, mark="", alpha=1.0, ring=False):
     if alpha <= 0.01:
         return
     a = int(255 * alpha)
-    f, o = tuple(fill[:3]) + (a,), (5, 6, 12, a)
+    f, o = tuple(fill[:3]) + (a,), (22, 22, 29, a)
     cx, cy = px, py - r * 2.1
     d.polygon([(px, py), (cx - r * 0.78, cy + r * 0.6), (cx + r * 0.78, cy + r * 0.6)], fill=f, outline=o, width=3)
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=f, outline=o, width=3)
     d.polygon([(px, py - 4), (cx - r * 0.7, cy + r * 0.55), (cx + r * 0.7, cy + r * 0.55)], fill=f)
     if ring:
         k = r * 0.45
-        d.ellipse([cx - k, cy - k, cx + k, cy + k], fill=(5, 6, 12, a))
+        d.ellipse([cx - k, cy - k, cx + k, cy + k], fill=(22, 22, 29, a))
     if mark:
-        d.text((cx, cy + r * 0.05), mark, font=font(int(r * 1.45)), fill=(10, 12, 24, a), anchor="mm")
+        d.text((cx, cy + r * 0.05), mark, font=font(int(r * 1.45)), fill=(22, 22, 29, a), anchor="mm")
 
 
 def tokyo_pin(d, x, y, alpha):
@@ -160,7 +160,7 @@ def tokyo_pin(d, x, y, alpha):
         return
     pin(d, x, y, r=16, fill=WHITE, alpha=alpha)
     k, cy = 20, y - 34
-    for colour, wd in (((5, 6, 12), 13), (RED, 8)):
+    for colour, wd in (((22, 22, 29), 13), (RED, 8)):
         for s in (-1, 1):
             d.line([(x - k, cy - s * k), (x + k, cy + s * k)], fill=colour + (int(255 * alpha),), width=wd)
     text(d, (x + 28, y - 52), "東京", 34, alpha=alpha, stroke=5)
@@ -456,7 +456,7 @@ class Chapter:
             if l["start"] - 0.05 <= t <= l["start"] + l["dur"] + 0.25:
                 for j, row in enumerate(reversed(wrap(l["text"], font(46), W - 160))):
                     text(d, (W / 2, 1006 - j * 60), row, 46, anchor="ms", stroke=6)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         cr = self.credit(t)
         f = font(15, True)
         size = 15 if f.getlength(cr) < W - 40 else int(15 * (W - 40) / f.getlength(cr))
@@ -478,11 +478,11 @@ class Chapter:
         return CR_PHOTO
 
     def backdrop(self):
-        bg = Image.new("RGBA", (W, H), (6, 8, 16, 255))
+        bg = Image.new("RGBA", (W, H), (22, 22, 29, 255))
         g = Image.new("L", (W, H), 0)
         ImageDraw.Draw(g).ellipse((360, 40, 1560, 980), fill=40)
         g = g.filter(ImageFilter.GaussianBlur(160))
-        bg.paste(Image.new("RGBA", (W, H), (40, 52, 80, 255)), (0, 0), g)
+        bg.paste(Image.new("RGBA", (W, H), (57, 57, 64, 255)), (0, 0), g)
         return bg
 
     def draw_card_scene(self, t):
@@ -509,8 +509,8 @@ class Chapter:
             gap = (1 - grow) * 0.6
             tip = (lerp(top[0], bot[0], gap), lerp(top[1], bot[1], gap))
             ex = 70
-            d.ellipse((bot[0] - ex, bot[1] - ex * 0.28, bot[0] + ex, bot[1] + ex * 0.28), fill=(70, 76, 92, int(255 * na)))
-            d.line([bot, tip], fill=(30, 32, 40, int(255 * na)), width=11)
+            d.ellipse((bot[0] - ex, bot[1] - ex * 0.28, bot[0] + ex, bot[1] + ex * 0.28), fill=(79, 79, 86, int(255 * na)))
+            d.line([bot, tip], fill=(34, 34, 41, int(255 * na)), width=11)
             d.line([bot, tip], fill=(196, 202, 214, int(255 * na)), width=6)
         # the card, laid back on the map at the end
         a = 1.0 if t < self.t_back + 0.3 else 1 - ramp(t, self.t_back + 0.3, 0.4)
@@ -523,7 +523,7 @@ class Chapter:
             cx, cy = self.card.project(self.c_b, pivot, S, s, pitch, tilt, tdir)
             pop = 1 + 0.35 * math.sin(math.pi * min(max((t - self.t_point) / 0.35, 0), 1))
             r = 13 * pop * lerp(0.8, 1.0, u)
-            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=YELLOW + (int(255 * pa),), outline=(5, 6, 12, int(255 * pa)),
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=YELLOW + (int(255 * pa),), outline=(22, 22, 29, int(255 * pa)),
                       width=3)
             na2 = ramp(t, min(self.t_name, self.t_point + 0.3), 0.35) * (1 - ramp(t, self.t_back, 0.3))
             text(d, (cx + 30, cy - 70), "陸地の重心", 52, fill=YELLOW, alpha=na2, stroke=7)
@@ -603,7 +603,7 @@ class Chapter:
             xy = smooth([JAPAN.xy(*p) for p in pts])
             n = int(len(xy) * ease((t - self.t_bow) / 1.2))
             if n > 1:
-                d.line(xy[:n], fill=(5, 6, 12, int(200 * b)), width=16, joint="curve")
+                d.line(xy[:n], fill=(22, 22, 29, int(200 * b)), width=16, joint="curve")
                 d.line(xy[:n], fill=(255, 150, 90, int(255 * b)), width=9, joint="curve")
         # the crescent, for about a second: its centroid is off the shape
         ca = ramp(t, self.t_cres - 0.2, 0.25) * (1 - ramp(t, self.t_cres + 1.1, 0.25))
@@ -636,7 +636,7 @@ class Chapter:
         d = ImageDraw.Draw(img, "RGBA")
         px, py = cx + gx, cy + gy
         r = 13
-        d.ellipse((px - r, py - r, px + r, py + r), fill=YELLOW + (int(255 * alpha),), outline=(5, 6, 12, int(255 * alpha)),
+        d.ellipse((px - r, py - r, px + r, py + r), fill=YELLOW + (int(255 * alpha),), outline=(22, 22, 29, int(255 * alpha)),
                   width=3)
 
     def draw_photo(self, t):
@@ -655,7 +655,7 @@ class Chapter:
         g = ramp(t, t_on, 0.4)                                   # the colour change of slot 2
         bump = 1 + 0.3 * math.sin(math.pi * min(max((t - t_on) / 0.4, 0), 1))
         A = lambda v: int(v * dim)
-        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(5, 7, 14, A(175)))
+        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(22, 22, 29, A(175)))
         text(d, (x0 + 20, y0 + 52), "測り方", 36, alpha=dim, anchor="ls")
         text(d, (x1 - 20, y0 + 54), f"{K_CH if t >= t_on else K_CH - 1}/7", 44, fill=YELLOW, alpha=dim, anchor="rs")
         for k, name in enumerate(NAMES):
@@ -664,9 +664,9 @@ class Chapter:
             on = 1.0 if k < K_CH - 1 else (g if k == K_CH - 1 else 0.0)
             r = 12 * (bump if k == K_CH - 1 else 1)
             fill = tuple(int(lerp(0, c, on)) for c in YELLOW) + (A(lerp(120, 255, on)),)
-            edge = tuple(int(lerp(y, o, on)) for y, o in zip(YELLOW, (5, 6, 12))) + (A(255),)
+            edge = tuple(int(lerp(y, o, on)) for y, o in zip(YELLOW, (22, 22, 29))) + (A(255),)
             d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=fill, outline=edge, width=2 if on > 0.5 else 3)
-            num = tuple(int(lerp(y, o, on)) for y, o in zip(YELLOW, (10, 12, 24)))
+            num = tuple(int(lerp(y, o, on)) for y, o in zip(YELLOW, (22, 22, 29)))
             text(d, (cx, cy + 1), str(k + 1), 17, fill=num, alpha=dim, anchor="mm", bold=True)
             nm = tuple(int(lerp(gc, 255, on)) for gc in (150, 158, 176))
             text(d, (cx + 26, cy), name, 28, fill=nm, alpha=dim, anchor="lm", bold=True)

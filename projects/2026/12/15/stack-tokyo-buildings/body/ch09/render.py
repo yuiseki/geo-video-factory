@@ -5,7 +5,7 @@
 
 One scene, the opening's last picture (../../opening/compose.py, space_frame at its end): the Earth and the Moon to
 one scale, a dotted line and a "？". The answer lands on it:
-  the distance (SPACE dotted line and its length), the tower as an amber line from the Earth and its share of the way,
+  the distance (SPACE dotted line and its length), the tower as an coral line from the Earth and its share of the way,
   then copies of the same line added one by one, with a counter, until they pass the Moon,
   then the copies go and the one tower is left, the Moon still far away.
 Numbers come from common.TOWER_KM and common.MOON_KM; times from the words of the narration.
@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, G, MOON_KM, PALE, R_EARTH, R_MOON, SPACE, TX, W, WHITE, ease, font, ramp, text  # noqa: E402
+from common import CORAL, G, MOON_KM, PALE, R_EARTH, R_MOON, SPACE, TX, W, WHITE, ease, font, ramp, text  # noqa: E402
 
 CH = C.Chapter(9)
 TOWER_KM = C.TOWER_KM
@@ -101,26 +101,26 @@ class Chapter9:
         for k in range(1, n + 1):
             xa, xb = X0 + SEG * k, X0 + SEG * (k + 1)
             shade = 1.0 if k % 2 == 0 else 0.78
-            c = tuple(int(v * shade) for v in AMBER)
+            c = tuple(int(v * shade) for v in CORAL)
             d.line((xa + 1, EY, xb - 1, EY), fill=c + (int(255 * fade),), width=8)
         if g > 0:
-            d.line((X0, EY, X0 + SEG * g, EY), fill=AMBER + (255,), width=8)
-            text(d, (X0 - 6, EY + 70), "東京の塔", 44, fill=AMBER, anchor="ls", alpha=g, stroke=4)
+            d.line((X0, EY, X0 + SEG * g, EY), fill=CORAL + (255,), width=8)
+            text(d, (X0 - 6, EY + 70), "東京の塔", 44, fill=CORAL, anchor="ls", alpha=g, stroke=4)
             text(d, (X0 - 6, EY + 122), f"{TOWER_KM:,.0f} km", 40, anchor="ls", alpha=g, bold=True, stroke=4)
         a = ramp(t, self.t_pct, 0.3)
         if a > 0:
             k = 0.8 + 0.2 * ease((t - self.t_pct) / 0.3)
             text(d, (X0 - 6, EY + 200), "月までの道のりの", 44, anchor="ls", alpha=a, stroke=4)
-            text(d, (X0 - 10, EY + 330), f"{100 * SHARE:.1f} %", int(120 * k), fill=AMBER, anchor="ls", alpha=a,
+            text(d, (X0 - 10, EY + 330), f"{100 * SHARE:.1f} %", int(120 * k), fill=CORAL, anchor="ls", alpha=a,
                  stroke=6)
         # the counter
         a = ramp(t, self.c0 - 0.2, 0.3) * fade
         if a > 0:
             m = 1 + int(copies)
-            text(d, (W / 2, 250), "東京の塔", 48, fill=AMBER, anchor="rs", alpha=a, stroke=4)
+            text(d, (W / 2, 250), "東京の塔", 48, fill=CORAL, anchor="rs", alpha=a, stroke=4)
             text(d, (W / 2 + 24, 270), f"× {m}", 120, anchor="ls", alpha=a, stroke=6)
             b = ramp(t, self.t_more, 0.3)
-            text(d, (W / 2, 360), f"あと {N_NEED - 1} 個分", 64, fill=AMBER, anchor="ms", alpha=a * b, stroke=5)
+            text(d, (W / 2, 360), f"あと {N_NEED - 1} 個分", 64, fill=CORAL, anchor="ms", alpha=a * b, stroke=5)
         a = ramp(t, self.t_far2, 0.5)
         text(d, ((X0 + SEG + MX) / 2 + 80, EY - 120), "まだ、はるか遠く", 56, anchor="ms", alpha=a, stroke=5)
         C.subtitles(d, t, CH)

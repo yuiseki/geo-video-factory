@@ -105,7 +105,7 @@ def _plain() -> Image.Image:
     x = np.linspace(-1, 1, W)[None, :]
     r = np.sqrt(x ** 2 * 0.6 + (y - 0.45) ** 2)
     k = np.clip(1.25 - r, 0.5, 1.0)[..., None]
-    top = np.array([16, 24, 44], np.float32)
+    top = np.array([22, 22, 29], np.float32)
     return Image.fromarray((np.ones((H, W, 1), np.float32) * top * k).astype(np.uint8))
 
 
@@ -169,8 +169,8 @@ def scene_udon(t):
                                 (xl, "どん兵衛の線の西", "昆布だしの薄いつゆ", T_TSUYU_W)):
         a = ramp(t, tk, tk + 0.3)
         if a > 0:
-            text_box(d, (cx, 140), side, size=36, fill=(255, 255, 255, int(255 * a)), bg=(5, 7, 14, int(200 * a)))
-            text_box(d, (cx, 210), broth, size=40, fill=(255, 255, 255, int(255 * a)), bg=(5, 7, 14, int(200 * a)))
+            text_box(d, (cx, 140), side, size=36, fill=(255, 255, 255, int(255 * a)), bg=(22, 22, 29, int(200 * a)))
+            text_box(d, (cx, 210), broth, size=40, fill=(255, 255, 255, int(255 * a)), bg=(22, 22, 29, int(200 * a)))
     f.paste(ov, (0, 0), ov)
     return f, "イラスト: いらすとや (つゆの色を加工)"
 
@@ -228,7 +228,7 @@ def mochi_side(kind: str):
 def mochi_panel(kind: str, pw: int, ph: int) -> Image.Image:
     im, c = mochi_side(kind)
     if im is None:
-        bg = Image.new("RGBA", (pw, ph), (24, 34, 58, 255))
+        bg = Image.new("RGBA", (pw, ph), (39, 39, 46, 255))
         il = illus("mochi_shikaku.png" if kind == "kaku" else "mochi_maru.png", int(pw * 0.8))
         bg.paste(il, ((pw - il.width) // 2, (ph - il.height) // 2), il)
         return bg.convert("RGB")
@@ -240,7 +240,7 @@ def mochi_panel(kind: str, pw: int, ph: int) -> Image.Image:
 
 
 def scene_mochi(t):
-    f = Image.new("RGB", (W, H), (8, 12, 24))
+    f = Image.new("RGB", (W, H), (22, 22, 29))
     pw, ph = 950, 1080
     z = 1 + 0.05 * ramp(t, 47.0, 58.6)
     for i, kind in enumerate(("maru", "kaku")):

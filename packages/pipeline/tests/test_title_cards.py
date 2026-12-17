@@ -12,7 +12,7 @@ from video import title_cards as tc  # noqa: E402
 
 SIZE = (1280, 720)
 W, H = SIZE
-BACKGROUND = (6, 7, 10)
+BACKGROUND = (22, 22, 29)
 
 
 def bundled_font(role, size):

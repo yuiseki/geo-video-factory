@@ -38,10 +38,10 @@ LINES = json.loads((BODY / "out" / "ch06" / "lines.json").read_text())["lines"]
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-YELLOW, CYAN, RED, WHITE = (255, 210, 63), (120, 214, 255), (255, 70, 60), (255, 255, 255)
+YELLOW, CYAN, RED, WHITE = (255, 238, 84), (120, 214, 255), (255, 70, 60), (255, 255, 255)
 GREY = (130, 136, 150)
-LIGHT = (255, 205, 130)                 # a person: the colour of the lights
-BG = (5, 8, 18)
+LIGHT = (255, 223, 198)                 # a person: the colour of the lights
+BG = (22, 22, 29)
 R_KM = 6371.0
 
 # the circle (research/script_numbers.json, trial/japan_centres_2020.json)
@@ -104,7 +104,7 @@ def text(d, xy, s, size, fill=WHITE, anchor="la", bold=False, alpha=1.0, stroke=
     if alpha <= 0.01:
         return
     d.text(xy, s, font=font(size, bold), fill=tuple(fill[:3]) + (int(255 * alpha),), anchor=anchor,
-           stroke_width=stroke, stroke_fill=(5, 6, 12, int(230 * alpha)) if stroke else None)
+           stroke_width=stroke, stroke_fill=(22, 22, 29, int(230 * alpha)) if stroke else None)
 
 
 def weight(s):
@@ -168,7 +168,7 @@ def base_lights() -> Image.Image:
     glow = core.filter(ImageFilter.GaussianBlur(10))
     halo = core.filter(ImageFilter.GaussianBlur(40))
     del acc, v
-    img = np.full((bh, bw, 3), [0.02, 0.03, 0.07], np.float32)
+    img = np.full((bh, bw, 3), [22 / 255, 22 / 255, 29 / 255], np.float32)
     for im, col in ((core, [1.0, 0.95, 0.82]), (glow, [1.44, 0.9, 0.315]), (halo, [1.08, 0.42, 0.096])):
         img += (np.asarray(im, np.float32) / 255)[..., None] * np.array(col, np.float32)
     out = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
@@ -232,11 +232,11 @@ WIDE = Camera(_top - (H / 2 - 40) / WIDE_Z, CENTRE[1], WIDE_Z)
 
 
 # ---------------------------------------------------------------- marks
-def pin(d, px, py, r=22, fill=YELLOW, mark="", alpha=1.0, mark_fill=(10, 12, 24)):
+def pin(d, px, py, r=22, fill=YELLOW, mark="", alpha=1.0, mark_fill=(22, 22, 29)):
     if alpha <= 0.01:
         return
     a = int(255 * alpha)
-    f, o = tuple(fill[:3]) + (a,), (5, 6, 12, a)
+    f, o = tuple(fill[:3]) + (a,), (22, 22, 29, a)
     cx, cy = px, py - r * 2.1
     d.polygon([(px, py), (cx - r * 0.78, cy + r * 0.6), (cx + r * 0.78, cy + r * 0.6)], fill=f, outline=o, width=3)
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=f, outline=o, width=3)
@@ -322,7 +322,7 @@ class Portrait:
         bg = im.resize((W, int(im.height * s)), Image.BICUBIC)
         top = (bg.height - H) // 3
         bg = bg.crop((0, top, W, top + H))
-        self.bg = Image.blend(bg.filter(ImageFilter.GaussianBlur(30)), Image.new("RGB", (W, H), (4, 5, 10)), 0.5)
+        self.bg = Image.blend(bg.filter(ImageFilter.GaussianBlur(30)), Image.new("RGB", (W, H), (22, 22, 29)), 0.5)
 
     def frame(self, u):
         u = ease(u)
@@ -449,7 +449,7 @@ class Chapter:
             if l["start"] <= t <= l["start"] + l["dur"]:
                 for k, row in enumerate(reversed(subtitle_rows(l["text"]))):
                     text(d, (W / 2, 1006 - k * 60), row, 46, anchor="ms", stroke=6)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         credit = {"yona": C_YONA, "mina": C_MINA, "syl": C_SYL, "flat": "", "welzl": ""}.get(kind, C_POP)
         if credit:
             f = font(15, True)
@@ -513,7 +513,7 @@ class Chapter:
                 text(d, (lx, ly), f"{n} {name}", 26, fill=YELLOW, anchor="rm", bold=True, stroke=4)
         for n, name, (la, lo) in EARLIER:
             x, y = cam.xy(la, lo)
-            d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=YELLOW + (255,), outline=(5, 6, 12, 255), width=2)
+            d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=YELLOW + (255,), outline=(22, 22, 29, 255), width=2)
         # Tokyo, white with a red cross
         x, y = cam.xy(*TOKYO_STATION)
         pin(d, x, y, r=11, fill=WHITE)
@@ -535,7 +535,7 @@ class Chapter:
             pts = [cam.xy(la, lo) for la, lo in circle_points(*CENTRE, km)]
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             ld = ImageDraw.Draw(layer)
-            poly(ld, pts, (5, 6, 12), 0.8, 10)
+            poly(ld, pts, (22, 22, 29), 0.8, 10)
             poly(ld, pts, YELLOW, 1.0, 5)
             if ca < 1:
                 layer.putalpha(layer.getchannel("A").point(lambda v: int(v * ca)))
@@ -606,7 +606,7 @@ class Chapter:
 
     # ------------------------------------------------------------ the card: 9人
     def card(self, t, t0):
-        img = Image.new("RGBA", (W, H), (8, 11, 22, 255))
+        img = Image.new("RGBA", (W, H), (22, 22, 29, 255))
         d = ImageDraw.Draw(img, "RGBA")
         a = ramp(t, t0 + 0.1, 0.3)
         text(d, (W / 2, 250), "南鳥島で、国勢調査に数えられた人", 52, anchor="ms", alpha=a, stroke=0)
@@ -664,7 +664,7 @@ class Chapter:
         return out
 
     def flat(self, t, t0):
-        img = Image.new("RGBA", (W, H), (8, 11, 22, 255))
+        img = Image.new("RGBA", (W, H), (22, 22, 29, 255))
         d = ImageDraw.Draw(img, "RGBA")
         pts = self.flat_points(t, t0)
         c = mec(pts)
@@ -695,7 +695,7 @@ class Chapter:
         self.w_cache: dict = {}
 
     def welzl(self, t, t0):
-        img = Image.new("RGBA", (W, H), (8, 11, 22, 255))
+        img = Image.new("RGBA", (W, H), (22, 22, 29, 255))
         d = ImageDraw.Draw(img, "RGBA")
         u = (t - (t0 + 1.0)) / 7.5
         n = int(round(3 * 1000 ** min(max(u, 0.0), 1.0)))
@@ -723,8 +723,8 @@ class Chapter:
         on2 = t >= self.scenes[8][0] + 0.2 and t >= at(9, "セ'") - 0.2
         for x, yr, who, on in ((x0, "1857年", "シルベスター", True), (x1, "1991年", "ヴェルツル", on2)):
             col = WHITE
-            fill = (255, 255, 255, int(255 * a)) if on else (40, 44, 56, int(255 * a))
-            d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=fill, outline=(5, 6, 12, int(255 * a)), width=3)
+            fill = (255, 255, 255, int(255 * a)) if on else (47, 47, 54, int(255 * a))
+            d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=fill, outline=(22, 22, 29, int(255 * a)), width=3)
             anchor = "ls" if x == x0 else "rs"
             text(d, (x - 13 if x == x0 else x + 13, y - 26), yr, 34, fill=col if on else GREY, alpha=a,
                  anchor=anchor, stroke=5)
@@ -738,7 +738,7 @@ class Chapter:
         x0, y0, x1, row = 1594, 34, 1886, 41
         t6 = self.t_pin + 0.2
         g = ramp(t, t6, 0.4)                                   # slot 6: fill and name move over 0.4 s
-        d.rounded_rectangle((x0, y0, x1, y0 + 70 + row * 7 + 6), radius=16, fill=(5, 7, 14, A(175)))
+        d.rounded_rectangle((x0, y0, x1, y0 + 70 + row * 7 + 6), radius=16, fill=(22, 22, 29, A(175)))
         text(d, (x0 + 20, y0 + 52), "測り方", 36, alpha=a, anchor="ls")
         text(d, (x1 - 20, y0 + 54), f"{5 + (t >= t6)}/7", 44, fill=YELLOW, alpha=a, anchor="rs")
         mix = lambda p, q, u: tuple(int(p[k] + (q[k] - p[k]) * u) for k in range(3))
@@ -748,11 +748,11 @@ class Chapter:
             u = 1.0 if k < 5 else g if k == 5 else 0.0
             r = 12 * (1 + 0.3 * bump(t, t6, 0.4)) if k == 5 else 12
             if u >= 1:
-                d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=YELLOW + (A(255),), outline=(5, 6, 12, A(255)), width=2)
+                d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=YELLOW + (A(255),), outline=(22, 22, 29, A(255)), width=2)
             else:
                 fill = mix((0, 0, 0), YELLOW, u) + (A(120 + 135 * u),)
                 d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=fill, outline=YELLOW + (A(255),), width=3)
-            text(d, (cx, cy + 1), str(k + 1), 17, fill=mix(YELLOW, (10, 12, 24), u), alpha=a, anchor="mm", bold=True)
+            text(d, (cx, cy + 1), str(k + 1), 17, fill=mix(YELLOW, (22, 22, 29), u), alpha=a, anchor="mm", bold=True)
             text(d, (cx + 26, cy), name, 28, fill=mix((150, 158, 176), WHITE, u), alpha=a, anchor="lm", bold=True)
 
 

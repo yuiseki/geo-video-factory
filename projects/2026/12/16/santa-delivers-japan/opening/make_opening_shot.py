@@ -60,7 +60,7 @@ def children_raster(route, assets):
     glow = core.filter(ImageFilter.GaussianBlur(3))
     g = np.maximum(np.asarray(core, np.float32), np.asarray(glow, np.float32) * 2.6)
     rgba = np.zeros((H, W, 4), np.uint8)
-    rgba[..., 0], rgba[..., 1], rgba[..., 2] = 255, 214, 92
+    rgba[..., :3] = (255, 238, 84)
     rgba[..., 3] = np.clip(g, 0, 255).astype(np.uint8)
     Image.fromarray(rgba).save(assets / "children.png")
     return [w0, s0, e0, n0]
@@ -78,7 +78,7 @@ def squares_raster(route, assets):
             continue
         x0, x1 = (lon - DLON / 2 - w0) * ppd, (lon + DLON / 2 - w0) * ppd
         y0, y1 = (n0 - lat - DLAT / 2) * ppd, (n0 - lat + DLAT / 2) * ppd
-        d.rectangle((x0 + 3, y0 + 3, x1 - 3, y1 - 3), fill=(255, 214, 92, 70), outline=(255, 214, 92, 235), width=5)
+        d.rectangle((x0 + 3, y0 + 3, x1 - 3, y1 - 3), fill=(255, 238, 84, 70), outline=(255, 238, 84, 235), width=5)
     im.save(assets / "squares.png")
     return [w0, s0, e0, n0]
 
@@ -106,8 +106,8 @@ def main() -> None:
     assets.mkdir(exist_ok=True)
     bb_children = children_raster(route, assets)
     bb_squares = squares_raster(route, assets)
-    Image.new("RGBA", (4, 4), (3, 6, 16, 160)).save(assets / "dim.png")
-    Image.new("RGBA", (4, 4), (3, 6, 16, 110)).save(assets / "dim_light.png")
+    Image.new("RGBA", (4, 4), (22, 22, 29, 160)).save(assets / "dim.png")
+    Image.new("RGBA", (4, 4), (22, 22, 29, 110)).save(assets / "dim_light.png")
 
     # where the road is cut into pieces, each drawn on its own words
     i_yon = 6                       # Yonaguni's six squares (0..5), then Hateruma
@@ -168,8 +168,8 @@ def main() -> None:
     spec = {
         "width": 1920, "height": 1080, "fps": 30,
         "projection": "globe", "base": "seamlessphoto", "world": "bluemarble", "worldFade": [10.2, 11.4],
-        "background": "#03060f",
-        "sky": {"sky-color": "#03060f", "horizon-color": "#18304e", "fog-color": "#18304e",
+        "background": "#16161d",
+        "sky": {"sky-color": "#16161d", "horizon-color": "#383842", "fog-color": "#383842",
                 "sky-horizon-blend": 0.5, "horizon-fog-blend": 0.6, "fog-ground-blend": 0.9,
                 "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0]},
         "dem": "gsi", "hillshade": False, "exaggeration": 1, "fov": 36.87,

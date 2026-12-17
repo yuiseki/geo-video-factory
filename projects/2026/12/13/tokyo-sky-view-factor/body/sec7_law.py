@@ -19,7 +19,7 @@ ro.SPEECH["日影規制"] = "ニチエイ規制"
 ro.SPEECH["日影"] = "ニチエイ"
 ro.SPEECH["真太陽時"] = "シンタイヨオジ"
 
-CARD, EDGE, GREY = "#1a2650", "#8a93b8", "#c9d2e8"
+CARD, EDGE, GREY = "#25252d", "#8a93b8", "#c9d2e8"
 
 
 def _wrap2(text, width=40):

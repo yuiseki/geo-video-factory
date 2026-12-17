@@ -41,7 +41,7 @@ sb, tag, counter, sticker, panel, commons, COMMONS, CARD = c1.sb, c1.tag, c1.cou
 
 IMG = 'work/ch03/img'
 PINK = '#ff40a0'
-YELLOW = '#ffd84a'
+YELLOW = '#ffee54'
 WHITE = '#ffffff'
 SLOPES = json.loads((P / 'thumbnail/slopes.json').read_text())
 AT = [s['at'] for s in SLOPES['slopes']]

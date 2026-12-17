@@ -112,7 +112,7 @@ def badge(d, t):
         sc = c.pop(t, t_12, 0.4)
     size = int(46 * sc)
     w = font(size).getlength(label) + 48
-    d.rounded_rectangle((40, 30, 40 + w, 30 + size + 26), 14, fill=(8, 14, 28, 225), outline=(150, 166, 200, 255), width=2)
+    d.rounded_rectangle((40, 30, 40 + w, 30 + size + 26), 14, fill=(22, 22, 29, 225), outline=(150, 166, 200, 255), width=2)
     text(d, (64, 41), label, size)
 
 
@@ -345,7 +345,7 @@ def scene_e2(t):
             if title.startswith("いま"):
                 w = font(52).getlength(title) + 64
                 x = W - 60 - w
-                d.rounded_rectangle((x, y, x + w, y + 52 + 44), 16, fill=(8, 14, 28, int(215 * a)),
+                d.rounded_rectangle((x, y, x + w, y + 52 + 44), 16, fill=(22, 22, 29, int(215 * a)),
                                     outline=(150, 166, 200, int(255 * a)), width=2)
                 head = "いま、一帯の住人 "
                 text(d, (x + 32, y + 22), head, 52, alpha=a)

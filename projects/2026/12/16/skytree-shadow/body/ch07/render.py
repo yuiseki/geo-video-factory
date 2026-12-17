@@ -92,7 +92,7 @@ def sun_disc(lay, cx, cy, r, alpha=1.0):
         g = g.filter(ImageFilter.GaussianBlur(r * 0.35))
         gd = ImageDraw.Draw(g)
         gd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=C.SUN + (255,))
-        gd.ellipse((cx - r * 0.62, cy - r * 0.62, cx + r * 0.62, cy + r * 0.62), fill=(255, 196, 110, 255))
+        gd.ellipse((cx - r * 0.62, cy - r * 0.62, cx + r * 0.62, cy + r * 0.62), fill=(255, 238, 84, 255))
         _SUN_CACHE[key] = g
     lay.alpha_composite(fade(_SUN_CACHE[key], alpha))
 

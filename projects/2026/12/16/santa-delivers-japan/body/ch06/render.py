@@ -96,7 +96,7 @@ CX, CY, R = 520, 440, 270
 def clock_layer(p, t):
     im = night().copy()
     d = ImageDraw.Draw(im, "RGBA")
-    d.ellipse((CX - R - 30, CY - R - 30, CX + R + 30, CY + R + 30), fill=(14, 22, 40, 235), outline=(120, 140, 180, 255), width=3)
+    d.ellipse((CX - R - 30, CY - R - 30, CX + R + 30, CY + R + 30), fill=(22, 22, 29, 235), outline=(120, 140, 180, 255), width=3)
     labels = [18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5]
     for k in range(12):
         a = math.radians(90 + 30 * k)
@@ -157,7 +157,7 @@ def scene_photo(t):
     a = P(t, t0)
     if a > 0:
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(lay).rounded_rectangle((90, 50, 1160, 250), 16, fill=(3, 6, 15, int(200 * a)))
+        ImageDraw.Draw(lay).rounded_rectangle((90, 50, 1160, 250), 16, fill=(22, 22, 29, int(200 * a)))
         im.alpha_composite(lay)
         d = ImageDraw.Draw(im, "RGBA")
         text(d, (130, 92), "国際宇宙ステーションの速さ", 44, alpha=a, fill=PALE)

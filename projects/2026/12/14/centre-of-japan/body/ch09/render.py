@@ -38,7 +38,7 @@ BASE_PNG = PROJECT / "opening" / "out" / "lights_base.png"
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-YELLOW, CYAN, RED, WHITE = (255, 210, 63), (120, 214, 255), (255, 70, 60), (255, 255, 255)
+YELLOW, CYAN, RED, WHITE = (255, 238, 84), (120, 214, 255), (255, 70, 60), (255, 255, 255)
 GREY = (150, 156, 170)
 CREDIT = "人口: 政府統計の総合窓口(e-Stat)、令和2年国勢調査 1kmメッシュ (総務省統計局) を加工して作成"
 
@@ -101,7 +101,7 @@ def text(d, xy, s, size, fill=WHITE, anchor="la", bold=False, alpha=1.0, stroke=
     if alpha <= 0.01:
         return
     d.text(xy, s, font=font(size, bold), fill=tuple(fill[:3]) + (int(255 * alpha),), anchor=anchor,
-           stroke_width=stroke, stroke_fill=(5, 6, 12, int(230 * alpha)) if stroke else None)
+           stroke_width=stroke, stroke_fill=(22, 22, 29, int(230 * alpha)) if stroke else None)
 
 
 def crop_resize(im: Image.Image, box, size=(W, H), resample=Image.BILINEAR, fill=(0, 0, 0)):
@@ -135,7 +135,7 @@ class Camera:
         cx = (self.lon - BASE_LON) * COS0 * BASE_K
         cy = (BASE_LAT_MAX - self.lat) * BASE_K
         box = (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s)
-        return crop_resize(base, box, fill=(5, 8, 18))
+        return crop_resize(base, box, fill=(22, 22, 29))
 
 
 def camera(t):
@@ -152,11 +152,11 @@ def pin(d, px, py, r=16, fill=YELLOW, alpha=1.0, outline_only=False):
     if alpha <= 0.01:
         return
     a = int(255 * alpha)
-    f, o = tuple(fill[:3]) + (a,), (5, 6, 12, a)
+    f, o = tuple(fill[:3]) + (a,), (22, 22, 29, a)
     cx, cy = px, py - r * 2.1
     if outline_only:
-        d.polygon([(px, py), (cx - r * 0.78, cy + r * 0.6), (cx + r * 0.78, cy + r * 0.6)], fill=(5, 6, 12, a // 2))
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(5, 6, 12, a // 2), outline=f, width=3)
+        d.polygon([(px, py), (cx - r * 0.78, cy + r * 0.6), (cx + r * 0.78, cy + r * 0.6)], fill=(22, 22, 29, a // 2))
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(22, 22, 29, a // 2), outline=f, width=3)
         d.line([(cx - r * 0.7, cy + r * 0.72), (px, py), (cx + r * 0.7, cy + r * 0.72)], fill=f, width=3)
         return
     d.polygon([(px, py), (cx - r * 0.78, cy + r * 0.6), (cx + r * 0.78, cy + r * 0.6)], fill=f, outline=o, width=3)
@@ -257,7 +257,7 @@ class Chapter:
         pulse = 1 + 0.6 * math.sin(math.pi * min(max((t - T_TOKYO) / 0.55, 0), 1))
         k = 18 * pulse
         cy = y - 38
-        for wdt, col in ((15, (5, 6, 12)), (9, RED)):
+        for wdt, col in ((15, (22, 22, 29)), (9, RED)):
             for s in (-1, 1):
                 d.line([(x - k, cy - s * k), (x + k, cy + s * k)], fill=col + (255,), width=wdt)
         text(d, (x + 28, y - 30), "東京", 40, alpha=1.0, stroke=6)
@@ -282,7 +282,7 @@ class Chapter:
     def card_background(self):
         if self.card_bg is None:
             m = self.map_frame(T_PULL1).filter(ImageFilter.GaussianBlur(14))
-            self.card_bg = Image.blend(m, Image.new("RGB", (W, H), (4, 5, 10)), 0.62)
+            self.card_bg = Image.blend(m, Image.new("RGB", (W, H), (22, 22, 29)), 0.62)
         return self.card_bg.copy()
 
     def card_frame(self, t):
@@ -310,7 +310,7 @@ class Chapter:
         x0, y0, x1 = 1594, 34, 1886
         row = 41
         y1 = y0 + 70 + row * 7 + 6
-        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(5, 7, 14, 175))
+        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(22, 22, 29, 175))
         m = ramp(t, T_REASON + 3.75, 0.3) * (1 - ramp(t, T_CARD, 0.4))   # on 「ハカリカタ」
         if m > 0:
             d.rounded_rectangle((x0, y0, x1, y1), radius=16, outline=YELLOW + (int(255 * m),), width=5)
@@ -321,8 +321,8 @@ class Chapter:
         for k, name in enumerate(MEASURES):
             cy = y0 + 70 + row * k + row / 2
             cx = x0 + 34
-            d.ellipse((cx - 12, cy - 12, cx + 12, cy + 12), fill=YELLOW + (255,), outline=(5, 6, 12, 255), width=2)
-            text(d, (cx, cy + 1), str(k + 1), 17, fill=(10, 12, 24), anchor="mm", bold=True)
+            d.ellipse((cx - 12, cy - 12, cx + 12, cy + 12), fill=YELLOW + (255,), outline=(22, 22, 29, 255), width=2)
+            text(d, (cx, cy + 1), str(k + 1), 17, fill=(22, 22, 29), anchor="mm", bold=True)
             text(d, (cx + 26, cy), name, 28, anchor="lm", bold=True)
 
     def subtitles(self, d, t):
@@ -345,7 +345,7 @@ class Chapter:
         d = ImageDraw.Draw(hud)
         self.panel(d, t)
         self.subtitles(d, t)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         text(d, (W / 2, H - 9), CREDIT, 15, fill=(160, 172, 196), anchor="ms", bold=True)
         img = img.convert("RGBA")
         img.alpha_composite(hud)

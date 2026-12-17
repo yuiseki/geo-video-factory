@@ -6,7 +6,7 @@
 
 データ: REPO/tmp/.cache/east-west-lines/line_geoms.geojson (trial/05_line_geoms.py)、opening/assets/ (make_assets.py と写真)
 声: 四国めたん ノーマル (VOICEVOX speaker 2、持ち主の指定、2026-12-15)、speed 0.95 (roads-to-the-moon と同じ)。
-色は 1 色 1 本で、サムネイル (packaging/thumbs.py) と本編で同じ。
+色は 1 色 1 本で、冒頭と本編各章で同じ。
 """
 from __future__ import annotations
 
@@ -28,8 +28,8 @@ SPEAKER, SPEED = 2, 0.95
 TTS = {"url": ENGINE, "padStart": 0.3, "pause": 0.25, "padEnd": 0.45, "wrap": 26}
 
 COLOURS = {
-    "freq": "#ffd60a", "istl": "#ff453a", "dialect": "#32d74b", "ntt": "#0a84ff", "meti": "#64d2ff",
-    "jma": "#ff9f0a", "donbei": "#ff375f", "zoni": "#ffffff", "sangen": "#bf5af2", "escalator": "#d4f75c",
+    "freq": "#fff019", "istl": "#ff453a", "dialect": "#32d74b", "ntt": "#0a84ff", "meti": "#64d2ff",
+    "jma": "#ff8010", "donbei": "#ff375f", "zoni": "#ffffff", "sangen": "#bf5af2", "escalator": "#d4f75c",
     "beef": "#ffb0c8",
 }
 ORDER = list(COLOURS)
@@ -208,7 +208,7 @@ def main() -> None:
                   "overlays": [dark, dict(glow, show=[0.12, 1], fade=0.3)] + all_lines(6) + [eleven, src_tag]})
 
     spec = {"width": 1920, "height": 1080, "fps": 30, "base": "seamlessphoto", "dem": "gsi", "hillshade": 0.3,
-            "creditBar": True, "world": "bluemarble", "worldFade": [8.6, 9.6], "background": "#040812", "voices": {"m": {"speaker": SPEAKER, "name": "四国めたん", "speed": SPEED}},
+            "creditBar": True, "world": "bluemarble", "worldFade": [8.6, 9.6], "background": "#16161d", "voices": {"m": {"speaker": SPEAKER, "name": "四国めたん", "speed": SPEED}},
             "tts": TTS, "credits": ["線の位置は、重なりを避けて少しずつずらした模式図"], "shots": shots}
     (HERE / "shots").mkdir(exist_ok=True)
     (HERE / "shots" / "opening.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1))

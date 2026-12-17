@@ -33,7 +33,7 @@ from common import W, H, YELLOW, RED, HILITE, GREY, WHITE, PALE, DARK, text, ram
 ch = c.Chapter(1)
 lon_r, lat_r, kids_r, cum_r = c.route()
 I_LEAP, I_OGA_END, I_AOGA = 803, 810, 811
-HEX_Y = "#ffd65c"
+HEX_Y = "#ffee54"
 HEX_R = "#ff3b3b"
 DLON, DLAT = 1 / 80, 1 / 120
 D_A, T_B0, D_B = 26.7, 36.0, 8.45
@@ -119,7 +119,7 @@ def glow_png(path, idx, pad=0.04):
     d = ImageDraw.Draw(im)
     for lo, la in pts:
         x, y = (lo - w0) * ppd, (n0 - la) * ppd
-        d.ellipse((x - 40, y - 40, x + 40, y + 40), fill=(255, 214, 92, 200))
+        d.ellipse((x - 40, y - 40, x + 40, y + 40), fill=(255, 238, 84, 200))
     im = im.filter(ImageFilter.GaussianBlur(45))
     a = np.asarray(im).copy()
     a[..., 3] = np.clip(a[..., 3].astype(np.float32) * 2.2, 0, 255).astype(np.uint8)
@@ -144,8 +144,8 @@ def poly(i, a, b):
 def base_spec(D, keys, overlays):
     return {
         "width": 1920, "height": 1080, "fps": 30, "projection": "globe", "base": "seamlessphoto", "world": "bluemarble",
-        "worldFade": [10.2, 11.4], "background": "#03060f",
-        "sky": {"sky-color": "#03060f", "horizon-color": "#18304e", "fog-color": "#18304e", "sky-horizon-blend": 0.5,
+        "worldFade": [10.2, 11.4], "background": "#16161d",
+        "sky": {"sky-color": "#16161d", "horizon-color": "#383842", "fog-color": "#383842", "sky-horizon-blend": 0.5,
                 "horizon-fog-blend": 0.6, "fog-ground-blend": 0.9,
                 "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0]},
         "dem": "gsi", "hillshade": False, "exaggeration": 1, "fov": 36.87, "creditBar": True, "subtitles": False,

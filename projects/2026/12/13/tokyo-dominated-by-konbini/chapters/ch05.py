@@ -119,7 +119,7 @@ shots.append({'duration': D, 'from': {**TOKYO, 'zoom': 10.6}, 'to': {**TOKYO, 'z
               'vfxIn': {'type': 'crossfade', 'duration': 0.5}, 'lines': line_specs(A, at), 'overlays': [
     {'type': 'bars', 'labels': ['住む人の数だけ', '＋昼にいる人', '＋駅の乗降など', 'すべて当たると'],
      'values': [[R2_RES, 0, 0, 1], [R2_RES, R2_DAY, 0, 1], [R2_RES, R2_DAY, R2_FULL, 1]], 'steps': [t_day, t_full], 'stepSec': 0.9,
-     'sort': False, 'highlight': [1], 'colors': ['#8b949e', '#8b949e', '#8b949e', '#4a5263'], 'showValues': True, 'decimals': 2,
+     'sort': False, 'highlight': [1], 'colors': ['#8b949e', '#8b949e', '#8b949e', '#55555c'], 'showValues': True, 'decimals': 2,
      'caption': '店の数の予想が当たる度合い (擬似R²)', 'screen': [460, 220], 'width': 1000, 'height': 420, 'show': ALL},
     {'type': 'note', 'text': '予想は負の二項回帰。説明に使ったのは、住む人、平日の昼にいる人、夜の人、駅の乗り降り、駅までの距離', 'show': ALL}]})
 

@@ -92,7 +92,7 @@ def scene_japan(t):
     a = ramp(t, ch.at(1, "ヒョオコオ"), 0.4)
     if a > 0:
         x, y = 72, 70
-        d.rounded_rectangle((x - 20, y - 18, x + 640, y + 150), 16, fill=(8, 14, 28, int(220 * a)),
+        d.rounded_rectangle((x - 20, y - 18, x + 640, y + 150), 16, fill=(22, 22, 29, int(220 * a)),
                             outline=(150, 166, 200, int(255 * a)), width=2)
         d.rectangle((x, y + 8, x + 40, y + 48), fill=(70, 66, 62, int(255 * a)), outline=(0, 0, 0, int(255 * a)), width=3)
         text(d, (x + 62, y), "標高 100 m を超える土地", 38, alpha=a, bold=True)
@@ -134,7 +134,7 @@ def scene_kanto(t):
         c.CellMap.circle(d, v, WATA["lon"], WATA["lat"], WATA["r_land_1km"], alpha=ca, width=12, label=lab, size=52)
     la = ramp(t, T_ZOOM1 - 1.5, 0.5)
     if la > 0:
-        d.rounded_rectangle((52, 292, 620, 442), 16, fill=(8, 14, 28, int(220 * la)),
+        d.rounded_rectangle((52, 292, 620, 442), 16, fill=(22, 22, 29, int(220 * la)),
                             outline=(150, 166, 200, int(255 * la)), width=2)
     c.legend(d, 72, 316, alpha=la)
     a3 = ramp(t, ch.at(3, "ヨッツノ"), 0.4) * (1 - ramp(t, ch.at(4, "ヤナカムラ") - 0.3, 0.3))
@@ -174,11 +174,11 @@ def tile(z, x, y):
     im = Image.open(f).convert("RGB")
     st = ImageStat.Stat(im)
     if max(st.stddev) < 8 and st.mean[0] > 50:      # a few sea tiles are a flat light grey (no photo): make them sea
-        im = Image.new("RGB", im.size, (12, 28, 36))
+        im = Image.new("RGB", im.size, (23, 53, 54))
     a = np.asarray(im).astype(np.int16)             # the flat grey of a missing photo inside a mixed tile
     grey = (np.abs(a - np.array([65, 79, 85])) < 7).all(-1)
     if grey.any():
-        a[grey] = (12, 28, 36)
+        a[grey] = (23, 53, 54)
         im = Image.fromarray(a.astype(np.uint8))
     return im
 
@@ -186,7 +186,7 @@ def tile(z, x, y):
 def mosaic(lon, lat, z, wpx, hpx):
     cx, cy = merc(lon, lat, z)
     x0, y0 = cx - wpx / 2, cy - hpx / 2
-    im = Image.new("RGB", (int(wpx), int(hpx)), (60, 70, 80))
+    im = Image.new("RGB", (int(wpx), int(hpx)), (70, 70, 77))
     for ty in range(int(y0 // 256), int((y0 + hpx) // 256) + 1):
         for tx in range(int(x0 // 256), int((x0 + wpx) // 256) + 1):
             t_ = tile(z, tx, ty)
@@ -211,7 +211,7 @@ def paint_sea(im, lon, lat, z, prefs):
                 continue
             dm.polygon(pts, fill=255)
     mk = mk.filter(ImageFilter.MaxFilter(25)).filter(ImageFilter.GaussianBlur(5))
-    return Image.composite(im, Image.new("RGB", im.size, (12, 28, 36)), mk)
+    return Image.composite(im, Image.new("RGB", im.size, (23, 53, 54)), mk)
 
 
 _mos: dict = {}
@@ -288,7 +288,7 @@ def ogata_frames():
         ov = [{"type": "line", "coords": c.circle_coords(OGATA["lon"], OGATA["lat"], OGATA["r_land_1km"]),
                "color": "#ff2b2b", "width": 14, "draw": [f0, f1]},
               {"type": "line", "coords": c.circle_coords(CENTRE_SOGO[0], CENTRE_SOGO[1], 1.1),
-               "color": "#ffe228", "width": 10, "draw": [g0, g1]}]
+               "color": "#ffee54", "width": 10, "draw": [g0, g1]}]
         _aer["f"] = c.aerial(HERE, "ogata", D_E, c.cam([139.99, 39.968], 11.45, 34, 0),
                              c.cam([139.985, 39.963], 11.85, 40, 8), ov, exaggeration=1.5)
     return _aer["f"]

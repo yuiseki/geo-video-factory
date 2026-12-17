@@ -31,7 +31,7 @@ from compose import (W, H, FPS, FONT, FONT_B, font, ease, ramp, pop, ink, text, 
 
 # ---------------------------------------------------------------- colours: one meaning each (STYLE.md)
 WHITE = (255, 255, 255)       # the geometric shadow (white dashes), the tower, names of places, text
-YELLOW = (255, 214, 64)       # time and distance: the clock, km, minutes, km/h (the opening's clock and "55km")
+YELLOW = (255, 238, 84)       # time and distance: the clock, km, minutes, km/h (the opening's clock and "55km")
 RED = (235, 36, 36)           # look here: the one thing to look at now (ring, "？", the racing tip)
 SUN = (255, 150, 50)          # the sun and its light (diagrams, the sun disc, sun rays)
 SHADOW = (0, 0, 0)            # the shadow one sees (black band, umbra in diagrams)
@@ -39,8 +39,8 @@ PEN = (120, 130, 150)         # the penumbra in diagrams (grey shades)
 CYAN = (120, 220, 255)        # the LOD3 model's measured sizes (68 m, 48 m, 6 m) and the builder's survey
 PALE = (205, 214, 232)        # small text
 GREY = (150, 158, 176)        # the others in a chart, places not yet reached
-DARK = (5, 7, 14)
-CARD = (14, 22, 40)
+DARK = (22, 22, 29)
+CARD = (22, 22, 29)
 
 PLACES = json.loads((BODY / "data" / "places.json").read_text())["places"]
 SUMMARY = json.loads((PROJ / "trial" / "out" / "summary.json").read_text())
@@ -137,13 +137,13 @@ def proof_tag(d, n, alpha=1.0):
     names = {1: "太陽の大きさ", 2: "塔の太さ"}
     text(d, (x0 + 26, y0 + 22), f"理由 {n}/2", 40, fill=RED, alpha=alpha, ink_at="lt")
     for k in range(2):
-        c = RED if k < n else (70, 80, 100)
+        c = RED if k < n else (83, 83, 90)
         d.ellipse((x1 - 92 + k * 34, y0 + 30, x1 - 92 + k * 34 + 22, y0 + 52), fill=c + (int(255 * alpha),))
     text(d, (x0 + 26, y0 + 108), names[n], 30, fill=PALE, alpha=alpha, bold=True, ink_at="lb")
 
 
 def turntable(k):
-    """Frame k (0..239, one full turn) of the LOD3 Skytree alone on a dark background (data/model_turntable)."""
+    """Frame k (0..239, one full turn) of the LOD3 Skytree alone over transparency (data/model_turntable)."""
     files = sorted((BODY / "data" / "model_turntable").glob("frame_*.png"))
     return Image.open(files[int(k) % len(files)]).convert("RGBA")
 
@@ -201,7 +201,7 @@ def credits(*parts):
 
 def credit_bar(d, credit: str):
     """Always the very bottom of the frame (y 1050 to 1080), subtitles or not. Covers the renderer's own bar."""
-    d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+    d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
     f = font(15, True)
     size = 15 if f.getlength(credit) < W - 40 else int(15 * (W - 40) / f.getlength(credit))
     text(d, (W / 2, H - 9), credit, size, fill=(160, 172, 196), anchor="ms", bold=True)
@@ -273,7 +273,7 @@ def bob(t, phase=0.0, amp=6):
 def dark_bg():
     """A plain dark background for cards and charts (a soft vertical gradient)."""
     g = np.linspace(0, 1, H)[:, None]
-    top, bot = np.array([16, 22, 38]), np.array([6, 9, 18])
+    top, bot = np.array([35, 35, 43]), np.array([22, 22, 29])
     arr = (top * (1 - g) + bot * g)[:, None, :].repeat(W, 1)
     return Image.fromarray(arr.reshape(H, W, 3).astype(np.uint8)).convert("RGBA")
 

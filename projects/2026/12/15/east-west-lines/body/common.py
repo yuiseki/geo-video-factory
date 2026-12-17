@@ -7,7 +7,7 @@ degree of latitude. Japan whole is about ppd 60; the Chubu bundle about 160; a c
 Layers are cached rasters at BASE_PPD over BBOX and are resampled per frame (Image.transform), so frames are fast.
 
 Everything a chapter draws on top (lines, pins, cards, subtitles, the k/11 panel, the credit bar) is here, so the
-nine chapters look the same. Colours are one per line, as in the opening and the thumbnails.
+nine chapters look the same. Colours are one per line, as in the opening.
 """
 from __future__ import annotations
 
@@ -37,12 +37,12 @@ FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 
 # id: (色, 札の短い名前, 字幕や札で使う長い名前)
 LINES = {
-    "freq": ((255, 214, 10), "電気", "電気の周波数"),
+    "freq": ((255, 240, 25), "電気", "電気の周波数"),
     "istl": ((255, 69, 58), "地面", "糸魚川静岡構造線"),
     "dialect": ((50, 215, 75), "ことば", "方言"),
     "ntt": ((10, 132, 255), "NTT", "NTT東西"),
     "meti": ((100, 210, 255), "経済産業局", "経済産業局"),
-    "jma": ((255, 159, 10), "天気予報", "気象庁"),
+    "jma": ((255, 128, 16), "天気予報", "気象庁"),
     "sangen": ((191, 90, 242), "古代の関所", "三関"),
     "donbei": ((255, 55, 95), "どん兵衛", "どん兵衛"),
     "zoni": ((255, 255, 255), "お雑煮", "お雑煮の餅"),
@@ -53,7 +53,7 @@ ORDER = list(LINES)                                   # the order the body names
 SPREAD_ORDER = ["freq", "istl", "dialect", "ntt", "meti", "jma", "donbei", "zoni", "sangen", "escalator", "beef"]
 SPLIT = json.loads((PROJ / "trial/out/split_by_line.json").read_text())
 
-BG = (4, 8, 18)
+BG = (22, 22, 29)
 POP_CREDIT = "人口: 政府統計の総合窓口(e-Stat)、令和2年国勢調査 1kmメッシュ (総務省統計局) を加工して作成"
 LINE_CREDIT = "線の位置は重なりを避けて少しずつずらした模式図。県単位の線は県の中の例外を省いた"
 
@@ -144,12 +144,12 @@ def build_night() -> Image.Image:
         g = f["geometry"]
         polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         for poly in polys:
-            d.polygon([px(*c) for c in poly[0]], fill=(16, 22, 38))
+            d.polygon([px(*c) for c in poly[0]], fill=(35, 35, 43))
     for f in gj["features"]:
         g = f["geometry"]
         polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         for poly in polys:
-            d.line([px(*c) for c in poly[0]], fill=(46, 56, 82), width=2)
+            d.line([px(*c) for c in poly[0]], fill=(61, 61, 68), width=2)
     m = _mesh()
     # one 1 km cell is about 2.2 px across at BASE_PPD; spread each person over the cell
     acc = _grid(m["lon"], m["lat"], m["pop"].astype(np.float32))
@@ -199,7 +199,7 @@ def build_count9() -> Image.Image:
     x = ((lon - w) * BASE_PPD * COSPHI).astype(int)
     y = ((n - lat) * BASE_PPD).astype(int)
     rgba = np.zeros((LH, LW, 4), np.uint8)
-    east, west, mid = np.array([90, 170, 255]), np.array([255, 120, 90]), np.array([255, 230, 120])
+    east, west, mid = np.array([90, 170, 255]), np.array([255, 120, 90]), np.array([255, 246, 159])
     u = np.asarray(cnt, np.float32) / 9.0
     col = np.where(u[:, None] >= 0.999, east, np.where(u[:, None] <= 0.001, west, mid)).astype(np.uint8)
     ok = (x >= 0) & (x < LW) & (y >= 0) & (y < LH)
@@ -303,7 +303,7 @@ def draw_lines(frame, cam, lids, width=4, alpha=1.0):
 
 # ---------- marks on the map ----------
 
-def text_box(d: ImageDraw.ImageDraw, xy, text, size=34, fill=(255, 255, 255), bg=(5, 7, 14, 200), anchor="mm",
+def text_box(d: ImageDraw.ImageDraw, xy, text, size=34, fill=(255, 255, 255), bg=(22, 22, 29, 200), anchor="mm",
              pad=(16, 8), bold=False, outline=None):
     f = font(size, bold)
     x, y = xy
@@ -344,10 +344,10 @@ def panel(frame: Image.Image, lit: list[str], flash: dict | None = None, alpha: 
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
     x0, y0, x1, y1 = PANEL
-    d.rounded_rectangle(PANEL, radius=16, fill=(5, 7, 14, 175))
+    d.rounded_rectangle(PANEL, radius=16, fill=(22, 22, 29, 175))
     k = sum(1 for lid in ORDER if lid in lit and flash.get(lid, 1) >= 0.5)
     d.text((x0 + 18, y0 + 46), "境目の線", font=font(32), fill=(255, 255, 255), anchor="ls")
-    d.text((x1 - 18, y0 + 48), f"{k}/11", font=font(40), fill=(255, 214, 10), anchor="rs")
+    d.text((x1 - 18, y0 + 48), f"{k}/11", font=font(40), fill=(255, 240, 25), anchor="rs")
     for i, lid in enumerate(ORDER):
         cy = y0 + 64 + i * 34 + 17
         col, short, _ = LINES[lid]
@@ -438,7 +438,7 @@ def chart(frame: Image.Image, lids: list[str], grow: dict | None = None, order: 
     d = ImageDraw.Draw(ov)
     X0, X1, Y0 = 430, 1300, 150
     rowh = chart_rowh(len(lids))
-    d.rounded_rectangle((90, 70, 1490, Y0 + rowh * len(lids) + 90), radius=20, fill=(5, 7, 14, 215))
+    d.rounded_rectangle((90, 70, 1490, Y0 + rowh * len(lids) + 90), radius=20, fill=(22, 22, 29, 215))
     d.text((130, 118), title, font=font(40), fill=(255, 255, 255), anchor="ls")
     yb = Y0 + rowh * len(lids) + 10
     for v in (0, 50, 100):
@@ -496,7 +496,7 @@ def card(frame: Image.Image, rows: list[tuple[str, tuple]], alpha: float = 1.0, 
     bw = max(widths) + 120
     top = y - gap * len(rows) / 2 - 30
     d.rounded_rectangle((W / 2 - bw / 2, top, W / 2 + bw / 2, top + gap * len(rows) + 60), radius=20,
-                        fill=(5, 7, 14, 215))
+                        fill=(22, 22, 29, 215))
     for i, (t, c) in enumerate(rows):
         d.text((W / 2, top + 30 + gap * i + gap / 2), t, font=font(size), fill=c, anchor="mm")
     if alpha < 1:

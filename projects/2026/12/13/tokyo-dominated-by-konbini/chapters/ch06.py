@@ -239,7 +239,7 @@ shots.append({'duration': D, 'from': {**WARDS, 'zoom': 10.4}, 'to': WARDS,
               'vfxIn': {'type': 'zoom-blur', 'duration': 0.6}, 'lines': line_specs(I8, at), 'overlays': [
     *[{'type': 'polygon', 'coords': rg, 'fill': '#ffffff', 'fillOpacity': 0.0, 'outline': '#ffffff', 'width': 1.5, 'show': [f(t_out - 0.6), 1]}
       for _, rg, _ in ward_parts()],
-    *[dot(p[5], p[6], '#ffffff', 320, outline='#182338', show=[f(t_out + step * i), 1]) for i, p in enumerate(order)],
+    *[dot(p[5], p[6], '#ffffff', 320, outline='#16161d', show=[f(t_out + step * i), 1]) for i, p in enumerate(order)],
     {'type': 'counter', 'screen': [70, 110], 'caption': '違うチェーンの店が30m以内に並ぶ組', 'value': len(pairs), 'unit': '組',
      'countUp': [f(t_out), f(t_out + 2.2)], 'countEase': 'linear', 'show': [f(t_out - 0.3), 1]}], 'tint': 0.2})
 
@@ -257,7 +257,7 @@ for i, (name, a, b) in enumerate(BLD):
               {'type': 'label', 'screen': [500, y + 72], 'text': NAME[b[0]], 'style': 'tag', 'color': COL[b[0]], 'show': [f(t + 0.3), 1]}]
 shots.append({'duration': D, 'from': CAM_W, 'to': {**CAM_W, 'zoom': 18.8, 'bearing': 10}, 'tint': 0.2,
               'vfxIn': {'type': 'zoom-blur', 'duration': 0.6}, 'lines': line_specs(J9, at), 'overlays': [
-    {'type': 'label', 'screen': [330, 120], 'text': '同じ建物の中で向かい合う店', 'style': 'tag', 'color': '#182338', 'show': [f(0.3), 1]},
+    {'type': 'label', 'screen': [330, 120], 'text': '同じ建物の中で向かい合う店', 'style': 'tag', 'color': '#16161d', 'show': [f(0.3), 1]},
     *cards,
     dot(BLD[0][1][1], BLD[0][1][2], COL['familymart'], 4, show=[f(t_w + 0.3), 1]),
     dot(BLD[0][2][1], BLD[0][2][2], COL['lawson'], 4, show=[f(t_w + 0.5), 1]),

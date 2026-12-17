@@ -264,7 +264,7 @@ def section_bg():
         d = ImageDraw.Draw(lay)
         D = np.linspace(-X0 / SX, (W + 40 - X0) / SX, 300)
         pts = [(float(X(x)), float(Y(-CURV * x * x))) for x in D]
-        d.polygon(pts + [(W + 40, H + 40), (-40, H + 40)], fill=(40, 46, 60, 255))
+        d.polygon(pts + [(W + 40, H + 40), (-40, H + 40)], fill=(49, 49, 56, 255))
         d.line(pts, fill=C.PALE + (255,), width=4)
         im.alpha_composite(lay)
         _sec_bg = im

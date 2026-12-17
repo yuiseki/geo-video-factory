@@ -25,7 +25,7 @@ function buildHtmlPlateCollision() {
     width: ${WIDTH}px;
     height: ${HEIGHT}px;
     overflow: hidden;
-    background: rgba(11, 15, 25, 0.94);
+    background: rgba(22, 22, 29, 0.94);
     font-family: "Noto Sans CJK JP", "Hiragino Sans", sans-serif;
     color: #f8fafc;
     border: 1.5px solid rgba(56, 189, 248, 0.35);
@@ -97,7 +97,7 @@ function buildHtmlPlateCollision() {
 
       <!-- Honshu (North American Plate side) -->
       <g id="honshu">
-        <path d="M 16,355 L 16,95 L 165,95 L 222,145 L 245,355 Z" fill="#334155" stroke="#94a3b8" stroke-width="2.5" />
+        <path d="M 16,355 L 16,95 L 165,95 L 222,145 L 245,355 Z" fill="#43434a" stroke="#94a3b8" stroke-width="2.5" />
         <text x="115" y="195" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="900">本州</text>
         <text x="115" y="222" text-anchor="middle" fill="#cbd5e1" font-size="14" font-weight="700">（北アメリカプレート側）</text>
       </g>
@@ -127,7 +127,7 @@ function buildHtmlPlateCollision() {
 
       <!-- Result label for Izu Peninsula -->
       <g id="izu-result">
-        <rect x="242" y="162" width="166" height="66" rx="8" fill="rgba(15, 23, 42, 0.88)" stroke="#f97316" stroke-width="2" />
+        <rect x="242" y="162" width="166" height="66" rx="8" fill="rgba(22, 22, 29, 0.88)" stroke="#f97316" stroke-width="2" />
         <text x="325" y="192" text-anchor="middle" fill="#fdba74" font-size="22" font-weight="900">伊豆半島</text>
         <text x="325" y="216" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">衝突して陸地化！</text>
       </g>
@@ -221,7 +221,7 @@ function buildHtmlHydrothermal() {
     width: ${WIDTH}px;
     height: ${HEIGHT}px;
     overflow: hidden;
-    background: rgba(11, 15, 25, 0.94);
+    background: rgba(22, 22, 29, 0.94);
     font-family: "Noto Sans CJK JP", "Hiragino Sans", sans-serif;
     color: #f8fafc;
     border: 1.5px solid rgba(249, 115, 22, 0.4);
@@ -246,7 +246,7 @@ function buildHtmlHydrothermal() {
     font-size: 25px;
     font-weight: 900;
     line-height: 1.25;
-    border-left: 5px solid #facc15;
+    border-left: 5px solid #ffee54;
     padding-left: 12px;
   }
   .stage {
@@ -281,14 +281,14 @@ function buildHtmlHydrothermal() {
         <linearGradient id="hotArrowGrad" x1="0" y1="1" x2="0" y2="0">
           <stop offset="0%" stop-color="#ef4444" />
           <stop offset="55%" stop-color="#f97316" />
-          <stop offset="100%" stop-color="#facc15" />
+          <stop offset="100%" stop-color="#ffee54" />
         </linearGradient>
       </defs>
 
       <!-- Geological layers -->
       <g id="layers">
-        <rect x="20" y="72" width="772" height="92" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-        <rect x="20" y="168" width="772" height="118" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+        <rect x="20" y="72" width="772" height="92" rx="6" fill="#292930" stroke="#57575e" stroke-width="1.5" />
+        <rect x="20" y="168" width="772" height="118" rx="6" fill="#16161d" stroke="#43434a" stroke-width="1.5" />
         <line x1="20" y1="72" x2="792" y2="72" stroke="#22c55e" stroke-width="4" />
         <text x="36" y="56" fill="#86efac" font-size="16" font-weight="900">地表（温泉が湧く）</text>
         <text x="36" y="96" fill="#94a3b8" font-size="15" font-weight="700">浅い地下層</text>
@@ -311,26 +311,26 @@ function buildHtmlHydrothermal() {
       <!-- Hot hydrothermal water rising (Center & Right) -->
       <g id="hot-flow">
         <path id="hot-line-gold" d="M 406,274 L 406,154" fill="none" stroke="url(#hotArrowGrad)" stroke-width="9" stroke-linecap="round" />
-        <polygon id="hot-head-gold" points="406,136 391,160 421,160" fill="#facc15" opacity="0" />
+        <polygon id="hot-head-gold" points="406,136 391,160 421,160" fill="#ffee54" opacity="0" />
 
         <path id="hot-line-onsen" d="M 445,274 Q 560,210 595,88" fill="none" stroke="url(#hotArrowGrad)" stroke-width="8" stroke-linecap="round" />
         <polygon id="hot-head-onsen" points="600,68 581,93 608,100" fill="#fb923c" opacity="0" />
 
         <text id="hot-label" x="424" y="232" fill="#fdba74" font-size="17" font-weight="900">熱水の上昇</text>
-        <text id="hot-sub" x="424" y="253" fill="#fde047" font-size="14" font-weight="700">（金などを溶かして運ぶ）</text>
+        <text id="hot-sub" x="424" y="253" fill="#ffee54" font-size="14" font-weight="700">（金などを溶かして運ぶ）</text>
       </g>
 
       <!-- Gold Vein result -->
       <g id="gold-result">
-        <rect x="262" y="76" width="288" height="58" rx="8" fill="rgba(15, 23, 42, 0.92)" stroke="#facc15" stroke-width="2.5" />
-        <circle cx="288" cy="105" r="9" fill="#facc15" />
-        <text x="422" y="101" text-anchor="middle" fill="#fde047" font-size="19" font-weight="900">金鉱脈（土肥・大仁など）</text>
+        <rect x="262" y="76" width="288" height="58" rx="8" fill="rgba(22, 22, 29, 0.92)" stroke="#ffee54" stroke-width="2.5" />
+        <circle cx="288" cy="105" r="9" fill="#ffee54" />
+        <text x="422" y="101" text-anchor="middle" fill="#ffee54" font-size="19" font-weight="900">金鉱脈（土肥・大仁など）</text>
         <text x="422" y="124" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">浅い層で冷えて金が沈殿</text>
       </g>
 
       <!-- Onsen result -->
       <g id="onsen-result">
-        <rect x="520" y="12" width="252" height="56" rx="8" fill="rgba(15, 23, 42, 0.9)" stroke="#f43f5e" stroke-width="2.5" />
+        <rect x="520" y="12" width="252" height="56" rx="8" fill="rgba(22, 22, 29, 0.9)" stroke="#f43f5e" stroke-width="2.5" />
         <text x="646" y="36" text-anchor="middle" fill="#fda4af" font-size="21" font-weight="900">♨ 温泉が湧出</text>
         <text x="646" y="57" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">地表付近まで熱水が到達</text>
       </g>

@@ -56,7 +56,7 @@ def warmap():
     def mk():
         m = na()
         b = m.base()
-        tint = Image.new("RGBA", (W, H), (20, 60, 110, 70))
+        tint = Image.new("RGBA", (W, H), (33, 109, 134, 70))
         b.alpha_composite(tint)
         d = ImageDraw.Draw(b, "RGBA")
         for lon in range(-180, -20, 10):
@@ -112,7 +112,7 @@ def chip(d, xy, s, t, a, size=52, outline=c.HILITE):
         return
     x, y = xy
     w = c.font(size, True).getlength(s) + 70
-    d.rounded_rectangle((x, y, x + w, y + size + 36), 16, fill=(10, 16, 32, int(240 * al)),
+    d.rounded_rectangle((x, y, x + w, y + size + 36), 16, fill=(36, 36, 44, int(240 * al)),
                         outline=outline + (int(255 * al),), width=3)
     c.text(d, (x + w / 2, y + (size + 36) / 2), s, size, anchor="mm", bold=True, alpha=al)
     return w
@@ -127,7 +127,7 @@ def bubble(d, box, s, t, a, solid, tag, size=54, tag_a=None):
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     hw, hh = (x1 - x0) / 2 * sc, (y1 - y0) / 2 * sc
     col = c.HILITE if solid else c.GREY
-    d.rounded_rectangle((cx - hw, cy - hh, cx + hw, cy + hh), 40, fill=(12, 18, 34, int(240 * al)))
+    d.rounded_rectangle((cx - hw, cy - hh, cx + hw, cy + hh), 40, fill=(22, 22, 29, int(240 * al)))
     if solid:
         d.rounded_rectangle((cx - hw, cy - hh, cx + hw, cy + hh), 40, outline=col + (int(255 * al),), width=6)
     else:
@@ -183,11 +183,11 @@ def frame(t: float):
     elif t < 12.4:                                # 1: NORAD
         im.alpha_composite(photo_scene(t, REF_CHEY, 6.3, 12.4, (1.0, 1.1), (0.5, 0.78)))
         d = ImageDraw.Draw(im, "RGBA")
-        d.rectangle((0, 0, W, 190), fill=(3, 6, 15, 150))
+        d.rectangle((0, 0, W, 190), fill=(22, 22, 29, 150))
         headline(d, t, "北アメリカの空を守る", 6.4, y=30, size=62)
         if t >= 8.3:
             card_a = c.ramp(t, 8.3)
-            d.rounded_rectangle((330, 700, 1590, 860), 20, fill=(10, 16, 32, int(235 * card_a)), outline=c.WHITE + (int(255 * card_a),), width=3)
+            d.rounded_rectangle((330, 700, 1590, 860), 20, fill=(36, 36, 44, int(235 * card_a)), outline=c.WHITE + (int(255 * card_a),), width=3)
             c.text(d, (960, 750), "北米航空宇宙防衛司令部", 60, anchor="mm", bold=True, alpha=card_a)
             c.text(d, (960, 822), "NORAD (ノーラッド)", 44, anchor="mm", fill=c.PALE, alpha=c.ramp(t, 11.0))
         cr = [CR_PD]
@@ -200,7 +200,7 @@ def frame(t: float):
         im.alpha_composite(photo_scene(t, REF_SHOUP, 17.0, 20.9, (1.0, 1.06), (0.5, 0.25)))
         d = ImageDraw.Draw(im, "RGBA")
         al = c.ramp(t, 19.2)
-        d.rounded_rectangle((60, 620, 760, 760), 20, fill=(10, 16, 32, int(235 * al)), outline=c.WHITE + (int(255 * al),), width=3)
+        d.rounded_rectangle((60, 620, 760, 760), 20, fill=(36, 36, 44, int(235 * al)), outline=c.WHITE + (int(255 * al),), width=3)
         c.text(d, (410, 690), "ハリー・ショウプ大佐", 54, anchor="mm", bold=True, alpha=al)
         cr = [CR_PD]
     elif t < 27.45:                               # 4: the phone call
@@ -236,7 +236,7 @@ def frame(t: float):
     elif t < 61.8:                                # 7: NORAD today
         im.alpha_composite(photo_scene(t, REF_OPS, 54.7, 61.8, (1.0, 1.1), (0.5, 0.4)))
         d = ImageDraw.Draw(im, "RGBA")
-        d.rectangle((0, 0, W, 170), fill=(3, 6, 15, 150))
+        d.rectangle((0, 0, W, 170), fill=(22, 22, 29, 150))
         headline(d, t, "いまの NORAD の追いかけ方", 55.0, y=30, size=62)
         chip(d, (200, 760), "レーダー", t, 56.3)
         chip(d, (760, 760), "衛星", t, 57.0)

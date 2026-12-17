@@ -211,7 +211,7 @@ def s0(t):
         d.rectangle((0, 0, W, H), fill=c.DARK + (int(150 * dim),))
     # the count of squares
     a = c.ramp(t, L(0, "ジュウ"), 0.4)
-    d.rounded_rectangle((80, 60, 780, 250), 16, fill=(14, 22, 40, int(220 * a)), outline=(120, 140, 180, int(255 * a)), width=2)
+    d.rounded_rectangle((80, 60, 780, 250), 16, fill=(22, 22, 29, int(220 * a)), outline=(120, 140, 180, int(255 * a)), width=2)
     d.rounded_rectangle((110, 120, 150, 160), 6, fill=c.YELLOW + (int(255 * a),))
     c.text(d, (170, 106), "子どものいるマス", 44, alpha=a, bold=True)
     c.text(d, (110, 205), "127,058 個", 80 if t < L(0, "マスオ") else int(80 * c.pop(t, L(0, "マスオ"))), alpha=a, bold=True, anchor="lm")
@@ -280,7 +280,7 @@ def s1(t):
     c.text(d, (1420, 700), "いちばん短い道は、どれ？", 54, fill=c.HILITE, anchor="mm", alpha=a, bold=True)
     a = c.ramp(t, L(1, "ジュンカイセエル"), 0.4)
     if a > 0:
-        d.rectangle((0, 40, W, 190), fill=(3, 6, 15, int(235 * a)))
+        d.rectangle((0, 40, W, 190), fill=(22, 22, 29, int(235 * a)))
         c.text(d, (W / 2, 115), "巡回セールスマン問題", int(104 * c.pop(t, L(1, "ジュンカイセエル"))), anchor="mm", alpha=a, bold=True)
     return im
 
@@ -450,7 +450,7 @@ def s6(t):
         x, y = 1100 + (i % 5) * 140, 205 + (i // 5) * 78
         on = c.ramp(t, tc + 0.07 * i, 0.2)
         blink = 0.5 + 0.5 * math.sin(t * 6 + i)
-        d.rounded_rectangle((x, y, x + 120, y + 62), 8, fill=(30, 40, 62, int(255 * a)), outline=(150, 160, 190, int(255 * a)), width=2)
+        d.rounded_rectangle((x, y, x + 120, y + 62), 8, fill=(44, 44, 51, int(255 * a)), outline=(150, 160, 190, int(255 * a)), width=2)
         if on > 0:
             d.ellipse((x + 14, y + 22, x + 34, y + 42), fill=c.HILITE + (int(255 * a * on * (0.6 + 0.4 * blink)),))
         d.line((x + 52, y + 31, x + 104, y + 31), fill=(150, 160, 190, int(255 * a)), width=4)
@@ -464,9 +464,9 @@ def s6(t):
     bx0, bw = 140, 125
     for i, mo in enumerate(months):
         x = bx0 + i * bw
-        fill = c.HILITE if i + 1 <= 11.75 * u + 0.0001 and (i + 1 - 1) < 11.75 * u else (40, 52, 80)
+        fill = c.HILITE if i + 1 <= 11.75 * u + 0.0001 and (i + 1 - 1) < 11.75 * u else (57, 57, 64)
         frac = min(1.0, max(0.0, 11.75 * u - i))
-        d.rectangle((x + 3, 660, x + bw - 3, 740), fill=(40, 52, 80, int(255 * a)))
+        d.rectangle((x + 3, 660, x + bw - 3, 740), fill=(57, 57, 64, int(255 * a)))
         if frac > 0:
             d.rectangle((x + 3, 660, x + 3 + (bw - 6) * frac, 740), fill=c.HILITE + (int(255 * a),))
         c.text(d, (x + bw / 2, 785), f"{mo}月", 40, alpha=a, bold=True, anchor="mm")

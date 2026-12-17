@@ -52,7 +52,7 @@
      ],
      "text": "日暮里富士見坂",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.45,
       1
@@ -118,7 +118,7 @@
      ],
      "text": "日暮里富士見坂",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0,
       0.5
@@ -204,7 +204,7 @@
      ],
      "text": "日暮里富士見坂",
      "dot": true,
-     "color": "#ffd84a"
+     "color": "#ffee54"
     },
     {
      "type": "label",
@@ -573,7 +573,7 @@
      ],
      "text": "日暮里富士見坂",
      "dot": true,
-     "color": "#ffd84a"
+     "color": "#ffee54"
     },
     {
      "type": "note",
@@ -947,7 +947,7 @@
        35.73190611570248
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -1124,7 +1124,7 @@
        35.77345911570248
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -1301,7 +1301,7 @@
        35.706717115702475
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -1478,7 +1478,7 @@
        35.698386115702476
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -1655,7 +1655,7 @@
        35.71944711570248
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -1832,7 +1832,7 @@
        35.71758111570248
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -2009,7 +2009,7 @@
        35.72485611570248
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -2186,7 +2186,7 @@
        35.718726115702474
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -2363,7 +2363,7 @@
        35.70019411570247
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -2540,7 +2540,7 @@
        35.68244011570248
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -2717,7 +2717,7 @@
        35.660306115702475
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -2894,7 +2894,7 @@
        35.65295311570247
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -3071,7 +3071,7 @@
        35.65096111570248
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -3248,7 +3248,7 @@
        35.65537911570247
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -3425,7 +3425,7 @@
        35.66196611570248
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -3689,7 +3689,7 @@
        35.732355271289975
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -3862,7 +3862,7 @@
        35.62764527128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -4035,7 +4035,7 @@
        35.68288927128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -4208,7 +4208,7 @@
        35.70064327128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -4381,7 +4381,7 @@
        35.69883527128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -4554,7 +4554,7 @@
        35.66075527128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -4727,7 +4727,7 @@
        35.65340227128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -4900,7 +4900,7 @@
        35.651410271289976
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -5073,7 +5073,7 @@
        35.70716627128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -5246,7 +5246,7 @@
        35.725305271289976
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -5419,7 +5419,7 @@
        35.719896271289976
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -5592,7 +5592,7 @@
        35.718030271289976
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -5765,7 +5765,7 @@
        35.71917527128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -5938,7 +5938,7 @@
        35.61663527128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -6111,7 +6111,7 @@
        35.66241527128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -6284,7 +6284,7 @@
        35.65582827128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -6457,7 +6457,7 @@
        35.589665271289974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -6630,7 +6630,7 @@
        35.773908271289976
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -6803,7 +6803,7 @@
        35.63881527128997
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -7050,7 +7050,7 @@
        35.73217560905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -7223,7 +7223,7 @@
        35.62746560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -7396,7 +7396,7 @@
        35.682709609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -7569,7 +7569,7 @@
        35.70046360905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -7742,7 +7742,7 @@
        35.698655609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -7915,7 +7915,7 @@
        35.66057560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -8088,7 +8088,7 @@
        35.65322260905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -8261,7 +8261,7 @@
        35.65123060905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -8434,7 +8434,7 @@
        35.70698660905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -8607,7 +8607,7 @@
        35.72512560905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -8780,7 +8780,7 @@
        35.71971660905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -8953,7 +8953,7 @@
        35.71785060905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -9126,7 +9126,7 @@
        35.71899560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -9299,7 +9299,7 @@
        35.616455609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -9472,7 +9472,7 @@
        35.662235609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -9645,7 +9645,7 @@
        35.65564860905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -9818,7 +9818,7 @@
        35.589485609054975
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -9991,7 +9991,7 @@
        35.77372860905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -10164,7 +10164,7 @@
        35.63863560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -10244,7 +10244,7 @@
      ],
      "text": "富士見坂 (目黒駅のあたり)",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.4,
       1
@@ -10411,7 +10411,7 @@
      ],
      "text": "富士見坂 (目黒駅のあたり)",
      "dot": true,
-     "color": "#ffd84a"
+     "color": "#ffee54"
     },
     {
      "type": "line",
@@ -10769,7 +10769,7 @@
      ],
      "text": "富士見坂 (本郷)",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.5,
       1
@@ -10836,7 +10836,7 @@
      ],
      "text": "富士見坂 (本郷)",
      "dot": true,
-     "color": "#ffd84a"
+     "color": "#ffee54"
     },
     {
      "type": "label",
@@ -11012,7 +11012,7 @@
      ],
      "text": "富士見坂 (神田小川町)",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.3,
       1
@@ -11091,7 +11091,7 @@
      ],
      "text": "富士見坂 (神田小川町)",
      "dot": true,
-     "color": "#ffd84a"
+     "color": "#ffee54"
     },
     {
      "type": "label",
@@ -11288,7 +11288,7 @@
      ],
      "text": "富士見坂 (目白台)",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.35,
       1
@@ -11367,7 +11367,7 @@
      ],
      "text": "富士見坂 (目白台)",
      "dot": true,
-     "color": "#ffd84a"
+     "color": "#ffee54"
     },
     {
      "type": "label",
@@ -11699,7 +11699,7 @@
        35.71890577793747
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.0,
      "outline": "#ffffff",
      "width": 3
@@ -11712,7 +11712,7 @@
      ],
      "text": "富士見坂 (目白台)",
      "dot": true,
-     "color": "#ffd84a"
+     "color": "#ffee54"
     },
     {
      "type": "line",
@@ -12053,7 +12053,7 @@
        35.73217560905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -12230,7 +12230,7 @@
        35.62746560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -12407,7 +12407,7 @@
        35.682709609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -12584,7 +12584,7 @@
        35.70046360905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -12761,7 +12761,7 @@
        35.698655609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -12938,7 +12938,7 @@
        35.66057560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -13115,7 +13115,7 @@
        35.65322260905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -13292,7 +13292,7 @@
        35.65123060905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -13469,7 +13469,7 @@
        35.70698660905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -13646,7 +13646,7 @@
        35.72512560905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -13823,7 +13823,7 @@
        35.71971660905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -14000,7 +14000,7 @@
        35.71785060905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -14177,7 +14177,7 @@
        35.71899560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -14354,7 +14354,7 @@
        35.616455609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -14531,7 +14531,7 @@
        35.662235609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -14708,7 +14708,7 @@
        35.65564860905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -14885,7 +14885,7 @@
        35.589485609054975
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -15062,7 +15062,7 @@
        35.77372860905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -15239,7 +15239,7 @@
        35.63863560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -15512,7 +15512,7 @@
        35.77363877793748
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.0,
      "outline": "#ffffff",
      "width": 3,
@@ -15529,7 +15529,7 @@
      ],
      "text": "ふじみ坂 (足立区新田)",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.4,
       1
@@ -15646,7 +15646,7 @@
      ],
      "text": "御殿坂 (白山)",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.45,
       1
@@ -15660,7 +15660,7 @@
      ],
      "text": "藤坂",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.5,
       1
@@ -15894,7 +15894,7 @@
        35.72503577793748
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.0,
      "outline": "#ffffff",
      "width": 3,
@@ -15911,7 +15911,7 @@
      ],
      "text": "護国寺の富士見坂のあたり",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.3,
       1
@@ -16043,7 +16043,7 @@
      ],
      "text": "富士見坂 (九段)",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.4,
       1
@@ -16057,7 +16057,7 @@
      ],
      "text": "富士見坂 (平河町)",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.45,
       1
@@ -16232,7 +16232,7 @@
      ],
      "text": "新富士見坂",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.4,
       1
@@ -16246,7 +16246,7 @@
      ],
      "text": "大横丁坂",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.45,
       1
@@ -16260,7 +16260,7 @@
      ],
      "text": "青木坂",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.5,
       1
@@ -16274,7 +16274,7 @@
      ],
      "text": "南郭坂",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "offset": [
       -170,
       40
@@ -16526,7 +16526,7 @@
        35.616365777937474
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.0,
      "outline": "#ffffff",
      "width": 3,
@@ -16543,7 +16543,7 @@
      ],
      "text": "八幡坂 (目黒区)",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.5,
       1
@@ -17055,7 +17055,7 @@
        35.73217560905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -17232,7 +17232,7 @@
        35.682709609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -17409,7 +17409,7 @@
        35.70046360905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -17586,7 +17586,7 @@
        35.698655609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -17763,7 +17763,7 @@
        35.66057560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -17940,7 +17940,7 @@
        35.65322260905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -18117,7 +18117,7 @@
        35.65123060905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -18294,7 +18294,7 @@
        35.70698660905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -18471,7 +18471,7 @@
        35.72512560905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -18648,7 +18648,7 @@
        35.71971660905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -18825,7 +18825,7 @@
        35.71785060905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -19002,7 +19002,7 @@
        35.71899560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -19179,7 +19179,7 @@
        35.616455609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -19356,7 +19356,7 @@
        35.662235609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -19533,7 +19533,7 @@
        35.65564860905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -19710,7 +19710,7 @@
        35.77372860905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -19887,7 +19887,7 @@
        35.63863560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -20065,7 +20065,7 @@
        35.6609
       ]
      ],
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "width": 9,
      "draw": [
       0.1,
@@ -20170,7 +20170,7 @@
        35.6609
       ]
      ],
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "width": 9
     },
     {
@@ -20367,7 +20367,7 @@
        35.6609
       ]
      ],
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "width": 9
     },
     {
@@ -20522,7 +20522,7 @@
        35.6609
       ]
      ],
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "width": 9
     },
     {
@@ -21206,7 +21206,7 @@
        35.73217560905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -21383,7 +21383,7 @@
        35.682709609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -21560,7 +21560,7 @@
        35.70046360905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -21737,7 +21737,7 @@
        35.698655609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -21914,7 +21914,7 @@
        35.66057560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -22091,7 +22091,7 @@
        35.65322260905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -22268,7 +22268,7 @@
        35.65123060905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -22445,7 +22445,7 @@
        35.70698660905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -22622,7 +22622,7 @@
        35.72512560905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -22799,7 +22799,7 @@
        35.71971660905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -22976,7 +22976,7 @@
        35.71785060905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -23153,7 +23153,7 @@
        35.71899560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -23330,7 +23330,7 @@
        35.616455609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -23507,7 +23507,7 @@
        35.662235609054974
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -23684,7 +23684,7 @@
        35.65564860905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -23861,7 +23861,7 @@
        35.77372860905498
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -24038,7 +24038,7 @@
        35.63863560905497
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2,
@@ -24453,7 +24453,7 @@
        35.73163662234999
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -24626,7 +24626,7 @@
        35.682170622349986
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -24799,7 +24799,7 @@
        35.69992462234998
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -24972,7 +24972,7 @@
        35.698116622349986
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -25145,7 +25145,7 @@
        35.660036622349985
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -25318,7 +25318,7 @@
        35.65268362234998
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -25491,7 +25491,7 @@
        35.65069162234999
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -25664,7 +25664,7 @@
        35.706447622349984
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -25837,7 +25837,7 @@
        35.72458662234999
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -26010,7 +26010,7 @@
        35.71917762234999
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -26183,7 +26183,7 @@
        35.71731162234999
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -26356,7 +26356,7 @@
        35.71845662234998
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -26529,7 +26529,7 @@
        35.615916622349985
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -26702,7 +26702,7 @@
        35.661696622349986
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -26875,7 +26875,7 @@
        35.65510962234998
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -27048,7 +27048,7 @@
        35.77318962234999
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -27221,7 +27221,7 @@
        35.638096622349984
       ]
      ],
-     "fill": "#ffd84a",
+     "fill": "#ffee54",
      "fillOpacity": 0.95,
      "outline": "#3a2a00",
      "width": 2
@@ -27234,7 +27234,7 @@
      ],
      "text": "田園調布の富士見坂",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.35,
       1
@@ -27248,7 +27248,7 @@
      ],
      "text": "岡本三丁目の坂",
      "dot": true,
-     "color": "#ffd84a",
+     "color": "#ffee54",
      "show": [
       0.45,
       1

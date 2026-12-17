@@ -17,7 +17,7 @@ PROJ, OUT = sys.argv[1:3]
 c = duckdb.connect('chocho.duckdb', read_only=True)
 c.sql("load spatial; set geometry_always_xy=true")
 COL = {'familymart': '#139a48', 'seven': '#f0662a', 'lawson': '#2a6fd6', 'other': '#8b949e', 'tie': '#8b949e'}
-ACCENT = '#ffd23f'
+ACCENT = '#ffee54'
 rows = lambda p: list(csv.DictReader(open(os.path.join(PROJ, 'results', p), encoding='utf-8')))
 to4326 = lambda g: f"ST_Transform({g},'EPSG:6677','EPSG:4326')"
 in6677 = lambda x, y: f"ST_Transform(ST_Point({x},{y}),'EPSG:4326','EPSG:6677')"
@@ -61,7 +61,7 @@ def legend(x=200, y=330, chains=('seven', 'familymart', 'lawson')):
 TOKYO = {'center': [139.735, 35.69], 'zoom': 10.35, 'pitch': 0, 'bearing': 0}
 RAISED = {'center': [139.725, 35.70], 'zoom': 11.1, 'pitch': 58, 'bearing': -20}
 CELLS = {'type': 'choropleth', 'src': 'work/opening/cells.geojson', 'property': 'n', 'breaks': [0, 1, 4, 8, 15, 25],
-         'colors': ['#2b2f3a', '#3b5b92', '#4f8fc0', '#7cc4c9', '#f2d27a', '#ff7a45'], 'extrude': True, 'heightProperty': 'n',
+         'colors': ['#303039', '#3b5b92', '#4f8fc0', '#7cc4c9', '#f2eeba', '#ff7a45'], 'extrude': True, 'heightProperty': 'n',
          'heightScale': 70, 'opacity': 0.92, 'outlineWidth': 0, 'show': ALL,
          'legend': {'title': '歩いて5分で行けるコンビニ', 'unit': '店', 'labels': ['0', '1〜3', '4〜7', '8〜14', '15〜24', '25〜'], 'position': 'top-left'}}
 shots = []
@@ -154,7 +154,7 @@ fx, fy, fd = c.sql("select lon, lat, d from w5d order by d desc limit 1").fetcha
 nch, nx, ny = c.sql(f"select chain, ST_X({to4326('g')}), ST_Y({to4326('g')}) from st5 order by ST_Distance(g,{in6677(fx, fy)}) limit 1").fetchall()[0]
 assert round(fd) == 723
 ov = [{'type': 'line', 'coords': [pt(fx, fy), pt(nx, ny)], 'color': ACCENT, 'width': 7, 'show': ALL},
-      dot(fx, fy, '#ffffff', 14, '#182338'), dot(nx, ny, COL.get(nch, COL['other']), 14),
+      dot(fx, fy, '#ffffff', 14, '#16161d'), dot(nx, ny, COL.get(nch, COL['other']), 14),
       {'type': 'label', 'at': pt(fx, fy), 'text': '大泉学園町六丁目', 'offset': [-40, -140], 'leader': True, 'show': ALL},
       {'type': 'counter', 'screen': [70, 110], 'caption': '一番近いコンビニまで', 'value': 723, 'unit': 'm', 'show': ALL},
       panel('work/photos/129.jpg', '田園調布 (一番近い店まで 650m)', 'Syced、CC0', 1300, 120, 560, 420)]

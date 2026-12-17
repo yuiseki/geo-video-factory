@@ -40,9 +40,9 @@ PHOTO_REF = "commons:Seki_City_Office_Mugi_Branch_20230715.jpg"
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-YELLOW, CYAN, RED, WHITE = (255, 210, 63), (120, 214, 255), (255, 70, 60), (255, 255, 255)
+YELLOW, CYAN, RED, WHITE = (255, 238, 84), (120, 214, 255), (255, 70, 60), (255, 255, 255)
 GREY = (150, 156, 170)
-DARK = (5, 6, 12)
+DARK = (22, 22, 29)
 
 BASE_LON, BASE_LAT_MAX, BASE_K = 121.5, 46.8, 200.0
 COS0 = math.cos(math.radians(36.0))
@@ -121,7 +121,7 @@ class Camera:
         s = BASE_K / self.z
         cx = (self.lon - BASE_LON) * COS0 * BASE_K
         cy = (BASE_LAT_MAX - self.lat) * BASE_K
-        return crop_resize(base, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(5, 8, 18))
+        return crop_resize(base, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(22, 22, 29))
 
 
 def fly(a, b, u):
@@ -209,7 +209,7 @@ def gifu_lights(cam: Camera) -> Image.Image:
     rgb = (c[..., None] ** 1.6 * np.array([1.0, 0.95, 0.82], np.float32) * 0.9
            + g[..., None] ** 1.6 * np.array([1.6, 1.0, 0.35], np.float32) * 0.35
            + h[..., None] ** 1.6 * np.array([0.9, 0.35, 0.08], np.float32) * 0.3)
-    img = np.clip(np.array([0.02, 0.03, 0.07], np.float32) + rgb, 0, 1)
+    img = np.clip(np.array([22 / 255, 22 / 255, 29 / 255], np.float32) + rgb, 0, 1)
     out = Image.fromarray((img * 255).astype(np.uint8))
     cache.parent.mkdir(parents=True, exist_ok=True)
     out.save(cache)
@@ -311,7 +311,7 @@ class Chapter:
             if l["start"] - 0.05 <= t <= l["start"] + l["dur"] + 0.25:
                 for k, s in enumerate(reversed(wrap(l["text"], 46, W - 120))):
                     text(d, (W / 2, 1006 - k * 58), s, 46, anchor="ms", stroke=6)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         credit = CREDITS[name]
         f = font(15, True)
         size = 15 if f.getlength(credit) < W - 40 else int(15 * (W - 40) / f.getlength(credit))
@@ -329,7 +329,7 @@ class Chapter:
         row = 41
         y1 = y0 + 70 + row * 7 + 6
         A = lambda v: int(v * dim)
-        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(5, 7, 14, A(175)))
+        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(22, 22, 29, A(175)))
         text(d, (x0 + 20, y0 + 52), "測り方", 36, anchor="ls", alpha=dim)
         text(d, (x1 - 20, y0 + 54), f"{lit}/7", 44, fill=YELLOW, anchor="rs", alpha=dim)
         for k, name in enumerate(MEASURES):
@@ -341,19 +341,19 @@ class Chapter:
                 r *= 1 + 0.3 * math.sin(math.pi * min(max((t - t_on) / 0.4, 0), 1))
             mix = lambda a, b: tuple(int(a[i] + (b[i] - a[i]) * on) for i in range(3))
             fill = mix((0, 0, 0), YELLOW) + (A(120 + 135 * on),)
-            outline = mix(YELLOW, (5, 6, 12)) + (A(255),)
+            outline = mix(YELLOW, (22, 22, 29)) + (A(255),)
             d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=fill, outline=outline, width=2 if on > 0.5 else 3)
-            text(d, (cx, cy + 1), str(k + 1), 17, fill=mix(YELLOW, (10, 12, 24)), anchor="mm", bold=True, alpha=dim)
+            text(d, (cx, cy + 1), str(k + 1), 17, fill=mix(YELLOW, (22, 22, 29)), anchor="mm", bold=True, alpha=dim)
             text(d, (cx + 26, cy), name, 28, fill=mix((150, 158, 176), WHITE), anchor="lm", bold=True, alpha=dim)
 
     # ------------------------------------------------------------ seesaw
     def draw_seesaw(self, t, t0):
-        img = Image.new("RGB", (W, H), (14, 18, 34))
+        img = Image.new("RGB", (W, H), (22, 22, 29))
         d = ImageDraw.Draw(img, "RGBA")
         second = t0 > 0
         # a faint ground and the two directions
         gy = 800
-        d.rectangle((0, gy, W, H), fill=(20, 26, 46))
+        d.rectangle((0, gy, W, H), fill=(31, 31, 38))
         text(d, (90, gy + 20), "← 西", 44, fill=(200, 206, 222), stroke=5)
         text(d, (W - 90, gy + 20), "東 →", 44, fill=(200, 206, 222), anchor="ra", stroke=5)
         xl, xr = 440, 1380
@@ -456,7 +456,7 @@ class Chapter:
 
     # ------------------------------------------------------------ the card
     def draw_card(self, t, t0):
-        img = Image.new("RGB", (W, H), (14, 18, 34))
+        img = Image.new("RGB", (W, H), (22, 22, 29))
         d = ImageDraw.Draw(img, "RGBA")
         text(d, (W / 2, 120), "2020年の人口の重心", 72, anchor="ma", stroke=6)
         cols = ((560, "統計局の発表", PUBLISHED, t0 + 0.2), (1360, "わたしたちの計算", OURS, self.t_ours))
@@ -465,7 +465,7 @@ class Chapter:
             a = ramp(t, ta, 0.4)
             if a <= 0:
                 continue
-            d.rounded_rectangle((cx - 380, 410, cx + 380, 775), 22, fill=(28, 34, 58, int(255 * a)),
+            d.rounded_rectangle((cx - 380, 410, cx + 380, 775), 22, fill=(40, 40, 47, int(255 * a)),
                                 outline=(90, 100, 130, int(255 * a)), width=3)
             text(d, (cx, 435), title, 50, anchor="ma", alpha=a, stroke=0)
             for k, (lab, head, tail) in enumerate(rows):

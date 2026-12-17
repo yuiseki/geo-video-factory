@@ -1,23 +1,27 @@
 """Audit literal colours in video sources without loading media."""
 import colorsys
 import json
-import os
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECTS = (
-    "2026/12/16/roads-to-the-moon",
-    "2026/12/12/shibuya-complex-valley",
-    "2026/12/16/tokyo-flat-or-tall",
+SOURCE_ROOTS = ("projects", "packages/renderer/src", "packages/renderer/public", "packages/pipeline/video")
+SKIP = {
+    "out", "data", "assets", "node_modules", ".cache", "packaging", "_release", "__trash",
+    "sfm_experiment", "photo-localize", "research",
+}
+# Thumbnail drafts with generic filenames, and analysis-only plots.
+EXCLUDED = (
+    "trial/cover.py", "trial/anomaly2.py", "trial/anomaly4.py", "trial/make_crammed_shot.py",
+    "east-west-lines/trial/04_map.py", "fuji-visible-population/trial/map_png.py",
+    "joya-no-kane/trial/06_map.py", "white-christmas-odds/trial/plot_map.py",
+    "farthest-from-station/trial/make_maps.py", "sunless-villages/trial/s07_map.py",
+    "watershed-japan/trial/map_png.py", "watershed-japan/trial/sea_totals.py",
+    "trial/walk5_check.py", "trial/validate_tochi.py",
 )
-RENDERER = (
-    "public/flyover.css", "src/overlay-position.ts", "src/page/overlays.ts",
-    "src/page/overlay-widgets.ts", "src/page/overlay-charts.ts", "src/page/map-style.ts",
-)
-SKIP = {"out", "data", "node_modules", "__pycache__", "assets", ".cache"}
 LITERAL = re.compile(
-    r"(?:#|0x)([a-f\d]{6}(?:[a-f\d]{2})?|[a-f\d]{3,4})\b"
+    r"(?:#([a-f\d]{6}(?:[a-f\d]{2})?|[a-f\d]{3,4})|0x([a-f\d]{6}))\b"
     r"|(?:rgba?\(|(?<!\w)[([]|array\()\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?=\s*[],)])",
     re.I,
 )
@@ -34,20 +38,53 @@ def classify(rgb):
         return "navy"
 
 
+# The same channel multiplier applied to three RGB components in Pillow / NumPy.
+SCALED = (
+    re.compile(r"int\((\d+) \* (\w+)\), int\((\d+) \* \2\), int\((\d+) \* \2\)"),
+    re.compile(r"np\.stack\(\[(\w+) \* (\d+), \1 \* (\d+), \1 \* (\d+)"),
+)
+
+
+CHANNELS = re.compile(r"rgba?\[\.\.\.,\s*2\]\s*=\s*(\d+),\s*(\d+),\s*(\d+)\b")
+NORMALIZED = re.compile(
+    r"(?:np\.array\(|np\.full\(\([^\n()]+\),\s*|color\s*=\s*)[([]"
+    r"([01]?\.\d+),\s*([01]?\.\d+),\s*([01]?\.\d+)[\])]"
+)
+
+
 def findings(source):
+    for match in CHANNELS.finditer(source):
+        rgb = tuple(map(int, match.groups()))
+        if max(rgb) <= 255 and (kind := classify(rgb)):
+            yield source.count("\n", 0, match.start()) + 1, kind, "#%02x%02x%02x" % rgb
+    for match in NORMALIZED.finditer(source):
+        rgb = tuple(round(float(c) * 255) for c in match.groups())
+        if max(rgb) <= 255 and (kind := classify(rgb)):
+            yield source.count("\n", 0, match.start()) + 1, kind, "#%02x%02x%02x" % rgb
+    for pattern in SCALED:
+        for match in pattern.finditer(source):
+            rgb = tuple(int(x) for x in match.groups() if x.isdigit())
+            if len(rgb) == 3 and max(rgb) <= 255 and (kind := classify(rgb)):
+                yield source.count("\n", 0, match.start()) + 1, kind, "#%02x%02x%02x" % rgb
+    for m in re.finditer(r'Background["\x27]\]\.inputs\[0\]\.default_value\s*=\s*\(([\d.]+),\s*([\d.]+),\s*([\d.]+),', source):
+        # Blender world colours are linear RGB.
+        rgb = tuple(round(255 * (12.92 * x if x <= .0031308 else 1.055 * x ** (1 / 2.4) - .055))
+                    for x in map(float, m.groups()))
+        if (kind := classify(rgb)):
+            yield source.count("\n", 0, m.start()) + 1, kind, "#%02x%02x%02x" % rgb
     for match in LITERAL.finditer(source):
-        value = match[1]
+        value = match[1] or match[2]
         if value:
             if len(value) <= 4:
                 value = "".join(c * 2 for c in value)
             rgb = tuple(bytes.fromhex(value[:6]))
         else:
             before = source[max(0, match.start() - 40):match.start()]
-            if re.search(r"(?:\bin|\bpad:|\bEXAGGERATIONS =)\s*$", before):
+            if re.search(r"(?:\bin|\bpad:?|\bEXAGGERATIONS =|\bLAND =|(?:labels|yticks)['\"]?:|percentile\(.+,)\s*$", before):
                 continue
             if re.match(r"\s*,\s*\d+\s*,", source[match.end():match.end() + 32]):
                 continue
-            rgb = tuple(map(int, match.groups()[1:]))
+            rgb = tuple(map(int, match.groups()[2:]))
         if max(rgb) <= 255 and (kind := classify(rgb)):
             yield source.count("\n", 0, match.start()) + 1, kind, "#%02x%02x%02x" % rgb
 
@@ -91,33 +128,34 @@ def audit(path, source):
                     item["color"] = "GINZA"
         # The generators use indent=1. Keep their line numbers in diagnostics.
         source = json.dumps(spec, ensure_ascii=False, indent=1 if "\n" in source else None)
+    # Input masks, chart tick indices and the actual colour being explained.
+    if path.name == "make_charts.py" and "moyashi" in path.parts:
+        source = source.replace(", [0, 9, 23])", ", [])").replace(", [3, 5, 10])", ", [])")
+    if path.as_posix().endswith("largest-empty-circle/body/ch06/render.py"):
+        source = source.replace("np.abs(a - np.array([65, 79, 85]))", "missing_tile_mask")
+    if path.as_posix().endswith("santa-delivers-japan/body/ch07/render.py"):
+        source = source.replace("GOLD = (190, 130, 40)", "GOLD = summer_eye")
     yield from findings(source)
 
 
 def is_source(path):
-    if not path.parts or path.parts[0] not in {"body", "opening", "trial"}:
-        return False
     if "thumb" in str(path).lower() or SKIP.intersection(path.parts):
         return False
-    return path.suffix in {".py", ".js", ".mjs", ".ts", ".css", ".html", ".sh"} or (
-        path.suffix == ".json" and "shots" in path.parts
-    )
+    if path.as_posix().endswith(EXCLUDED):
+        return False
+    return path.suffix in {".py", ".js", ".mjs", ".ts", ".css", ".html", ".sh", ".json"}
 
 
 def sources():
-    for project in PROJECTS:
-        root = ROOT / "projects" / project
-        if not root.is_dir():
-            raise FileNotFoundError(root)
-        for folder in ("body", "opening", "trial"):
-            for parent, dirs, files in os.walk(root / folder):
-                dirs[:] = sorted(d for d in dirs if d not in SKIP and "thumb" not in d.lower())
-                for name in sorted(files):
-                    path = Path(parent) / name
-                    if is_source(path.relative_to(root)):
-                        yield path
-    for name in RENDERER:
-        yield ROOT / "packages/renderer" / name
+    # Include new work before commit, without walking ignored frames or caches.
+    files = subprocess.check_output(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *SOURCE_ROOTS],
+        cwd=ROOT,
+    )
+    for name in files.decode().split("\0"):
+        path = Path(name)
+        if is_source(path) and (ROOT / path).is_file():
+            yield ROOT / path
 
 
 def main():

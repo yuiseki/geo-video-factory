@@ -39,9 +39,9 @@ LIGHTS = PROJ / "opening" / "out" / "lights_base.png"
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-YELLOW, CYAN, RED, WHITE = (255, 210, 63), (120, 214, 255), (255, 70, 60), (255, 255, 255)
+YELLOW, CYAN, RED, WHITE = (255, 238, 84), (120, 214, 255), (255, 70, 60), (255, 255, 255)
 GREEN, PINK, GREY = (130, 232, 150), (255, 150, 196), (200, 206, 220)
-DARK = (5, 6, 12)
+DARK = (22, 22, 29)
 
 TOKYO_STATION = (35.6812, 139.7671)
 SHIZUOKA_STATION = (34.9717, 138.3890)
@@ -170,7 +170,7 @@ class Camera:
         s = BASE_K / self.z
         cx = (self.lon - BASE_LON) * COS0 * BASE_K
         cy = (BASE_LAT_MAX - self.lat) * BASE_K
-        return crop_resize(base, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(5, 8, 18))
+        return crop_resize(base, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(22, 22, 29))
 
 
 def fly(a: Camera, b: Camera, u: float) -> Camera:
@@ -341,7 +341,7 @@ class Chapter:
         on_photo = self.scenes[cur][1] == "B" and t > self.scenes[cur][0] + f
         self.panel(d, t, 0.55 if on_photo else 1.0)
         self.subtitle(d, t)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         fo = font(15, True)
         size = 15 if fo.getlength(credit) < W - 40 else int(15 * (W - 40) / fo.getlength(credit))
         text(d, (W / 2, H - 9), credit, size, fill=(160, 172, 196), anchor="ms", bold=True)
@@ -374,7 +374,7 @@ class Chapter:
         t_on = self.t_pin + 0.25
         g = ease((t - t_on) / 0.4)                       # slot 5: 0 unlit, 1 lit
         A = lambda v: int(v * alpha)
-        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(5, 7, 14, A(175)))
+        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(22, 22, 29, A(175)))
         text(d, (x0 + 20, y0 + 52), "測り方", 36, anchor="ls", alpha=alpha)
         text(d, (x1 - 20, y0 + 54), f"{K if t >= t_on else K - 1}/7", 44, fill=YELLOW, anchor="rs", alpha=alpha)
         mix = lambda p, q, u: tuple(round(p[i] + (q[i] - p[i]) * u) for i in range(3))
@@ -389,7 +389,7 @@ class Chapter:
                 d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(0, 0, 0, A(120)), outline=YELLOW + (A(255),), width=3)
                 if u > 0:
                     d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=YELLOW + (A(255 * u),))
-            text(d, (cx, cy + 1), str(k + 1), 17, fill=mix(YELLOW, (10, 12, 24), u), anchor="mm", bold=True,
+            text(d, (cx, cy + 1), str(k + 1), 17, fill=mix(YELLOW, (22, 22, 29), u), anchor="mm", bold=True,
                  alpha=alpha)
             text(d, (cx + 26, cy), name, 28, fill=mix((150, 158, 176), WHITE, u), anchor="lm", bold=True,
                  alpha=alpha)
@@ -503,7 +503,7 @@ class Chapter:
 
     # ---- D: the mochi
     def scene_mochi(self, t):
-        img = Image.new("RGBA", (W, H), (14, 18, 34, 255))
+        img = Image.new("RGBA", (W, H), (22, 22, 29, 255))
         d = ImageDraw.Draw(img, "RGBA")
         cx = W // 2
         a = ramp(t, self.t_seki - 0.2, 0.4)

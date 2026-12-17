@@ -105,7 +105,7 @@ def safe_overlays(index: int, overlays: list[dict], part: int) -> list[dict]:
                            'leader': True, 'style': 'tag', 'show': [0.1, 1]})
         for feature in mines:
             result.append({'type': 'polygon', 'coords': circle_coords(feature['geometry']['coordinates']),
-                           'fill': '#ffd36a', 'fillOpacity': 0.04, 'outline': '#ffcf54', 'width': 3, 'show': [0, 1]})
+                           'fill': '#fff7a5', 'fillOpacity': 0.04, 'outline': '#ffee54', 'width': 3, 'show': [0, 1]})
         result.append({'type': 'note', 'text': '鉱山の代表地点から半径0.5km・位置は概略'})
         if part < 3:
             labels = [o for o in result if o.get('type') == 'label' and o.get('leader')]

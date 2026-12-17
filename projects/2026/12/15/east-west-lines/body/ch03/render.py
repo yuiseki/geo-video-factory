@@ -128,7 +128,7 @@ def _plain() -> Image.Image:
     x = np.linspace(-1, 1, W)[None, :]
     r = np.sqrt(x ** 2 * 0.6 + (y - 0.45) ** 2)
     k = np.clip(1.25 - r, 0.5, 1.0)[..., None]
-    top = np.array([16, 24, 44], np.float32)
+    top = np.array([22, 22, 29], np.float32)
     return Image.fromarray((np.ones((H, W, 1), np.float32) * top * k).astype(np.uint8))
 
 
@@ -165,7 +165,7 @@ def bubble(d: ImageDraw.ImageDraw, cx, top, words, t):
     d.rounded_rectangle((l, top, r, b), radius=34, fill=(255, 255, 255, int(240 * a)))
     d.polygon([(cx - 26, b - 2), (cx + 26, b - 2), (cx, b + 34)], fill=(255, 255, 255, int(240 * a)))
     for i, (w, u) in enumerate(shown):
-        d.text((cx, top + 18 + rowh * i + rowh / 2), w, font=font(56), fill=(20, 24, 36, int(255 * u)), anchor="mm")
+        d.text((cx, top + 18 + rowh * i + rowh / 2), w, font=font(56), fill=(22, 22, 29, int(255 * u)), anchor="mm")
 
 
 def scene_illus(t):
@@ -186,7 +186,7 @@ def scene_illus(t):
         d.line((xline, 70, xline, 70 + (860 - 70) * u), fill=col + (255,), width=9)
         a = ramp(t, T_SAKAI + 0.5, T_SAKAI + 0.9)
         for cx, txt in ((xl, "ことばの線の西"), (xr, "ことばの線の東")):
-            text_box(d, (cx, 70), txt, size=36, fill=(255, 255, 255, int(255 * a)), bg=(5, 7, 14, int(200 * a)))
+            text_box(d, (cx, 70), txt, size=36, fill=(255, 255, 255, int(255 * a)), bg=(22, 22, 29, int(200 * a)))
     f.paste(ov, (0, 0), ov)
     return f, "イラスト: いらすとや"
 

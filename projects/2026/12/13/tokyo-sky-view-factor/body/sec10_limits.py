@@ -18,7 +18,7 @@ from render_openings import BG, SHADE, SUN, ease, outline, render  # noqa: E402
 ro.SPEECH["日照"] = "ニッショウ"
 ro.SPEECH["別表"] = "別表"
 
-CARD, EDGE, GREY = "#1a2650", "#8a93b8", "#c9d2e8"
+CARD, EDGE, GREY = "#25252d", "#8a93b8", "#c9d2e8"
 
 
 def _wrap2(text, width=40):

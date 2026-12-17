@@ -37,16 +37,16 @@ FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 
 # ---------------------------------------------------------------- one colour, one meaning (the whole video, as the opening)
-SEA = (16, 34, 66)            # the sea
+SEA = (18, 71, 74)            # the sea
 EMPTY = (248, 243, 228)       # land where nobody lives
 LIVED = (176, 52, 38)         # a 1 km square where people live
 RED = (255, 43, 43)           # a circle with nobody in it (the thumbnails' red); nothing else
-YELLOW = (255, 226, 40)       # the thing being pointed at now (the square a circle touches, "0人", the series' tag)
+YELLOW = (255, 238, 84)       # the thing being pointed at now (the square a circle touches, "0人", the series' tag)
 HILITE = (110, 210, 255)      # the bar being talked about, in charts
 GREY = (150, 158, 176)        # the other bars in a chart
 WHITE = (255, 255, 255)
 PALE = (205, 214, 232)        # small text
-DARK = (4, 6, 12)             # the background of cards and charts
+DARK = (22, 22, 29)             # the background of cards and charts
 RENDER_CREDIT = 34            # the renderer's own credit bar (creditBar: true), cut off by aerial_frame()
 
 
@@ -203,7 +203,7 @@ def credits(*parts):
 
 def credit_bar(d, credit: str):
     """Always the very bottom of the frame (y 1050-1080), subtitles or not."""
-    d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+    d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
     f = font(15, True)
     size = 15 if f.getlength(credit) < W - 40 else int(15 * (W - 40) / f.getlength(credit))
     text(d, (W / 2, H - 9), credit, size, fill=(160, 172, 196), anchor="ms", bold=True)
@@ -214,7 +214,7 @@ def tag(d, alpha=1.0):
     s, size = "地理異変探索室", 34
     w = font(size).getlength(s)
     x1, y0 = W - 56, 52
-    d.rounded_rectangle((x1 - w - 44, y0, x1, y0 + size + 30), 10, fill=(10, 12, 18, int(225 * alpha)),
+    d.rounded_rectangle((x1 - w - 44, y0, x1, y0 + size + 30), 10, fill=(22, 22, 29, int(225 * alpha)),
                         outline=YELLOW + (int(255 * alpha),), width=3)
     text(d, (x1 - w - 22, y0 + 12), s, size, fill=YELLOW, alpha=alpha)
 
@@ -225,7 +225,7 @@ def card(d, x, y, title, sub=None, alpha=1.0, title_col=WHITE, size=52):
     w = max(font(size).getlength(title), font(30, True).getlength(sub) if sub else 0) + 64
     h = size + (58 if sub else 0) + 44
     if alpha > 0.01:
-        d.rounded_rectangle((x, y, x + w, y + h), 16, fill=(8, 14, 28, int(215 * alpha)),
+        d.rounded_rectangle((x, y, x + w, y + h), 16, fill=(22, 22, 29, int(215 * alpha)),
                             outline=(150, 166, 200, int(255 * alpha)), width=2)
         text(d, (x + 32, y + 22), title, size, fill=title_col, alpha=alpha)
         if sub:

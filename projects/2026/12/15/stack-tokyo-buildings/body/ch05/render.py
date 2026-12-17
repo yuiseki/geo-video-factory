@@ -33,7 +33,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, H, PALE, RED, W, WHITE, ease, font, ramp, text  # noqa: E402
+from common import CORAL, H, PALE, RED, W, WHITE, ease, font, ramp, text  # noqa: E402
 
 CH = C.Chapter(5)
 ILLUST = "イラスト: いらすとや"
@@ -71,7 +71,7 @@ def at(words, kana=None, frac=0.0):
 
 def backdrop():
     g = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([10, 16, 32]), np.array([4, 6, 14])
+    top, bot = np.array([36, 36, 44]), np.array([17, 17, 22])
     arr = (top + (bot - top) * g) * np.ones((1, W, 1))
     return Image.fromarray(arr.astype(np.uint8)).convert("RGB")
 
@@ -128,14 +128,14 @@ class Debate:
         a = self.amp(t)
         jig = 9 * a * math.sin(2 * math.pi * 3.2 * t)            # the ground, fast
         sway = 70 * a * math.sin(2 * math.pi * 0.55 * (t - self.t_shake))   # the soft top, slow
-        d.rectangle((0, self.GY, W, H), fill=(20, 24, 34, 255))
+        d.rectangle((0, self.GY, W, H), fill=(22, 22, 29, 255))
         d.line((0, self.GY, W, self.GY), fill=PALE + (255,), width=3)
         for k in range(0, W, 60):                                   # ground hatching moves with the ground
-            d.line((k + jig, self.GY + 6, k + jig - 24, self.GY + 30), fill=(70, 80, 100, 255), width=3)
+            d.line((k + jig, self.GY + 6, k + jig - 24, self.GY + 30), fill=(83, 83, 90, 255), width=3)
         hp = self.H_B * self.PXM
         # the stiff one: one box, moves with the ground, does not bend
         x0, x1 = 360 + jig, 700 + jig
-        d.rectangle((x0, self.GY - hp, x1, self.GY), fill=(236, 196, 132, 255), outline=(70, 48, 24, 255), width=3)
+        d.rectangle((x0, self.GY - hp, x1, self.GY), fill=(236, 132, 120, 255), outline=(70, 48, 24, 255), width=3)
         windows(d, x0, self.GY - hp, x1, self.GY, 46)
         d.line((x0, self.GY - hp, x1, self.GY), fill=(70, 48, 24, 255), width=8)
         d.line((x1, self.GY - hp, x0, self.GY), fill=(70, 48, 24, 255), width=8)
@@ -146,7 +146,7 @@ class Debate:
             oa = jig + sway * (k / n) ** 1.4
             ob = jig + sway * ((k + 1) / n) ** 1.4
             d.polygon([(cx - wb / 2 + oa, ya), (cx + wb / 2 + oa, ya), (cx + wb / 2 + ob, yb), (cx - wb / 2 + ob, yb)],
-                      fill=(236, 196, 132, 255), outline=(70, 48, 24, 255))
+                      fill=(236, 132, 120, 255), outline=(70, 48, 24, 255))
             for x in np.arange(-wb / 2 + 16, wb / 2 - 24, 28):
                 xm = (oa + ob) / 2
                 d.rectangle((cx + x + xm, yb + 12, cx + x + xm + 12, yb + 26), fill=(86, 64, 36, 255))
@@ -278,7 +278,7 @@ class Willow:
         im = backdrop()
         d = ImageDraw.Draw(im, "RGBA")
         gy = 860
-        d.rectangle((0, gy, W, H), fill=(20, 24, 34, 255))
+        d.rectangle((0, gy, W, H), fill=(22, 22, 29, 255))
         d.line((0, gy, W, gy), fill=PALE + (255,), width=3)
         a = ramp(t, self.t_wind, 0.6)
         ang = 3.0 * a * math.sin(2 * math.pi * 0.45 * (t - self.t_wind))
@@ -297,7 +297,7 @@ class Willow:
             ya, yb = gy - hp * k / n, gy - hp * (k + 1) / n
             oa, ob = sway * (k / n) ** 1.6, sway * ((k + 1) / n) ** 1.6
             d.polygon([(cx - wb / 2 + oa, ya), (cx + wb / 2 + oa, ya), (cx + wb / 2 + ob, yb), (cx - wb / 2 + ob, yb)],
-                      fill=(236, 196, 132, 255), outline=(70, 48, 24, 255))
+                      fill=(236, 132, 120, 255), outline=(70, 48, 24, 255))
             for x in np.arange(-wb / 2 + 14, wb / 2 - 20, 24):
                 xm = (oa + ob) / 2
                 d.rectangle((cx + x + xm, yb + 9, cx + x + xm + 10, yb + 22), fill=(86, 64, 36, 255))
@@ -417,24 +417,24 @@ class Elevator:
     def __call__(self, t):
         im = backdrop()
         d = ImageDraw.Draw(im, "RGBA")
-        d.rectangle((0, self.GY, W, H), fill=(20, 24, 34, 255))
+        d.rectangle((0, self.GY, W, H), fill=(22, 22, 29, 255))
         d.line((0, self.GY, W, self.GY), fill=PALE + (255,), width=3)
         hm = 60.0
         x0, x1 = 820, 1240
         top = self.GY - hm * self.PXM
-        d.rectangle((x0, top, x1, self.GY), fill=(236, 196, 132, 255), outline=(70, 48, 24, 255), width=3)
+        d.rectangle((x0, top, x1, self.GY), fill=(236, 132, 120, 255), outline=(70, 48, 24, 255), width=3)
         fl = 3.75 * self.PXM
         for y in np.arange(self.GY - fl, top, -fl):
-            d.line((x0, y, x1, y), fill=(150, 112, 62, 255), width=2)
+            d.line((x0, y, x1, y), fill=(148, 59, 54, 255), width=2)
         windows(d, x0 + 150, top, x1, self.GY, fl)
         # the lift shaft
         sx0, sx1 = x0 + 24, x0 + 126
-        d.rectangle((sx0, top + 10, sx1, self.GY), fill=(60, 66, 84, 255))
+        d.rectangle((sx0, top + 10, sx1, self.GY), fill=(70, 70, 77, 255))
         yw = self.GY - WALL_M * self.PXM
         # floors above the wall, shaded once spoken
         sa = ramp(t, self.t_above, 0.5)
         if sa > 0:
-            d.rectangle((x0, top, x1, yw), fill=(10, 14, 30, int(150 * sa)))
+            d.rectangle((x0, top, x1, yw), fill=(22, 22, 29, int(150 * sa)))
         red_line(d, yw, 200, W - 200, width=7)
         text(d, (W - 200, yw - 16), "31 m", 56, fill=RED, anchor="rs", stroke=4)
         # the lift car rides up the shaft
@@ -461,7 +461,7 @@ class Elevator:
         if ha > 0:
             C.card(d, (1300, 420, 1840, 600), alpha=ha)
             text(d, (1570, 494), "31 mより上の階は", 44, anchor="ms", alpha=ha)
-            text(d, (1570, 566), "外から入りにくい", 52, fill=AMBER, anchor="ms", alpha=ha)
+            text(d, (1570, 566), "外から入りにくい", 52, fill=CORAL, anchor="ms", alpha=ha)
         return im, (ILLUST,)
 
 
@@ -488,16 +488,16 @@ class Chapter5:
         marks63 = [(1919, ["100尺 (31 m) まで"], RED, 0.0, "m"),
                    (1963, ["容積地区制", "建物の大きさを容積で縛る"], WHITE, t63, "m")]
         marks70 = [(1919, ["100尺 (31 m) まで"], RED, 0.0, "m"), (1963, ["容積地区制"], WHITE, 0.0, "r"),
-                   (1970, ["全国の制度に"], AMBER, at("全国の制度", "セン"), "l")]
+                   (1970, ["全国の制度に"], CORAL, at("全国の制度", "セン"), "l")]
         cap_k = [(t_kasumi + 0.3, "霞が関ビル", 64, WHITE), (at("霞が関ビルが完成", "セン"), "1968年", 52, PALE),
-                 (at("霞が関ビルが完成", "タカサ"), "高さ147 m・36階建て", 56, AMBER),
+                 (at("霞が関ビルが完成", "タカサ"), "高さ147 m・36階建て", 56, CORAL),
                  (at("霞が関ビルが完成", "ニホンデ"), "日本で初めての", 44, WHITE),
                  (at("霞が関ビルが完成", "ヒャクメエトルオ"), "高さ100 m超えの超高層ビル", 44, WHITE)]
         cap_s = [(t_sun + 0.3, "サンシャイン60", 60, WHITE), (at("その後も伸び", "ハチネンノ"), "1978年", 48, PALE),
-                 (at("その後も伸び", "オヨソ"), "高さ約240 m", 64, AMBER)]
+                 (at("その後も伸び", "オヨソ"), "高さ約240 m", 64, CORAL)]
         t_mori_h = CH.at(line("その後も伸び"), "サンビャク")
         cap_m = [(t_mori + 0.3, "麻布台ヒルズ森JPタワー", 56, WHITE), (at("その後も伸び", "サンネンノ"), "2023年", 48, PALE),
-                 (t_mori_h - 0.3, "高さ約330 m", 64, AMBER)]
+                 (t_mori_h - 0.3, "高さ約330 m", 64, CORAL)]
         shows_rec = [t_rec, 1e9, 1e9]
         shows_all = [t_law, t_law + 0.25, t_law + 0.5]
         self.scenes = [

@@ -32,7 +32,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, G, GREY, H, PALE, SPACE, TX, W, WHITE, ease, font, ramp, text  # noqa: E402
+from common import CORAL, G, GREY, H, PALE, SPACE, TX, W, WHITE, ease, font, ramp, text  # noqa: E402
 
 CH = C.Chapter(1)
 TD = C.tower_data()
@@ -73,7 +73,7 @@ def at(words, kana=None, frac=0.0):
 
 def backdrop():
     g = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([10, 16, 32]), np.array([4, 6, 14])
+    top, bot = np.array([36, 36, 44]), np.array([17, 17, 22])
     arr = (top + (bot - top) * g) * np.ones((1, W, 1))
     return Image.fromarray(arr.astype(np.uint8)).convert("RGB")
 
@@ -139,8 +139,8 @@ class Tower:
             d.line((self.RX - 14, y, self.RX + 14, y), fill=col + (255,), width=3)
             text(d, (self.RX - 24, y), lab, 36, fill=col, anchor="rm", bold=True, stroke=3)
         y = self.ry(max(hm, self.LO))
-        d.line((self.RX, self.RY0, self.RX, y), fill=AMBER + (255,), width=9)
-        d.polygon([(self.RX + 14, y), (self.RX + 40, y - 14), (self.RX + 40, y + 14)], fill=AMBER + (255,))
+        d.line((self.RX, self.RY0, self.RX, y), fill=CORAL + (255,), width=9)
+        d.polygon([(self.RX + 14, y), (self.RX + 40, y - 14), (self.RX + 40, y + 14)], fill=CORAL + (255,))
 
     def __call__(self, t):
         whole = C.stacked_at(self.height(t))
@@ -153,7 +153,7 @@ class Tower:
             a = ramp(t, self.few[0], 0.4) * (1 - ramp(t, self.few[1], 0.3))
             if a > 0:
                 pct = 100 * whole / C.ALL_BUILDINGS
-                text(d, (72, 384), f"{pct:.1f} %", 56, fill=AMBER, alpha=a, stroke=5)
+                text(d, (72, 384), f"{pct:.1f} %", 56, fill=CORAL, alpha=a, stroke=5)
                 text(d, (72 + font(56).getlength(f"{pct:.1f} %") + 16, 380), "しか使っていない", 40, alpha=a,
                      stroke=4)
         return im, s
@@ -218,7 +218,7 @@ class GpsGapScene:
         a = ramp(t, self.t85, 0.35)
         if a > 0:
             k = 0.8 + 0.2 * ease((t - self.t85) / 0.3)
-            text(d, (TX + 60, ty + 12), f"GPS衛星の高さの {100 * GPS_SHARE:.0f} %", int(56 * k), fill=AMBER,
+            text(d, (TX + 60, ty + 12), f"GPS衛星の高さの {100 * GPS_SHARE:.0f} %", int(56 * k), fill=CORAL,
                  alpha=a, stroke=5)
         a = ramp(t, self.t_gap, 0.35)
         if a > 0:
@@ -361,15 +361,15 @@ class EarthScene:
         a = ramp(t, self.t_side, 0.5) * (1 - ramp(t, self.t_side_out, 0.4))
         if a > 0:
             xs = 1250
-            d.rectangle((xs - 8, top, xs + 8, bot), fill=AMBER + (int(255 * a),))
+            d.rectangle((xs - 8, top, xs + 8, bot), fill=CORAL + (int(255 * a),))
             for y in (top, bot):
                 C.dashed_h(d, y, WHITE + (int(150 * a),), x0=self.cx + 10, x1=xs - 20, dash=12, gap=10, width=2)
-            text(d, (xs + 30, top + 60), "東京の塔", 48, fill=AMBER, alpha=a, stroke=4)
+            text(d, (xs + 30, top + 60), "東京の塔", 48, fill=CORAL, alpha=a, stroke=4)
             text(d, (xs + 30, top + 116), f"積んだ建物 {N_DIAM:,} 棟", 40, alpha=a, stroke=4)
         # Tokyo, and the tower stuck through the Earth
         b = ramp(t, self.t_stick - 0.4, 0.4)
         if b > 0:
-            d.ellipse((self.cx - 9, top - 9, self.cx + 9, top + 9), fill=AMBER + (int(255 * b),))
+            d.ellipse((self.cx - 9, top - 9, self.cx + 9, top + 9), fill=CORAL + (int(255 * b),))
             text(d, (self.cx - 30, top + 30), "東京", 44, anchor="rm", alpha=b, stroke=4)
             if t < self.t_more0:
                 km = DIAM_M / 1000 * ease((t - self.t_stick) / max(0.3, self.t_through - self.t_stick))
@@ -378,9 +378,9 @@ class EarthScene:
             if km > 0:
                 y1 = top + km * self.s
                 inside = min(y1, bot)
-                d.rectangle((self.cx - 7, top, self.cx + 7, inside), fill=AMBER + (210,))
+                d.rectangle((self.cx - 7, top, self.cx + 7, inside), fill=CORAL + (210,))
                 if y1 > bot:
-                    d.rectangle((self.cx - 8, bot, self.cx + 8, y1), fill=AMBER + (255,))
+                    d.rectangle((self.cx - 8, bot, self.cx + 8, y1), fill=CORAL + (255,))
         c = ramp(t, self.t_atl, 0.4)
         if c > 0:
             d.ellipse((self.cx - 9, bot - 9, self.cx + 9, bot + 9), fill=WHITE + (int(255 * c),))
@@ -389,7 +389,7 @@ class EarthScene:
         e = ramp(t, self.t_more0 + 0.6, 0.4)
         if e > 0:
             y_end = top + TOP_M / 1000 * self.s
-            text(d, (self.cx + 40, (bot + y_end) / 2), f"{OVER_KM:,.0f} km 余る", 56, fill=AMBER, anchor="lm",
+            text(d, (self.cx + 40, (bot + y_end) / 2), f"{OVER_KM:,.0f} km 余る", 56, fill=CORAL, anchor="lm",
                  alpha=e, stroke=5)
         return im, (C.CREDIT_EARTH,)
 
@@ -410,7 +410,7 @@ class TotalCard:
         n = int(N_DIAM + (N_ALL - N_DIAM) * u)
         km = float(TD["top"][n - 1]) / 1000
         k = 1.0 + 0.08 * (ease((t - self.c1) / 0.25) - ease((t - self.c1 - 0.25) / 0.3))
-        text(d, (W / 2, 520), f"{km:,.0f} km", int(200 * k), fill=AMBER, anchor="ms")
+        text(d, (W / 2, 520), f"{km:,.0f} km", int(200 * k), fill=CORAL, anchor="ms")
         text(d, (W / 2, 640), f"積んだ建物  {n:,} 棟", 56, anchor="ms")
         a = ramp(t, self.t_note, 0.4)
         if a > 0:

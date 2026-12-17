@@ -33,15 +33,15 @@ FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 
 # ---------------------------------------------------------------- colours: one meaning each (STYLE.md)
-AMBER = (255, 196, 92)        # buildings and the tower
+CORAL = (255, 102, 85)        # buildings and the tower
 SPACE = (140, 200, 255)       # the edge of space, orbits, distances in space (dotted lines)
 WHITE = (255, 255, 255)       # things compared with (landmarks), labels
 PALE = (205, 214, 232)        # small text
 GREY = (150, 158, 176)        # the others in a chart
-DARK = (5, 7, 14)
+DARK = (22, 22, 29)
 RED = (235, 60, 50)           # a warning mark: the 31 m wall (chapters 4 and 5 only)
 USE_COLOURS = {               # chapter 2 only, legend first
-    "住宅": (255, 196, 92), "共同住宅": (255, 132, 60), "店舗等併用住宅": (236, 98, 130),
+    "住宅": (255, 102, 85), "共同住宅": (255, 132, 60), "店舗等併用住宅": (236, 98, 130),
     "業務施設": (110, 186, 255), "その他": (120, 126, 140),
 }
 USE_NAMES = ["住宅", "共同住宅", "店舗等併用住宅", "業務施設", "その他"]
@@ -139,7 +139,7 @@ def subtitles(d, t, ch: Chapter):
 
 def credit_bar(d, credit: str):
     """Always the very bottom of the frame, subtitles or not."""
-    d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+    d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
     f = font(15, True)
     size = 15 if f.getlength(credit) < W - 40 else int(15 * (W - 40) / f.getlength(credit))
     text(d, (W / 2, H - 9), credit, size, fill=(160, 172, 196), anchor="ms", bold=True)
@@ -184,12 +184,12 @@ def sky(view_m, stars_img=None):
     """The sky behind a tower scene: night blue near the ground, black with stars once the view is tens of km high."""
     lv = math.log10(max(view_m, 100))
     u = min(max((lv - 2.6) / (5.0 - 2.6), 0), 1)
-    top = np.array([10, 22, 54]) * (1 - u) + np.array([2, 3, 8]) * u
-    hor = np.array([46, 74, 122]) * (1 - u) ** 1.5 + np.array([6, 10, 22]) * (1 - (1 - u) ** 1.5)
+    top = np.array([36, 36, 45]) * (1 - u) + np.array([12, 12, 16]) * u
+    hor = np.array([46, 74, 122]) * (1 - u) ** 1.5 + np.array([22, 22, 29]) * (1 - (1 - u) ** 1.5)
     grad = np.linspace(0, 1, G)[:, None, None]
     img = np.zeros((H, W, 3), np.float32)
     img[:G] = (top + (hor - top) * grad) * np.ones((G, W, 1))
-    img[G:] = (6, 8, 14)
+    img[G:] = (22, 22, 29)
     im = Image.fromarray(img.astype(np.uint8)).convert("RGBA")
     if u > 0.3:
         st = np.asarray(stars_img or stars()).astype(np.float32)
@@ -204,14 +204,14 @@ _stars = None
 def stars():
     global _stars
     if _stars is None:
-        import thumbs
-        _stars = thumbs.stars(seed=3, n=420).resize((W, H))
+        import building_views
+        _stars = building_views.stars(seed=3, n=420).resize((W, H))
     return _stars
 
 
 def draw_tower(im, whole, s, x=TX, colour=None, base=G, min_w=28, start=0):
     """Blocks start..whole-1 of the tower, block `start` standing on `base`, at s px per metre.
-    colour(i) -> (r, g, b) or None for the opening's amber. Thin parts are drawn per pixel row."""
+    colour(i) -> (r, g, b) or None for the opening's coral. Thin parts are drawn per pixel row."""
     td = tower_data()
     d = ImageDraw.Draw(im)
     if whole <= start:
@@ -231,8 +231,8 @@ def draw_tower(im, whole, s, x=TX, colour=None, base=G, min_w=28, start=0):
             hm_rows = (base - rows - 0.5) / s
             bi = np.clip(np.searchsorted(tops, hm_rows), 0, len(tops) - 1) + start
             if colour is None:
-                cols = np.tile(np.array([236, 196, 132]), (len(rows), 1)).astype(float)
-                cols[(rows % 5) == 0] = (190, 150, 96)
+                cols = np.tile(np.array([236, 132, 120]), (len(rows), 1)).astype(float)
+                cols[(rows % 5) == 0] = (187, 85, 73)
             else:
                 cols = np.array([colour(int(i)) for i in bi], float)
             arr = np.asarray(im).copy()
@@ -246,7 +246,7 @@ def draw_tower(im, whole, s, x=TX, colour=None, base=G, min_w=28, start=0):
         _block(d, i, base - bottoms[j], hp[j], s, x, colour, min_w)
     if s < 0.5:                                    # a soft glow round the thin column
         glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
-        ImageDraw.Draw(glow).rectangle((x - 26, ytop, x + 26, base), fill=(255, 190, 90, 50))
+        ImageDraw.Draw(glow).rectangle((x - 26, ytop, x + 26, base), fill=(255, 102, 85, 50))
         base_img = im.copy()
         im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(14)))
         # the column itself back on top of the glow
@@ -259,7 +259,7 @@ def _block(d, i, ybot, hp, s, x, colour, min_w):
     wp = max(float(min_w), td["w"][i] * s)
     g = td["g"][i]
     if colour is None:
-        fill = (int(250 * g), int(214 * g), int(150 * g), 255)
+        fill = (*(int(v * g) for v in (250, 150, 136)), 255)
     else:
         c = colour(i)
         fill = tuple(int(v * (0.8 + 0.2 * g)) for v in c) + (255,)
@@ -301,13 +301,13 @@ def dashed_h(d, y, fill, x0=0, x1=W, dash=20, gap=16, width=3):
 
 def tower_hud(d, hm, whole, alpha=1.0):
     """The opening's top-left panel: the tower's height, the blocks on it, the bar of the 1.96 million."""
-    text(d, (72, 60), "塔の高さ", 36, fill=AMBER, alpha=alpha, stroke=4)
+    text(d, (72, 60), "塔の高さ", 36, fill=CORAL, alpha=alpha, stroke=4)
     text(d, (68, 100), fmt_h(hm), 100, alpha=alpha, stroke=6)
     text(d, (72, 236), f"積んだ建物  {whole:,} 棟", 40, alpha=alpha, stroke=4)
     bx, by, bw = 72, 300, 520
     frac = whole / ALL_BUILDINGS
     d.rounded_rectangle((bx, by, bx + bw, by + 26), 6, outline=PALE + (int(255 * alpha),), width=2)
-    d.rectangle((bx + 2, by + 2, bx + 2 + max(2, (bw - 4) * frac), by + 24), fill=AMBER + (int(255 * alpha),))
+    d.rectangle((bx + 2, by + 2, bx + 2 + max(2, (bw - 4) * frac), by + 24), fill=CORAL + (int(255 * alpha),))
     text(d, (bx + bw + 16, by + 24), "187万件", 30, fill=PALE, alpha=alpha, bold=True, stroke=3)
 
 
@@ -416,7 +416,7 @@ def bob(t, phase=0.0, amp=6):
     return int(amp * math.sin(2 * math.pi * (t * 0.6 + phase)))
 
 
-def card(d, box, alpha=1.0, fill=(14, 22, 40), outline=(120, 140, 180)):
+def card(d, box, alpha=1.0, fill=(22, 22, 29), outline=(120, 140, 180)):
     d.rounded_rectangle(box, 16, fill=fill + (int(232 * alpha),), outline=outline + (int(255 * alpha),), width=2)
 
 

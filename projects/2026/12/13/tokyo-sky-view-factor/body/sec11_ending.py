@@ -16,7 +16,7 @@ from render_openings import BG, SUN, ease, outline, render  # noqa: E402
 
 # The narration alone is read differently from the caption (spoken() runs on the narration only).
 
-CARD, EDGE, GREY = "#1a2650", "#8a93b8", "#c9d2e8"
+CARD, EDGE, GREY = "#25252d", "#8a93b8", "#c9d2e8"
 
 
 def _wrap2(text, width=40):

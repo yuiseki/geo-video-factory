@@ -125,7 +125,7 @@ def scene_sanmon(t):
     for r in range(3):
         if n > r * 15:
             m = min(15, n - r * 15)
-            d.line((50 + m * 96 + 20, ys[r], sx + 40, 600 - 60), fill=(220, 190, 140, 150), width=3)
+            d.line((50 + m * 96 + 20, ys[r], sx + 40, 600 - 60), fill=(215, 202, 187, 150), width=3)
     if n:
         k = c.pop(t, ts + 2.4, 0.4) if n >= 45 else 1
         c.text(d, (1700, 215), f"{n}人", int(110 * k), anchor="mm", bold=True, stroke=4)
@@ -199,7 +199,7 @@ def scene_photo_a(t):
 
 
 def eye(d, cx, cy, ring, a, pupil_r=70, r=190):
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(18, 24, 40, int(255 * a)), outline=(160, 172, 196, int(255 * a)), width=4)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(22, 22, 29, int(255 * a)), outline=(160, 172, 196, int(255 * a)), width=4)
     d.ellipse((cx - r + 30, cy - r + 30, cx + r - 30, cy + r - 30), fill=ring + (int(255 * a),))
     d.ellipse((cx - pupil_r, cy - pupil_r, cx + pupil_r, cy + pupil_r), fill=(0, 0, 0, int(255 * a)))
     d.ellipse((cx - pupil_r * 0.5, cy - pupil_r * 0.9, cx - pupil_r * 0.1, cy - pupil_r * 0.5), fill=(255, 255, 255, int(200 * a)))

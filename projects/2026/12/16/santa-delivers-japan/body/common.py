@@ -39,13 +39,13 @@ FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 
 # ---------------------------------------------------------------- one colour, one meaning (the whole video)
-YELLOW = (255, 214, 92)       # a 1 km square with children (the opening's glow); nothing else
+YELLOW = (255, 238, 84)       # a 1 km square with children (the opening's glow); nothing else
 RED = (255, 59, 59)           # Santa's road (the opening's line), the mysteries' numbers; nothing else
 HILITE = (110, 210, 255)      # the bar or thing being talked about, in charts and diagrams
 GREY = (150, 158, 176)        # the other bars in a chart
 WHITE = (255, 255, 255)
 PALE = (205, 214, 232)        # small text
-DARK = (3, 6, 15)             # the background (the opening's night)
+DARK = (22, 22, 29)             # the background (the opening's night)
 
 # ---------------------------------------------------------------- the numbers (research/findings.md, data/); never change
 SQUARES = 127_058
@@ -194,7 +194,7 @@ def credits(*parts):
 
 def credit_bar(d, credit: str):
     """Always the very bottom of the frame (y 1050-1080), subtitles or not."""
-    d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+    d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
     f = font(15, True)
     size = 15 if f.getlength(credit) < W - 40 else int(15 * (W - 40) / f.getlength(credit))
     text(d, (W / 2, H - 9), credit, size, fill=(160, 172, 196), anchor="ms", bold=True)
@@ -218,7 +218,7 @@ def mysteries(d, answers=None, highlight=None, alpha=1.0, veil=True, y0=230, tit
         k = i + 1
         ra = alpha * (0.4 if highlight and highlight != k else 1.0)
         y = y0 + i * 160
-        d.rounded_rectangle((300, y, W - 300, y + 128), 18, fill=(16, 22, 40, int(235 * ra)),
+        d.rounded_rectangle((300, y, W - 300, y + 128), 18, fill=(22, 22, 29, int(235 * ra)),
                             outline=RED + (int(255 * ra),), width=5 if highlight == k else 3)
         d.ellipse((330, y + 30, 398, y + 98), fill=RED + (int(255 * ra),))
         text(d, (364, y + 66), str(k), 46, anchor="mm", alpha=ra)
@@ -226,7 +226,7 @@ def mysteries(d, answers=None, highlight=None, alpha=1.0, veil=True, y0=230, tit
         ans = answers.get(k)
         bw = 230 if ans is None else max(230, font(46).getlength(ans) + 60)
         x1 = W - 330
-        d.rounded_rectangle((x1 - bw, y + 22, x1, y + 106), 12, fill=(6, 9, 18, int(255 * ra)),
+        d.rounded_rectangle((x1 - bw, y + 22, x1, y + 106), 12, fill=(22, 22, 29, int(255 * ra)),
                             outline=((255, 255, 255) if ans else (150, 160, 190)) + (int(255 * ra),), width=2)
         text(d, (x1 - bw / 2, y + 66), ans or EMPTY[i], 46 if ans else 52, fill=WHITE if ans else (200, 205, 220),
              anchor="mm", alpha=ra)
@@ -520,7 +520,7 @@ def bob(t, phase=0.0, amp=6):
     return int(amp * math.sin(2 * math.pi * (t * 0.6 + phase)))
 
 
-def card(d, box, alpha=1.0, fill=(14, 22, 40), outline=(120, 140, 180)):
+def card(d, box, alpha=1.0, fill=(22, 22, 29), outline=(120, 140, 180)):
     d.rounded_rectangle(box, 16, fill=fill + (int(232 * alpha),), outline=outline + (int(255 * alpha),), width=2)
 
 

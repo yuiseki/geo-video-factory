@@ -37,9 +37,9 @@ LIGHTS = PROJECT / "opening" / "out" / "lights_base.png"
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-YELLOW, CYAN, RED, WHITE = (255, 210, 63), (120, 214, 255), (255, 70, 60), (255, 255, 255)
+YELLOW, CYAN, RED, WHITE = (255, 238, 84), (120, 214, 255), (255, 70, 60), (255, 255, 255)
 GREY, GREY2 = (150, 158, 176), (205, 210, 222)
-BG = (5, 8, 18)
+BG = (22, 22, 29)
 R_KM = 6371.0
 TOKYO_STATION = (35.6812, 139.7671)
 
@@ -92,7 +92,7 @@ def text(d, xy, s, size, fill=WHITE, anchor="la", bold=False, alpha=1.0, stroke=
     if alpha <= 0.01:
         return
     d.text(xy, s, font=font(size, bold), fill=tuple(fill[:3]) + (int(255 * alpha),), anchor=anchor,
-           stroke_width=stroke, stroke_fill=(5, 6, 12, int(230 * alpha)) if stroke else None)
+           stroke_width=stroke, stroke_fill=(22, 22, 29, int(230 * alpha)) if stroke else None)
 
 
 def crop_resize(im: Image.Image, box, size=(W, H), resample=Image.BILINEAR, fill=(0, 0, 0)):
@@ -149,7 +149,7 @@ def pin(d, px, py, r=22, fill=YELLOW, alpha=1.0):
     if alpha <= 0.01:
         return
     a = int(255 * alpha)
-    f, o = tuple(fill[:3]) + (a,), (5, 6, 12, a)
+    f, o = tuple(fill[:3]) + (a,), (22, 22, 29, a)
     cx, cy = px, py - r * 2.1
     d.polygon([(px, py), (cx - r * 0.78, cy + r * 0.6), (cx + r * 0.78, cy + r * 0.6)], fill=f, outline=o, width=2)
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=f, outline=o, width=2)
@@ -184,7 +184,7 @@ def polyline(d, pts, colour, alpha, width, dashed=False, dash=14, gap=10, shadow
             segs.append(cur)
     for s in segs:
         if shadow:
-            d.line(s, fill=(5, 6, 12, int(150 * alpha)), width=width + 4, joint="curve")
+            d.line(s, fill=(22, 22, 29, int(150 * alpha)), width=width + 4, joint="curve")
     for s in segs:
         d.line(s, fill=tuple(colour[:3]) + (int(255 * alpha),), width=width, joint="curve")
 
@@ -194,7 +194,7 @@ def arrow_head(d, p0, p1, colour, alpha, size=26):
     ang = math.atan2(y1 - y0, x1 - x0)
     pts = [(x1, y1), (x1 - size * math.cos(ang - 0.45), y1 - size * math.sin(ang - 0.45)),
            (x1 - size * math.cos(ang + 0.45), y1 - size * math.sin(ang + 0.45))]
-    d.polygon(pts, fill=tuple(colour) + (int(255 * alpha),), outline=(5, 6, 12, int(255 * alpha)))
+    d.polygon(pts, fill=tuple(colour) + (int(255 * alpha),), outline=(22, 22, 29, int(255 * alpha)))
 
 
 # ---------------------------------------------------------------- timing
@@ -381,7 +381,7 @@ class Chapter:
         self.subtitles(d, t)
         credit = self.photos[name].credit if name in PHOTOS else (CREDIT_CHART if name.startswith("chart")
                                                                    else CREDIT_MAP)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         f = font(15, True)
         size = 15 if f.getlength(credit) < W - 40 else int(15 * (W - 40) / f.getlength(credit))
         text(d, (W / 2, H - 9), credit, size, fill=(160, 172, 196), anchor="ms", bold=True)
@@ -416,7 +416,7 @@ class Chapter:
         pin(d, x, y, r=13, fill=WHITE)
         cy, k = y - 27, 11
         for s in (-1, 1):
-            d.line([(x - k, cy - s * k), (x + k, cy + s * k)], fill=(5, 6, 12, 255), width=9)
+            d.line([(x - k, cy - s * k), (x + k, cy + s * k)], fill=(22, 22, 29, 255), width=9)
         for s in (-1, 1):
             d.line([(x - k, cy - s * k), (x + k, cy + s * k)], fill=RED + (255,), width=5)
         text(d, (x + 24, y - 34), "東京", 30, alpha=1.0, stroke=5)
@@ -430,7 +430,7 @@ class Chapter:
     def centre_label(self, d, year, alpha):
         la, lo, _ = self.years[year]
         x, y = CAM.xy(la, lo)
-        d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=YELLOW + (int(255 * alpha),), outline=(5, 6, 12, int(255 * alpha)),
+        d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=YELLOW + (int(255 * alpha),), outline=(22, 22, 29, int(255 * alpha)),
                   width=3)
         nm = PLACE.get(year)
         if not nm:
@@ -521,7 +521,7 @@ class Chapter:
             if l <= goal:
                 d.ellipse((p[0] - 5, p[1] - 5, p[0] + 5, p[1] + 5), fill=YELLOW + (255,))
         x, y = tr[-1]
-        d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=YELLOW + (255,), outline=(5, 6, 12, 255), width=3)
+        d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=YELLOW + (255,), outline=(22, 22, 29, 255), width=3)
         if u >= 0.999:
             self.centre_label(d, 2050, ramp(t, self.m3_1, 0.3))
 
@@ -530,7 +530,7 @@ class Chapter:
         x0, y0, x1, y1 = box
         for v in yticks:
             yy = y1 - (y1 - y0) * v / ymax
-            d.line([(x0, yy), (x1, yy)], fill=(70, 78, 98, int(255 * a)), width=2)
+            d.line([(x0, yy), (x1, yy)], fill=(82, 82, 89, int(255 * a)), width=2)
             text(d, (x0 - 16, yy), f"{v}", 30, fill=GREY2, anchor="rm", bold=True, alpha=a)
         d.line([(x0, y1), (x1, y1)], fill=GREY2 + (int(255 * a),), width=3)
         d.line([(x0, y0 - 10), (x0, y1)], fill=GREY2 + (int(255 * a),), width=3)
@@ -659,7 +659,7 @@ class Chapter:
         else:
             d.line([(x0, y), (x20, y)], fill=YELLOW + (int(255 * a),), width=8)
             polyline(d, [(x20, y), (xk, y)], YELLOW, a, 8, dashed=True, dash=14, gap=10, shadow=False)
-        d.ellipse((xk - 14, y - 14, xk + 14, y + 14), fill=YELLOW + (int(255 * a),), outline=(5, 6, 12, int(255 * a)),
+        d.ellipse((xk - 14, y - 14, xk + 14, y + 14), fill=YELLOW + (int(255 * a),), outline=(22, 22, 29, int(255 * a)),
                   width=3)
         text(d, (x0 - 16, y), "1920年", 28, alpha=a * min(1, abs(xk - x0) / 120), anchor="rm", stroke=5)
         text(d, (x1 + 16, y), "2050年", 28, alpha=a * min(1, abs(x1 - xk) / 120), anchor="lm", stroke=5)
@@ -672,22 +672,22 @@ class Chapter:
         x0, y0, x1 = 1594, 34, 1886
         row = 41
         y1 = y0 + 70 + row * 7 + 6
-        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(5, 7, 14, int(175 * a)))
+        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(22, 22, 29, int(175 * a)))
         text(d, (x0 + 20, y0 + 52), "測り方", 36, anchor="ls", alpha=a)
         text(d, (x1 - 20, y0 + 54), "7/7", 44, fill=YELLOW, anchor="rs", alpha=a)
         for k, nm in enumerate(MEASURES):
             cy = y0 + 70 + row * k + row / 2
             cx = x0 + 34
             d.ellipse((cx - 12, cy - 12, cx + 12, cy + 12), fill=YELLOW + (int(255 * a),),
-                      outline=(5, 6, 12, int(255 * a)), width=2)
-            text(d, (cx, cy + 1), str(k + 1), 17, fill=(10, 12, 24), anchor="mm", bold=True, alpha=a)
+                      outline=(22, 22, 29, int(255 * a)), width=2)
+            text(d, (cx, cy + 1), str(k + 1), 17, fill=(22, 22, 29), anchor="mm", bold=True, alpha=a)
             text(d, (cx + 26, cy), nm, 28, anchor="lm", bold=True, alpha=a)
 
     def disclaimer(self, d):
         x, y = 40, 868
         f = font(24, True)
         w = f.getlength(DISCLAIMER)
-        d.rounded_rectangle((x - 12, y - 36, x + w + 12, y + 8), 8, fill=(5, 8, 18, 190))
+        d.rounded_rectangle((x - 12, y - 36, x + w + 12, y + 8), 8, fill=(22, 22, 29, 190))
         text(d, (x, y - 4), DISCLAIMER, 24, fill=(225, 230, 240), bold=True)
 
     def subtitles(self, d, t):

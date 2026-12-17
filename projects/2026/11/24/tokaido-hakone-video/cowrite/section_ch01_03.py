@@ -11,7 +11,7 @@ LINES = {o['color']: o['coords'] for o in tw['shots'][0]['overlays'] if o['type'
 GREEN, ORANGE, BLUE = '#2ec4b6', '#ff6b35', '#3a86ff'
 lc = json.loads((ROOT.parent / 'tokaido-hakone-least-cost' / 'tokaido_hakone_wgs84.geojson').read_text())
 FEAT = {f['properties']['id']: f['geometry']['coordinates'] for f in lc['features']}
-GOLD, GREY = '#f7c948', '#bbbbbb'
+GOLD, GREY = '#ffee54', '#bbbbbb'
 # One meaning per colour (owner, 2026-12-12: 色には固有の意味を持たせてください). See colors.md.
 #   GREEN / ORANGE / BLUE  the three roads: north (足柄・御殿場), middle (箱根), south (熱海・丹那)
 #   WHITE    the Tokaido before it splits into three (opening stubs)

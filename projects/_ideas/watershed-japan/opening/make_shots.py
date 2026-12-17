@@ -21,7 +21,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 IDEA = HERE.parent
 sys.path.insert(0, str(IDEA / "packaging"))
-from thumbs import ARROW, BIWA_RIM, DIVIDE, ISHIU, TSURUGA, arrow, divide_lines  # noqa: E402
+from thumbs import ARROW, BIWA_RIM, ISHIU, TSURUGA, arrow, divide_lines  # noqa: E402
+
+DIVIDE = "#fff019"
 
 REL = "projects/_ideas/watershed-japan/opening"
 

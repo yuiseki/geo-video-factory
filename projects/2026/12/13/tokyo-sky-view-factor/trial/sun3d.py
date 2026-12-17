@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
-SUN = np.array([255, 216, 74], float)
+SUN = np.array([255, 238, 84], float)
 SHADE = np.array([43, 61, 143], float)
 CREDIT = "3D 都市モデル: PLATEAU (国土交通省) を加工"
 

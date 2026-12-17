@@ -30,8 +30,8 @@ HERE = Path(__file__).resolve().parent
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-WHITE, YELLOW, PALE = (255, 255, 255), (255, 226, 40), (205, 214, 232)
-DIVIDE = (255, 212, 0)
+WHITE, YELLOW, PALE = (255, 255, 255), (255, 238, 84), (205, 214, 232)
+DIVIDE = (255, 240, 25)
 RED = (220, 30, 30)
 RENDER_CREDIT = 34                                     # the renderer's credit bar (creditBar: true)
 CREDIT = ("空中写真と標高: 国土地理院、衛星画像: NASA Blue Marble (NASA GIBS)、分水界: 国土地理院の標高タイル (約 125 m) から計算、VOICEVOX:四国めたん")
@@ -78,7 +78,7 @@ def card(im, x, y, title, sub, alpha, title_col=WHITE, size=52):
     d = ImageDraw.Draw(im)
     w = max(font(size).getlength(title), font(30, True).getlength(sub) if sub else 0) + 64
     h = size + (58 if sub else 0) + 44
-    d.rounded_rectangle((x, y, x + w, y + h), 16, fill=(8, 14, 28, int(215 * alpha)),
+    d.rounded_rectangle((x, y, x + w, y + h), 16, fill=(22, 22, 29, int(215 * alpha)),
                         outline=(150, 166, 200, int(255 * alpha)), width=2)
     text(d, (x + 32, y + 22), title, size, fill=title_col, alpha=alpha)
     if sub:
@@ -169,7 +169,7 @@ class Opening:
         la = ramp(t, 0.6, 0.3)                       # the line is on screen from the first cut
         if la > 0:
             x, y = W - 640, 48
-            d.rounded_rectangle((x, y, W - 48, y + 76), 14, fill=(8, 14, 28, int(200 * la)))
+            d.rounded_rectangle((x, y, W - 48, y + 76), 14, fill=(22, 22, 29, int(200 * la)))
             d.line((x + 24, y + 38, x + 104, y + 38), fill=(0, 0, 0, int(255 * la)), width=16)
             d.line((x + 24, y + 38, x + 104, y + 38), fill=DIVIDE + (int(255 * la),), width=9)
             text(d, (x + 124, y + 38), "雨の行き先が分かれる線", 36, anchor="lm", alpha=la, stroke=4)
@@ -221,7 +221,7 @@ class Opening:
                     size = int(size * (W - 120) / font(size).getlength(s))
                 text(d, (W / 2, 1012), s, size, anchor="ms", stroke=5)
         # the credit bar, always at the bottom
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         f = font(15, True)
         size = 15 if f.getlength(CREDIT) < W - 40 else int(15 * (W - 40) / f.getlength(CREDIT))
         text(d, (W / 2, H - 9), CREDIT, size, fill=(160, 172, 196), anchor="ms", bold=True)

@@ -8,7 +8,7 @@ Scenes (each starts on its line of the narration, found by its words, so a re-sy
   harbour   photo: Hong Kong's skyscrapers at night
   shanghai  photo: Shanghai's skyline, with a card: the world's completed buildings of 150 m or more (CTBUH)
   sum       a card: about 8,000 buildings x 300 m = about 2,400 km, an upper bound
-  three     tower: three towers to one scale: all of Tokyo (amber), Tokyo's houses only (amber), the world's
+  three     tower: three towers to one scale: all of Tokyo (coral), Tokyo's houses only (coral), the world's
             skyscrapers at most (grey); a card: not even a seventh
   japan     a card: Japan's buildings of 150 m or more
 Tokyo's heights come from common.tower_data() (the records, trial/records.py); the CTBUH counts are the table of
@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, G, GREY, H, PALE, SPACE, TX, W, WHITE, ease, font, ramp, text  # noqa: E402
+from common import CORAL, G, GREY, H, PALE, SPACE, TX, W, WHITE, ease, font, ramp, text  # noqa: E402
 
 CH = C.Chapter(6)
 TD = C.tower_data()
@@ -78,7 +78,7 @@ def at(words, kana=None, frac=0.0):
 
 def backdrop():
     g = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([10, 16, 32]), np.array([4, 6, 14])
+    top, bot = np.array([36, 36, 44]), np.array([17, 17, 22])
     arr = (top + (bot - top) * g) * np.ones((1, W, 1))
     return Image.fromarray(arr.astype(np.uint8)).convert("RGB")
 
@@ -107,7 +107,7 @@ class TallTower:
         ys = np.arange(int(G - tops[-1] * s), G)
         bi = np.searchsorted(tops, (G - ys - 0.5) / s)
         arr = np.asarray(im.convert("RGB")).copy()
-        shade = np.where(bi % 2 == 0, 1.0, 0.78)[:, None] * np.array([250, 214, 150])[None, :]
+        shade = np.where(bi % 2 == 0, 1.0, 0.78)[:, None] * np.array([250, 150, 136])[None, :]
         arr[ys[:, None], np.arange(TX - 30, TX + 30)[None, :], :3] = shade[:, None, :].astype(np.uint8)
         self.base = Image.fromarray(arr)
         self.ytip = G - tops[-1] * s
@@ -117,12 +117,12 @@ class TallTower:
         im = self.base.copy()
         d = ImageDraw.Draw(im, "RGBA")
         C.tower_hud(d, TALL_KM * 1000, N_TALL)
-        text(d, (TX + 60, self.ytip + 50), "超高層ビルだけの塔", 48, fill=AMBER, stroke=4)
+        text(d, (TX + 60, self.ytip + 50), "超高層ビルだけの塔", 48, fill=CORAL, stroke=4)
         text(d, (TX + 60, self.ytip + 106), f"高さ100 m以上の {N_TALL:,} 棟", 40, stroke=4)
         a = ramp(t, self.t_km, 0.3)
         if a > 0:
             k = 0.8 + 0.2 * ease((t - self.t_km) / 0.3)
-            text(d, (TX + 60, self.ytip + 230), f"{TALL_KM:,.0f} km", int(96 * k), fill=AMBER, alpha=a, stroke=6)
+            text(d, (TX + 60, self.ytip + 230), f"{TALL_KM:,.0f} km", int(96 * k), fill=CORAL, alpha=a, stroke=6)
         return im, (C.CREDIT_BUILDINGS,)
 
 
@@ -210,7 +210,7 @@ class ThreeTowers:
         d.rectangle((x - self.COLW / 2, y0, x + self.COLW / 2, G), fill=fill + (255,))
         if stripes:
             for y in np.arange(G - 5, y0, -5):
-                d.line((x - self.COLW / 2, y, x + self.COLW / 2, y), fill=(190, 150, 96, 255), width=1)
+                d.line((x - self.COLW / 2, y, x + self.COLW / 2, y), fill=(187, 85, 73, 255), width=1)
         return y0
 
     def __call__(self, t):
@@ -218,7 +218,7 @@ class ThreeTowers:
         d = ImageDraw.Draw(im, "RGBA")
         C.tower_hud(d, TOP_M, N_ALL)
         ytop = G - TOP_M * self.s
-        text(d, (self.X_ALL + 80, ytop + 50), "東京23区の全部", 44, fill=AMBER, stroke=4)
+        text(d, (self.X_ALL + 80, ytop + 50), "東京23区の全部", 44, fill=CORAL, stroke=4)
         text(d, (self.X_ALL + 80, ytop + 106), f"{TOT_KM:,.0f} km", 52, stroke=4)
         # the world, at most
         uw = ease((t - self.t_world) / 0.9)
@@ -230,9 +230,9 @@ class ThreeTowers:
         # Tokyo's houses only
         uh = ease((t - self.t_house) / 1.0)
         if uh > 0:
-            yh = self.column(d, self.X_HOUSE, HOUSE_KM, uh, (236, 196, 132), True)
+            yh = self.column(d, self.X_HOUSE, HOUSE_KM, uh, (236, 132, 120), True)
             b = ramp(t, self.t_house, 0.4)
-            text(d, (self.X_HOUSE, yh - 70), "東京の住宅だけ", 40, fill=AMBER, anchor="ms", alpha=b, stroke=4)
+            text(d, (self.X_HOUSE, yh - 70), "東京の住宅だけ", 40, fill=CORAL, anchor="ms", alpha=b, stroke=4)
             text(d, (self.X_HOUSE, yh - 16), f"{HOUSE_KM * uh:,.0f} km", 48, anchor="ms", alpha=b, stroke=4)
         # the card
         c = ramp(t, self.t_7, 0.3)

@@ -100,7 +100,7 @@ export async function populatePlateauStreetScene(
   }
 
   if (config.billboards?.length) {
-    const frameMat = new THREE.MeshBasicMaterial({ color: 0x12141a });
+    const frameMat = new THREE.MeshBasicMaterial({ color: 0x16161d });
     const groundZ = config.facadeTextures?.groundZ ?? 15;
     for (const bb of config.billboards) {
       const texture = await new THREE.TextureLoader().loadAsync(new URL(bb.src, window.location.origin + '/').href);
@@ -180,7 +180,7 @@ export async function populatePlateauStreetScene(
   }
 
   if (config.streetProps?.length) {
-    const poleMat = new THREE.MeshBasicMaterial({ color: 0x1b1e26 });
+    const poleMat = new THREE.MeshBasicMaterial({ color: 0x202027 });
     for (const sp of config.streetProps) {
       const [lx, ly] = localMeters(sp.center, center);
       const z0 = sp.altitudeM ?? (config.facadeTextures?.groundZ ?? 0);
@@ -339,8 +339,8 @@ export async function populatePlateauStreetScene(
         const kw = sp.widthM ?? 5.4;
         const kd = 2.8;
         const kh = sp.heightM ?? 2.8;
-        const glassMat = new THREE.MeshBasicMaterial({ color: 0x384858, transparent: true, opacity: 0.55, toneMapped: false });
-        const roofMat = new THREE.MeshBasicMaterial({ color: 0x222630, toneMapped: false });
+        const glassMat = new THREE.MeshBasicMaterial({ color: 0x48484f, transparent: true, opacity: 0.55, toneMapped: false });
+        const roofMat = new THREE.MeshBasicMaterial({ color: 0x28282f, toneMapped: false });
         const body = new THREE.Mesh(new THREE.BoxGeometry(kw, kd, kh), glassMat);
         body.position.set(0, 0, kh * 0.5);
         const roof = new THREE.Mesh(new THREE.BoxGeometry(kw + 0.6, kd + 0.6, 0.28), roofMat);
@@ -352,7 +352,7 @@ export async function populatePlateauStreetScene(
         signBand.position.set(0, -kd * 0.52, kh - 0.25);
         const innerLight = new THREE.Mesh(
           new THREE.BoxGeometry(kw * 0.75, kd * 0.6, kh * 0.45),
-          new THREE.MeshBasicMaterial({ color: '#ffd9a0', transparent: true, opacity: 0.42, toneMapped: false }),
+          new THREE.MeshBasicMaterial({ color: '#ffe9ce', transparent: true, opacity: 0.42, toneMapped: false }),
         );
         innerLight.position.set(0, 0, kh * 0.45);
         group.add(body, roof, signBand, innerLight);

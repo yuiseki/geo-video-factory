@@ -39,11 +39,11 @@ SMALLEST = PROJECT / "trial" / "smallest_circle_census2020.json"
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-YELLOW, CYAN, RED, WHITE = (255, 210, 63), (120, 214, 255), (255, 70, 60), (255, 255, 255)
+YELLOW, CYAN, RED, WHITE = (255, 238, 84), (120, 214, 255), (255, 70, 60), (255, 255, 255)
 GREY = (150, 156, 170)
 SEARCH = (205, 212, 226)            # the circle while it is still being placed (not yet a centre)
 HZ50, HZ60 = (160, 170, 255), (120, 225, 150)
-INK = (5, 6, 12)
+INK = (22, 22, 29)
 R_KM = 6371.0
 
 POP_CREDIT = "人口: 政府統計の総合窓口(e-Stat)、令和2年国勢調査 1kmメッシュ (総務省統計局) を加工して作成"
@@ -144,7 +144,7 @@ class Census:
 
 SHARE_CLASSES = [(0.0, 0.0, "0 %"), (1e-9, 0.495, "1〜49 %"), (0.495, 0.895, "50〜89 %"), (0.895, 0.995, "90〜99 %"),
                  (0.995, 1.01, "100 %")]
-_ZERO = (70, 74, 86)                 # 0 %: grey, as if left uncoloured
+_ZERO = (77, 77, 84)                 # 0 %: grey, as if left uncoloured
 CLASS_COLOURS = [tuple(int(z + (y - z) * f) for z, y in zip(_ZERO, YELLOW)) for f in (0.0, 0.3, 0.55, 0.8, 1.0)]
 
 
@@ -160,7 +160,7 @@ def share_class(s):
 def choropleth(census: Census, share: dict, size) -> Image.Image:
     bw, bh = size
     img = np.zeros((bh, bw, 3), np.uint8)
-    img[:] = (5, 8, 18)
+    img[:] = (22, 22, 29)
     x = ((census.lon - BASE_LON) * COS0 * BASE_K).astype(int)
     y = ((BASE_LAT_MAX - census.lat) * BASE_K).astype(int)
     ok = (x >= 0) & (x < bw - 2) & (y >= 0) & (y < bh - 1)
@@ -203,7 +203,7 @@ class Camera:
         s = k / self.z
         cx = (self.lon - lon0) * COS0 * k
         cy = (lat_max - self.lat) * k
-        return crop_resize(base, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(5, 8, 18))
+        return crop_resize(base, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(22, 22, 29))
 
 
 # the close views (Kanto, Saku) get their own lights at 4x the detail, drawn the same way as the opening's base
@@ -234,7 +234,7 @@ def fine_lights(census) -> Image.Image:
     rgb = (c[..., None] ** 1.6 * np.array([1.0, 0.95, 0.82], np.float32) * 0.8
            + g[..., None] ** 1.6 * np.array([1.6, 1.0, 0.35], np.float32) * 0.35
            + h[..., None] * np.array([0.9, 0.35, 0.08], np.float32) * 0.35)
-    out = Image.fromarray((np.clip(np.array([0.02, 0.03, 0.07], np.float32) + rgb, 0, 1) * 255).astype(np.uint8))
+    out = Image.fromarray((np.clip(np.array([22 / 255, 22 / 255, 29 / 255], np.float32) + rgb, 0, 1) * 255).astype(np.uint8))
     out.save(cache)
     return out
 
@@ -426,7 +426,7 @@ class Chapter:
             if a - 0.05 <= t <= b + 0.2:
                 for k, p in enumerate(reversed(parts)):
                     text(d, (W / 2, 1006 - k * 58), p, 46, anchor="ms", stroke=6)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         if credit:
             f = font(15, True)
             size = 15 if f.getlength(credit) < W - 40 else int(15 * (W - 40) / f.getlength(credit))
@@ -457,7 +457,7 @@ class Chapter:
         x0, y0, x1, row = 1594, 34, 1886, 41
         t7 = self.t_saku + 0.35
         u7 = ramp(t, t7, 0.4)
-        d.rounded_rectangle((x0, y0, x1, y0 + 70 + row * 7 + 6), radius=16, fill=(5, 7, 14, int(175 * alpha)))
+        d.rounded_rectangle((x0, y0, x1, y0 + 70 + row * 7 + 6), radius=16, fill=(22, 22, 29, int(175 * alpha)))
         text(d, (x0 + 20, y0 + 52), "測り方", 36, alpha=alpha, anchor="ls")
         text(d, (x1 - 20, y0 + 54), f"{7 if t >= t7 else 6}/7", 44, fill=YELLOW, alpha=alpha, anchor="rs")
         off_name = (150, 158, 176)
@@ -469,7 +469,7 @@ class Chapter:
             fill = tuple(int(c * u) for c in YELLOW) + (int((120 + 135 * u) * alpha),)
             d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=fill,
                       outline=rgba(INK if u >= 1 else YELLOW, alpha), width=2 if u >= 1 else 3)
-            num = tuple(int(YELLOW[i] + ((10, 12, 24)[i] - YELLOW[i]) * u) for i in range(3))
+            num = tuple(int(YELLOW[i] + ((22, 22, 29)[i] - YELLOW[i]) * u) for i in range(3))
             text(d, (cx, cy + 1), str(k + 1), 17, fill=num, alpha=alpha, anchor="mm", bold=True)
             nc = tuple(int(off_name[i] + (255 - off_name[i]) * u) for i in range(3))
             text(d, (cx + 26, cy), name, 28, fill=nc, alpha=alpha, anchor="lm", bold=True)
@@ -531,7 +531,7 @@ class Chapter:
 
     # ------------------------------------------------ B: the bars
     def scene_chart(self, t):
-        img = Image.new("RGB", (W, H), (9, 11, 20))
+        img = Image.new("RGB", (W, H), (22, 22, 29))
         d = ImageDraw.Draw(img, "RGBA")
         t0 = self.cut_chart
         text(d, (120, 120), "日本人の半分を入れる円の半径", 56, stroke=0, alpha=ramp(t, t0, 0.3))
@@ -542,7 +542,7 @@ class Chapter:
         axis_a = ramp(t, t0, 0.3)
         for km in (0, 100, 200, 300, 400):
             x = x0 + km * k
-            d.line([(x, 280), (x, 830)], fill=rgba((60, 66, 84), axis_a), width=2)
+            d.line([(x, 280), (x, 830)], fill=rgba((70, 70, 77), axis_a), width=2)
             text(d, (x, 870), f"{km}", 28, fill=GREY, alpha=axis_a, anchor="ma", bold=True)
         text(d, (x0 + 400 * k + 30, 870), "km", 28, fill=GREY, alpha=axis_a, bold=True)
         d.line([(x0, 280), (x0, 830)], fill=rgba((200, 205, 220), axis_a), width=4)
@@ -588,7 +588,7 @@ class Chapter:
         # the legend first
         la = ramp(t, t0, 0.35)
         lx, ly = 56, 44
-        d.rounded_rectangle((lx - 16, ly - 14, lx + 470, ly + 300), 14, fill=(6, 8, 16, int(190 * la)))
+        d.rounded_rectangle((lx - 16, ly - 14, lx + 470, ly + 300), 14, fill=(22, 22, 29, int(190 * la)))
         text(d, (lx, ly), "県の人のうち、", 30, alpha=la, bold=True)
         text(d, (lx, ly + 38), "円の中に住む人の割合", 30, alpha=la, bold=True)
         for i, (_, _, name) in enumerate(SHARE_CLASSES[::-1]):
@@ -662,7 +662,7 @@ class Chapter:
         # the card of the five, on the left
         if shown:
             lx, ly = 52, 44
-            d.rounded_rectangle((lx - 14, ly - 12, lx + 600, ly + 26 + 58 * len(shown)), 14, fill=(6, 8, 16, 190))
+            d.rounded_rectangle((lx - 14, ly - 12, lx + 600, ly + 26 + 58 * len(shown)), 14, fill=(22, 22, 29, 190))
             for k, i in enumerate(shown):
                 a = ramp(t, self.t_ring[i], 0.3)
                 yy = ly + 34 + k * 58
@@ -726,7 +726,7 @@ class Chapter:
                 w50, w60 = f.getlength("50Hz"), f.getlength("60Hz")
                 gap = 150
                 d.rounded_rectangle((x - w50 - gap / 2 - 40, y - 80, x + w60 + gap / 2 + 40, y + 70), 20,
-                                    fill=(6, 8, 16, int(200 * a)))
+                                    fill=(22, 22, 29, int(200 * a)))
                 text(d, (x - gap / 2, y), "50Hz", 84, fill=HZ50, alpha=a, anchor="rm")
                 text(d, (x, y), "→", 84, alpha=ramp(t, self.t_hz + 0.6, 0.3), anchor="mm")
                 text(d, (x + gap / 2, y), "60Hz", 84, fill=HZ60, alpha=ramp(t, self.t_hz + 1.0, 0.3), anchor="lm")
@@ -735,7 +735,7 @@ class Chapter:
 
     # ------------------------------------------------ F: two waves
     def scene_waves(self, t):
-        img = Image.new("RGB", (W, H), (9, 11, 20))
+        img = Image.new("RGB", (W, H), (22, 22, 29))
         d = ImageDraw.Draw(img, "RGBA")
         t0 = self.cut_waves
         boxes = [(120, HZ50, 50, "東京  ドイツ製  50Hz", self.t_de), (1010, HZ60, 60, "大阪  アメリカ製  60Hz", self.t_us)]
@@ -743,7 +743,7 @@ class Chapter:
             a = ramp(t, t0, 0.35)
             bw, y_mid, amp = 790, 470, 150
             text(d, (x0 + bw / 2, 190), f"{hz}Hz", 96, fill=col, alpha=a, anchor="mm")
-            d.line([(x0, y_mid), (x0 + bw, y_mid)], fill=rgba((70, 76, 96), a), width=2)
+            d.line([(x0, y_mid), (x0 + bw, y_mid)], fill=rgba((81, 81, 88), a), width=2)
             g = ease((t - t0 - 0.2) / 1.2)
             n = int(bw * g)
             if n > 2:
@@ -762,7 +762,7 @@ class Chapter:
                 f = font(int(52 * s))
                 w = f.getlength(tag)
                 cx, cy = x0 + bw / 2, 820
-                d.rounded_rectangle((cx - w / 2 - 30, cy - 46, cx + w / 2 + 30, cy + 40), 16, fill=rgba((24, 28, 44), b),
+                d.rounded_rectangle((cx - w / 2 - 30, cy - 46, cx + w / 2 + 30, cy + 40), 16, fill=rgba((32, 32, 39), b),
                                     outline=rgba(col, b), width=4)
                 text(d, (cx, cy - 2), tag, int(52 * s), alpha=b, anchor="mm")
         return img, ""
@@ -792,7 +792,7 @@ class Chapter:
             bx, by = kx + 20, ky - 120
             f = font(48)
             w = f.getlength("50Hz → 60Hz")
-            d.rounded_rectangle((bx - 20, by - 90, bx + max(w, 470) + 20, by + 34), 16, fill=(6, 8, 16, int(200 * a)))
+            d.rounded_rectangle((bx - 20, by - 90, bx + max(w, 470) + 20, by + 34), 16, fill=(22, 22, 29, int(200 * a)))
             text(d, (bx, by - 54), "電気の周波数が、このあたりで", 30, alpha=a, anchor="lm", bold=True)
             text(d, (bx, by), "50Hz", 48, fill=HZ50, alpha=a, anchor="lm")
             text(d, (bx + f.getlength("50Hz "), by), "→", 48, alpha=a, anchor="lm")

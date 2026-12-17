@@ -148,12 +148,14 @@ def maps():
     import numpy as np
     from PIL import Image
     sys.path.insert(0, str(P / 'thumbnail'))
+    sys.path.insert(0, str(P / "opening"))
+    from map_style import CSS
     import make_maps as mm
     d = P / IMG
     d.mkdir(parents=True, exist_ok=True)
     j = json.loads((P / 'out/thumbnail/map-op-with.json').read_text())
     ex, ey = j['eye']['日暮里富士見坂']
-    css = mm.CSS.replace('width: 1280px; height: 720px;', f'width: {MAP_W}px; height: {MAP_H}px;').replace(
+    css = CSS.replace('width: 1280px; height: 720px;', f'width: {MAP_W}px; height: {MAP_H}px;').replace(
         'background: #fff;', 'background: transparent;')
     lab = mm.labels('op-with', 0, 0, ['足立区', '荒川区', '台東区', '墨田区', '北区', '文京区', '豊島区', '葛飾区'],
                     ['北千住', '池袋'], 44, 30)

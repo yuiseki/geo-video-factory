@@ -25,7 +25,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, GREY, H, PALE, R_EARTH, SPACE, W, WHITE, ease, font, ramp, text  # noqa: E402
+from common import CORAL, GREY, H, PALE, R_EARTH, SPACE, W, WHITE, ease, font, ramp, text  # noqa: E402
 
 CH = C.Chapter(8)
 TOWER_KM = C.TOWER_KM
@@ -68,7 +68,7 @@ def dotted_circle(d, cx, cy, r, fill, step=20, rr=3, upto=1.0, a0=-math.pi / 2):
 
 def backdrop():
     g = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([10, 16, 32]), np.array([4, 6, 14])
+    top, bot = np.array([36, 36, 44]), np.array([17, 17, 22])
     return Image.fromarray(((top + (bot - top) * g) * np.ones((1, W, 1))).astype(np.uint8)).convert("RGB")
 
 
@@ -105,9 +105,9 @@ class Orbits:
         text(d, (cx + self.RG + 24, cy - 10), "静止衛星", 52, fill=SPACE, anchor="ls", alpha=b, stroke=4)
         text(d, (cx + self.RG + 24, cy + 46), f"高さ {GEO_KM:,.0f} km", 44, anchor="ls", alpha=b, stroke=4)
         # the tower
-        d.line((cx, self.ty, cx, self.tip), fill=AMBER + (255,), width=7)
+        d.line((cx, self.ty, cx, self.tip), fill=CORAL + (255,), width=7)
         ym = (self.ty + self.tip) / 2
-        text(d, (cx - 24, ym), "東京の塔", 44, fill=AMBER, anchor="rs", stroke=4)
+        text(d, (cx - 24, ym), "東京の塔", 44, fill=CORAL, anchor="rs", stroke=4)
         text(d, (cx - 24, ym + 48), f"{TOWER_KM:,.0f} km", 40, anchor="rs", bold=True, stroke=4)
         return im, (EARTH_ONLY,)
 
@@ -178,11 +178,11 @@ class Bars:
         text(d, (self.X0, self.Y0 + 380), "0", 36, fill=PALE, anchor="ms", bold=True)
         d.rectangle((self.X0, self.Y0, self.X0 + GEO_KM * k * g, self.Y0 + 90), fill=SPACE + (255,))
         text(d, (self.X0 - 24, self.Y0 + 64), "静止衛星の高さ", 44, anchor="rs")
-        text(d, (self.X0 + GEO_KM * k * g - 16, self.Y0 + 64), f"{GEO_KM:,.0f} km", 44, fill=(10, 16, 32),
+        text(d, (self.X0 + GEO_KM * k * g - 16, self.Y0 + 64), f"{GEO_KM:,.0f} km", 44, fill=(36, 36, 44),
              anchor="rs", alpha=g)
         u = ease((t - self.t_tower) / 0.8)
         y1 = self.Y0 + 190
-        d.rectangle((self.X0, y1, self.X0 + max(2, TOWER_KM * k * u), y1 + 90), fill=AMBER + (255,))
+        d.rectangle((self.X0, y1, self.X0 + max(2, TOWER_KM * k * u), y1 + 90), fill=CORAL + (255,))
         text(d, (self.X0 - 24, y1 + 64), "東京の塔", 44, anchor="rs")
         text(d, (self.X0 + TOWER_KM * k * u + 20, y1 + 64), f"{TOWER_KM:,.0f} km", 44, anchor="ls", alpha=u)
         a = ramp(t, self.t_half, 0.3)
@@ -191,7 +191,7 @@ class Bars:
             C.dotted(d, (xh, self.Y0 - 30), (xh, y1 + 120), WHITE + (int(220 * a),), step=14, r=3)
             text(d, (xh, self.Y0 - 50), "半分", 44, anchor="ms", alpha=a)
             kk = 0.8 + 0.2 * ease((t - self.t_half) / 0.3)
-            text(d, (W - 120, 240), f"{100 * TOWER_KM / GEO_KM:.0f} %", int(120 * kk), fill=AMBER, anchor="rs",
+            text(d, (W - 120, 240), f"{100 * TOWER_KM / GEO_KM:.0f} %", int(120 * kk), fill=CORAL, anchor="rs",
                  alpha=a)
             text(d, (W - 120, 120), "静止衛星の高さの", 44, anchor="rs", alpha=a)
         text(d, (100, 140), "東京の塔と、静止衛星の高さ", 48, anchor="ls")
@@ -256,14 +256,14 @@ class Elevator:
         g = ease((t - self.t_tower) / 0.7)
         if g > 0:
             xt = self.xs + TOWER_KM * self.s * g
-            d.line((self.xs, cy - 16, xt, cy - 16), fill=AMBER + (255,), width=8)
-            text(d, (self.xs + 30, cy + 70), "東京の塔", 44, fill=AMBER, anchor="ls", alpha=g, stroke=4)
+            d.line((self.xs, cy - 16, xt, cy - 16), fill=CORAL + (255,), width=8)
+            text(d, (self.xs + 30, cy + 70), "東京の塔", 44, fill=CORAL, anchor="ls", alpha=g, stroke=4)
         h = ramp(t, self.t_pct, 0.3)
         if h > 0:
             C.card(d, (1180, 650, 1860, 880), alpha=h)
             text(d, (1520, 730), "東京の塔は、ケーブルの", 44, anchor="ms", alpha=h)
             kk = 0.8 + 0.2 * ease((t - self.t_pct) / 0.3)
-            text(d, (1520, 856), f"{100 * TOWER_KM / CABLE_KM:.1f} %", int(110 * kk), fill=AMBER, anchor="ms",
+            text(d, (1520, 856), f"{100 * TOWER_KM / CABLE_KM:.1f} %", int(110 * kk), fill=CORAL, anchor="ms",
                  alpha=h)
         return im, (EARTH_ONLY, CREDIT_ELEV)
 

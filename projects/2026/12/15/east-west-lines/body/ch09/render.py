@@ -38,7 +38,7 @@ EAST9, WEST9, AMB9 = B9["always_east"], B9["always_west"], B9["ambiguous"]
 BAND_PREFS = [("愛知県", "愛知"), ("静岡県", "静岡"), ("長野県", "長野"), ("岐阜県", "岐阜"), ("三重県", "三重")]
 WEST11 = SPLIT["band"]["pop_by_east_count"]["0.0"]
 
-C_EAST, C_MID, C_WEST = (90, 170, 255), (255, 230, 120), (255, 120, 90)     # count9 layer colours (common)
+C_EAST, C_MID, C_WEST = (90, 170, 255), (255, 246, 159), (255, 120, 90)     # count9 layer colours (common)
 
 # word times (from silencedetect on voice.wav)
 T_E9, T_W9 = 12.85, 16.04                       # 「どの線でも東の人は」「どの線でも西の人は」
@@ -126,7 +126,7 @@ def legend(frame, alpha=1.0):
     """Top left: what the count9 colours mean (they are not line colours)."""
     def fn(d):
         x0, y0 = 36, 30
-        d.rounded_rectangle((x0, y0, x0 + 400, y0 + 222), radius=16, fill=(5, 7, 14, 215))
+        d.rounded_rectangle((x0, y0, x0 + 400, y0 + 222), radius=16, fill=(22, 22, 29, 215))
         d.text((x0 + 22, y0 + 46), "9本の線で数えると", font=font(32), fill=(255, 255, 255), anchor="ls")
         for i, (c, txt) in enumerate(((C_EAST, "9本とも東"), (C_MID, "線によって変わる"), (C_WEST, "9本とも西"))):
             cy = y0 + 92 + i * 48
@@ -139,7 +139,7 @@ def stat_box(d, x, y, text, colour, a=1.0, size=44):
     """A left-aligned box with a colour chip: the count9 colour, then the words."""
     f = font(size)
     tw = d.textlength(text, font=f)
-    d.rounded_rectangle((x, y - 40, x + tw + 96, y + 40), radius=14, fill=(5, 7, 14, int(215 * a)))
+    d.rounded_rectangle((x, y - 40, x + tw + 96, y + 40), radius=14, fill=(22, 22, 29, int(215 * a)))
     d.rounded_rectangle((x + 20, y - 16, x + 56, y + 16), radius=6, fill=colour + (int(255 * a),))
     d.text((x + 72, y), text, font=f, fill=(255, 255, 255, int(255 * a)), anchor="lm")
 
@@ -155,7 +155,7 @@ def plain_bg() -> Image.Image:
     x = np.linspace(-1, 1, W)[None, :]
     r = np.sqrt(x ** 2 * 0.6 + (y - 0.45) ** 2)
     k = np.clip(1.25 - r, 0.5, 1.0)[..., None]
-    top = np.array([16, 24, 44], np.float32)
+    top = np.array([22, 22, 29], np.float32)
     return Image.fromarray((np.ones((H, W, 1), np.float32) * top * k).astype(np.uint8))
 
 
@@ -192,7 +192,7 @@ def nagoya_tag(d, t):
     if a <= 0:
         return
     al = lambda v: int(v * a)
-    d.rounded_rectangle((x0, y0, x0 + 760, y0 + 560), radius=22, fill=(5, 7, 14, al(215)))
+    d.rounded_rectangle((x0, y0, x0 + 760, y0 + 560), radius=22, fill=(22, 22, 29, al(215)))
     d.text((x0 + 36, y0 + 76), "名古屋", font=font(64), fill=(255, 255, 255, al(255)), anchor="ls")
     d.text((x0 + 270, y0 + 76), "9本のうち", font=font(44), fill=(220, 225, 235, al(255)), anchor="ls")
     ue = ramp(t, T_NAG_E["jma"], T_NAG_E["jma"] + 0.3)
@@ -221,7 +221,7 @@ def scene_photo(t):
         aa = ramp(t, T_AICHI, T_AICHI + 0.3) * (1 - ramp(t, T_NAGOYA - 0.3, T_NAGOYA))
         if aa > 0:
             text_box(d, (70, 190), "線によって変わる人が いちばん多い 愛知県 754万人", size=44,
-                     fill=(255, 255, 255, int(255 * aa)), bg=(5, 7, 14, int(215 * aa)), anchor="lm", pad=(24, 14))
+                     fill=(255, 255, 255, int(255 * aa)), bg=(22, 22, 29, int(215 * aa)), anchor="lm", pad=(24, 14))
         nagoya_tag(d, t)
     overlay(f, fn)
     return f, PHOTO_CREDIT
@@ -231,7 +231,7 @@ def scene_prefs(t):
     f = plain_bg().copy()
 
     def fn(d):
-        d.rounded_rectangle((200, 70, 1490, 860), radius=22, fill=(5, 7, 14, 215))
+        d.rounded_rectangle((200, 70, 1490, 860), radius=22, fill=(22, 22, 29, 215))
         d.text((250, 150), "線によって東にも西にもなる人", font=font(48), fill=(255, 255, 255), anchor="ls")
         d.rounded_rectangle((250, 178, 290, 202), radius=6, fill=C_MID + (255,))
         d.text((306, 190), "帯の中に住む人の数 (県ごと)", font=font(32, bold=True), fill=(200, 205, 215), anchor="lm")
@@ -272,9 +272,9 @@ def scene_west(t):
         a = ramp(t, T_1430, T_1430 + 0.3)
         if a > 0:
             text_box(d, to_screen(cam, 135.4, 36.75), "11本どの線でも西", size=40,
-                     fill=(255, 255, 255, int(255 * a)), bg=(5, 7, 14, int(215 * a)))
+                     fill=(255, 255, 255, int(255 * a)), bg=(22, 22, 29, int(215 * a)))
             text_box(d, to_screen(cam, 135.4, 36.75 - 0.55), "大阪府と兵庫県 " + count_up(WEST11, t, T_1430), size=48,
-                     fill=(255, 255, 255, int(255 * a)), bg=(5, 7, 14, int(215 * a)))
+                     fill=(255, 255, 255, int(255 * a)), bg=(22, 22, 29, int(215 * a)))
     overlay(f, fn)
     esc = LINES["escalator"][0]
     for name, lon, lat, tt, off in (("福岡", 130.40, 33.59, T_FUKU, (0, -50)), ("広島", 132.46, 34.40, T_FUKU + 0.7,
@@ -286,7 +286,7 @@ def scene_west(t):
         if a > 0:
             x, y = to_screen(cam, 131.4, 32.75)
             text_box(d, (x, y), "福岡と広島は エスカレーターの線では東日本", size=36,
-                     fill=(255, 255, 255, int(255 * a)), bg=(5, 7, 14, int(215 * a)), outline=esc + (int(255 * a),))
+                     fill=(255, 255, 255, int(255 * a)), bg=(22, 22, 29, int(215 * a)), outline=esc + (int(255 * a),))
     overlay(f, fn2)
     return f, MAP_CREDIT
 
@@ -307,11 +307,11 @@ def scene_end(t):
         a = ramp(t, T_HABA, T_HABA + 0.3) * band_a
         if a > 0:
             text_box(d, to_screen(cam, 136.0, 34.25), "中部地方を横切る 幅のある帯", size=40,
-                     fill=C_MID + (int(255 * a),), bg=(5, 7, 14, int(215 * a)))
+                     fill=C_MID + (int(255 * a),), bg=(22, 22, 29, int(215 * a)))
     overlay(f, fn)
     q = ramp(t, T_LAST, T_LAST + 0.6)
     if q > 0:
-        card(f, [("あなたの町は 11本のうち", (255, 255, 255)), ("何本で東日本？", (255, 214, 10))],
+        card(f, [("あなたの町は 11本のうち", (255, 255, 255)), ("何本で東日本？", (255, 240, 25))],
              alpha=q, y=270, size=72, gap=110)
     return f, MAP_CREDIT
 

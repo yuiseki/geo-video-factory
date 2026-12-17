@@ -252,7 +252,7 @@ def scene_section(d, t):
             continue
         a8 = int(255 * al)
         C.text(d, (tx + 140, 140), f"{city_name} ({lat})", 52, alpha=al, ink_at="mm")
-        d.rectangle((tx - 330, gy, tx + 560, gy + 40), fill=(70, 78, 96, a8))
+        d.rectangle((tx - 330, gy, tx + 560, gy + 40), fill=(81, 81, 88, a8))
         th = h * s
         top = (tx, gy - th)
         tip = (tx + L * s, gy)

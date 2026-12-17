@@ -155,7 +155,7 @@ def chart_scene(t, hi):
     text(d, (80, 120), "サンタの道を、区間の長さで分けた合計", 48, bold=True, stroke=3)
     for i, tk in enumerate([0, 50_000, 100_000, 150_000]):
         x = X0 + (X1 - X0) * tk / AXMAX
-        d.line((x, 320, x, 820), fill=(70, 80, 110, 255), width=2)
+        d.line((x, 320, x, 820), fill=(87, 87, 94, 255), width=2)
         text(d, (x, 855), f"{tk:,}" + (" km" if tk == 150_000 else ""), 36, fill=PALE, anchor="mm")
     for i, b in enumerate(BINS):
         y = 340 + i * 125
@@ -416,7 +416,7 @@ def _fill_answer(d, t, a):
     k = pop(t, a, 0.4)
     bw = max(230, c.font(46).getlength(ans) + 60) * k
     x1 = W - 330
-    d.rounded_rectangle((x1 - bw, y + 22, x1, y + 106), 12, fill=(6, 9, 18, 255), outline=RED + (255,), width=4)
+    d.rounded_rectangle((x1 - bw, y + 22, x1, y + 106), 12, fill=(22, 22, 29, 255), outline=RED + (255,), width=4)
     text(d, (x1 - bw / 2, y + 66), ans, int(46 * k), anchor="mm", bold=True)
 
 

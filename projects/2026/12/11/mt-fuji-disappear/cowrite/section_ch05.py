@@ -28,7 +28,7 @@ sb.NARR = P / 'work' / 'narration-v0.7'
 
 CARD = 0.72
 IRA = 'イラスト：いらすとや'
-YELLOW = '#ffd84a'
+YELLOW = '#ffee54'
 COMMONS = {c['file']: c['credit_text'] for c in json.loads((P / 'cowrite/credits-commons.json').read_text())}
 YANESEN = '日暮里富士見坂を守る会「富士見坂通信」(fujimizaka.yanesen.org) より引用'
 TELE_CREDIT = '計算図: 地理院タイル (標高、空中写真)、地球の丸みと大気の屈折で補正、建物は描いていない'

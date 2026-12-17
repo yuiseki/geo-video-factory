@@ -25,7 +25,7 @@ VOICE = '声: VOICEVOX:雀松朱司'
 GSI_PHOTO = '地図: 地理院タイル (シームレス空中写真、標高)'
 OSM = '© OpenStreetMap contributors'
 FUJI = [138.727363, 35.360626]          # summit
-YELLOW = '#ffd84a'                      # the line toward Fuji's summit (as in the thumbnail map)
+YELLOW = '#ffee54'                      # the line toward Fuji's summit
 BLUE = '#4696ff'                        # sideline under quoted words (as in the opening's sign)
 
 _map = json.loads((P / 'shots/thumb-fujimizaka-map.json').read_text())

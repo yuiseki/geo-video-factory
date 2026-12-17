@@ -21,13 +21,13 @@ URL = 'http://127.0.0.1:50021'
 COL = {'familymart': '#139a48', 'seven': '#f0662a', 'lawson': '#2a6fd6', 'ministop': '#8b949e', 'daily': '#8b949e',
        'other': '#8b949e', 'tie': '#8b949e'}  # same as the opening and thumbnails; grey for the small chains and ties
 NAME = {'seven': 'セブン-イレブン', 'familymart': 'ファミリーマート', 'lawson': 'ローソン', 'other': 'その他', 'tie': '同数'}
-ACCENT = '#ffd23f'  # yellow: the one thing to look at (the renderer's accent for bars and scatter)
+ACCENT = '#ffee54'  # yellow: the one thing to look at (the renderer's accent for bars and scatter)
 ALL = [0, 1]
 
 TOKYO = {'center': [139.735, 35.69], 'zoom': 10.35, 'pitch': 0, 'bearing': 0}
 RAISED = {'center': [139.725, 35.70], 'zoom': 11.1, 'pitch': 58, 'bearing': -20}
 CELLS = {'type': 'choropleth', 'src': 'work/opening/cells.geojson', 'property': 'n', 'breaks': [0, 1, 4, 8, 15, 25],
-         'colors': ['#2b2f3a', '#3b5b92', '#4f8fc0', '#7cc4c9', '#f2d27a', '#ff7a45'], 'extrude': True, 'heightProperty': 'n',
+         'colors': ['#303039', '#3b5b92', '#4f8fc0', '#7cc4c9', '#f2eeba', '#ff7a45'], 'extrude': True, 'heightProperty': 'n',
          'heightScale': 70, 'opacity': 0.92, 'outlineWidth': 0,
          'legend': {'title': '歩いて5分で行けるコンビニ', 'unit': '店', 'labels': ['0', '1〜3', '4〜7', '8〜14', '15〜24', '25〜'], 'position': 'top-left'}}
 

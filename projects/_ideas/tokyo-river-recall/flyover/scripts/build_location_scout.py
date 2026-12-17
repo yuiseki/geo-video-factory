@@ -78,7 +78,7 @@ def all_river_overlays(bbox: tuple[float, float, float, float], f01, f02, f03, f
         to_line_overlays(select_features(f01, bbox, 30), "#2dd4bf", 4)
         + to_line_overlays(select_features(f02, bbox, 45), "#38bdf8", 7)
         + to_poly_overlays(select_features(f03, bbox, 55), "#0ea5e9", 0.72, "#ffffff", 3)
-        + to_line_overlays(select_features(f04, bbox, 20), "#f59e0b", 6)
+        + to_line_overlays(select_features(f04, bbox, 20), "#ff791a", 6)
         + to_poly_overlays(select_features(f05, bbox, 20), "#818cf8", 0.55, "#c7d2fe", 2)
     )
 

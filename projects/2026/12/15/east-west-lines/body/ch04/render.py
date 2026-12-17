@@ -148,7 +148,7 @@ def label2(frame, xy, rows, alpha=1.0):
     hs = [s * 1.35 for _, s, _ in rows]
     bw, bh = max(widths) + 40, sum(hs) + 24
     x, y = xy
-    d.rounded_rectangle((x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2), radius=12, fill=(5, 7, 14, 210))
+    d.rounded_rectangle((x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2), radius=12, fill=(22, 22, 29, 210))
     cy = y - bh / 2 + 12
     for (t, s, c), h in zip(rows, hs):
         d.text((x, cy + h / 2), t, font=font(s), fill=c, anchor="mm")
@@ -168,7 +168,7 @@ def _plain() -> Image.Image:
     x = np.linspace(-1, 1, W)[None, :]
     r = np.sqrt(x ** 2 * 0.6 + (y - 0.45) ** 2)
     k = np.clip(1.25 - r, 0.5, 1.0)[..., None]
-    top = np.array([16, 24, 44], np.float32)
+    top = np.array([22, 22, 29], np.float32)
     return Image.fromarray((np.ones((H, W, 1), np.float32) * top * k).astype(np.uint8))
 
 
@@ -188,7 +188,7 @@ def chart_z(frame: Image.Image, lids, grow=None, lo=0.0, hi=100.0, dim=None, ban
     d = ImageDraw.Draw(ov)
     X0, X1, Y0 = 430, 1300, 150
     rowh = min(74, 760 / max(len(lids), 1))
-    d.rounded_rectangle((90, 70, 1490, Y0 + rowh * len(lids) + 90), radius=20, fill=(5, 7, 14, 215))
+    d.rounded_rectangle((90, 70, 1490, Y0 + rowh * len(lids) + 90), radius=20, fill=(22, 22, 29, 215))
     d.text((130, 118), "東の人口の割合", font=font(40), fill=(255, 255, 255), anchor="ls")
     yb = Y0 + rowh * len(lids) + 10
     xv = lambda v: X0 + (X1 - X0) * (min(max(v, lo), hi) - lo) / (hi - lo)
@@ -255,7 +255,7 @@ def scene_law(t):
     f = plain_bg()
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
-    d.rounded_rectangle((230, 110, 1490, 850), radius=22, fill=(5, 7, 14, 215))
+    d.rounded_rectangle((230, 110, 1490, 850), radius=22, fill=(22, 22, 29, 215))
     d.text((860, 200), "日本電信電話株式会社等に関する法律", font=font(54), fill=WHITE, anchor="mm")
     a = ramp(t, 10.2, 10.6)
     d.text((860, 286), "NTT東日本の区域", font=font(42), fill=BLUE + (int(255 * a),), anchor="mm")
@@ -266,7 +266,7 @@ def scene_law(t):
             continue
         k += t >= tt + 0.12
         y = 420 + r * 118 + 14 * (1 - u)
-        d.rounded_rectangle((x - 74, y - 44, x + 74, y + 44), radius=12, fill=(28, 40, 66, int(255 * u)),
+        d.rounded_rectangle((x - 74, y - 44, x + 74, y + 44), radius=12, fill=(45, 45, 52, int(255 * u)),
                             outline=BLUE + (int(255 * u),), width=3)
         d.text((x, y), nm, font=font(44), fill=(255, 255, 255, int(255 * u)), anchor="mm")
     if k:
@@ -337,7 +337,7 @@ def scene_ntt_chart(t):
         a = ramp(t, T_SA + 0.3, T_SA + 0.6)
         u105 = ramp(t, T_105, T_105 + 0.4)
         txt = "NTTの線の東と西の差" + (f" およそ{man_r(SPLIT['ntt']['west'] - SPLIT['ntt']['east'])}" if u105 > 0 else "")
-        text_box(d, (mx, 690), txt, size=52, fill=(255, 255, 255, int(255 * a)), bg=(5, 7, 14, int(225 * a)),
+        text_box(d, (mx, 690), txt, size=52, fill=(255, 255, 255, int(255 * a)), bg=(22, 22, 29, int(225 * a)),
                  outline=BLUE + (int(255 * a),))
         f.paste(ov, (0, 0), ov)
     return f, POP_CREDIT

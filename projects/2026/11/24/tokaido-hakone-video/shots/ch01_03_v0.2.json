@@ -3349,7 +3349,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a"
+     "color": "#c8a27a"
     },
     {
      "type": "counter",
@@ -8546,7 +8546,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.25,
       1
@@ -10448,7 +10448,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#e9c46a",
+     "color": "#c8a27a",
      "show": [
       0.6,
       1
@@ -11750,7 +11750,7 @@
        35.119397
       ]
      ],
-     "color": "#f7c948",
+     "color": "#ffee54",
      "width": 8,
      "fade": 0,
      "draw": [
@@ -12930,7 +12930,7 @@
        35.119397
       ]
      ],
-     "color": "#f7c948",
+     "color": "#ffee54",
      "width": 8,
      "fade": 0
     },
@@ -15339,7 +15339,7 @@
        35.119397
       ]
      ],
-     "color": "#f7c948",
+     "color": "#ffee54",
      "width": 8,
      "fade": 0
     },

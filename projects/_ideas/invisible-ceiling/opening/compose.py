@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-WHITE, YELLOW, PALE = (255, 255, 255), (255, 214, 30), (205, 214, 232)
+WHITE, YELLOW, PALE = (255, 255, 255), (255, 238, 84), (205, 214, 232)
 RED = (230, 36, 36)
 CREDIT = "建物: 国土交通省 PLATEAU 建築物モデル (福岡市 2024 年度、LOD1・LOD2) を PLATEAU++ で表示、空中写真: 国土地理院 (地理院タイル)"
 SPLIT = {"slope": "フクオカデ"}   # 字幕を分ける文と、後半が始まる句
@@ -63,7 +63,7 @@ def card(im, x, y, title, sub, alpha, title_col=WHITE, size=52):
     d = ImageDraw.Draw(im)
     w = max(font(size).getlength(title), font(30, True).getlength(sub) if sub else 0) + 64
     h = size + (58 if sub else 0) + 44
-    d.rounded_rectangle((x, y, x + w, y + h), 16, fill=(8, 14, 28, int(215 * alpha)),
+    d.rounded_rectangle((x, y, x + w, y + h), 16, fill=(22, 22, 29, int(215 * alpha)),
                         outline=(150, 166, 200, int(255 * alpha)), width=2)
     text(d, (x + 32, y + 22), title, size, fill=title_col, alpha=alpha)
     if sub:
@@ -135,7 +135,7 @@ class Opening:
         la = ramp(t, self.at("face", "ミエ") - 0.2, 0.5)
         if la > 0:
             x, y = W - 560, 44
-            d.rounded_rectangle((x, y, W - 44, y + 140), 14, fill=(8, 14, 28, int(200 * la)))
+            d.rounded_rectangle((x, y, W - 44, y + 140), 14, fill=(22, 22, 29, int(200 * la)))
             d.line((x + 24, y + 40, x + 104, y + 40), fill=RED + (int(255 * la),), width=10)
             text(d, (x + 124, y + 40), "見えない面", 36, anchor="lm", alpha=la, stroke=4)
             d.rectangle((x + 46, y + 80, x + 82, y + 116), fill=YELLOW + (int(255 * la),))
@@ -157,7 +157,7 @@ class Opening:
             pa = ramp(t, self.at("flat") - 0.1, 0.35) * (1 - ramp(t, self.at("slope") - 0.4, 0.3))
             # 凡例に黒い板を足す (上の 2 行は動かさない)
             x, y = W - 560, 44
-            d.rounded_rectangle((x, y + 140, W - 44, y + 200), 14, fill=(8, 14, 28, int(200 * pa)))
+            d.rounded_rectangle((x, y + 140, W - 44, y + 200), 14, fill=(22, 22, 29, int(200 * pa)))
             d.rectangle((x + 40, y + 154, x + 88, y + 186), fill=(8, 8, 10, int(255 * pa)), outline=RED + (int(255 * pa),), width=3)
             text(d, (x + 124, y + 170), "面の形の板", 36, anchor="lm", alpha=pa, stroke=4)
             pct = 100 * st["n"] / st["total"]
@@ -195,7 +195,7 @@ class Opening:
                     size = int(size * (W - 160) / font(size).getlength(s))
                 text(d, (W / 2, 1012), s, size, anchor="ms", stroke=5)
         # 出典の帯: いつも最下部
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         text(d, (W / 2, H - 9), CREDIT, 15, fill=(160, 172, 196), anchor="ms", bold=True)
 
     def frame(self, i):

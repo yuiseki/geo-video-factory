@@ -9,7 +9,7 @@
   "exaggeration": 0,
   "hillshade": false,
   "sky": {
-    "sky-color": "#060711",
+    "sky-color": "#16161d",
     "horizon-color": "#181329",
     "fog-color": "#120f20",
     "sky-horizon-blend": 0.65,

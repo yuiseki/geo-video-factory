@@ -196,7 +196,7 @@ def _plain() -> Image.Image:
     x = np.linspace(-1, 1, W)[None, :]
     r = np.sqrt(x ** 2 * 0.6 + (y - 0.45) ** 2)
     k = np.clip(1.25 - r, 0.5, 1.0)[..., None]
-    top = np.array([16, 24, 44], np.float32)
+    top = np.array([22, 22, 29], np.float32)
     return Image.fromarray((np.ones((H, W, 1), np.float32) * top * k).astype(np.uint8))
 
 
@@ -256,7 +256,7 @@ def label2(frame, xy, rows, alpha=1.0):
     hs = [s * 1.35 for _, s, _ in rows]
     bw, bh = max(widths) + 40, sum(hs) + 24
     x, y = xy
-    d.rounded_rectangle((x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2), radius=12, fill=(5, 7, 14, 210))
+    d.rounded_rectangle((x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2), radius=12, fill=(22, 22, 29, 210))
     cy = y - bh / 2 + 12
     for (t, s, c), h in zip(rows, hs):
         d.text((x, cy + h / 2), t, font=font(s), fill=c, anchor="mm")
@@ -273,7 +273,7 @@ def name_box(frame, rows):
     f = font(34)
     bw = max(d.textlength(t, font=f) for t, _ in rows) + 150
     d.rounded_rectangle((40, 36, 40 + bw, 36 + 30 + 56 * len(rows)), radius=16,
-                        fill=(5, 7, 14, int(190 * max(a for _, a in rows))))
+                        fill=(22, 22, 29, int(190 * max(a for _, a in rows))))
     for i, (t, a) in enumerate(rows):
         cy = 36 + 15 + 56 * i + 28
         ov2, d2 = overlay()
@@ -330,7 +330,7 @@ def chart8(frame, move, b1, b2, sixty):
     rowh = 58                          # box ends at y 856, above the subtitles (y 880)
     n = len(ORDER)
     yb = Y0 + rowh * n + 6
-    d.rounded_rectangle((90, 70, 1490, yb + 62), radius=20, fill=(5, 7, 14, 215))
+    d.rounded_rectangle((90, 70, 1490, yb + 62), radius=20, fill=(22, 22, 29, 215))
     d.text((130, 124), "東の人口の割合", font=font(40), fill=WHITE, anchor="ls")
     xv = lambda v: X0 + (X1 - X0) * v / 100
     for v in (0, 50, 100):
@@ -405,7 +405,7 @@ def scene_band(t):
             d.polygon([(xx, y0), (xx + 20 * sgn, y0 - 11), (xx + 20 * sgn, y0 + 11)], fill=WHITE + (255,))
         frame_a = ramp(t, T_150 + 0.5, T_150 + 0.9)
         text_box(d, ((x0 + x1) / 2, y0 - 50), "約150km", size=46, fill=(255, 255, 255, int(255 * frame_a)),
-                 bg=(5, 7, 14, int(210 * frame_a)))
+                 bg=(22, 22, 29, int(210 * frame_a)))
         f.paste(ov, (0, 0), ov)
     for tp, name, ll in T_PREFS:
         label(f, to_screen(cam, *ll), name, ramp(t, tp, tp + 0.3), size=34)
@@ -490,11 +490,11 @@ def scene_fig(t):
         da = ramp(t, T_ROT1 - 0.2, T_ROT1 + 0.3) * (1 - ramp(t, T_PERP - 0.3, T_PERP))
         if da > 0:
             text_box(d, (cx + 330, cy - 250), f"北から時計回りに{BEARING:.1f}度", size=40,
-                     fill=(255, 255, 255, int(255 * da)), bg=(5, 7, 14, int(210 * da)))
+                     fill=(255, 255, 255, int(255 * da)), bg=(22, 22, 29, int(210 * da)))
         nea = ramp(t, T_NE, T_NE + 0.4)
         if nea > 0:
             text_box(d, (tip[0] + 40, tip[1] - 40), "北東", size=44, fill=(255, 255, 255, int(255 * nea)),
-                     bg=(5, 7, 14, int(210 * nea)))
+                     bg=(22, 22, 29, int(210 * nea)))
     f.paste(ov, (0, 0), ov)
     lab = ramp(t, T_FIG + 0.4, T_FIG + 0.9) * (1 - ramp(t, T_ROT0 - 0.5, T_ROT0))
     label(f, (620, 200), "人の住む1kmのます", lab, size=40, colour=(150, 176, 225))

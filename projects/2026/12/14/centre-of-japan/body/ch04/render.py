@@ -40,11 +40,11 @@ WALKERS = REPO / "tmp" / ".cache" / "irasutoya" / "walking_group2.png"
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-YELLOW, CYAN, RED, WHITE = (255, 210, 63), (120, 214, 255), (255, 70, 60), (255, 255, 255)
+YELLOW, CYAN, RED, WHITE = (255, 238, 84), (120, 214, 255), (255, 70, 60), (255, 255, 255)
 GREY = (150, 156, 172)
 CANDIDATE = (120, 225, 150)          # the candidate regions of 1999 (a colour used for nothing else)
-LIGHT = (255, 214, 150)              # people moving (the colour of the lights)
-DARK = (5, 6, 12)
+LIGHT = (255, 230, 206)              # people moving (the colour of the lights)
+DARK = (22, 22, 29)
 R_KM = 6371.0
 
 IIDA = (35.5349, 137.7794)
@@ -155,7 +155,7 @@ def base_lights(lat, lon, pop) -> Image.Image:
     rgb = (c[..., None] * np.array([1.0, 0.95, 0.82], np.float32)
            + g[..., None] * np.array([1.6, 1.0, 0.35], np.float32) * 0.9
            + h[..., None] * np.array([0.9, 0.35, 0.08], np.float32) * 1.2)
-    img = np.clip(np.array([0.02, 0.03, 0.07], np.float32) + rgb, 0, 1)
+    img = np.clip(np.array([22 / 255, 22 / 255, 29 / 255], np.float32) + rgb, 0, 1)
     out = Image.fromarray((img * 255).astype(np.uint8))
     cache.parent.mkdir(parents=True, exist_ok=True)
     out.save(cache)
@@ -233,7 +233,7 @@ class Camera:
         cx = (self.lon - BASE_LON) * COS0 * BASE_K / f
         cy = (BASE_LAT_MAX - self.lat) * BASE_K / f
         s /= f
-        return crop_resize(im, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(5, 8, 18))
+        return crop_resize(im, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(22, 22, 29))
 
 
 def fly(a: Camera, b: Camera, u: float) -> Camera:
@@ -249,7 +249,7 @@ COUNCIL = Camera(36.5, 138.6, 170.0)     # Fukushima to Aichi
 
 
 # ---------------------------------------------------------------- marks
-def pin(d, px, py, r=22, fill=YELLOW, mark="", alpha=1.0, mark_fill=(10, 12, 24)):
+def pin(d, px, py, r=22, fill=YELLOW, mark="", alpha=1.0, mark_fill=(22, 22, 29)):
     if alpha <= 0.01:
         return
     a = int(255 * alpha)
@@ -426,7 +426,7 @@ class Chapter:
                 rows = wrap(l["text"], 46, W - 160)
                 for j, row in enumerate(reversed(rows)):
                     text(d, (W / 2, 1006 - j * 60), row, 46, anchor="ms", stroke=6)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         credit = self.scenes[k][2]
         f = font(15, True)
         size = 15 if f.getlength(credit) < W - 40 else int(15 * (W - 40) / f.getlength(credit))
@@ -466,7 +466,7 @@ class Chapter:
         pin(d, px, py, r=46 * pop, mark=mark, alpha=ramp(t, t0 + 0.3, 0.3))
 
     def card_background(self):
-        bg = Image.new("RGB", (W, H), (12, 16, 30))
+        bg = Image.new("RGB", (W, H), (22, 22, 29))
         d = ImageDraw.Draw(bg)
         for y in range(0, H, 4):
             v = y / H
@@ -537,7 +537,7 @@ class Chapter:
 
     # ------------------------------------------------------------ the chart
     def draw_chart(self, t, t0, t1):
-        img = Image.new("RGB", (W, H), (12, 16, 30)).convert("RGBA")
+        img = Image.new("RGB", (W, H), (22, 22, 29)).convert("RGBA")
         d = ImageDraw.Draw(img)
         x0, scale = 380, 1100 / 400          # 0 km at x0; 400 km is 1100 px
         top, pitch, bh = 196, 66, 46
@@ -546,7 +546,7 @@ class Chapter:
         axis_y = top + 9 * pitch - 6
         for km in (0, 100, 200, 300, 400):
             x = x0 + km * scale
-            d.line([(x, top - 20), (x, axis_y)], fill=(70, 78, 98, 255), width=2 if km else 4)
+            d.line([(x, top - 20), (x, axis_y)], fill=(82, 82, 89, 255), width=2 if km else 4)
             text(d, (x, axis_y + 32), f"{km} km" if km else "0", 26, fill=(170, 178, 196), anchor="ms", bold=True)
         appear = {"飯田市": self.t_iida_bar, "東京駅": self.t_tokyo_bar, "西脇市": self.t_nishiwaki,
                   "静岡市": self.t_shizuoka, "関市": self.t_seki, "名古屋駅": self.t_nagoya}
@@ -573,7 +573,7 @@ class Chapter:
             tag = f"+{half_up(self.diff)} km"
             tw = font(38).getlength(tag)
             d.rounded_rectangle((xt, yt - 4, xt + tw + 32, yt + bh + 4), radius=12, outline=WHITE + (int(255 * a),),
-                                width=4, fill=(30, 36, 56, int(255 * a)))
+                                width=4, fill=(41, 41, 48, int(255 * a)))
             text(d, (xt + 16 + tw / 2, yt + bh / 2), tag, 38, anchor="mm", alpha=a)
         # the five near the top differ by less than 5 km
         a = ramp(t, self.t_close, 0.3)
@@ -596,7 +596,7 @@ class Chapter:
         cam = COUNCIL
         # legend first
         a = ramp(t, t0 + 0.2, 0.4)
-        d.rounded_rectangle((60, 60, 760, 170), radius=14, fill=(5, 8, 18, int(200 * a)))
+        d.rounded_rectangle((60, 60, 760, 170), radius=14, fill=(22, 22, 29, int(200 * a)))
         d.rectangle((84, 88, 134, 138), fill=CANDIDATE + (int(255 * a),))
         text(d, (156, 92), "首都機能の移転先の候補地 (1999年)", 34, alpha=a, anchor="la")
         text(d, (156, 134), "おおよその範囲", 26, fill=(200, 206, 220), alpha=a, anchor="la", bold=True)
@@ -622,7 +622,7 @@ class Chapter:
         u = ease((t - t_on) / 0.4)                     # slot K lights over 0.4 s
         lit = K - 1 + (1 if t >= t_on else 0)
         A = lambda v: int(v * alpha)
-        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(5, 7, 14, A(175)))
+        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(22, 22, 29, A(175)))
         text(d, (x0 + 20, y0 + 52), "測り方", 36, alpha=alpha, anchor="ls")
         text(d, (x1 - 20, y0 + 54), f"{lit}/7", 44, fill=YELLOW, alpha=alpha, anchor="rs")
         for k, name in enumerate(PANEL_NAMES):
@@ -634,8 +634,8 @@ class Chapter:
             d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(0, 0, 0, A(120)), outline=YELLOW + (A(255),), width=3)
             if on > 0:
                 d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=YELLOW + (A(255 * on),),
-                          outline=(5, 6, 12, A(255 * on)), width=2)
-            text(d, (cx, cy + 1), str(k + 1), 17, fill=mix(YELLOW, (10, 12, 24)), alpha=alpha, anchor="mm", bold=True)
+                          outline=(22, 22, 29, A(255 * on)), width=2)
+            text(d, (cx, cy + 1), str(k + 1), 17, fill=mix(YELLOW, (22, 22, 29)), alpha=alpha, anchor="mm", bold=True)
             text(d, (cx + 26, cy), name, 28, fill=mix((150, 158, 176), WHITE), alpha=alpha, anchor="lm", bold=True)
 
 def main():

@@ -41,8 +41,8 @@ MESH = "/sata_hdd_24tb/hf_data/__published/estat-census-mesh-2020/data/parquet/T
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-WHITE, YELLOW, PALE = (255, 255, 255), (255, 226, 40), (205, 214, 232)
-SEA, EMPTY, LIVED = np.array([16, 34, 66]), np.array([248, 243, 228]), np.array([176, 52, 38])
+WHITE, YELLOW, PALE = (255, 255, 255), (255, 238, 84), (205, 214, 232)
+SEA, EMPTY, LIVED = np.array([18, 71, 74]), np.array([248, 243, 228]), np.array([176, 52, 38])
 RED = (255, 43, 43)
 RENDER_CREDIT = 34                                     # the renderer's credit bar (creditBar: true)
 RANK = json.loads((IDEA / "trial/out/rank.json").read_text())
@@ -90,7 +90,7 @@ def card(im, x, y, title, sub, alpha, title_col=WHITE, size=52):
     d = ImageDraw.Draw(im)
     w = max(font(size).getlength(title), font(30, True).getlength(sub) if sub else 0) + 64
     h = size + (58 if sub else 0) + 44
-    d.rounded_rectangle((x, y, x + w, y + h), 16, fill=(8, 14, 28, int(215 * alpha)),
+    d.rounded_rectangle((x, y, x + w, y + h), 16, fill=(22, 22, 29, int(215 * alpha)),
                         outline=(150, 166, 200, int(255 * alpha)), width=2)
     text(d, (x + 32, y + 22), title, size, fill=title_col, alpha=alpha)
     if sub:
@@ -103,7 +103,7 @@ def tag(im, alpha=1.0):
     s, size = "地理異変探索室", 34
     w = font(size).getlength(s)
     x1, y0 = W - 56, 52
-    d.rounded_rectangle((x1 - w - 44, y0, x1, y0 + size + 30), 10, fill=(10, 12, 18, int(225 * alpha)),
+    d.rounded_rectangle((x1 - w - 44, y0, x1, y0 + size + 30), 10, fill=(22, 22, 29, int(225 * alpha)),
                         outline=YELLOW + (int(255 * alpha),), width=3)
     text(d, (x1 - w - 22, y0 + 12), s, size, fill=YELLOW, alpha=alpha)
 
@@ -284,7 +284,7 @@ class Opening:
     def neither_frame(self, t):
         t0 = self.at("neither")
         k = ramp(t, t0 - 0.1, 0.6)
-        im = Image.new("RGBA", (W, H), (4, 6, 12, 255))
+        im = Image.new("RGBA", (W, H), (22, 22, 29, 255))
         for i, (name, label, r) in enumerate([("jukai", "富士の樹海", JUKAI_R), ("alps", "南アルプス", ALPS_R)]):
             f = self.cut(name, self.cuts[name]["start"] + self.cuts[name]["dur"] - 0.6).convert("RGB")
             f = f.crop((W * 0.18, 0, W * 0.82, H)).resize((int(W * 0.64 / 1.3), int(H / 1.3)), Image.LANCZOS)
@@ -338,7 +338,7 @@ class Opening:
             if l["start"] - 0.05 <= t <= l["start"] + l["dur"] + 0.25:
                 text(d, (W / 2, 1012), l["text"], 44 if len(l["text"]) < 36 else 40, anchor="ms", stroke=5)
         # the credit bar, always at the bottom
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         f = font(15, True)
         size = 15 if f.getlength(CREDIT) < W - 40 else int(15 * (W - 40) / f.getlength(CREDIT))
         text(d, (W / 2, H - 9), CREDIT, size, fill=(160, 172, 196), anchor="ms", bold=True)

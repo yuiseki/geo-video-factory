@@ -42,7 +42,7 @@ LINES = BODY / "out" / "ch01" / "lines.json"
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-YELLOW, CYAN, RED, WHITE = (255, 210, 63), (120, 214, 255), (255, 70, 60), (255, 255, 255)
+YELLOW, CYAN, RED, WHITE = (255, 238, 84), (120, 214, 255), (255, 70, 60), (255, 255, 255)
 GREY = (150, 156, 170)
 R_KM = 6371.0
 
@@ -118,7 +118,7 @@ def text(d, xy, s, size, fill=WHITE, anchor="la", bold=False, alpha=1.0, stroke=
     if alpha <= 0.01:
         return
     d.text(xy, s, font=font(size, bold), fill=tuple(fill[:3]) + (int(255 * alpha),), anchor=anchor,
-           stroke_width=stroke, stroke_fill=(5, 6, 12, int(230 * alpha)) if stroke else None)
+           stroke_width=stroke, stroke_fill=(22, 22, 29, int(230 * alpha)) if stroke else None)
 
 
 # ---------------------------------------------------------------- the lights (from ../../opening/compose.py)
@@ -153,7 +153,7 @@ def base_lights() -> Image.Image:
     glow = core.filter(ImageFilter.GaussianBlur(10))
     halo = core.filter(ImageFilter.GaussianBlur(40))
     img = np.empty((bh, bw, 3), np.float32)
-    img[:] = np.array([0.02, 0.03, 0.07], np.float32)
+    img[:] = np.array([22 / 255, 22 / 255, 29 / 255], np.float32)
     for im, col in ((core, (1.0, 0.95, 0.82)), (glow, (1.44, 0.9, 0.315)), (halo, (1.08, 0.42, 0.096))):
         a = np.asarray(im, np.float32) / 255
         for k in range(3):
@@ -210,7 +210,7 @@ class Lights:
         s = k / cam.z
         cx = (cam.lon - BASE_LON) * COS0 * k
         cy = (BASE_LAT_MAX - cam.lat) * k
-        out = crop_resize(im, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(5, 8, 18))
+        out = crop_resize(im, (cx - W / 2 * s, cy - H / 2 * s, cx + W / 2 * s, cy + H / 2 * s), fill=(22, 22, 29))
         # shrinking the picture averages the thin lights away; brighten as the camera pulls out to keep Japan readable
         g = 1 + 0.9 * min(max((60 - cam.z) / 32, 0), 1)
         if g > 1.01:
@@ -292,12 +292,12 @@ def pin(d, px, py, r=22, fill=YELLOW, mark="", alpha=1.0):
     if alpha <= 0.01:
         return
     a = int(255 * alpha)
-    f, o = tuple(fill[:3]) + (a,), (5, 6, 12, a)
+    f, o = tuple(fill[:3]) + (a,), (22, 22, 29, a)
     cx, cy = px, py - r * 2.1
     d.polygon([(px, py), (cx - r * 0.78, cy + r * 0.6), (cx + r * 0.78, cy + r * 0.6)], fill=f, outline=o, width=3)
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=f, outline=o, width=3)
     d.polygon([(px, py - 4), (cx - r * 0.7, cy + r * 0.55), (cx + r * 0.7, cy + r * 0.55)], fill=f)
-    d.ellipse([cx - r * 0.36, cy - r * 0.36, cx + r * 0.36, cy + r * 0.36], fill=(10, 12, 24, a))
+    d.ellipse([cx - r * 0.36, cy - r * 0.36, cx + r * 0.36, cy + r * 0.36], fill=(22, 22, 29, a))
 
 
 def polyline(d, pts, colour, alpha, width, dash=None):
@@ -486,7 +486,7 @@ class Chapter:
             if l["start"] <= t <= l["start"] + l["dur"]:
                 for k, row in enumerate(reversed(wrap(l["text"]))):
                     text(d, (W / 2, 1006 - 60 * k), row, 46, anchor="ms", stroke=6)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         f = font(15, True)
         size = 15 if f.getlength(credit) < W - 40 else int(15 * (W - 40) / f.getlength(credit))
         text(d, (W / 2, H - 9), credit, size, fill=(160, 172, 196), anchor="ms", bold=True)
@@ -511,7 +511,7 @@ class Chapter:
         ring = [cam.xy(*p) for p in circle_points(*CENTRE, RADIUS_KM)]
         if g > 0:
             pts = partial(ring, ease(g) if g < 1 else 1)
-            polyline(d, pts, (5, 6, 12), 0.9, 11)
+            polyline(d, pts, (22, 22, 29), 0.9, 11)
             polyline(d, pts, YELLOW, 1.0, 6)
         cx, cy = cam.xy(*CENTRE)
         # radii to the three ends that fix the circle, each on its name
@@ -521,7 +521,7 @@ class Chapter:
             gr = ease((t - first) / 0.8)
             if gr > 0:
                 pts = partial([cam.xy(*p) for p in geodesic(CENTRE, ENDS[k]["ll"])], gr)
-                polyline(d, pts, (5, 6, 12), 0.8, 8, dash=(16, 10))
+                polyline(d, pts, (22, 22, 29), 0.8, 8, dash=(16, 10))
                 polyline(d, pts, YELLOW, 1.0, 4, dash=(16, 10))
         if a_rad > 0:
             mid = geodesic(CENTRE, ENDS["etorofu"]["ll"])[30]
@@ -535,7 +535,7 @@ class Chapter:
             ext = RADIUS_KM / full
             line = [cam.xy(*p) for p in geodesic(CENTRE, e)]
             rest = [cam.xy(*p) for p in geodesic(e, geodesic(CENTRE, e, n=1, extend=ext)[-1])]
-            polyline(d, partial(line, go), (5, 6, 12), 0.8, 8, dash=(16, 10))
+            polyline(d, partial(line, go), (22, 22, 29), 0.8, 8, dash=(16, 10))
             polyline(d, partial(line, go), WHITE, 1.0, 4, dash=(16, 10))
             gr = ease((t - self.t_inside) / 0.7)
             if gr > 0:
@@ -562,12 +562,12 @@ class Chapter:
                 glow = 1 + 0.35 * bump(t, self.t_named.get(k, -9), 0.5) + 0.35 * bump(t, self.t_three, 0.5)
                 r = 13 * glow
                 d.ellipse((x - r - 8, y - r - 8, x + r + 8, y + r + 8), fill=(255, 255, 255, 60))
-                d.ellipse((x - r, y - r, x + r, y + r), fill=WHITE + (255,), outline=(5, 6, 12, 255), width=3)
+                d.ellipse((x - r, y - r, x + r, y + r), fill=WHITE + (255,), outline=(22, 22, 29, 255), width=3)
             else:
                 r = 11 * (1 + 0.5 * pop)
                 hi = bump(t, self.t_okino, 0.6) if k == "okinotori" else 0
                 col = WHITE if t < self.t_draw0 else GREY
-                d.ellipse((x - r, y - r, x + r, y + r), fill=(10, 12, 24, int(255 * a)),
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(22, 22, 29, int(255 * a)),
                           outline=tuple(col) + (int(255 * a),), width=4)
                 if hi > 0:
                     rr = r + 10 + 18 * hi
@@ -587,13 +587,13 @@ class Chapter:
             n0, s0, lo = IZU
             (x, y0), (_, y1) = cam.xy(n0, lo), cam.xy(s0, lo)
             y1 = y0 + (y1 - y0) * ease((t - self.t_izu) / 0.5)
-            for wdt, col in ((8, (5, 6, 12)), (4, WHITE)):
+            for wdt, col in ((8, (22, 22, 29)), (4, WHITE)):
                 c = tuple(col) + (int(255 * a),)
                 d.line([(x - 14, y0), (x, y0), (x, y1), (x - 14, y1)], fill=c, width=wdt, joint="curve")
             text(d, (x + 20, (y0 + y1) / 2), "伊豆諸島", 40, fill=WHITE, alpha=a, anchor="lm", stroke=6)
             for name, ll in IZU_SOUTH:
                 ix, iy = cam.xy(*ll)
-                d.ellipse((ix - 7, iy - 7, ix + 7, iy + 7), fill=WHITE + (int(255 * a),), outline=(5, 6, 12, int(255 * a)),
+                d.ellipse((ix - 7, iy - 7, ix + 7, iy + 7), fill=WHITE + (int(255 * a),), outline=(22, 22, 29, int(255 * a)),
                           width=2)
                 text(d, (ix + 14, iy), name, 26, fill=WHITE, alpha=a, anchor="lm", bold=True, stroke=5)
         # the centre: a pin drops on 「円の中心は」
@@ -618,7 +618,7 @@ class Chapter:
         row = 41
         y1 = y0 + 70 + row * 7 + 6
         hi = bump(t, self.t_panel + 0.2, 0.8)
-        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(5, 7, 14, int(175 * a)),
+        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(22, 22, 29, int(175 * a)),
                             outline=(255, 255, 255, int(255 * a * hi)) if hi > 0 else None, width=4)
         lit_u = ease((t - self.t_lit) / 0.4)                 # 0 -> 1: slot 1 lighting
         lit = 1 if t >= self.t_lit else 0
@@ -634,8 +634,8 @@ class Chapter:
             d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=fill, outline=YELLOW + (int(255 * a * (1 - u)),),
                       width=3)
             if u > 0:
-                d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(5, 6, 12, int(255 * a * u)), width=2)
-            num = tuple(int(YELLOW[c] + ((10, 12, 24)[c] - YELLOW[c]) * u) for c in range(3))
+                d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(22, 22, 29, int(255 * a * u)), width=2)
+            num = tuple(int(YELLOW[c] + ((22, 22, 29)[c] - YELLOW[c]) * u) for c in range(3))
             text(d, (cx, cy + 1), str(k + 1), 17, fill=num, alpha=a, anchor="mm", bold=True)
             col = tuple(int((150, 158, 176)[c] + (255 - (150, 158, 176)[c]) * u) for c in range(3))
             text(d, (cx + 26, cy), name, 28, fill=col, alpha=a, anchor="lm", bold=True)

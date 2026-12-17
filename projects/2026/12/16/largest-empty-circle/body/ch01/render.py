@@ -146,7 +146,7 @@ def counter(d, t, a, white=1.0, pulse=0.0):
 def mini_legend(d, x, y, a=1.0, lit=None, labels=("人が住む 1 km 四方のマス", "誰も住んでいない陸地"), card=True):
     if card and a > 0.01:
         d.rounded_rectangle((x - 18, y - 12, x + 60 + max(font(36).getlength(l) for l in labels) + 22, y + 62 + 38 + 12), 14,
-                            fill=(8, 14, 28, int(220 * a)), outline=(150, 166, 200, int(255 * a)), width=2)
+                            fill=(22, 22, 29, int(220 * a)), outline=(150, 166, 200, int(255 * a)), width=2)
     for k, (col, label) in enumerate([(c.LIVED, labels[0]), (c.EMPTY, labels[1])]):
         yy = y + k * 62
         sz = 38 * (1.25 if lit == k else 1.0)
@@ -156,7 +156,7 @@ def mini_legend(d, x, y, a=1.0, lit=None, labels=("人が住む 1 km 四方の�
 
 
 def panel(d, box, a=1.0, outline=(150, 166, 200)):
-    d.rounded_rectangle(box, 20, fill=(8, 14, 28, int(235 * a)), outline=outline + (int(255 * a),), width=2)
+    d.rounded_rectangle(box, 20, fill=(22, 22, 29, int(235 * a)), outline=outline + (int(255 * a),), width=2)
 
 
 def hbar(d, x0, y, full, val, h, col, a=1.0, prog=1.0, scale=100.0):
@@ -395,7 +395,7 @@ def dots_layer():
             x, y = c.CellMap.px(v, c.LON0 + (j + 0.5) / 320, c.LAT1 - (i + 0.5) / 480)
             if 0 <= x < W and 0 <= y < H:
                 dd.ellipse((x - 4, y - 4, x + 4, y + 4), fill=(255, 255, 255, 255))
-                dd.ellipse((x - 3, y - 3, x + 3, y + 3), fill=(10, 12, 24, 255))
+                dd.ellipse((x - 3, y - 3, x + 3, y + 3), fill=(22, 22, 29, 255))
     _dots["l"] = layer
     return layer
 

@@ -172,11 +172,11 @@
       25
      ],
      "colors": [
-      "#2b2f3a",
+      "#303039",
       "#3b5b92",
       "#4f8fc0",
       "#7cc4c9",
-      "#f2d27a",
+      "#f2eeba",
       "#ff7a45"
      ],
      "extrude": true,
@@ -22315,7 +22315,7 @@
      ],
      "fill": "#ffffff",
      "fillOpacity": 1,
-     "outline": "#182338",
+     "outline": "#16161d",
      "width": 3,
      "show": [
       0,
@@ -22447,7 +22447,7 @@
        35.767187
       ]
      ],
-     "color": "#ffd23f",
+     "color": "#ffee54",
      "width": 7,
      "draw": [
       0.1349,
@@ -22523,11 +22523,11 @@
       25
      ],
      "colors": [
-      "#2b2f3a",
+      "#303039",
       "#3b5b92",
       "#4f8fc0",
       "#7cc4c9",
-      "#f2d27a",
+      "#f2eeba",
       "#ff7a45"
      ],
      "extrude": true,

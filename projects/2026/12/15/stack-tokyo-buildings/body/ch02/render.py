@@ -8,7 +8,7 @@ Scenes (each starts on its line of the narration, found by its words, so a re-sy
   uses     horizontal bars: the tower's height by use, the bar spoken about in its use colour, the others grey
   tall     a card: the buildings of 100 m or more, and how many
   tall587  those buildings stacked into their own tower, stopping under the edge of space (100 km)
-  bands    vertical bars: the share of the tower by height band, under 10 m in amber
+  bands    vertical bars: the share of the tower by height band, under 10 m in coral
   half     the tower stacked from the tallest down: how many buildings reach half its height
   map      every building from above; the low ones (under 10 m) stay lit
 Every number is computed from common.tower_data() (the tower the narration describes), none is written here.
@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, G, GREY, H, PALE, SPACE, TX, W, WHITE, ease, font, ramp, text  # noqa: E402
+from common import CORAL, G, GREY, H, PALE, SPACE, TX, W, WHITE, ease, font, ramp, text  # noqa: E402
 
 CH = C.Chapter(2)
 TD = C.tower_data()
@@ -92,7 +92,7 @@ class TowerScene:
             im = C.sky(view)
             C.draw_tower(im, N_ALL, self.s, colour=colour, min_w=MIN_W)
             imgs.append(np.asarray(im).copy())
-        self.amber, self.use = imgs
+        self.coral, self.use = imgs
         self.t_legend = at("使い道ごと", "タテモノノ")
         self.t_wave = at("使い道ごと", "イロワケ")
         self.t_house = at("いちばん多い", "ジュウタクデス")
@@ -100,7 +100,7 @@ class TowerScene:
     def __call__(self, t):
         u = ease((t - self.t_wave) / 1.8)
         yw = int(G - (G - self.ytop + 4) * u)            # rows below yw are recoloured
-        arr = self.amber.copy()
+        arr = self.coral.copy()
         if u > 0:
             arr[yw:G] = self.use[yw:G]
         im = Image.fromarray(arr).convert("RGB")
@@ -190,14 +190,14 @@ class UsesScene:
             cap = "人の住む建物 (店舗併用まで)" if show80 else "住宅 + 共同住宅"
             text(d, (1570, 86), cap, 40 if show80 else 44, anchor="ms", alpha=a70)
             k = 0.8 + 0.2 * ease((t - (self.t_80 if show80 else self.t_70)) / 0.3)
-            text(d, (1570, 196), pct((with_shops if show80 else homes) / TOT_KM), int(100 * k), fill=AMBER,
+            text(d, (1570, 196), pct((with_shops if show80 else homes) / TOT_KM), int(100 * k), fill=CORAL,
                  anchor="ms", alpha=a70)
         return im, (C.CREDIT_BUILDINGS, ILLUST)
 
 
 def backdrop():
     g = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([10, 16, 32]), np.array([4, 6, 14])
+    top, bot = np.array([36, 36, 44]), np.array([17, 17, 22])
     arr = (top + (bot - top) * g) * np.ones((1, W, 1))
     return Image.fromarray(arr.astype(np.uint8)).convert("RGB")
 
@@ -221,7 +221,7 @@ class TallCard:
         a = ramp(t, self.t_n, 0.25)
         if a > 0:
             k = 0.75 + 0.25 * ease((t - self.t_n) / 0.3)
-            text(d, (1000, 700), f"{N_TALL:,}", int(170 * k), fill=AMBER, anchor="ls", alpha=a)
+            text(d, (1000, 700), f"{N_TALL:,}", int(170 * k), fill=CORAL, anchor="ls", alpha=a)
             text(d, (1000 + font(int(170 * k)).getlength(f"{N_TALL:,}") + 24, 700), "棟", int(80 * k), anchor="ls",
                  alpha=a)
         return im, (C.CREDIT_BUILDINGS, ILLUST)
@@ -256,14 +256,14 @@ class TallTower:
             ys = np.arange(int(G - hm * self.s), G)
             bi = np.searchsorted(self.tops, (G - ys - 0.5) / self.s)
             arr = np.asarray(im).copy()
-            shade = np.where(bi % 2 == 0, 1.0, 0.78)[:, None] * np.array([250, 214, 150])[None, :]
+            shade = np.where(bi % 2 == 0, 1.0, 0.78)[:, None] * np.array([250, 150, 136])[None, :]
             arr[ys[:, None], np.arange(TX - 30, TX + 30)[None, :], :3] = shade[:, None, :].astype(np.uint8)
             im = Image.fromarray(arr)
             d = ImageDraw.Draw(im, "RGBA")
         C.tower_hud(d, hm, n)
         ytip = G - hm * self.s
         a = ramp(t, self.t_lab, 0.4)
-        text(d, (TX + 60, ytip + 50), "超高層ビルだけの塔", 48, fill=AMBER, alpha=a, stroke=4)
+        text(d, (TX + 60, ytip + 50), "超高層ビルだけの塔", 48, fill=CORAL, alpha=a, stroke=4)
         text(d, (TX + 60, ytip + 106), f"{N_TALL:,} 棟", 40, alpha=a, stroke=4)
         a = ramp(t, self.t_gap, 0.4)
         if a > 0:
@@ -298,7 +298,7 @@ class BandsScene:
             sh = BAND_SHARE[k]
             hp = 100 * sh * self.PX * g
             v = hi if k == 0 else 0
-            col = tuple(int(GREY[j] + (AMBER[j] - GREY[j]) * v) for j in range(3))
+            col = tuple(int(GREY[j] + (CORAL[j] - GREY[j]) * v) for j in range(3))
             d.rectangle((x, self.BASE - max(2, hp), x + self.BW, self.BASE), fill=col + (255,))
             text(d, (x + self.BW / 2, self.BASE - hp - 18), f"{100 * sh:.1f} %", 48 if k == 0 else 40,
                  fill=col if v > 0.5 else WHITE, anchor="ms", alpha=g)
@@ -310,7 +310,7 @@ class BandsScene:
             im.paste(self.ill, (1640 - self.ill.width // 2, 320 + C.bob(t, 0, 6)), self.ill)
             d = ImageDraw.Draw(im, "RGBA")
             text(d, (1640, 530), "高さ10 m未満", 44, anchor="ms", alpha=a)
-            text(d, (1640, 640), f"{man(N_LOW)}棟", 96, fill=AMBER, anchor="ms", alpha=a)
+            text(d, (1640, 640), f"{man(N_LOW)}棟", 96, fill=CORAL, anchor="ms", alpha=a)
             b = ramp(t, self.t_share, 0.3)
             text(d, (1640, 725), f"塔の {100 * BAND_SHARE[0]:.0f} %", 52, anchor="ms", alpha=a * b)
         return im, (C.CREDIT_BUILDINGS, ILLUST)
@@ -344,40 +344,41 @@ class HalfScene:
         text(d, (self.X0 + 20, self.Y1 - 50), "塔の高さ", 40, fill=PALE)
         C.dashed_h(d, self.yh, WHITE + (200,), x0=self.X0, x1=self.X1, dash=16, gap=12, width=2)
         text(d, (self.X1 - 10, self.yh - 16), "塔の半分の高さ", 40, anchor="rs")
-        # the curve: amber up to half, grey after the line is spoken
+        # the curve: coral up to half, grey after the line is spoken
         u = ease((t - self.c0) / max(0.3, self.c1 - self.c0))
         m = int(np.searchsorted(self.px, self.X0 + (self.xh - self.X0) * u))
         pts = list(zip(self.px[:m + 1], self.py[:m + 1]))
         if len(pts) > 1:
-            d.line(pts, fill=AMBER + (255,), width=7, joint="curve")
+            d.line(pts, fill=CORAL + (255,), width=7, joint="curve")
         a = ramp(t, self.c1 + 0.8, 0.6)
         if a > 0:
             j = int(np.searchsorted(self.px, self.xh))
             d.line(list(zip(self.px[j:], self.py[j:])), fill=GREY + (int(255 * a),), width=5)
         a = ramp(t, self.t_n, 0.3)
         if a > 0:
-            C.dotted(d, (self.xh, self.yh), (self.xh, self.Y0), AMBER + (int(255 * a),), step=14, r=3)
-            d.ellipse((self.xh - 12, self.yh - 12, self.xh + 12, self.yh + 12), fill=AMBER + (int(255 * a),))
+            C.dotted(d, (self.xh, self.yh), (self.xh, self.Y0), CORAL + (int(255 * a),), step=14, r=3)
+            d.ellipse((self.xh - 12, self.yh - 12, self.xh + 12, self.yh + 12), fill=CORAL + (int(255 * a),))
             k = 0.8 + 0.2 * ease((t - self.t_n) / 0.3)
-            text(d, (self.xh + 30, self.yh + 120), f"{man(N_HALF)}棟", int(96 * k), fill=AMBER, alpha=a)
+            text(d, (self.xh + 30, self.yh + 120), f"{man(N_HALF)}棟", int(96 * k), fill=CORAL, alpha=a)
         return im, (C.CREDIT_BUILDINGS,)
 
 
 # ---------------------------------------------------------------- scene: the map, low buildings lit
 class MapScene:
     def __init__(self, t0):
+        import building_views
         import thumbs
         self.t0 = t0
         d = thumbs.load()
         low = {k: v[d["h"] < 10] for k, v in d.items()}
-        self.all = thumbs.dots(d, 1300, 1040)
+        self.all = building_views.dots(d, 1300, 1040)
         a = np.asarray(self.all).astype(np.float32)
         lum = a[..., 0] / 255
         grey = np.dstack([lum * 120, lum * 128, lum * 146, a[..., 3] * 0.6])
         self.grey = Image.fromarray(grey.astype(np.uint8))
-        self.low = thumbs.dots(low, 1300, 1040)
-        self.bg = Image.new("RGBA", (W, H), (2, 4, 10, 255))
-        self.bg.alpha_composite(thumbs.stars(seed=5, n=160).resize((W, H)))
+        self.low = building_views.dots(low, 1300, 1040)
+        self.bg = Image.new("RGBA", (W, H), (22, 22, 29, 255))
+        self.bg.alpha_composite(building_views.stars(seed=5, n=160).resize((W, H)))
         self.t_low = at("宇宙まで届けた", "ヒクイ", 0.75)
         self.t_lab = at("宇宙まで届けた", "ワタシタチガ", 0.55)
 
@@ -398,7 +399,7 @@ class MapScene:
         im = im.convert("RGB")
         d = ImageDraw.Draw(im, "RGBA")
         a = ramp(t, self.t_lab, 0.5)
-        text(d, (72, 150), "高さ10 m未満の建物", 48, fill=AMBER, anchor="ls", alpha=a, stroke=4)
+        text(d, (72, 150), "高さ10 m未満の建物", 48, fill=CORAL, anchor="ls", alpha=a, stroke=4)
         text(d, (68, 290), f"{man(N_LOW)}棟", 110, anchor="ls", alpha=a, stroke=6)
         b = ramp(t, self.t_low, 0.5)
         text(d, (72, 380), f"東京の塔の {100 * BAND_SHARE[0]:.0f} %", 52, anchor="ls", alpha=a * b, stroke=4)

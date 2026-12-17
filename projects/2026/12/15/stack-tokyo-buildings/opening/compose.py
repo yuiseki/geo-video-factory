@@ -17,7 +17,7 @@ Kept back (the video's answers): the whole tower's height, what it passes after 
 The tower is the real buildings in a random order (seed 1), each block its measured height; its width is the square
 root of the roof area, held at 28 px or more once the scale makes it thinner (it would vanish).
 
-Reads the shared cache tmp/.cache/plateau-heights/2025/ (../trial/fetch_heights.py) through ../thumbnails/thumbs.py,
+Reads the shared cache tmp/.cache/plateau-heights/2025/ (../trial/fetch_heights.py) through ../trial/records.py,
 and ../thumbnails/assets/ (Earth, Moon). Writes candidates/opening.mp4 (1920x1080, 30 fps, H.264 + MP3).
 """
 from __future__ import annotations
@@ -34,15 +34,15 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "thumbnails"))
-import thumbs  # noqa: E402
+sys.path.insert(0, str(HERE.parent / "body"))
+import building_views  # noqa: E402
 sys.path.insert(0, str(HERE.parent / "trial"))
 import records  # noqa: E402
 
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-AMBER, WHITE, PALE = (255, 196, 92), (255, 255, 255), (205, 214, 232)
+CORAL, WHITE, PALE = (255, 102, 85), (255, 255, 255), (205, 214, 232)
 ALL_BUILDINGS = 1_871_391            # PLATEAU 2025, the 23 wards, one per building with a height (../trial/records.py)
 R_EARTH, R_MOON, MOON_KM = 6371.0, 1737.4, 384_400
 G = 900                               # the ground line in the tower scene
@@ -95,18 +95,18 @@ class Opening:
         self.g = np.random.default_rng(5).uniform(0.72, 1.0, len(self.h))
         print("tower", self.top[-1] / 1000, "km")
         # the pictures that do not move
-        self.dots = [thumbs.dots({k: v[:int(len(v) * f)] for k, v in d.items()}, 1300, 1040)
+        self.dots = [building_views.dots({k: v[:int(len(v) * f)] for k, v in d.items()}, 1300, 1040)
                      for f in np.linspace(0.02, 1, 24)]
-        sky = thumbs.stars(seed=11).resize((W, H))
+        sky = building_views.stars(seed=11).resize((W, H))
         self.skyline = sky.copy()
-        self.skyline.alpha_composite(thumbs.city(d, W, H, horizon=700, exag=9.0, cam_back_km=6.0, cam_up_km=2.0))
-        self.city = thumbs.city(d, W, H, horizon=760, exag=9.0, cam_back_km=6.0, cam_up_km=2.0)
+        self.skyline.alpha_composite(building_views.city(d, W, H, horizon=700, exag=9.0, cam_back_km=6.0, cam_up_km=2.0))
+        self.city = building_views.city(d, W, H, horizon=760, exag=9.0, cam_back_km=6.0, cam_up_km=2.0)
         tex = np.asarray(Image.open(HERE.parent / "thumbnails" / "assets" / "earth_bluemarble_4096.jpg")
                          .convert("RGB")).astype(np.float32) / 255
         self.earth = tex
         self.moon_tex = np.asarray(Image.open(HERE.parent / "thumbnails" / "assets" / "moon_lroc_color_1k.jpg")
                                    .convert("RGB")).astype(np.float32) / 255
-        self.stars = thumbs.stars(seed=3, n=420).resize((W, H))
+        self.stars = building_views.stars(seed=3, n=420).resize((W, H))
         self.keys = self.height_keys()
 
     # ---------------------------------------------------------------- times
@@ -160,13 +160,13 @@ class Opening:
         # the sky darkens with the height in view
         lv = math.log10(max(alt, 100))
         u = min(max((lv - 2.6) / (5.0 - 2.6), 0), 1)            # 400 m .. 100 km
-        top = np.array([10, 22, 54]) * (1 - u) + np.array([2, 3, 8]) * u
-        hor = np.array([46, 74, 122]) * (1 - u) ** 1.5 + np.array([6, 10, 22]) * (1 - (1 - u) ** 1.5)
+        top = np.array([36, 36, 45]) * (1 - u) + np.array([12, 12, 16]) * u
+        hor = np.array([46, 74, 122]) * (1 - u) ** 1.5 + np.array([22, 22, 29]) * (1 - (1 - u) ** 1.5)
         grad = np.linspace(0, 1, G)[:, None, None]
         sky = (top + (hor - top) * grad) * np.ones((G, W, 1))
         img = np.zeros((H, W, 3), np.float32)
         img[:G] = sky
-        img[G:] = (6, 8, 14)
+        img[G:] = (22, 22, 29)
         im = Image.fromarray(img.astype(np.uint8)).convert("RGBA")
         if u > 0.3:
             st = np.asarray(self.stars).astype(np.float32)
@@ -221,7 +221,7 @@ class Opening:
                 else:
                     y = m * max(0.0, 1 - abs(v)) ** 1.4 * (1 + 0.08 * math.sin(v * 23) * (1 - abs(v)))
                 pts.append((cx + v * half, G - y * s))
-            fill = (58, 74, 110) if name == "富士山" else (88, 92, 104)
+            fill = (81, 81, 88) if name == "富士山" else (95, 95, 102)
             d.polygon(pts + [(cx + half, G), (cx - half, G)], fill=fill + (int(235 * a),))
             if name == "富士山":
                 snow = [(px, py) for px, py in pts if G - py > m * s * 0.6]
@@ -244,9 +244,9 @@ class Opening:
         if whole and not big.all():
             last_small = np.nonzero(~big)[0].max()
             ytop = G - (bottoms[last_small] + hp[last_small])
-            d.rectangle((TX - col_w / 2, ytop, TX + col_w / 2, G), fill=(236, 196, 132, 255))
+            d.rectangle((TX - col_w / 2, ytop, TX + col_w / 2, G), fill=(236, 132, 120, 255))
             for y in np.arange(G - 3, ytop, -5):                # a faint grain, so it reads as stacked
-                d.line((TX - col_w / 2, y, TX + col_w / 2, y), fill=(190, 150, 96, 255), width=1)
+                d.line((TX - col_w / 2, y, TX + col_w / 2, y), fill=(187, 85, 73, 255), width=1)
         for i in np.nonzero(big)[0][-400:]:
             self.block(d, i, G - bottoms[i], hp[i], s)
         if fall > 0 and whole < len(self.h):                   # the next one dropping into place
@@ -258,15 +258,15 @@ class Opening:
             glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
             gd = ImageDraw.Draw(glow)
             ytop = G - self.top[whole - 1] * s if whole else G
-            gd.rectangle((TX - 26, ytop, TX + 26, G), fill=(255, 190, 90, 60))
+            gd.rectangle((TX - 26, ytop, TX + 26, G), fill=(255, 102, 85, 60))
             im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(14)))
-            ImageDraw.Draw(im).rectangle((TX - col_w / 2, ytop, TX + col_w / 2, G), fill=(240, 202, 140, 255))
+            ImageDraw.Draw(im).rectangle((TX - col_w / 2, ytop, TX + col_w / 2, G), fill=(240, 142, 128, 255))
 
     def block(self, d, i, ybot, hp, s):
         wp = max(28.0, self.wm[i] * s)
         g = self.g[i]
         x0, x1 = TX - wp / 2, TX + wp / 2
-        d.rectangle((x0, ybot - hp, x1, ybot), fill=(int(250 * g), int(214 * g), int(150 * g), 255),
+        d.rectangle((x0, ybot - hp, x1, ybot), fill=(*(int(v * g) for v in (250, 150, 136)), 255),
                     outline=(70, 48, 24, 255), width=2 if hp > 12 else 1)
         if hp > 26:                                             # floors and windows (about 3.2 m a floor)
             fl = max(8.0, 3.2 * s)
@@ -330,9 +330,9 @@ class Opening:
         rx, ry = jx - ex, jy - ey
         rr = math.hypot(rx, ry) or 1
         dx, dy = rx / rr, ry / rr
-        d.line((jx, jy, jx + dx * ln, jy + dy * ln), fill=AMBER + (255,), width=max(3, int(6 - 3 * u)))
+        d.line((jx, jy, jx + dx * ln, jy + dy * ln), fill=CORAL + (255,), width=max(3, int(6 - 3 * u)))
         a = 1 - ramp(t, self.at("moon") - 0.6, 0.6)
-        text(d, (jx + 40, jy + dy * ln - 10), "いまの塔 (高さ100 km)", 36, fill=AMBER, alpha=a * ramp(t, t0 + 0.8),
+        text(d, (jx + 40, jy + dy * ln - 10), "いまの塔 (高さ100 km)", 36, fill=CORAL, alpha=a * ramp(t, t0 + 0.8),
              stroke=4)
         # to the Moon: a dotted line and a question, the length of the whole tower is not shown
         ma = ramp(t, self.at("moon"), 0.5)
@@ -359,14 +359,14 @@ class Opening:
         a = ramp(t, c0 - 0.2) * (1 - ramp(t, self.at("stack") - 0.5, 0.4))
         if a > 0:
             v = ALL_BUILDINGS * ease((t - c0) / (c1 - c0))
-            text(d, (72, 66), "東京23区の、高さの分かる建物", 36, fill=AMBER, alpha=a, stroke=4)
+            text(d, (72, 66), "東京23区の、高さの分かる建物", 36, fill=CORAL, alpha=a, stroke=4)
             text(d, (68, 108), f"{v:,.0f}", 108, alpha=a, stroke=6)
             text(d, (76 + font(108).getlength(f"{ALL_BUILDINGS:,}"), 170), "件", 52, alpha=a, stroke=4)
         # the tower: its height, how many are on it, and how many of the 1.87 million that is
         t_stack = self.at("stack", "イットオ")
         a = ramp(t, t_stack - 0.2) * (1 - ramp(t, self.at("where") + 0.2, 0.5))
         if a > 0:
-            text(d, (72, 60), "塔の高さ", 36, fill=AMBER, alpha=a, stroke=4)
+            text(d, (72, 60), "塔の高さ", 36, fill=CORAL, alpha=a, stroke=4)
             text(d, (68, 100), fmt_h(hm), 100, alpha=a, stroke=6)
             text(d, (72, 236), f"積んだ建物  {whole:,} 棟", 40, alpha=a, stroke=4)
             # the bar of the 1.87 million, with the part used so far
@@ -374,18 +374,18 @@ class Opening:
             frac = whole / ALL_BUILDINGS
             few = ramp(t, self.at("few", "マダ"), 0.4) * (1 - ramp(t, self.at("where") - 0.4, 0.4))
             d.rounded_rectangle((bx, by, bx + bw, by + 26), 6, outline=PALE + (int(255 * a),), width=2)
-            d.rectangle((bx + 2, by + 2, bx + 2 + max(2, (bw - 4) * frac), by + 24), fill=AMBER + (int(255 * a),))
+            d.rectangle((bx + 2, by + 2, bx + 2 + max(2, (bw - 4) * frac), by + 24), fill=CORAL + (int(255 * a),))
             text(d, (bx + bw + 16, by + 24), "187万件", 30, fill=PALE, alpha=a, bold=True, stroke=3)
             if few > 0:
                 pct = 100 * frac
-                text(d, (bx, by + 84), f"{pct:.2f} %", 56, fill=AMBER, alpha=few, stroke=5)
+                text(d, (bx, by + 84), f"{pct:.2f} %", 56, fill=CORAL, alpha=few, stroke=5)
                 text(d, (bx + font(56).getlength(f"{pct:.2f} %") + 16, by + 80), "しか使っていない", 40,
                      alpha=few, stroke=4)
         # the source, on the words that name it
         pa = ramp(t, self.at("promise", "クニノ"), 0.4)
         if pa > 0:
             x, y = W / 2 - 330, 770 - 16 * (1 - pa)
-            d.rounded_rectangle((x, y, x + 660, y + 130), 14, fill=(14, 22, 40, int(230 * pa)),
+            d.rounded_rectangle((x, y, x + 660, y + 130), 14, fill=(22, 22, 29, int(230 * pa)),
                                 outline=(120, 140, 180, int(255 * pa)), width=2)
             text(d, (x + 330, y + 56), "PLATEAU", 46, anchor="ms", alpha=pa)
             text(d, (x + 330, y + 104), "国土交通省の3D都市モデル (2025年度、東京23区)", 26, fill=PALE,
@@ -395,7 +395,7 @@ class Opening:
             if l["start"] - 0.05 <= t <= l["start"] + l["dur"] + 0.25:
                 text(d, (W / 2, 1010), l["text"], 44 if len(l["text"]) < 36 else 40, anchor="ms", stroke=5)
         # the credit bar, always at the bottom
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         f = font(15, True)
         size = 15 if f.getlength(CREDIT) < W - 40 else int(15 * (W - 40) / f.getlength(CREDIT))
         text(d, (W / 2, H - 9), CREDIT, size, fill=(160, 172, 196), anchor="ms", bold=True)
@@ -407,8 +407,8 @@ class Opening:
         hm, whole = 0.0, 0
         if t < t_kinds + 0.8:
             k = min(len(self.dots) - 1, int(len(self.dots) * ease((t - 0.4) / (self.at("count", "アリマ") - 0.4))))
-            im = Image.new("RGBA", (W, H), (2, 4, 10, 255))
-            im.alpha_composite(thumbs.stars(seed=5, n=160).resize((W, H)))
+            im = Image.new("RGBA", (W, H), (22, 22, 29, 255))
+            im.alpha_composite(building_views.stars(seed=5, n=160).resize((W, H)))
             im.alpha_composite(self.dots[k], (560, 10))
             if t > t_kinds:
                 im = Image.blend(im, self.skyline_at(t), ease((t - t_kinds) / 0.8))

@@ -39,7 +39,7 @@ def dark(frame, k):
     return Image.eval(frame, lambda v: int(v * k))
 
 
-def box(d, xy, fill=(5, 7, 14, 215), r=20, outline=None):
+def box(d, xy, fill=(22, 22, 29, 215), r=20, outline=None):
     d.rounded_rectangle(xy, radius=r, fill=fill, outline=outline, width=3 if outline else 0)
 
 
@@ -147,7 +147,7 @@ def s_link(t):
         L, M, R = (100, 140, 480, 400), (600, 140, 940, 400), (1060, 140, 1440, 400)
         box(d, L)
         box(d, R)
-        box(d, M, fill=(30, 36, 54, 235), outline=(200, 205, 215, 255))
+        box(d, M, fill=(40, 40, 47, 235), outline=(200, 205, 215, 255))
         d.text(((L[0] + L[2]) / 2, 225), "東の電気", font=font(50), fill=(255, 255, 255), anchor="mm")
         d.text(((L[0] + L[2]) / 2, 315), "50ヘルツ", font=font(62), fill=(255, 255, 255), anchor="mm")
         d.text(((R[0] + R[2]) / 2, 225), "西の電気", font=font(50), fill=(255, 255, 255), anchor="mm")

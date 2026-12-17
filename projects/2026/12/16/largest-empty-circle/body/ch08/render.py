@@ -32,7 +32,7 @@ ch = c.Chapter(8)
 OUT = HERE / "out"
 PAST = c.data("past_years")
 YEARS = (2005, 2010, 2015, 2020)
-ORANGE = (255, 150, 30)       # a 1 km cell that lost all its residents between two censuses (legend on screen)
+ORANGE = (255, 121, 30)       # a 1 km cell that lost all its residents between two censuses (legend on screen)
 GREEN = (70, 220, 160)        # a 1 km cell where people started to live (legend on screen)
 FUTABA = (140.9172, 37.4385)  # past_years.json "双葉町(2020年の最良)": the fixed point whose circle is followed
 FUTABA_R = {2010: PAST["2010"]["双葉町(2020年の最良)"], 2015: PAST["2015"]["双葉町(2020年の最良)"],
@@ -149,7 +149,7 @@ def over(base, lay):
 def pill(d, x0, y0, x1, y1, alpha=1.0, outline=(150, 166, 200)):
     if alpha <= 0.01:
         return
-    d.rounded_rectangle((x0, y0, x1, y1), 16, fill=(8, 14, 28, int(220 * alpha)), outline=outline + (int(255 * alpha),), width=2)
+    d.rounded_rectangle((x0, y0, x1, y1), 16, fill=(22, 22, 29, int(220 * alpha)), outline=outline + (int(255 * alpha),), width=2)
 
 
 def comma(n):
@@ -288,7 +288,7 @@ def scene_tokyo(t):
     a = ramp(t, ta, 0.5)
     if a > 0:
         lay, ld = layer()
-        grey = Image.new("RGBA", (W, H), (44, 58, 92, int(255 * a)))
+        grey = Image.new("RGBA", (W, H), (65, 65, 72, int(255 * a)))
         lay.paste(grey, (0, 0), mask)
         u = ease((t - ch.at(2, "オヨソ") - 0.0) / 1.6) if t >= ch.at(2, "オヨソ") else 0.0
         u = ease((t - (ta + 0.3)) / 2.0)

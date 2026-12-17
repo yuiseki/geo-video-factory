@@ -11140,7 +11140,7 @@
        35.103035
       ]
      ],
-     "color": "#f7c948",
+     "color": "#ffee54",
      "width": 8,
      "fade": 0,
      "draw": [
@@ -11167,7 +11167,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#f7c948",
+     "color": "#ffee54",
      "show": [
       0.15,
       0.62
@@ -12957,7 +12957,7 @@
        35.103035
       ]
      ],
-     "color": "#f7c948",
+     "color": "#ffee54",
      "width": 8,
      "fade": 0,
      "draw": [
@@ -12980,7 +12980,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#f7c948",
+     "color": "#ffee54",
      "show": [
       0.68,
       1
@@ -66510,7 +66510,7 @@
        35.119397
       ]
      ],
-     "color": "#f7c948",
+     "color": "#ffee54",
      "width": 8,
      "fade": 0
     },
@@ -67842,7 +67842,7 @@
      "text": "北の足柄峠を越える",
      "style": "tag",
      "fade": 0.4,
-     "color": "#f7c948"
+     "color": "#ffee54"
     },
     {
      "type": "counter",
@@ -69578,7 +69578,7 @@
        35.32194
       ]
      ],
-     "color": "#f7c948",
+     "color": "#ffee54",
      "width": 9,
      "fade": 0,
      "draw": [
@@ -69633,7 +69633,7 @@
      "leader": true,
      "dot": true,
      "fade": 0.4,
-     "color": "#f7c948",
+     "color": "#ffee54",
      "show": [
       0.6,
       1

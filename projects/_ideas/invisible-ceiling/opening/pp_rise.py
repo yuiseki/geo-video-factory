@@ -30,7 +30,7 @@ print('buildings', len(keys), 'above at d=0', int((margin > 0).sum()), file=sys.
 
 p = anim.plotter()
 gx0, gy0, gx1, gy1 = -7000, -2000, -1000, 4000
-img = scene.ground_image(ap, gx0, gy0, gx1, gy1, z=GROUND_Z).point(lambda v: int(v * 0.8))
+img = anim.ground_image(ap, gx0, gy0, gx1, gy1, z=GROUND_Z).point(lambda v: int(v * 0.8))
 g = pv.Plane(center=((gx0 + gx1) / 2, (gy0 + gy1) / 2, GROUND_TP), direction=(0, 0, 1), i_size=gx1 - gx0, j_size=gy1 - gy0,
              i_resolution=1, j_resolution=1)
 g.active_texture_coordinates = np.c_[(g.points[:, 0] - gx0) / (gx1 - gx0), (g.points[:, 1] - gy0) / (gy1 - gy0)]
@@ -87,7 +87,7 @@ for f in range(0, n_all, STEP):
     m_ = roofs.cell_data['m']                       # 黄色は本物の面に触れた建物 (差 2.5 m の内) だけ。往復が始まってから、板より上にあるとき
     lit = roofs.extract_cells(np.flatnonzero((np.abs(m_) <= scene.TOUCH_M) & (m_ - d >= 0))) if f >= n_rise else None
     if lit is not None and lit.n_cells:
-        p.add_mesh(lit, color=scene.YELLOW, ambient=0.7, diffuse=0.4, name='lit')
+        p.add_mesh(lit, color=anim.YELLOW, ambient=0.7, diffuse=0.4, name='lit')
     else:
         p.remove_actor('lit')
     k = (f / n_all) ** 1.5                          # 終わりにかけて天神に寄る (残る頭を大きく)

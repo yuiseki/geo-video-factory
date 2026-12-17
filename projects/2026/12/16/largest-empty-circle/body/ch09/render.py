@@ -35,7 +35,7 @@ LON, LAT, R1 = CIRC["lon"], CIRC["lat"], CIRC["r_km"] if "r_km" in CIRC else CIR
 ROAD = c.data("road")
 SZ, NK = ROAD["gap"]["shizunai_end"], ROAD["gap"]["nakasatsunai_end"]
 ROAD_COL = (90, 225, 170)             # the road that was built (same as chapter 2): not red, not yellow
-EDGE = (4, 6, 12)
+EDGE = (22, 22, 29)
 FADE = 0.4
 CREDIT_MLIT = "道の経緯: 国土交通省 北海道開発局「主要道道 静内中札内線」平成15年度再評価"
 
@@ -121,7 +121,7 @@ def draw_gap(im, d, u, ends=1.0):
 
 
 def legend_card(d, rows, w=700):
-    d.rounded_rectangle((48, 276, 48 + w, 276 + 62 * rows + 24), 16, fill=(8, 14, 28, 225), outline=(150, 166, 200, 255), width=2)
+    d.rounded_rectangle((48, 276, 48 + w, 276 + 62 * rows + 24), 16, fill=(22, 22, 29, 225), outline=(150, 166, 200, 255), width=2)
 
 
 def legend_rows(d, t):
@@ -222,13 +222,13 @@ def aerial_overlays():
     cl = {"type": "line", "coords": c.circle_coords(LON, LAT, R1), "color": "#ff2b2b", "width": 14}
     ov.append(cl)
     for ln in ROAD["lines"]:
-        ov.append({"type": "line", "coords": ln["coords"], "color": "#04060c", "width": 20})
+        ov.append({"type": "line", "coords": ln["coords"], "color": "#16161d", "width": 20})
     for ln in ROAD["lines"]:
         ov.append({"type": "line", "coords": ln["coords"], "color": "#5ae1aa", "width": 11})
     for p, q in GAP_DASHES:
-        ov.append({"type": "line", "coords": [list(p), list(q)], "color": "#04060c", "width": 22})
+        ov.append({"type": "line", "coords": [list(p), list(q)], "color": "#16161d", "width": 22})
     for p, q in GAP_DASHES:
-        ov.append({"type": "line", "coords": [list(p), list(q)], "color": "#ffe228", "width": 13})
+        ov.append({"type": "line", "coords": [list(p), list(q)], "color": "#ffee54", "width": 13})
     return ov
 
 
@@ -283,7 +283,7 @@ def dim_map():
 
 
 def bigcard(d, box, a):
-    d.rounded_rectangle(box, 26, fill=(8, 14, 28, int(232 * a)), outline=(150, 166, 200, int(255 * a)), width=3)
+    d.rounded_rectangle(box, 26, fill=(22, 22, 29, int(232 * a)), outline=(150, 166, 200, int(255 * a)), width=3)
 
 
 def s_sub(t):
