@@ -29,7 +29,7 @@ FLOOR_M = 5.0
 LENGTH, WIDTH, THICK = 50.0, 20.0, 2.0     # east-west, north-south, up-down m
 # name, floor (B3 = -3), east of the station m, colour (the opening's line colours); west to east as on the ground
 PLATES = [
-    ("ginza", 3, 40, "#ff7900"),
+    ("ginza", 3, 40, "#f39700"),
     ("inokashira", 2, -55, "#b46ad1"),
     ("saikyo", 2, 0, "#00ac9a"),
     ("yamanote", 2, 55, "#9acd32"),

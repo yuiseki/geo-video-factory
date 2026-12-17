@@ -1,5 +1,6 @@
 """Audit literal colours in video sources without loading media."""
 import colorsys
+import json
 import os
 import re
 from pathlib import Path
@@ -51,6 +52,48 @@ def findings(source):
             yield source.count("\n", 0, match.start()) + 1, kind, "#%02x%02x%02x" % rgb
 
 
+# Only the route-identifying fields in the Shibuya generators and their shots.
+TRIAL = ROOT / "projects/2026/12/12/shibuya-complex-valley/trial"
+GINZA = "#f39700"
+GINZA_LABELS = {"東京メトロ銀座線", "線路が空中に出る", "3階の高さ", "3階  銀座線"}
+# First OSM vertex of each Ginza Line segment shared by the opening and chapters 3/8.
+GINZA_STARTS = {
+    (139.700058, 35.6586014), (139.7119689, 35.6645599), (139.7120061, 35.6645353),
+    (139.7024251, 35.6590617), (139.7033231, 35.6592946), (139.704667, 35.6596308),
+    (139.7020315, 35.6588006), (139.7019703, 35.6589316), (139.7046526, 35.6596648),
+    (139.7003773, 35.6586142),
+}
+GINZA_FIELDS = {
+    "make_ch1_shot.py": ["'text': '" + text + "', 'style': 'tag', 'color': '" for text in GINZA_LABELS],
+    "make_ch2_shot.py": ["'3階  銀座線', '"],
+    "make_ch3_shot.py": ["GINZA = '", "GINZA, HANZOMON, FUKUTOSHIN, DENTO = '"],
+    "make_opening_shot.py": ["('東京メトロ銀座線', '"],
+    "make_crammed_shot.py": ["'東京メトロ銀座線': '"],
+    "make_ginza_ribbon.py": ['COLOUR = "'],
+    "make_ginza_viaduct.py": ['COLOUR = "'],
+    "make_platform_plates.py": ['("ginza", 3, 40, "'],
+}
+
+
+def audit(path, source):
+    if path.parent == TRIAL:
+        for prefix in GINZA_FIELDS.get(path.name, ()):
+            source = source.replace(prefix + GINZA + prefix[-1], prefix + "GINZA" + prefix[-1])
+    elif path.parent == TRIAL / "shots" and GINZA in source:
+        spec = json.loads(source)
+        for shot in spec.get("shots", []):
+            for item in shot.get("overlays", []):
+                if item.get("color") != GINZA:
+                    continue
+                if item.get("type") == "label" and item.get("text") in GINZA_LABELS:
+                    item["color"] = "GINZA"
+                if item.get("type") == "line" and item.get("coords") and tuple(item["coords"][0]) in GINZA_STARTS:
+                    item["color"] = "GINZA"
+        # The generators use indent=1. Keep their line numbers in diagnostics.
+        source = json.dumps(spec, ensure_ascii=False, indent=1 if "\n" in source else None)
+    yield from findings(source)
+
+
 def is_source(path):
     if not path.parts or path.parts[0] not in {"body", "opening", "trial"}:
         return False
@@ -81,7 +124,7 @@ def main():
     count = 0
     paths = list(sources())
     for path in paths:
-        for line, kind, color in findings(path.read_text()):
+        for line, kind, color in audit(path, path.read_text()):
             print(f"{path.relative_to(ROOT)}:{line} {kind} {color}")
             count += 1
     print(f"{len(paths)} files, {count} findings")

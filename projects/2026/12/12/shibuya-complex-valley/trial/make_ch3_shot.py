@@ -113,7 +113,7 @@ def dotted(coords, colour, a, b, until, dash=14.0, width=13):
 
 JR = TOKYU = METRO = '#ffffff'   # the companies' tags: white, the colours belong to the lines
 KEIO = '#b46ad1'
-GINZA, HANZOMON, FUKUTOSHIN, DENTO = '#ff7900', '#8f76d6', '#9c5e31', '#20a288'
+GINZA, HANZOMON, FUKUTOSHIN, DENTO = '#f39700', '#8f76d6', '#9c5e31', '#20a288'
 # when each company's name is said, as a share of line 1 (measured by ear on the voice: JR東日本 early, 京王 last)
 L1 = lambda share: S[1] + share * (E[1] - S[1])  # noqa: E731
 CO = {'jr': L1(0.18), 'tokyu': L1(0.33), 'metro': L1(0.43), 'keio': L1(0.56)}

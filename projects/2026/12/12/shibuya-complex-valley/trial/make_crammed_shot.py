@@ -7,7 +7,7 @@ from pathlib import Path
 
 here = Path(__file__).parent
 RAIL = {  # each line in its own operator colour; the colours say "many lines", not which is which
-    '山手線': '#9acd32', '山手貨物線': '#00ac9a', 'JR埼京線': '#00ac9a', '東京メトロ銀座線': '#ff7900',
+    '山手線': '#9acd32', '山手貨物線': '#00ac9a', 'JR埼京線': '#00ac9a', '東京メトロ銀座線': '#f39700',
     '東京メトロ半蔵門線': '#8f76d6', '東京メトロ副都心線': '#9c5e31', '東京メトロ千代田線': '#00bb85',
     '東急東横線': '#da0442', '東急田園都市線': '#20a288', '京王電鉄井の頭線': '#b46ad1',
 }

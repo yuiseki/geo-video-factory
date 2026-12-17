@@ -90,7 +90,7 @@ def photo(src, caption, a, b):
 floor = json.loads((here / 'out/water-levels.json').read_text())['levels'][2]   # 19 m: the valley floor
 assert floor['level'] == 19.0
 TAGS = [  # the floors from the top, as the lines name them; (y on screen, text, frame colour, line that names it)
-    (300, '3階  銀座線', '#ff7900', 2),
+    (300, '3階  銀座線', '#f39700', 2),
     (420, '2階  JR山手線・JR埼京線・京王井の頭線', '#ffffff', 3),
     (760, '地下3階  半蔵門線・田園都市線', '#8f76d6', 4),
     (900, '地下5階  副都心線・東横線', '#9c5e31', 5),

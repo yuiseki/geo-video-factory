@@ -1,7 +1,8 @@
+import json
 import unittest
 from pathlib import Path
 
-from check_video_colors import findings, is_source, sources
+from check_video_colors import TRIAL, audit, findings, is_source, sources
 
 
 class VideoColors(unittest.TestCase):
@@ -41,6 +42,25 @@ class VideoColors(unittest.TestCase):
             self.assertFalse(is_source(Path(path)))
         self.assertTrue(is_source(Path("trial/shots/ch1.json")))
 
+    def test_route_context(self):
+        path = TRIAL / "shots/ch3-v1.json"
+        overlays = [
+            {"type": "line", "coords": [[139.700058, 35.6586014]], "color": "#f39700"},
+            {"type": "label", "text": "東京メトロ銀座線", "color": "#f39700"},
+            {"type": "line", "coords": [[0, 0]], "color": "#f39700"},
+            {"type": "subtitle", "text": "東京メトロ銀座線", "color": "#f39700"},
+        ]
+        source = json.dumps({"shots": [{"overlays": overlays}], "background": "#f39700"})
+        self.assertEqual(len(list(audit(path, source))), 3)
+        self.assertEqual(len(list(audit(Path("elsewhere.json"), source))), 5)
+        code = "GINZA = '#f39700'\nBG = '#f39700'"
+        self.assertEqual(list(audit(TRIAL / "make_ch3_shot.py", code)), [(2, "mustard", "#f39700")])
+
+    def test_ginza_preserved(self):
+        for name in ["make_ginza_ribbon.py", "make_ginza_viaduct.py", "make_platform_plates.py",
+                     "make_crammed_shot.py", "make_ch3_shot.py", "shots/opening-v1.json"]:
+            self.assertIn("#f39700", (TRIAL / name).read_text(), name)
+
     def test_release(self):
         paths = list(sources())
         for slug in ["roads-to-the-moon", "shibuya-complex-valley", "tokyo-flat-or-tall"]:
@@ -48,4 +68,4 @@ class VideoColors(unittest.TestCase):
         self.assertTrue(any(path.name == "flyover.css" for path in paths))
         for path in paths:
             with self.subTest(path=path):
-                self.assertFalse(list(findings(path.read_text()))[:3])
+                self.assertFalse(list(audit(path, path.read_text()))[:3])
