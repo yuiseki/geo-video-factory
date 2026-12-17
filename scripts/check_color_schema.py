@@ -28,20 +28,27 @@ BANNED_HEX = {
     "#D9A441": "Muted gold/mustard (H=39° AI mustard)",
     "#CA8A04": "Tailwind yellow-600 (H=41° AI mustard)",
     "#FDE047": "Tailwind yellow-300 (H=50° muddy yellow)",
-    "#EDE6D6": "Yellowed archival beige (H=42° S=10%; use Crisp Paper #F5F5F0)",
+    "#EDE6D6": "Yellowed archival beige (H=42° S=10%; use Crisp Paper #F4F4F0)",
+    "#0F172A": "Tailwind slate-900 (AI navy; use Eigengrau #16161D)",
+    "#1E293B": "Tailwind slate-800 (AI navy; use Eigengrau #16161D)",
+    "#111827": "Tailwind gray-900 (AI navy; use Eigengrau #16161D)",
+    "#0A162C": "AI dark navy (use Eigengrau #16161D)",
+    "#080D16": "AI dark navy (use Eigengrau #16161D)",
+    "#0B0F17": "AI dark navy (use Eigengrau #16161D)",
+    "#0B111A": "AI dark navy (use Eigengrau #16161D)",
+    "#0E1628": "AI dark navy (use Eigengrau #16161D)",
+    "#050A14": "AI dark navy (use Eigengrau #16161D)",
+    "#182338": "AI slate navy (use Eigengrau #16161D)",
+    "#14203A": "AI slate navy (use Eigengrau #16161D)",
 }
 
 OFFICIAL_PALETTE = {
-    "SIGNAL_RED": "#FF0000",
-    "CRIMSON_RED": "#E60012",
-    "ELECTRIC_YELLOW": "#FFFF00",
-    "VIVID_YELLOW": "#FFF500",
-    "PURE_WHITE": "#FFFFFF",
-    "PURE_BLACK": "#000000",
-    "ELECTRIC_CYAN": "#00E5FF",
-    "ELECTRIC_BLUE": "#0066FF",
-    "DEEP_NAVY": "#050A14",
-    "CRISP_PAPER": "#F5F5F0",
+    "EIGENGRAU": "#16161D",
+    "CRISP_PAPER": "#F4F4F0",
+    "PURE_WHITE": "#F5F7FA",
+    "MUTED_INK": "#4A4A54",
+    "SIGNAL_RED": "#D9141E",
+    "INTELLECTUAL_BLUE": "#0055FF",
 }
 
 
