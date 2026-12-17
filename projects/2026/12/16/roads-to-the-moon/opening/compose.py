@@ -297,6 +297,28 @@ def audio(tl, out: Path):
         w.writeframes(np.clip(track, -32768, 32767).astype(np.int16).tobytes())
 
 
+RIM = np.array([150, 200, 255], np.float32)            # a pale sky blue: the Earth's outline glows faintly (owner)
+
+
+def rim_glow(base: Image.Image) -> Image.Image:
+    """A soft glow round the globe of the map half, so the dark (veiled) Earth still reads against space.
+    The map layer's space is pure black; the globe is every pixel that is not. Nothing is added while the map fills
+    the frame (no space is seen)."""
+    from PIL import ImageFilter
+    a = np.asarray(base).astype(np.float32)
+    small = Image.fromarray(((a.max(axis=2) > 8) * 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BOX)
+    m = np.asarray(small, np.float32) / 255
+    if m.mean() > 0.97 or m.mean() < 0.002:
+        return base
+    wide = np.asarray(small.filter(ImageFilter.GaussianBlur(9)), np.float32) / 255
+    near = np.asarray(small.filter(ImageFilter.GaussianBlur(2)), np.float32) / 255
+    halo = wide * (1 - m) * 1.4 + (1 - near) * m * 0.9      # outside the limb, and its inner edge, with no gap
+    halo = np.asarray(Image.fromarray((np.clip(halo, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR),
+                      np.float32)[..., None] / 255
+    out = a + (RIM - a) * halo * 0.55
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stills", type=float)
@@ -316,7 +338,7 @@ def main():
         geo, base = None, None
         if in0 <= t < fade1:
             j = min(max(i - j0, 0), len(frames) - 1)
-            base = Image.open(frames[j]).convert("RGB")
+            base = rim_glow(Image.open(frames[j]).convert("RGB"))
         if t < m0 or t >= fade0:
             sp, geo = space.frame(t)
             if base is None:
