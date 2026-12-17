@@ -33,7 +33,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 ch = C.Chapter(7)
 W, H = C.W, C.H
 PHOTOS = C.REPO / "tmp" / ".cache" / "tokyo-flat-or-tall" / "photos"
-DIM = (70, 80, 100)            # a bar or band not spoken yet (darker than GREY)
+DIM = (82, 82, 91)            # a bar or band not spoken yet (darker than GREY)
 
 # ---------------------------------------------------------------- timing (accent phrases of the voice)
 T_973 = ch.at(0, "キュウヒャク")
@@ -116,7 +116,7 @@ def scene_a(t):
     im = BG.copy()
     d = ImageDraw.Draw(im, "RGBA")
     a = C.ramp(t, 0.0, 0.5)
-    d.ellipse((CX - R, CY - R, CX + R, CY + R), fill=(18, 30, 52, int(255 * a)))
+    d.ellipse((CX - R, CY - R, CX + R, CY + R), fill=(22, 22, 29, int(255 * a)))
     n = int(len(DOTS) * C.ease((t - T_DOTS) / 4.0))
     for x, y, _ in DOTS[:n]:
         d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=C.PINK + (220,))

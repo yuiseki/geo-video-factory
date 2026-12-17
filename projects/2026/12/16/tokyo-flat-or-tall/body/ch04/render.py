@@ -103,8 +103,8 @@ def make_floor():
     def split(x0, y0, x1, y1, depth):
         if depth > 5 or (x1 - x0 < 150 and y1 - y0 < 150):
             k = rnd.uniform(0.70, 0.92)
-            col = tuple(int(c * k) for c in C.AMBER)
-            d.rectangle((x0, y0, x1, y1), fill=col, outline=tuple(int(c * 0.45) for c in C.AMBER), width=3)
+            col = tuple(int(c * k) for c in C.CORAL)
+            d.rectangle((x0, y0, x1, y1), fill=col, outline=tuple(int(c * 0.45) for c in C.CORAL), width=3)
             return
         if (x1 - x0) > (y1 - y0):
             m = rnd.uniform(x0 + (x1 - x0) * 0.3, x0 + (x1 - x0) * 0.7)
@@ -136,7 +136,7 @@ def scene_a(t):
     d.rectangle((0, 0, W, 250), fill=(0, 0, 0, int(110 * a)))
     C.text(d, (80, 130), "平屋の東京", 84, alpha=a, anchor="ls", stroke=6)
     b = C.ramp(t, T_FLOOR, 0.5)
-    C.text(d, (80, 210), "床を隙間なく敷き詰めた街", 50, fill=C.AMBER, alpha=b, anchor="ls", stroke=6)
+    C.text(d, (80, 210), "床を隙間なく敷き詰めた街", 50, fill=C.CORAL, alpha=b, anchor="ls", stroke=6)
     m = C.ramp(t, T_MAN, 0.5)
     if m > 0:
         im.paste(fade(MAN, m), (260, 400 + C.bob(t, amp=6)), fade(MAN, m))
@@ -154,7 +154,7 @@ def scene_a(t):
 # ================================================================ scene B: 100 cells, the roads lit
 LOT_OPEN = (128, 104, 84)     # chapter 3's colours for the land without a building
 OTHER = (78, 138, 104)
-CATS = [(30, C.AMBER), (22, C.GREY), (19, OTHER), (29, LOT_OPEN)]
+CATS = [(30, C.CORAL), (22, C.GREY), (19, OTHER), (29, LOT_OPEN)]
 ORDER = [k for k, (n, _) in enumerate(CATS) for _ in range(n)]
 GX, GY, CELL, GAP = 170, 110, 72, 6
 
@@ -204,13 +204,13 @@ def lot(d, x_road, road_w, x_box, box_w, floors, a_road, a_box, label_road, labe
         return
     hgt = floors * FLOOR_H * out_ease(a_box)
     top = GROUND - hgt
-    d.rectangle((x_box, top, x_box + box_w, GROUND), fill=C.AMBER + (235,), outline=(120, 80, 20, 255), width=3)
+    d.rectangle((x_box, top, x_box + box_w, GROUND), fill=C.CORAL + (235,), outline=(120, 40, 40, 255), width=3)
     k = 1
     while GROUND - k * FLOOR_H > top + 4:
         yy = GROUND - k * FLOOR_H
-        d.line((x_box, yy, x_box + box_w, yy), fill=(150, 100, 30, 255), width=3)
+        d.line((x_box, yy, x_box + box_w, yy), fill=(154, 56, 56, 255), width=3)
         k += 1
-    C.text(d, (x_box + box_w / 2, top - 22), label_box, 48, fill=C.AMBER, alpha=min(1, a_box * 2), anchor="ms", stroke=4)
+    C.text(d, (x_box + box_w / 2, top - 22), label_box, 48, fill=C.CORAL, alpha=min(1, a_box * 2), anchor="ms", stroke=4)
 
 
 def scene_c(t):
@@ -222,7 +222,7 @@ def scene_c(t):
     if y > 0:
         C.card(d, (150, 170, 1060, 330), y)
         C.text(d, (190, 290), "1963年", 100, alpha=y, anchor="ls")
-        C.text(d, (560, 280), "床の広さに 上限", 56, fill=C.AMBER, alpha=C.ramp(t, T_LIMIT, 0.4), anchor="ls")
+        C.text(d, (560, 280), "床の広さに 上限", 56, fill=C.CORAL, alpha=C.ramp(t, T_LIMIT, 0.4), anchor="ls")
     s = C.ramp(t, T_STILL, 0.4)
     if s > 0:
         C.card(d, (1120, 170, 1770, 330), s, outline=C.WHITE)
@@ -246,7 +246,7 @@ class Map:
         self.k = C.KantoMap()
         base = self.k.base()
         self.k.draw_wards(base, 1.0)
-        img = Image.new("RGBA", (W, H), (3, 5, 10, 255))
+        img = Image.new("RGBA", (W, H), (16, 16, 20, 255))
         img.alpha_composite(base, (0, 0), (0, SHIFT))
         self.base = img.convert("RGB")
         self.cx, self.cy = self.k.cx, self.k.cy - SHIFT
@@ -269,7 +269,7 @@ class Map:
 
     def disc(self, d, r_km, a=1.0):
         r = self.px(r_km)
-        d.ellipse((self.cx - r, self.cy - r, self.cx + r, self.cy + r), fill=C.AMBER + (int(255 * 0.30 * a),))
+        d.ellipse((self.cx - r, self.cy - r, self.cx + r, self.cy + r), fill=C.CORAL + (int(255 * 0.30 * a),))
 
     def ring(self, d, r_km, width=7, a=1.0):
         r = self.px(r_km)

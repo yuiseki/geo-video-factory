@@ -8,11 +8,11 @@ test('label offsets move the text in design pixels without moving the map anchor
 });
 
 test('labelAccent uses default leader color when omitted and styles tag border when color is provided', () => {
-  assert.deepEqual(labelAccent(), { leaderStroke: '#ffd36a', tagStyle: {} });
-  assert.deepEqual(labelAccent('  '), { leaderStroke: '#ffd36a', tagStyle: {} });
+  assert.deepEqual(labelAccent(), { leaderStroke: '#ffee54', tagStyle: {} });
+  assert.deepEqual(labelAccent('  '), { leaderStroke: '#ffee54', tagStyle: {} });
   assert.deepEqual(labelAccent('#ff6b35'), {
     leaderStroke: '#ff6b35',
-    tagStyle: { background: 'rgba(14, 22, 36, 0.90)', border: '3px solid #ff6b35' },
+    tagStyle: { background: 'rgba(22, 22, 29, 0.90)', border: '3px solid #ff6b35' },
   });
 });
 

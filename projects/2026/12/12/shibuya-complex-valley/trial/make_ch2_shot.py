@@ -90,7 +90,7 @@ def photo(src, caption, a, b):
 floor = json.loads((here / 'out/water-levels.json').read_text())['levels'][2]   # 19 m: the valley floor
 assert floor['level'] == 19.0
 TAGS = [  # the floors from the top, as the lines name them; (y on screen, text, frame colour, line that names it)
-    (300, '3階  銀座線', '#f39700', 2),
+    (300, '3階  銀座線', '#ff7900', 2),
     (420, '2階  JR山手線・JR埼京線・京王井の頭線', '#ffffff', 3),
     (760, '地下3階  半蔵門線・田園都市線', '#8f76d6', 4),
     (900, '地下5階  副都心線・東横線', '#9c5e31', 5),
@@ -132,7 +132,7 @@ X = lambda name, opacity: {'manifest': f'out/plates/{name}/manifest.json', 'heig
 shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False, 'dem': 'gsi5a', 'exaggeration': 3, 'hillshade': 0.6,
-    'colorRelief': {'stops': [[12, '#1b3a6b'], [20, '#2f7f9e'], [28, '#9fc7a0'], [36, '#e8d48a'], [44, '#c9773c']],
+    'colorRelief': {'stops': [[12, '#17585c'], [20, '#2f7f9e'], [28, '#9fc7a0'], [36, '#e5e5dd'], [44, '#c9773c']],
                     'opacity': 1},
     'plateauBuildings': [
         {'manifest': 'out/plateau/manifest.json', 'heightOffset': -39, 'workers': 3,

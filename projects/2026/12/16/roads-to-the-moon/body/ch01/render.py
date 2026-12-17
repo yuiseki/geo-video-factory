@@ -31,7 +31,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import (AMBER, CUM_KM, DARK, EX, EY, H, KM, LAP_KM, PALE, ROAD, SCALE, SPACE, TOWER_KM, W,  # noqa: E402
+from common import (CORAL, CUM_KM, DARK, EX, EY, H, KM, LAP_KM, PALE, ROAD, SCALE, SPACE, TOWER_KM, W,  # noqa: E402
                     WHITE, ease, font, kms, ramp, text)
 
 CH = C.Chapter(1)
@@ -117,7 +117,7 @@ class Space0:
         text(d, (EX, EY - 46), "地球", 44, anchor="ms", stroke=4)
         text(d, (zx(MX), EY - 46), "月", 44, anchor="ms", stroke=4)
         text(d, (zx(X0) - 6, EY + 38), f"高速道路 {kms(EXP_KM)} km", 30, fill=ORANGE, bold=True, stroke=3)
-        text(d, (zx(X0) - 6, EY + 76), "東京の建物を積んだ塔 (前編)", 26, fill=AMBER, bold=True, stroke=3)
+        text(d, (zx(X0) - 6, EY + 76), "東京の建物を積んだ塔 (前編)", 26, fill=CORAL, bold=True, stroke=3)
         text(d, (zx((tip[0] + MX) / 2), EY - 40), "？", 190, anchor="ms", stroke=6)
         return im, SPACE_CREDIT
 
@@ -147,7 +147,7 @@ class SpaceJoin:
         if j > 0:
             text(d, (X0 - 6, EY + 30), "つないだ道", 40, alpha=j, stroke=4)
             text(d, (X0 + 204, EY + 30), f"{kms(km)} km", 40, fill=BLUE, alpha=j, stroke=4)
-        text(d, (X0 - 6, EY + 92), "東京の建物を積んだ塔 (前編)", 30, fill=AMBER, bold=True, stroke=3)
+        text(d, (X0 - 6, EY + 92), "東京の建物を積んだ塔 (前編)", 30, fill=CORAL, bold=True, stroke=3)
         if not self.ending:
             # the "？" of the opening goes as the blue runs; the dots keep pointing at the Moon from the tip
             q = 1 - ramp(t, self.grow[0], 0.5)
@@ -378,8 +378,8 @@ class Bars:
         # the tower
         a = ramp(t, self.t0, 0.4)
         xt = self.X0 + TOWER_KM * px
-        text(d, (self.X0 + 16, self.YT - 20), "東京の建物を積んだ塔 (前編)", 44, fill=AMBER, anchor="ls", alpha=a)
-        d.rectangle((self.X0, self.YT, xt, self.YT + self.BH), fill=AMBER + (int(255 * a),))
+        text(d, (self.X0 + 16, self.YT - 20), "東京の建物を積んだ塔 (前編)", 44, fill=CORAL, anchor="ls", alpha=a)
+        d.rectangle((self.X0, self.YT, xt, self.YT + self.BH), fill=CORAL + (int(255 * a),))
         text(d, (xt + 20, self.YT + self.BH / 2), f"{kms(TOWER_KM)} km", 48, anchor="lm", alpha=a)
         # the road, growing past the tower on "追い越しました"
         g = ease((t - self.g0) / (self.g1 - self.g0))
@@ -406,8 +406,8 @@ class Bars:
             xa = self.X0 + k * TOWER_KM * px
             xb = min(self.X0 + (k + 1) * TOWER_KM * px, self.X1)
             yb = self.YR + self.BH + 14
-            d.rectangle((xa + 3, yb, xb - 3, yb + 22), outline=AMBER + (int(255 * u),), width=4)
-            text(d, ((xa + xb) / 2, yb + 62), f"{k + 1}", 40, fill=AMBER, anchor="ms", alpha=u)
+            d.rectangle((xa + 3, yb, xb - 3, yb + 22), outline=CORAL + (int(255 * u),), width=4)
+            text(d, ((xa + xb) / 2, yb + 62), f"{k + 1}", 40, fill=CORAL, anchor="ms", alpha=u)
         c = ramp(t, self.r4, 0.3)
         if c > 0:
             k = 0.85 + 0.15 * ease((t - self.r4) / 0.3)

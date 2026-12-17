@@ -14,7 +14,7 @@ Scenes (each starts on its line of the narration, found by its words):
           little of the municipal roads that took; then the line folds back to the Earth, out to the Moon again, and
           stops a little past the second Moon (road_line folds it, 1,231,333 km)
   total   a number card: 1,231,333 km large; the panel's 市町村道 fills; the four kinds as one band from 0 to 100 %
-  tower   the Earth and the Moon again: the first part's tower (amber) above the whole road (four colours); "72 倍"
+  tower   the Earth and the Moon again: the first part's tower (coral) above the whole road (four colours); "72 倍"
 The four kinds panel stays top left through every scene (drawn once on the finished frame, never moving).
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import (AMBER, CUM_KM, DARK, EX, EY, H, KM, MX, PALE, ROAD, SPACE, TOTAL_KM, TOWER_KM, W, WHITE,  # noqa: E402
+from common import (CORAL, CUM_KM, DARK, EX, EY, H, KM, MX, PALE, ROAD, SPACE, TOTAL_KM, TOWER_KM, W, WHITE,  # noqa: E402
                     ease, ramp, text)
 
 CH = C.Chapter(3)
@@ -69,7 +69,7 @@ def fade_img(im, a):
 
 def backdrop():
     g = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([10, 16, 32]), np.array([4, 6, 14])
+    top, bot = np.array([36, 36, 44]), np.array([16, 16, 21])
     arr = (top + (bot - top) * g) * np.ones((1, W, 1))
     return Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
 
@@ -148,7 +148,7 @@ class PhotoScene:
         d = ImageDraw.Draw(im, "RGBA")
         a = ramp(t, t0, 0.3)
         w = C.font(64).getlength(label)
-        d.rounded_rectangle((1840 - w - 60, 70, 1840, 170), 16, fill=(10, 16, 30, int(210 * a)))
+        d.rounded_rectangle((1840 - w - 60, 70, 1840, 170), 16, fill=(22, 22, 29, int(210 * a)))
         text(d, (1840 - 30, 145), label, 64, alpha=a, anchor="rs")
         return im, (credit,)
 
@@ -446,8 +446,8 @@ class TowerScene:
                 d = ImageDraw.Draw(im, "RGBA")
             C.tower_line(d, alpha=a)
             x_tip = EX + C.R_EARTH * C.SCALE + 2 + TOWER_KM * C.SCALE
-            text(d, (x_tip + 16, EY - 70), "前編の塔 (東京の建物)", 44, fill=AMBER, alpha=a, anchor="ls", stroke=4)
-            d.line((x_tip - 30, EY - 62, x_tip - 30, EY - 22), fill=AMBER + (int(255 * a),), width=3)
+            text(d, (x_tip + 16, EY - 70), "前編の塔 (東京の建物)", 44, fill=CORAL, alpha=a, anchor="ls", stroke=4)
+            d.line((x_tip - 30, EY - 62, x_tip - 30, EY - 22), fill=CORAL + (int(255 * a),), width=3)
         b = ramp(t, self.t_road - 0.2, 0.4)
         if b > 0:
             text(d, (1000, EY + 3 * FOLD_DY + 80), "日本の道の全部", 44, alpha=b, anchor="ms", stroke=4)

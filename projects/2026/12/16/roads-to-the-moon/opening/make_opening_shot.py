@@ -112,7 +112,7 @@ def main() -> None:
         shutil.copy(TRIAL / "out" / "road_raster" / f"{n}.png", roads / f"{n}.png")
     bbox = json.loads((TRIAL / "out" / "road_raster" / "layers.json").read_text())["bbox"]
     from PIL import Image
-    Image.new("RGBA", (4, 4), (4, 8, 18, 175)).save(roads / "dim.png")
+    Image.new("RGBA", (4, 4), (22, 22, 29, 175)).save(roads / "dim.png")
 
     lap_frac = EXPRESSWAY_KM / EARTH_LAP_KM
     arc = great_circle(EXPRESSWAY_KM)
@@ -184,8 +184,8 @@ def main() -> None:
     spec = {
         "width": 1920, "height": 1080, "fps": 30,
         "projection": "globe", "base": "seamlessphoto", "world": "bluemarble", "worldFade": [7, 8.5],
-        "background": "#040812",
-        "sky": {"sky-color": "#040812", "horizon-color": "#1c3554", "fog-color": "#1c3554",
+        "background": "#16161d",
+        "sky": {"sky-color": "#16161d", "horizon-color": "#40404a", "fog-color": "#40404a",
                 "sky-horizon-blend": 0.5, "horizon-fog-blend": 0.6, "fog-ground-blend": 0.9,
                 "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0]},
         "dem": "gsi", "hillshade": False, "exaggeration": 1, "fov": 36.87,

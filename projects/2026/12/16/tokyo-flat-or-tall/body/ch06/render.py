@@ -6,10 +6,10 @@
 
 Scenes:
     3D    0.0 - 13.7  the opening's Nishi-Shinjuku (before sinking), slow push; 「東京の床の多くは 超高層ビルの中？」;
-                      on 「20階建て以上」 the tall towers of this frame are tinted and outlined in amber (approximate:
+                      on 「20階建て以上」 the tall towers of this frame are tinted and outlined in coral (approximate:
                       what sinks between the opening's frames 0 and 498, inside a hand-drawn region round the towers);
                       card 「23区の 20階建て以上の建物 918 棟」.
-    chart 13.7 - 20.2 one 100 % bar of the 23 wards' floor; the 20+ storey slice (8.9 %) amber, the rest grey; 「9 %」.
+    chart 13.7 - 20.2 one 100 % bar of the 23 wards' floor; the 20+ storey slice (8.9 %) coral, the rest grey; 「9 %」.
     3D   20.2 - 23.8  「超高層ビルを全部消しても」: the opening's sinking frames, shown only inside the towers' region.
     map  23.8 - 29.5  28 km circle faint (今の平屋の東京), the 27 km circle and land-only floor over it.
     card 29.5 - 34.0  irasutoya office building: 「オフィスとお店の床だけを 平屋に」 122 km2.
@@ -31,7 +31,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, CYAN, GREY, PALE, WHITE, W, H  # noqa: E402
+from common import CORAL, CYAN, GREY, PALE, WHITE, W, H  # noqa: E402
 
 CACHE = C.REPO / "tmp" / ".cache" / "tokyo-flat-or-tall" / "ch06"
 KAN7 = CACHE / "kan7.geojson"
@@ -135,9 +135,9 @@ def tall_assets():
             dr.polygon(poly, fill=255)
         m = region.filter(ImageFilter.GaussianBlur(14)).point(lambda p: 255 if p > 128 else 0)
         edge = m.filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(7))
-        tint = Image.new("RGBA", (W, H), AMBER + (0,))
+        tint = Image.new("RGBA", (W, H), CORAL + (0,))
         tint.putalpha(m.point(lambda p: 60 if p else 0))
-        out = Image.new("RGBA", (W, H), AMBER + (0,))
+        out = Image.new("RGBA", (W, H), CORAL + (0,))
         out.putalpha(edge)
         soft = region.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(10))
         _tall.update(f0=f0, tint=tint, edge=out, soft=soft)
@@ -169,11 +169,11 @@ def tall_frame(t):
     if a_c > 0.01:
         C.card(d, (60, 50, 900, 330), a_c)
         C.text(d, (100, 130), "23区の 20階建て以上の建物", 50, anchor="ls", alpha=a_c)
-        C.text(d, (1180, 250), "西新宿の超高層ビル街", 44, fill=AMBER, anchor="ls", alpha=a_c, stroke=6)
+        C.text(d, (1180, 250), "西新宿の超高層ビル街", 44, fill=CORAL, anchor="ls", alpha=a_c, stroke=6)
         a_n = C.ramp(t, T_918 - 0.1, 0.3)
         if a_n > 0.01:
             sc = 1 + 0.12 * (1 - C.ease((t - T_918 + 0.1) / 0.4))
-            C.text(d, (100, 290), "918 棟", int(140 * sc), fill=AMBER, anchor="ls", alpha=a_n)
+            C.text(d, (100, 290), "918 棟", int(140 * sc), fill=CORAL, anchor="ls", alpha=a_n)
     return im, CR_3D
 
 
@@ -208,9 +208,9 @@ def bar_frame(t):
     d.rectangle((x0, y0, x0 + (x1 - x0) * grow, y1), fill=GREY + (int(255 * a),))
     a_t = C.ramp(t, ch.at(2, "キュウヒャクジュウ") - 0.1, 0.4)
     if a_t > 0.01:
-        d.rectangle((x0, y0, xs, y1), fill=AMBER + (int(255 * a_t),))
-        d.line((x0, y0 - 20, x0, y0 - 60, x0 + 40, y0 - 60), fill=AMBER + (int(255 * a_t),), width=5)
-        C.text(d, (x0 + 56, y0 - 44), "20階建て以上の 918 棟", 48, fill=AMBER, anchor="ls", alpha=a_t)
+        d.rectangle((x0, y0, xs, y1), fill=CORAL + (int(255 * a_t),))
+        d.line((x0, y0 - 20, x0, y0 - 60, x0 + 40, y0 - 60), fill=CORAL + (int(255 * a_t),), width=5)
+        C.text(d, (x0 + 56, y0 - 44), "20階建て以上の 918 棟", 48, fill=CORAL, anchor="ls", alpha=a_t)
         C.text(d, (x1, y0 - 44), "20階建てより低い建物", 44, fill=GREY, anchor="rs", alpha=a_t)
     d.line((x0, y1 + 10, x0, y1 + 30), fill=PALE + (int(200 * a),), width=3)
     d.line((x1, y1 + 10, x1, y1 + 30), fill=PALE + (int(200 * a),), width=3)
@@ -220,7 +220,7 @@ def bar_frame(t):
     if a9 > 0.01:
         sc = 1 + 0.12 * (1 - C.ease((t - T_9 + 0.1) / 0.4))
         C.text(d, (x0, 830), "わずか", 60, anchor="ls", alpha=a9)
-        C.text(d, (x0 + 200, 850), "9 %", int(160 * sc), fill=AMBER, anchor="ls", alpha=a9)
+        C.text(d, (x0 + 200, 850), "9 %", int(160 * sc), fill=CORAL, anchor="ls", alpha=a9)
     return im, CR_CHART
 
 
@@ -271,7 +271,7 @@ def floor_disc(im, cx, cy, r, land, alpha=150):
     circ = Image.new("L", (W, H), 0)
     ImageDraw.Draw(circ).ellipse((cx - r, cy - r, cx + r, cy + r), fill=alpha)
     circ = Image.fromarray((np.asarray(circ, np.uint16) * np.asarray(land, np.uint16) // 255).astype(np.uint8))
-    lay = Image.new("RGBA", (W, H), AMBER + (0,))
+    lay = Image.new("RGBA", (W, H), CORAL + (0,))
     lay.putalpha(circ)
     im.alpha_composite(lay)
 
@@ -403,7 +403,7 @@ def office_card(t):
     C.text(d, (880, 490), "オフィスとお店の床だけを", 70, anchor="ls", alpha=C.ramp(t, ch.at(4, "オフィスト") - 0.1, 0.35))
     a2 = C.ramp(t, ch.at(4, "ヒラヤニ") - 0.1, 0.35)
     C.text(d, (880, 590), "平屋に", 70, anchor="ls", alpha=a2)
-    C.text(d, (880, 760), "床 122 km²", 110, fill=AMBER, anchor="ls", alpha=a2)
+    C.text(d, (880, 760), "床 122 km²", 110, fill=CORAL, anchor="ls", alpha=a2)
     return im, CR_CARD
 
 
@@ -421,11 +421,11 @@ def homes_card(t):
         ak = C.ramp(t, tk - 0.15, 0.35)
         if ak <= 0.01:
             continue
-        C.hbars(d, x, y + k * row_h, 1250, [(lab, v, AMBER)], 264.3, row_h=row_h, size=44, fmt="{:.0f} km²",
+        C.hbars(d, x, y + k * row_h, 1250, [(lab, v, CORAL)], 264.3, row_h=row_h, size=44, fmt="{:.0f} km²",
                 alpha=ak, grow=C.ease((t - tk + 0.15) / 0.6), label_w=330)
     a_s = C.ramp(t, T_SUM - 0.1, 0.35)
     if a_s > 0.01:
-        C.text(d, (x + 330, y + row_h * 3 + 150), "合わせて 床 440 km²", 90, fill=AMBER, anchor="ls", alpha=a_s)
+        C.text(d, (x + 330, y + row_h * 3 + 150), "合わせて 床 440 km²", 90, fill=CORAL, anchor="ls", alpha=a_s)
     return im, CR_CARD
 
 

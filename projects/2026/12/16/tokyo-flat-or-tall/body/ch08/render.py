@@ -2,7 +2,7 @@
 (91 m2 a home, 2.2 people, 41 m2 each), Tokyo's homes the smallest of all prefectures, 120 million x 41 m2 = 4,922 km2
 of floor = 7 times all of today's 23-ward floor; National Geographic's 7 billion standing in Los Angeles (43 cm square
 each), all Japanese standing on 23 km2, but living needs more than 200 times the room standing needs.
-No corner tag. Pink = people and per-person numbers, amber = floor, white = things compared with, grey = others.
+No corner tag. Pink = people and per-person numbers, coral = floor, white = things compared with, grey = others.
 Nothing stacks upward (the tower is the 12-17 episode): floor is shown as slabs side by side and rooms from above.
 
 Scenes
@@ -36,7 +36,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 W, H = C.W, C.H
 CACHE = C.REPO / "tmp" / ".cache" / "tokyo-flat-or-tall" / "ch08"
 JP_ADMIN = Path("/sata_hdd_24tb/hf_data/__published/jp-admin-2026-09/data")
-DIM = (70, 80, 100)
+DIM = (82, 82, 91)
 KCOS = math.cos(math.radians(36.0))
 
 
@@ -233,8 +233,8 @@ def scene_b(t):
     if qa > 0.01:
         a = C.ramp(t, T_B, 0.4) * qa
         paste_alpha(im, MAN_BIG, (W / 2 - MAN_BIG.width / 2 - 200, 300 + C.bob(t)), a)
-        dashed(d, (W / 2 - 520, 720), (W / 2 + 120, 720), rgba(C.AMBER, a), width=5)
-        C.text(d, (W / 2 + 330, 560), "？", 200, fill=C.AMBER, alpha=C.ramp(t, ch.at(1, "ユカガ") - 0.2, 0.4) * qa,
+        dashed(d, (W / 2 - 520, 720), (W / 2 + 120, 720), rgba(C.CORAL, a), width=5)
+        C.text(d, (W / 2 + 330, 560), "？", 200, fill=C.CORAL, alpha=C.ramp(t, ch.at(1, "ユカガ") - 0.2, 0.4) * qa,
                anchor="ms")
         C.text(d, (W / 2 - 200, 220), "1人が住むには 床は どれくらい？", 56, alpha=a, anchor="ms")
     ha = C.ramp(t, T_HOME - 0.2, 0.5)
@@ -242,18 +242,18 @@ def scene_b(t):
         g = C.ease((t - T_HOME + 0.2) / 0.8)
         fw = FW * g
         split = C.ramp(t, T_41 - 0.1, 0.6)
-        # the floor: amber; once split, one person's part bright and the rest dim
-        d.rectangle((FX0, FY0, FX0 + fw, FY0 + FH), fill=rgba(C.AMBER, ha * (0.55 - 0.3 * split)))
+        # the floor: coral; once split, one person's part bright and the rest dim
+        d.rectangle((FX0, FY0, FX0 + fw, FY0 + FH), fill=rgba(C.CORAL, ha * (0.55 - 0.3 * split)))
         if split > 0.01:
-            d.rectangle((FX0, FY0, FX0 + SPLIT, FY0 + FH), fill=rgba(C.AMBER, 0.25 + 0.5 * split))
+            d.rectangle((FX0, FY0, FX0 + SPLIT, FY0 + FH), fill=rgba(C.CORAL, 0.25 + 0.5 * split))
             for k in (1, 2):
                 x = FX0 + SPLIT * k
                 dashed(d, (x, FY0), (x, FY0 + FH), rgba(C.WHITE, split), width=4)
-        d.rectangle((FX0, FY0, FX0 + fw, FY0 + FH), outline=rgba(C.AMBER, ha), width=6)
+        d.rectangle((FX0, FY0, FX0 + fw, FY0 + FH), outline=rgba(C.CORAL, ha), width=6)
         C.text(d, (FX0, FY0 - 110), "日本の住宅 1戸の床", 50, alpha=ha, anchor="ls")
         s = pop(t, T_91 - 0.1)
         if s > 0.1:
-            C.text(d, (FX0, FY0 - 24), "およそ91 m²", int(80 * s), fill=C.AMBER, anchor="ls")
+            C.text(d, (FX0, FY0 - 24), "およそ91 m²", int(80 * s), fill=C.CORAL, anchor="ls")
         # the people: 2 adults and a child
         pa = C.ramp(t, T_PEOPLE - 0.2, 0.4)
         dimp = 1 - 0.55 * split
@@ -294,7 +294,7 @@ def scene_c(t):
     d = ImageDraw.Draw(im, "RGBA")
     a = C.ramp(t, T_C, 0.4)
     C.text(d, (160, 130), "住宅 1戸あたりの床 (2023年)", 52, fill=C.PALE, alpha=a, anchor="ls")
-    rows = [("東京都", 64.02, C.AMBER, T_TOKYO), ("富山県", 140.01, C.WHITE, T_TOYAMA)]
+    rows = [("東京都", 64.02, C.CORAL, T_TOKYO), ("富山県", 140.01, C.WHITE, T_TOYAMA)]
     ys = [300, 520]
     for (name, v, col, t0), y in zip(rows, ys):
         g = C.ease((t - t0 + 0.2) / 0.8)
@@ -314,7 +314,7 @@ def scene_c(t):
     # the smallest
     s = pop(t, T_SMALL - 0.1)
     if s > 0.1:
-        C.text(d, (cx(64.02) + 330, 300 + 84), "都道府県で いちばん狭い", 46, fill=C.AMBER, anchor="ls")
+        C.text(d, (cx(64.02) + 330, 300 + 84), "都道府県で いちばん狭い", 46, fill=C.CORAL, anchor="ls")
     s2 = C.ramp(t, T_TOYAMA + 0.6, 0.4)
     if s2 > 0.01:
         C.text(d, (cx(140.01) + 20, 520 + 150), "いちばん広い", 42, fill=C.WHITE, alpha=s2, anchor="ls")
@@ -359,7 +359,7 @@ def scene_d(t):
     s = pop(t, T_4922 - 0.1)
     if s > 0.1:
         C.text(d, (140 + 1070 * sz, y0 + 40 * sz), "＝", int(90 * sz), anchor="ls")
-        C.text(d, (140 + 1170 * sz, y0 + 40 * sz), "4,922 km²", int(100 * s * sz), fill=C.AMBER, anchor="ls")
+        C.text(d, (140 + 1170 * sz, y0 + 40 * sz), "4,922 km²", int(100 * s * sz), fill=C.CORAL, anchor="ls")
     # the slabs: today's 23-ward floor, then seven of them side by side
     if t > T_689 - 0.2:
         gap = 14
@@ -371,11 +371,11 @@ def scene_d(t):
             g = C.ramp(t, t0, 0.35)
             if g <= 0.01:
                 continue
-            col = C.AMBER
+            col = C.CORAL
             slab(d, x0 + k * (SLAB_W + gap), y + (1 - g) * 30, w, col, g)
         a1 = C.ramp(t, T_689, 0.4)
         C.text(d, (x0 + SLAB_W / 2 + SLAB_SK / 2, y + SLAB_H + 70), "今の23区の床の全部", 38, alpha=a1, anchor="ms")
-        C.text(d, (x0 + SLAB_W / 2 + SLAB_SK / 2, y + SLAB_H + 120), "689 km²", 50, fill=C.AMBER, alpha=a1,
+        C.text(d, (x0 + SLAB_W / 2 + SLAB_SK / 2, y + SLAB_H + 120), "689 km²", 50, fill=C.CORAL, alpha=a1,
                anchor="ms")
         s = pop(t, T_7X)
         if s > 0.1:
@@ -383,7 +383,7 @@ def scene_d(t):
             d.line((x0, y - 40, xe, y - 40), fill=rgba(C.WHITE, 1), width=4)
             d.line((x0, y - 40, x0, y - 18), fill=rgba(C.WHITE, 1), width=4)
             d.line((xe, y - 40, xe, y - 18), fill=rgba(C.WHITE, 1), width=4)
-            C.text(d, (W - 120, y + SLAB_H + 200), "7倍", int(160 * s), fill=C.AMBER, anchor="rs")
+            C.text(d, (W - 120, y + SLAB_H + 200), "7倍", int(160 * s), fill=C.CORAL, anchor="rs")
     cr = C.credits(CR_POP, CR_HOUSING) if t < T_689 - 0.2 else C.credits(CR_POP, CR_HOUSING, C.CREDIT_PLATEAU)
     return im, d, cr
 
@@ -400,7 +400,7 @@ def scene_e(t):
     im = BG.copy()
     d = ImageDraw.Draw(im, "RGBA")
     la = C.ramp(t, T_LA - 0.1, 0.5)
-    d.rounded_rectangle(LA_BOX, 28, fill=rgba((24, 34, 56), la), outline=rgba(C.WHITE, la), width=6)
+    d.rounded_rectangle(LA_BOX, 28, fill=rgba((22, 22, 29), la), outline=rgba(C.WHITE, la), width=6)
     C.text(d, ((LA_BOX[0] + LA_BOX[2]) / 2, LA_BOX[1] - 30), "アメリカ ロサンゼルス", 54, alpha=la, anchor="ms")
     fill_u = C.ease((t - T_SHOULDER) / max(0.5, T_7B + 1.0 - T_SHOULDER))
     n = int(len(CROWD) * fill_u)
@@ -471,7 +471,7 @@ def scene_f(t):
     if a2 > 0.01:
         ox, oy = 640, 470
         pts = [(ox + x * SPX, oy + y * SPX) for x, y in SETA_KM]
-        d.polygon(pts, fill=rgba((26, 34, 54), a2), outline=rgba(C.WHITE, a2))
+        d.polygon(pts, fill=rgba((22, 22, 29), a2), outline=rgba(C.WHITE, a2))
         d.line(pts + [pts[0]], fill=rgba(C.WHITE, a2), width=5)
         sa = C.ramp(t, T_SETA - 0.1, 0.4)
         C.text(d, (ox, 150), "世田谷区", 56, fill=C.WHITE, alpha=sa, anchor="ms")
@@ -504,7 +504,7 @@ def scene_g(t):
     a = C.ramp(t, T_G, 0.4)
     rw = ROOM * RM
     ra = C.ramp(t, T_LIVE - 0.1, 0.5)
-    d.rectangle((RX0, RY0, RX0 + rw, RY0 + rw), fill=rgba(C.AMBER, 0.35 * ra), outline=rgba(C.AMBER, ra), width=6)
+    d.rectangle((RX0, RY0, RX0 + rw, RY0 + rw), fill=rgba(C.CORAL, 0.35 * ra), outline=rgba(C.CORAL, ra), width=6)
     # 216 squares of 43 cm fill the room
     ga = C.ramp(t, T_200 - 0.2, 0.6)
     if ga > 0.01:

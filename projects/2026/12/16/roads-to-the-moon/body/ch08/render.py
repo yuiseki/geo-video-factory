@@ -47,7 +47,7 @@ assert set(RINGS) == set(KM_OF), set(RINGS) ^ set(KM_OF)
 # ---------------------------------------------------------------- new colours (legend shown before they mean anything)
 PREF = C.PREF_PINK            # a prefecture's roads' length, on the map (pink; light = long)
 LAND = (92, 104, 128)         # a prefecture's land, a shape (slate)
-ROADLAND = (232, 198, 140)    # the land under all the roads, gathered (sand)
+ROADLAND = (230, 205, 192)    # the land under all the roads, gathered (sand)
 
 CREDIT_N03 = "行政区域: 国土数値情報 (国土交通省、2021 年)"
 CREDIT_IBARAKI = "順位: 茨城県「地理と気候」"
@@ -179,7 +179,7 @@ class MapScene:
         b[:, 1:] |= (L[:, 1:] != L[:, :-1]) & (L[:, 1:] > 0) & (L[:, :-1] > 0)
         b[1:, :] |= (L[1:, :] != L[:-1, :]) & (L[1:, :] > 0) & (L[:-1, :] > 0)
         for a in (hidden, shown):
-            a[b] = (12, 14, 26, 255)
+            a[b] = (22, 22, 29, 255)
         self.hidden, self.shown = Image.fromarray(hidden), Image.fromarray(shown)
         self.outline, self.centre = {}, {}
         for n in ("北海道", "茨城県"):
@@ -382,7 +382,7 @@ class ShortScene:
             g = ease((t - t0) / 0.7)
             c = ROAD["expressway"] if talk is None else mix(GREY, YELLOW, talk)
             d.rectangle((SX0, y - SBAR / 2, SX0 + (sbx(v) - SX0) * g, y + SBAR / 2), fill=c + (255,))
-            text(d, (sbx(v) - 20, y + 2), f"{v:,.0f} km", 48, fill=(10, 14, 26), anchor="rm",
+            text(d, (sbx(v) - 20, y + 2), f"{v:,.0f} km", 48, fill=(22, 22, 29), anchor="rm",
                  alpha=ramp(t, tn, 0.3) * (g > 0.95), bold=True)
         # the expressways' end, carried up over the two prefectures' bars
         e = ramp(t, T_EXP_SHORT, 0.4)

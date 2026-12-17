@@ -26,14 +26,14 @@ export function drawPhotoMarker(o: PhotoMarkerOverlay, inn: Inn, out: number): v
   const sy = y + h * 0.58;
   const mx = sx + (tx - sx) * 0.42;
   const marker =
-    `<circle cx="${tx}" cy="${ty}" r="15" fill="#ffbf45" stroke="#172338" stroke-width="5"/>` +
+    `<circle cx="${tx}" cy="${ty}" r="15" fill="#ff7940" stroke="#16161d" stroke-width="5"/>` +
     `<text x="${tx + 24}" y="${ty + 8}" class="marker-label">${esc(o.targetLabel ?? '')}</text>`;
   const shotMarker = camera
-    ? `<circle cx="${cx}" cy="${cy}" r="9" fill="#67e1dc" stroke="#172338" stroke-width="4"/>` +
+    ? `<circle cx="${cx}" cy="${cy}" r="9" fill="#67e1dc" stroke="#16161d" stroke-width="4"/>` +
       `<text x="${cx + cameraDx}" y="${cy + cameraDy}" text-anchor="${o.cameraLabelAnchor === 'start' ? 'start' : 'end'}" class="marker-label small">${esc(o.cameraLabel ?? '')}</text>`
     : '';
   const bridgeMarker = bridge
-    ? `<circle cx="${bx}" cy="${by}" r="8" fill="#f6a8ff" stroke="#172338" stroke-width="4"/>` +
+    ? `<circle cx="${bx}" cy="${by}" r="8" fill="#f6a8ff" stroke="#16161d" stroke-width="4"/>` +
       `<text x="${bx + 18}" y="${by - 55}" class="marker-label small">${esc(o.bridgeLabel ?? '')}</text>`
     : '';
   el(
@@ -82,7 +82,7 @@ export function drawPanel(o: PanelOverlay, ph: Phase, t: number, inn: Inn, out: 
         `<div style="position:absolute;left:${padX}px;right:${padX}px;top:${padTop}px;bottom:${padBot}px;display:flex;align-items:center;justify-content:center;overflow:hidden">` +
         `<img src="${imgSrc}" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 20px 56px rgba(0,0,0,0.7);transform:translateY(${shiftY}px) scale(${zoom})"></div>` +
         (o.caption
-          ? `<div style="position:absolute;left:0;right:0;top:0;padding:${Math.round(14 + 12 * exp)}px ${Math.round(18 + 36 * exp)}px;background:linear-gradient(180deg,rgba(8,14,24,0.88),rgba(8,14,24,0));color:#f5f8ff;font-size:${capSize}px;font-weight:700;letter-spacing:0.02em;text-shadow:0 2px 10px rgba(0,0,0,0.75);opacity:${inn(0.3, 0.15)}">${esc(o.caption)}</div>`
+          ? `<div style="position:absolute;left:0;right:0;top:0;padding:${Math.round(14 + 12 * exp)}px ${Math.round(18 + 36 * exp)}px;background:linear-gradient(180deg,rgba(22,22,29,0.88),rgba(22,22,29,0));color:#f5f8ff;font-size:${capSize}px;font-weight:700;letter-spacing:0.02em;text-shadow:0 2px 10px rgba(0,0,0,0.75);opacity:${inn(0.3, 0.15)}">${esc(o.caption)}</div>`
           : '') +
         (o.credit
           ? `<div style="position:absolute;right:${Math.round(16 + 32 * exp)}px;bottom:${Math.round(10 + 8 * exp)}px;color:rgba(230,238,250,0.86);font-size:${crSize}px;text-shadow:0 1px 6px rgba(0,0,0,0.85);opacity:${inn(0.3, 0.25)}">${esc(o.credit)}</div>`
@@ -92,7 +92,7 @@ export function drawPanel(o: PanelOverlay, ph: Phase, t: number, inn: Inn, out: 
         top: rect.y + 'px',
         width: rect.w + 'px',
         height: rect.h + 'px',
-        background: `rgba(11,17,27,${0.92 + 0.08 * exp})`,
+        background: `rgba(22,22,29,${0.92 + 0.08 * exp})`,
         borderRadius: radius + 'px',
         border: exp < 0.99 ? `2px solid rgba(255,255,255,${0.28 * (1 - exp)})` : 'none',
         boxShadow: exp < 0.99 ? `0 18px 44px rgba(0,0,0,${0.65 * (1 - exp)})` : 'none',

@@ -6,13 +6,13 @@
 
 Scenes:
     map    0.0 - 29.4  the Kanto map pushes in on the 23 wards; corner tag 並べ方 1/4 on 「4通り」;
-                       the amber floor grows round the palace on 「床を円く敷いていくと」 and stops at 15.2 km on
+                       the coral floor grows round the palace on 「床を円く敷いていくと」 and stops at 15.2 km on
                        「敷き終わりました」 (land only: the floor is not laid on Tokyo Bay, as in trial/land_circle.py);
                        the cyan edge, 「平屋の東京 半径15 km」; then the white 23 wards are drawn over it.
-    card  29.4 - 37.8  23区の土地 (white square, 629 km2) and 23区の床 (amber square, 689 km2): 「23区の 1.1 倍」.
+    card  29.4 - 37.8  23区の土地 (white square, 629 km2) and 23区の床 (coral square, 689 km2): 「23区の 1.1 倍」.
     3D    37.8 - 41.1  the opening's Nishi-Shinjuku (before sinking), dimmed: 「東京は 高い街？」
     card  41.1 - 46.4  「23区の建物 平均 2.6 階建て」
-    chart 46.4 - end   floor share by storey band, 0-based; the spoken band in amber; bracket 77 % over <= 10 storeys.
+    chart 46.4 - end   floor share by storey band, 0-based; the spoken band in coral; bracket 77 % over <= 10 storeys.
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import AMBER, CYAN, GREY, PALE, WHITE, W, H  # noqa: E402
+from common import CORAL, CYAN, GREY, PALE, WHITE, W, H  # noqa: E402
 
 CACHE = C.REPO / "tmp" / ".cache" / "tokyo-flat-or-tall" / "ch02"
 LAND = CACHE / "land_mask.png"
@@ -139,7 +139,7 @@ def map_frame(t):
         ImageDraw.Draw(circ).ellipse((cx - r, cy - r, cx + r, cy + r), fill=150)
         if land is not None:
             circ = Image.fromarray((np.asarray(circ, np.uint16) * np.asarray(land, np.uint16) // 255).astype(np.uint8))
-        lay = Image.new("RGBA", (W, H), AMBER + (0,))
+        lay = Image.new("RGBA", (W, H), CORAL + (0,))
         lay.putalpha(circ)
         im.alpha_composite(lay)
         # the 23 wards over the floor: faint while it grows, bright on 「今の23区と」
@@ -186,15 +186,15 @@ def card11_frame(t):
     C.text(d, (xl + s_land / 2, base_y + 124), "629 km²", 44, fill=PALE, anchor="ms", alpha=a)
     a2 = C.ramp(t, ch.at(4, "ニジュウサンクノ"), 0.5)
     xf = xl + s_land + 120
-    d.rectangle((xf, base_y - s_floor, xf + s_floor, base_y), fill=AMBER + (int(230 * a2),))
-    C.text(d, (xf + s_floor / 2, base_y + 70), "23区の床を全部敷くと", 46, fill=AMBER, anchor="ms", alpha=a2)
+    d.rectangle((xf, base_y - s_floor, xf + s_floor, base_y), fill=CORAL + (int(230 * a2),))
+    C.text(d, (xf + s_floor / 2, base_y + 70), "23区の床を全部敷くと", 46, fill=CORAL, anchor="ms", alpha=a2)
     C.text(d, (xf + s_floor / 2, base_y + 124), "689 km²", 44, fill=PALE, anchor="ms", alpha=a2)
     a3 = C.ramp(t, T_X11 - 0.15, 0.3)
     if a3 > 0.01:
         sc = 1 + 0.15 * (1 - C.ease((t - T_X11 + 0.15) / 0.35))
         x3 = xf + s_floor + 90
         C.text(d, (x3, 470), "23区の", 64, anchor="ls", alpha=a3)
-        C.text(d, (x3, 640), "1.1 倍", int(150 * sc), fill=AMBER, anchor="ls", alpha=a3)
+        C.text(d, (x3, 640), "1.1 倍", int(150 * sc), fill=CORAL, anchor="ls", alpha=a3)
     return im, CR_CARD1
 
 
@@ -225,7 +225,7 @@ def avg_frame(t):
     a2 = C.ramp(t, T_26 - 0.1, 0.3)
     if a2 > 0.01:
         sc = 1 + 0.12 * (1 - C.ease((t - T_26 + 0.1) / 0.4))
-        C.text(d, (W / 2, 610), "2.6 階建て", int(160 * sc), fill=AMBER, anchor="ms", alpha=a2)
+        C.text(d, (W / 2, 610), "2.6 階建て", int(160 * sc), fill=CORAL, anchor="ms", alpha=a2)
     return im, CR_26
 
 
@@ -245,7 +245,7 @@ def chart_frame(t):
         hot = {1}
     else:
         hot = set()
-    rows = [(lab, v, AMBER if k in hot else GREY) for k, (lab, v) in enumerate(BANDS)]
+    rows = [(lab, v, CORAL if k in hot else GREY) for k, (lab, v) in enumerate(BANDS)]
     x, y, w, row_h, label_w = 110, 236, 1480, 92, 280
     # axis from 0
     d.line((x + label_w, y + 4, x + label_w, y + row_h * len(BANDS)), fill=PALE + (int(200 * a),), width=3)
@@ -256,11 +256,11 @@ def chart_frame(t):
     if a7 > 0.01:
         bx = x + label_w + (w - label_w - 200) + 200      # right of the longest bar and its number
         y0, y1 = y + 12, y + row_h * 4 - 14
-        col = AMBER + (int(255 * a7),)
+        col = CORAL + (int(255 * a7),)
         d.line((bx - 24, y0, bx, y0, bx, y1, bx - 24, y1), fill=col, width=7, joint="curve")
         d.line((bx, (y0 + y1) / 2, bx + 22, (y0 + y1) / 2), fill=col, width=7)
-        C.text(d, (bx + 40, (y0 + y1) / 2 - 40), "10 階建てまで", 36, fill=AMBER, anchor="ls", alpha=a7, bold=True)
-        C.text(d, (bx + 36, (y0 + y1) / 2 + 76), "77 %", 110, fill=AMBER, anchor="ls", alpha=a7)
+        C.text(d, (bx + 40, (y0 + y1) / 2 - 40), "10 階建てまで", 36, fill=CORAL, anchor="ls", alpha=a7, bold=True)
+        C.text(d, (bx + 36, (y0 + y1) / 2 + 76), "77 %", 110, fill=CORAL, anchor="ls", alpha=a7)
     return im, CR_CHART
 
 

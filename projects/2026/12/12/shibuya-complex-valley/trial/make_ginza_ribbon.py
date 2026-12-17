@@ -27,7 +27,7 @@ from geo.lidar_viaduct import glb_from_ecef  # noqa: E402
 PC = HERE / "out" / "pointcloud"
 OUT = HERE / "out" / "ginza-ribbon"
 WIDTH, THICK, STEP = 7.0, 3.0, 10.0
-COLOUR = "#f39700"   # the Ginza Line's colour, as in the opening's tag
+COLOUR = "#ff7900"   # the Ginza Line's colour, as in the opening's tag
 EARTH = "#a0703c"     # the cut through the ground
 SECTION_BASE = 0.0     # metres above sea level, the bottom of the section wall
 

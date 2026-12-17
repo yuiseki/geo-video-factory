@@ -31,15 +31,15 @@ FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 
 # ---------------------------------------------------------------- colours: one meaning each (STYLE.md)
-AMBER = (255, 196, 92)        # buildings and their floor (延べ床面積), the floor laid flat
+CORAL = (255, 102, 85)        # buildings and their floor (延べ床面積), the floor laid flat
 CYAN = (120, 220, 255)        # the edge of the one-storey Tokyo (the circle) and its radius
-YELLOW = (255, 226, 40)       # towns named in the narration (the opening's "？" labels)
+YELLOW = (255, 238, 84)       # towns named in the narration (the opening's "？" labels)
 PINK = (255, 120, 170)        # people: population, density (chapters 7 to 9)
 WHITE = (255, 255, 255)       # the 23 wards today, things compared with, text
 PALE = (205, 214, 232)        # small text
 GREY = (150, 158, 176)        # the others in a chart, a town not reached
-DARK = (5, 7, 14)
-CARD = (14, 22, 40)
+DARK = (22, 22, 29)
+CARD = (22, 22, 29)
 
 PALACE = (139.7528, 35.6852)
 VIEW = {"center": [139.74, 35.70], "zoom": 9.45}        # opening/out/kanto (the opening's map)
@@ -138,7 +138,7 @@ def credits(*parts):
 
 def credit_bar(d, credit: str):
     """Always the very bottom of the frame (y 1050 to 1080), subtitles or not. Covers the renderer's own bar."""
-    d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+    d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
     f = font(15, True)
     size = 15 if f.getlength(credit) < W - 40 else int(15 * (W - 40) / f.getlength(credit))
     text(d, (W / 2, H - 9), credit, size, fill=(160, 172, 196), anchor="ms", bold=True)
@@ -157,10 +157,10 @@ def layout_tag(d, n, alpha=1.0):
     x1, y0 = W - 48, 40
     x0 = x1 - 660
     card(d, (x0, y0, x1, y0 + 124), alpha)
-    text(d, (x0 + 26, y0 + 58), f"並べ方 {n}/4", 42, fill=AMBER, alpha=alpha, anchor="ls")
+    text(d, (x0 + 26, y0 + 58), f"並べ方 {n}/4", 42, fill=CORAL, alpha=alpha, anchor="ls")
     pips = x1 - 150
     for k in range(4):
-        c = AMBER if k < n else (70, 80, 100)
+        c = CORAL if k < n else (82, 82, 91)
         d.ellipse((pips + k * 30, y0 + 28, pips + k * 30 + 18, y0 + 46), fill=c + (int(255 * alpha),))
     cov_s = "100 %" if cov == 100 else f"{cov} %"
     text(d, (x0 + 26, y0 + 104), f"{name}  建物が覆う地面 {cov_s}", 30, fill=PALE, alpha=alpha, bold=True, anchor="ls")
@@ -211,7 +211,7 @@ class KantoMap:
             l.putalpha(l.split()[3].point(lambda p: int(p * alpha)))
             im.alpha_composite(l)
 
-    def disc(self, im, r_km, colour=AMBER, alpha=0.45):
+    def disc(self, im, r_km, colour=CORAL, alpha=0.45):
         """A filled disc of radius r_km round the palace (the floor laid flat)."""
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         r = self.km(r_km)
@@ -315,7 +315,7 @@ def bob(t, phase=0.0, amp=6):
 def dark_bg():
     """A plain dark background for cards and charts (a soft vertical gradient)."""
     g = np.linspace(0, 1, H)[:, None]
-    top, bot = np.array([16, 22, 38]), np.array([6, 9, 18])
+    top, bot = np.array([36, 36, 44]), np.array([16, 16, 21])
     arr = (top * (1 - g) + bot * g)[:, None, :].repeat(W, 1)
     return Image.fromarray(arr.reshape(H, W, 3).astype(np.uint8)).convert("RGBA")
 

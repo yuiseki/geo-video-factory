@@ -5,7 +5,7 @@ The map runs on from chapter 4 (the same drawing code, the same state at the cut
 Cards sit over the dimmed map between the map beats, so the map never leaves the screen.
 
 Scenes
-  A  0.0-20.3   card over the map: 100 cells per layout, buildings in amber (今の23区 30.4 %, then 多摩 23.1 %)
+  A  0.0-20.3   card over the map: 100 cells per layout, buildings in coral (今の23区 30.4 %, then 多摩 23.1 %)
   B  20.3-27.1  map: the floor grows from 28 to 32 km at 「半径」, 立川 and 春日部 light up
   C  27.1-33.1  card over the map: the third square, 町田市 17.2 %
   D  33.1-41.5  map: 32 -> 37 km (stop and hold), 千葉市役所 turns yellow, 相模原 and 入間 light up
@@ -118,7 +118,7 @@ class Map:
         self.k = C.KantoMap()
         base = self.k.base()
         self.k.draw_wards(base, 1.0)
-        img = Image.new("RGBA", (W, H), (3, 5, 10, 255))
+        img = Image.new("RGBA", (W, H), (16, 16, 20, 255))
         img.alpha_composite(base, (0, 0), (0, SHIFT))
         self.base = img.convert("RGB")
         self.cx, self.cy = self.k.cx, self.k.cy - SHIFT
@@ -141,7 +141,7 @@ class Map:
 
     def disc(self, d, r_km, a=1.0):
         r = self.px(r_km)
-        d.ellipse((self.cx - r, self.cy - r, self.cx + r, self.cy + r), fill=C.AMBER + (int(255 * 0.30 * a),))
+        d.ellipse((self.cx - r, self.cy - r, self.cx + r, self.cy + r), fill=C.CORAL + (int(255 * 0.30 * a),))
 
     def ring(self, d, r_km, width=7, a=1.0):
         r = self.px(r_km)
@@ -294,7 +294,7 @@ def map_frame(t):
 
 
 def veil(im, a):
-    lay = Image.new("RGB", (W, H), (4, 8, 18))
+    lay = Image.new("RGB", (W, H), (22, 22, 29))
     return Image.blend(im, lay, 0.88 * a)
 
 
@@ -324,7 +324,7 @@ def cells(d, t, a, n_show):
             x, y = x0 + c * (CELL + GAP), y0 + r * (CELL + GAP)
             on = i < n and C.ramp(t, tf + i * 0.015, 0.25) > 0
             u = C.ramp(t, tf + i * 0.015, 0.25) if i < n else 0
-            col = tuple(int(g + (am - g) * u) for g, am in zip((44, 52, 72), C.AMBER))
+            col = tuple(int(g + (am - g) * u) for g, am in zip((56, 56, 64), C.CORAL))
             d.rectangle((x, y, x + CELL, y + CELL), fill=col + (int(255 * appear),))
         lab = C.ramp(t, tl, 0.4)
         if j == 1 and t < T_TAMA:
@@ -334,7 +334,7 @@ def cells(d, t, a, n_show):
             C.text(d, (cx, y0 + SQW + 160), "？", 80, fill=C.PALE, alpha=appear, anchor="ms")
         else:
             C.text(d, (cx, y0 + SQW + 70), label, 50, alpha=appear * (lab if j else 1), anchor="ms")
-            C.text(d, (cx, y0 + SQW + 160), val, 84, fill=C.AMBER, alpha=appear * fill, anchor="ms")
+            C.text(d, (cx, y0 + SQW + 160), val, 84, fill=C.CORAL, alpha=appear * fill, anchor="ms")
 
 
 def card_cells(t, base, a, n_show):
@@ -360,7 +360,7 @@ def card_saitama(t, base, a):
     if u > 0:
         r = R4 * S
         x, y = DISC_C
-        d.ellipse((x - r, y - r, x + r, y + r), fill=C.AMBER + (int(90 * u),), outline=C.CYAN + (int(255 * u),), width=6)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=C.CORAL + (int(90 * u),), outline=C.CYAN + (int(255 * u),), width=6)
         C.text(d, (x, y + r + 70), "平屋の東京 (並べ方 4/4)", 44, alpha=u, anchor="ms")
         C.text(d, (x, y + r + 160), "4,004 km²", 88, fill=C.CYAN, alpha=u, anchor="ms")
     v = C.ramp(t, T_SAI, 0.5)

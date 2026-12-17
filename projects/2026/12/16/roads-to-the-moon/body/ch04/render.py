@@ -179,7 +179,7 @@ class ChartScene:
             show = {0: ramp(t, T_WIDE_NUM, 0.3), 3: ramp(t, T_NARROW_NUM, 0.3)}.get(i, ramp(t, T_SPLIT + 2.6 + 0.35 * i, 0.4))
             if show > 0 and g > 0.95:
                 if bx(v) - X0 > 420:
-                    text(d, (bx(v) - 20, y), val, 44, fill=(10, 14, 26), anchor="rm", alpha=show, bold=True)
+                    text(d, (bx(v) - 20, y), val, 44, fill=(22, 22, 29), anchor="rm", alpha=show, bold=True)
                 else:
                     text(d, (bx(v) + 20, y), val, 44, anchor="lm", alpha=show, stroke=3)
         # the cards: the wide roads' share, then the narrow ones'
@@ -232,13 +232,13 @@ class PassScene:
         half = ROAD_W_M * PXM / 2
         top, bot = cy - half, cy + half
         # the houses' walls along both sides, the road between them
-        d.rectangle((0, 0, W, top), fill=(46, 50, 62, 255))
-        d.rectangle((0, bot, W, H), fill=(46, 50, 62, 255))
+        d.rectangle((0, 0, W, top), fill=(51, 51, 59, 255))
+        d.rectangle((0, bot, W, H), fill=(51, 51, 59, 255))
         for k in range(-1, 12):
             x = k * 190 + 20
             d.rectangle((x, 24, x + 150, top - 26), fill=(78, 70, 66, 255), outline=(30, 30, 40, 255), width=3)
             d.rectangle((x, bot + 26, x + 150, H - 24), fill=(78, 70, 66, 255), outline=(30, 30, 40, 255), width=3)
-        d.rectangle((0, top, W, bot), fill=(70, 74, 84, 255))
+        d.rectangle((0, top, W, bot), fill=(74, 74, 84, 255))
         d.line((0, top, W, top), fill=(200, 205, 220, 255), width=4)
         d.line((0, bot, W, bot), fill=(200, 205, 220, 255), width=4)
         a = ramp(t, T_PASS, 0.4)
@@ -336,7 +336,7 @@ class HouseScene:
         d = ImageDraw.Draw(im, "RGBA")
         a = ramp(t, T_END, 0.5)
         gy = 760
-        d.rectangle((0, gy, W, gy + 70), fill=(70, 74, 84, 255))        # the narrow road
+        d.rectangle((0, gy, W, gy + 70), fill=(74, 74, 84, 255))        # the narrow road
         d.line((0, gy, W, gy), fill=(200, 205, 220, 255), width=4)
         d.line((0, gy + 70, W, gy + 70), fill=(200, 205, 220, 255), width=4)
         im.alpha_composite(self.house, (300, gy - self.house.height + 12 + C.bob(t, 0, 2)))

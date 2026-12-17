@@ -62,7 +62,7 @@ def at(i, kana=None, plus=0.0):
 
 def backdrop():
     g = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([10, 16, 32]), np.array([4, 6, 14])
+    top, bot = np.array([36, 36, 44]), np.array([16, 16, 21])
     arr = (top + (bot - top) * g) * np.ones((1, W, 1))
     return Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
 
@@ -74,7 +74,7 @@ def veil():
     global _VEIL
     if _VEIL is None:
         col = np.zeros((210, W, 4), np.uint8)
-        col[..., :3] = (3, 5, 10)
+        col[..., :3] = (16, 16, 20)
         col[..., 3] = (200 * (1 - np.linspace(0, 1, 210)) ** 1.2).astype(np.uint8)[:, None]
         _VEIL = Image.fromarray(col)
     return _VEIL
@@ -147,7 +147,7 @@ class PhotoScene:
         surface_bar(im, t, self.shown, self.hl, -10.0)
         d = ImageDraw.Draw(im, "RGBA")
         a = ramp(t, self.t0 + 0.3, 0.5)
-        card(d, (70, 480, 1040, 850), alpha=a, fill=(8, 12, 24))
+        card(d, (70, 480, 1040, 850), alpha=a, fill=(22, 22, 29))
         name, num, sub = self.lines3
         text(d, (110, 512), name, 56, alpha=a, stroke=2)
         n = ramp(t, self.t_num, 0.4)
@@ -180,7 +180,7 @@ class EarthScene:
             d.arc((self.CX - r, self.CY - r, self.CX + r, self.CY + r), -90, -90 + 360 * frac, fill=YELLOW + (255,),
                   width=8)
         a = ramp(t, self.t0 - 0.2, 0.5)
-        card(d, (60, 300, 800, 640), alpha=a, fill=(8, 12, 24))
+        card(d, (60, 300, 800, 640), alpha=a, fill=(22, 22, 29))
         text(d, (100, 330), "舗装されていない道", 56, alpha=a)
         num = C.kms(UNPAVED_KM)
         text(d, (100, 410), num, 120, alpha=a, bold=True)
@@ -204,7 +204,7 @@ class SpaceScene:
         C.space_labels(d)
         # the legend first, before the line
         la = ramp(t, self.t0 + 0.3, 0.5)
-        card(d, (60, 50, 1000, 170), alpha=la, fill=(8, 12, 24))
+        card(d, (60, 50, 1000, 170), alpha=la, fill=(22, 22, 29))
         d.line((92, 110, 212, 110), fill=YELLOW + (int(255 * la),), width=6)
         text(d, (236, 82), "しっかり舗装された道", 52, alpha=la, stroke=2)
         u = ease((t - self.g0) / (self.g1 - self.g0))

@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 ch = C.Chapter(3)
 W, H = C.W, C.H
 
-# Categories of the 23 wards' land that have no colour in common.py. Muted on purpose so that amber (buildings)
+# Categories of the 23 wards' land that have no colour in common.py. Muted on purpose so that coral (buildings)
 # stays the one that stands out. Not cyan and not yellow (those mean the flat Tokyo's edge and named towns).
 LOT_OPEN = (128, 104, 84)     # land of lots without a building: gardens, car parks
 OTHER = (78, 138, 104)        # parks, rivers, railways and the rest
@@ -61,7 +61,7 @@ CR_IRASUTO = "イラスト: いらすとや"
 # 30.4 % buildings; 宅地 58.9 % (37,062.4 / 62,876.2) -> 29 cells of lots without a building;
 # 道路等 22.2 % (13,941.9 / 62,876.2) -> 22 cells; the rest 18.9 % -> 19 cells (parks, rivers, railways ... grouped)
 CATS = [  # (label, cells, colour, time it fills)
-    ("建物", 30, C.AMBER, T_COV),
+    ("建物", 30, C.CORAL, T_COV),
     ("道路", 22, C.GREY, T_ROAD),
     ("そのほか (公園、川、線路など)", 19, OTHER, T_PARK),
     ("建物の無い宅地 (庭、駐車場など)", 29, LOT_OPEN, T_LOT),
@@ -102,7 +102,7 @@ def scene_a(t):
     if a > 0:
         C.card(d, (lx - 20, 760, 1800, 900), a)
         C.text(d, (lx + 10, 860), "建物が覆う地面", 44, alpha=a, anchor="ls")
-        C.text(d, (1770, 868), "30.4 %", 96, fill=C.AMBER, alpha=a, anchor="rs")
+        C.text(d, (1770, 868), "30.4 %", 96, fill=C.CORAL, alpha=a, anchor="rs")
     return im, C.credits(CR_SURVEY)
 
 
@@ -140,7 +140,7 @@ def scene_b(t):
         if u < 1:
             C.text(d, (bx1 - 28, by1 - 30), "？", 100, fill=C.PALE, alpha=a0 * (1 - u), anchor="rs")
         if u > 0:
-            C.text(d, (bx1 - 28, by1 - 30), val, 100, fill=C.AMBER, alpha=u, anchor="rs")
+            C.text(d, (bx1 - 28, by1 - 30), val, 100, fill=C.CORAL, alpha=u, anchor="rs")
     # Chiyoda is below the 23-ward average
     a = C.ramp(t, T_AVG, 0.4) * (1 - C.ramp(t, T_MUSA - 0.4, 0.4))
     if a > 0:
@@ -167,7 +167,7 @@ def scene_c(t):
     rows = []
     for k, (label, v) in enumerate(ROWS):
         if k == 3:
-            col = tuple(int(g + (c - g) * hi) for g, c in zip(C.GREY, C.AMBER))
+            col = tuple(int(g + (c - g) * hi) for g, c in zip(C.GREY, C.CORAL))
         else:
             col = C.GREY
         rows.append((label, v, col))
@@ -208,7 +208,7 @@ def scene_d(t):
         if a <= 0:
             continue
         px, py = (x - ox) * z, (y - oy) * z
-        col = C.AMBER if s == "丸の内のビル" else C.WHITE
+        col = C.CORAL if s == "丸の内のビル" else C.WHITE
         C.text(d, (px, py), s, 56, fill=col, alpha=a, anchor="mm", stroke=7)
     return im, C.credits(CR_AERIAL)
 
@@ -230,7 +230,7 @@ def scene_e(t):
     if b > 0:
         C.card(d, (960, 300, 1820, 760), b)
         C.text(d, (1390, 400), "屋根の下の地面", 52, alpha=b, anchor="ms")
-        C.text(d, (1390, 620), "およそ3割", 150, fill=C.AMBER, alpha=b, anchor="ms")
+        C.text(d, (1390, 620), "およそ3割", 150, fill=C.CORAL, alpha=b, anchor="ms")
         C.text(d, (1390, 710), "戸建ての多い街の中央値 29.9 %", 40, fill=C.PALE, alpha=b, anchor="ms", bold=True)
     return im, C.credits(CR_IRASUTO + " (https://www.irasutoya.com/)", C.CREDIT_PLATEAU)
 

@@ -8,7 +8,7 @@ Scenes (each starts on its line of the narration, found by its words):
   space   the Earth and the Moon to one scale (the opening's last picture), the four kinds panel top left. The line is
           told again, piece by piece: orange (the expressways) short, "地球 1 周にも届かない"; then blue, green, and the
           white of the road in front of the house out to the Moon (the Moon bounces), back to the Earth, out past the
-          Moon again. On "前編では" the first part's tower (amber) comes in above it. On "ビルでは届かない" the panel
+          Moon again. On "前編では" the first part's tower (coral) comes in above it. On "ビルでは届かない" the panel
           goes and the title's words come up large at the top of the frame.
   photo   the road in front of a house (chapter 3's photo) filling the frame, slowly pushing in
   ask     the Earth and the Moon dimmed, one card: subscribe and like (the first part's ending card)
@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import (AMBER, CUM_KM, EX, EY, H, KM, MX, PALE, ROAD, TOTAL_KM, TOWER_KM, W, WHITE,  # noqa: E402
+from common import (CORAL, CUM_KM, EX, EY, H, KM, MX, PALE, ROAD, TOTAL_KM, TOWER_KM, W, WHITE,  # noqa: E402
                     ease, ramp, text)
 
 CH = C.Chapter(10)
@@ -70,8 +70,8 @@ def glow_of(draw_fn, blur):
 
 def tower_label(d, a):
     x_tip = EX + C.R_EARTH * C.SCALE + 2 + TOWER_KM * C.SCALE
-    text(d, (x_tip + 16, EY - 70), "前編の塔 (東京の建物)", 44, fill=AMBER, alpha=a, anchor="ls", stroke=4)
-    d.line((x_tip - 30, EY - 62, x_tip - 30, EY - 22), fill=AMBER + (int(255 * a),), width=3)
+    text(d, (x_tip + 16, EY - 70), "前編の塔 (東京の建物)", 44, fill=CORAL, alpha=a, anchor="ls", stroke=4)
+    d.line((x_tip - 30, EY - 62, x_tip - 30, EY - 22), fill=CORAL + (int(255 * a),), width=3)
 
 
 # ---------------------------------------------------------------- scene: the Earth and the Moon, told again
@@ -205,7 +205,7 @@ class PhotoScene:
         w = C.font(64).getlength(label)
         if a <= 0.01:
             return im, (HOUSE[1],)
-        d.rounded_rectangle((1840 - w - 60, 70, 1840, 170), 16, fill=(10, 16, 30, int(210 * a)))
+        d.rounded_rectangle((1840 - w - 60, 70, 1840, 170), 16, fill=(22, 22, 29, int(210 * a)))
         text(d, (1840 - 30, 145), label, 64, alpha=a, anchor="rs")
         return im, (HOUSE[1],)
 

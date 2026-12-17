@@ -33,7 +33,7 @@ import thumbs  # noqa: E402  (23 区の形、真上の画の投影)
 W, H, FPS = 1920, 1080, 30
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-WHITE, PALE, YELLOW, CYAN = (255, 255, 255), (205, 214, 232), (255, 226, 40), (120, 220, 255)
+WHITE, PALE, YELLOW, CYAN = (255, 255, 255), (205, 214, 232), (255, 238, 84), (120, 220, 255)
 VIEW = {"center": [139.74, 35.70], "zoom": 9.45}            # out/kanto (packaging の A と同じ)
 PALACE = (139.7528, 35.6852)
 # 語りで名を呼ぶ街 (市役所の位置)。どれも答えの縁と関係なく、候補として並べるだけ
@@ -154,11 +154,11 @@ class Opening:
         # 出典の札 (語りがその名を呼ぶとき)
         pa = ramp(t, self.at("source", "プラトオ"), 0.4)
         if pa > 0:
-            veil = Image.new("RGBA", (W, H), (4, 8, 18, int(120 * pa)))
+            veil = Image.new("RGBA", (W, H), (22, 22, 29, int(120 * pa)))
             im.alpha_composite(veil)
             d = ImageDraw.Draw(im)
             x, y = W / 2 - 420, 300 - 16 * (1 - pa)
-            d.rounded_rectangle((x, y, x + 840, y + 150), 14, fill=(14, 22, 40, int(235 * pa)),
+            d.rounded_rectangle((x, y, x + 840, y + 150), 14, fill=(22, 22, 29, int(235 * pa)),
                                 outline=(120, 140, 180, int(255 * pa)), width=2)
             text(d, (x + 420, y + 64), "PLATEAU", 54, anchor="ms", alpha=pa)
             text(d, (x + 420, y + 118), "国土交通省の3D都市モデル (2025年度、東京23区)", 30, fill=PALE, anchor="ms",
@@ -166,7 +166,7 @@ class Opening:
         qa = ramp(t, self.at("source", "トオキョオトノ"), 0.4)
         if qa > 0:
             x, y = W / 2 - 420, 480 - 16 * (1 - qa)
-            d.rounded_rectangle((x, y, x + 840, y + 150), 14, fill=(14, 22, 40, int(235 * qa)),
+            d.rounded_rectangle((x, y, x + 840, y + 150), 14, fill=(22, 22, 29, int(235 * qa)),
                                 outline=(120, 140, 180, int(255 * qa)), width=2)
             text(d, (x + 420, y + 64), "土地利用現況調査", 54, anchor="ms", alpha=qa)
             text(d, (x + 420, y + 118), "東京都 (令和3年、東京都区部)", 30, fill=PALE, anchor="ms", alpha=qa, bold=True)
@@ -177,7 +177,7 @@ class Opening:
                 size = 44 if len(s) < 36 else 40 if len(s) < 42 else 36
                 text(d, (W / 2, 1010), s, size, anchor="ms", stroke=5)
         # 出典の帯 (常に最下部)
-        d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+        d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
         f = font(15, True)
         size = 15 if f.getlength(CREDIT) < W - 40 else int(15 * (W - 40) / f.getlength(CREDIT))
         text(d, (W / 2, H - 9), CREDIT, size, fill=(160, 172, 196), anchor="ms", bold=True)

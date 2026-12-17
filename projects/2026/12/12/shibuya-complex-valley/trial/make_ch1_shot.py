@@ -85,7 +85,7 @@ overlays = [
     {'type': 'label', 'screen': [1700, 34], 'style': 'tag', 'color': '#ffffff', 'text': '理由 1/7  ●○○○○○○'},
     {'type': 'label', 'screen': [180, 34], 'style': 'tag', 'color': '#ffffff', 'text': '標高方向を3倍に強調', 'enter': 'none'},
     {'type': 'label', 'text': '渋谷駅', 'at': STATION, 'dot': True, 'show': win(0.3, S[6])},
-    {'type': 'label', 'text': '東京メトロ銀座線', 'style': 'tag', 'color': '#f39700', 'at': [139.7032, 35.6592],
+    {'type': 'label', 'text': '東京メトロ銀座線', 'style': 'tag', 'color': '#ff7900', 'at': [139.7032, 35.6592],
      'offset': [0, -80], 'show': win(S[0] + 0.3, S[2])},
     {'type': 'panel', 'src': 'assets/photos/Shibuyas_Ginza_line_seen_from_Hikarie_2.jpg', 'fullscreen': True,
      'caption': '渋谷ヒカリエから見た、銀座線の渋谷駅', 'credit': PHOTO_CREDIT, 'show': win(S[2], S[3] + 0.2)},
@@ -102,12 +102,12 @@ overlays = [
      'show': win(S[8] + 2.5, S[9] + 0.5)},
     {'type': 'counter', 'screen': [70, 130], 'caption': '台地の上と谷の底の、地面の高さの差', 'value': 20, 'unit': 'm 近く',
      'countUp': win(S[10] + 3.0, S[10] + 5.5), 'show': win(S[10] + 2.5, S[11] + 0.5)},
-    {'type': 'label', 'text': '線路が空中に出る', 'style': 'tag', 'color': '#f39700', 'at': [139.7036, 35.6597],
+    {'type': 'label', 'text': '線路が空中に出る', 'style': 'tag', 'color': '#ff7900', 'at': [139.7036, 35.6597],
      'offset': [0, -90], 'leader': True, 'show': win(S[12] + 2.5, S[13])},
     {'type': 'panel', 'src': 'assets/photos/旧東急東横線渋谷駅_-_panoramio_(1).jpg', 'fullscreen': True,
      'caption': '東急百貨店のビルから出てくる、銀座線の電車 (右端、2013年)',
      'credit': CREDITS['旧東急東横線渋谷駅_-_panoramio_(1).jpg'], 'show': win(S[13], E[13] + 0.3)},
-    {'type': 'label', 'text': '3階の高さ', 'style': 'tag', 'color': '#f39700', 'at': [139.7024, 35.6590],
+    {'type': 'label', 'text': '3階の高さ', 'style': 'tag', 'color': '#ff7900', 'at': [139.7024, 35.6590],
      'offset': [0, -100], 'leader': True, 'show': win(E[13] + 0.3, DURATION)},
 ]
 
@@ -116,7 +116,7 @@ X = lambda manifest, opacity: {'manifest': manifest, 'heightOffset': 0, 'appeara
 shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False, 'dem': 'gsi5a', 'exaggeration': 3, 'hillshade': 0.6,
-    'colorRelief': {'stops': [[12, '#1b3a6b'], [20, '#2f7f9e'], [28, '#9fc7a0'], [36, '#e8d48a'], [44, '#c9773c']],
+    'colorRelief': {'stops': [[12, '#17585c'], [20, '#2f7f9e'], [28, '#9fc7a0'], [36, '#e5e5dd'], [44, '#c9773c']],
                     'opacity': 1},
     'plateauBuildings': [
         {'manifest': 'out/plateau/manifest.json', 'heightOffset': -39, 'workers': 3,

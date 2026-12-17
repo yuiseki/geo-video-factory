@@ -1,7 +1,7 @@
 """Chapter 10: 結び (the anomaly's result, the edge towns, what Tokyo was, subscribe and like, the comment call).
 
 Scenes
-  A  0.0-T_LOW   the Kanto map as chapter 4 left it (map 30 px up, amber floor, cyan edge 28.3 km, the label
+  A  0.0-T_LOW   the Kanto map as chapter 4 left it (map 30 px up, coral floor, cyan edge 28.3 km, the label
                  「平屋の東京 半径28 km」, the 23 wards in white); the four edge towns light as the voice names them,
                  one brighter beat of the edge at 「ほぼ同時に」
   B  T_LOW-end   cross-fade at 「低い建物が」 to the opening's Nishi-Shinjuku after sinking (sink_frame(498)), a slow
@@ -57,13 +57,13 @@ KM = C.KantoMap()
 def make_map_base():
     base = KM.base()
     KM.draw_wards(base, 1.0)
-    img = Image.new("RGBA", (W, H), (3, 5, 10, 255))
+    img = Image.new("RGBA", (W, H), (16, 16, 20, 255))
     img.alpha_composite(base, (0, 0), (0, SHIFT))
     img = img.convert("RGB")
     d = ImageDraw.Draw(img, "RGBA")           # RGB under an RGBA draw: the floor blends (STYLE.md)
     cx, cy = KM.cx, KM.cy - SHIFT
     r = KM.km(R2)
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=C.AMBER + (int(255 * 0.30),))
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=C.CORAL + (int(255 * 0.30),))
     # the radius line and the subject label, as chapter 4 left them
     ex, ey = cx + r * math.cos(R_ANGLE), cy - r * math.sin(R_ANGLE)
     d.line((cx, cy, ex, ey), fill=(0, 0, 0, 90), width=9)

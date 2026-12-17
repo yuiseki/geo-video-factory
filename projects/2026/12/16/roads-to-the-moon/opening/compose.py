@@ -27,7 +27,7 @@ R_EARTH, R_MOON, MOON_KM, EXPRESSWAY_KM = 6371.0, 1737.4, 384_400, 9_201
 # the first part's tower: the 23 wards' buildings stacked (stack-tokyo-buildings, PLATEAU 2025, counted by part; by
 # record it is 17,137 km, the same to the eye at this scale). Never written on screen.
 BUILDINGS_KM = 17_755
-AMBER = (255, 196, 92)                  # the buildings, as in the first part
+CORAL = (255, 102, 85)                  # the tower from the first part
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 COLOURS = {"expressway": (255, 122, 26), "national": (79, 195, 255), "prefectural": (123, 224, 123),
@@ -76,7 +76,7 @@ class Space:
             a[..., 3] = np.clip(a[..., 3] * 2.2, 0, 255)        # thin lines fade when shrunk; keep Japan glowing
             tex.alpha_composite(Image.fromarray(a.astype(np.uint8)), box[:2])
         t = np.asarray(tex.convert("RGB")).astype(np.float32) / 255
-        self.earth = t * 0.42 + np.array([4, 8, 18]) / 255 * 0.58     # the map's dark veil
+        self.earth = t * 0.42 + np.array([22, 22, 29]) / 255 * 0.58     # the map's dark veil
         self.moon = np.asarray(Image.open(HERE / "assets" / "moon_lroc_color_1k.jpg").convert("RGB")).astype(
             np.float32) / 255
 
@@ -207,8 +207,8 @@ def hud(t, tl, space_geo):
             grow = ease((t - g0) / 2.2)
             xb = x0 + BUILDINGS_KM * s * grow
             if grow > 0:
-                d.line((x0, yb, xb, yb), fill=AMBER + (int(255 * pa),), width=7)
-                text(d, (x0 - 6, ey + 34), "東京の建物を積んだ塔 (前編)", 30, fill=AMBER, alpha=pa * grow, bold=True,
+                d.line((x0, yb, xb, yb), fill=CORAL + (int(255 * pa),), width=7)
+                text(d, (x0 - 6, ey + 34), "東京の建物を積んだ塔 (前編)", 30, fill=CORAL, alpha=pa * grow, bold=True,
                      stroke=3)
             xs = np.arange(x0 + BUILDINGS_KM * s + 18, mx - R_MOON * s - 14, 22)
             dots = ease((t - g0 - 2.2) / 1.0)
@@ -228,13 +228,13 @@ def hud(t, tl, space_geo):
             # Moon, the question
             sa = ramp(t, tl["handoff"] + 2.0, 0.6)
             if sa > 0:
-                d.line((x0, yb, x0 + BUILDINGS_KM * s, yb), fill=AMBER + (int(255 * sa),), width=7)
+                d.line((x0, yb, x0 + BUILDINGS_KM * s, yb), fill=CORAL + (int(255 * sa),), width=7)
                 grow = ease((t - tl["handoff"] - 2.1) / 0.8)
                 x1 = x0 + EXPRESSWAY_KM * s * grow
                 d.line((x0, ey + 2, x1, ey + 2), fill=COLOURS["expressway"] + (int(255 * sa),), width=7)
                 text(d, (x0 - 6, ey + 38), f"高速道路 {kms(EXPRESSWAY_KM)} km", 30, fill=COLOURS["expressway"],
                      alpha=sa * grow, bold=True, stroke=3)
-                text(d, (x0 - 6, ey + 76), "東京の建物を積んだ塔 (前編)", 26, fill=AMBER, alpha=sa, bold=True, stroke=3)
+                text(d, (x0 - 6, ey + 76), "東京の建物を積んだ塔 (前編)", 26, fill=CORAL, alpha=sa, bold=True, stroke=3)
                 # the rest of the way, dotted
                 xs = np.arange(x1 + 18, mx - R_MOON * s - 14, 22)
                 for i, x in enumerate(xs):
@@ -257,7 +257,7 @@ def hud(t, tl, space_geo):
             if ca > 0:
                 x = W / 2 - 430 + j * 460
                 y = 800 - 16 * (1 - ca)
-                d.rounded_rectangle((x, y, x + 400, y + 120), 14, fill=(14, 22, 40, int(230 * ca)),
+                d.rounded_rectangle((x, y, x + 400, y + 120), 14, fill=(22, 22, 29, int(230 * ca)),
                                     outline=(120, 140, 180, int(255 * ca)), width=2)
                 text(d, (x + 200, y + 50), head, 40, anchor="ms", alpha=ca)
                 text(d, (x + 200, y + 96), sub, 22, fill=(190, 200, 222), anchor="ms", alpha=ca, bold=True)
@@ -273,7 +273,7 @@ def hud(t, tl, space_geo):
             for j, row in enumerate(rows):
                 text(d, (W / 2, 1000 - 56 * (len(rows) - 1 - j)), row, 46, anchor="ms", stroke=5)
     # the credit bar, always at the bottom
-    d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+    d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
     f = font(15, True)
     size = 15 if f.getlength(CREDIT) < W - 40 else int(15 * (W - 40) / f.getlength(CREDIT))
     text(d, (W / 2, H - 9), CREDIT, size, fill=(160, 172, 196), anchor="ms", bold=True)

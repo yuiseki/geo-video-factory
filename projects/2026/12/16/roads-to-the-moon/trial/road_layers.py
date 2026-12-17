@@ -51,7 +51,7 @@ def main(out: str) -> None:
     out = Path(out)
     z = np.load(out / "density.npz")
     bbox = [float(v) for v in z["bbox"]]
-    bg = Image.new("RGBA", z["municipal"].shape[::-1], (8, 12, 24, 255))
+    bg = Image.new("RGBA", z["municipal"].shape[::-1], (22, 22, 29, 255))
     meta = {"bbox": bbox, "layers": {}}
     for name in ["municipal", "prefectural", "national", "expressway"]:   # bottom to top
         im = layer(z[name], name)

@@ -14,11 +14,11 @@ export function labelAccent(color?: string): {
 } {
   const c = color?.trim();
   if (!c) {
-    return { leaderStroke: '#ffd36a', tagStyle: {} };
+    return { leaderStroke: '#ffee54', tagStyle: {} };
   }
   return {
     leaderStroke: c,
-    tagStyle: { background: 'rgba(14, 22, 36, 0.90)', border: `3px solid ${c}` },
+    tagStyle: { background: 'rgba(22, 22, 29, 0.90)', border: `3px solid ${c}` },
   };
 }
 

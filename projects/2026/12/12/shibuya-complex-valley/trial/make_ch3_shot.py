@@ -113,7 +113,7 @@ def dotted(coords, colour, a, b, until, dash=14.0, width=13):
 
 JR = TOKYU = METRO = '#ffffff'   # the companies' tags: white, the colours belong to the lines
 KEIO = '#b46ad1'
-GINZA, HANZOMON, FUKUTOSHIN, DENTO = '#f39700', '#8f76d6', '#9c5e31', '#20a288'
+GINZA, HANZOMON, FUKUTOSHIN, DENTO = '#ff7900', '#8f76d6', '#9c5e31', '#20a288'
 # when each company's name is said, as a share of line 1 (measured by ear on the voice: JR東日本 early, 京王 last)
 L1 = lambda share: S[1] + share * (E[1] - S[1])  # noqa: E731
 CO = {'jr': L1(0.18), 'tokyu': L1(0.33), 'metro': L1(0.43), 'keio': L1(0.56)}
@@ -188,7 +188,7 @@ keys = [
 shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False, 'dem': 'gsi5a', 'exaggeration': 3, 'hillshade': 0.6,
-    'colorRelief': {'stops': [[12, '#1b3a6b'], [20, '#2f7f9e'], [28, '#9fc7a0'], [36, '#e8d48a'], [44, '#c9773c']],
+    'colorRelief': {'stops': [[12, '#17585c'], [20, '#2f7f9e'], [28, '#9fc7a0'], [36, '#e5e5dd'], [44, '#c9773c']],
                     'opacity': 1},
     'plateauBuildings': {'manifest': 'out/plateau/manifest.json', 'heightOffset': -39, 'workers': 3, 'opacity': 0.1,
                          'outline': {'color': '#ffffff', 'opacity': 0.25}},

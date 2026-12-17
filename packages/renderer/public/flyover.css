@@ -1,7 +1,7 @@
-/* Look: dark navy UI over photo terrain, white bold text with soft shadow, purple tag labels.
+/* Look: Eigengrau UI over photo terrain, white bold text with soft shadow, purple tag labels.
    All sizes are in px for a 1920x1080 stage; the page scales the stage to the output size. */
 :root {
-  --navy: rgba(14, 22, 40, 0.86);
+  --band: rgba(22, 22, 29, 0.86);
   --tag: #5b3fd6;
   --accent: #ff8a1f;
   --line: #4aa3ff;
@@ -10,7 +10,7 @@
 html, body { margin: 0; background: #000; overflow: hidden; }
 #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; font-family: var(--font); }
 #map { position: absolute; inset: 0; }
-#tint { position: absolute; inset: 0; background: #050a14; opacity: 0; pointer-events: none; }
+#tint { position: absolute; inset: 0; background: #16161d; opacity: 0; pointer-events: none; }
 #overlay { position: absolute; inset: 0; pointer-events: none; }
 #credit { position: absolute; right: 24px; bottom: 16px; max-width: 760px; color: rgba(255,255,255,0.85);
   font-size: 15px; line-height: 1.35; text-align: right; text-shadow: 0 0 4px rgba(0,0,0,0.9); white-space: pre-line; }
@@ -31,15 +31,15 @@ html, body { margin: 0; background: #000; overflow: hidden; }
 .o.chapter .kicker { display: block; font-size: 30px; color: var(--accent); margin-bottom: 14px; }
 .o.chapter .title { font-size: 72px; }
 .o.note { right: 28px; top: 24px; font-size: 22px; font-weight: 500; background: rgba(0,0,0,0.45); padding: 4px 12px; border-radius: 4px; }
-.o.subtitle { left: 0; right: 0; bottom: 0; height: 180px; background: var(--navy); display: flex; align-items: center; justify-content: center;
+.o.subtitle { left: 0; right: 0; bottom: 0; height: 180px; background: var(--band); display: flex; align-items: center; justify-content: center;
   text-align: center; font-size: 58px; line-height: 1.25; color: #ffe94a; white-space: pre-line; border-top: 2px solid rgba(255,255,255,0.12); }
 
-.o.quote { background: rgba(10, 16, 30, 0.82); padding: 18px 26px 22px 34px; border-radius: 6px;
+.o.quote { background: rgba(22, 22, 29, 0.82); padding: 18px 26px 22px 34px; border-radius: 6px;
   white-space: normal; text-shadow: none; box-shadow: 0 6px 24px rgba(0,0,0,0.45); }
 .o.quote .src { display: block; font-size: 22px; font-weight: 500; color: #c9d6ea; margin-bottom: 10px; }
 .o.quote .q { display: block; font-size: 38px; line-height: 1.45; }
 .o.quote:not(.plain) .q::before { content: "「"; } .o.quote:not(.plain) .q::after { content: "」"; }
-.o.panel { background: rgba(10, 16, 30, 0.85); padding: 16px 18px 12px; border-radius: 8px; white-space: normal; text-shadow: none;
+.o.panel { background: rgba(22, 22, 29, 0.85); padding: 16px 18px 12px; border-radius: 8px; white-space: normal; text-shadow: none;
   box-shadow: 0 6px 24px rgba(0,0,0,0.45); }
 .o.panel .cap { display: block; font-size: 28px; margin-bottom: 10px; }
 .o.panel img { display: block; width: auto; max-width: 100%; max-height: 480px; height: auto; margin: 0 auto; border-radius: 4px; }
@@ -56,7 +56,7 @@ html, body { margin: 0; background: #000; overflow: hidden; }
 .o.chapter .rule { display: block; height: 4px; margin: 22px auto 0; background: var(--accent); border-radius: 2px; }
 .o.panel .frame { display: block; overflow: hidden; border-radius: 4px; }
 .o.panel img { transform-origin: center; }
-.o.chart { background: rgba(10, 16, 30, 0.85); padding: 16px 18px 12px; border-radius: 8px; white-space: normal; text-shadow: none; box-shadow: 0 6px 24px rgba(0,0,0,0.45); }
+.o.chart { background: rgba(22, 22, 29, 0.85); padding: 16px 18px 12px; border-radius: 8px; white-space: normal; text-shadow: none; box-shadow: 0 6px 24px rgba(0,0,0,0.45); }
 .o.chart .cap { display: block; font-size: 28px; margin-bottom: 4px; }
 .o.chart .cr { display: block; font-size: 17px; font-weight: 400; color: #c9d6ea; text-align: right; }
 .o.chart svg { display: block; overflow: visible; }
@@ -64,7 +64,7 @@ html, body { margin: 0; background: #000; overflow: hidden; }
 .o.chart .ytick { fill: #aab4c8; font-size: 20px; font-weight: 500; text-anchor: end; }
 .o.chart .xtick { fill: #aab4c8; font-size: 20px; font-weight: 500; text-anchor: middle; }
 .o.chart .line { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.o.chart .pt { fill: var(--accent); stroke: #121a2c; stroke-width: 3; }
+.o.chart .pt { fill: var(--accent); stroke: #16161d; stroke-width: 3; }
 .o.chart .pulse { fill: none; stroke: var(--accent); stroke-width: 3; }
 .o.chart .val { fill: #fff; font-size: 26px; font-weight: 700; text-anchor: middle; }
 .o.sticker { transform-origin: center bottom; text-shadow: none; }
@@ -72,16 +72,16 @@ html, body { margin: 0; background: #000; overflow: hidden; }
 .o.sticker .cr { display: block; font-size: 15px; font-weight: 400; text-align: center; color: rgba(255,255,255,0.85); text-shadow: 0 0 4px #000; }
 .o.photo-connector { width: 1920px; height: 1080px; pointer-events: none; }
 .o.photo-connector svg { width: 100%; height: 100%; overflow: visible; }
-.o.photo-connector .connector { fill: none; stroke: #ffbf45; stroke-width: 5; stroke-linejoin: round; }
-.o.photo-connector .marker-label { font: bold 29px sans-serif; fill: white; paint-order: stroke; stroke: #172338; stroke-width: 7; stroke-linejoin: round; }
+.o.photo-connector .connector { fill: none; stroke: #ff7940; stroke-width: 5; stroke-linejoin: round; }
+.o.photo-connector .marker-label { font: bold 29px sans-serif; fill: white; paint-order: stroke; stroke: #16161d; stroke-width: 7; stroke-linejoin: round; }
 .o.photo-connector .marker-label.small { font-size: 23px; }
-.o.photo-marker-card { box-sizing: border-box; background: rgba(9, 20, 35, .95); border: 3px solid #ffbf45; padding: 18px; border-radius: 8px; }
+.o.photo-marker-card { box-sizing: border-box; background: rgba(22, 22, 29, .95); border: 3px solid #ff7940; padding: 18px; border-radius: 8px; }
 .o.photo-marker-card .photo-caption { color: white; font-size: 30px; font-weight: bold; margin-bottom: 12px; }
 .o.photo-marker-card img { display: block; width: 100%; height: calc(100% - 95px); object-fit: contain; }
 .o.photo-marker-card .photo-credit { color: #e1eaf3; font-size: 19px; margin-top: 8px; text-align: right; }
 .o.reaction { display: flex; align-items: flex-end; gap: 0; text-shadow: none; }
 .o.reaction img { display: block; transform-origin: center bottom; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
-.o.legend { background: rgba(10, 16, 30, 0.86); padding: 18px 22px; border-radius: 8px; text-shadow: none;
+.o.legend { background: rgba(22, 22, 29, 0.86); padding: 18px 22px; border-radius: 8px; text-shadow: none;
   box-shadow: 0 6px 24px rgba(0,0,0,0.45); min-width: 240px; }
 .o.legend .legend-title { font-size: 24px; margin-bottom: 12px; color: #fff; }
 .o.legend .legend-items { display: flex; flex-direction: column; gap: 8px; }
@@ -91,12 +91,12 @@ html, body { margin: 0; background: #000; overflow: hidden; }
   text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 0 3px rgba(0,0,0,0.95), 1px 1px 0 rgba(0,0,0,0.9), -1px -1px 0 rgba(0,0,0,0.9); }
 .o.chart .stepcap { fill: #f5f8ff; font-size: 28px; font-weight: 700; }
 .o.chart .lab { fill: #dbe4f3; font-size: 24px; font-weight: 600; text-anchor: end; }
-.o.chart .lab.hi { fill: #ffd23f; }
+.o.chart .lab.hi { fill: #ffee54; }
 .o.chart .val { fill: #dbe4f3; font-size: 22px; font-weight: 600; text-anchor: start; }
 .o.chart .axis { stroke: rgba(255,255,255,0.35); stroke-width: 2; }
 .o.chart .xlab, .o.chart .ylab { fill: #c9d6ea; font-size: 24px; font-weight: 600; text-anchor: middle; }
 .o.chart .dot { fill: rgba(214,226,245,0.6); }
-.o.chart .dot.hi { fill: #ffd23f; stroke: #121a2c; stroke-width: 2; }
-.o.chart .ring { fill: none; stroke: #ffd23f; stroke-width: 3; }
+.o.chart .dot.hi { fill: #ffee54; stroke: #16161d; stroke-width: 2; }
+.o.chart .ring { fill: none; stroke: #ffee54; stroke-width: 3; }
 .o.chart .diag { stroke: #f5f8ff; stroke-width: 3; stroke-dasharray: 10 8; }
 .o.chart .diaglab { fill: #f5f8ff; font-size: 22px; font-weight: 600; text-anchor: end; }

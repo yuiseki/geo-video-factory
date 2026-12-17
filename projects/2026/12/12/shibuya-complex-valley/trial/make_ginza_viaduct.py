@@ -21,7 +21,7 @@ from geo.lidar_viaduct import (BUFFER_M, MAX_HEIGHT, MIN_HEIGHT, MIN_SHARE, glb_
 
 PC = HERE / "out" / "pointcloud"
 OUT = HERE / "out" / "viaduct-ginza-smooth"
-COLOUR = "#f2b705"
+COLOUR = "#ff7900"
 
 
 def main():

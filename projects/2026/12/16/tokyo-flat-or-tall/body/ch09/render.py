@@ -1,9 +1,9 @@
 """Chapter 9 「何階建ての東京になるか」: the 4,922 km² of floor for everyone in Japan, built in the 23 wards.
-No tower (STYLE.md): storeys are shown as a wide street cross-section (amber boxes, a darker back row behind) and
+No tower (STYLE.md): storeys are shown as a wide street cross-section (coral boxes, a darker back row behind) and
 number cards. Pink = people (density), white = things compared with (the Yamanote ring, Mori JP Tower), grey = others.
 
 Scenes
-  A  0.0-7.0    section: today's low 23-ward street (amber boxes on their plots); card 「日本人全員の家の床 4,922 km²」
+  A  0.0-7.0    section: today's low 23-ward street (coral boxes on their plots); card 「日本人全員の家の床 4,922 km²」
   B  7.0-21.7   section: the same plots rebuilt to 26 storeys (card 26階建て); then the roads and parks vanish and
                 the boxes spread wall to wall at 8 storeys (floor kept; card 8階建て)
   C  21.7-33.4  chart from 0: マニラ市 7.4万, 23区に日本人全員 19.1万 per km²; 「2.6倍」
@@ -33,18 +33,18 @@ from PIL import Image, ImageDraw, ImageFilter  # noqa: E402
 
 ch = C.Chapter(9)
 W, H = C.W, C.H
-AMBER, PINK, WHITE, GREY, PALE = C.AMBER, C.PINK, C.WHITE, C.GREY, C.PALE
+CORAL, PINK, WHITE, GREY, PALE = C.CORAL, C.PINK, C.WHITE, C.GREY, C.PALE
 PHOTOS = C.REPO / "tmp" / ".cache" / "tokyo-flat-or-tall" / "photos"
-DIM = (70, 80, 100)
+DIM = (82, 82, 91)
 
 
 def shade(c, k):
     return tuple(int(v * k) for v in c[:3])
 
 
-AMBER_LINE = shade(AMBER, 0.72)      # storey lines inside a box
-AMBER_BACK = shade(AMBER, 0.50)      # the back row of the street (the same buildings, behind)
-AMBER_BACK_LINE = shade(AMBER, 0.38)
+CORAL_LINE = shade(CORAL, 0.72)      # storey lines inside a box
+CORAL_BACK = shade(CORAL, 0.50)      # the back row of the street (the same buildings, behind)
+CORAL_BACK_LINE = shade(CORAL, 0.38)
 
 # ---------------------------------------------------------------- numbers (trial/out/scenarios.json, script.md)
 ST_23_FOOT = 26.4      # on today's footprints
@@ -145,9 +145,9 @@ def box_state(pl, grow, tall, spread, wall):
 
 def draw_street(d, front, back, grow, tall, spread, wall, s, hx, labels=0.0):
     """The section: ground, the back row (darker), the front row; s px per storey, hx px per metre."""
-    d.rectangle((0, GROUND, W, GROUND + 62), fill=(28, 32, 44))
+    d.rectangle((0, GROUND, W, GROUND + 62), fill=(37, 37, 45))
     d.line((0, GROUND, W, GROUND), fill=(90, 98, 116), width=3)
-    for row, fill, line in ((back, AMBER_BACK, AMBER_BACK_LINE), (front, AMBER, AMBER_LINE)):
+    for row, fill, line in ((back, CORAL_BACK, CORAL_BACK_LINE), (front, CORAL, CORAL_LINE)):
         for pl in row:
             x0, x1, h = box_state(pl, grow, tall, spread, wall)
             X0, X1 = W / 2 + x0 * hx, W / 2 + x1 * hx
@@ -217,20 +217,20 @@ def scene_street_23(t):
         for pl in STREET_23:
             X0, X1 = W / 2 + pl[2] * HX_B, W / 2 + pl[3] * HX_B
             if X1 > 0 and X0 < W:
-                d.rectangle((X0, GROUND + 4, X1, GROUND + 14), fill=AMBER + (int(255 * a),))
+                d.rectangle((X0, GROUND + 4, X1, GROUND + 14), fill=CORAL + (int(255 * a),))
     if t < T_B:
         caption(d, [("今の23区の街の断面", WHITE)], C.ramp(t, 0.2))
         a = C.ramp(t, T_4922 - 0.2)
         C.card(d, (1060, 60, 1860, 290), a)
         C.text(d, (1460, 128), "日本人全員の家の床", 46, anchor="ms", alpha=a)
-        C.text(d, (1460, 250), "4,922 km²", 110, fill=AMBER, anchor="ms", alpha=a)
+        C.text(d, (1460, 250), "4,922 km²", 110, fill=CORAL, anchor="ms", alpha=a)
     elif t < T_LINE2:
         caption(d, [("23区の建物", WHITE), ("今の敷地のまま建て直すと", WHITE)])
-        number_card(d, "26階建て", AMBER, C.ramp(t, T_26 - 0.1, 0.25), pop(t, T_26))
+        number_card(d, "26階建て", CORAL, C.ramp(t, T_26 - 0.1, 0.25), pop(t, T_26))
     else:
         caption(d, [("23区の建物", WHITE), ("道路も公園も無しに全部覆うと", WHITE)])
         number_card(d, "26階建て", GREY, 1 - C.ramp(t, T_SPREAD_B0, 0.4))
-        number_card(d, "8階建て", AMBER, C.ramp(t, T_8 - 0.1, 0.25), pop(t, T_8))
+        number_card(d, "8階建て", CORAL, C.ramp(t, T_8 - 0.1, 0.25), pop(t, T_8))
     return im, C.credits(C.CREDIT_PLATEAU, CR_FLOOR)
 
 
@@ -344,22 +344,22 @@ def scene_street_y(t):
         C.text(d, ((mx0 + mx1) / 2, my + 70), "64階", 56, anchor="ms", alpha=a64, stroke=6)
     if t < T_ALL:
         caption(d, [("山手線の内側の建物", WHITE), ("道路と庭を今の割合で残すと", WHITE)], C.ramp(t, T_E))
-        number_card(d, "263階建て", AMBER, C.ramp(t, T_263 - 0.1, 0.25), pop(t, T_263))
+        number_card(d, "263階建て", CORAL, C.ramp(t, T_263 - 0.1, 0.25), pop(t, T_263))
     elif t < T_MORI - 0.2:
         caption(d, [("山手線の内側の建物", WHITE), ("土地を全部建物で覆うと", WHITE)])
         number_card(d, "263階建て", GREY, 1 - C.ramp(t, T_SPREAD_E0, 0.4))
-        number_card(d, "80階建て", AMBER, C.ramp(t, T_80 - 0.1, 0.25), pop(t, T_80))
+        number_card(d, "80階建て", CORAL, C.ramp(t, T_80 - 0.1, 0.25), pop(t, T_80))
     else:
         a = C.ramp(t, T_MORI - 0.2, 0.4)
         caption(d, [("日本一高いビル", WHITE), ("麻布台ヒルズ森JPタワー 64階建て", WHITE)], a)
-        number_card(d, "80階建て", AMBER)
+        number_card(d, "80階建て", CORAL)
         a2 = C.ramp(t, T_FILLED, 0.5)
         if a2 > 0.01:                     # the wall's height, measured beside it
             wy = GROUND - ST_Y_ALL * s
             d.line((70, wy, 70, GROUND), fill=WHITE + (int(255 * a2),), width=4)
             for yy in (wy, GROUND):
                 d.line((56, yy, 84, yy), fill=WHITE + (int(255 * a2),), width=4)
-            C.text(d, (100, wy + 70), "80階", 56, fill=AMBER, anchor="ls", alpha=a2, stroke=6)
+            C.text(d, (100, wy + 70), "80階", 56, fill=CORAL, anchor="ls", alpha=a2, stroke=6)
     return im, C.credits(C.CREDIT_PLATEAU, CR_FLOOR, CR_MORI)
 
 

@@ -38,15 +38,15 @@ ROAD = {"expressway": (255, 122, 26),     # 高速道路, orange
         "prefectural": (123, 224, 123),   # 都道府県道, green
         "municipal": (240, 240, 240)}     # 市町村道, white
 KINDS = [("expressway", "高速道路"), ("national", "国道"), ("prefectural", "都道府県道"), ("municipal", "市町村道")]
-AMBER = (255, 196, 92)        # the first part's tower of Tokyo's buildings
+CORAL = (255, 102, 85)        # the first part's tower of Tokyo's buildings
 SPACE = (200, 210, 230)       # the dotted way to the Moon, the Moon's and the Earth's labels
-YELLOW = (255, 214, 64)       # the bar being talked about in a chart (only in charts)
+YELLOW = (255, 238, 84)       # the bar being talked about in a chart (only in charts)
 GREY = (150, 158, 176)        # the other bars in a chart
 OSM_PURPLE = (190, 150, 255)  # roads drawn on OpenStreetMap beyond the four kinds (paths, tracks, footways): chapter 9 only
 PREF_PINK = (255, 120, 180)   # the prefectures shaded by road length (chapter 8 only), darker = shorter
 WHITE = (255, 255, 255)
 PALE = (205, 214, 232)        # small text
-DARK = (4, 8, 18)             # the background of space and of the map's veil
+DARK = (22, 22, 29)             # the background of space and of the map's veil
 
 # ---------------------------------------------------------------- the numbers (research/findings.md); never change
 KM = {"expressway": 9_201, "national": 56_193, "prefectural": 129_836, "municipal": 1_036_102}   # 道路統計年報 2025
@@ -156,7 +156,7 @@ def credits(*parts):
 
 def credit_bar(d, credit: str):
     """Always the very bottom of the frame (y 1050-1080), subtitles or not."""
-    d.rectangle((0, H - 30, W, H), fill=(3, 5, 10, 255))
+    d.rectangle((0, H - 30, W, H), fill=(16, 16, 20, 255))
     f = font(15, True)
     size = 15 if f.getlength(credit) < W - 40 else int(15 * (W - 40) / f.getlength(credit))
     text(d, (W / 2, H - 9), credit, size, fill=(160, 172, 196), anchor="ms", bold=True)
@@ -311,8 +311,8 @@ def road_line(d, pieces, upto_km=None, width=7, alpha=1.0, start_km=0.0):
 
 
 def tower_line(d, alpha=1.0):
-    """The first part's tower of buildings (amber), just above the road line, as in the opening's last picture."""
-    d.line((_x0(), EY - 14, _x0() + TOWER_KM * SCALE, EY - 14), fill=AMBER + (int(255 * alpha),), width=7)
+    """The first part's tower of buildings (coral), just above the road line, as in the opening's last picture."""
+    d.line((_x0(), EY - 14, _x0() + TOWER_KM * SCALE, EY - 14), fill=CORAL + (int(255 * alpha),), width=7)
 
 
 def dots_to_moon(d, from_x, y=EY + 2, alpha=1.0, upto=1.0):
@@ -459,7 +459,7 @@ def bob(t, phase=0.0, amp=6):
     return int(amp * math.sin(2 * math.pi * (t * 0.6 + phase)))
 
 
-def card(d, box, alpha=1.0, fill=(14, 22, 40), outline=(120, 140, 180)):
+def card(d, box, alpha=1.0, fill=(22, 22, 29), outline=(120, 140, 180)):
     d.rounded_rectangle(box, 16, fill=fill + (int(232 * alpha),), outline=outline + (int(255 * alpha),), width=2)
 
 

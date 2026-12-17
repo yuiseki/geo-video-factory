@@ -30,7 +30,7 @@ OUT = HERE / "out" / "underground"
 # name, centre [lon, lat], (east-west m, north-south m), (top, bottom) in metres below the ground, colour
 OBJECTS = [
     ("river", [139.70285, 35.6591], (10, 160), (1.0, 4.0), "#3fa9f5"),
-    ("plaza", [139.70265, 35.6591], (40, 70), (5.0, 12.0), "#f2c14e"),
+    ("plaza", [139.70265, 35.6591], (40, 70), (5.0, 12.0), "#ffee54"),
     ("tank", [139.70265, 35.6591], (22, 45), (13.0, 25.0), "#1f5fbf"),
 ]
 

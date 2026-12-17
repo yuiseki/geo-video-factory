@@ -123,7 +123,7 @@ overlays += [
     # the three layers, named as the line names them (screen places from the side view's stills)
     {'type': 'label', 'text': '渋谷川', 'style': 'tag', 'color': '#3fa9f5', 'at': [139.70285, 35.6597], 'offset': [0, 40],
      'show': win(S[12] + 3.5, DURATION)},
-    {'type': 'label', 'text': '地下広場 (人が歩く)', 'style': 'tag', 'color': '#f2c14e', 'at': [139.70265, 35.6595], 'offset': [0, 110],
+    {'type': 'label', 'text': '地下広場 (人が歩く)', 'style': 'tag', 'color': '#ffee54', 'at': [139.70265, 35.6595], 'offset': [0, 110],
      'show': win(S[13] + 1.8, DURATION)},
     {'type': 'label', 'text': '雨水の貯留槽', 'style': 'tag', 'color': STORE, 'at': [139.70265, 35.6593], 'offset': [0, 230],
      'show': win(S[14] + 4.5, DURATION)},
@@ -137,7 +137,7 @@ shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False, 'dem': 'gsi5a',
     'exaggeration': [[RAMP[0], 3], [RAMP[1], 1]], 'hillshade': 0.6,
-    'colorRelief': {'stops': [[12, '#1b3a6b'], [20, '#2f7f9e'], [28, '#9fc7a0'], [36, '#e8d48a'], [44, '#c9773c']],
+    'colorRelief': {'stops': [[12, '#17585c'], [20, '#2f7f9e'], [28, '#9fc7a0'], [36, '#e5e5dd'], [44, '#c9773c']],
                     'opacity': [[RAMP[0], 1], [RAMP[1], 0.35]]},
     'plateauBuildings': [
         {'manifest': 'out/plateau/manifest.json', 'heightOffset': -39, 'workers': 3,

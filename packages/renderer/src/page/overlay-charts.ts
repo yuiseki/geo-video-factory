@@ -3,7 +3,7 @@ import { ease, easeOutBack } from '../lib.js';
 import type { BarsOverlay, ScatterOverlay } from '../types.js';
 import { clamp01, el, esc, type Inn, outCubic } from './overlay-dom.js';
 
-const ACCENT = '#ffd23f';
+const ACCENT = '#ffee54';
 const card = (o: { caption?: string; credit?: string }, inn: Inn, svg: string) =>
   (o.caption ? `<span class="cap" style="opacity:${inn(0.3, 0.2)}">${esc(o.caption)}</span>` : '') +
   svg +

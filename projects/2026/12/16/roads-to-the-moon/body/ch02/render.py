@@ -259,12 +259,12 @@ class HouseScene:
         a[greenish, 0:3] = np.array(WHITE, np.uint8)
         self.asker = Image.fromarray(a)
         bg, d = C.canvas()
-        top, bot = np.array([10, 16, 32]), np.array([4, 6, 14])
+        top, bot = np.array([36, 36, 44]), np.array([16, 16, 21])
         gr = np.linspace(0, 1, H)[:, None, None]
         arr = (top + (bot - top) * gr) * np.ones((1, W, 1))
         bg = Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
         d = ImageDraw.Draw(bg, "RGBA")
-        d.rectangle((0, self.ROAD_Y0, W, self.ROAD_Y1), fill=(70, 74, 84, 255))       # the narrow road
+        d.rectangle((0, self.ROAD_Y0, W, self.ROAD_Y1), fill=(74, 74, 84, 255))       # the narrow road
         bg.alpha_composite(self.house, (820, self.ROAD_Y0 - self.house.height + 20))
         self.bg = bg
 

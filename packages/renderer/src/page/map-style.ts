@@ -254,7 +254,7 @@ export function buildMapStyle(spec: ShotSpec) {
       ...ov.sources,
     },
     layers: [
-      { id: 'bg', type: 'background', paint: { 'background-color': spec.background ?? '#10243a' } },
+      { id: 'bg', type: 'background', paint: { 'background-color': spec.background ?? '#16161d' } },
       ...(world ? [{ id: 'world', type: 'raster', source: 'world', paint: { 'raster-fade-duration': 0 } }] : []),
       {
         id: 'baselo',
@@ -301,7 +301,7 @@ export function buildMapStyle(spec: ShotSpec) {
               source: 'demshade',
               paint: {
                 'hillshade-exaggeration': spec.hillshade ?? 0.25,
-                'hillshade-shadow-color': '#0a1020',
+                'hillshade-shadow-color': '#24242c',
                 'hillshade-highlight-color': '#ffffff',
               },
             },
@@ -337,7 +337,7 @@ export function buildMapStyle(spec: ShotSpec) {
 function osmLabelLayers() {
   const text = ['coalesce', ['get', 'name:ja'], ['get', 'name'], ['get', 'name_en']];
   const layout = { 'text-field': text, 'text-font': ['Noto Sans Regular'], 'text-padding': 6, 'text-max-width': 10 };
-  const paint = { 'text-color': '#ffffff', 'text-halo-color': 'rgba(10, 16, 28, 0.88)', 'text-halo-width': 2.5 };
+  const paint = { 'text-color': '#ffffff', 'text-halo-color': 'rgba(22, 22, 29, 0.88)', 'text-halo-width': 2.5 };
   return [
     {
       id: 'osm-place',

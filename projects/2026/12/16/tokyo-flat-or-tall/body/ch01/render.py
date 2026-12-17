@@ -5,7 +5,7 @@
 
 Scenes (the cuts follow the narration's lines):
   1  3D       Nishi-Shinjuku before it sinks (the opening's first frame), slow push
-  2  diagram  a two-storey house in section; both floors amber, then side by side: 延べ床面積 = 1階 + 2階
+  2  diagram  a two-storey house in section; both floors coral, then side by side: 延べ床面積 = 1階 + 2階
   3  diagram  the formula row (真上から見た面積 x 階数, then x 係数 0.4〜0.9) over a box building, then a tower
               whose upper floors are slimmer; then PLATEAU and the Tokyo survey under the same formula
   4  3D       Nishi-Shinjuku close (packaging still), slow push; 落とし穴が 1つ
@@ -31,7 +31,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
-from common import (AMBER, CARD, GREY, H, PALE, W, WHITE, card, credit_bar, credits, ease, font, ramp,  # noqa: E402
+from common import (CORAL, CARD, GREY, H, PALE, W, WHITE, card, credit_bar, credits, ease, font, ramp,  # noqa: E402
                     subtitles, text)
 
 ch = C.Chapter(1)
@@ -77,7 +77,7 @@ def pop(t, t0, d=0.45):
     return 1.0 + 0.12 * math.sin(math.pi * u) if 0 <= u <= 1 else 1.0
 
 
-def tag(d, cx, y, s, size, alpha, colour=AMBER, fill=CARD):
+def tag(d, cx, y, s, size, alpha, colour=CORAL, fill=CARD):
     """A rounded label centred at (cx, y) (y is the middle)."""
     if alpha <= 0.01:
         return
@@ -104,7 +104,7 @@ SLAB_2F = (HX0 + 14, 548, HX1 - 14, 568)
 def s_house(t):
     im, d = canvas()
     text(d, (W / 2, 120), "数えるのは 床の広さ (延べ床面積)", 60, anchor="mm", alpha=ramp(t, T["floor"] - 0.1))
-    # the house in section: walls and roof pale, the floors amber
+    # the house in section: walls and roof pale, the floors coral
     d.line((120, GROUND, 980, GROUND), fill=rgba(GREY, 1), width=4)
     d.rectangle((HX0, 330, HX1, GROUND), outline=rgba(PALE, 1), width=6)
     d.polygon([(HX0 - 50, 334), ((HX0 + HX1) / 2, 190), (HX1 + 50, 334)], outline=rgba(PALE, 1), width=6)
@@ -114,8 +114,8 @@ def s_house(t):
     a1, a2 = ramp(t, T["f1"] - 0.1), ramp(t, T["f2"] - 0.1)
     for slab, a, lab, t0 in ((SLAB_1F, a1, "1階の床", T["f1"]), (SLAB_2F, a2, "2階の床", T["f2"])):
         if a > 0:
-            d.rectangle(slab, fill=rgba(AMBER, 0.35 + 0.65 * a))
-            text(d, ((slab[0] + slab[2]) / 2, slab[1] - 26), lab, int(44 * pop(t, t0)), fill=AMBER, anchor="ms",
+            d.rectangle(slab, fill=rgba(CORAL, 0.35 + 0.65 * a))
+            text(d, ((slab[0] + slab[2]) / 2, slab[1] - 26), lab, int(44 * pop(t, t0)), fill=CORAL, anchor="ms",
                  alpha=a, stroke=4)
     # both floors fly out to the right and lie side by side
     u = ease((t - T["sum"]) / 0.9)
@@ -126,10 +126,10 @@ def s_house(t):
             x0 = slab[0] + (tx - slab[0]) * u
             y0 = slab[1] + (ty - slab[1]) * u
             w = (slab[2] - slab[0]) + (sw - (slab[2] - slab[0])) * u
-            d.rectangle((x0, y0, x0 + w, y0 + 36), fill=rgba(AMBER, 1))
+            d.rectangle((x0, y0, x0 + w, y0 + 36), fill=rgba(CORAL, 1))
         a = ramp(t, T["sum"] + 0.7)
-        text(d, (1040 + sw / 2, 680), "1階", 44, fill=AMBER, anchor="ms", alpha=a)
-        text(d, (1040 + sw + 40 + sw / 2, 680), "2階", 44, fill=AMBER, anchor="ms", alpha=a)
+        text(d, (1040 + sw / 2, 680), "1階", 44, fill=CORAL, anchor="ms", alpha=a)
+        text(d, (1040 + sw + 40 + sw / 2, 680), "2階", 44, fill=CORAL, anchor="ms", alpha=a)
         text(d, (1040 + sw + 20, 690), "+", 56, anchor="ms", alpha=a)
         text(d, (1040 + sw + 20, 520), "延べ床面積 = 1階 + 2階", int(60 * pop(t, T["sum"] + 0.7)), anchor="mm",
              alpha=a)
@@ -137,8 +137,8 @@ def s_house(t):
 
 
 # ---------------------------------------------------------------- 3. the formula
-TERMS = [("床の広さ", WHITE), ("=", None), ("真上から見た面積", AMBER), ("×", None), ("階数", AMBER),
-         ("×", None), ("係数", AMBER)]
+TERMS = [("床の広さ", WHITE), ("=", None), ("真上から見た面積", CORAL), ("×", None), ("階数", CORAL),
+         ("×", None), ("係数", CORAL)]
 
 
 def formula(d, t):
@@ -160,7 +160,7 @@ def formula(d, t):
         x += w
         if s == "係数":
             a = ramp(t, T["fac"] + 0.3)
-            text(d, (x - w / 2, y + 100), "0.4〜0.9", 48, fill=AMBER, anchor="mm", alpha=a)
+            text(d, (x - w / 2, y + 100), "0.4〜0.9", 48, fill=CORAL, anchor="mm", alpha=a)
 
 
 def box_building(d, t, alpha):
@@ -172,14 +172,14 @@ def box_building(d, t, alpha):
         y = GROUND - k * fh
         d.rectangle((x0, y - fh, x1, y), outline=rgba(PALE, alpha * 0.8), width=3)
         a = alpha * ramp(t, T["storeys"] + 0.1 * k, 0.25)
-        d.rectangle((x0 + 6, y - 16, x1 - 6, y - 2), fill=rgba(AMBER, a))
+        d.rectangle((x0 + 6, y - 16, x1 - 6, y - 2), fill=rgba(CORAL, a))
     d.line((80, GROUND, W - 80, GROUND), fill=rgba(GREY, alpha), width=4)
     a = alpha * ramp(t, T["foot"])
     top = GROUND - n * fh
-    d.polygon([(x0, top), (x1, top), (x1 + 70, top - 60), (x0 + 70, top - 60)], fill=rgba(AMBER, 0.85 * a))
-    text(d, (x0 - 40, top - 20), "真上から見た面積", 48, fill=AMBER, anchor="rm", alpha=a)
+    d.polygon([(x0, top), (x1, top), (x1 + 70, top - 60), (x0 + 70, top - 60)], fill=rgba(CORAL, 0.85 * a))
+    text(d, (x0 - 40, top - 20), "真上から見た面積", 48, fill=CORAL, anchor="rm", alpha=a)
     a = alpha * ramp(t, T["storeys"] + 0.6)
-    text(d, (x1 + 60, GROUND - n * fh / 2), f"階数 {n}", 52, fill=AMBER, anchor="lm", alpha=a)
+    text(d, (x1 + 60, GROUND - n * fh / 2), f"階数 {n}", 52, fill=CORAL, anchor="lm", alpha=a)
 
 
 def tower(d, t, alpha):
@@ -194,7 +194,7 @@ def tower(d, t, alpha):
         y = GROUND - k * fh
         x0, x1 = pod if k < n_pod else top
         d.rectangle((x0, y - fh, x1, y), outline=rgba(PALE, alpha * 0.8), width=3)
-        d.rectangle((x0 + 5, y - 10, x1 - 5, y - 2), fill=rgba(AMBER, alpha))
+        d.rectangle((x0 + 5, y - 10, x1 - 5, y - 2), fill=rgba(CORAL, alpha))
         if k >= n_pod and ghost > 0.01:     # the floor that 真上から見た面積 x 階数 would add
             for xa, xb in ((pod[0], top[0]), (top[1], pod[1])):
                 for xs in range(int(xa) + 4, int(xb) - 4, 26):
@@ -204,9 +204,9 @@ def tower(d, t, alpha):
     a = alpha * ramp(t, T["survey"])
     text(d, (pod[1] + 60, 480), "東京都の調査は", 44, fill=PALE, anchor="lm", alpha=a)
     a = alpha * ramp(t, T["fac"])
-    text(d, (pod[1] + 60, 570), "係数 0.4〜0.9 で", 50, fill=AMBER, anchor="lm", alpha=a)
+    text(d, (pod[1] + 60, 570), "係数 0.4〜0.9 で", 50, fill=CORAL, anchor="lm", alpha=a)
     a = alpha * ramp(t, T["less"])
-    text(d, (pod[1] + 60, 660), "少なめに数える", 50, fill=AMBER, anchor="lm", alpha=a)
+    text(d, (pod[1] + 60, 660), "少なめに数える", 50, fill=CORAL, anchor="lm", alpha=a)
 
 
 def two_sources(d, t, alpha):
@@ -222,8 +222,8 @@ def two_sources(d, t, alpha):
         text(d, (x0 + 320, y0 + 200), sub, 44, fill=PALE, anchor="mm", alpha=a)
         # an arrow up to the formula
         ax = x0 + 320
-        d.line((ax, y0 - 20, ax, 320), fill=rgba(AMBER, a), width=6)
-        d.polygon([(ax - 18, 330), (ax + 18, 330), (ax, 300)], fill=rgba(AMBER, a))
+        d.line((ax, y0 - 20, ax, 320), fill=rgba(CORAL, a), width=6)
+        d.polygon([(ax - 18, 330), (ax + 18, 330), (ax, 300)], fill=rgba(CORAL, a))
     a = alpha * ramp(t, T["same"])
     tag(d, W / 2, 790, "同じ式で数えた", int(56 * pop(t, T["same"])), a, colour=WHITE)
 
@@ -269,7 +269,7 @@ def s_parts(t):
     centres = []
     for k, (w, n) in enumerate(PARTS):
         top = GROUND - n * PFH
-        d.rectangle((x, top, x + w, GROUND), fill=rgba(AMBER, 0.6), outline=rgba(AMBER, 1), width=4)
+        d.rectangle((x, top, x + w, GROUND), fill=rgba(CORAL, 0.6), outline=rgba(CORAL, 1), width=4)
         for f in range(1, n):
             d.line((x + 4, GROUND - f * PFH, x + w - 4, GROUND - f * PFH), fill=rgba(CARD, 0.5), width=2)
         centres.append((x + w / 2, top))
@@ -302,7 +302,7 @@ def s_parts(t):
 
 
 # ---------------------------------------------------------------- 6. 689 km²
-def big_number(d, t, label, num, t0, colour=AMBER):
+def big_number(d, t, label, num, t0, colour=CORAL):
     a = ramp(t, t0 - 0.1, 0.3)
     card(d, (360, 250, W - 360, 780))
     text(d, (W / 2, 370), label, 60, anchor="mm")
@@ -360,8 +360,8 @@ def s_shapes(t):
     a1 = 1 - ramp(t, T["stack"] - 0.4, 0.5)
     if a1 > 0.01:
         a = a1 * ramp(t, CUTS[5] + 0.1)
-        shape(d, poly_px(WARD_RINGS, 600, 480, FLOOR_SCALE), rgba(AMBER, 0.75 * a), rgba(AMBER, a), 4)
-        text(d, (600, 820), "23区の床 689 km²", 56, fill=AMBER, anchor="mm", alpha=a)
+        shape(d, poly_px(WARD_RINGS, 600, 480, FLOOR_SCALE), rgba(CORAL, 0.75 * a), rgba(CORAL, a), 4)
+        text(d, (600, 820), "23区の床 689 km²", 56, fill=CORAL, anchor="mm", alpha=a)
         ab = a1 * ramp(t, T["biwa"] - 0.1)
         shape(d, poly_px(BIWA_RINGS, 1330, 470), rgba(WHITE, 0.12 * ab), rgba(WHITE, ab), 5)
         text(d, (1330, 820), "琵琶湖 669 km²", 56, anchor="mm", alpha=ab)
@@ -381,10 +381,10 @@ def s_shapes(t):
                 continue
             s = base * math.sqrt(0.30 * 0.73 ** k)     # schematic: each storey's floor a little smaller
             rise = -14 - 34 * k
-            shape(d, poly_px(WARD_RINGS, cx, cy, s, sy, rise), rgba(AMBER, 0.55 * ak), rgba(AMBER, ak), 3)
+            shape(d, poly_px(WARD_RINGS, cx, cy, s, sy, rise), rgba(CORAL, 0.55 * ak), rgba(CORAL, ak), 3)
         a = ramp(t, T["many"] - 0.1)
         text(d, (W / 2, 120), "琵琶湖ほどの床が 建物の中に", 56, anchor="mm", alpha=a2)
-        text(d, (W / 2, 200), "何枚にも 重なっている", int(60 * pop(t, T["many"])), fill=AMBER, anchor="mm",
+        text(d, (W / 2, 200), "何枚にも 重なっている", int(60 * pop(t, T["many"])), fill=CORAL, anchor="mm",
              alpha=a)
     return im, credits(C.CREDIT_PLATEAU, CREDIT_BIWA, C.CREDIT_ADMIN)
 
@@ -395,11 +395,11 @@ def s_731(t):
     card(d, (120, 170, W - 120, 900))
     grow2 = ease((t - T["n731"] + 0.1) / 0.8)
     talk2 = ramp(t, T["n731"] - 0.1)
-    c1 = tuple(int(a + (b - a) * talk2) for a, b in zip(AMBER, GREY))
+    c1 = tuple(int(a + (b - a) * talk2) for a, b in zip(CORAL, GREY))
     rows = [("PLATEAU で数えた床", 689, c1)]
     C.hbars(d, 180, 260, W - 300, rows, 731, row_h=150, size=50, fmt="{:.0f} km²", label_w=620)
     if grow2 > 0:
-        C.hbars(d, 180, 410, W - 300, [("東京都の調査で数えた床", 731, AMBER)], 731, row_h=150, size=50,
+        C.hbars(d, 180, 410, W - 300, [("東京都の調査で数えた床", 731, CORAL)], 731, row_h=150, size=50,
                 fmt="{:.0f} km²", label_w=620, grow=grow2)
     a = ramp(t, T["diff"] - 0.2)
     if a > 0:
