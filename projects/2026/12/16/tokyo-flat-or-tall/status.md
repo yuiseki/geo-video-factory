@@ -1,6 +1,6 @@
 # 東京の建物を全部平屋にしたら、街はどこまで広がる？
 
-- 段階: Production
+- 段階: Release
 - 判断: Go (持ち主が冒頭 v0.1 を見て「OK」、2026-12-16。アイデアを卒業)
 - 理由: 予想を裏切る発見が実データと東京都の公表値の両方で確かめられた。23 区の床は 689 km2 (調査 731 km2) で土地の 1.1 倍しかなく、道路と庭を今の割合で残して平屋にすると半径 28 km、縁が所沢、柏、横浜、千葉をほぼ同時に通る (絵になる)。20 階以上の 918 棟は床の 9 % で、超高層を抜いても街は縮まない。都心の千代田区は郊外の武蔵野市より地面を覆っていない。逆向きの問い (日本人全員なら今の敷地に 26 階、山手線の内側で 263 階、九龍城砦の 1.5 倍) が後半を支え、容積率の歴史、江戸の町人地の密度、九龍城砦、ロサンゼルス、「世界の全人口はどこに立てるか」の検証で 10 章の案が組める。建物の面積は東京都の調査の 0.98、床は 0.94 で方法が合っている。「縦に積む」回とは、高さではなく床の量、広がり、密度を軸にしているので重ならない。
 - 確かめた成果物: idea.md、research/findings.md、research/trivia.md、trial/fetch_floor_attrs.py、trial/floor_area.py、trial/compare_official.py、trial/land_circle.py、trial/scenarios.py、trial/mesh_coverage.py、trial/circle_map.py、trial/out/floor_summary.json、trial/out/scenarios.json、trial/out/mesh_coverage.json、trial/out/land_by_radius.csv、trial/out/municipality_distance.csv、trial/out/flat_tokyo_circles.png
@@ -10,7 +10,7 @@
   - 渋谷区の PLATEAU 2025 の図上の面積が壊れている理由。東京都の調査の値で置き換えた。上流 (PLATEAU) への報告の候補。
   - 未照合: 九龍城砦の人口と面積 (二次資料のみ、3 万〜6 万人、2.6〜2.8 ha と幅がある)、マンハッタンとロサンゼルスとマニラの人口密度の原本 (取得が 403)、東京ドーム、琵琶湖、都県の面積 (国土地理院の面積調が取得できなかった)、麻布台ヒルズ森 JP タワーの階数、九尺二間の出典。
   - 円の陸地には港湾の水面が一部入っている (半径は数百 m 小さめの可能性)。
-- 次の役割と作業: Production (脚本家、映像制作者) が台本と本編を作る (公開の枠は 2026-12-20)。冒頭は opening/candidates/opening.mp4 (v0.1、持ち主 OK)。冒頭と結びの異変のせりふの見本は titles.md、決定事項は下。A/B テストに出す題とサムネイルの 3 案ずつは、題とサムネイルの担当が選ぶ。Packaging で残した確かめごと:
+- 次の役割と作業: Release。題とサムネイルの担当が、A/B テストに出す題とサムネイルの 3 案ずつを projects/_release/2026-12/2026-12-20-tokyo-flat-or-tall/ の titles.md と thumbnails/ に置く。その後、持ち主の公開判断と公開担当のエージェントの投稿。動画と概要欄は置き場にそろっている。公開前の残りの確かめごと: いらすとや 2 点 (4 章の腕を組む男性会社員、6 章の高層ビル) の作品ページ、7 章のロサンゼルスの写真が市内か。Packaging で残した確かめごと (題とサムネイルの担当向け):
   - E (都心と郊外の屋根) は皇居の緑で答えが見えすぎないか、持ち主に確かめる。
   - D (山手線の内側の柱) は柱の迫力が弱い。使うなら 3D の押し出しで作り直す。
   - 題の「床」が伝わるか (「床面積」の方がよいか) を冒頭の語りで確かめる。
@@ -30,6 +30,7 @@
 
 ## 履歴
 
+- 2026-12-17 Release: 持ち主が本編 v0.2 を見てリリースへ。projects/_release/2026-12/2026-12-20-tokyo-flat-or-tall/ に video.mp4 (音声を -15 LUFS に正規化、実測 -15.3 LUFS、True Peak -1.7 dBTP、映像は無劣化コピー) と description.txt (チャプターは書き出した各部の実際の長さから) を置いた。titles.md と thumbnails/ (A/B テストの 3 案) は題とサムネイルの担当が作る
 - 2026-12-17 本編 v0.2: AGENTS.md の AI マスタードと AI ネイビーの禁止に合わせて (色の定義は 121bcb76 で珊瑚色 CORAL と固有灰 #16161D に置き換え済み)、冒頭と 10 章を描き直して body/candidates/full.mp4 (13 分 32 秒) をつなぎ直した。scripts/check_video_colors.py は 0 件。書き出しの 10 秒おきの画で、残る青い暗色は空中写真の海、黄みは街の札と浮世絵の紙だけ
 - 2026-12-16 本編 v0.1: body/candidates/full.mp4 (冒頭と 10 章、13 分 32 秒、四国めたん ノーマル)。章ごとに body/chNN/render.py をサブエージェントが書き、章だけ描き直せる (つなぎは body/join.sh)。台本は script.md v0.1。未確認: いらすとや 2 点 (ch04 の男性会社員、ch06 の高層ビル) の作品ページ、ch07 の写真がロサンゼルス市内か、マニラ市・九龍城砦・森JPタワー 64 階の数字の照合。4・5・10 章の床は円のまま海に乗る (2 章は陸だけ)
 - 2026-12-16 Prototyping Go、卒業: 持ち主が冒頭 v0.1 を見て OK。projects/_ideas/tokyo-flat-or-tall/ から projects/2026/12/16/tokyo-flat-or-tall/ へ移した (共有キャッシュへの相対リンク、REPO を探す parents の段数、使い方のパス、ほかの企画の説明文のパスを直した)。次は Production (台本、本編)。A/B テストに出す題とサムネイルの 3 案ずつを選ぶのは題とサムネイルの担当
