@@ -42,3 +42,4 @@
 - 横長と同じ台本から作る場合は、長さの上限に収まるよう削る順番を決めておく (話題の数を減らすか、要約を短い版に替えるか)。
 - 縦長の画面は、再生 UI が下部と右端に重なる。文字やクレジットは画面の高さのおよそ 4 分の 3 より上、右端から離して置く ([graphics.md](../../geo-video-visuals/references/graphics.md))。
 - 縦長は 1080x1920 (`render.mjs --size 1080x1920`)。横長の構図のままでは左右が切れ、地名や線が画面の外に出るので、カメラと重ね物の位置は縦長用に組み直して確かめる。
+- **カラー検査 (AI マスタードイエロー禁止)**: リリース前に `uv run --no-project --with numpy --with pillow python scripts/check_color_schema.py <release_dir>/thumbnails` を実行し、全サムネイルで AI マスタード帯 (`H 32–52°`) が `<= 1.5%` で PASS することを確認する。本編映像の UI・図版・字幕も公式カラースキーマ (`#FFFF00`, `#FF0000`, `#FFFFFF`, `#00E5FF`) を守り、マスタードイエロー (`#FACC15`, `#F59E0B`, `#D9A441` 等) を使わない。
