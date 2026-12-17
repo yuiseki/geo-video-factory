@@ -15,6 +15,7 @@ out/
 
 logs/
 *.log
+*.geojson
 
 # Character PSDs and other third-party source material are not redistributed here
 *.psd
