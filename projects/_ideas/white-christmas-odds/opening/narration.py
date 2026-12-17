@@ -3,8 +3,8 @@
 ローカルで起動中の VOICEVOX Engine (127.0.0.1:50021) を使い、四国めたん「ノーマル」(ID=2)
 の標準設定 (speed=1.0, pauseLengthScale=1.0) で 7 セリフを合成する。
 全セリフの /audio_query 読みカナを出力確認し、`voice/timing.json` と `narration_dry.wav`
-を生成する。`--voice-only` を外すと微細 SE のみを合わせて（チャンネル方針により BGM なし）
--14 LUFS のマスター音声 (`audio_master.wav`) まで一気に生成する。
+を生成する。`--voice-only` を外すと（チャンネル方針により BGM・効果音なし）
+ナレーションのみで -14 LUFS のマスター音声 (`audio_master.wav`) まで生成する。
 
 Usage:
     python3 projects/_ideas/white-christmas-odds/opening/narration.py
@@ -239,23 +239,15 @@ def main() -> None:
     if args.voice_only:
         return
 
-    se_wav = HERE / "se_track.wav"
-    synthesize_se_track(se_wav, total, by_k, cuts)
-
-    # チャンネル方針: BGM はつけない（ナレーション＋控えめな SE のみ）
+    # チャンネル方針: BGM・効果音なし（ナレーションのみ）
     master_wav = HERE / "audio_master.wav"
-    fc = (
-        "[0:a]pan=stereo|c0=c0|c1=c0,highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120[v_main];"
-        "[1:a]volume=-6dB[se_lvl];"
-        "[v_main][se_lvl]amix=inputs=2:duration=first:normalize=0,"
-        "loudnorm=I=-14:TP=-1.5:LRA=11[out]"
-    )
+    af = "pan=stereo|c0=c0|c1=c0,highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-14:TP=-1.5:LRA=11"
     subprocess.run(
-        [ffmpeg, "-y", "-loglevel", "error", "-i", str(dry_wav), "-i", str(se_wav),
-         "-filter_complex", fc, "-map", "[out]", "-ar", str(SAMPLE_RATE), "-ac", "2", str(master_wav)],
+        [ffmpeg, "-y", "-loglevel", "error", "-i", str(dry_wav),
+         "-af", af, "-ar", str(SAMPLE_RATE), "-ac", "2", str(master_wav)],
         check=True,
     )
-    print(f"DONE (no BGM): {master_wav} ({total:.2f}s, VOICEVOX speaker={SPEAKER}, speed={SPEED})")
+    print(f"DONE (narration only): {master_wav} ({total:.2f}s, VOICEVOX speaker={SPEAKER}, speed={SPEED})")
 
 
 if __name__ == "__main__":

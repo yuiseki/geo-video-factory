@@ -876,7 +876,7 @@ def main() -> None:
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", str(audio_wav),
         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-c:a", "libmp3lame", "-b:a", "192k", "-ar", "48000",
         "-movflags", "+faststart", "-shortest", str(out_mp4),
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
