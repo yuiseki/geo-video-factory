@@ -34,3 +34,4 @@
 - 2026-12-16 アイデア卒業: projects/_ideas/skytree-shadow から projects/2026/12/16/skytree-shadow へ移した
 - 2026-12-16 Production: 本編の台本 (10 章、語り 12.5 分) と body/ の作業場所を作り、章ごとにサブエージェントへ分担。5 章の担当が時速 325 km は地形の 2 秒刻みの揺れと指摘し、語りを「時速300キロを超える」に直した。4 章の担当が研究の光線の式 (trial/shadow.py trace) の地球の丸みの符号が逆と指摘し、test_trace.py で確かめて直した。計算上の影の先は朝 65.1 km (ときがわ町の尾根、標高 662 m)、夕方は 16:24:54 の 79.7 km (行方市) で地面を離れ空へ抜ける。目に見える影 (約 10 km) は平らな地面の計算なので変わらない。冒頭の語りと地図も 55 km から 65 km に直した (冒頭 v0.3)。
 - 2026-12-16 Production 本編 v0.1: 冒頭 v0.3 と 10 章をつないだ通し (body/candidates/full.mp4、13 分 12 秒、1080p30) を書き出した。章ごとに body/chNN/render.py で作り直せる。持ち主の通しの目視待ち。
+- 2026-12-17 Release: 持ち主が本編 v0.1 を見てリリースへ。projects/_release/2026-12/2026-12-21-skytree-shadow/ に video.mp4 (音声を -15 LUFS に正規化、実測 -15.3 LUFS、True Peak -1.7 dBTP、映像は無劣化コピー) と description.txt (チャプターは書き出した各部の実際の長さから) を置いた。titles.md と thumbnails/ は題とサムネイルの担当が作る
