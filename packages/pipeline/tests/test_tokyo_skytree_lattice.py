@@ -73,8 +73,8 @@ class MemberTests(unittest.TestCase):
         g = [m for m in self.members if m.kind == "gain_column"]
         starts = {(round(m.a[0], 2), round(m.a[1], 2)) for m in g if abs(m.a[2] - 497.0) < 1e-6}
         self.assertEqual(len(starts), 6)
-        r = [math.hypot(x, y) for x, y in starts]
-        self.assertAlmostEqual(np.mean(r), 3.0, delta=0.01)
+        outer = [math.hypot(m.a[0], m.a[1]) + m.diameter / 2 for m in g if abs(m.a[2] - 497.0) < 1e-6]
+        self.assertAlmostEqual(max(outer), 3.0, delta=0.01)   # 「ゲイン塔外周の直径約6m」
 
     def test_the_members_reach_the_tip(self):
         self.assertAlmostEqual(max(max(m.a[2], m.b[2]) for m in self.members), 634.0)

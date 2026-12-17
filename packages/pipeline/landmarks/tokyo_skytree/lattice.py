@@ -27,7 +27,8 @@ LAYER = 12.5
 TOP_OF_SHAFT = 497.0           # the gain tower's root
 GAIN_TOP = 620.0               # the bottom of the machine room at the top
 GAIN_SECTION = 10.0
-GAIN_RADIUS = 3.0
+GAIN_RADIUS = 3.0              # the outer face: 「ゲイン塔外周の直径約6m」 (読売 2010)
+GAIN_COLUMN = 1.2              # the thickest gain-tower column (SCTT No.31: 900-1200 mm)
 INSET = 0.6
 CORNERS = (90.0, 210.0, 330.0)            # bearings from east, anticlockwise: the apex north, the side south
 OFFSETS = (0.0, 30.0, -30.0, -60.0)       # C1, C3-A, C3-B, C5 relative to their corner
@@ -116,10 +117,11 @@ def _inner(out):
 
 def _gain_tower(out):
     th = np.radians(np.arange(6) * 60.0 + 30.0)
-    hexagon = np.stack([GAIN_RADIUS * np.cos(th), GAIN_RADIUS * np.sin(th)], axis=1)
+    rc = GAIN_RADIUS - GAIN_COLUMN / 2          # column centres, so the columns stay inside the 6 m outline
+    hexagon = np.stack([rc * np.cos(th), rc * np.sin(th)], axis=1)
     zs = list(np.arange(TOP_OF_SHAFT, GAIN_TOP, GAIN_SECTION)) + [GAIN_TOP]
     for z0, z1 in zip(zs, zs[1:]):
-        dc = _lerp(z0, [(TOP_OF_SHAFT, 1.2), (GAIN_TOP, 0.9)])
+        dc = _lerp(z0, [(TOP_OF_SHAFT, GAIN_COLUMN), (GAIN_TOP, 0.9)])
         for c in range(6):
             d = (c + 1) % 6
             out.append(Member("gain_column", _p(hexagon[c], z0), _p(hexagon[c], z1), dc))
