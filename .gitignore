@@ -53,6 +53,7 @@ projects/**/*.pbf
 projects/**/assets/voicevox/
 projects/2026/11/13/dotonbori/plateau/*
 projects/trials/**/*
+projects/_release/**/*/status.md
 
 # Python virtual environments
 .venv/
