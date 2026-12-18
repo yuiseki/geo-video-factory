@@ -131,32 +131,32 @@ URBAN_CLUSTERS = [
 # ---------------------------------------------------------------- Fonts (Linux & macOS 両対応)
 _FONT_CANDIDATES = {
     "sans_b": [
-        "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
-        "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",
-        "/System/Library/Fonts/Hiragino Sans GB.ttc",
+        ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 0),
+        ("/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc", 0),
+        ("/System/Library/Fonts/Hiragino Sans GB.ttc", 1),
     ],
     "sans_r": [
-        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-        "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",
+        ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 0),
+        ("/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc", 0),
     ],
     "serif_b": [
-        "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
-        "/System/Library/Fonts/ヒラギノ明朝 ProN.ttc",
+        ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", 0),
+        ("/System/Library/Fonts/ヒラギノ明朝 ProN.ttc", 2),
     ],
     "serif_r": [
-        "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
-        "/System/Library/Fonts/ヒラギノ明朝 ProN.ttc",
+        ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc", 0),
+        ("/System/Library/Fonts/ヒラギノ明朝 ProN.ttc", 0),
     ],
 }
-_FONT_PATHS: dict[str, str] = {}
+_FONT_PATHS: dict[str, tuple[str, int]] = {}
 _FONTS: dict[tuple[str, int], ImageFont.FreeTypeFont] = {}
 
 
-def _resolve_font_path(kind: str) -> str:
+def _resolve_font_path(kind: str) -> tuple[str, int]:
     if kind not in _FONT_PATHS:
-        for p in _FONT_CANDIDATES[kind]:
+        for p, idx in _FONT_CANDIDATES[kind]:
             if Path(p).exists():
-                _FONT_PATHS[kind] = p
+                _FONT_PATHS[kind] = (p, idx)
                 break
         else:
             raise FileNotFoundError(f"Japanese font not found for {kind}")
@@ -166,7 +166,8 @@ def _resolve_font_path(kind: str) -> str:
 def font(size: int, kind: str = "sans_b") -> ImageFont.FreeTypeFont:
     k = (kind, max(10, int(size)))
     if k not in _FONTS:
-        _FONTS[k] = ImageFont.truetype(_resolve_font_path(kind), k[1], index=0)
+        fpath, idx = _resolve_font_path(kind)
+        _FONTS[k] = ImageFont.truetype(fpath, k[1], index=idx)
     return _FONTS[k]
 
 

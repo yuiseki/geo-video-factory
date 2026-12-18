@@ -83,7 +83,7 @@ DECADE_B = [15.7, 12.8, 13.4, 15.5, 13.2, 13.6, 15.7]
 FONT_CANDIDATES = {
     "serif_b": [
         ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", 0),
-        ("/System/Library/Fonts/ヒラギノ明朝 ProN.ttc", 1),
+        ("/System/Library/Fonts/ヒラギノ明朝 ProN.ttc", 2),
         ("/System/Library/Fonts/Supplemental/Songti.ttc", 0),
     ],
     "serif_r": [
