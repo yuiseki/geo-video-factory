@@ -208,7 +208,7 @@ class View:
             for pts, width, a in polys:      # a fringe round every polygon ...
                 dd.polygon(pts, fill=c.PALE + (a,), outline=c.PALE + (a,), width=width * 2)
             for pts, width, a in polys:      # ... covered inside by the land colour, so only the outer edge keeps it
-                dd.polygon(pts, fill=(22, 22, 29, 255))
+                dd.polygon(pts, fill=(14, 28, 25, 255))
 
     def layer(self, name, **kw):
         if name not in self.layers:
@@ -262,7 +262,7 @@ def clock_widget(d, text, alpha=1.0, y=176):
     if alpha <= 0.01:
         return
     box = (1500, y, 1880, y + 158)
-    c.card(d, box, alpha, fill=(22, 22, 29), outline=(200, 210, 230))
+    c.card(d, box, alpha, fill=(14, 28, 25), outline=(200, 210, 230))
     cells = [76 if k != ":" else 36 for k in text]
     x = (box[0] + box[2]) / 2 - sum(cells) / 2
     for k, w in zip(text, cells):
@@ -286,7 +286,7 @@ def band_legend(d, alpha=1.0):
     if alpha <= 0.01:
         return
     x0, x1, y = W - 500, W - 60, 236
-    c.card(d, (x0 - 26, 160, x1 + 26, 360), alpha, fill=(22, 22, 29), outline=(200, 210, 230))
+    c.card(d, (x0 - 26, 160, x1 + 26, 360), alpha, fill=(14, 28, 25), outline=(200, 210, 230))
     c.text(d, (x0, 172), "道の上の時刻", 38, alpha=alpha, bold=True)
     for k in range(int(x1 - x0)):
         col = band_colour(k / (x1 - x0) * 720)
@@ -331,7 +331,7 @@ def label(d, fm, name, t, lonlat, t0, side, tm, life=LIFE, dot=True):
     dx, dy = {"l": (-18, 0), "r": (18, 0), "ur": (18, -60), "lu": (-18, -50), "ld": (-18, 50)}[side]
     cx, cy = x + dx, y + dy
     box = (cx - w, cy - h / 2, cx, cy + h / 2) if side.startswith("l") else (cx, cy - h / 2, cx + w, cy + h / 2)
-    c.card(d, box, a, fill=(22, 22, 29), outline=(220, 228, 240))
+    c.card(d, box, a, fill=(14, 28, 25), outline=(220, 228, 240))
     c.text(d, ((box[0] + box[2]) / 2, cy + 3), s, 44, anchor="mm", bold=True, alpha=a)
 
 
@@ -384,7 +384,7 @@ def japan_frame(t, band=False):
             gi = c.irasutoya("window_open_girl.png", 360)
             u = c.pop(t, 69.18, 0.4)
             bx = (60, 500, 60 + gi.width + 40, 500 + gi.height + 40)
-            c.card(d, bx, c.ramp(t, 69.18, 0.3), fill=(22, 22, 29))
+            c.card(d, bx, c.ramp(t, 69.18, 0.3), fill=(14, 28, 25))
             g2 = gi.resize((int(gi.width * u), int(gi.height * u)), Image.LANCZOS)
             im.paste(g2, (int(bx[0] + 20 + (gi.width - g2.width) / 2),
                           int(bx[1] + 20 + (gi.height - g2.height) / 2 + c.bob(t, 0.3, 4))), g2)
@@ -408,7 +408,7 @@ def hokkaido_frame(t):
     first, last = PREF["北海道"]["first"], PREF["北海道"]["last"]
     fr = (m - minutes_at(first)) / (minutes_at(last) - minutes_at(first))
     done = int(round(min(max(fr, 0.0), 1.0) * (last - first + 1)))
-    c.card(d, (50, 330, 580, 660), 1.0, fill=(22, 22, 29), outline=(200, 210, 230))
+    c.card(d, (50, 330, 580, 660), 1.0, fill=(14, 28, 25), outline=(200, 210, 230))
     c.text(d, (80, 350), "北海道の子どものいるマス", 36, fill=c.YELLOW, bold=True)
     c.text(d, (80, 410), f"{done:,}", 112, bold=True)
     c.text(d, (80, 545), f"個 / {last - first + 1:,}個", 54, fill=c.PALE, bold=True)
@@ -450,7 +450,7 @@ def tokyo_frame(t):
             r = 8 + 70 * age / 0.5
             d.ellipse((float(x) - r, float(y) - r, float(x) + r, float(y) + r),
                       outline=c.WHITE + (int(230 * (1 - age / 0.5)),), width=4)
-    c.card(d, (50, 40, 760, 372), 1.0, fill=(22, 22, 29), outline=(200, 210, 230))
+    c.card(d, (50, 40, 760, 372), 1.0, fill=(14, 28, 25), outline=(200, 210, 230))
     c.text(d, (80, 56), "道が東京都に入った回数", 40, fill=c.PALE, bold=True)
     c.text(d, (80, 112), f"{n}", 140, bold=True)
     c.text(d, (80 + c.font(140, True).getlength(f"{n}") + 20, 222), "回", 64, bold=True)

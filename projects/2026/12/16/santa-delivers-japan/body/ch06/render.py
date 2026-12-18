@@ -96,7 +96,7 @@ CX, CY, R = 520, 440, 270
 def clock_layer(p, t):
     im = night().copy()
     d = ImageDraw.Draw(im, "RGBA")
-    d.ellipse((CX - R - 30, CY - R - 30, CX + R + 30, CY + R + 30), fill=(22, 22, 29, 235), outline=(120, 140, 180, 255), width=3)
+    d.ellipse((CX - R - 30, CY - R - 30, CX + R + 30, CY + R + 30), fill=(14, 28, 25, 235), outline=(120, 160, 146, 255), width=3)
     labels = [18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5]
     for k in range(12):
         a = math.radians(90 + 30 * k)
@@ -157,7 +157,7 @@ def scene_photo(t):
     a = P(t, t0)
     if a > 0:
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(lay).rounded_rectangle((90, 50, 1160, 250), 16, fill=(22, 22, 29, int(200 * a)))
+        ImageDraw.Draw(lay).rounded_rectangle((90, 50, 1160, 250), 16, fill=(14, 28, 25, int(200 * a)))
         im.alpha_composite(lay)
         d = ImageDraw.Draw(im, "RGBA")
         text(d, (130, 92), "国際宇宙ステーションの速さ", 44, alpha=a, fill=PALE)
@@ -179,7 +179,7 @@ def scene_chart(t):
     text(d, (AX0, 70), "時速 (km)", 44, fill=PALE)
     for v in (0, 10_000, 20_000, 30_000):
         x = sx(v)
-        d.line((x, 155, x, 735), fill=(120, 140, 180, 110 if v else 255), width=2 if v else 4)
+        d.line((x, 155, x, 735), fill=(120, 160, 146, 110 if v else 255), width=2 if v else 4)
         text(d, (x, 780), f"{v:,}", 40, anchor="mm", fill=PALE)
     rows = [("音速", SOUND, GREY, 0.2), ("サンタのそり", SPEED_KMH, HILITE, 0.7), ("国際宇宙ステーション", SPEED_ISS, GREY, 1.2)]
     t0 = T_ISS_END
@@ -332,14 +332,14 @@ def scene_diagram(t):
         text(d, (LX + 40, 158), "均等に散らした 127,058 個の家", 40, alpha=al, bold=True, stroke=3)
         text(d, (LX + 40, 206), "(サンタの物理の仮定)", 40, alpha=al, fill=PALE)
         put(im, left, P(t, tl, 0.8), (LX, PY))
-        d.rectangle((LX, PY, LX + PW, PY + PH), outline=(120, 140, 180, int(255 * al)), width=2)
+        d.rectangle((LX, PY, LX + PW, PY + PH), outline=(120, 160, 146, int(255 * al)), width=2)
     ar = P(t, tr - 0.5)
     if ar > 0:
         d.rounded_rectangle((RX, 172, RX + 24, 196), 4, fill=YELLOW + (int(255 * ar),))
         text(d, (RX + 40, 158), "子どものいる 127,058 マス", 40, alpha=ar, bold=True, stroke=3)
         text(d, (RX + 40, 206), "(本当の分布)", 40, alpha=ar, fill=PALE)
         put(im, right, P(t, tr, 0.8), (RX, PY))
-        d.rectangle((RX, PY, RX + PW, PY + PH), outline=(120, 140, 180, int(255 * ar)), width=2)
+        d.rectangle((RX, PY, RX + PW, PY + PH), outline=(120, 160, 146, int(255 * ar)), width=2)
     t_road = ch.at(9, "ミチオ")
     if t >= t_road - 0.3:
         u = ease((t - t_road) / 3.0)

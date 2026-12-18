@@ -416,7 +416,7 @@ def _fill_answer(d, t, a):
     k = pop(t, a, 0.4)
     bw = max(230, c.font(46).getlength(ans) + 60) * k
     x1 = W - 330
-    d.rounded_rectangle((x1 - bw, y + 22, x1, y + 106), 12, fill=(22, 22, 29, 255), outline=RED + (255,), width=4)
+    d.rounded_rectangle((x1 - bw, y + 22, x1, y + 106), 12, fill=(14, 28, 25, 255), outline=RED + (255,), width=4)
     text(d, (x1 - bw / 2, y + 66), ans, int(46 * k), anchor="mm", bold=True)
 
 

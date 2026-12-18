@@ -127,7 +127,7 @@ def bubble(d, box, s, t, a, solid, tag, size=54, tag_a=None):
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     hw, hh = (x1 - x0) / 2 * sc, (y1 - y0) / 2 * sc
     col = c.HILITE if solid else c.GREY
-    d.rounded_rectangle((cx - hw, cy - hh, cx + hw, cy + hh), 40, fill=(22, 22, 29, int(240 * al)))
+    d.rounded_rectangle((cx - hw, cy - hh, cx + hw, cy + hh), 40, fill=(14, 28, 25, int(240 * al)))
     if solid:
         d.rounded_rectangle((cx - hw, cy - hh, cx + hw, cy + hh), 40, outline=col + (int(255 * al),), width=6)
     else:
@@ -183,7 +183,7 @@ def frame(t: float):
     elif t < 12.4:                                # 1: NORAD
         im.alpha_composite(photo_scene(t, REF_CHEY, 6.3, 12.4, (1.0, 1.1), (0.5, 0.78)))
         d = ImageDraw.Draw(im, "RGBA")
-        d.rectangle((0, 0, W, 190), fill=(22, 22, 29, 150))
+        d.rectangle((0, 0, W, 190), fill=(14, 28, 25, 150))
         headline(d, t, "北アメリカの空を守る", 6.4, y=30, size=62)
         if t >= 8.3:
             card_a = c.ramp(t, 8.3)
@@ -236,7 +236,7 @@ def frame(t: float):
     elif t < 61.8:                                # 7: NORAD today
         im.alpha_composite(photo_scene(t, REF_OPS, 54.7, 61.8, (1.0, 1.1), (0.5, 0.4)))
         d = ImageDraw.Draw(im, "RGBA")
-        d.rectangle((0, 0, W, 170), fill=(22, 22, 29, 150))
+        d.rectangle((0, 0, W, 170), fill=(14, 28, 25, 150))
         headline(d, t, "いまの NORAD の追いかけ方", 55.0, y=30, size=62)
         chip(d, (200, 760), "レーダー", t, 56.3)
         chip(d, (760, 760), "衛星", t, 57.0)
@@ -258,7 +258,7 @@ def frame(t: float):
         for (px, im_) in ((40, left), (980, right)):
             small = im_.resize((pw, ph_), Image.LANCZOS)
             im.alpha_composite(small, (px, 200))
-            d.rectangle((px, 200, px + pw, 200 + ph_), outline=(120, 140, 180, 255), width=2)
+            d.rectangle((px, 200, px + pw, 200 + ph_), outline=(120, 160, 146, 255), width=2)
         c.text(d, (490, 160), "NORADが伝えるもの", 54, anchor="mm", bold=True, alpha=c.ramp(t, 62.7), stroke=4)
         c.text(d, (490, 775), "サンタの、いまの居場所", 56, anchor="mm", fill=c.HILITE, bold=True, alpha=c.ramp(t, 65.1), stroke=4)
         c.text(d, (1430, 160), "こちらが引いた道", 54, anchor="mm", bold=True, alpha=c.ramp(t, 66.4), stroke=4)

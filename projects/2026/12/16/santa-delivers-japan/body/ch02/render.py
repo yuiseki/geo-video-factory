@@ -192,7 +192,7 @@ PY = 80
 @lru_cache(maxsize=2)
 def pref_panel(pref, code, lon_c, lat_c):
     w, h = PANEL
-    im = Image.new("RGBA", (w, h), (22, 22, 29, 255))
+    im = Image.new("RGBA", (w, h), (14, 28, 25, 255))
     d = ImageDraw.Draw(im, "RGBA")
     kx = 111.32 * math.cos(math.radians(lat_c)) / KMPX
     ky = 111.32 / KMPX
@@ -226,7 +226,7 @@ def scene_pair(t):
         c.text(d, (x0 + 24, PY + 16), pref, 60, bold=True, stroke=5, alpha=pa)
         v = PREF[pref]
         xr, yb = x0 + PANEL[0] - 24, PY + PANEL[1] - 20
-        c.card(d, (xr - 470, yb - 190, xr + 14, yb + 14), pa * 0.9, fill=(22, 22, 29))
+        c.card(d, (xr - 470, yb - 190, xr + 14, yb + 14), pa * 0.9, fill=(14, 28, 25))
         ca = c.ramp(t, tm - 0.1, 0.3)
         n = f"{count_up(t, tm, v['squares']):,}"
         c.text(d, (xr, yb - 70), "マス", 48, anchor="rs", alpha=ca, stroke=3)
@@ -258,7 +258,7 @@ def scene_share(t):
             continue
         hot = t >= tn
         col = HILITE if hot else GREY
-        c.card(d, (x0, 150, x0 + 780, 760), a, outline=HILITE if hot else (120, 140, 180))
+        c.card(d, (x0, 150, x0 + 780, 760), a, outline=HILITE if hot else (120, 160, 146))
         c.text(d, (x0 + 390, 225), name, 80, anchor="mm", bold=True, alpha=a)
         c.text(d, (x0 + 390, 305), tag, 44, anchor="mm", fill=PALE, alpha=a)
         va = c.ramp(t, tv, 0.25)

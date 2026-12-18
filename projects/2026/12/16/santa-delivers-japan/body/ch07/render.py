@@ -57,7 +57,7 @@ def put(im, sprite, xy, a=1.0):
     im.paste(s, (int(xy[0]), int(xy[1])), s)
 
 
-def label_card(d, cx, cy, s, size, a, w=None, h=None, outline=(120, 140, 180)):
+def label_card(d, cx, cy, s, size, a, w=None, h=None, outline=(120, 160, 146)):
     f = c.font(size, True)
     w = w or f.getlength(s) + 70
     h = h or size + 44
@@ -199,7 +199,7 @@ def scene_photo_a(t):
 
 
 def eye(d, cx, cy, ring, a, pupil_r=70, r=190):
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(22, 22, 29, int(255 * a)), outline=(160, 172, 196, int(255 * a)), width=4)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(14, 28, 25, int(255 * a)), outline=(160, 172, 196, int(255 * a)), width=4)
     d.ellipse((cx - r + 30, cy - r + 30, cx + r - 30, cy + r - 30), fill=ring + (int(255 * a),))
     d.ellipse((cx - pupil_r, cy - pupil_r, cx + pupil_r, cy + pupil_r), fill=(0, 0, 0, int(255 * a)))
     d.ellipse((cx - pupil_r * 0.5, cy - pupil_r * 0.9, cx - pupil_r * 0.1, cy - pupil_r * 0.5), fill=(255, 255, 255, int(200 * a)))

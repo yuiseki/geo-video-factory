@@ -181,7 +181,7 @@ def paste(im, layer, a=1.0, xy=(0, 0)):
 
 
 def rgbcanvas():
-    im = Image.new("RGB", (W, H), c.DARK)
+    im = c.night().convert("RGB")
     return im, ImageDraw.Draw(im, "RGBA")
 
 
@@ -211,7 +211,7 @@ def s0(t):
         d.rectangle((0, 0, W, H), fill=c.DARK + (int(150 * dim),))
     # the count of squares
     a = c.ramp(t, L(0, "ジュウ"), 0.4)
-    d.rounded_rectangle((80, 60, 780, 250), 16, fill=(22, 22, 29, int(220 * a)), outline=(120, 140, 180, int(255 * a)), width=2)
+    d.rounded_rectangle((80, 60, 780, 250), 16, fill=(14, 28, 25, int(220 * a)), outline=(120, 160, 146, int(255 * a)), width=2)
     d.rounded_rectangle((110, 120, 150, 160), 6, fill=c.YELLOW + (int(255 * a),))
     c.text(d, (170, 106), "子どものいるマス", 44, alpha=a, bold=True)
     c.text(d, (110, 205), "127,058 個", 80 if t < L(0, "マスオ") else int(80 * c.pop(t, L(0, "マスオ"))), alpha=a, bold=True, anchor="lm")
@@ -280,7 +280,7 @@ def s1(t):
     c.text(d, (1420, 700), "いちばん短い道は、どれ？", 54, fill=c.HILITE, anchor="mm", alpha=a, bold=True)
     a = c.ramp(t, L(1, "ジュンカイセエル"), 0.4)
     if a > 0:
-        d.rectangle((0, 40, W, 190), fill=(22, 22, 29, int(235 * a)))
+        d.rectangle((0, 40, W, 190), fill=(14, 28, 25, int(235 * a)))
         c.text(d, (W / 2, 115), "巡回セールスマン問題", int(104 * c.pop(t, L(1, "ジュンカイセエル"))), anchor="mm", alpha=a, bold=True)
     return im
 

@@ -45,7 +45,8 @@ HILITE = (110, 210, 255)      # the bar or thing being talked about, in charts a
 GREY = (150, 158, 176)        # the other bars in a chart
 WHITE = (255, 255, 255)
 PALE = (205, 214, 232)        # small text
-DARK = (22, 22, 29)             # the background (the opening's night)
+DARK = (14, 28, 25)           # the background: a fir-green night (Christmas, 2026-12-18); cards and veils use it too
+# outlines of cards: (120, 160, 146), a frosted holly green. Data colours above never change for the season.
 
 # ---------------------------------------------------------------- the numbers (research/findings.md, data/); never change
 SQUARES = 127_058
@@ -101,11 +102,28 @@ def kms(v):
     return f"{v:,.0f}"
 
 
-def canvas(colour=DARK):
-    """A new RGBA frame and its drawer. Careful: on an RGBA image a translucent fill REPLACES the pixels (no blend).
+_NIGHT = None
+
+
+def night():
+    """The plain background: DARK with a soft fir-green glow at the top left and a wine glow at the top right."""
+    global _NIGHT
+    if _NIGHT is None:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        nx, ny = xx / W, yy / H
+        arr = np.zeros((H, W, 3), np.float32) + np.array(DARK, np.float32)
+        arr *= (1.0 - 0.25 * ny)[..., None]
+        arr += np.exp(-(((nx - 0.06) / 0.40) ** 2 + ((ny - 0.04) / 0.45) ** 2))[..., None] * np.array([3, 20, 13], np.float32)
+        arr += np.exp(-(((nx - 0.94) / 0.36) ** 2 + ((ny - 0.06) / 0.40) ** 2))[..., None] * np.array([24, 3, 8], np.float32)
+        _NIGHT = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
+    return _NIGHT.copy()
+
+
+def canvas(colour=None):
+    """A new RGBA frame and its drawer (the night() background unless a flat colour is given). Careful: on an RGBA image a translucent fill REPLACES the pixels (no blend).
     For translucency draw on an RGB image (im.convert("RGB")) with ImageDraw.Draw(im, "RGBA"), or on a transparent
     layer that is then alpha_composite'd (STYLE.md)."""
-    im = Image.new("RGBA", (W, H), colour + (255,))
+    im = night() if colour is None else Image.new("RGBA", (W, H), colour + (255,))
     return im, ImageDraw.Draw(im, "RGBA")
 
 
@@ -218,7 +236,7 @@ def mysteries(d, answers=None, highlight=None, alpha=1.0, veil=True, y0=230, tit
         k = i + 1
         ra = alpha * (0.4 if highlight and highlight != k else 1.0)
         y = y0 + i * 160
-        d.rounded_rectangle((300, y, W - 300, y + 128), 18, fill=(22, 22, 29, int(235 * ra)),
+        d.rounded_rectangle((300, y, W - 300, y + 128), 18, fill=(14, 28, 25, int(235 * ra)),
                             outline=RED + (int(255 * ra),), width=5 if highlight == k else 3)
         d.ellipse((330, y + 30, 398, y + 98), fill=RED + (int(255 * ra),))
         text(d, (364, y + 66), str(k), 46, anchor="mm", alpha=ra)
@@ -226,7 +244,7 @@ def mysteries(d, answers=None, highlight=None, alpha=1.0, veil=True, y0=230, tit
         ans = answers.get(k)
         bw = 230 if ans is None else max(230, font(46).getlength(ans) + 60)
         x1 = W - 330
-        d.rounded_rectangle((x1 - bw, y + 22, x1, y + 106), 12, fill=(22, 22, 29, int(255 * ra)),
+        d.rounded_rectangle((x1 - bw, y + 22, x1, y + 106), 12, fill=(14, 28, 25, int(255 * ra)),
                             outline=((255, 255, 255) if ans else (150, 160, 190)) + (int(255 * ra),), width=2)
         text(d, (x1 - bw / 2, y + 66), ans or EMPTY[i], 46 if ans else 52, fill=WHITE if ans else (200, 205, 220),
              anchor="mm", alpha=ra)
@@ -520,7 +538,7 @@ def bob(t, phase=0.0, amp=6):
     return int(amp * math.sin(2 * math.pi * (t * 0.6 + phase)))
 
 
-def card(d, box, alpha=1.0, fill=(22, 22, 29), outline=(120, 140, 180)):
+def card(d, box, alpha=1.0, fill=(14, 28, 25), outline=(120, 160, 146)):
     d.rounded_rectangle(box, 16, fill=fill + (int(232 * alpha),), outline=outline + (int(255 * alpha),), width=2)
 
 
