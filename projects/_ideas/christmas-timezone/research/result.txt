@@ -1,0 +1,13 @@
+# version 2026f 418 locations
+1994 1994-12-24 19:15:00+09:00 1994-12-26 20:00:00+09:00 2 days, 0:45:00 ['Pacific/Chatham'] ['Pacific/Apia', 'Pacific/Fakaofo', 'Pacific/Kanton', 'Pacific/Midway', 'Pacific/Niue', 'Pacific/Pago_Pago']
+1995 1995-12-24 19:00:00+09:00 1995-12-26 20:00:00+09:00 2 days, 1:00:00 ['Pacific/Kiritimati'] ['Pacific/Apia', 'Pacific/Fakaofo', 'Pacific/Midway', 'Pacific/Niue', 'Pacific/Pago_Pago']
+2026 2026-12-24 19:00:00+09:00 2026-12-26 20:00:00+09:00 2 days, 1:00:00 ['Pacific/Kiritimati'] ['Pacific/Midway', 'Pacific/Niue', 'Pacific/Pago_Pago']
+sensitivity 2 days, 2:00:00 ['Pacific/Kiritimati'] ['Etc/GMT+12']
+sensitivity 2 days, 0:45:00 ['Pacific/Chatham'] ['Pacific/Midway', 'Pacific/Niue', 'Pacific/Pago_Pago']
+[24, 25] 2026-12-24T22:59:00-11:00 2026-12-25T18:59:00+09:00 2026-12-25T23:59:00+14:00
+[24, 25, 26] 2026-12-24T23:00:00-11:00 2026-12-25T19:00:00+09:00 2026-12-26T00:00:00+14:00
+[24, 25, 26] 2026-12-24T23:59:00-11:00 2026-12-25T19:59:00+09:00 2026-12-26T00:59:00+14:00
+[25, 26] 2026-12-25T00:00:00-11:00 2026-12-25T20:00:00+09:00 2026-12-26T01:00:00+14:00
+Pacific/Kiritimati 1994-12-30 23:59:59-10:00 1995-01-01 00:00:00+14:00
+Pacific/Tarawa 1994-12-31 21:59:59+12:00 1994-12-31 22:00:00+12:00
+Pacific/Kanton 1994-12-30 22:59:59-11:00 1994-12-30 23:00:00-11:00
