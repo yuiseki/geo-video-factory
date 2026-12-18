@@ -1,27 +1,16 @@
 ---
 name: geo-video-thumbnail
-description: 完成した地理動画から代表フレームを切り出し、1280x720・2MB未満のYouTubeサムネイル（JPG）を設計・自動生成するときに使う。サムネイルの構図、太字タイトルの尺度差、スマホ縮小時の視認性確保に使う。
+description: 地理異変探索室のYouTubeサムネイルをv5で企画・生成・検品する。Packagingの候補作成、制作中の試作、公開用の調査記録・異変観測・地理ミステリー3案と縮小見本の出力に使う。
 ---
 
-# 地理動画のサムネイル設計と生成
+# 地理異変探索室のサムネイル v5
 
-本編動画（`episode.mp4` 等）から最も主題が伝わるフレームを抽出し、HTML テンプレートと Playwright を用いて **1280×720（2MB 未満 JPG）** のサムネイルを再現可能に生成する。構図と文字の造形基準は `geo-video-art-direction` を参照し、公開用の概要欄・チャプター・タグは `geo-video-production`（[publishing.md](../geo-video-production/references/publishing.md)）を使う。
+一目で「あれ、なぜ？」と思える地理の謎を見せる。見慣れた場所、意外な事実、実データから作った見たことのない光景を主役にする。少しの不穏さは残し、怖さを期待させる演出やバラエティ風の大げさな装飾は避ける。
 
-## 手順の概要
+1. [v5 の設計・生成・検品手順](references/thumbnail-design.md)を読み、通常版の縮小見本を開く。標準は A 調査記録、B 異変観測、C 地理ミステリー。2026年12月23日・24日のクリスマス仕様はこの2本限定。
+2. 制作側の台本、冒頭、分析結果、既存の候補と公開枠の題・概要欄を照合する。数字は最新の本編で検証する。制作中でも手元の地図や計算結果から試作できる。未確認の値を断定しない。
+3. [問い・題・比較の原則](references/marketing-principles.md)を使い、案ごとに視聴者が抱く疑問と本編の回収箇所を決める。参考画像から借りる要素を明確にし、参考画像全体の作風を引き継がない。
+4. Packaging では題とサムネイルを各6案以上作り、全案を描いて制作側に残す。公開用 v5 の依頼では3案と縮小見本を作る。既存の候補、旧版、本編を保つ。
+5. 共通の Python 描画部品を使い、再生成用コード・テスト・素材の出典を残す。画像と縮小見本を開いて検品し、持ち主に3案を並べて提示する。
 
-1. **代表フレーム抽出**: 本編 MP4 の指定時刻から `ffmpeg` で `hero.png` を切り出す。
-2. **構図と文言の確定**: スマホ縮小表示でも読める短い主見出し（8〜14 文字目安）と、地図・地形・対比が隠れない配置を決める。
-3. **HTML 描画と JPG 変換**: [assets/thumbnail.html](assets/thumbnail.html) をプロジェクトへコピーして文言を調整し、Playwright で 1280×720 撮影後、`ffmpeg` で 2MB 未満の JPG に変換する。
-
-## 読む資料
-
-- サムネイルの構図基準・生成コマンド・検品項目： [references/thumbnail-design.md](references/thumbnail-design.md)
-- 1280×720 描画用の HTML テンプレート： [assets/thumbnail.html](assets/thumbnail.html)
-- 題とサムネイルの言葉と心の動き、組み合わせ、A/B テストの仮説と読み方 (marketingskills から置き換えた原則)： [references/marketing-principles.md](references/marketing-principles.md)
-
-## 完了前の確認
-
-- 横幅 160〜320px 程度に縮小した状態で、主見出しと主図（地形・地図・対比）が一瞬で判別できるか。
-- タイトルが地図の核心部分や右下の再生時間バッジ（YouTube UI）と重なっていないか。
-- `Noto Sans CJK JP` 等の実ウェイト（Black/Bold）が効いており、背景に文字が負けていないか。
-- 使用した背景地図や写真の出典表記（必要時）が漏れていないか、画像サイズが 1280×720・2MB 未満か。
+構図の補足は geo-video-art-direction、公開物の照合は [publishing.md](../geo-video-production/references/publishing.md) を参照。従来の HTML・Playwright 用テンプレートは旧作の再現用。
