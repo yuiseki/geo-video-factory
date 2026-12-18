@@ -1,0 +1,5 @@
+out/
+candidates/
+ch*/out/
+ch*/candidates/
+__pycache__/
