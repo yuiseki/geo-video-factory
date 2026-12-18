@@ -1,0 +1,33 @@
+【本編 データ・地図・音声クレジット（概要欄・権利表記用）】
+
+■ 音声
+VOICEVOX:四国めたん（ノーマル）
+※動画本編画面内のクレジットバーには記載せず、概要欄のみでクレジット表記。BGM・効果音は不使用（ナレーションのみ）。
+
+■ 気象データ・公式資料
+1. 気象庁「過去の気象データ検索」日別値（全国158地点・1991〜2025年、47県庁所在地・1961〜2025年、東京・札幌・大阪・福岡・観測開始〜2025年）を加工して作成
+   https://www.data.jma.go.jp/stats/etrn/
+2. 気象庁「東京 平年値（年・月ごとの値）」
+   https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662
+3. 気象庁 予報用語（JPCZ：日本海寒帯気団収束帯）
+   https://www.jma.go.jp/jma/kishou/know/yougo_hp/haichi3.html
+4. 気象庁東京管区気象台「南岸低気圧による大雪の仕組みと予報の難しさ」
+   https://www.data.jma.go.jp/tokyo/shosai/chiiki/tokyo-kishou/ooyuki-nangan/nangan-kadai-shikumi.html
+5. 福島地方気象台「災害時気象資料 平成22年12月24日〜26日の大雪」
+   https://www.data.jma.go.jp/fukushima/saigai/saigai_topics/saigaiji20101224-26.pdf
+6. 気象庁「気候変動監視レポート 2023」2.5 積雪量の変動
+   https://www.data.jma.go.jp/cpdinfo/monitor/2023/pdf/ccmr2023_sec2-5.pdf
+7. 気象庁「気象官署の目視観測通報の自動化について」（2024年2月9日）
+   https://www.data.jma.go.jp/suishin/oshirase/pdf/20240209.pdf
+
+■ 海外資料
+8. UK Met Office「White Christmas」
+   https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/snow/white-christmas
+9. 米国議会図書館ブログ「Trending: A White Christmas」
+   https://blogs.loc.gov/loc/2014/11/trending-a-white-christmas/
+
+■ 人口・地図・地形データ
+10. 総務省統計局「令和2年国勢調査」地域メッシュ統計（1kmメッシュ）を加工して作成
+11. 国土地理院 地理院タイル（全国最新写真・陰影起伏図）を加工して作成
+    https://maps.gsi.go.jp/development/ichiran.html
+12. 日本行政界データ（dataofjapan/land japan.topojson）を加工して作成
