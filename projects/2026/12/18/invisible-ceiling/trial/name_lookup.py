@@ -9,7 +9,7 @@ import sys, math
 from pathlib import Path
 import duckdb, pandas as pd
 prefix = sys.argv[1]
-CACHE = Path(__file__).resolve().parents[4] / 'tmp/.cache/invisible-ceiling'
+CACHE = Path(__file__).resolve().parents[6] / 'tmp/.cache/invisible-ceiling'
 OUT = Path(__file__).parent / 'out'
 d = pd.read_parquet(CACHE / f'{prefix}_margin.parquet')
 d['h'] = d.top - d.zmin

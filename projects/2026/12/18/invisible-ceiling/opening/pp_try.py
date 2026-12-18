@@ -5,7 +5,7 @@ from pathlib import Path
 頭が面に触れた建物 (面との差 2.5 m の内、高さ 30 m 超) は、屋根 (上を向いた面) だけを黄色にする。壁の写真は残す。
 通りの高さから見上げる画 (カメラ T.P. 3.6 m) も試したが、壁際に入り込み、LOD2 の写真も粗く、使えなかった。"""
 O = Path(__file__).resolve().parent
-BOX = O.parents[3] / 'tmp/.cache/plateau-pp/v0.3.1/boxes/25d35851a4fd9e22'   # --bbox=130.390,33.580,130.425,33.597
+BOX = O.parents[5] / 'tmp/.cache/plateau-pp/v0.3.1/boxes/25d35851a4fd9e22'   # --bbox=130.390,33.580,130.425,33.597
 sys.path.insert(0, str(O))
 import pp_load, anim, scene, pyvista as pv
 GROUND_TP = 2.0      # 天神の付近の建物の足もと (PLATEAU、中央値 2.1 m)

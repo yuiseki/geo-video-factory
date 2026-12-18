@@ -136,7 +136,7 @@ def building_tops(parts):
 
 def find_box(bbox, version='0.3.1'):
     """PLATEAU++ の範囲を bbox_degrees で探す (作った範囲の鍵はハッシュなので)。"""
-    root = HERE.parents[3] / 'tmp' / '.cache' / 'plateau-pp' / f'v{version}' / 'boxes'
+    root = HERE.parents[5] / 'tmp' / '.cache' / 'plateau-pp' / f'v{version}' / 'boxes'
     for m in sorted(root.glob('*/manifest.json')):
         if [round(v, 6) for v in json.loads(m.read_text())['bbox_degrees']] == [round(v, 6) for v in bbox]:
             return m.parent

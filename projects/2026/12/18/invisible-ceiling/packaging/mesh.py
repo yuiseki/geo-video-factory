@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = HERE.parents[5]
 sys.path.insert(0, str(REPO / 'packages' / 'pipeline'))
 sys.path.insert(0, str(HERE.parent / 'trial'))
 from plateau_pp.plateau_3d import _leaf_items, _cached_fetcher, parse_b3dm, _parse_tile  # noqa: E402

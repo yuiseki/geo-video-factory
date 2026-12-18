@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = HERE.parents[5]
 sys.path.insert(0, str(HERE.parent / 'trial'))
 from ceiling import AIRPORTS, ceiling_tp  # noqa: E402
 

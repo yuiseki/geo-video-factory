@@ -14,7 +14,7 @@ import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
 from ceiling import AIRPORTS, ceiling_tp, distance_m
 
-CACHE = Path(__file__).resolve().parents[4] / 'tmp/.cache/invisible-ceiling/bldg'
+CACHE = Path(__file__).resolve().parents[6] / 'tmp/.cache/invisible-ceiling/bldg'
 OUT = Path(__file__).parent / 'out'
 
 

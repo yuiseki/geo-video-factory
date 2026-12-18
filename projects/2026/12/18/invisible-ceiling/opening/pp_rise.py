@@ -11,7 +11,7 @@ import os, sys, time, subprocess, numpy as np
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 O = Path(__file__).resolve().parent
-BOX = O.parents[3] / 'tmp/.cache/plateau-pp/v0.3.1/boxes/25d35851a4fd9e22'   # --bbox=130.390,33.580,130.425,33.597
+BOX = O.parents[5] / 'tmp/.cache/plateau-pp/v0.3.1/boxes/25d35851a4fd9e22'   # --bbox=130.390,33.580,130.425,33.597
 sys.path.insert(0, str(O))
 import pp_load, anim, scene, pyvista as pv
 FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'

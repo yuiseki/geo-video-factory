@@ -8,7 +8,7 @@
 import glob
 from pathlib import Path
 import numpy as np, pandas as pd
-CACHE = Path(__file__).resolve().parents[4] / 'tmp/.cache/invisible-ceiling/bldg'
+CACHE = Path(__file__).resolve().parents[6] / 'tmp/.cache/invisible-ceiling/bldg'
 CENTERS = {'fukuoka': (130.410, 33.5905), 'sendai': (140.8760, 38.2620), 'hiroshima': (132.4670, 34.3965)}
 for city, (lon0, lat0) in CENTERS.items():
     fs = [f for f in glob.glob(str(CACHE / f'{city}_*.parquet')) if Path(f).stat().st_size > 100]

@@ -13,7 +13,7 @@
 from __future__ import annotations
 import sys, json, struct
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[4] / 'packages' / 'pipeline'))
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[6] / 'packages' / 'pipeline'))
 from plateau_pp.plateau_3d import _leaf_items, _cached_fetcher
 
 TYPES = {'DOUBLE': 'd', 'FLOAT': 'f', 'SHORT': 'h', 'UNSIGNED_SHORT': 'H', 'BYTE': 'b', 'UNSIGNED_BYTE': 'B', 'INT': 'i', 'UNSIGNED_INT': 'I'}
