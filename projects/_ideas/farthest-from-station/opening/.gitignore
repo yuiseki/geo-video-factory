@@ -1,0 +1,8 @@
+.cache/
+candidates/
+voice/
+__pycache__/
+*.wav
+*.mp4
+*.jpg
+*.png
