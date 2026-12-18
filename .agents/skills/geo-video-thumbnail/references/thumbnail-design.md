@@ -37,7 +37,7 @@
 
 ## 生成
 
-共有部品は [scripts/thumbnail_v5.py](../../../../scripts/thumbnail_v5.py)、印は [ihen_stamp.py](../assets/ihen_stamp.py)。新規回は [12月22日の実装](../../../../scripts/v5_dec22.py) と [テスト](../../../../scripts/test_v5_dec22.py) を手本に、対象回だけを出力するスクリプトを scripts/ に作る。過去回の一括生成を実行しない。Pillow、NumPy、Noto CJK が基本。実データを読む試走・テスト・検品はすべてリソース制限下で行う。
+共有部品は `scripts/thumbnail_v5.py`、印は [ihen_stamp.py](../assets/ihen_stamp.py)。新規回は 12月22日の実装 `scripts/v5_dec22.py` と テスト `scripts/test_v5_dec22.py` を手本に、対象回だけを出力するスクリプトを scripts/ に作る。過去回の一括生成を実行しない。Pillow、NumPy、Noto CJK が基本。実データを読む試走・テスト・検品はすべてリソース制限下で行う。
 
 - 制作候補は制作側の thumbnails/candidates/、仮説・回収箇所・再生成方法は thumbs.md。公開用は projects/_release/<年月>/<日付>-<slug>/thumbnails/v5/。
 - A は paper、B は fade、C は bright で下地を作り、text と stamp を使う。paper と bright は印を含む。B は別途 stamp を押す。画面は RGB、左上が原点。
@@ -62,4 +62,4 @@ run_thumbnail_limited python3 scripts/check_color_schema.py --check-code "$gener
 
 ## 例外　クリスマス特別編
 
-2026-12-23 white-christmas-odds と 2026-12-24 santa-delivers-jp の2本だけが対象。[専用実装](../../../../scripts/v5_christmas.py) は A 絵はがき、B 雪の夜、C 街の地図。深緑、赤、雪の白、ヒイラギ、ツリー、そりなどはこの特別編に限る。翌日以降や次の年に自動適用しない。通常回では上の A/B/C に戻す。
+2026-12-23 white-christmas-odds と 2026-12-24 santa-delivers-jp の2本だけが対象。専用実装 `scripts/v5_christmas.py` は A 絵はがき、B 雪の夜、C 街の地図。深緑、赤、雪の白、ヒイラギ、ツリー、そりなどはこの特別編に限る。翌日以降や次の年に自動適用しない。通常回では上の A/B/C に戻す。
