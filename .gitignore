@@ -64,3 +64,6 @@ projects/__trash/**/*
 
 # external skills and their clones, kept locally only (third-party, nested git repos)
 /skill-registry/
+
+# Claude Code worktrees (a nested repo here becomes a gitlink and breaks CI checkout)
+.claude/worktrees/
