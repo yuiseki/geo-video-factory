@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
+  browserEnv,
   buildFrameTimes,
   chromiumGlArgs,
   contentType,
@@ -19,6 +20,13 @@ test('chromiumGlArgs picks OS-appropriate ANGLE GPU backend and supports swiftsh
   assert.deepEqual(chromiumGlArgs('linux', undefined), ['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist']);
   assert.deepEqual(chromiumGlArgs('darwin', undefined), ['--use-gl=angle', '--use-angle=metal', '--ignore-gpu-blocklist']);
   assert.deepEqual(chromiumGlArgs('win32', 'swiftshader'), ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']);
+});
+
+test('browserEnv drops the inherited display unless FLYOVER_DISPLAY names one', () => {
+  const inherited = { DISPLAY: 'localhost:10.0', WAYLAND_DISPLAY: 'wayland-0', HOME: '/h' };
+  assert.deepEqual(browserEnv(inherited), { HOME: '/h' });
+  // FLYOVER_DISPLAY picks the X screen, and so the GPU, that draws (yuisekin-z: :0 is on GPU 1).
+  assert.deepEqual(browserEnv({ ...inherited, FLYOVER_DISPLAY: ':0' }), { HOME: '/h', FLYOVER_DISPLAY: ':0', DISPLAY: ':0' });
 });
 
 test('resolveProjectRoot uses explicit --project or parent of shots/ directory', () => {

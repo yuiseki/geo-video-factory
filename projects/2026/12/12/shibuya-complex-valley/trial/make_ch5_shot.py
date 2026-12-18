@@ -116,7 +116,9 @@ shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False, 'dem': 'gsi5a', 'exaggeration': 3, 'hillshade': 0.6,
     'colorRelief': {'stops': [[12, '#17585c'], [20, '#2f7f9e'], [28, '#9fc7a0'], [36, '#e5e5dd'], [44, '#c9773c']],
-                    'opacity': 1},
+                    # full for the slopes; thinned at the stack and the decks so the aerial photo shows (a full tint
+                    # close up is a blur, owner 2026-12-18)
+                    'opacity': [[0, 1], [E[2], 1], [S[3] + 1.5, 0.45]]},
     'plateauBuildings': [
         {'manifest': 'out/plateau/manifest.json', 'heightOffset': -39, 'workers': 3,
          'opacity': [[0, 0.22], [S[1], 0.22], [S[1] + 1.0, 0.06], [S[8], 0.06], [S[8] + 1.0, 0.18]],

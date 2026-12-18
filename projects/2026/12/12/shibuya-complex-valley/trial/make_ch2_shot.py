@@ -64,7 +64,9 @@ def win(a, b):
 
 
 CLOSE = {'center': [139.7022, 35.6589], 'zoom': 17.55, 'pitch': 70, 'bearing': -24}   # where chapter 1 left the camera
-STACK = {'center': [139.7016, 35.6579], 'zoom': 18.7, 'pitch': 80, 'bearing': 0}      # from the south, the wall behind
+# from the south, the wall behind. Not closer: at zoom 18.7 and pitch 80 the 5 m DEM's tint was stretched into a blur
+# that hid the aerial photo (owner, 2026-12-18: unusable).
+STACK = {'center': [139.7016, 35.6579], 'zoom': 18.2, 'pitch': 74, 'bearing': 0}
 VALLEY = {'center': [139.7010, 35.6582], 'zoom': 15.7, 'pitch': 62, 'bearing': 0}
 keys = [
     {'t': at(0), **CLOSE},
@@ -90,10 +92,10 @@ def photo(src, caption, a, b):
 floor = json.loads((here / 'out/water-levels.json').read_text())['levels'][2]   # 19 m: the valley floor
 assert floor['level'] == 19.0
 TAGS = [  # the floors from the top, as the lines name them; (y on screen, text, frame colour, line that names it)
-    (300, '3階  銀座線', '#f39700', 2),
-    (420, '2階  JR山手線・JR埼京線・京王井の頭線', '#ffffff', 3),
-    (760, '地下3階  半蔵門線・田園都市線', '#8f76d6', 4),
-    (900, '地下5階  副都心線・東横線', '#9c5e31', 5),
+    (362, '3階  銀座線', '#f39700', 2),
+    (436, '2階  JR山手線・JR埼京線・京王井の頭線', '#ffffff', 3),
+    (680, '地下3階  半蔵門線・田園都市線', '#8f76d6', 4),
+    (776, '地下5階  副都心線・東横線', '#9c5e31', 5),
 ]
 overlays = [
     {'type': 'label', 'screen': [1700, 34], 'style': 'tag', 'color': '#ffffff', 'text': '理由 2/7  ●●○○○○○'},
@@ -133,7 +135,8 @@ shot = {
     'width': 1920, 'height': 1080, 'fps': 30,
     'base': 'seamlessphoto', 'world': False, 'dem': 'gsi5a', 'exaggeration': 3, 'hillshade': 0.6,
     'colorRelief': {'stops': [[12, '#17585c'], [20, '#2f7f9e'], [28, '#9fc7a0'], [36, '#e5e5dd'], [44, '#c9773c']],
-                    'opacity': 1},
+                    # thinned at the stack so the aerial photo shows; full for the valley overview
+                    'opacity': [[0, 1], [S[2], 0.45], [S[8], 0.45], [S[8] + 2.5, 1], [E[9], 1], [S[10] + 2.0, 0.45]]},
     'plateauBuildings': [
         {'manifest': 'out/plateau/manifest.json', 'heightOffset': -39, 'workers': 3,
          'opacity': [[0, 0.22], [S[1], 0.22], [S[2], 0.08]], 'outline': {'color': '#ffffff', 'opacity': 0.3}},

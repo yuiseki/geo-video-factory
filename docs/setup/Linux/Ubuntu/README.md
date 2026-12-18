@@ -76,3 +76,5 @@ node packages/renderer/dist/src/render.js \
 ```
 
 GPU を利用できない環境では `FLYOVER_GL=swiftshader` を付けて実行します（ソフトウェア描画のため大幅に遅くなります）。
+
+GPU が複数ある機械では、ブラウザは既定で最初の GPU に描かせます。別の GPU を使うときは、その GPU で動いている X の画面を `FLYOVER_DISPLAY=:0` のように渡します。どの GPU で描いているかは、描画中に `nvidia-smi` を見ると分かります。最初の GPU のメモリが他の処理で埋まっていると、描画が遅くなります。

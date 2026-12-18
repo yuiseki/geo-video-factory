@@ -115,6 +115,18 @@ export function chromiumGlArgs(platform: NodeJS.Platform = process.platform, fly
   return ['--use-gl=angle', `--use-angle=${angle}`, '--ignore-gpu-blocklist'];
 }
 
+/**
+ * The browser's environment. An X11 DISPLAY inherited over SSH can freeze headless WebGL, so it is dropped;
+ * FLYOVER_DISPLAY names a local X screen to draw through instead, which picks its GPU (on yuisekin-z, :0 is GPU 1).
+ */
+export function browserEnv(parent: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...parent };
+  delete env.DISPLAY;
+  delete env.WAYLAND_DISPLAY;
+  if (parent.FLYOVER_DISPLAY) env.DISPLAY = parent.FLYOVER_DISPLAY;
+  return env;
+}
+
 export function resolveRequestFile(urlPath: string, packageRoot: string, projectRoot: string): string | null {
   let clean: string;
   try {
@@ -216,10 +228,7 @@ async function main(): Promise<void> {
   const addr = server.address();
   const port = typeof addr === 'object' && addr ? addr.port : 0;
 
-  // An X11 DISPLAY inherited over SSH can freeze headless WebGL; drop it for the browser.
-  const env: NodeJS.ProcessEnv = { ...process.env };
-  delete env.DISPLAY;
-  delete env.WAYLAND_DISPLAY;
+  const env = browserEnv(process.env);
   // Pick an OS-appropriate ANGLE GPU backend (d3d11 on Windows, gl-egl on Linux, metal on macOS);
   // FLYOVER_GL=swiftshader forces the CPU path on machines without a GPU.
   const GL = chromiumGlArgs();
