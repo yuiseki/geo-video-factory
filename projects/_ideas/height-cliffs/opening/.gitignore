@@ -1,0 +1,6 @@
+out/
+candidates/
+shots/
+__pycache__/
+*.wav
+*.mp4
