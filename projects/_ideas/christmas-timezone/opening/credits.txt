@@ -1,0 +1,12 @@
+【データ・地図・音声クレジット（概要欄用）】
+
+■ 音声
+VOICEVOX:四国めたん（ノーマル）
+
+■ 時差・タイムゾーンデータ
+IANA Time Zone Database (tzdb, zone.tab / zone1970.tab) を加工して作成
+https://www.iana.org/time-zones
+
+■ 地球衛星画像
+NASA Earth Observatory — Blue Marble: Next Generation (Public Domain)
+https://visibleearth.nasa.gov/collection/1484/blue-marble
