@@ -31,19 +31,19 @@ GAPS = {"anomaly": 0.6, "everyone": 0.9, "cells": 0.5, "start": 0.3, "east": 0.2
 LINES = [
     # the series 地理異変探索室 (the owner, 2026-12-15): this episode's anomaly is one we cause ourselves
     ("anomaly", "今夜は、こちらから日本に異変を起こします。"),
-    ("everyone", "サンタに、子どものいる全部の家を、一晩で回ってもらいます。"),
+    ("everyone", "サンタに、子どものいる全部の家を一晩で回ってもらいます。"),
     # the children light up: 1 km squares of the 2020 census, 0-14 years
     ("children", "日本の子どもは、1,496万人。"),
     ("cells", "子どものいる1キロ四方のマスは、12万7,058個あります。"),
-    ("one", "このマスを、1つ残らず、1本の道でつなぎます。"),
+    ("one", "このマスを1つ残らず、1本の道でつなぎます。"),
     # the road, in the order the solver found it
     ("start", "出発は、日本のいちばん西の島、与那国島です。"),
     ("east", "石垣島、宮古島、そして沖縄本島へ。"),
-    ("leap", "ところが、大東島まで来たところで、サンタは突然、太平洋へ飛び出しました。"),
+    ("leap", "ところが、大東島まで来たところで、サンタは突然太平洋へ飛び出しました。"),
     # three open questions, each a slot on screen (the titles' promises; none answered here)
-    ("q1", "この遠回りの行き先は、どこなのか。"),
-    ("q2", "道の長さは、全部で何キロになるのか。"),
-    ("q3", "そして、日本の夜12時間で、サンタは間に合うのか。"),
+    ("q1", "この遠回りの行き先はどこなのか。"),
+    ("q2", "道の長さは全部で何キロになるのか。"),
+    ("q3", "そして、日本の夜12時間でサンタは間に合うのか。"),
     ("promise", "国勢調査の1キロメッシュで、実際に道を引いて確かめました。"),
 ]
 
