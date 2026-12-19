@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent
-REPO = Path(__file__).resolve().parents[4]
+REPO = Path(__file__).resolve().parents[6]
 OUT_DIR = HERE / "candidates"
 W, H, FPS = 1920, 1080, 30
 
