@@ -10,7 +10,7 @@ Integrated -14.0 LUFS / True Peak -1.5 dBTP のステレオ 48kHz マスター�
 (`out/audio_master.wav`) を生成する。
 
 Usage:
-    python3 projects/_ideas/joya-no-kane/opening/narration.py
+    python3 projects/2026/12/15/joya-no-kane/opening/narration.py
 """
 from __future__ import annotations
 

@@ -6,9 +6,9 @@ VOICEVOX 四国めたん（ノーマル・標準速度 1.0）のナレーショ�
 192 kbps / 48 kHz) と合わせて `candidates/opening.mp4` を書き出す。
 
 Usage:
-    python3 projects/_ideas/joya-no-kane/opening/compose.py --stills 2.0
-    python3 projects/_ideas/joya-no-kane/opening/compose.py --keyframes
-    python3 projects/_ideas/joya-no-kane/opening/compose.py
+    python3 projects/2026/12/15/joya-no-kane/opening/compose.py --stills 2.0
+    python3 projects/2026/12/15/joya-no-kane/opening/compose.py --keyframes
+    python3 projects/2026/12/15/joya-no-kane/opening/compose.py
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent
-REPO = Path(__file__).resolve().parents[4]
+REPO = next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").exists())
 CACHE = REPO / "tmp" / ".cache" / "joya-no-kane"
 OUT_DIR = HERE / "candidates"
 W, H, FPS = 1920, 1080, 30

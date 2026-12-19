@@ -2,9 +2,8 @@
 for joya-no-kane from real 250m census mesh + GSI 66,285 temples acoustic cache.
 
 Usage:
-  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% -- \
-    uv run --no-project --with 'duckdb>=1.5.5' --with numpy --with matplotlib \
-    --with pillow python projects/_ideas/joya-no-kane/packaging/thumbs.py
+  uv run --no-project --with 'duckdb>=1.5.5' --with numpy --with matplotlib \
+    --with pillow python projects/2026/12/15/joya-no-kane/packaging/thumbs.py
 """
 from io import BytesIO
 import math
@@ -16,9 +15,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/home/yuiseki/Workspaces/repos/__yuiseki/geo-video-factory")
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").exists())
+PROJ = Path(__file__).resolve().parents[1]
 MESH = ROOT / "tmp/.cache/joya-no-kane/gsi_mesh.parquet"
-OUT_DIR = ROOT / "projects/_ideas/joya-no-kane/thumbnails/candidates"
+OUT_DIR = PROJ / "thumbnails/candidates"
 
 FONT_SANS_BLACK = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_SANS_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"

@@ -1,9 +1,9 @@
 # 除夜の鐘は、日本人の何割に聞こえる？
 
-- 段階: Prototyping
+- 段階: Production
 - 判断: Go
-- 理由: 地理院の地図記号で寺の位置を宗教統計調査の 87 % まで揃え (都道府県ごとの相関 0.987)、国勢調査 250 m メッシュと重ねて「寺から 1 km 以内 83 %、家の中で聞こえるのは 25〜53 %」という答えが出た。Packaging で全角 40 文字上限のタイトル案 7 本 (`titles.md`) とサムネイル候補 6 案 (`thumbs.md`) を作成し、Prototyping で実測 250 m メッシュ・66,285 寺から構成した 38.6 秒の冒頭試作動画 (`opening/candidates/opening.mp4`) を作成・検品した（タイトル 7 案・サムネ 6 案は選定前のため未絞り込み）。
-- 確かめた成果物: idea.md、research/findings.md、research/trivia.md、trial/01〜08、trial/out/、titles.md (7 案)、thumbs.md (6 案)、packaging/thumbs.py、thumbnails/candidates/ (A〜F の 6 枚 + `_small.png`)、opening/narration.py、opening/compose.py、opening/opening.md、opening/credits.txt、opening/candidates/opening.mp4 (38.60 秒・1920×1080・30 fps・VOICEVOX 四国めたん標準速度・ナレーションのみ・-14.4 LUFS・色監査 0 findings)
+- 理由: 地理院の地図記号で寺の位置を宗教統計調査の 87 % まで揃え (都道府県ごとの相関 0.987)、国勢調査 250 m メッシュと重ねて「寺から 1 km 以内 83 %、家の中で聞こえるのは 25〜53 %」という答えが出た。Packaging（タイトル 7 案・サムネ 6 案）および Prototyping（冒頭 38.6 秒動画 `opening/candidates/opening.mp4`）を経てアイデアを卒業し、`projects/2026/12/15/joya-no-kane/` へ移動。全 9 章・127 セリフ（6,524 文字）の本編台本 (`script.md`) を一次資料・実測値のみに基づいて執筆し、`yomiyasu`・`nihongo`・`natural-japanese` の各チェックを通して仕上げた。
+- 確かめた成果物: idea.md、research/findings.md、research/trivia.md、trial/01〜08、trial/out/、titles.md (7 案)、thumbs.md (6 案)、packaging/thumbs.py、thumbnails/candidates/ (A〜F の 6 枚 + `_small.png`)、opening/narration.py、opening/compose.py、opening/opening.md、opening/credits.txt、opening/candidates/opening.mp4 (38.60 秒・1920×1080・30 fps・VOICEVOX 四国めたん標準速度・ナレーションのみ・-14.4 LUFS・色監査 0 findings)、script.md (全 9 章・127 セリフ・6,524 文字・`yomiyasu` 話し言葉 error 0 / warn 0、`nihongo` 意味検証・音声向け推敲済み、`natural-japanese` チェックリスト AI 表現 0 / 翻訳調 0)
 - 未解決の課題:
   - 鐘の音の大きさ (5 m で 80 dB、100 m で 60 dB) は Precious.jp 経由のテレビ番組の値で、番組名と日付が分からない。梵鐘の音響の論文 (CiNii の栗原省二の 115 口の研究など) はボット対策で開けなかった。可能なら実測か一次資料で置き換える。
   - 東京が「聞こえない」順位は感度を見ても頑健だが、全国の割合 (屋外 32〜88 %) は仮定しだい。台本では割合を幅で言う。家の中では鹿児島は東京より低い (逆転は屋外だけ)。
@@ -11,10 +11,11 @@
   - 未照合の雑学: NHK のラジオの開始年 (1927 年) と最初の中継先 (寛永寺説と浅草寺説)、本願寺派の 2021 年調査の原本 (90.3 %)、方広寺の鐘の重さ、音風景 100 選の鐘の項目、1,066 寺と 2,964 人の原典 (名越護『鹿児島藩の廃仏毀釈』)、京都の寺町と秀吉。
   - 地理院の記号が寺の密集地 (大阪 66 %、京都 74 %) と沖縄 (52 %) で少ない理由は仮説のまま。
   - 先行の確認: 2026-12-15 に yt-dlp の ytsearch12 で「除夜の鐘 聞こえる 範囲」「除夜の鐘 地図 データ 分析」「寺 一番近い 距離 日本 人口」を検索し、同じネタは無かった。ただし「いちばん近い X までの距離」の形式は禁断エリアMAP などが量産しているので、題とサムネで「鐘の音が届くか」を前に出し、距離ランキングに見せない。
-- 次の役割と作業: 持ち主が冒頭 39 秒の試作 (`opening/candidates/opening.mp4`) を確認し、A/B テスト用のタイトル 3 案・サムネイル 3 案を選定したうえで、Production（台本・本編制作）へ進む。
+- 次の役割と作業: 持ち主が本編台本 (`script.md`) を確認したうえで、Production（本編ナレーション合成・本編映像レンダリング・字幕・クレジット整備）へ進む。
 
 ## 履歴
 - 2026-12-15 Exploration Go: 地理院の寺院記号 66,285 と 250 m メッシュで、1 km 以内 83 %、家の中で聞こえるのは 25〜53 %、東京は騒音で 46 位、鹿児島の方が外では聞こえる、沖縄と埋立地が暗い。
 - 2026-12-15 シリーズ「地理異変探索室」: この回の異変の種類は「その日だけ起きる異変」。冒頭の言い方の見本: 「大みそかの東京に、異変があります。寺は歩いて行ける所にあるのに、除夜の鐘が聞こえません。」結びは本編の結論に合わせて書く (街の音と建物)。続けて「あなたの街の異変を、コメントで教えてください」。公開の枠は 2026-12-29 (雪国の回と入れ替えた)。聞こえる割合は、鐘の音の大きさの出典 (テレビ番組の伝聞) と仮定で大きく動くので、題とサムネイルで割合の数字を言い切らない。言い切れるのは、寺までの距離 (1 km 以内に 83.4%) と、東京の順位が仮定を変えても下位のままであること (docs/plans/monetization.md の 20、23)
 - 2026-12-16 Packaging Go: タイトル 7 案 (全角 36.5〜39.0 文字・ネタバレ無し) と 250 m 実測音響マップのサムネイル 6 案 (A 東京ドーナツ・B 全国夜間金色・C 調査票・D 静かな問い・E 東京湾岸埋立地・F 京都vs東京) を描画・目視確認済み。
 - 2026-12-18 Prototyping 試作完了（持ち主レビュー待ち）: 冒頭 38.60 秒プロトタイプ (`opening/candidates/opening.mp4`) を 5 カット構成で生成（実測 250 m メッシュ×66,285 寺・VOICEVOX 四国めたん標準速度 1.0・ナレーションのみ・-14.4 LUFS・MP3 stereo 192k・ネタバレ完全封印・`check_video_colors.py` 0 findings）。全 7 タイトル・全 6 サムネイルと整合済み。
+- 2026-12-18 アイデア卒業・Production 台本完了: `projects/_ideas/joya-no-kane` から `projects/2026/12/15/joya-no-kane` へ `git mv` で昇格し、移動に伴うスクリプトのルート参照パスを修正。全 9 章・127 セリフ（6,524 文字）の本編台本 (`script.md`) を執筆し、`yomiyasu`・`nihongo`・`natural-japanese` の各チェックを通して推敲完了。
