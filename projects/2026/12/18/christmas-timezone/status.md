@@ -1,16 +1,17 @@
 # christmas-timezone
-- 段階: Prototyping（冒頭 43 秒試作 v0.1 完了、Packaging の `titles.md`・`thumbs.md` は未作成）
+- 段階: Production（`_ideas/` から卒業済み。冒頭 43.00 秒試作 v0.1・本編台本 `script.md` 全 7 章完了。Packaging の `titles.md`・`thumbs.md` および `body/` 本編映像制作は未着手）
 - 判断: Go
-- 理由: 暦を丸一日進めた島が世界の25日を延ばしたのは15分。旧首位の夏時間まで掘れる。冒頭43秒（1080p 30fps、VOICEVOX 四国めたん標準速度）で三日付・48時間の常識破壊・日付変更線移動の二重フックをネタバレなしで映像化済み。
-- 確かめた成果物: idea.md、../backlog.md、research/{findings.md,calendar_span.py,test_calendar_span.py,result.txt}、opening/{narration.py,compose.py,opening.md,credits.txt,candidates/opening.mp4}
-- 未解決の課題: Packaging（`titles.md` 6案以上・`thumbs.md`・サムネイル6案）の作成と冒頭との照合。49時間の対象範囲を短く伝える。行政上の動機は制作前に原文再確認。12月25日の枠は未変更。
-- 次の役割と作業: 持ち主による `opening/candidates/opening.mp4` の試聴判断、およびクリエイティブディレクターによる Packaging（題・サムネイル 6 案以上）。
+- 理由: 暦を丸一日進めた島が世界の25日を延ばしたのは15分。旧首位の夏時間まで掘れる。冒頭43秒（1080p 30fps、VOICEVOX 四国めたん標準速度）に続く本編台本 `script.md`（全 7 章、語り 116 行・5,070 字、11 分超構成）を執筆し、`yomiyasu`・`nihongo`・`natural-japanese` の各チェックと資料照合を完了した。
+- 確かめた成果物: idea.md、../backlog.md、research/{findings.md,calendar_span.py,test_calendar_span.py,result.txt}、opening/{narration.py,compose.py,opening.md,credits.txt,candidates/opening.mp4}、script.md
+- 未解決の課題: Packaging（`titles.md` 6案以上・`thumbs.md`・サムネイル6案）の作成と冒頭との照合。`body/` 本編映像・音声の生成と検品。12月25日の枠は未変更。
+- 次の役割と作業: 持ち主による `script.md` の確認、およびクリエイティブディレクターによる Packaging（題・サムネイル 6 案以上）または Production による `body/` 本編制作。
 
 ## 履歴
 - 2026-12-18 Ideation Go 日本の夕食を起点に世界の25日を追う問いを選んだ。
 - 2026-12-18 Selection Go 三日付だけを売りにする案は棄却。暦の変更で世界のクリスマスが何分延びたかを軸に採択。
 - 2026-12-18 Exploration Go 1994年48時間45分、1995年と2026年49時間。代表地点表2種類と境界時刻を検証し、5章の材料を確認。
 - 2026-12-19 Prototyping Go 冒頭 43.00 秒プロトタイプ v0.1（1080p 30fps, VOICEVOX 四国めたん標準速度, ナレーションのみ -14 LUFS, 配色監査 0 findings, 全 5 カット目視検品済み）を作成。
+- 2026-12-19 Production Go `projects/_ideas/christmas-timezone` から `projects/2026/12/18/christmas-timezone` へ `git mv` で卒業。本編台本 `script.md`（全 7 章、語り 116 行・5,070 字）を作成し、`yomiyasu`（語り部分 error 0 / warn 0 / info 2）・`nihongo`（読み上げ読点保持・不自然な読点 0）・`natural-japanese`（`paragraphs.py` 全段落確認・平均文長 39.2 字・漢字率 28.2%）で推敲・検証済み。
 
 ## 編集判断
 
