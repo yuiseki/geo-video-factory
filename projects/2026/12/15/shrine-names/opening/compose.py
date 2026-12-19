@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent
-REPO = PROJ.parents[2]
+REPO = PROJ.parents[4]
 DATA_CACHE = REPO / "tmp" / ".cache" / "shrine-names"
 TILE_CACHE = DATA_CACHE / "gsi"
 OUT_DIR = HERE / "candidates"
