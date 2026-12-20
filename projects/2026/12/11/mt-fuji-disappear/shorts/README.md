@@ -18,3 +18,15 @@ YouTube Shorts 用の試作。1080×1920、30 fps、30 秒。台詞と字幕は 
 - 効果音　この動画用に正弦波から合成
 
 音声は各台詞（out/0.mp3〜8.mp3）、効果音入りの通し音声（out/fujimizaka.mp3）、MP4 内のトラックとも MP3（48 kHz、192 kbps）。VOICEVOX の応答はメモリ内で処理し、通し音声は再圧縮せず動画に格納する。
+
+## 富士山の本編から作る追加6本
+
+stories.txt の各段落が1本。先頭行はスラッグと題、続く6行は5秒ごとの台詞・字幕・素材キー（空白で区切り、字幕内の | は改行）。既存の remove-buildings は上記 make.py で別に生成する。
+
+ホストの資源制限下で shorts から順に実行する。
+
+1. python3 voices.py で VOICEVOX 雀松朱司の台詞と音を生成。out/各スラッグ/mix.mp3 が通し音声。
+2. python3 series.py で6本を生成。個別に作る場合はスラッグを引数に渡す。out/各スラッグ/video.mp4 を作り、公開準備用の projects/_release/_shorts/mt-fuji-disappear/各スラッグ/ に動画・題・概要欄を書き出す。再生成でこの3点を更新する。
+3. python3 verify_series.py で既存版を含めた7本の出力を検査する。
+
+本編の assets/commons、cowrite/credits-commons.json、第1章と第5章の連番、work/ch02-profile/tele-dem.png、work/ch03/img、work/slope-views-summary.json が必要。地形断面の描画は cowrite/ch02_profile.py と共有の標高キャッシュ、坂の集計は analysis/slope_views_summary.py の半径250m版を使用。フォントは Noto Sans CJK と Noto Serif CJK の Black を使用。
