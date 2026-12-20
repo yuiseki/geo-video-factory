@@ -1,4 +1,5 @@
-from design import BG, MINT, WHITE, CORAL, ICE, blank, circle, person, label, ease
+from people import place
+from design import BG, MINT, WHITE, CORAL, ICE, blank, circle, label, ease
 import cv2
 import math
 import json
@@ -13,7 +14,7 @@ DATA = S / "trial/out/open_sky"
 cv2.setNumThreads(1)
 
 
-@lru_cache(4)
+@lru_cache(8)
 def data(st):
     p = DATA / st
     z = np.load(p / "skylines.npz")
@@ -41,7 +42,7 @@ def video(st, t):
     return decoded(st, min(359, round(360 * t))).copy()
 
 
-@lru_cache(4)
+@lru_cache(8)
 def decoded(st, n):
     cap = capture(st)
     current = int(cap.get(cv2.CAP_PROP_POS_FRAMES))
@@ -184,7 +185,9 @@ def meeting(k, u):
             v = video(st, 0.31 + u * 0.32)
             im.paste(v.crop((0, 252, 1080, 781)), (0, i * 541))
             label(d, 255, 118 + 541 * i, st, 77)
-            person(d, 754, 248 + 541 * i, [CORAL, MINT][i], 1.64, 0)
+            place(
+                im, ["smartphone_woman", "smartphone_map"][i], 754, 501 + 541 * i, 420
+            )
     elif k in ("eyes", "gate"):
         coords, lit = points()
         n = int(u * 47)
@@ -210,6 +213,13 @@ def meeting(k, u):
             y = 262 + 475 * i if k == "diff" else 675
             if k != "diff":
                 im.paste(video(st, u).crop((0, 206, 1080, 748)), (0, 0))
+                place(
+                    im,
+                    "smartphone_woman" if i == 0 else "smartphone_map",
+                    773,
+                    530,
+                    318,
+                )
             val = round(data(st)[3]["winter_sun_h_pointcloud"] * 60)
             q = val if k == "diff" else round(ease(u * 1.46) * val)
             label(

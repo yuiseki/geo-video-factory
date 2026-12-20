@@ -1,0 +1,8 @@
+区ごとの店舗数首位で色分けした模式図。
+
+対象はセブン-イレブン、ファミリーマート、ローソン、ミニストップ、デイリーヤマザキの５チェーン。駅構内・上階も含みます。
+店舗　AllThePlaces（2026年12月5日取得、CC0）
+メッシュ　総務省統計局 国勢調査2020（e-Stat）
+歩行圏　© OpenStreetMap contributors（Valhalla） https://www.openstreetmap.org/copyright
+#コンビニ #東京 #Shorts
+声　VOICEVOX:雀松朱司

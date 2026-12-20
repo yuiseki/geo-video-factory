@@ -1,9 +1,12 @@
+from experiment import order, check
 from pathlib import Path
 import subprocess
 import json
 
 base = Path(__file__).resolve().parents[4] / "_release/_shorts"
-for slug in "tokyo-konbini/density tokyo-konbini/neighbors tokyo-konbini/long-walk tokyo-sunshine-sta/shadow-race tokyo-sunshine-sta/meeting tokyo-sunshine-sta/sky-duel".split():
+
+check()
+for slug in order:
     p = base / slug
     for f in ["title.md", "description.txt", "video.mp4"]:
         assert (p / f).stat().st_size > 0

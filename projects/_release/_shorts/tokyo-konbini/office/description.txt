@@ -1,0 +1,9 @@
+昼休みの会話は創作です。住民は2020年国勢調査、昼は国土交通省 人流オープンデータ（2019年平日11〜14時、CC BY 4.0）を加工。店舗と人口は集計年が異なります。
+
+イラスト　いらすとや（みふねたかし） https://www.irasutoya.com/
+対象はセブン-イレブン、ファミリーマート、ローソン、ミニストップ、デイリーヤマザキの５チェーン。駅構内・上階も含みます。
+店舗　AllThePlaces（2026年12月5日取得、CC0）
+メッシュ　総務省統計局 国勢調査2020（e-Stat）
+歩行圏　© OpenStreetMap contributors（Valhalla） https://www.openstreetmap.org/copyright
+#コンビニ #東京 #Shorts
+声　VOICEVOX:雀松朱司

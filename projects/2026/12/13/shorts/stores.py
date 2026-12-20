@@ -1,4 +1,5 @@
-from design import BG, MINT, WHITE, CORAL, ICE, blank, circle, person, label, ease
+from people import place
+from design import BG, MINT, WHITE, CORAL, ICE, blank, circle, label, ease
 from aerial import K, background
 from PIL import ImageDraw, ImageEnhance
 import csv
@@ -143,13 +144,13 @@ def street(k, u):
             0,
         )
         if j == 0 or k != "chat":
-            person(
-                d,
-                x + (1 - 2 * j) * (75 if k != "meet" else 75 + 190 * ease(u)),
-                685,
-                c,
-                1.25,
-                u * 14 if k == "meet" else 0,
+            place(
+                im,
+                ["smartphone_woman", "walking"][j],
+                210 + 655 * j + (1 - 2 * j) * (185 * ease(u) if k == "meet" else 0),
+                846,
+                410,
+                j == 0,
             )
     if k == "pair":
         length = 595 * ease(u * 1.65)
@@ -190,6 +191,7 @@ def walk(k, u):
         if u > 0.22:
             d.rectangle((408, 623, 648, 901), "#354647")
             label(d, 520, 769, "空っぽ", 68, CORAL)
+        place(im, "pajama_boy", 172, 940, 495)
         return im
     key = "noge" if k == "noge" else "nerima"
     img, pts = background(key)
@@ -216,6 +218,14 @@ def walk(k, u):
             393 if k == "noge" else 186,
             f"{round(val * (2 - q if k == 'back' else q)):,} m",
             92,
+        )
+    if k in ("measure", "back"):
+        place(
+            im,
+            "tired_walking_woman" if k == "back" else "walking",
+            830 - 580 * u,
+            1050,
+            299,
         )
     return im
 

@@ -54,6 +54,38 @@ meta = {
         "日暮里と原宿で、8時間すべて日が当たる地点がありました。同点なら天空率で順位を決める本編独自のルールです。空の図は測定地点から見た方位別の遮蔽物を天頂中心の円に投影。数値は東京都の点群による計算結果を丸めています。",
     ),
 }
+meta.update(
+    {
+        "office": (
+            "昼休みの千代田区",
+            "コンビニ  /  東京23区",
+            "人",
+            CORAL,
+            "昼休みの会話は創作です。住民は2020年国勢調査、昼は国土交通省 人流オープンデータ（2019年平日11〜14時、CC BY 4.0）を加工。店舗と人口は集計年が異なります。",
+        ),
+        "chains": (
+            "真ん中に穴？",
+            "コンビニ勢力図  /  東京23区",
+            "技巧",
+            MINT,
+            "区ごとの店舗数首位で色分けした模式図。",
+        ),
+        "kanda-lunch": (
+            "日なたで一杯",
+            "冬至  /  神田駅西口",
+            "人",
+            ICE,
+            "コーヒーを飲む場面は創作です。神田駅周辺の最長地点で試算しました。時計は真太陽時です。",
+        ),
+        "six-stations": (
+            "６駅の影を早送り",
+            "冬至  /  山手線",
+            "技巧",
+            MINT,
+            "各駅周辺で日照時間が最長の地点を比較。順位はこの６駅の中でのものです。",
+        ),
+    }
+)
 sources = [
     "対象はセブン-イレブン、ファミリーマート、ローソン、ミニストップ、デイリーヤマザキの５チェーン。駅構内・上階も含みます。\n店舗　AllThePlaces（2026年12月5日取得、CC0）\nメッシュ　総務省統計局 国勢調査2020（e-Stat）\n歩行圏　© OpenStreetMap contributors（Valhalla） https://www.openstreetmap.org/copyright\n#コンビニ #東京",
     "晴れた冬至の真太陽時８〜16時（太陽が真南の時刻を12時）を10分刻みで試算。国土数値情報の駅の形から200m以内の地上の歩道・広場を約5m間隔で調べ、目の高さは1.5mとしました。樹木や高架の下は実際より日陰に寄る場合があります。\n東京都デジタルツイン実現プロジェクト 3D点群（2024、CC BY 4.0）を加工\n国土交通省 PLATEAU・国土数値情報（鉄道データ）を加工\n地図・歩道　© OpenStreetMap contributors https://www.openstreetmap.org/copyright\n#山手線 #冬至",
@@ -100,6 +132,8 @@ def card(slug, j):
         25,
         "#bfbfc8",
     )
+    if meta[name][2] == "人":
+        label(d, 510, 1792, "イラスト　いらすとや", 28)
     return im
 
 
@@ -111,7 +145,14 @@ def frame(slug, i):
     else:
         from sun import scene
     im = card(slug, j).copy()
-    im.paste(scene(stories[slug][1][j][2], f), (0, 296))
+    key = stories[slug][1][j][2]
+    if name in ("office", "chains", "six-stations", "kanda-lunch"):
+        from extra import special
+
+        pic = special(key, f / 149)
+    else:
+        pic = scene(key, f)
+    im.paste(pic, (0, 296))
     ImageDraw.Draw(im).rectangle(
         (0, 1376, 1080 * (i + 1) / 900, 1383), fill=meta[name][3]
     )
@@ -174,7 +215,20 @@ def metadata(slug):
         + "\n\n"
         + (
             "空中写真　国土地理院 地理院タイルを加工\n"
-            if name not in ("density", "sky-duel")
+            if name
+            not in (
+                "density",
+                "sky-duel",
+                "office",
+                "chains",
+                "kanda-lunch",
+                "six-stations",
+            )
+            else ""
+        )
+        + (
+            "イラスト　いらすとや（みふねたかし） https://www.irasutoya.com/\n"
+            if meta[name][2] == "人"
             else ""
         )
         + sources[int(slug.startswith("tokyo-sunshine"))]
