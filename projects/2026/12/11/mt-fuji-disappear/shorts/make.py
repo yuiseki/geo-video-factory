@@ -1,4 +1,5 @@
 from pathlib import Path
+from io import BytesIO
 import json
 import subprocess
 import os
@@ -34,11 +35,41 @@ lines = [
 ]
 
 
+def mp3(path, samples, normalize=False):
+    filters = ["-af", "loudnorm=I=-16:TP=-1.5:LRA=7"] if normalize else []
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-f",
+            "s16le",
+            "-ar",
+            str(rate),
+            "-ac",
+            "1",
+            "-i",
+            "pipe:0",
+            *filters,
+            "-ar",
+            "48000",
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "192k",
+            path,
+        ],
+        input=samples.astype("<i2").tobytes(),
+        check=True,
+    )
+
+
 def sound():
     mix = np.zeros(rate * 30)
     api = os.getenv("VOICEVOX_URL", "http://localhost:50021")
     for i, (start, text, _) in enumerate(lines):
-        p = out / f"{i}.wav"
+        p = out / f"{i}.mp3"
         q = requests.post(
             api + "/audio_query", params=dict(speaker=52, text=text), timeout=30
         ).json()
@@ -49,13 +80,13 @@ def sound():
                 api + "/synthesis", params=dict(speaker=52), json=q, timeout=60
             )
             r.raise_for_status()
-            p.write_bytes(r.content)
-            sr, y = wavfile.read(p)
+            sr, y = wavfile.read(BytesIO(r.content))
             assert sr == rate
             if len(y) / rate <= duration:
                 break
             q["speedScale"] *= len(y) / rate / duration * 1.015
         assert len(y) / rate <= duration
+        mp3(p, y)
         print(i, round(len(y) / rate, 2), round(q["speedScale"], 2))
         a = round(start * rate)
         mix[a : a + len(y)] = y / 32768
@@ -69,7 +100,7 @@ def sound():
         mix[a : a + len(x)] += (
             0.042 * np.sin(2 * np.pi * f * x) * np.exp(-10 * x) * np.minimum(1, x * 160)
         )
-    wavfile.write(out / "mix.wav", rate, (mix * 29000 / max(abs(mix))).astype("int16"))
+    mp3(out / "fujimizaka.mp3", mix * 29000 / max(abs(mix)), normalize=True)
 
 
 if __name__ == "__main__":
@@ -179,7 +210,7 @@ def render():
             "-i",
             "-",
             "-i",
-            "out/mix.wav",
+            "out/fujimizaka.mp3",
             "-c:v",
             "libx264",
             "-threads",
@@ -190,14 +221,8 @@ def render():
             "16",
             "-pix_fmt",
             "yuv420p",
-            "-af",
-            "loudnorm=I=-16:TP=-1.5:LRA=7",
-            "-ar",
-            "48000",
             "-c:a",
-            "aac",
-            "-b:a",
-            "160k",
+            "copy",
             "-movflags",
             "+faststart",
             "out/fujimizaka.mp4",

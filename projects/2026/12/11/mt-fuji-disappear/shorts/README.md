@@ -16,3 +16,5 @@ YouTube Shorts 用の試作。1080×1920、30 fps、30 秒。台詞と字幕は 
 - 建物　国土交通省 Project PLATEAU（東京都 2025）、© OpenStreetMap contributors https://www.openstreetmap.org/copyright
 - 声　VOICEVOX:雀松朱司
 - 効果音　この動画用に正弦波から合成
+
+音声は各台詞（out/0.mp3〜8.mp3）、効果音入りの通し音声（out/fujimizaka.mp3）、MP4 内のトラックとも MP3（48 kHz、192 kbps）。VOICEVOX の応答はメモリ内で処理し、通し音声は再圧縮せず動画に格納する。
