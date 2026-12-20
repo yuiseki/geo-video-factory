@@ -35,8 +35,19 @@ sys.path.insert(0, str(REPO / "packages" / "pipeline"))
 sys.path.insert(0, str(REPO / ".agents" / "skills" / "geo-video-thumbnail" / "assets"))
 
 W, H, FPS = 1920, 1080, 30
-FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
-FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+def _font_file(weight: str) -> str:
+    """Noto Sans CJK JP: the Linux package's .ttc (face 0 is JP), or the .otf a Mac user installs in ~/Library/Fonts."""
+    import os
+    for f in (f"/usr/share/fonts/opentype/noto/NotoSansCJK-{weight}.ttc",
+              os.path.expanduser(f"~/Library/Fonts/NotoSansCJKjp-{weight}.otf"),
+              f"/Library/Fonts/NotoSansCJKjp-{weight}.otf"):
+        if os.path.exists(f):
+            return f
+    raise FileNotFoundError(f"Noto Sans CJK JP {weight} is not installed")
+
+
+FONT = _font_file("Black")
+FONT_B = _font_file("Bold")
 
 # ---------------------------------------------------------------- one colour, one meaning (the whole video)
 YELLOW = (255, 238, 84)       # a 1 km square with children (the opening's glow); nothing else

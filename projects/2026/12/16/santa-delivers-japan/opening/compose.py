@@ -35,8 +35,19 @@ from ihen_stamp import stamp  # noqa: E402
 W, H, FPS = 1920, 1080, 30
 CHILDREN, SQUARES = 14_955_692, 127_058
 YELLOW, RED = (255, 238, 84), (255, 59, 59)
-FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
-FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+def _font_file(weight: str) -> str:
+    """Noto Sans CJK JP: the Linux package's .ttc (face 0 is JP), or the .otf a Mac user installs in ~/Library/Fonts."""
+    import os
+    for f in (f"/usr/share/fonts/opentype/noto/NotoSansCJK-{weight}.ttc",
+              os.path.expanduser(f"~/Library/Fonts/NotoSansCJKjp-{weight}.otf"),
+              f"/Library/Fonts/NotoSansCJKjp-{weight}.otf"):
+        if os.path.exists(f):
+            return f
+    raise FileNotFoundError(f"Noto Sans CJK JP {weight} is not installed")
+
+
+FONT = _font_file("Black")
+FONT_B = _font_file("Bold")
 CREDIT = ("子ども: 総務省統計局「令和2年国勢調査」1kmメッシュ (0〜14歳)、道: 127,058マスを LKH で巡回 (地理動画工場)、"
           "空中写真・標高: 国土地理院、衛星画像: NASA Blue Marble (NASA GIBS)、イラスト: いらすとや、VOICEVOX:四国めたん")
 
