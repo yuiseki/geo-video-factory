@@ -325,7 +325,7 @@ def scene_diagram(t):
     left, right, xy = panels()
     im = night().copy()
     d = ImageDraw.Draw(im, "RGBA")
-    tl, tr = T[8] + 0.1, ch.at(8, "ホントオノ")
+    tl, tr = T[8] + 0.1, ch.at(8, "ジッサイノ")
     al = P(t, T[8])
     if al > 0:
         d.rounded_rectangle((LX, 172, LX + 24, 196), 4, fill=WHITE + (int(255 * al),))
