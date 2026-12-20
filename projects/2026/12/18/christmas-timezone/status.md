@@ -1,10 +1,10 @@
 # christmas-timezone
-- 段階: Production（`_ideas/` から卒業済み。冒頭 43.00 秒試作 v0.1・本編台本 `script.md` 全 7 章・章分割レンダリングパイプライン `body/` 一式を整備済み。ローカル VOICEVOX 音声合成と最終 MP4 書き出しを残すのみ）
+- 段階: Production (冒頭 43 秒と本編 7 章の通し v0.1 を MacBook で書き出した。持ち主の視聴確認と作り込みの前)
 - 判断: Go
 - 理由: 暦を丸一日進めた島が世界の25日を延ばしたのは15分。旧首位の夏時間まで掘れる。冒頭43秒（1080p 30fps、VOICEVOX 四国めたん標準速度）に続く本編台本 `script.md`（全 7 章、語り 116 行・5,070 字、11 分超構成）およびリテイク容易な章分割パイプライン `body/{common.py,narration.py,split_chapters.py,join.sh,build_all.sh,ch01..ch07/render.py}` を作成し、全 7 章 21 枚の仮キーフレーム目視検品とレイアウト修正・配色監査（0 findings）を完了した。
 - 確かめた成果物: idea.md、../backlog.md、research/{findings.md,calendar_span.py,test_calendar_span.py,result.txt}、opening/{narration.py,compose.py,opening.md,credits.txt,candidates/opening.mp4}、script.md、body/{.gitignore,common.py,narration.py,split_chapters.py,join.sh,build_all.sh,ch01..ch07/render.py}
-- 未解決の課題: ローカル VOICEVOX Engine (`127.0.0.1:50021`) を用いた `body/build_all.sh` の実行（音声合成・全 7 章 MP4 生成・`body/candidates/full.mp4` 結合）。Packaging（`titles.md` 6案以上・`thumbs.md`・サムネイル6案）の作成。12月25日の枠は未変更。
-- 次の役割と作業: Mac ターミナルでの `bash projects/2026/12/18/christmas-timezone/body/build_all.sh` 実行（VOICEVOX 合成〜本編完成）および視聴検品、またはクリエイティブディレクターによる Packaging（題・サムネイル 6 案以上）。
+- 未解決の課題: 通し v0.1 は持ち主が未確認。画面に章番号の札 (01〜07) が出ている、全編が暗い札と図でクリスマスの装いが無い、小さい字が多い。Packaging (`titles.md` 6 案以上、`thumbs.md`、サムネイル 6 案) は未着手。概要欄と出典の一覧が無い。
+- 次の役割と作業: 持ち主が `projects/_release/2026-12/2026-12-25-christmas-timezone/video.mp4` を通しで見る。指摘を受けて映像制作者が章ごとに作り込む。書き出しは MacBook の `.venv/bin/python` で行う (homebrew の python3 には PIL が無く、`body/build_all.sh` はそのままでは動かない)。
 
 ## 履歴
 - 2026-12-18 Ideation Go 日本の夕食を起点に世界の25日を追う問いを選んだ。
@@ -20,3 +20,4 @@
 - 自局は12〜14日の ab-result.md が空で成績からの推定は保留。../ordinariness/2026-12-15-christmas.md の発想調査も視聴実績とは区別。23日の国内の雪、24日の日本の配送経路、26日の地名集計と続けて見ても、世界の時計を巻き戻す遊びが間に入る。福岡回は季節を選ばない。25日の枠は変更していない。
 - 全国の夕食時に「この瞬間もまだイブの家がある」と話せる。地球の輪郭に日付が三つ並ぶ形を置ける。地図上の島は小さいため拡大が必要。時計を同期し同じ海で新旧の先頭が入れ替わる瞬間は動画向き。地図と時刻計算で試せ、全世界の境界を精密に描く費用は不要。
 - 24時間ずらすと世界でも一日延びるのか。旧首位との僅差を夕食の支度の長さに置き換えられたら強い。暦の算数、国の事情、夏時間で予想を二度崩せるかを通過条件にした。
+- 2026-12-20 Production 通し v0.1: MacBook (M4 Max) で本編の語り 116 行を VOICEVOX 0.26.2 の四国めたん ノーマルで合成し、全行のカナを読んだ。ひらがなへの読み替えが句の区切りを壊していた (「島は」がハ、「協定世界時プラス」が語の途中で切れる) ので、島の名と協定世界時、標準時は読み替えをやめて VOICEVOX に漢字のまま読ませ、「時間帯」(オビ)、「海の上」(ウワ)、「日本が」(ニッポン) を直した (0 fail)。7 章を 4 並列で書き出し、冒頭と結合した通しは 16 分 6 秒 (965.77 秒、1920x1080 30 fps、H.264 と MP3、-14.5 LUFS、True Peak -2.0 dBFS)。母艦の公開枠 `projects/_release/2026-12/2026-12-25-christmas-timezone/video.mp4` に置いた。
