@@ -16,6 +16,9 @@ METRIC_NAMES = {"click": "クリック率", "stay": "スワイプされず見ら
                 "comment": "コメント率", "sub": "登録率", "inflow": "Shorts からの流入率"}
 
 
+STATUS_NAMES = {"delivered": "配信あり", "undelivered": "未配信", "pending": "判定待ち (公開から 1 時間未満)"}
+
+
 def report(data: Data, seed: int | None = None, draws: int = 2000) -> str:
     post = posteriors(data)
     ch = data.latest.channel
@@ -33,7 +36,7 @@ def report(data: Data, seed: int | None = None, draws: int = 2000) -> str:
 
     lines += ["## 公開の順番 (Shorts、1 日の推薦予算の仮説)", ""]
     for row in publish_order(data):
-        state = "配信あり" if row.delivered else "未配信"
+        state = STATUS_NAMES[row.status]
         lines.append(f"- {row.day} {row.rank} 本目 {row.published_at.astimezone(JST):%H:%M} {row.video_id}: "
                      f"{row.views:.0f} 回、{state}")
     lines.append("")
@@ -60,7 +63,7 @@ def report(data: Data, seed: int | None = None, draws: int = 2000) -> str:
         lines.append(f"- {row.slug} ({row.format}): 最良になる確率 {row.p_best * 100:.0f}%、"
                      f"目標への寄与の平均 {row.mean_score * 1e6:.1f} (百万分率)")
     lines += ["", "## 注意", "",
-              "- 未配信の Shorts は、人の反応の率から外している。",
+              "- 再生が 10 回未満の Shorts (未配信と判定待ち) は、人の反応の率と平均から外している。",
               "- 率の分母: 長編はインプレッションと再生、Shorts は表示 (再生) とスワイプされずに見た人。",
-              "- 企画の候補の寄与は、タグの事後分布の平均を使った近似。尺と題の効果はまだ入っていない。", ""]
+              "- 企画の候補の寄与は、タグごとの事後分布から引いた率で数える。尺と題の効果はまだ入っていない。", ""]
     return "\n".join(lines)

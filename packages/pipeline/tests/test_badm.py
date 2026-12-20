@@ -153,11 +153,13 @@ class DataTests(unittest.TestCase):
         inflow = post.per_video["L1"]["inflow"]
         self.assertEqual(inflow.a, badm.PRIORS["inflow"].a + 4)
         self.assertEqual(inflow.b, badm.PRIORS["inflow"].b + 2300)  # views of S1 and S2
+        self.assertEqual((post.inflow.a, post.inflow.b), (inflow.a, inflow.b))
 
     def test_publish_order_reports_rank_within_the_day(self) -> None:
         rows = badm.publish_order(self.data)
         self.assertEqual([(r.video_id, r.rank, r.delivered) for r in rows],
                          [("S1", 1, True), ("S2", 2, True), ("S3", 3, False)])
+        self.assertEqual([r.status for r in rows], ["delivered", "delivered", "undelivered"])
 
 
 class MissingValueTests(unittest.TestCase):
@@ -237,6 +239,122 @@ class ThompsonTests(unittest.TestCase):
         ranking = badm.thompson(data, badm.posteriors(data), draws=400, seed=2)
         for row in ranking:
             self.assertGreater(row.p_best, 0.2)
+
+
+def _write_data(root: Path, videos, snap_videos, subs=6, hours=41.5, candidates=None,
+                taken_at="2026-12-20T17:00:00+09:00") -> "badm.Data":
+    write(root / "videos.json", videos)
+    write(root / "snapshots" / "s.json", snapshot(taken_at, subs, hours, snap_videos))
+    if candidates is not None:
+        write(root / "candidates.json", candidates)
+    return badm.load(root)
+
+
+class GoalWeightTests(unittest.TestCase):
+    """The goal that is further behind must weigh more for the same share of progress."""
+
+    def _data(self, subs, hours):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        return _write_data(Path(tmp.name), [], {}, subs=subs, hours=hours)
+
+    def test_hours_behind_favours_hours_and_subscribers_behind_favours_subscribers(self) -> None:
+        hours_behind = badm._goal_weights(self._data(subs=900, hours=400))      # subs 90%, hours 10%
+        subs_behind = badm._goal_weights(self._data(subs=100, hours=3600))      # the reverse
+        # 1% of each goal: 40 hours, or 10 subscribers
+        for weights, hours_wins in ((hours_behind, True), (subs_behind, False)):
+            long_like = badm._goal_score(weights, d_hours=40.0, d_subs=0.0)
+            short_like = badm._goal_score(weights, d_hours=0.0, d_subs=10.0)
+            self.assertEqual(long_like > short_like, hours_wins)
+
+    def test_score_ratio_of_long_and_short_candidates_moves_with_the_lag(self) -> None:
+        def ratio(subs, hours):
+            tmp = tempfile.TemporaryDirectory()
+            self.addCleanup(tmp.cleanup)
+            data = _write_data(Path(tmp.name), [], {}, subs=subs, hours=hours, candidates=[
+                {"slug": "long", "format": "long", "tags": ["t"]},
+                {"slug": "short", "format": "short", "tags": ["t"]}])
+            rows = {r.slug: r for r in badm.thompson(data, badm.posteriors(data), draws=300, seed=5)}
+            return rows["long"].mean_score / rows["short"].mean_score
+
+        self.assertGreater(ratio(subs=900, hours=400), ratio(subs=100, hours=3600) * 10)
+
+
+class SharedWorldTests(unittest.TestCase):
+    def _data(self, candidates):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        videos = [{"id": "L1", "format": "long", "published_at": "2026-12-12T18:00:00+09:00",
+                   "duration_s": 900, "tags": ["a"]}]
+        snap = {"L1": {"views": 100, "impressions": 4000, "ctr": 0.02, "avg_view_s": 300, "subs_gained": 2}}
+        return _write_data(Path(tmp.name), videos, snap, candidates=candidates)
+
+    def test_identical_candidates_score_the_same_in_every_draw(self) -> None:
+        data = self._data([{"slug": "A", "format": "long", "tags": ["a", "b"]},
+                           {"slug": "B", "format": "long", "tags": ["b", "a"]}])
+        scores = badm.score_matrix(data, badm.posteriors(data), draws=200, seed=7)
+        np = __import__("numpy")
+        np.testing.assert_array_equal(scores[:, 0], scores[:, 1])
+        rows = {r.slug: r for r in badm.thompson(data, badm.posteriors(data), draws=200, seed=7)}
+        self.assertEqual(rows["A"].mean_score, rows["B"].mean_score)
+        self.assertAlmostEqual(rows["A"].p_best, 0.5)  # a tie is shared, not handed to the first
+
+    def test_more_tags_do_not_shrink_the_spread(self) -> None:
+        data = self._data([{"slug": "one", "format": "long", "tags": ["x"]},
+                           {"slug": "three", "format": "long", "tags": ["x", "y", "z"]}])
+        scores = badm.score_matrix(data, badm.posteriors(data), draws=4000, seed=11)
+        var_one, var_three = scores[:, 0].var(), scores[:, 1].var()
+        self.assertGreater(var_three, var_one * 0.7)  # an average of three draws would give about 1/3
+
+
+class PendingShortTests(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.data = _write_data(Path(tmp.name), [
+            {"id": "S_old", "format": "short", "published_at": "2026-12-20T15:00:00+09:00",
+             "duration_s": 31, "tags": ["t"]},
+            {"id": "S_new", "format": "short", "published_at": "2026-12-20T16:30:00+09:00",
+             "duration_s": 31, "tags": ["t"]},
+        ], {"S_old": {"views": 1000, "stayed_rate": 0.5, "likes": 2},
+            "S_new": {"views": 0, "stayed_rate": 0.0, "likes": 0}})
+
+    def test_a_short_younger_than_an_hour_with_no_views_is_left_out(self) -> None:
+        post = badm.posteriors(self.data)
+        self.assertEqual(post.short_views, 1000.0)
+        self.assertNotIn("S_new", post.per_video)
+        self.assertEqual(post.per_tag[("short", "t")]["like"].a, badm.PRIORS["like"].a + 2)
+
+    def test_it_is_pending_not_undelivered(self) -> None:
+        self.assertEqual(badm.undelivered(self.data), [])
+        status = {r.video_id: r.status for r in badm.publish_order(self.data)}
+        self.assertEqual(status, {"S_old": "delivered", "S_new": "pending"})
+
+
+class MissingLongValueTests(unittest.TestCase):
+    def test_missing_impressions_and_watch_time_are_not_zeros(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        data = _write_data(Path(tmp.name), [
+            {"id": "L1", "format": "long", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 900},
+            {"id": "L2", "format": "long", "published_at": "2026-12-13T18:00:00+09:00", "duration_s": 900},
+        ], {"L1": {"views": 100, "impressions": 2000, "avg_view_s": 300}, "L2": {"views": 50}})
+        post = badm.posteriors(data)
+        self.assertEqual(post.long_impressions, 2000.0)
+        self.assertEqual(post.long_watch_s, 300.0)
+
+
+class RateRangeTests(unittest.TestCase):
+    def test_percent_written_rates_are_rejected_with_the_field_name(self) -> None:
+        with self.assertRaisesRegex(ValueError, "stayed_rate"):
+            badm._short_counts({"views": 100, "stayed_rate": 58})
+        with self.assertRaisesRegex(ValueError, "ctr"):
+            badm._long_counts({"views": 10, "impressions": 100, "ctr": 2.5}, 0.0)
+
+    def test_rates_on_the_edges_are_accepted(self) -> None:
+        self.assertEqual(badm._short_counts({"views": 10, "stayed_rate": 1.0})["stay"], (10.0, 10.0))
+        self.assertEqual(badm._long_counts({"views": 0, "impressions": 100, "ctr": 0.0}, 0.0)["click"],
+                         (0.0, 100.0))
 
 
 class ReportTests(unittest.TestCase):

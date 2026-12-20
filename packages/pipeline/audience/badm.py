@@ -38,7 +38,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -47,13 +46,14 @@ from pathlib import Path
 import numpy as np
 
 from audience.conjugate import PRIORS, Beta, Gamma  # noqa: F401 (re-exported for callers)
-
-GOAL_HOURS = 4000.0
-GOAL_SUBSCRIBERS = 1000.0
+from audience.thompson import (GOAL_HOURS, GOAL_SUBSCRIBERS, CandidateRow, Pace,  # noqa: F401 (re-exported)
+                               _goal_score, _goal_weights, _sample_rate, required_pace, score_matrix,
+                               thompson)
 JST = timezone(timedelta(hours=9))
 
-# A Short with fewer views than this, this long after publication, is taken as not yet
-# handed out by the recommender rather than disliked by people.
+# A Short with fewer views than this is kept out of every rate and average. Once it is this
+# old, it is taken as not handed out by the recommender (undelivered) rather than disliked by
+# people; before that, it is still pending.
 UNDELIVERED_VIEWS = 10
 UNDELIVERED_AGE = timedelta(hours=1)
 
@@ -124,16 +124,31 @@ def increments(data: Data) -> dict[str, dict[str, dict[str, float]]]:
     return out
 
 
-def undelivered(data: Data) -> list[str]:
+def short_status(data: Data) -> dict[str, str]:
+    """Each Short in the latest snapshot: "delivered", "undelivered" (an hour or older) or "pending"."""
     snap = data.latest
-    out = []
+    out = {}
     for vid, meta in data.videos.items():
         if meta.get("format") != "short" or vid not in snap.videos:
             continue
-        age = snap.taken_at - _parse_time(meta["published_at"])
-        if snap.videos[vid].get("views", 0) < UNDELIVERED_VIEWS and age >= UNDELIVERED_AGE:
-            out.append(vid)
-    return sorted(out)
+        if snap.videos[vid].get("views", 0) >= UNDELIVERED_VIEWS:
+            out[vid] = "delivered"
+        elif snap.taken_at - _parse_time(meta["published_at"]) >= UNDELIVERED_AGE:
+            out[vid] = "undelivered"
+        else:
+            out[vid] = "pending"
+    return out
+
+
+def undelivered(data: Data) -> list[str]:
+    return sorted(vid for vid, state in short_status(data).items() if state == "undelivered")
+
+
+def _rate(values: dict, key: str) -> float:
+    rate = float(values[key])
+    if not 0.0 <= rate <= 1.0:
+        raise ValueError(f"{key} {rate} must be a fraction within 0..1 (write 0.052, not 5.2)")
+    return rate
 
 
 def _short_counts(values: dict) -> dict[str, tuple[float, float]]:
@@ -144,7 +159,7 @@ def _short_counts(values: dict) -> dict[str, tuple[float, float]]:
         counts["sub"] = (float(values["subs_gained"]), views)
     if "stayed_rate" not in values:
         return counts
-    stayed = float(round(views * float(values["stayed_rate"])))
+    stayed = float(round(views * _rate(values, "stayed_rate")))
     counts["stay"] = (stayed, views)
     if "likes" in values:
         counts["like"] = (float(values["likes"]), stayed)
@@ -158,7 +173,7 @@ def _long_counts(values: dict, shorts_views: float) -> dict[str, tuple[float, fl
     counts: dict[str, tuple[float, float]] = {}
     if "impressions" in values:
         impressions = float(values["impressions"])
-        clicks = float(round(impressions * float(values["ctr"]))) if "ctr" in values else min(views, impressions)
+        clicks = float(round(impressions * _rate(values, "ctr"))) if "ctr" in values else min(views, impressions)
         counts["click"] = (clicks, impressions)
     for metric, key in (("like", "likes"), ("comment", "comments"), ("sub", "subs_gained")):
         if key in values:
@@ -187,7 +202,8 @@ class Posteriors:
 
 def posteriors(data: Data) -> Posteriors:
     snap = data.latest
-    skip = set(undelivered(data))
+    # Undelivered and pending Shorts alike: few views say nothing yet about people.
+    skip = {vid for vid, state in short_status(data).items() if state != "delivered"}
     shorts_views_by_source: dict[str, float] = {}
     for vid, meta in data.videos.items():
         if meta.get("format") == "short" and vid not in skip and meta.get("source_long"):
@@ -197,6 +213,7 @@ def posteriors(data: Data) -> Posteriors:
     per_video: dict[str, dict[str, Beta | Gamma]] = {}
     tag_counts: dict[tuple[str, str], dict[str, list[float]]] = {}
     short_views, long_impr, long_views, long_seconds = [], [], 0.0, 0.0
+    inflow_count, inflow_exposure = 0.0, 0.0
     for vid, values in snap.videos.items():
         meta = data.videos.get(vid)
         if meta is None or vid in skip:
@@ -207,9 +224,14 @@ def posteriors(data: Data) -> Posteriors:
             short_views.append(float(values.get("views", 0)))
         else:
             counts = _long_counts(values, shorts_views_by_source.get(vid, 0.0))
-            long_impr.append(float(values.get("impressions", 0)))
-            long_views += float(values.get("views", 0))
-            long_seconds += float(values.get("views", 0)) * float(values.get("avg_view_s", 0))
+            if "impressions" in values:
+                long_impr.append(float(values["impressions"]))
+            if "avg_view_s" in values:
+                long_views += float(values.get("views", 0))
+                long_seconds += float(values.get("views", 0)) * float(values["avg_view_s"])
+            if "inflow" in counts:
+                inflow_count += counts["inflow"][0]
+                inflow_exposure += counts["inflow"][1]
         per_video[vid] = {m: _apply(PRIORS[m], c, e) for m, (c, e) in counts.items()}
         for key in [(fmt, tag) for tag in meta.get("tags", [])] + [(fmt, "*")]:
             acc = tag_counts.setdefault(key, {})
@@ -221,11 +243,6 @@ def posteriors(data: Data) -> Posteriors:
     pooled = {key: {m: _apply(PRIORS[m], c, e) for m, (c, e) in acc.items()} for key, acc in tag_counts.items()}
     per_tag = {key: v for key, v in pooled.items() if key[1] != "*"}
     per_format = {key[0]: v for key, v in pooled.items() if key[1] == "*"}
-    inflow = PRIORS["inflow"]
-    for vid, metrics in per_video.items():
-        if "inflow" in metrics:
-            done = metrics["inflow"]
-            inflow = inflow.update(count=done.a - PRIORS["inflow"].a, exposure=done.b - PRIORS["inflow"].b)
     return Posteriors(
         per_video=per_video,
         per_tag=per_tag,
@@ -233,7 +250,7 @@ def posteriors(data: Data) -> Posteriors:
         short_views=float(np.mean(short_views)) if short_views else DEFAULT_SHORT_VIEWS,
         long_impressions=float(np.mean(long_impr)) if long_impr else DEFAULT_LONG_IMPRESSIONS,
         long_watch_s=long_seconds / long_views if long_views else DEFAULT_LONG_WATCH_S,
-        inflow=inflow,
+        inflow=PRIORS["inflow"].update(count=inflow_count, exposure=inflow_exposure),
     )
 
 
@@ -244,12 +261,16 @@ class OrderRow:
     published_at: datetime
     rank: int
     views: float
-    delivered: bool
+    status: str  # delivered, undelivered (an hour or older) or pending
+
+    @property
+    def delivered(self) -> bool:
+        return self.status == "delivered"
 
 
 def publish_order(data: Data) -> list[OrderRow]:
     """Shorts by publication day (JST) and order, to test the daily recommendation budget."""
-    skip = set(undelivered(data))
+    status = short_status(data)
     shorts = sorted((_parse_time(m["published_at"]), vid) for vid, m in data.videos.items()
                     if m.get("format") == "short" and vid in data.latest.videos)
     rows, ranks = [], {}
@@ -257,81 +278,8 @@ def publish_order(data: Data) -> list[OrderRow]:
         day = when.astimezone(JST).date().isoformat()
         ranks[day] = ranks.get(day, 0) + 1
         rows.append(OrderRow(day, vid, when, ranks[day], float(data.latest.videos[vid].get("views", 0)),
-                             vid not in skip))
+                             status[vid]))
     return rows
-
-
-@dataclass(frozen=True)
-class Pace:
-    remaining_hours: float
-    remaining_subscribers: float
-    remaining_long_views: float
-    long_views_per_day: float
-    watch_hours_per_day: float
-    subscribers_per_day: float
-
-
-def required_pace(hours: float, subscribers: float, days: float, avg_watch_min: float) -> Pace:
-    rem_h = max(GOAL_HOURS - hours, 0.0)
-    rem_s = max(GOAL_SUBSCRIBERS - subscribers, 0.0)
-    views = rem_h * 60 / avg_watch_min if avg_watch_min > 0 else math.inf
-    return Pace(rem_h, rem_s, views, views / days, rem_h / days, rem_s / days)
-
-
-def _goal_weights(data: Data) -> tuple[float, float, float, float]:
-    ch = data.latest.channel
-    rem_h = max(GOAL_HOURS - float(ch.get("watch_hours_12m", 0)), 0.0)
-    rem_s = max(GOAL_SUBSCRIBERS - float(ch.get("subscribers", 0)), 0.0)
-    f_h, f_s = rem_h / GOAL_HOURS, rem_s / GOAL_SUBSCRIBERS
-    total = f_h + f_s
-    if total == 0:
-        return 0.0, 0.0, 1.0, 1.0
-    # The goal is met when the slower of the two is met, so the one further behind weighs more.
-    return f_h / total, f_s / total, max(rem_h, 1e-9), max(rem_s, 1e-9)
-
-
-@dataclass(frozen=True)
-class CandidateRow:
-    slug: str
-    format: str
-    p_best: float
-    mean_score: float
-
-
-def _sample_rate(post: Posteriors, fmt: str, tags: list[str], metric: str, rng: np.random.Generator) -> float:
-    draws = []
-    for tag in tags or ["_none"]:
-        # A tag the channel has not tried in this format borrows the whole format, not the bare prior,
-        # so that an unknown tag is explored without being favoured over what the channel already sees.
-        fallback = post.per_format.get(fmt, {}).get(metric, PRIORS[metric])
-        dist = post.per_tag.get((fmt, tag), {}).get(metric, fallback)
-        draws.append(dist.sample(rng))
-    return float(np.mean(draws))
-
-
-def thompson(data: Data, post: Posteriors, draws: int = 2000, seed: int | None = None) -> list[CandidateRow]:
-    """Thompson sampling: how often each candidate is the best under a world drawn from the posterior."""
-    if not data.candidates:
-        return []
-    rng = np.random.default_rng(seed)
-    w_h, w_s, rem_h, rem_s = _goal_weights(data)
-    scores = np.zeros((draws, len(data.candidates)))
-    for d in range(draws):
-        for j, cand in enumerate(data.candidates):
-            fmt, tags = cand["format"], cand.get("tags", [])
-            if fmt == "short":
-                views = post.short_views
-                inflow = views * post.inflow.sample(rng)
-                d_hours = inflow * post.long_watch_s / 3600  # Shorts feed time does not count
-            else:
-                views = post.long_impressions * _sample_rate(post, fmt, tags, "click", rng)
-                d_hours = views * post.long_watch_s / 3600
-            d_subs = views * _sample_rate(post, fmt, tags, "sub", rng)
-            scores[d, j] = w_h * d_hours / rem_h + w_s * d_subs / rem_s
-    best = np.bincount(scores.argmax(axis=1), minlength=len(data.candidates)) / draws
-    rows = [CandidateRow(c["slug"], c["format"], float(best[j]), float(scores[:, j].mean()))
-            for j, c in enumerate(data.candidates)]
-    return sorted(rows, key=lambda r: (-r.p_best, -r.mean_score))
 
 
 def main(argv: list[str] | None = None) -> int:
