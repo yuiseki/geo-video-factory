@@ -34,8 +34,16 @@ REPO = Path(__file__).resolve().parents[4]
 FONT_DIR = REPO / "tmp" / ".cache" / "fonts"
 DELA = FONT_DIR / "DelaGothicOne-Regular.ttf"
 DELA_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf"
-NOTO_SANS = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
-NOTO_SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"
+
+
+def _noto(name: str) -> str:
+    """A Noto CJK .ttc: the Linux package's path, or a copy in tmp/.cache/fonts (macOS has no /usr/share/fonts)."""
+    system = Path("/usr/share/fonts/opentype/noto") / name
+    return str(system if system.exists() else FONT_DIR / name)
+
+
+NOTO_SANS = _noto("NotoSansCJK-Black.ttc")
+NOTO_SERIF = _noto("NotoSerifCJK-Black.ttc")
 RED = (214, 18, 26)
 YELLOW = (255, 230, 0)
 WORD = "異変"
@@ -292,7 +300,7 @@ def alert_badge(img: Image.Image, x: int = 58, y: int = 540, w: int = 250, h: in
     tw, th = box[2] - box[0], box[3] - box[1]
     d.text((bx + (bw - tw) / 2 - box[0], by + (bh - th) / 2 - box[1]), label, font=f, fill=(250, 245, 245, 255))
     if sub:
-        f_sub = _serif_font("/usr/share/fonts/opentype/noto/NotoSerifCJK-Medium.ttc", int(26 * k))
+        f_sub = _serif_font(_noto("NotoSerifCJK-Medium.ttc"), int(26 * k))
         d.text((bx + bw + int(22 * k), by + int(34 * k)), sub, font=f_sub, fill=(180, 190, 200, 215))
     base.alpha_composite(ov)
     img.paste(base.convert(img.mode))
