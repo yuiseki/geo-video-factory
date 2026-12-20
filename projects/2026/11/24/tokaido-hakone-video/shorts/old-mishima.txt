@@ -1,0 +1,7 @@
+かつての三島駅は、今も別の駅名で御殿場線に残っています。1934年12月1日、丹那トンネル開通に伴って東海道線が熱海経由になった日の新旧の駅を地図で見比べます。
+駅の位置と路線は現在の線形を使った概略図です。
+
+長泉町 行政資料集 https://www.town.nagaizumi.lg.jp/material/files/group/2/r7gyouseishiryoushuu.pdf
+三島市観光協会 https://www.mishima-kankou.com/v2/files/pamphlet/mishima-pamphlet_05.pdf
+標高　国土地理院 地理院タイルを加工
+路線　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
