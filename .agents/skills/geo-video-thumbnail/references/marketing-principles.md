@@ -1,6 +1,6 @@
 # 題とサムネイルに効く、マーケティングの原則
 
-出典: marketingskills (Corey Haines、MIT License、https://github.com/coreyhaines31/marketingskills) の marketing-psychology、copywriting、ab-testing、reverse-engineer-marketing (content-teardown、media-creators)。持ち主の判断 (2026-12-15) で、題とサムネイルに使える部分を、この工場の言葉に置き換えた。サムネイルが先、答えを明かさない、主語を省かない、の決まりは [thumbnail-design.md](thumbnail-design.md) にあり、ここはそれを補う。
+出典: marketingskills (Corey Haines、MIT License、https://github.com/coreyhaines31/marketingskills) の marketing-psychology、copywriting、ab-testing、reverse-engineer-marketing (content-teardown、media-creators)。お嬢様の判断 (2026-12-15) で、題とサムネイルに使える部分を、この工場の言葉に置き換えた。サムネイルが先、答えを明かさない、主語を省かない、の決まりは [thumbnail-design.md](thumbnail-design.md) にあり、ここはそれを補う。
 
 ## 1. 1 行ずつ通す 3 つの関門 (copywriting)
 

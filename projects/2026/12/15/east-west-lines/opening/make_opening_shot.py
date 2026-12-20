@@ -5,7 +5,7 @@
          --out <slug>/opening/out/opening        # 書き出し (ホストの資源制限の規則に従って流す)
 
 データ: REPO/tmp/.cache/east-west-lines/line_geoms.geojson (trial/05_line_geoms.py)、opening/assets/ (make_assets.py と写真)
-声: 四国めたん ノーマル (VOICEVOX speaker 2、持ち主の指定、2026-12-15)、speed 0.95 (roads-to-the-moon と同じ)。
+声: 四国めたん ノーマル (VOICEVOX speaker 2、お嬢様の指定、2026-12-15)、speed 0.95 (roads-to-the-moon と同じ)。
 色は 1 色 1 本で、冒頭と本編各章で同じ。
 """
 from __future__ import annotations

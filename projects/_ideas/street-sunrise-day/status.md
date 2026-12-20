@@ -28,5 +28,5 @@
 
 ## 履歴
 
-- 2026-12-16 Ideation と Selection Go: anomaly-ideation/2026-12-16-*.md の推しから、持ち主が Exploration を選んだ
+- 2026-12-16 Ideation と Selection Go: anomaly-ideation/2026-12-16-*.md の推しから、お嬢様が Exploration を選んだ
 - 2026-12-16 Exploration Go: 国立天文台と 0.001 度で合う計算で、平和大通りの東の区間は 2027-02-14 の 7 時 12 分 (山並みで平らな地平線より 5 日遅い)、西の区間は 02-22、大阪の国道43号も 02-14、札幌の大通は 03-04、京都の東西の通りは春分ではなく 03-22〜24

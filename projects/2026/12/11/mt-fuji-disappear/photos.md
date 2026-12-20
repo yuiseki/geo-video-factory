@@ -1,10 +1,10 @@
 # 写真の出典
 
-映像に使う写真は CC0、PD、CC BY (帰属表示を付ける)。SA 系と NC 系は使わない。Web サイトの写真は引用の要件を満たすときだけ、出典を明記して使う (2026-12-12 の持ち主の判断、`geo-video-materials` の rights-and-audit.md の 6)。画像のファイルは `assets/commons/` に置き、commit しない (取り直せるように取得元をここに書く)。
+映像に使う写真は CC0、PD、CC BY (帰属表示を付ける)。SA 系と NC 系は使わない。Web サイトの写真は引用の要件を満たすときだけ、出典を明記して使う (2026-12-12 のお嬢様の判断、`geo-video-materials` の rights-and-audit.md の 6)。画像のファイルは `assets/commons/` に置き、commit しない (取り直せるように取得元をここに書く)。
 
 ## 日暮里富士見坂 (Wikimedia Commons、2026-12-12 に取得)
 
-- カテゴリ: https://commons.wikimedia.org/wiki/Category:Nippori-Fujimi-zaka_(Nishi-Nippori,_Arakawa) (持ち主が示した)
+- カテゴリ: https://commons.wikimedia.org/wiki/Category:Nippori-Fujimi-zaka_(Nishi-Nippori,_Arakawa) (お嬢様が示した)
 - 7 枚すべて CC0、作者 Higa4、iPhone 12 mini (焦点距離 4.2 mm、広角)。EXIF に位置と方位は無い。
 - ファイル名は `Nippori-Fujimi-zaka (Nishi-Nippori, Arakawa) 01.jpg` から `07.jpg`。原寸 4032x3024。
   - 01、02 (2021-12-25 12:49、12:50、晴れ): 坂の上から坂の下を見る。右に荒川区教育委員会の標識「富士見坂」と「関東の富士見100景」の板。坂の下の先に高い建物が並ぶ。街灯の腕に富士山の形の飾り。
@@ -20,7 +20,7 @@
 - 標識の文は短い説明文なので、出典 (荒川区教育委員会の標識) を添えて引用として読む・見せる。
 - 標識の下の英語の板と柵の板には、写真や絵が入っている。それらは写真の作者 (Higa4) の著作物ではないので、拡大して見せない。坂の全景の中に小さく写る程度にとどめる。
 
-## ほかの富士見坂 (Category:Fujimi-zaka、持ち主が示した)
+## ほかの富士見坂 (Category:Fujimi-zaka、お嬢様が示した)
 
 https://commons.wikimedia.org/wiki/Category:Fujimi-zaka の下位カテゴリ。ライセンスは混在している。CC0 と CC BY の写真は映像に使える (CC BY は帰属表示を付ける)。BY-SA は、坂の位置を確かめる手がかりにだけ使う。
 
@@ -32,7 +32,7 @@ https://commons.wikimedia.org/wiki/Category:Fujimi-zaka の下位カテゴリ。
 - 東京の外: Fujimisaka, Kataseyama, Fujisawa (CC0 2)、Kariba Fujimi-zaka (横浜、CC BY 4.0)。
 - 2013 年より前に日暮里富士見坂から富士山を写した写真は、Commons の検索 (「日暮里 富士見坂」「Fujimizaka Nippori」) では見つからなかった。
 
-## 日暮里富士見坂の標識 (Monumento、持ち主が示した、2026-12-12 に確かめた)
+## 日暮里富士見坂の標識 (Monumento、お嬢様が示した、2026-12-12 に確かめた)
 
 Monumento (みんなでつくる案内板データベース、運営 Machiquest) の投稿 2 件。
 
@@ -40,7 +40,7 @@ Monumento (みんなでつくる案内板データベース、運営 Machiquest)
 - https://ja.monumen.to/spots/15878 : 投稿者 ryota_n、2023-03-21。OCR の文字起こしに、本文と貼り紙の両方がある。
 - ライセンス: どちらも CC0 ではない。Monumento は 2023 年 4 月から投稿ごとに CC0 を選べるようにし、CC0 の投稿にはページに「Cc License 'CC0'」の欄が出る (例 https://ja.monumen.to/spots/17444)。この 2 件には、その欄が無い。CC0 を選ばない投稿の写真は、撮影者に著作権がある (https://ja.monumen.to/aboutcc0)。
 - 使い方: 映像には、著作権法 32 条の引用の要件を満たすときだけ、出典 (Monumento、投稿者、URL) を書いて使える。ただし CC0 の写真 01 の切り出しで標識が読めるので、映像は 01 を使い、Monumento は「2016 年にはもう貼り紙があった」という事実の出典にする。
-- 2026-12-12、持ち主の判断で 15878 を冒頭に引用して使う (「最初の30秒間マジで重要なのでこれを出典明記して使ってください」)。原本 (1213x809、SONY ILCE-6100、2023-03-21) を `assets/quote/monumento-15878/original.jpeg` に取得 (投稿ページの埋め込みタグにある original.jpeg)。加工は射影変換と拡大だけ。画面の出典: 「標識の写真: ryota_n「富士見坂」Monumento、2023 年 3 月 (monumen.to/spots/15878) より引用」。概要欄にも同じ出典と URL を載せる。引用として、本文 (坂の上の計算と地図) が主、写真は標識の文言を示す従の位置に置く。
+- 2026-12-12、お嬢様の判断で 15878 を冒頭に引用して使う (「最初の30秒間マジで重要なのでこれを出典明記して使ってください」)。原本 (1213x809、SONY ILCE-6100、2023-03-21) を `assets/quote/monumento-15878/original.jpeg` に取得 (投稿ページの埋め込みタグにある original.jpeg)。加工は射影変換と拡大だけ。画面の出典: 「標識の写真: ryota_n「富士見坂」Monumento、2023 年 3 月 (monumen.to/spots/15878) より引用」。概要欄にも同じ出典と URL を載せる。引用として、本文 (坂の上の計算と地図) が主、写真は標識の文言を示す従の位置に置く。
 
 ## 保存運動の記録の写真 (引用の候補、2026-12-12 に確かめた)
 

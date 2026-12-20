@@ -21,5 +21,5 @@
 
 ## 履歴
 
-- 2026-12-16 Ideation と Selection Go: anomaly-ideation/2026-12-16-*.md の推しから、持ち主が Exploration を選んだ
+- 2026-12-16 Ideation と Selection Go: anomaly-ideation/2026-12-16-*.md の推しから、お嬢様が Exploration を選んだ
 - 2026-12-16 Exploration Go: 碁盤の目の 1 km 四方の 37.9 % だけが真北を向き、旭川は 35 km2 の碁盤の目がちょうど 45 度、牛朱別川に全国最大 44.9 度の継ぎ目。札幌の 10 度の磁北説は明治の偏角 (約 6 度) と合わない
