@@ -18,7 +18,14 @@ done
 for i in "${!parts[@]}"; do
   filt+="[v$i][a$i]"
 done
-filt+="concat=n=${#parts[@]}:v=1:a=1[v][a]"
+# クリスマスの装い (decor.py、上端の電飾と柊) を通しの全体に重ねる。20 秒のループ。
+py="${PYTHON:-python3}"
+decor="$here/out/decor"
+test -s "$decor/0599.png" || "$py" "$here/decor.py"
+test -s "$here/out/decor.mov" || ffmpeg -v error -y -framerate 30 -i "$decor/%04d.png" -c:v qtrle -pix_fmt argb "$here/out/decor.mov"
+n=${#parts[@]}
+args+=(-stream_loop -1 -i "$here/out/decor.mov")
+filt+="concat=n=$n:v=1:a=1[cv][a];[$n:v:0]format=rgba[dc];[cv][dc]overlay=0:0:shortest=1:format=auto,format=yuv420p[v]"
 mkdir -p "$here/candidates"
 ffmpeg -v error -y "${args[@]}" -filter_complex "$filt" -map "[v]" -map "[a]" \
   -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -r 30 \

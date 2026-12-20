@@ -230,22 +230,18 @@ def header(
     d: ImageDraw.ImageDraw,
     ch_num: int,
     title: str,
-    subtitle: str,
+    subtitle: str = "",
     accent: tuple[int, int, int] = ANOMALY_RED,
 ) -> None:
-    """各章の共通トップヘッダー（高さ 126px）。"""
+    """各章の共通トップヘッダー（高さ 126px）。章の問いを 1 行だけ大きく出す。
+
+    章番号は画面に出さない (番号は台本と概要欄だけ)。`ch_num` と `subtitle` は呼び出し側の互換のために
+    受け取るが描かない。上端 y 0..34 はクリスマスの電飾 (decor.py) が使うので、題はその下に置く。
+    """
     d.rectangle((0, 0, W, 126), fill=PANEL_DARK + (236,))
     d.line([(0, 126), (W, 126)], fill=col_a(accent, 0.75), width=2)
-    # 左の章番号プレート
-    d.rounded_rectangle((54, 24, 174, 102), radius=10, fill=col_a(CRIMSON_DARK if accent == ANOMALY_RED else accent, 0.92), outline=col_a(WHITE, 0.35), width=1)
-    text(d, (114, 46), "CHAPTER", 15, fill=PAPER_WHITE, kind="sans_b", anchor="mm")
-    text(d, (114, 78), f"{ch_num:02d}", 36, fill=WHITE, kind="sans_xb", anchor="mm")
-    # タイトル＆サブタイトル
-    text(d, (202, 24), title, 40, fill=WHITE, kind="serif_b")
-    text(d, (202, 78), subtitle, 21, fill=SILVER, kind="sans_b")
-    # 右上シリーズ識別
-    text(d, (W - 56, 46), "地理異変探索室", 22, fill=SILVER, kind="serif_b", anchor="ra")
-    text(d, (W - 56, 78), "DEC 25 TIMEZONE ANOMALY", 15, fill=MUTED, kind="sans_b", anchor="ra")
+    text(d, (56, 80), title, 50, fill=WHITE, kind="serif_b", anchor="lm")
+    text(d, (W - 56, 80), "地理異変探索室", 28, fill=SILVER, kind="serif_b", anchor="rm")
 
 
 def clock_card(
@@ -497,37 +493,51 @@ class Chapter:
         return float(l["start"]) + float(l["dur"])
 
 
+def _wrap_subtitle(s: str, f: ImageFont.FreeTypeFont, max_w: float) -> list[str]:
+    """字幕を 1 行に収まらなければ 2 行に分ける。切れ目は読点や句点の直後で、中央にいちばん近い所。"""
+    if f.getlength(s) <= max_w:
+        return [s]
+    cuts = [i + 1 for i, c in enumerate(s[:-1]) if c in "、。，,）」"]
+    cuts = [i for i in cuts if f.getlength(s[:i]) <= max_w and f.getlength(s[i:]) <= max_w]
+    if not cuts:
+        cuts = [i for i in range(1, len(s)) if f.getlength(s[:i]) <= max_w and f.getlength(s[i:]) <= max_w]
+    if not cuts:
+        return [s]
+    i = min(cuts, key=lambda k: abs(f.getlength(s[:k]) - f.getlength(s[k:])))
+    return [s[:i], s[i:]]
+
+
 def subtitles(d: ImageDraw.ImageDraw, t: float, ch: Chapter) -> None:
-    """画面下部の字幕ピル（opening/compose.py と同一デザイン）。"""
+    """画面下部の字幕ピル。40px 固定で、長い行は縮めずに 2 行へ折り返す。"""
+    size = 40
+    f = get_font("sans_b", size)
     for l in ch.lines:
         if l["start"] - 0.04 <= t <= l["start"] + l["dur"] + 0.22:
-            s = l["text"]
-            size = 42
-            f = get_font("sans_b", size)
-            tw = f.getlength(s)
-            max_w = W - 140
-            if tw > max_w:
-                size = max(24, int(size * max_w / tw))
-                tw = get_font("sans_b", size).getlength(s)
-            cy = 994
-            x0_p, y0_p = W / 2 - tw / 2 - 28, cy - size / 2 - 12
-            x1_p, y1_p = W / 2 + tw / 2 + 28, cy + size / 2 + 12
+            rows = _wrap_subtitle(l["text"], f, W - 160)
+            tw = max(f.getlength(r) for r in rows)
+            pitch = size + 10
+            y1_p = 1036
+            y0_p = y1_p - pitch * len(rows) - 18
             d.rounded_rectangle(
-                (x0_p, y0_p, x1_p, y1_p),
+                (W / 2 - tw / 2 - 28, y0_p, W / 2 + tw / 2 + 28, y1_p),
                 radius=12,
                 fill=PANEL_DARK + (228,),
                 outline=(112, 114, 128, 175),
                 width=1,
             )
-            text(d, (W / 2, cy), s, size, fill=WHITE, kind="sans_b", anchor="mm", stroke=4)
+            for k, r in enumerate(rows):
+                text(d, (W / 2, y0_p + 9 + pitch * k + pitch / 2), r, size, fill=WHITE, kind="sans_b", anchor="mm", stroke=4)
             break
 
 
 def credit_bar(d: ImageDraw.ImageDraw, credit: str = CREDIT_DEFAULT) -> None:
-    """画面最下部の 30px クレジット帯（VOICEVOX クレジットは含めない）。"""
-    d.rectangle((0, H - 30, W, H), fill=PANEL_DARK + (255,))
-    d.line([(0, H - 30), (W, H - 30)], fill=col_a(ANOMALY_RED, 0.65), width=1)
-    text(d, (W / 2, H - 15), credit, 15, fill=SILVER, kind="sans_b", anchor="mm")
+    """画面最下部の 36px クレジット帯（VOICEVOX クレジットは含めない）。"""
+    d.rectangle((0, H - 36, W, H), fill=PANEL_DARK + (255,))
+    d.line([(0, H - 36), (W, H - 36)], fill=col_a(ANOMALY_RED, 0.65), width=1)
+    size = 20
+    while size > 15 and get_font("sans_b", size).getlength(credit) > W - 60:
+        size -= 1
+    text(d, (W / 2, H - 18), credit, size, fill=SILVER, kind="sans_b", anchor="mm")
 
 
 def contact_sheet(frame_fn, ch: Chapter, out_path: Path, step: float = 12.0) -> Path:
