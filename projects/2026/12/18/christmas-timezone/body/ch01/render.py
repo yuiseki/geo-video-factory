@@ -1,4 +1,9 @@
-"""第1章: 夜7時の食卓に並ぶ、3つの日付 — 18:59→19:00→19:59→20:00 JST 実時刻同期マップ。"""
+"""第1章: 夜7時の食卓に並ぶ、3つの日付 — 18:59→19:00→19:59→20:00 JST 実時刻同期マップ。
+
+画面の字は 28px 以上、主役の数字は 56px 以上。前半は「3 地点の時計 + 地図 + 日付の数」だけ、
+後半 (語り 11 行目から) は地図をしまって「先頭と最後尾の 12月25日 は重ならない」帯だけを出す。
+色は 1 色 1 意味: 赤 = 12月25日、青 = 12月24日、緑 = 12月26日。
+"""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +17,26 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
 
+# 日付 → (塗りの色, 明るい字の色)
+DAY_COL = {
+    24: (C.DATA_BLUE, C.ICE_BLUE),
+    25: (C.ANOMALY_RED, C.RED_BRIGHT),
+    26: (C.PINE_GREEN, C.MINT_BRIGHT),
+}
+
+
+def place_clock(d: ImageDraw.ImageDraw, box, name: str, dt: datetime, alpha: float) -> None:
+    """地点の時計の札 (1 枚に 1 地点)。地名 34px、日付 52px、時刻 80px。色は日付の色。"""
+    if alpha <= 0.01:
+        return
+    x0, y0, x1, y1 = box
+    fill_c, hi = DAY_COL[dt.day]
+    C.card(d, box, fill=C.PANEL_DARK, outline=hi, width=3, alpha=alpha)
+    d.rectangle((x0 + 3, y0 + 3, x0 + 18, y1 - 3), fill=C.col_a(fill_c, alpha))
+    C.text(d, (x0 + 40, y0 + 16), name, 34, fill=C.SILVER, alpha=alpha)
+    C.text(d, (x0 + 40, y1 - 26), f"12月{dt.day}日", 52, fill=hi, kind="sans_xb", anchor="ls", alpha=alpha)
+    C.text(d, (x1 - 28, y1 - 20), dt.strftime("%H:%M"), 80, fill=C.WHITE, kind="sans_xb", anchor="rs", alpha=alpha)
+
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -23,150 +48,167 @@ def main() -> None:
     locs = C.load_zone_locations()
     earth = C.load_pacific_earth_dark()
 
-    # 右側に太平洋全域マップ（幅 1180 x 高さ 760）
-    map_x, map_y, map_w, map_h = 684, 152, 1182, 760
-    vw = C.WorldView(earth, lon0=95.0, lon1=275.0, lat_max=58.0, lat_min=-54.0, out_w=map_w, out_h=map_h)
+    # 右側に太平洋全域マップ (経度と緯度の縮尺をそろえる)
+    map_x, map_y, map_w, map_h = 726, 140, 1140, 765
+    lat_max = 62.0
+    lat_min = lat_max - map_h * 180.0 / map_w
+    vw = C.WorldView(earth, lon0=95.0, lon1=275.0, lat_max=lat_max, lat_min=lat_min, out_w=map_w, out_h=map_h)
     map_base = vw.draw_grid(vw.base, step_lon=15.0, step_lat=15.0)
     bg = C.dark_bg()
+    idl_pts = [(lat_max, 187.86)] + [p for p in C.IDL_1995_PTS if lat_min <= p[0] <= lat_max] + [(lat_min, 180.0)]
 
     t_1859 = ch.at(1)
     t_pp = ch.at(2)
     t_ki = ch.at(3)
+    t_count = ch.at(4)
     t_1900 = ch.at(5)
     t_1959 = ch.at(9)
     t_2000 = ch.at(10)
     t_gap = ch.at(11)
+    t_head = ch.at(12)
+    t_tail = ch.at(13)
+    t_shift = ch.at(14)
     t_zero = ch.at(15)
 
-    def frame(t: float) -> Image.Image:
-        im = bg.copy()
+    def scene_map(im: Image.Image, t: float) -> None:
+        """前半: 3 地点の時計、地図、地球の上にある日付の数。"""
         im.paste(map_base, (map_x, map_y))
         d = ImageDraw.Draw(im, "RGBA")
 
-        # 時刻進行 (2026-12-25 JST)
+        # 時刻進行 (2026-12-25 JST)。19:00 は語りが 3 地点を読み終えるまで止め、
+        # 「夜7時59分まで1時間続きます」の行で 19:59 まで進める。
         if t < t_1900:
             jst_min = 18 * 60 + 59.0
         elif t < t_1959:
-            u = C.ease((t - t_1900) / max(t_1959 - t_1900, 1.0))
-            jst_min = 19 * 60 + 59.0 * u
+            jst_min = 19 * 60.0
         elif t < t_2000:
-            jst_min = 19 * 60 + 59.0
+            jst_min = 19 * 60 + 59.0 * C.ease((t - t_1959) / max(t_2000 - t_1959 - 1.2, 1.0))
         else:
-            u = C.ease((t - t_2000) / 1.0)
-            jst_min = 19 * 60 + 59.0 + 1.0 * u
+            jst_min = 20 * 60.0
 
         hh = int(jst_min // 60)
         mm = int(jst_min % 60)
         jst_dt = datetime(2026, 12, 25, hh, mm, tzinfo=timezone(timedelta(hours=9)))
+        pp_dt = jst_dt.astimezone(timezone(timedelta(hours=-11)))
+        ki_dt = jst_dt.astimezone(timezone(timedelta(hours=14)))
         utc_h = (hh - 9) + mm / 60.0
+        dates_set = sorted({pp_dt.day, jst_dt.day, ki_dt.day})
 
-        # 日付集合判定
-        if jst_min < 19 * 60:
-            dates_set = [24, 25]
-        elif jst_min < 20 * 60:
-            dates_set = [24, 25, 26]
-        else:
-            dates_set = [25, 26]
-
-        C.header(d, 1, "夜7時の食卓に並ぶ、3つの日付", "2026年12月25日 日本時間 18:59 → 19:00 → 20:00 の実測同期", accent=C.ANOMALY_RED)
-
-        # 地図枠・模式日付変更線・418地点リアルタイム点灯
+        # 地図枠・模式日付変更線・418地点
         d.rectangle((map_x, map_y, map_x + map_w, map_y + map_h), outline=C.col_a(C.GRID_COL, 0.75), width=2)
-        idl = [vw.xy(lat, l360, map_x, map_y) for lat, l360 in C.IDL_1995_PTS if -54.0 <= lat <= 58.0]
-        C.draw_dashed_polyline(d, idl, C.col_a(C.PAPER_WHITE, 0.75), width=2, dash=10.0, gap=7.0)
+        idl = [vw.xy(lat, l360, map_x, map_y) for lat, l360 in idl_pts]
+        C.draw_dashed_polyline(d, idl, C.col_a(C.PAPER_WHITE, 0.75), width=3, dash=12.0, gap=8.0)
+        C.text(d, (idl[0][0] + 16, map_y + 34), "日付変更線", 28, fill=C.SILVER, anchor="lm", stroke=4)
 
         for loc in locs:
-            if not (95.0 <= loc["lon360"] <= 275.0 and -54.0 <= loc["lat"] <= 58.0):
+            if not (95.5 <= loc["lon360"] <= 274.5 and lat_min + 1.0 <= loc["lat"] <= lat_max - 1.0):
                 continue
             px, py = vw.xy(loc["lat"], loc["lon"], map_x, map_y)
             lh = utc_h + loc["off26_h"]
-            if lh < 0.0:
-                col, r = C.DATA_BLUE, 4
-            elif lh >= 24.0:
-                col, r = C.MINT_BRIGHT, 6
-            else:
-                col, r = C.ANOMALY_RED, 4
-            d.ellipse((px - r, py - r, px + r, py + r), fill=C.col_a(col, 0.88))
+            day = 24 if lh < 0.0 else (26 if lh >= 24.0 else 25)
+            r = 5
+            d.ellipse((px - r, py - r, px + r, py + r), fill=C.col_a(DAY_COL[day][0] if day != 26 else DAY_COL[26][1], 0.9))
 
-        # 3地点ターゲットピン
+        # 3地点のピンと地名 (30px)
         tx, ty = vw.xy(35.68, 139.77, map_x, map_y)
         px_p, py_p = vw.xy(-14.27, -170.70, map_x, map_y)
         kx, ky = vw.xy(1.87, -157.33, map_x, map_y)
+        a_tk = C.ramp(t, t_1859 - 0.2)
+        a_pp = C.ramp(t, t_pp - 0.2)
+        a_ki = C.ramp(t, t_ki - 0.2)
 
-        C.draw_target_ring(d, tx, ty, 14, C.ANOMALY_RED, alpha=C.ramp(t, t_1859 - 0.2), pulse_phase=t * 0.7)
-        C.text(d, (tx + 22, ty - 6), "東京 (UTC+9)", 20, fill=C.WHITE, stroke=3, alpha=C.ramp(t, t_1859 - 0.2))
+        C.draw_target_ring(d, tx, ty, 16, DAY_COL[jst_dt.day][0], alpha=a_tk, pulse_phase=t * 0.7)
+        C.text(d, (tx + 28, ty), "東京", 30, fill=C.WHITE, anchor="lm", stroke=4, alpha=a_tk)
+        C.draw_target_ring(d, px_p, py_p, 16, DAY_COL[pp_dt.day][0], alpha=a_pp, pulse_phase=t * 0.7 + 0.3)
+        C.text(d, (px_p + 24, py_p + 40), "パゴパゴ", 30, fill=DAY_COL[pp_dt.day][1], anchor="lm", stroke=4, alpha=a_pp)
+        C.draw_target_ring(d, kx, ky, 16, DAY_COL[ki_dt.day][1], alpha=a_ki, pulse_phase=t * 0.8)
+        C.text(d, (kx + 8, ky - 52), "キリティマティ島", 30, fill=DAY_COL[ki_dt.day][1], anchor="lm", stroke=4, alpha=a_ki)
 
-        if t >= t_pp - 0.2:
-            a_pp = C.ramp(t, t_pp - 0.2)
-            pp_col = C.DATA_BLUE if jst_min < 20 * 60 else C.ANOMALY_RED
-            C.draw_target_ring(d, px_p, py_p, 15, pp_col, alpha=a_pp, pulse_phase=t * 0.7 + 0.3)
-            C.text(d, (px_p + 24, py_p - 6), "パゴパゴ (UTC-11)", 20, fill=C.ICE_BLUE if jst_min < 20 * 60 else C.RED_BRIGHT, stroke=3, alpha=a_pp)
+        # 左の列: 3 地点の時計 (先に日付が進む順に上から)
+        place_clock(d, (54, 140, 694, 320), "キリティマティ島（キリバス）", ki_dt, a_ki)
+        place_clock(d, (54, 336, 694, 516), "東京（日本時間）", jst_dt, a_tk)
+        place_clock(d, (54, 532, 694, 712), "パゴパゴ（アメリカ領サモア）", pp_dt, a_pp)
 
-        if t >= t_ki - 0.2:
-            a_ki = C.ramp(t, t_ki - 0.2)
-            ki_col = C.MINT_BRIGHT if jst_min >= 19 * 60 else C.ANOMALY_RED
-            C.draw_target_ring(d, kx, ky, 16, ki_col, alpha=a_ki, pulse_phase=t * 0.8, crosshair=jst_min >= 19 * 60)
-            C.text(d, (kx + 24, ky - 8), "キリティマティ島 (UTC+14)", 20, fill=C.MINT_BRIGHT if jst_min >= 19 * 60 else C.WHITE, stroke=3, alpha=a_ki)
+        # 地球の上にある日付の数
+        a_n = C.ramp(t, t_count - 0.2)
+        if a_n > 0.01:
+            C.text(d, (58, 764), "地球の上にある日付", 34, fill=C.SILVER, anchor="lm", alpha=a_n)
+            C.text(d, (694, 762), f"{len(dates_set)}つ", 68, fill=C.WHITE, kind="sans_xb", anchor="rm", alpha=a_n)
+            for i, day_n in enumerate((24, 25, 26)):
+                active = day_n in dates_set
+                x0 = 54 + i * 220
+                d.rounded_rectangle(
+                    (x0, 808, x0 + 200, 902),
+                    radius=12,
+                    fill=C.col_a(DAY_COL[day_n][0] if active else C.CARD_DARK, 0.95 * a_n),
+                    outline=C.col_a(C.WHITE if active else C.GRID_COL, (0.9 if active else 0.4) * a_n),
+                    width=3 if active else 1,
+                )
+                C.text(d, (x0 + 100, 853), f"{day_n}日", 52, fill=C.WHITE if active else C.GRID_COL,
+                       kind="sans_xb", anchor="mm", alpha=a_n)
 
-        # 左側カラム: ライブ日本時間 + 3地点同期時計カード
-        C.card(d, (54, 152, 650, 324), fill=C.PANEL_DARK, outline=C.ANOMALY_RED if len(dates_set) == 3 else C.ICE_BLUE, width=2)
-        C.text(d, (80, 170), "日本時間（JST / 基準時刻）", 21, fill=C.SILVER)
-        badge_txt = "3日付 同時存在！" if len(dates_set) == 3 else f"2日付（{dates_set[0]}日・{dates_set[1]}日）"
-        C.text(d, (624, 170), badge_txt, 21, fill=C.RED_BRIGHT if len(dates_set) == 3 else C.ICE_BLUE, anchor="ra")
-        C.text(d, (80, 206), jst_dt.strftime("2026-12-25  %H:%M"), 46, fill=C.WHITE, kind="sans_xb")
+    def scene_gap(im: Image.Image, t: float) -> None:
+        """後半: 先頭と最後尾の 12月25日 を日本時間の帯で並べ、1時間のずれと重なり 0 秒を見せる。"""
+        d = ImageDraw.Draw(im, "RGBA")
+        bx0, bx1 = 84, 1836
 
-        # 3日付インジケータピル
-        for i, (day_n, col_d) in enumerate([(24, C.DATA_BLUE), (25, C.ANOMALY_RED), (26, C.PINE_GREEN)]):
-            active = day_n in dates_set
-            x0 = 80 + i * 182
-            d.rounded_rectangle(
-                (x0, 268, x0 + 168, 308),
-                radius=8,
-                fill=C.col_a(col_d, 0.92 if active else 0.16),
-                outline=C.col_a(C.WHITE if active else C.GRID_COL, 0.85 if active else 0.35),
-                width=2 if active else 1,
-            )
-            C.text(d, (x0 + 84, 288), f"12月{day_n}日", 21, fill=C.WHITE if active else C.MUTED, anchor="mm")
+        def x_of(h: float) -> float:  # h = 12/24 19:00 JST からの時間 (0..49)
+            return bx0 + (h / 49.0) * (bx1 - bx0)
 
-        # 3地点の同期デジタル時計
-        pp_dt = jst_dt.astimezone(timezone(timedelta(hours=-11)))
-        ki_dt = jst_dt.astimezone(timezone(timedelta(hours=14)))
+        C.text(d, (bx0, 190), "日本時間でみる 12月25日", 36, fill=C.SILVER, anchor="lm")
 
-        C.clock_card(d, 352, 412, "キリティマティ島 (UTC+14)", ki_dt.strftime("%m/%d"), ki_dt.strftime("%H:%M"),
-                     "26日へ！" if ki_dt.day == 26 else "あと1分", C.MINT_BRIGHT if ki_dt.day == 26 else C.ANOMALY_RED,
-                     alpha=C.ramp(t, t_ki - 0.2), w_c=596, h_c=112)
-        C.clock_card(d, 352, 544, "東京・日本 (UTC+9)", jst_dt.strftime("%m/%d"), jst_dt.strftime("%H:%M"),
-                     "クリスマス", C.ANOMALY_RED, alpha=C.ramp(t, t_1859 - 0.2), w_c=596, h_c=112)
-        C.clock_card(d, 352, 676, "パゴパゴ・米領サモア (UTC-11)", pp_dt.strftime("%m/%d"), pp_dt.strftime("%H:%M"),
-                     "まだイブ" if pp_dt.day == 24 else "25日開始", C.ICE_BLUE if pp_dt.day == 24 else C.ANOMALY_RED,
-                     alpha=C.ramp(t, t_pp - 0.2), w_c=596, h_c=112)
+        def seg(h0: float, h1: float, y0: float, y1: float, day: int, label: str, a: float) -> None:
+            d.rectangle((x_of(h0), y0, x_of(h1), y1), fill=C.col_a(DAY_COL[day][0], 0.92 * a))
+            C.text(d, ((x_of(h0) + x_of(h1)) / 2, (y0 + y1) / 2), label, 40, fill=C.WHITE, anchor="mm", alpha=a)
 
-        # 後半（line 11〜15）: 下部オーバーレイで「1時間のずれ・重なりゼロ」を強調
-        if t >= t_gap - 0.1:
-            ga = C.ramp(t, t_gap - 0.1, 0.45)
-            C.card(d, (54, 748, 1866, 912), fill=C.PANEL_DARK, outline=C.ANOMALY_RED, width=2, alpha=ga)
-            C.text(d, (84, 764), "先頭と最後尾の「12月25日」は1秒も重ならない", 26, fill=C.WHITE, kind="serif_b", alpha=ga)
-            # ミニタイムライン（12/24 19:00 .. 12/26 20:00 = 49h）
-            bx0, bx1 = 440, 1820
-            def x_of(h: float) -> float:
-                return bx0 + (h / 49.0) * (bx1 - bx0)
+        # 先頭: キリティマティ島 (25日は 12/24 19:00 〜 12/25 19:00 JST)
+        a_h = C.ramp(t, t_head - 0.2, 0.45)
+        seg(0, 24, 250, 370, 25, "キリティマティ島の12月25日", a_h)
+        seg(24, 49, 250, 370, 26, "キリティマティ島の26日", a_h)
+        d.line([(x_of(24), 216), (x_of(24), 250)], fill=C.col_a(C.WHITE, a_h), width=3)
+        C.text(d, (x_of(24) - 14, 190), "25日 夜7時", 36, fill=C.WHITE, anchor="rm", alpha=a_h)
 
-            # 先頭: 0..24h
-            C.text(d, (84, 816), "先頭 キリティマティ島", 20, fill=C.MINT_BRIGHT, alpha=ga)
-            d.rounded_rectangle((x_of(0), 810, x_of(24), 838), radius=6, fill=C.col_a(C.MINT_BRIGHT, 0.85 * ga))
-            C.text(d, ((x_of(0) + x_of(24)) / 2, 824), "12/24 19:00 〜 12/25 19:00 JST", 17, fill=C.PANEL_DARK, anchor="mm", alpha=ga)
+        # 最後尾: パゴパゴ (25日は 12/25 20:00 〜 12/26 20:00 JST)
+        a_t = C.ramp(t, t_tail - 0.2, 0.45)
+        seg(0, 25, 410, 530, 24, "パゴパゴの24日", a_t)
+        seg(25, 49, 410, 530, 25, "パゴパゴの12月25日", a_t)
+        d.line([(x_of(25), 530), (x_of(25), 564)], fill=C.col_a(C.WHITE, a_t), width=3)
+        C.text(d, (x_of(25) + 14, 586), "25日 夜8時", 36, fill=C.WHITE, anchor="lm", alpha=a_t)
+        C.text(d, (bx0, 586), "24日 夜7時", 30, fill=C.SILVER, anchor="lm", alpha=a_h)
+        C.text(d, (bx1, 586), "26日 夜8時", 30, fill=C.SILVER, anchor="rm", alpha=a_t)
 
-            # 最後尾: 25..49h
-            C.text(d, (84, 862), "最後尾 パゴパゴ等", 20, fill=C.ICE_BLUE, alpha=ga)
-            d.rounded_rectangle((x_of(25), 856, x_of(49), 884), radius=6, fill=C.col_a(C.ICE_BLUE, 0.85 * ga))
-            C.text(d, ((x_of(25) + x_of(49)) / 2, 870), "12/25 20:00 〜 12/26 20:00 JST", 17, fill=C.PANEL_DARK, anchor="mm", alpha=ga)
+        # 1時間のずれ
+        a_s = C.ramp(t, t_shift - 0.2, 0.45)
+        if a_s > 0.01:
+            d.rectangle((x_of(24), 236, x_of(25), 544), fill=C.col_a(C.WHITE, 0.16 * a_s),
+                        outline=C.col_a(C.WHITE, a_s), width=3)
+            C.card(d, (84, 634, 940, 900), fill=C.PANEL_DARK, outline=C.WHITE, width=3, alpha=a_s)
+            C.text(d, (116, 656), "先頭が25日を終えてから", 34, fill=C.SILVER, alpha=a_s)
+            C.text(d, (116, 702), "最後尾が25日に入るまで", 34, fill=C.SILVER, alpha=a_s)
+            C.text(d, (908, 880), "1時間", 124, fill=C.WHITE, kind="sans_xb", anchor="rs", alpha=a_s)
 
-            # 24..25h の 1時間ギャップ強調
-            d.rectangle((x_of(24), 806, x_of(25), 888), fill=C.col_a(C.ANOMALY_RED, 0.45 * ga), outline=C.col_a(C.RED_BRIGHT, ga), width=2)
-            if t >= t_zero - 0.1:
-                za = C.ramp(t, t_zero - 0.1, 0.35)
-                C.text(d, (x_of(24.5), 780), "1時間ずれ（重なり0秒）", 21, fill=C.RED_BRIGHT, anchor="mm", alpha=za)
+        # 全員が同時に 25日 の瞬間は 0 秒
+        a_z = C.ramp(t, t_zero - 0.2, 0.45)
+        if a_z > 0.01:
+            C.card(d, (980, 634, 1836, 900), fill=C.PANEL_DARK, outline=C.RED_BRIGHT, width=3, alpha=a_z)
+            C.text(d, (1012, 656), "世界中が同時に", 34, fill=C.SILVER, alpha=a_z)
+            C.text(d, (1012, 702), "12月25日である時間", 34, fill=C.RED_BRIGHT, alpha=a_z)
+            C.text(d, (1804, 880), "0秒", 124, fill=C.WHITE, kind="sans_xb", anchor="rs", alpha=a_z)
 
+    def frame(t: float) -> Image.Image:
+        im = bg.copy()
+        u = C.ramp(t, t_gap - 0.25, 0.5)
+        if u <= 0.0:
+            scene_map(im, t)
+        elif u >= 1.0:
+            scene_gap(im, t)
+        else:  # 場面の入れ替え (地図をしまって帯を出す)
+            scene_map(im, t)
+            im2 = bg.copy()
+            scene_gap(im2, t)
+            im = Image.blend(im, im2, u)
+        d = ImageDraw.Draw(im, "RGBA")
+        C.header(d, 1, "夜7時の食卓に並ぶ、3つの日付", "2026年12月25日 日本時間 18:59 → 19:00 → 20:00 の実測同期", accent=C.ANOMALY_RED)
         C.subtitles(d, t, ch)
         C.credit_bar(d, C.CREDIT_DEFAULT)
         return im

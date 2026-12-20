@@ -1,4 +1,7 @@
-"""第4章: 丸一日進めたのに、クリスマスが延びたのは何分か — 冒頭伏せ字「＋15分」解禁と2026年1行除外検算。"""
+"""第4章: 丸一日進めたのに、クリスマスが延びたのは何分か — 1995年と1994年の横棒、伏せ札「非公開」の解禁、2026年の1行除外の検算。
+
+画面の字は 28px 以上。語りの進みに合わせて下段の札を入れ替える。
+"""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +15,23 @@ sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
 
 
+def win(t: float, t_in: float, t_out: float | None = None) -> float:
+    """t_in で現れ、t_out の手前で引っ込む札の濃さ (入れ替えで重ならない)。"""
+    a = C.ramp(t, t_in - 0.2, 0.4)
+    if t_out is not None:
+        a *= 1.0 - C.ramp(t, t_out - 0.55, 0.3)
+    return a
+
+
+def rich(d: ImageDraw.ImageDraw, x: float, y: float, parts: list[tuple[str, int, tuple[int, int, int], str]], alpha: float = 1.0, center: bool = False) -> None:
+    """色や大きさの違う字を 1 行に並べる (下端そろえ)。parts は (文字, 大きさ, 色, 字体)。"""
+    widths = [C.get_font(k, sz).getlength(s) for s, sz, _, k in parts]
+    cx = x - sum(widths) / 2 if center else x
+    for (s, sz, col, k), w in zip(parts, widths):
+        C.text(d, (cx, y), s, sz, fill=col, kind=k, anchor="ls", alpha=alpha)
+        cx += w
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stills", type=float, default=0.0)
@@ -21,75 +41,84 @@ def main() -> None:
     ch = C.Chapter(4)
     bg = C.dark_bg()
 
+    t_island = ch.at(1)
+    t_ask = ch.at(2)
     t_1995 = ch.at(3)
+    t_1995_span = ch.at(4)
     t_1994 = ch.at(6)
+    t_1994_span = ch.at(7)
     t_15m = ch.at(8)
-    t_dinner = ch.at(11)
     t_drop = ch.at(12)
+    t_drop_ans = ch.at(13)
+
+    bar_r = 1850
+    bar_l_95 = 380
+    bar_l_94 = 520   # 15分ぶんを見えるように広げてある (棒の途中に省略の切れ目を入れる)
+    cut_x = 1560
+
+    def bar_row(d: ImageDraw.ImageDraw, y0: float, x0: float, year: str, val: str, a_val: float, start: str, a_span: float) -> None:
+        y1 = y0 + 110
+        C.text(d, (70, (y0 + y1) / 2), year, 52, fill=C.WHITE, kind="sans_xb", anchor="lm")
+        fill = tuple(int(C.lerp(c0, c1, a_val)) for c0, c1 in zip(C.CARD_DARK, C.CRIMSON_DARK))
+        d.rounded_rectangle((x0, y0, bar_r, y1), radius=10, fill=fill + (245,), outline=C.col_a(C.RED_BRIGHT, 0.35 + 0.6 * a_val), width=3)
+        # 省略の切れ目 (棒は時間の比率どおりではない)
+        d.polygon([(cut_x, y0 - 8), (cut_x + 22, y0 - 8), (cut_x + 6, y1 + 8), (cut_x - 16, y1 + 8)], fill=C.BG_DARK + (255,))
+        mid = (x0 + cut_x) / 2
+        C.text(d, (mid, (y0 + y1) / 2), "？", 64, fill=C.MUTED, kind="sans_xb", anchor="mm", alpha=1.0 - a_val)
+        C.text(d, (mid, (y0 + y1) / 2), val, 68, fill=C.WHITE, kind="sans_xb", anchor="mm", alpha=a_val)
+        if a_span > 0.01:
+            rich(d, x0, y1 + 44, [("12月24日", 32, C.ICE_BLUE, "sans_b"), (f" {start}", 32, C.WHITE, "sans_b")], alpha=a_span)
+            wr = C.get_font("sans_b", 32).getlength("12月26日 夜8時")
+            rich(d, bar_r - wr, y1 + 44, [("12月26日", 32, C.MINT_BRIGHT, "sans_b"), (" 夜8時", 32, C.WHITE, "sans_b")], alpha=a_span)
 
     def frame(t: float) -> Image.Image:
         im = bg.copy()
         d = ImageDraw.Draw(im, "RGBA")
         C.header(d, 4, "丸一日進めたのに、クリスマスが延びたのは何分か", "1994年（変更前） vs 1995年（変更後） 418地点実測比較", accent=C.ANOMALY_RED)
 
-        # 上段: 1994年 vs 1995年 タイムラインバー比較（左端 19:00 vs 19:15 拡大表示）
-        C.card(d, (56, 152, 1864, 520), fill=C.PANEL_DARK, outline=C.GRID_COL)
-        C.text(d, (92, 174), "変更前（1994年）と変更後（1995年）の「12月25日の長さ」", 26, fill=C.SILVER)
-
-        bar_r = 1810
-        bar_l_95 = 460
-        # 視覚的に左端15分を分かりやすく示すため左端を拡大（実際比率＋強調表示）
-        bar_l_94 = 556
-
-        # 1995年バー
+        # 上段: 12月25日の長さ。1995年 (変更後) と 1994年 (変更前)
         a95 = C.ramp(t, t_1995 - 0.2, 0.4)
-        C.text(d, (92, 260), "1995年（変更後）", 28, fill=C.WHITE, anchor="lm", alpha=max(0.25, a95))
-        C.text(d, (92, 294), "先頭：キリティマティ島", 19, fill=C.MINT_BRIGHT, anchor="lm", alpha=max(0.25, a95))
-        d.rounded_rectangle((bar_l_95, 238, bar_r, 314), radius=8, fill=C.col_a(C.CARD_DARK, max(0.25, a95)), outline=C.col_a(C.WHITE, 0.85 * max(0.25, a95)), width=2)
-        d.rectangle((bar_l_95, 238, bar_l_94, 314), fill=C.col_a(C.ANOMALY_RED, 0.95 * C.ramp(t, t_15m - 0.1)))
-        C.text(d, ((bar_l_94 + bar_r) / 2, 276), "12/24 19:00 〜 12/26 20:00 JST  ＝  49時間", 30, fill=C.WHITE, kind="sans_xb", anchor="mm", alpha=max(0.25, a95))
-
-        # 1994年バー
         a94 = C.ramp(t, t_1994 - 0.2, 0.4)
-        C.text(d, (92, 396), "1994年（変更前）", 28, fill=C.SILVER, anchor="lm", alpha=max(0.2, a94))
-        C.text(d, (92, 430), "先頭：旧首位（次章で公開）", 19, fill=C.ICE_BLUE, anchor="lm", alpha=max(0.2, a94))
-        d.rounded_rectangle((bar_l_94, 374, bar_r, 450), radius=8, fill=C.col_a(C.CARD_DARK, max(0.2, a94)), outline=C.col_a(C.ICE_BLUE, 0.85 * max(0.2, a94)), width=2)
-        C.text(d, ((bar_l_94 + bar_r) / 2, 412), "12/24 19:15 〜 12/26 20:00 JST  ＝  48時間45分", 30, fill=C.ICE_BLUE, kind="sans_xb", anchor="mm", alpha=max(0.2, a94))
+        a15 = C.ramp(t, t_15m - 0.15, 0.35)
+        bar_row(d, 160, bar_l_95, "1995年", "49時間", a95, "夜7時", C.ramp(t, t_1995_span - 0.2, 0.4))
+        bar_row(d, 345, bar_l_94, "1994年", "48時間45分", a94, "夜7時15分", C.ramp(t, t_1994_span - 0.2, 0.4))
+        if a15 > 0.01:
+            d.rounded_rectangle((bar_l_95, 160, bar_l_94, 270), radius=10, fill=C.col_a(C.ANOMALY_RED, a15), outline=C.col_a(C.WHITE, a15), width=3)
+            C.text(d, ((bar_l_95 + bar_l_94) / 2, 215), "15分", 46, fill=C.WHITE, kind="sans_xb", anchor="mm", alpha=a15)
 
-        # 左端の差 15分 ブラケット
-        if t >= t_15m - 0.15:
-            a15 = C.ramp(t, t_15m - 0.15, 0.35)
-            d.line([(bar_l_95, 326), (bar_l_95, 466)], fill=C.col_a(C.RED_BRIGHT, a15), width=3)
-            d.line([(bar_l_94, 326), (bar_l_94, 466)], fill=C.col_a(C.RED_BRIGHT, a15), width=3)
-            d.line([(bar_l_95, 480), (bar_l_94, 480)], fill=C.col_a(C.RED_BRIGHT, a15), width=4)
-            C.text(d, ((bar_l_95 + bar_l_94) / 2, 496), "差 15分", 22, fill=C.RED_BRIGHT, kind="sans_xb", anchor="mm", alpha=a15)
+        # 下段 (前半): 島が進めた暦 と 世界のクリスマスが延びた長さ (伏せ札 → 15分)
+        a_l = win(t, t_island, t_drop)
+        if a_l > 0.01:
+            C.card(d, (54, 540, 880, 905), fill=C.PANEL_DARK, outline=C.GRID_COL, alpha=a_l)
+            C.text(d, (467, 592), "島が進めた暦", 38, fill=C.SILVER, anchor="mm", alpha=a_l)
+            C.text(d, (467, 750), "＋24時間", 132, fill=C.WHITE, kind="serif_b", anchor="mm", alpha=a_l)
 
-        # 下段左: 冒頭の黒塗り「＋非公開」めくれ → 「たった 15分」
-        u_rev = C.ramp(t, t_15m - 0.1, 0.55)
-        C.card(d, (56, 548, 1084, 904), fill=C.CRIMSON_DARK if u_rev > 0.3 else C.CARD_DARK, outline=C.RED_BRIGHT, width=3)
-        C.text(d, (96, 580), "島で進めた暦：＋24時間（丸一日）  →  世界のクリスマスが延びた長さ：", 24, fill=C.PAPER_WHITE)
-        C.text(d, (96, 634), "たった 15 分", 98, fill=C.WHITE, kind="serif_b", stroke=4, alpha=max(0.15, u_rev))
-        # 黒塗りスライド解除
-        if u_rev < 0.99:
-            sx = 92 + int(680 * u_rev)
-            if sx < 770:
-                d.rectangle((sx, 630, 774, 754), fill=C.col_a(C.PANEL_DARK, 1.0 - 0.4 * u_rev), outline=C.col_a(C.PAPER_WHITE, 0.7), width=2)
+        a_r = win(t, t_ask, t_drop)
+        if a_r > 0.01:
+            u_rev = C.ramp(t, t_15m - 0.1, 0.55)
+            C.card(d, (910, 540, 1866, 905), fill=C.CRIMSON_DARK if u_rev > 0.3 else C.CARD_DARK, outline=C.RED_BRIGHT, width=3, alpha=a_r)
+            C.text(d, (1388, 592), "世界のクリスマスが延びた長さ", 38, fill=C.PAPER_WHITE, anchor="mm", alpha=a_r)
+            if u_rev > 0.0:
+                C.text(d, (1388, 750), "＋15分", 150, fill=C.WHITE, kind="serif_b", anchor="mm", stroke=4, stroke_col=C.CRIMSON_DARK, alpha=a_r)
+            # 伏せ札 (答えを明かすまで下の字を描かない。明かすときは左から右へめくる)
+            if u_rev < 0.99:
+                sx = 980 + int(816 * u_rev)
+                d.rectangle((sx, 650, 1796, 850), fill=C.col_a(C.PANEL_DARK, a_r), outline=C.col_a(C.PAPER_WHITE, 0.7 * a_r), width=2)
                 if u_rev < 0.3:
-                    C.text(d, (430, 692), "＋ 非 公 開", 54, fill=C.RED_BRIGHT, kind="serif_b", anchor="mm", alpha=1.0 - u_rev * 3.0)
-        C.text(d, (96, 782), "49時間 − 48時間45分 ＝ わずか 15分間", 28, fill=C.PAPER_WHITE, alpha=u_rev)
-        if t >= t_dinner - 0.15:
-            ad = C.ramp(t, t_dinner - 0.15, 0.35)
-            C.text(d, (96, 834), "夕食の支度でもう1品作れるくらいの長さしか増えていない", 25, fill=C.MINT_BRIGHT, alpha=ad)
+                    C.text(d, (1388, 750), "非 公 開", 84, fill=C.RED_BRIGHT, kind="serif_b", anchor="mm", alpha=a_r * (1.0 - u_rev * 3.0))
 
-        # 下段右: 2026年 1行除外の感度検算カード
-        a_dr = C.ramp(t, t_drop - 0.2, 0.4)
-        C.card(d, (1116, 548, 1864, 904), fill=C.PANEL_DARK, outline=C.ICE_BLUE, width=2, alpha=max(0.18, a_dr))
-        C.text(d, (1152, 580), "2026年データで検算", 26, fill=C.ICE_BLUE, alpha=max(0.25, a_dr))
-        C.text(d, (1152, 622), "キリティマティ島を1行だけ外すと…", 26, fill=C.WHITE, kind="serif_b", alpha=max(0.25, a_dr))
-        d.line([(1152, 672), (1828, 672)], fill=C.col_a(C.GRID_COL, 0.5 * max(0.25, a_dr)), width=1)
-        C.text(d, (1152, 698), "418地点 すべて ：  49時間00分", 28, fill=C.SILVER, alpha=max(0.25, a_dr))
-        C.text(d, (1152, 750), "1行だけ除外   ：  48時間45分", 30, fill=C.RED_BRIGHT, kind="sans_xb", alpha=max(0.25, a_dr))
-        C.text(d, (1152, 818), "今も昔も、世界への上乗せはぴったり 15分だけ", 23, fill=C.PAPER_WHITE, alpha=max(0.25, a_dr))
+        # 下段 (後半): 2026年の418地点からキリティマティ島を外す検算
+        a_dr = win(t, t_drop)
+        if a_dr > 0.01:
+            a_ans = C.ramp(t, t_drop_ans - 0.2, 0.4)
+            C.card(d, (54, 540, 1866, 905), fill=C.PANEL_DARK, outline=C.RED_BRIGHT if a_ans > 0.3 else C.GRID_COL, width=3, alpha=a_dr)
+            C.text(d, (960, 592), "2026年の418地点から キリティマティ島を外すと", 40, fill=C.PAPER_WHITE, anchor="mm", alpha=a_dr)
+            rich(d, 960, 772, [
+                ("49時間", 104, C.WHITE, "sans_xb"),
+                ("  →  ", 80, C.SILVER, "sans_b"),
+                ("48時間45分", 104, C.WHITE, "sans_xb"),
+            ], alpha=a_dr * a_ans, center=True)
+            C.text(d, (960, 846), "15分 短くなる", 58, fill=C.RED_BRIGHT, kind="sans_xb", anchor="mm", alpha=a_dr * a_ans)
 
         C.subtitles(d, t, ch)
         C.credit_bar(d, C.CREDIT_TZ_ONLY)
