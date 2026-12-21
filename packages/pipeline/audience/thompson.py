@@ -98,6 +98,9 @@ def _sample_rate(post: Posteriors, fmt: str, tags: list[str], metric: str, rng: 
 def score_matrix(data: Data, post: Posteriors, draws: int = 2000, seed: int | None = None) -> np.ndarray:
     """Goal score of every candidate (columns) in every world drawn from the posterior (rows)."""
     rng = np.random.default_rng(seed)
+    from audience.windows import reach_draws
+
+    reach = reach_draws(data, draws, rng) if any(c["format"] == "short" for c in data.candidates) else None
     weights = _goal_weights(data)
     scores = np.zeros((draws, len(data.candidates)))
     for d in range(draws):
@@ -105,7 +108,7 @@ def score_matrix(data: Data, post: Posteriors, draws: int = 2000, seed: int | No
         for j, cand in enumerate(data.candidates):
             fmt, tags = cand["format"], cand.get("tags", [])
             if fmt == "short":
-                views = post.short_views
+                views = reach[d, j]
                 d_hours = views * world.inflow * post.long_watch_s / 3600  # Shorts feed time does not count
             else:
                 views = post.long_impressions * world.rate(fmt, tags, "click")
@@ -133,6 +136,8 @@ def thompson(data: Data, post: Posteriors, draws: int = 2000, seed: int | None =
     scores = score_matrix(data, post, draws, seed)
     top = scores == scores.max(axis=1, keepdims=True)
     best = (top / top.sum(axis=1, keepdims=True)).mean(axis=0)
-    rows = [CandidateRow(c["slug"], c["format"], float(best[j]), float(scores[:, j].mean()))
-            for j, c in enumerate(data.candidates)]
+    rows = [
+        CandidateRow(c["slug"], c["format"], float(best[j]), float(scores[:, j].mean()))
+        for j, c in enumerate(data.candidates)
+    ]
     return sorted(rows, key=lambda r: (-r.p_best, -r.mean_score))

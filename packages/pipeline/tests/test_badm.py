@@ -87,9 +87,9 @@ class DataTests(unittest.TestCase):
             "2026-12-21T17:00:00+09:00", 9, 44.0, {
                 "L1": {"views": 250, "impressions": 3000, "ctr": 0.025, "avg_view_s": 390,
                        "likes": 2, "comments": 0, "subs_gained": 1, "from_shorts": 4},
-                "S1": {"views": 1200, "stayed_rate": 0.58, "avg_view_s": 31, "likes": 2,
+                "S1": {"views": 1200, "shown_in_feed": 1500, "engaged_views": 696, "stayed_rate": 0.58, "avg_view_s": 31, "likes": 2,
                        "comments": 0, "subs_gained": 1},
-                "S2": {"views": 1100, "stayed_rate": 0.40, "avg_view_s": 26, "likes": 4,
+                "S2": {"views": 1100, "engaged_views": 465, "stayed_rate": 0.40, "avg_view_s": 26, "likes": 4,
                        "comments": 1, "subs_gained": 0},
                 "S3": {"views": 5, "stayed_rate": 0.5, "avg_view_s": 30, "likes": 0,
                        "comments": 0, "subs_gained": 0},
@@ -122,18 +122,18 @@ class DataTests(unittest.TestCase):
         self.assertNotIn("S3", post.per_video)
         self.assertIn("S1", post.per_video)
 
-    def test_short_stay_uses_views_as_the_shown_count(self) -> None:
+    def test_short_stay_uses_measured_feed_count(self) -> None:
         post = badm.posteriors(self.data)
         stay = post.per_video["S1"]["stay"]
         prior = badm.PRIORS["stay"]
-        self.assertEqual(stay.a, prior.a + 696)  # round(1200 * 0.58)
-        self.assertEqual(stay.b, prior.b + 1200 - 696)
+        self.assertEqual(stay.a, prior.a + 870)
+        self.assertEqual(stay.b, prior.b + 1500 - 870)
 
     def test_short_likes_are_per_viewer_who_stayed(self) -> None:
         post = badm.posteriors(self.data)
         like = post.per_video["S2"]["like"]
         self.assertEqual(like.a, badm.PRIORS["like"].a + 4)
-        self.assertEqual(like.b, badm.PRIORS["like"].b + 440)  # round(1100 * 0.40)
+        self.assertEqual(like.b, badm.PRIORS["like"].b + 465)
 
     def test_long_click_rate_uses_impressions(self) -> None:
         post = badm.posteriors(self.data)
@@ -152,7 +152,7 @@ class DataTests(unittest.TestCase):
         post = badm.posteriors(self.data)
         inflow = post.per_video["L1"]["inflow"]
         self.assertEqual(inflow.a, badm.PRIORS["inflow"].a + 4)
-        self.assertEqual(inflow.b, badm.PRIORS["inflow"].b + 2300)  # views of S1 and S2
+        self.assertEqual(inflow.b, badm.PRIORS["inflow"].b + 2305)  # All linked Shorts, including low views
         self.assertEqual((post.inflow.a, post.inflow.b), (inflow.a, inflow.b))
 
     def test_publish_order_reports_rank_within_the_day(self) -> None:
@@ -184,9 +184,7 @@ class MissingValueTests(unittest.TestCase):
     def test_a_value_studio_did_not_show_is_not_a_zero(self) -> None:
         post = badm.posteriors(self.data)
         self.assertNotIn("comment", post.per_video["L1"])
-        # no record gives L1 a subscription, so the channel's 6 count as direct and L1 has 0 in 100 views
-        self.assertEqual((post.per_video["L1"]["sub"].a, post.per_video["L1"]["sub"].b),
-                         (badm.PRIORS["sub"].a, badm.PRIORS["sub"].b + 100))
+        self.assertNotIn("sub", post.per_video["L1"])
 
     def test_a_long_video_without_shorts_has_no_inflow_rate(self) -> None:
         self.assertNotIn("inflow", badm.posteriors(self.data).per_video["L1"])
@@ -318,7 +316,7 @@ class PendingShortTests(unittest.TestCase):
              "duration_s": 31, "tags": ["t"]},
             {"id": "S_new", "format": "short", "published_at": "2026-12-20T16:30:00+09:00",
              "duration_s": 31, "tags": ["t"]},
-        ], {"S_old": {"views": 1000, "stayed_rate": 0.5, "likes": 2},
+        ], {"S_old": {"views": 1000, "engaged_views": 500, "stayed_rate": 0.5, "likes": 2},
             "S_new": {"views": 0, "stayed_rate": 0.0, "likes": 0}})
 
     def test_a_short_younger_than_an_hour_with_no_views_is_left_out(self) -> None:
@@ -354,7 +352,7 @@ class RateRangeTests(unittest.TestCase):
             badm._long_counts({"views": 10, "impressions": 100, "ctr": 2.5}, 0.0)
 
     def test_rates_on_the_edges_are_accepted(self) -> None:
-        self.assertEqual(badm._short_counts({"views": 10, "stayed_rate": 1.0})["stay"], (10.0, 10.0))
+        self.assertEqual(badm._short_counts({"shown_in_feed": 10, "stayed_rate": 1.0})["stay"], (10.0, 10.0))
         self.assertEqual(badm._long_counts({"views": 0, "impressions": 100, "ctr": 0.0}, 0.0)["click"],
                          (0.0, 100.0))
 
@@ -375,7 +373,7 @@ class PublicMergeTests(unittest.TestCase):
         write(self.root / "videos.json", VIDEOS)
         write(self.root / "snapshots" / "s.json", snapshot("2026-12-21T17:00:00+09:00", 9, 44.0, {
             "L1": {"views": 250, "impressions": 3000, "ctr": 0.025, "avg_view_s": 390, "likes": 2},
-            "S1": {"views": 1200, "stayed_rate": 0.58, "likes": 2},
+            "S1": {"views": 1200, "shown_in_feed": 1500, "engaged_views": 696, "stayed_rate": 0.58, "likes": 2},
             "S2": {"stayed_rate": 0.40, "likes": 4},  # Studio showed "2.1万" and the views were lost
         }))
         _public(self.root, "2026-12-21T18:00:00+09:00", 14, {
@@ -459,15 +457,15 @@ class ObservedSubscriberTests(unittest.TestCase):
     def test_each_video_takes_the_largest_count_any_record_showed(self) -> None:
         self.assertEqual(badm.attributed_subscribers(self._three()), {"A": 4.0, "B": 1.0})
 
-    def test_the_rest_of_the_channel_subscribed_without_a_video(self) -> None:
+    def test_unattributed_residual(self) -> None:
         self.assertEqual(badm.direct_subscribers(self._three()), 9.0)  # 14 - (4 + 1)
 
-    def test_rates_use_the_largest_counts_and_zero_elsewhere(self) -> None:
+    def test_rates_use_observed_counts_and_omit_unknowns(self) -> None:
         post = badm.posteriors(self._three())
         prior = badm.PRIORS["sub"]
         self.assertEqual((post.per_video["A"]["sub"].a, post.per_video["A"]["sub"].b), (prior.a + 4, prior.b + 130))
         self.assertEqual(post.per_video["B"]["sub"].a, prior.a + 1)
-        self.assertEqual(post.per_video["C"]["sub"].a, prior.a)  # never shown: its share sits in the direct 9
+        self.assertNotIn("sub", post.per_video["C"])
 
     def test_more_attributed_than_the_channel_leaves_no_direct(self) -> None:
         data = self._data([("2026-12-21T18:40:00+09:00", 3, {"A": {"views": 100, "subs_gained": 5}}, None)])
@@ -494,7 +492,7 @@ class ObservedSubscriberTests(unittest.TestCase):
         data = self._three()
         self.assertEqual(data.snapshots[1].observer["acting_as"], "geo-video-factory")
         text = report(data, seed=1, draws=20)
-        self.assertIn("動画を見ずに登録した 9 人", text)
+        self.assertIn("差分 9 人の経路は不明", text)
         self.assertIn("acting_as=geo-video-factory", text)
 
 
