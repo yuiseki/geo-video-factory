@@ -1,5 +1,7 @@
 # audience: BADM (Bayesian Audience Discovery Model)
 
+**Studio 観測担当は、収集前に [観測手順書](STUDIO_OBSERVER.md) を確認してください。**
+
 BADM は、再生数、高評価、登録を、最終目的ではなく、潜在需要を推定するための観測として扱う。目的は、長編の総再生時間 4,000 時間と登録者 1,000 人の両方に、できるだけ早く届くことである。考え方はお嬢様の構想メモ (BADM) による。
 
 この文書は、いま実装されている第 1 段のモデルを、記号、数式、日本語の説明で書く。第 1 段は、共役分布で日ごとに事後分布を更新し、企画の候補を Thompson sampling で並べる。
@@ -355,7 +357,7 @@ p(\theta_j) & \text{どちらにも無い (事前分布)}
 
 ## 15. 毎日の流れ
 
-1. Studio が見られるエージェントが、上の形で `snapshots/` に 1 ファイルを足す (6 時間おき)。
+1. Studio 観測担当は観測手順書に従い、各動画の公開後1・6・24・48時間を優先して `snapshots/` に記録する。
    - 公開ページの速報は、`python3 -m audience.public` が `public/` に 30 分おきに足す (母艦の abeat の `geo-video-badm-public`)。
 2. 新しく公開した動画を `videos.json` に、新しい企画を `candidates.json` に足す。
 3. 報告を書き出す。
