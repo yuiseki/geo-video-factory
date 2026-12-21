@@ -24,7 +24,7 @@
 1. python3 aerial.py で国土地理院の全国最新写真（シームレス）を out/photo にキャッシュする。地図上の位置は本編の chapters/ch06.json と ch07.json を参照。
 2. python3 voices.py で台詞と効果音入りの通し音声を作る。各台詞および mix.mp3 は out/本編スラッグ/ショートスラッグ/ に保存する。
 3. python3 render.py で動画を生成し、各公開準備先の video.mp4、title.md、description.txt を更新する。音声は48kHz・192kbpsのMP3をそのまま格納する。2と3は引数に tokyo-konbini/density 等を渡して作品を限定できる。
-4. python3 excerpts.py で上野と祐天寺の本編切り抜きを生成する。
+4. 上野と祐天寺も上記2・3の処理に含む。既存の投稿リンクを維持するためスラッグは -excerpt のまま。excerpts.py は描画用モジュール。橋上の天空率は trial/out/open_sky_decks/ueno、駅写真は work/photos の 102.jpg と 90.jpg を使用。
 5. python3 experiment.py で投稿順と検証表を出力する（openpyxl が必要。記入済みの保護のため表の上書きは禁止）。
 6. python3 verify.py で公開準備先の12本の尺、映像、音声、文書を検査する。
 

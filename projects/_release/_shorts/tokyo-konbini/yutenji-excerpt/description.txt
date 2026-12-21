@@ -1,6 +1,11 @@
-本編の駅前比較から。祐天寺駅と田町駅三田口の周辺で５チェーンを集計。
-店舗 AllThePlaces（CC0）・国土交通省 国土数値情報（駅別乗降客数）・国土地理院 地理院タイル加工・© OpenStreetMap contributors https://www.openstreetmap.org/copyright
-写真 Yutenji-STA Central-Gate、South-Gate：MaedaAkihiko（CC0）／Tamachi station Mita entrance：Nesnad（CC BY 3.0）https://creativecommons.org/licenses/by/3.0/ いずれもWikimedia Commons。
-本編の一部を抜粋し、30秒に収まるよう再生速度を調整しました。
+１日の乗降客数は駅全体の値。店舗数は祐天寺駅前と田町駅三田口付近の各集計中心から半径100mで比較しました。
+乗降客数　国土交通省 国土数値情報を加工
+写真（トリミング）Wikimedia Commons　MaedaAkihiko（CC0）https://commons.wikimedia.org/wiki/File:Yutenji-STA_South-Gate.jpg ／ Nesnad（CC BY 3.0）https://commons.wikimedia.org/wiki/File:Tamachistation-mitaentrance-westentrance-jan27-2015.jpg https://creativecommons.org/licenses/by/3.0/
+
+空中写真　国土地理院 地理院タイルを加工
+対象はセブン-イレブン、ファミリーマート、ローソン、ミニストップ、デイリーヤマザキの５チェーン。駅構内・上階も含みます。
+店舗　AllThePlaces（2026年12月5日取得、CC0）
+メッシュ　総務省統計局 国勢調査2020（e-Stat）
+歩行圏　© OpenStreetMap contributors（Valhalla） https://www.openstreetmap.org/copyright
+#コンビニ #東京 #Shorts
 声　VOICEVOX:雀松朱司
-#Shorts

@@ -86,6 +86,24 @@ meta.update(
         ),
     }
 )
+meta.update(
+    {
+        "ueno-excerpt": (
+            "上野駅の日なた",
+            "冬至  /  パンダ橋",
+            "その他",
+            MINT,
+            "上野駅周辺の地上の最長地点と、別に計算したパンダ橋上の１地点を比較。橋上は地上の順位に含みません。天空率は見上げた半球を水平面に投影したときの空の割合です。",
+        ),
+        "yutenji-excerpt": (
+            "駅前に何店？",
+            "祐天寺駅と田町駅  /  半径100m",
+            "その他",
+            CORAL,
+            "１日の乗降客数は駅全体の値。店舗数は祐天寺駅前と田町駅三田口付近の各集計中心から半径100mで比較しました。\n乗降客数　国土交通省 国土数値情報を加工\n写真（トリミング）Wikimedia Commons　MaedaAkihiko（CC0）https://commons.wikimedia.org/wiki/File:Yutenji-STA_South-Gate.jpg ／ Nesnad（CC BY 3.0）https://commons.wikimedia.org/wiki/File:Tamachistation-mitaentrance-westentrance-jan27-2015.jpg https://creativecommons.org/licenses/by/3.0/",
+        ),
+    }
+)
 sources = [
     "対象はセブン-イレブン、ファミリーマート、ローソン、ミニストップ、デイリーヤマザキの５チェーン。駅構内・上階も含みます。\n店舗　AllThePlaces（2026年12月5日取得、CC0）\nメッシュ　総務省統計局 国勢調査2020（e-Stat）\n歩行圏　© OpenStreetMap contributors（Valhalla） https://www.openstreetmap.org/copyright\n#コンビニ #東京",
     "晴れた冬至の真太陽時８〜16時（太陽が真南の時刻を12時）を10分刻みで試算。国土数値情報の駅の形から200m以内の地上の歩道・広場を約5m間隔で調べ、目の高さは1.5mとしました。樹木や高架の下は実際より日陰に寄る場合があります。\n東京都デジタルツイン実現プロジェクト 3D点群（2024、CC BY 4.0）を加工\n国土交通省 PLATEAU・国土数値情報（鉄道データ）を加工\n地図・歩道　© OpenStreetMap contributors https://www.openstreetmap.org/copyright\n#山手線 #冬至",
@@ -146,7 +164,11 @@ def frame(slug, i):
         from sun import scene
     im = card(slug, j).copy()
     key = stories[slug][1][j][2]
-    if name in ("office", "chains", "six-stations", "kanda-lunch"):
+    if name.endswith("-excerpt"):
+        import excerpts
+
+        pic = excerpts.frame(key, f / 149)
+    elif name in ("office", "chains", "six-stations", "kanda-lunch"):
         from extra import special
 
         pic = special(key, f / 149)

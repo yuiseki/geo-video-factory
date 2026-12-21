@@ -1,3 +1,4 @@
+from voices import stories
 from experiment import order, check
 from pathlib import Path
 import subprocess
@@ -48,3 +49,7 @@ for slug in order:
         check=True,
     )
     print(slug, "OK")
+
+for slug in order[-2:]:
+    assert len(stories[slug][1]) == 6
+    assert "抜粋" not in (base / slug / "description.txt").read_text()

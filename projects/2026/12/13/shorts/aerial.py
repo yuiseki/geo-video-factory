@@ -30,7 +30,7 @@ def project(x, y, z):
 
 
 def tiles(k):
-    z = 18 if k == "pair" else 16
+    z = 18 if k == "pair" else 17 if k in ("bridge", "shops") else 16
     pts = [project(*p, z) for p in pairs[k]]
     x, y = [sum(a) / 2 for a in zip(*pts)]
     a, b = int(x - 1.1), int(y - 1.1)
