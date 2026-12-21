@@ -183,8 +183,9 @@ class MissingValueTests(unittest.TestCase):
 
     def test_a_value_studio_did_not_show_is_not_a_zero(self) -> None:
         post = badm.posteriors(self.data)
-        self.assertNotIn("sub", post.per_video["L1"])
         self.assertNotIn("comment", post.per_video["L1"])
+        # no video shows subs_gained, so the 6 channel subscribers are shared by views (100 and 100)
+        self.assertAlmostEqual(post.per_video["L1"]["sub"].a, badm.PRIORS["sub"].a + 3)
 
     def test_a_long_video_without_shorts_has_no_inflow_rate(self) -> None:
         self.assertNotIn("inflow", badm.posteriors(self.data).per_video["L1"])
@@ -355,6 +356,137 @@ class RateRangeTests(unittest.TestCase):
         self.assertEqual(badm._short_counts({"views": 10, "stayed_rate": 1.0})["stay"], (10.0, 10.0))
         self.assertEqual(badm._long_counts({"views": 0, "impressions": 100, "ctr": 0.0}, 0.0)["click"],
                          (0.0, 100.0))
+
+
+def _public(root: Path, taken_at, subs, videos, source="public") -> None:
+    stamp = taken_at[:16].replace(":", "").replace("-", "-")
+    write(root / "public" / f"{stamp}.json",
+          {"source": source, "taken_at": taken_at, "channel": {"subscribers": subs}, "videos": videos})
+
+
+class PublicMergeTests(unittest.TestCase):
+    """Public-page values sit in public/ marked as such, and fill in what Studio has not caught up with."""
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        write(self.root / "videos.json", VIDEOS)
+        write(self.root / "snapshots" / "s.json", snapshot("2026-12-21T17:00:00+09:00", 9, 44.0, {
+            "L1": {"views": 250, "impressions": 3000, "ctr": 0.025, "avg_view_s": 390, "likes": 2},
+            "S1": {"views": 1200, "stayed_rate": 0.58, "likes": 2},
+            "S2": {"stayed_rate": 0.40, "likes": 4},  # Studio showed "2.1万" and the views were lost
+        }))
+        _public(self.root, "2026-12-21T18:00:00+09:00", 14, {
+            "L1": {"views": 240, "likes": 3},   # the public page lags Studio
+            "S1": {"views": 1300, "likes": 3},
+            "S2": {"views": 2100, "likes": 5},
+        })
+
+    def test_public_snapshots_are_kept_apart_from_studio(self) -> None:
+        data = badm.load(self.root)
+        self.assertEqual(len(data.snapshots), 1)
+        self.assertEqual(len(data.public), 1)
+        self.assertEqual(data.public[0].channel["subscribers"], 14)
+
+    def test_a_file_in_public_must_say_it_is_public(self) -> None:
+        _public(self.root, "2026-12-21T18:30:00+09:00", 14, {}, source="studio")
+        with self.assertRaisesRegex(ValueError, "public"):
+            badm.load(self.root)
+
+    def test_counts_take_the_larger_of_the_two_latest_values(self) -> None:
+        latest = badm.load(self.root).latest
+        self.assertEqual(latest.videos["S1"]["views"], 1300)   # public is newer and larger
+        self.assertEqual(latest.videos["L1"]["views"], 250)    # public lags, Studio kept
+        self.assertEqual(latest.videos["L1"]["likes"], 3)
+        self.assertEqual(latest.videos["S2"]["views"], 2100)   # Studio lost it, public fills in
+
+    def test_rates_and_studio_only_values_come_from_studio(self) -> None:
+        latest = badm.load(self.root).latest
+        self.assertEqual(latest.videos["S1"]["stayed_rate"], 0.58)
+        self.assertEqual(latest.videos["L1"]["impressions"], 3000)
+        self.assertEqual(latest.videos["L1"]["avg_view_s"], 390)
+
+    def test_channel_subscribers_come_from_the_newer_source(self) -> None:
+        latest = badm.load(self.root).latest
+        self.assertEqual(latest.channel["subscribers"], 14)
+        self.assertEqual(latest.channel["watch_hours_12m"], 44.0)
+        self.assertEqual(latest.taken_at.isoformat(), "2026-12-21T18:00:00+09:00")
+
+    def test_public_only_data_loads(self) -> None:
+        (self.root / "snapshots" / "s.json").unlink()
+        latest = badm.load(self.root).latest
+        self.assertEqual(latest.videos["S1"]["views"], 1300)
+
+
+class ChannelSubscriberTests(unittest.TestCase):
+    """Per-video subscriptions arrive late; the channel total is the fast, exact count."""
+
+    def _post(self, subs, values):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        data = _write_data(Path(tmp.name), [
+            {"id": "A", "format": "long", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 900,
+             "tags": ["x"]},
+            {"id": "B", "format": "long", "published_at": "2026-12-13T18:00:00+09:00", "duration_s": 900,
+             "tags": ["y"]},
+        ], values, subs=subs)
+        return badm.posteriors(data)
+
+    def test_unattributed_subscribers_are_shared_by_views(self) -> None:
+        post = self._post(10, {"A": {"views": 300, "subs_gained": 0}, "B": {"views": 100, "subs_gained": 0}})
+        prior = badm.PRIORS["sub"].a
+        self.assertAlmostEqual(post.per_video["A"]["sub"].a, prior + 7.5)
+        self.assertAlmostEqual(post.per_video["B"]["sub"].a, prior + 2.5)
+        self.assertAlmostEqual(post.per_format["long"]["sub"].a, prior + 10)
+
+    def test_attributed_subscribers_stay_on_their_video(self) -> None:
+        post = self._post(5, {"A": {"views": 100, "subs_gained": 2}, "B": {"views": 100, "subs_gained": 0}})
+        prior = badm.PRIORS["sub"].a
+        self.assertAlmostEqual(post.per_video["A"]["sub"].a, prior + 2 + 1.5)
+        self.assertAlmostEqual(post.per_video["B"]["sub"].a, prior + 1.5)
+
+    def test_more_attributed_than_the_channel_total_adds_nothing(self) -> None:
+        post = self._post(1, {"A": {"views": 100, "subs_gained": 3}, "B": {"views": 100}})
+        prior = badm.PRIORS["sub"].a
+        self.assertAlmostEqual(post.per_video["A"]["sub"].a, prior + 3)
+        self.assertAlmostEqual(post.per_video["B"]["sub"].a, prior + 0)
+
+    def test_shares_follow_each_formats_rate(self) -> None:
+        # Shorts here show far more attributed subscribers per view, so they take more of the rest.
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        data = _write_data(Path(tmp.name), [
+            {"id": "L", "format": "long", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 900},
+            {"id": "S", "format": "short", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 30},
+        ], {"L": {"views": 1000, "subs_gained": 0}, "S": {"views": 1000, "subs_gained": 20}}, subs=30)
+        post = badm.posteriors(data)
+        self.assertGreater(post.per_video["S"]["sub"].a, post.per_video["L"]["sub"].a + 20)
+        total = post.per_video["S"]["sub"].a + post.per_video["L"]["sub"].a - 2 * badm.PRIORS["sub"].a
+        self.assertAlmostEqual(total, 30)
+
+
+class FastWatchHoursTests(unittest.TestCase):
+    def test_fast_estimate_sums_views_times_average_view(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        data = _write_data(Path(tmp.name), [
+            {"id": "L1", "format": "long", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 900},
+            {"id": "L2", "format": "long", "published_at": "2026-12-13T18:00:00+09:00", "duration_s": 900},
+            {"id": "S1", "format": "short", "published_at": "2026-12-13T18:00:00+09:00", "duration_s": 30},
+        ], {"L1": {"views": 3600, "avg_view_s": 100}, "L2": {"views": 50},
+            "S1": {"views": 9000, "avg_view_s": 30}}, hours=15)
+        self.assertAlmostEqual(badm.watch_hours_fast(data), 100.0)  # Shorts and L2 (no average) left out
+        self.assertAlmostEqual(badm.current_hours(data), 100.0)    # the larger of Studio's 15 and this
+
+    def test_goal_weights_use_the_current_hours(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        data = _write_data(Path(tmp.name), [
+            {"id": "L1", "format": "long", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 900},
+        ], {"L1": {"views": 3600 * 36, "avg_view_s": 100}}, subs=0, hours=0)  # 3,600 hours
+        w_h, w_s = badm._goal_weights(data)
+        self.assertAlmostEqual(w_h / w_s, 0.1)
 
 
 class ReportTests(unittest.TestCase):

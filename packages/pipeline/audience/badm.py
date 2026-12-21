@@ -46,6 +46,7 @@ from pathlib import Path
 import numpy as np
 
 from audience.conjugate import PRIORS, Beta, Gamma  # noqa: F401 (re-exported for callers)
+from audience.sources import Snapshot, merge
 from audience.thompson import (GOAL_HOURS, GOAL_SUBSCRIBERS, CandidateRow, Pace,  # noqa: F401 (re-exported)
                                _goal_score, _goal_weights, _sample_rate, required_pace, score_matrix,
                                thompson)
@@ -68,21 +69,16 @@ LONG_METRICS = ("click", "like", "comment", "sub", "inflow")
 
 
 @dataclass
-class Snapshot:
-    taken_at: datetime
-    channel: dict
-    videos: dict[str, dict]
-
-
-@dataclass
 class Data:
     videos: dict[str, dict]
-    snapshots: list[Snapshot]
+    snapshots: list[Snapshot]  # Studio, oldest first
     candidates: list[dict] = field(default_factory=list)
+    public: list[Snapshot] = field(default_factory=list)  # public page, oldest first
 
     @property
     def latest(self) -> Snapshot:
-        return self.snapshots[-1]
+        """The latest state, Studio and the public page merged value by value (see sources.py)."""
+        return merge(self.snapshots[-1] if self.snapshots else None, self.public[-1] if self.public else None)
 
 
 def _parse_time(text: str) -> datetime:
@@ -97,16 +93,22 @@ def _read_json(path: Path):
 def load(root: Path) -> Data:
     root = Path(root)
     videos = {v["id"]: v for v in _read_json(root / "videos.json")}
-    snapshots = []
-    for path in sorted((root / "snapshots").glob("*.json")):
-        raw = _read_json(path)
-        snapshots.append(Snapshot(_parse_time(raw["taken_at"]), raw.get("channel", {}), raw.get("videos", {})))
-    if not snapshots:
-        raise ValueError(f"no snapshot in {root / 'snapshots'}")
-    snapshots.sort(key=lambda s: s.taken_at)
+    snapshots, public = _read_snapshots(root / "snapshots"), _read_snapshots(root / "public", source="public")
+    if not snapshots and not public:
+        raise ValueError(f"no snapshot in {root / 'snapshots'} or {root / 'public'}")
     candidates_path = root / "candidates.json"
     candidates = _read_json(candidates_path) if candidates_path.exists() else []
-    return Data(videos, snapshots, candidates)
+    return Data(videos, snapshots, candidates, public)
+
+
+def _read_snapshots(directory: Path, source: str | None = None) -> list[Snapshot]:
+    out = []
+    for path in sorted(directory.glob("*.json")):
+        raw = _read_json(path)
+        if source is not None and raw.get("source") != source:
+            raise ValueError(f"{path} is in {directory.name}/ but does not say \"source\": \"{source}\"")
+        out.append(Snapshot(_parse_time(raw["taken_at"]), raw.get("channel", {}), raw.get("videos", {})))
+    return sorted(out, key=lambda s: s.taken_at)
 
 
 def increments(data: Data) -> dict[str, dict[str, dict[str, float]]]:
@@ -200,6 +202,45 @@ class Posteriors:
     inflow: Gamma  # channel-wide long-form views from the Shorts feed per Shorts view
 
 
+def share_subscribers(snap: Snapshot, observed: dict) -> dict[str, float]:
+    """Subscriptions per video, with the ones no video shows yet shared out.
+
+    Studio attributes a subscription to a video hours or days late, so the channel total N runs
+    ahead of the sum of the per-video counts u_v. The rest U = max(N - sum u_v, 0) is shared among
+    the counted videos in proportion to views times the subscription rate of their format, the
+    rate itself re-estimated from the shared counts until it settles (EM for a Poisson thinning).
+    Without a channel total, nothing is shared and per-video counts stay as Studio showed them.
+    """
+    if "subscribers" not in snap.channel or not observed:
+        return {}
+    attributed = {vid: float(values.get("subs_gained", 0)) for vid, values in snap.videos.items()}
+    rest = max(float(snap.channel["subscribers"]) - sum(attributed.values()), 0.0)
+    views = {vid: float(snap.videos[vid].get("views", 0)) for vid in observed}
+    prior = PRIORS["sub"]
+    rate = {fmt: prior.mean for fmt, _, _ in observed.values()}
+    subs = {vid: attributed.get(vid, 0.0) for vid in observed}
+    for _ in range(100):
+        weight = {vid: views[vid] * rate[observed[vid][0]] for vid in observed}
+        total = sum(weight.values())
+        subs = {vid: attributed.get(vid, 0.0) + (rest * weight[vid] / total if total else 0.0) for vid in observed}
+        rate = {fmt: (prior.a + sum(subs[v] for v in observed if observed[v][0] == fmt))
+                / (prior.b + sum(views[v] for v in observed if observed[v][0] == fmt)) for fmt in rate}
+    return subs
+
+
+def watch_hours_fast(data: Data) -> float:
+    """Long-form watch hours from views times the average view, faster than Studio's 12-month total."""
+    snap = data.latest
+    return sum(float(values.get("views", 0)) * float(values["avg_view_s"]) / 3600
+               for vid, values in snap.videos.items()
+               if data.videos.get(vid, {}).get("format") == "long" and "avg_view_s" in values)
+
+
+def current_hours(data: Data) -> float:
+    """The larger of Studio's watch_hours_12m (days behind) and the fast estimate."""
+    return max(float(data.latest.channel.get("watch_hours_12m", 0)), watch_hours_fast(data))
+
+
 def posteriors(data: Data) -> Posteriors:
     snap = data.latest
     # Undelivered and pending Shorts alike: few views say nothing yet about people.
@@ -210,8 +251,7 @@ def posteriors(data: Data) -> Posteriors:
             shorts_views_by_source[meta["source_long"]] = (
                 shorts_views_by_source.get(meta["source_long"], 0.0) + float(snap.videos.get(vid, {}).get("views", 0)))
 
-    per_video: dict[str, dict[str, Beta | Gamma]] = {}
-    tag_counts: dict[tuple[str, str], dict[str, list[float]]] = {}
+    observed: dict[str, tuple[str, dict, dict[str, tuple[float, float]]]] = {}
     short_views, long_impr, long_views, long_seconds = [], [], 0.0, 0.0
     inflow_count, inflow_exposure = 0.0, 0.0
     for vid, values in snap.videos.items():
@@ -232,6 +272,13 @@ def posteriors(data: Data) -> Posteriors:
             if "inflow" in counts:
                 inflow_count += counts["inflow"][0]
                 inflow_exposure += counts["inflow"][1]
+        observed[vid] = (fmt, meta, counts)
+    for vid, subs in share_subscribers(snap, observed).items():
+        observed[vid][2]["sub"] = (subs, float(snap.videos[vid].get("views", 0)))
+
+    per_video: dict[str, dict[str, Beta | Gamma]] = {}
+    tag_counts: dict[tuple[str, str], dict[str, list[float]]] = {}
+    for vid, (fmt, meta, counts) in observed.items():
         per_video[vid] = {m: _apply(PRIORS[m], c, e) for m, (c, e) in counts.items()}
         for key in [(fmt, tag) for tag in meta.get("tags", [])] + [(fmt, "*")]:
             acc = tag_counts.setdefault(key, {})

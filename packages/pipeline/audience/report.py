@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from audience.badm import (GOAL_HOURS, GOAL_SUBSCRIBERS, JST, Data, posteriors, publish_order,
-                           required_pace, thompson)
+from audience.badm import (GOAL_HOURS, GOAL_SUBSCRIBERS, JST, Data, current_hours, posteriors, publish_order,
+                           required_pace, thompson, watch_hours_fast)
 from audience.conjugate import PRIORS, Beta, Gamma
 
 
@@ -22,11 +22,22 @@ STATUS_NAMES = {"delivered": "配信あり", "undelivered": "未配信", "pendin
 def report(data: Data, seed: int | None = None, draws: int = 2000) -> str:
     post = posteriors(data)
     ch = data.latest.channel
-    hours, subs = float(ch.get("watch_hours_12m", 0)), float(ch.get("subscribers", 0))
+    hours, subs = current_hours(data), float(ch.get("subscribers", 0))
     lines = [f"# BADM の日次報告 ({data.latest.taken_at.astimezone(JST):%Y-%m-%d %H:%M} JST の数字)", ""]
+    lines += ["## 数字の出どころ", ""]
+    for name, snaps in (("Studio", data.snapshots), ("公開ページ", data.public)):
+        when = f"{snaps[-1].taken_at.astimezone(JST):%Y-%m-%d %H:%M} JST" if snaps else "なし"
+        lines.append(f"- {name} の最新: {when}")
+    attributed = sum(float(v.get("subs_gained", 0)) for v in data.latest.videos.values())
+    lines += ["- 再生数、高評価、コメントは、2 つのうち大きいほう。率と平均は Studio。登録者数は新しいほう。",
+              f"- 登録者 {subs:.0f} 人のうち、動画ごとの登録に付いているのは {attributed:.0f} 人。"
+              "残りは再生数と形式ごとの登録率に比例して配っている。", ""]
 
     lines += ["## 目標までのペース", "",
               f"- 現在: 長編の総再生時間 {hours:.1f} 時間 / {GOAL_HOURS:.0f}、登録者 {subs:.0f} 人 / {GOAL_SUBSCRIBERS:.0f}",
+              f"- 再生時間の内訳: Studio の直近 12 か月 {float(ch.get('watch_hours_12m', 0)):.1f} 時間"
+              f" (データの日付 {ch.get('watch_hours_data_date', '不明')})、"
+              f"長編ごとの再生数 × 平均視聴時間の和 {watch_hours_fast(data):.1f} 時間。大きいほうを使う。",
               f"- 長編 1 回あたりの平均視聴時間: {post.long_watch_s / 60:.1f} 分 (これまでの長編の加重平均)"]
     for days in (30, 180, 365):
         p = required_pace(hours, subs, days, post.long_watch_s / 60)

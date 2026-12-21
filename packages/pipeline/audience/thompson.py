@@ -42,8 +42,10 @@ def _goal_weights(data: Data) -> tuple[float, float]:
 
     The goal is met when the slower of the two is met, so the one further behind weighs more.
     """
+    from audience.badm import current_hours  # badm imports this module, so import late
+
     ch = data.latest.channel
-    f_h = max(GOAL_HOURS - float(ch.get("watch_hours_12m", 0)), 0.0) / GOAL_HOURS
+    f_h = max(GOAL_HOURS - current_hours(data), 0.0) / GOAL_HOURS
     f_s = max(GOAL_SUBSCRIBERS - float(ch.get("subscribers", 0)), 0.0) / GOAL_SUBSCRIBERS
     total = f_h + f_s
     return (0.0, 0.0) if total == 0 else (f_h / total, f_s / total)
