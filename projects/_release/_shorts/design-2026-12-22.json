@@ -1,0 +1,122 @@
+[
+  {
+    "order": 1,
+    "slug": "tokaido-hakone/eruption-802",
+    "title": "平安時代、富士山の噴火で東海道が１年だけ変わった？",
+    "features": {
+      "batch": "20261222",
+      "cell": "111",
+      "history_hook": true,
+      "transport": true,
+      "terrain_opening": true
+    }
+  },
+  {
+    "order": 2,
+    "slug": "mt-fuji-disappear/two-sunsets",
+    "title": "東京でダイヤモンド富士が年に２度見えるのはなぜ？",
+    "features": {
+      "batch": "20261222",
+      "cell": "000",
+      "history_hook": false,
+      "transport": false,
+      "terrain_opening": false
+    }
+  },
+  {
+    "order": 3,
+    "slug": "tokaido-hakone/tsubame",
+    "title": "昭和の超特急「燕」は、なぜ走りながら機関車を切り離した？",
+    "features": {
+      "batch": "20261222",
+      "cell": "110",
+      "history_hook": true,
+      "transport": true,
+      "terrain_opening": false
+    }
+  },
+  {
+    "order": 4,
+    "slug": "tokaido-hakone/lake-dam",
+    "title": "箱根の芦ノ湖、川をせき止めたのは何？",
+    "features": {
+      "batch": "20261222",
+      "cell": "001",
+      "history_hook": false,
+      "transport": false,
+      "terrain_opening": true
+    }
+  },
+  {
+    "order": 5,
+    "slug": "mt-fuji-disappear/edo-teahouse",
+    "title": "江戸時代、茶屋のお客がそろって外を見るのはなぜ？",
+    "features": {
+      "batch": "20261222",
+      "cell": "100",
+      "history_hook": true,
+      "transport": false,
+      "terrain_opening": false
+    }
+  },
+  {
+    "order": 6,
+    "slug": "tokaido-hakone/limit",
+    "title": "箱根を越える線路、坂のきつさを制限するとどうなる？",
+    "features": {
+      "batch": "20261222",
+      "cell": "011",
+      "history_hook": false,
+      "transport": true,
+      "terrain_opening": true
+    }
+  },
+  {
+    "order": 7,
+    "slug": "shibuya-complex-valley/ginza-section",
+    "title": "渋谷の地下鉄、地面を下げたら何階に出る？",
+    "features": {
+      "batch": "20261222",
+      "cell": "010",
+      "history_hook": false,
+      "transport": true,
+      "terrain_opening": false
+    }
+  },
+  {
+    "order": 8,
+    "slug": "mt-fuji-disappear/meguro-two",
+    "title": "江戸時代の目黒、富士山が見えるのに、なぜ富士塚を築いた？",
+    "features": {
+      "batch": "20261222",
+      "cell": "101",
+      "history_hook": true,
+      "transport": false,
+      "terrain_opening": true
+    }
+  },
+  {
+    "order": 9,
+    "slug": "mt-fuji-disappear/foreground",
+    "title": "東京から富士山のすそ野が見えないのは、ビルのせい？",
+    "features": {
+      "batch": "20261222",
+      "cell": "001",
+      "history_hook": false,
+      "transport": false,
+      "terrain_opening": true
+    }
+  },
+  {
+    "order": 10,
+    "slug": "tokaido-hakone/tanna-water",
+    "title": "昭和の丹那トンネル、列車が通らない穴のほうが長い？",
+    "features": {
+      "batch": "20261222",
+      "cell": "110",
+      "history_hook": true,
+      "transport": true,
+      "terrain_opening": false
+    }
+  }
+]
