@@ -13,7 +13,7 @@ be read every few minutes. The latest state takes, value by value:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 
 RATE_FIELDS = frozenset({"ctr", "stayed_rate", "avg_view_s"})
@@ -24,6 +24,9 @@ class Snapshot:
     taken_at: datetime
     channel: dict
     videos: dict[str, dict]
+    # Who read Studio and in which state, e.g. {"account": "editor", "acting_as": "geo-video-factory"}.
+    # Studio shows a video's subscriptions differently by observer, so the record keeps it.
+    observer: dict = field(default_factory=dict)
 
 
 def _merge_video(studio: dict, public: dict) -> dict:

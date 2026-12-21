@@ -184,8 +184,9 @@ class MissingValueTests(unittest.TestCase):
     def test_a_value_studio_did_not_show_is_not_a_zero(self) -> None:
         post = badm.posteriors(self.data)
         self.assertNotIn("comment", post.per_video["L1"])
-        # no video shows subs_gained, so the 6 channel subscribers are shared by views (100 and 100)
-        self.assertAlmostEqual(post.per_video["L1"]["sub"].a, badm.PRIORS["sub"].a + 3)
+        # no record gives L1 a subscription, so the channel's 6 count as direct and L1 has 0 in 100 views
+        self.assertEqual((post.per_video["L1"]["sub"].a, post.per_video["L1"]["sub"].b),
+                         (badm.PRIORS["sub"].a, badm.PRIORS["sub"].b + 100))
 
     def test_a_long_video_without_shorts_has_no_inflow_rate(self) -> None:
         self.assertNotIn("inflow", badm.posteriors(self.data).per_video["L1"])
@@ -419,80 +420,82 @@ class PublicMergeTests(unittest.TestCase):
         self.assertEqual(latest.videos["S1"]["views"], 1300)
 
 
-class ChannelSubscriberTests(unittest.TestCase):
-    """Per-video subscriptions arrive late; the channel total is the fast, exact count."""
+class ObservedSubscriberTests(unittest.TestCase):
+    """Studio shows a video's subscriptions differently by account and state, and late.
 
-    def _post(self, subs, values):
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        data = _write_data(Path(tmp.name), [
-            {"id": "A", "format": "long", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 900,
-             "tags": ["x"]},
-            {"id": "B", "format": "long", "published_at": "2026-12-13T18:00:00+09:00", "duration_s": 900,
-             "tags": ["y"]},
-        ], values, subs=subs)
-        return badm.posteriors(data)
+    A video's subscriptions are the largest any record has shown; the channel total minus their sum
+    is the number who subscribed without watching a video.
+    """
 
-    def test_unattributed_subscribers_are_shared_by_views(self) -> None:
-        post = self._post(10, {"A": {"views": 300, "subs_gained": 0}, "B": {"views": 100, "subs_gained": 0}})
-        prior = badm.PRIORS["sub"].a
-        self.assertAlmostEqual(post.per_video["A"]["sub"].a, prior + 7.5)
-        self.assertAlmostEqual(post.per_video["B"]["sub"].a, prior + 2.5)
-        self.assertAlmostEqual(post.per_format["long"]["sub"].a, prior + 10)
+    VIDEOS = [{"id": vid, "format": "long", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 900}
+              for vid in ("A", "B", "C")]
 
-    def test_attributed_subscribers_stay_on_their_video(self) -> None:
-        post = self._post(5, {"A": {"views": 100, "subs_gained": 2}, "B": {"views": 100, "subs_gained": 0}})
-        prior = badm.PRIORS["sub"].a
-        self.assertAlmostEqual(post.per_video["A"]["sub"].a, prior + 2 + 1.5)
-        self.assertAlmostEqual(post.per_video["B"]["sub"].a, prior + 1.5)
-
-    def test_more_attributed_than_the_channel_total_adds_nothing(self) -> None:
-        post = self._post(1, {"A": {"views": 100, "subs_gained": 3}, "B": {"views": 100}})
-        prior = badm.PRIORS["sub"].a
-        self.assertAlmostEqual(post.per_video["A"]["sub"].a, prior + 3)
-        self.assertAlmostEqual(post.per_video["B"]["sub"].a, prior + 0)
-
-    def test_shares_follow_each_formats_rate(self) -> None:
-        # Shorts here show far more attributed subscribers per view, so they take more of the rest.
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        data = _write_data(Path(tmp.name), [
-            {"id": "L", "format": "long", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 900},
-            {"id": "S", "format": "short", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 30},
-        ], {"L": {"views": 1000, "subs_gained": 0}, "S": {"views": 1000, "subs_gained": 20}}, subs=30)
-        post = badm.posteriors(data)
-        self.assertGreater(post.per_video["S"]["sub"].a, post.per_video["L"]["sub"].a + 20)
-        total = post.per_video["S"]["sub"].a + post.per_video["L"]["sub"].a - 2 * badm.PRIORS["sub"].a
-        self.assertAlmostEqual(total, 30)
-
-
-class DirectSubscriberTests(unittest.TestCase):
-    """People can subscribe from the channel page without watching any video."""
-
-    def _data(self, channel_json=None):
+    def _data(self, records, public_subs=None):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        if channel_json is not None:
-            write(root / "channel.json", channel_json)
-        return _write_data(root, [
-            {"id": "A", "format": "long", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 900},
-        ], {"A": {"views": 100, "subs_gained": 1}}, subs=10)
+        write(root / "videos.json", self.VIDEOS)
+        for i, (taken_at, subs, videos, observer) in enumerate(records):
+            snap = snapshot(taken_at, subs, 40.0, videos)
+            if observer:
+                snap["observer"] = observer
+            write(root / "snapshots" / f"{i}.json", snap)
+        if public_subs is not None:
+            _public(root, "2026-12-21T19:00:00+09:00", public_subs, {})
+        return badm.load(root)
 
-    def test_direct_subscribers_are_not_shared_out_to_videos(self) -> None:
-        data = self._data({"direct_subscribers": 2})
-        self.assertEqual(data.direct_subscribers, 2)
-        post = badm.posteriors(data)
-        self.assertAlmostEqual(post.per_video["A"]["sub"].a, badm.PRIORS["sub"].a + 8)  # 10 - 2
+    def _three(self):
+        editor = {"account": "editor", "acting_as": "default"}
+        switched = {"account": "editor", "acting_as": "geo-video-factory"}
+        return self._data([
+            ("2026-12-21T17:49:00+09:00", 12, {"A": {"views": 100, "subs_gained": 0},
+                                               "B": {"views": 100, "subs_gained": 1}, "C": {"views": 100}}, editor),
+            ("2026-12-21T18:40:00+09:00", 14, {"A": {"views": 120, "subs_gained": 4},
+                                               "B": {"views": 110, "subs_gained": 0}, "C": {"views": 100}}, switched),
+            ("2026-12-21T18:50:00+09:00", 14, {"A": {"views": 130, "subs_gained": 0},
+                                               "B": {"views": 120, "subs_gained": 0}, "C": {"views": 100}}, editor),
+        ])
 
-    def test_without_the_file_everyone_came_from_a_video(self) -> None:
-        data = self._data()
-        self.assertEqual(data.direct_subscribers, 0)
-        self.assertAlmostEqual(badm.posteriors(data).per_video["A"]["sub"].a, badm.PRIORS["sub"].a + 10)
+    def test_each_video_takes_the_largest_count_any_record_showed(self) -> None:
+        self.assertEqual(badm.attributed_subscribers(self._three()), {"A": 4.0, "B": 1.0})
 
-    def test_the_report_says_how_many_came_directly(self) -> None:
+    def test_the_rest_of_the_channel_subscribed_without_a_video(self) -> None:
+        self.assertEqual(badm.direct_subscribers(self._three()), 9.0)  # 14 - (4 + 1)
+
+    def test_rates_use_the_largest_counts_and_zero_elsewhere(self) -> None:
+        post = badm.posteriors(self._three())
+        prior = badm.PRIORS["sub"]
+        self.assertEqual((post.per_video["A"]["sub"].a, post.per_video["A"]["sub"].b), (prior.a + 4, prior.b + 130))
+        self.assertEqual(post.per_video["B"]["sub"].a, prior.a + 1)
+        self.assertEqual(post.per_video["C"]["sub"].a, prior.a)  # never shown: its share sits in the direct 9
+
+    def test_more_attributed_than_the_channel_leaves_no_direct(self) -> None:
+        data = self._data([("2026-12-21T18:40:00+09:00", 3, {"A": {"views": 100, "subs_gained": 5}}, None)])
+        self.assertEqual(badm.direct_subscribers(data), 0.0)
+
+    def test_the_channel_total_may_come_from_the_public_page(self) -> None:
+        data = self._data([("2026-12-21T18:40:00+09:00", 14, {"A": {"views": 100, "subs_gained": 4}}, None)],
+                          public_subs=15)
+        self.assertEqual(badm.direct_subscribers(data), 11.0)
+
+    def test_without_a_channel_total_a_missing_count_stays_missing(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        write(root / "videos.json", self.VIDEOS)
+        write(root / "snapshots" / "s.json", {"taken_at": "2026-12-21T18:40:00+09:00", "channel": {},
+                                              "videos": {"A": {"views": 100, "subs_gained": 2}, "B": {"views": 100}}})
+        post = badm.posteriors(badm.load(root))
+        self.assertEqual(post.per_video["A"]["sub"].a, badm.PRIORS["sub"].a + 2)
+        self.assertNotIn("sub", post.per_video["B"])
+
+    def test_the_observer_is_kept_and_reported(self) -> None:
         from audience.report import report
-        self.assertIn("動画を見ずに登録した 2 人", report(self._data({"direct_subscribers": 2}), seed=1, draws=20))
+        data = self._three()
+        self.assertEqual(data.snapshots[1].observer["acting_as"], "geo-video-factory")
+        text = report(data, seed=1, draws=20)
+        self.assertIn("動画を見ずに登録した 9 人", text)
+        self.assertIn("acting_as=geo-video-factory", text)
 
 
 class FastWatchHoursTests(unittest.TestCase):

@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from audience.badm import (GOAL_HOURS, GOAL_SUBSCRIBERS, JST, Data, current_hours, posteriors, publish_order,
-                           required_pace, thompson, watch_hours_fast)
+from audience.badm import (GOAL_HOURS, GOAL_SUBSCRIBERS, JST, Data, attributed_subscribers, current_hours,
+                           direct_subscribers, posteriors, publish_order, required_pace, thompson,
+                           watch_hours_fast)
 from audience.conjugate import PRIORS, Beta, Gamma
 
 
@@ -28,11 +29,13 @@ def report(data: Data, seed: int | None = None, draws: int = 2000) -> str:
     for name, snaps in (("Studio", data.snapshots), ("公開ページ", data.public)):
         when = f"{snaps[-1].taken_at.astimezone(JST):%Y-%m-%d %H:%M} JST" if snaps else "なし"
         lines.append(f"- {name} の最新: {when}")
-    attributed = sum(float(v.get("subs_gained", 0)) for v in data.latest.videos.values())
-    lines += ["- 再生数、高評価、コメントは、2 つのうち大きいほう。率と平均は Studio。登録者数は新しいほう。",
-              f"- 登録者 {subs:.0f} 人のうち、動画を見ずに登録した {data.direct_subscribers:.0f} 人 (channel.json) は"
-              f"動画に配らない。動画ごとの登録に付いているのは {attributed:.0f} 人。"
-              "残りは再生数と形式ごとの登録率に比例して配っている。", ""]
+    observers = {", ".join(f"{k}={v}" for k, v in sorted(snap.observer.items())) or "記録なし"
+                 for snap in data.snapshots}
+    attributed = sum(attributed_subscribers(data).values())
+    lines += [f"- Studio を読んだ観測者: {'、'.join(sorted(observers))}",
+              "- 再生数、高評価、コメントは、2 つのうち大きいほう。率と平均は Studio。登録者数は新しいほう。",
+              f"- 登録者 {subs:.0f} 人のうち、動画ごとの登録 (どの記録でも最大の値) の合計は {attributed:.0f} 人。"
+              f"残りの動画を見ずに登録した {direct_subscribers(data):.0f} 人は、どの動画にも数えない。", ""]
 
     lines += ["## 目標までのペース", "",
               f"- 現在: 長編の総再生時間 {hours:.1f} 時間 / {GOAL_HOURS:.0f}、登録者 {subs:.0f} 人 / {GOAL_SUBSCRIBERS:.0f}",
