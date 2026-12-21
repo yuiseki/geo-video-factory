@@ -466,6 +466,35 @@ class ChannelSubscriberTests(unittest.TestCase):
         self.assertAlmostEqual(total, 30)
 
 
+class DirectSubscriberTests(unittest.TestCase):
+    """People can subscribe from the channel page without watching any video."""
+
+    def _data(self, channel_json=None):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        if channel_json is not None:
+            write(root / "channel.json", channel_json)
+        return _write_data(root, [
+            {"id": "A", "format": "long", "published_at": "2026-12-12T18:00:00+09:00", "duration_s": 900},
+        ], {"A": {"views": 100, "subs_gained": 1}}, subs=10)
+
+    def test_direct_subscribers_are_not_shared_out_to_videos(self) -> None:
+        data = self._data({"direct_subscribers": 2})
+        self.assertEqual(data.direct_subscribers, 2)
+        post = badm.posteriors(data)
+        self.assertAlmostEqual(post.per_video["A"]["sub"].a, badm.PRIORS["sub"].a + 8)  # 10 - 2
+
+    def test_without_the_file_everyone_came_from_a_video(self) -> None:
+        data = self._data()
+        self.assertEqual(data.direct_subscribers, 0)
+        self.assertAlmostEqual(badm.posteriors(data).per_video["A"]["sub"].a, badm.PRIORS["sub"].a + 10)
+
+    def test_the_report_says_how_many_came_directly(self) -> None:
+        from audience.report import report
+        self.assertIn("動画を見ずに登録した 2 人", report(self._data({"direct_subscribers": 2}), seed=1, draws=20))
+
+
 class FastWatchHoursTests(unittest.TestCase):
     def test_fast_estimate_sums_views_times_average_view(self) -> None:
         tmp = tempfile.TemporaryDirectory()

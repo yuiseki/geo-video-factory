@@ -30,7 +30,8 @@ def report(data: Data, seed: int | None = None, draws: int = 2000) -> str:
         lines.append(f"- {name} の最新: {when}")
     attributed = sum(float(v.get("subs_gained", 0)) for v in data.latest.videos.values())
     lines += ["- 再生数、高評価、コメントは、2 つのうち大きいほう。率と平均は Studio。登録者数は新しいほう。",
-              f"- 登録者 {subs:.0f} 人のうち、動画ごとの登録に付いているのは {attributed:.0f} 人。"
+              f"- 登録者 {subs:.0f} 人のうち、動画を見ずに登録した {data.direct_subscribers:.0f} 人 (channel.json) は"
+              f"動画に配らない。動画ごとの登録に付いているのは {attributed:.0f} 人。"
               "残りは再生数と形式ごとの登録率に比例して配っている。", ""]
 
     lines += ["## 目標までのペース", "",

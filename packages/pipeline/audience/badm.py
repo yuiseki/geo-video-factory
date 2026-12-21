@@ -74,6 +74,7 @@ class Data:
     snapshots: list[Snapshot]  # Studio, oldest first
     candidates: list[dict] = field(default_factory=list)
     public: list[Snapshot] = field(default_factory=list)  # public page, oldest first
+    direct_subscribers: float = 0.0  # subscribed from the channel page without watching a video
 
     @property
     def latest(self) -> Snapshot:
@@ -98,7 +99,9 @@ def load(root: Path) -> Data:
         raise ValueError(f"no snapshot in {root / 'snapshots'} or {root / 'public'}")
     candidates_path = root / "candidates.json"
     candidates = _read_json(candidates_path) if candidates_path.exists() else []
-    return Data(videos, snapshots, candidates, public)
+    channel_path = root / "channel.json"
+    direct = float(_read_json(channel_path).get("direct_subscribers", 0)) if channel_path.exists() else 0.0
+    return Data(videos, snapshots, candidates, public, direct)
 
 
 def _read_snapshots(directory: Path, source: str | None = None) -> list[Snapshot]:
@@ -202,11 +205,13 @@ class Posteriors:
     inflow: Gamma  # channel-wide long-form views from the Shorts feed per Shorts view
 
 
-def share_subscribers(snap: Snapshot, observed: dict) -> dict[str, float]:
+def share_subscribers(snap: Snapshot, observed: dict, direct: float = 0.0) -> dict[str, float]:
     """Subscriptions per video, with the ones no video shows yet shared out.
 
     Studio attributes a subscription to a video hours or days late, so the channel total N runs
-    ahead of the sum of the per-video counts u_v. The rest U = max(N - sum u_v, 0) is shared among
+    ahead of the sum of the per-video counts u_v. People who subscribed from the channel page
+    without watching any video (`direct`, known only from the owner) are taken out first.
+    The rest U = max(N - direct - sum u_v, 0) is shared among
     the counted videos in proportion to views times the subscription rate of their format, the
     rate itself re-estimated from the shared counts until it settles (EM for a Poisson thinning).
     Without a channel total, nothing is shared and per-video counts stay as Studio showed them.
@@ -214,7 +219,7 @@ def share_subscribers(snap: Snapshot, observed: dict) -> dict[str, float]:
     if "subscribers" not in snap.channel or not observed:
         return {}
     attributed = {vid: float(values.get("subs_gained", 0)) for vid, values in snap.videos.items()}
-    rest = max(float(snap.channel["subscribers"]) - sum(attributed.values()), 0.0)
+    rest = max(float(snap.channel["subscribers"]) - direct - sum(attributed.values()), 0.0)
     views = {vid: float(snap.videos[vid].get("views", 0)) for vid in observed}
     prior = PRIORS["sub"]
     rate = {fmt: prior.mean for fmt, _, _ in observed.values()}
@@ -273,7 +278,7 @@ def posteriors(data: Data) -> Posteriors:
                 inflow_count += counts["inflow"][0]
                 inflow_exposure += counts["inflow"][1]
         observed[vid] = (fmt, meta, counts)
-    for vid, subs in share_subscribers(snap, observed).items():
+    for vid, subs in share_subscribers(snap, observed, data.direct_subscribers).items():
         observed[vid][2]["sub"] = (subs, float(snap.videos[vid].get("views", 0)))
 
     per_video: dict[str, dict[str, Beta | Gamma]] = {}
