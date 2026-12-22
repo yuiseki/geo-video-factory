@@ -126,7 +126,7 @@ def main() -> None:
                 d.rounded_rectangle((bx0, yy + 44, bx0 + wb, yy + 74), radius=5, fill=C.col_a(C.WHITE, a))
                 C.text(d, (bx0 + wb + 12, yy + 59), f"{vb}%", 26, fill=C.WHITE if city == "上越(高田)" else C.CORAL, anchor="lm", alpha=a)
 
-            # 右: ゼロ回都市の跳ね上がり（24都市 / 65年で 3→21都市）
+            # 右: ゼロ回都市の跳ね上がり（24都市 / 降雪 59 年で 3、積雪 65 年で 21）
             u24 = C.ramp(t, t_zero24, 0.45)
             u21 = C.ramp(t, t_zero21, 0.45)
             u7x = C.ramp(t, t_7x, 0.45)
@@ -134,7 +134,7 @@ def main() -> None:
             C.text(d, (1004, 180), "積雪ゼロ回の県庁所在地", 26, fill=C.PALE, alpha=u24)
             C.text(d, (1004, 224), "30年間ゼロ：24 都市", 40, fill=C.CORAL, kind="serif_b", alpha=u24)
             if u21 > 0.02:
-                C.text(d, (1004, 294), "65年間（1961–2025）でも", 24, fill=C.PALE, alpha=u21)
+                C.text(d, (1004, 294), "長い記録（降雪59年・積雪65年）でも", 24, fill=C.PALE, alpha=u21)
                 C.text(d, (1004, 330), "3都市 → 21都市", 58, fill=C.WHITE, kind="serif_b", alpha=u21)
                 if u7x > 0.02:
                     d.rounded_rectangle((1560, 332, 1824, 404), radius=12, fill=C.col_a(C.RED, u7x))

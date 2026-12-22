@@ -1,4 +1,4 @@
-"""第3章: 「雪が降った」で見る47都市の地図 — 定義A日本地図 + 47県庁所在地ランキング & 65年ゼロ回比較。"""
+"""第3章: 「雪が降った」で見る47都市の地図 — 定義A日本地図 + 47県庁所在地ランキング & 59年ゼロ回比較。"""
 from __future__ import annotations
 
 import argparse
@@ -116,7 +116,7 @@ def main() -> None:
             d.rectangle((mx + 34 + k * 9, my + v_map.h - 44, mx + 44 + k * 9, my + v_map.h - 30), fill=c_bar)
         C.text(d, (mx + 294, my + v_map.h - 38), "0% → 100%", 16, fill=C.CYAN, anchor="lm")
 
-        # 右パネル: 前半＝上位10都市、後半＝下位＆65年ゼロ回比較
+        # 右パネル: 前半＝上位10都市、後半＝下位＆59年ゼロ回比較
         rx0, rx1 = 924, 1864
         if t < t_low:
             C.card(d, (rx0, 150, rx1, 906), fill=C.CARD_DARK, outline=C.GRID)
@@ -140,7 +140,7 @@ def main() -> None:
                 d.rounded_rectangle((bar_x0, yy + 10, bar_x0 + bw, yy + 50), radius=6, fill=C.col_a(col, a))
                 C.text(d, (bar_x0 + bw + 14, yy + 30), f"{val}%", 28, fill=col, anchor="lm", alpha=a)
         else:
-            # 後半: 下位都市 + 65年ゼロ回比較
+            # 後半: 下位都市 + 59年ゼロ回比較
             u_l = C.ramp(t, t_low, 0.45)
             C.card(d, (rx0, 150, rx1, 560), alpha=u_l, fill=C.CARD_DARK, outline=C.GRID)
             C.text(d, (rx0 + 30, 174), "定義A 下位の県庁所在地（1991–2020年・30年間）", 26, fill=C.WHITE, alpha=u_l)
@@ -154,7 +154,7 @@ def main() -> None:
                 ],
             )
 
-            # 下段: 65年間でゼロ回の比較カード
+            # 下段: 59年間でゼロ回の比較カード
             u_65 = C.ramp(t, t_65y, 0.5)
             C.card(d, (rx0, 586, rx0 + 454, 906), alpha=u_65, fill=C.CARD, outline=C.CYAN, width=3)
             C.text(d, (rx0 + 28, 610), "定義A（59年間：1967–2025）", 23, fill=C.CYAN, alpha=u_65)

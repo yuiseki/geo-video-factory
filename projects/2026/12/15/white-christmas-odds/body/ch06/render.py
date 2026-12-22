@@ -1,4 +1,4 @@
-"""第6章: 南なのに、東京より5倍降る街 — 西日本緯度逆転マップ、65年約5倍・12月雪日数10倍、北西季節風経路、降るが積もらない対比。"""
+"""第6章: 南なのに、東京より5倍降る街 — 西日本緯度逆転マップ、59年約5倍・12月雪日数10倍、北西季節風経路、降るが積もらない対比。"""
 from __future__ import annotations
 
 import argparse
@@ -45,7 +45,7 @@ def main() -> None:
         d = ImageDraw.Draw(im, "RGBA")
 
         if t < t_scene2:
-            # --- Scene 1: 緯度逆転マップ ＋ 30年・65年定義A比較（約5倍） ---
+            # --- Scene 1: 緯度逆転マップ ＋ 30年・59年定義A比較（約5倍） ---
             mx, my = 48, 162
             im.paste(map_west, (mx, my))
             d = ImageDraw.Draw(im, "RGBA")
@@ -82,7 +82,7 @@ def main() -> None:
             wpin("長崎", "17%", t_30y + 9.5, -14, 16, True, C.CORAL)
             wpin("熊本", "17%", t_30y + 10.2, 14, 14, False, C.CORAL)
 
-            # 右パネル: 上段 30年定義A、下段 65年定義A（約5倍）
+            # 右パネル: 上段 30年定義A、下段 59年定義A（約5倍）
             rx0, rx1 = 958, 1864
             C.card(d, (rx0, 162, rx1, 566), fill=C.CARD_DARK, outline=C.GRID)
             C.text(d, (rx0 + 28, 186), "定義A 確率比較（1991–2020年・30年間）", 26, fill=C.WHITE)

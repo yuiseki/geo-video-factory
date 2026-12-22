@@ -120,13 +120,13 @@ def main() -> None:
             C.credit_bar(d, C.CREDIT_UK)
         else:
             # --- Scene 2: 今回の検証に使う 3つの定義 ＋ UK式参考 ---
-            C.header(d, "日本列島を数え直す 3つの定義（＋イギリス式）", "気象庁 158地点（1991–2025年）＋ 47県庁所在地（1961–2025年・65年分）", accent=C.CYAN)
+            C.header(d, "日本列島を数え直す 3つの定義（＋イギリス式）", "気象庁 158地点（1991–2025年）＋ 47県庁所在地（積雪 1961–2025年・降雪 1967–2025年）", accent=C.CYAN)
 
             # 上部データ規模帯
             u_d = C.ramp(t, t_data, 0.45)
             C.card(d, (56, 152, 1864, 240), alpha=u_d, fill=C.CARD_DARK, outline=C.GRID)
             C.text(d, (96, 196), "使用データ：", 25, fill=C.MUTED, anchor="lm", alpha=u_d)
-            C.text(d, (240, 196), "気象庁「過去の気象データ検索」日別値  158地点（平年期間 1991–2020）× 47県庁所在地（65年間）", 25, fill=C.WHITE, anchor="lm", alpha=u_d)
+            C.text(d, (240, 196), "気象庁「過去の気象データ検索」日別値  158地点（平年期間 1991–2020）× 47県庁所在地（積雪65年間・降雪59年間）", 25, fill=C.WHITE, anchor="lm", alpha=u_d)
 
             defs = [
                 (t_defA, "定義 A", "雪が降った", C.CYAN, [
