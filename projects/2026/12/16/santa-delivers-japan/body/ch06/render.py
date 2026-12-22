@@ -33,6 +33,7 @@ T = [ch.at(i) for i in range(12)]
 T_ISS_END = ch.at(4, "サンタノ")
 T_ANS = ch.at(9, "マニアイマス")
 T_FINAL = T_ANS - 0.6      # the mysteries come back just before "間に合います"
+T_NEXT = ch.at(10, "アナタノ")   # the answered mysteries stay a little into the next line
 FADE = 0.3
 
 SPEED_ISS = 27_600
@@ -367,10 +368,10 @@ def scene_next(t):
     im = japan_bg().copy()
     veil(im, 0.6)
     d = ImageDraw.Draw(im, "RGBA")
-    a = P(t, T[10])
+    a = P(t, T_NEXT)
     c.card(d, (260, 130, 1660, 540), alpha=a)
     text(d, (960, 215), "サンタがあなたの街の上を通るのは", 56, anchor="mm", alpha=a, fill=PALE)
-    text(d, (960, 345), "何時ごろ？", int(150 * pop(t, T[10] + 0.2)), anchor="mm", alpha=a, bold=True, stroke=5)
+    text(d, (960, 345), "何時ごろ？", int(150 * pop(t, T_NEXT + 0.2)), anchor="mm", alpha=a, bold=True, stroke=5)
     t1 = ch.at(10, "ドオガノ")
     text(d, (960, 475), "動画の最後に、街ごとの時刻を出します", 48, anchor="mm", alpha=P(t, t1), fill=HILITE, bold=True)
     b = P(t, T[11])
@@ -391,7 +392,7 @@ SCENES = [
     (T[7], scene_earth, c.credits(CREDIT_PHYS, c.CREDIT_EARTH)),
     (T[8], scene_diagram, c.credits(c.CREDIT_CENSUS, c.CREDIT_ROUTE, c.CREDIT_EARTH)),
     (T_FINAL, scene_mystery_last, c.credits(c.CREDIT_CENSUS, c.CREDIT_EARTH)),
-    (T[10], scene_next, c.credits(c.CREDIT_CENSUS, c.CREDIT_EARTH)),
+    (T_NEXT, scene_next, c.credits(c.CREDIT_CENSUS, c.CREDIT_EARTH)),
 ]
 
 
