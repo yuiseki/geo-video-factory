@@ -126,7 +126,7 @@ def build(ch):
         t1 = ch.at(8, "東京の中心")
         c.circle(x, y, 200 * max(0.01, pop(t, t1)), RED, 1, 7)
         c.legend(LEGEND_SOUND, 90, 560)
-        c.note("計算の条件（鐘の大きさ、夜の騒音、建物）は、このあと説明する。", 90, 780)
+        c.note("計算の条件は、このあと説明する。", 90, 780)
 
     def plan(c, t):
         c.bg(bg)

@@ -396,10 +396,8 @@ def photo_credit(name: str) -> str:
 
 @lru_cache(maxsize=1)
 def paper_bg() -> Image.Image:
-    """図の背景。中央がわずかに明るいだけの無地。"""
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    g = np.clip(1.16 - 0.42 * np.hypot((xx / W - 0.5) * 1.2, yy / H - 0.42), 0.8, 1.16)[..., None]
-    return Image.fromarray((np.array(BG, np.float32) * g).astype(np.uint8))
+    """図の背景。無地 (暗い濃淡は、書き出すと輪の縞になる)。"""
+    return Image.new("RGB", (W, H), BG)
 
 
 # ---------------------------------------------------------------- データと地図

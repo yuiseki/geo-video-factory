@@ -3,15 +3,18 @@
 - 段階: Production
 - 判断: Go
 - 理由: 地理院の地図記号で寺の位置を宗教統計調査の 87 % まで揃え (都道府県ごとの相関 0.987)、国勢調査 250 m メッシュと重ねて「寺から 1 km 以内 83 %、家の中で聞こえるのは 25〜53 %」という答えが出た。Packaging（タイトル 7 案・サムネ 6 案）および Prototyping（冒頭 38.6 秒動画 `opening/candidates/opening.mp4`）を経てアイデアを卒業し、`projects/2026/12/15/joya-no-kane/` へ移動。全 9 章・127 セリフ（6,524 文字）の本編台本 (`script.md`) を一次資料・実測値のみに基づいて執筆し、`yomiyasu`・`nihongo`・`natural-japanese` の各チェックを通して仕上げた。
-- 確かめた成果物: idea.md、research/findings.md、research/trivia.md、trial/01〜08、trial/out/、titles.md (7 案)、thumbs.md (6 案)、packaging/thumbs.py、thumbnails/candidates/ (A〜F の 6 枚 + `_small.png`)、opening/narration.py、opening/compose.py、opening/opening.md、opening/credits.txt、opening/candidates/opening.mp4 (38.60 秒・1920×1080・30 fps・VOICEVOX 四国めたん標準速度・ナレーションのみ・-14.4 LUFS・色監査 0 findings)、script.md (全 9 章・127 セリフ・6,524 文字・`yomiyasu` 話し言葉 error 0 / warn 0、`nihongo` 意味検証・音声向け推敲済み、`natural-japanese` チェックリスト AI 表現 0 / 翻訳調 0)
+- 確かめた成果物: body/candidates/full.mp4 (冒頭と全 9 章をつないだ音声付きの初版、1226.87 秒 = 20 分 27 秒、1920x1080、30 fps、H.264、MP3 stereo 48 kHz、-14.5 LUFS、ピーク -2.0 dBTP、2 秒以上の無音なし)、opening/candidates/opening.mp4 (39.09 秒)、body/ch01〜ch09/candidates/chNN.mp4、body/narration.py (全行の読みカナを目で確認)、body/common.py、body/join.sh、body/render_all.sh、body/README.md (章ごとの差し替え方)、body/credits.json (写真と絵 11 点、いらすとや 13 点)、trial/09_export_render_cache.py (描画用データと数字の検算)。これまでの idea.md、research/、titles.md (7 案)、thumbs.md と thumbnails/candidates/ (6 案)、opening/、script.md
 - 未解決の課題:
+  - 通し動画を、人が最初から最後まで音声付きで見ていない。章ごとの抜き出しの静止画と ffprobe と音量だけを確かめた。
+  - 題とサムネイルが未決定。
+  - 冒頭の語りの「東京の中心だけ暗く抜けます」は、地図では中心に聞こえるマスも混じり、暗い所は郊外の住宅地にも広がる。本編 1 章の同じ言い方は直したが、冒頭は直していない。冒頭 1 カット目の凡例は、距離だけの地図の間も「聞こえる」の凡例のまま。
   - 鐘の音の大きさ (5 m で 80 dB、100 m で 60 dB) は Precious.jp 経由のテレビ番組の値で、番組名と日付が分からない。梵鐘の音響の論文 (CiNii の栗原省二の 115 口の研究など) はボット対策で開けなかった。可能なら実測か一次資料で置き換える。
   - 東京が「聞こえない」順位は感度を見ても頑健だが、全国の割合 (屋外 32〜88 %) は仮定しだい。台本では割合を幅で言う。家の中では鹿児島は東京より低い (逆転は屋外だけ)。
   - 除夜の鐘を撞く寺、鐘のある寺の割合の全国資料が見つからない (50 %、25 % の間引きで幅を出しただけ)。
   - 未照合の雑学: NHK のラジオの開始年 (1927 年) と最初の中継先 (寛永寺説と浅草寺説)、本願寺派の 2021 年調査の原本 (90.3 %)、方広寺の鐘の重さ、音風景 100 選の鐘の項目、1,066 寺と 2,964 人の原典 (名越護『鹿児島藩の廃仏毀釈』)、京都の寺町と秀吉。
   - 地理院の記号が寺の密集地 (大阪 66 %、京都 74 %) と沖縄 (52 %) で少ない理由は仮説のまま。
   - 先行の確認: 2026-12-15 に yt-dlp の ytsearch12 で「除夜の鐘 聞こえる 範囲」「除夜の鐘 地図 データ 分析」「寺 一番近い 距離 日本 人口」を検索し、同じネタは無かった。ただし「いちばん近い X までの距離」の形式は禁断エリアMAP などが量産しているので、題とサムネで「鐘の音が届くか」を前に出し、距離ランキングに見せない。
-- 次の役割と作業: お嬢様が本編台本 (`script.md`) を確認したうえで、Production（本編ナレーション合成・本編映像レンダリング・字幕・クレジット整備）へ進む。
+- 次の役割と作業: お嬢様が body/candidates/full.mp4 を見て直す所を決める。直しは章ごとに行い (body/README.md)、題とサムネイルが決まったら公開の準備へ進む。
 
 ## 履歴
 - 2026-12-15 Exploration Go: 地理院の寺院記号 66,285 と 250 m メッシュで、1 km 以内 83 %、家の中で聞こえるのは 25〜53 %、東京は騒音で 46 位、鹿児島の方が外では聞こえる、沖縄と埋立地が暗い。
@@ -19,3 +22,4 @@
 - 2026-12-16 Packaging Go: タイトル 7 案 (全角 36.5〜39.0 文字・ネタバレ無し) と 250 m 実測音響マップのサムネイル 6 案 (A 東京ドーナツ・B 全国夜間金色・C 調査票・D 静かな問い・E 東京湾岸埋立地・F 京都vs東京) を描画・目視確認済み。
 - 2026-12-18 Prototyping 試作完了（お嬢様レビュー待ち）: 冒頭 38.60 秒プロトタイプ (`opening/candidates/opening.mp4`) を 5 カット構成で生成（実測 250 m メッシュ×66,285 寺・VOICEVOX 四国めたん標準速度 1.0・ナレーションのみ・-14.4 LUFS・MP3 stereo 192k・ネタバレ完全封印・`check_video_colors.py` 0 findings）。全 7 タイトル・全 6 サムネイルと整合済み。
 - 2026-12-18 アイデア卒業・Production 台本完了: `projects/_ideas/joya-no-kane` から `projects/2026/12/15/joya-no-kane` へ `git mv` で昇格し、移動に伴うスクリプトのルート参照パスを修正。全 9 章・127 セリフ（6,524 文字）の本編台本 (`script.md`) を執筆し、`yomiyasu`・`nihongo`・`natural-japanese` の各チェックを通して推敲完了。
+- 2026-12-22 Production 初版: 語りの事実と数字を検算して直し (滋賀 95.1 %、鹿児島 49.6 % など)、全章の声、写真と絵、章ごとの描画、結合を作り、20 分 27 秒の通し動画を書き出した。公開の枠は 2026-12-30 なので、冒頭の「今夜」は「大みそかの夜」に変えた。

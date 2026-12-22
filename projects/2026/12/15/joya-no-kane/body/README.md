@@ -15,6 +15,8 @@
 
     scripts/remote_render.sh projects/2026/12/15/joya-no-kane --cache joya-no-kane -- python3 projects/2026/12/15/joya-no-kane/body/ch05/render.py
 
+全部を描き直すときは `body/render_all.sh` (3 つずつ並列。`render_all.sh ch03 ch05` のように選べる)。
+
 画の時刻は、語りの中の言葉で決めている (`ch.at(行, "言葉")`)。語りからその言葉が消えると、黙ってずれずに止まる。
 
 ## 決めている場所
