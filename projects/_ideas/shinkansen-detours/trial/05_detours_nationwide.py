@@ -10,7 +10,8 @@
      線路の長さと直線 (大圏) の長さを比べる。
 注意: OSM の線の長さなので、公表の実キロと数百 m ずれうる。名古屋〜京都は 134.3 km で公表値と合う (02_profile.py)。
       山形、秋田の新幹線 (在来線を広げた線) と、開業していない区間は入れていない。
-出力: 標準出力と REPO/tmp/.cache/route-terrain/shinkansen_detours.json
+出力: 標準出力と REPO/tmp/.cache/route-terrain/shinkansen_detours.json、
+      shinkansen_tracks.json (路線ごとの駅の位置と、端から端までの線の形。地図を描くための物)
 使い方: systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=0 -p CPUQuota=200% -- \
         uv run --no-project --with 'duckdb>=1.5.5' --with numpy --with pillow --with shapely python -I 05_detours_nationwide.py
 """
@@ -71,7 +72,7 @@ missing = [n for n in names if n not in near]
 print("近くに標準軌の線が無い駅:", missing or "なし")
 
 
-def from_node(src):
+def from_node(src, prev=None):
     best, heap = {src: 0.0}, [(0.0, src)]
     while heap:
         d, u = heapq.heappop(heap)
@@ -80,6 +81,8 @@ def from_node(src):
         for v, w in graph[u]:
             if d + w < best.get(v, math.inf):
                 best[v] = d + w
+                if prev is not None:
+                    prev[v] = u
                 heapq.heappush(heap, (d + w, v))
     return best
 
@@ -94,7 +97,7 @@ def snap(order, reach):
     return out
 
 
-pairs, lines = [], {}
+pairs, lines, tracks = [], {}, {}
 for line, text in LINES.items():
     order = text.split()
     # 東京駅では東海道と東北の線路がつながっていない。品川には京急の標準軌もある。路線のまん中の駅から
@@ -109,8 +112,21 @@ for line, text in LINES.items():
             break
     broken = [n for n in order if n not in station]
     order = [n for n in order if n in station]
-    best = from_node(station[order[0]])
+    prev = {}
+    best = from_node(station[order[0]], prev)
     km = {n: best[station[n]] / 1000 for n in order}
+    node, path = station[order[-1]], []
+    while node != station[order[0]]:
+        path.append(node)
+        node = prev[node]
+    path.append(node)
+    path.reverse()
+    track, last = [], -1.0
+    for q in path:  # one vertex every 200 m or more is enough for a map
+        if best[q] - last >= 200 or q == path[-1]:
+            track.append([round(q[0], 5), round(q[1], 5), round(best[q] / 1000, 2)])
+            last = best[q]
+    tracks[line] = {"stations": {n: [round(station[n][0], 5), round(station[n][1], 5), round(km[n], 2)] for n in order}, "track": track}
     total, direct = km[order[-1]], dist(station[order[0]], station[order[-1]]) / 1000
     lines[line] = {"stations": order, "km": km, "broken": broken}
     print(f"{line}新幹線 {order[0]}〜{order[-1]}: 線路 {total:.1f} km、直線 {direct:.1f} km ({total / direct:.2f} 倍)" + (f"、つながらない駅 {broken}" if broken else ""))
@@ -140,3 +156,4 @@ show("直線 50 km 以上の駅の組、直線より長い分の大きい順", s
 for a, b in (("名古屋", "京都"), ("東京", "新大阪"), ("東京", "名古屋"), ("高崎", "長野"), ("長野", "富山"), ("長野", "金沢"), ("東京", "新青森"), ("大宮", "新潟"), ("博多", "鹿児島中央")):
     show(f"{a}〜{b}", [r for r in pairs if r["from"] == a and r["to"] == b])
 (REPO / "tmp/.cache/route-terrain/shinkansen_detours.json").write_text(json.dumps({"pairs": pairs, "lines": lines}, ensure_ascii=False))
+(REPO / "tmp/.cache/route-terrain/shinkansen_tracks.json").write_text(json.dumps(tracks, ensure_ascii=False))
