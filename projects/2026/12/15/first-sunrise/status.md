@@ -4,8 +4,8 @@
 - 判断: Go
 - 理由: 南鳥島 5 時 27 分から与那国島 7 時 32 分まで、同じ時計の中で 2 時間あまりの差。本土の平地は犬吠埼 6 時 46 分、山の上は富士山頂 6 時 42 分。日本人の半分は 7 時までに迎える。時刻は国立天文台暦計算室の値 21 点と、分の単位ですべて一致した。
 - 確かめた成果物:
-  - `body/candidates/full.mp4` (886.4 秒、1920x1080、30 fps、H.264、MP3 ステレオ 48 kHz、-14.5 LUFS)。最後まで復号してエラー 0
-  - `opening/candidates/opening.mp4` (29.5 秒)、`body/ch01`〜`ch10` の mp4 (どれも最後まで復号してエラー 0)
+  - `body/candidates/full.mp4` (884.5 秒、1920x1080、30 fps、H.264、MP3 ステレオ 48 kHz、-14.5 LUFS)。最後まで復号してエラー 0
+  - `opening/candidates/opening.mp4` (27.6 秒)、`body/ch01`〜`ch10` の mp4 (どれも最後まで復号してエラー 0)
   - `titles.md` (7 案)、`thumbs.md` と `thumbnails/candidates/` (6 案)、`script.md` (10 章)、`body/README.md` (章の差し替え方)
   - 語りの読み: 全行のカナを読み、直した行はもう一度読んだ。`scripts/check_video_colors.py` でこの企画の指摘は 0
 - 未解決の課題:
@@ -25,3 +25,4 @@
 - 2026-12-22 Prototyping: 冒頭 29.5 秒。お嬢様の確認を待たずに、最初の通し版まで進めた
 - 2026-12-22 卒業: `projects/_ideas/first-sunrise` から `projects/2026/12/15/first-sunrise` へ移した
 - 2026-12-22 Production: 10 章と、つないだ通し版 886.4 秒。描画は MacBook、声の合成と結合は母艦
+- 2026-12-23 Prototyping の直し: 検品の指摘に沿って冒頭を並べ替えた (27.6 秒)。最初の一声を納沙布岬の食い違い、最初の画を日の出の線の地図にし、題の問いは 4 声目、問いは 1 つ。通し版は 884.5 秒
