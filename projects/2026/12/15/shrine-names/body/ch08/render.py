@@ -1,0 +1,134 @@
+"""川を境にすみ分ける、埼玉と東京の氷川、久伊豆、香取。"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import common as C  # noqa: E402
+from common import H, W, Image, ImageDraw  # noqa: E402
+
+import json  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+ch = C.Chapter(8)
+jp = C.japan()
+m_jp, m_jp2 = jp.paint(C.top_colors()), jp.paint(C.top_colors(), [11, 13])
+kanto = C.Map(lon0=138.52, lat1=36.36, k=1060, detail="kanto")
+m_k = kanto.paint(None, [11, 13])
+s = C.shrines()
+name = s["name"]
+hik = s["kei"] == "氷川"
+his = np.char.find(name, "久伊豆") >= 0
+kat = np.char.find(name, "香取") >= 0
+L_HIK, L_HIS, L_KAT = (kanto.dots(m, c, r, 0.2) for m, c, r in ((hik, C.HIKAWA, 7), (his, C.HISAIZU, 9), (kat, C.KATORI, 6)))
+assert hik.sum() == 170 and his.sum() == 14, (hik.sum(), his.sum())
+
+
+def _rivers():
+    im = Image.new("RGBA", (W, H), (*C.RIVER, 0))
+    d = ImageDraw.Draw(im)
+    for f in json.loads((C.CACHE / "saitama_rivers.geojson").read_text(encoding="utf-8"))["features"]:
+        g = f["geometry"]
+        for line in g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]:
+            d.line([kanto.xy(la, lo) for lo, la, *_ in line], fill=(*C.RIVER, 235), width=6 if f["properties"]["name"] in ("荒川", "利根川", "江戸川") else 4, joint="curve")
+    return im
+
+
+L_RIV = _rivers()
+RIVERS = [("荒川", 36.075, 139.46), ("利根川", 36.20, 139.52), ("元荒川", 36.045, 139.60), ("綾瀬川", 35.90, 139.755), ("中川", 35.985, 139.835), ("江戸川", 35.93, 139.885)]
+
+
+def zoom(t):
+    u = C.ease((t - ch.at(0, "次は")) / (ch.at(1) - ch.at(0, "次は")))
+    if u <= 0:
+        im = m_jp.copy()
+    else:
+        k = 1 / (1 + 8 * u ** 1.6)
+        cx, cy = C.lerp(W / 2, jp.xy(35.9, 139.4)[0], min(1, u * 1.6)), C.lerp(H / 2, jp.xy(35.9, 139.4)[1], min(1, u * 1.6))
+        x0, y0 = min(max(cx - W * k / 2, 0), W - W * k), min(max(cy - H * k / 2, 0), H - H * k)
+        im = m_jp2.resize((W, H), Image.BILINEAR, (x0, y0, x0 + W * k, y0 + H * k))
+    d = ImageDraw.Draw(im, "RGBA")
+    C.title(d, "埼玉と東京の神社")
+    return im
+
+
+def base(t, rivers=1.0, layers=()):
+    im = m_k.copy()
+    C.lay(im, L_RIV, rivers)
+    for layer, a in layers:
+        C.lay(im, layer, a)
+    C.shade(im, "l", 0.36)
+    return im
+
+
+def labels(d, a=1.0):
+    for n, la, lo in RIVERS:
+        x, y = kanto.xy(la, lo)
+        C.text(d, (x, y), n, 32, C.RIVER, "sans", "mm", a, 5)
+
+
+def hikawa(t):
+    im = base(t, 0, [(L_HIK, C.ramp(t, ch.at(1, "氷川"), 0.8))])
+    d = ImageDraw.Draw(im, "RGBA")
+    C.title(d, "埼玉と東京に集まる氷川神社")
+    if t < ch.at(3):
+        a = C.ramp(t, ch.at(2))
+        C.text(d, (72, 240), "地図データ", 40, C.SOFT, a=a)
+        C.number(d, (72, 420), "161", "/ 170 社", 150, C.HIKAWA, a, stroke=6)
+        C.number(d, (72, 610), "95", "%", 150, C.HIKAWA, C.ramp(t, ch.at(2, "95")), stroke=6)
+    else:
+        a = C.ramp(t, ch.at(3))
+        C.text(d, (72, 240), "国土交通省 関東地方整備局の資料", 40, C.SOFT, a=a, stroke=5)
+        C.number(d, (72, 420), "221", "/ 229 社", 150, C.HIKAWA, C.ramp(t, ch.at(3, "合わせて")), stroke=6)
+        C.number(d, (72, 610), "97", "%", 150, C.HIKAWA, C.ramp(t, ch.at(3, "97")), stroke=6)
+    return im
+
+
+def bands(t):
+    a5, a6, a7 = C.ramp(t, ch.at(5, "アクア"), 0.8), C.ramp(t, ch.at(6, "今度は"), 0.8), C.ramp(t, ch.at(7, "久伊豆"), 0.8)
+    im = base(t, C.ramp(t, ch.at(4), 0.8), [(L_HIK, a5), (L_KAT, a6), (L_HIS, a7)])
+    d = ImageDraw.Draw(im, "RGBA")
+    labels(d, C.ramp(t, ch.at(4), 0.8))
+    C.title(d, "川を境に、神社の系統が変わる")
+    for k, (n, note, c, a) in enumerate((("氷川神社", "荒川の流域", C.HIKAWA, a5), ("久伊豆神社", "元荒川と利根川のあいだ", C.HISAIZU, a7), ("香取神社", "利根川の流域", C.KATORI, a6))):
+        y = 230 + k * 170
+        d.ellipse((72, y + 12, 108, y + 48), fill=C.rgba(c, a))
+        C.text(d, (128, y), n, 54, c, "serif", a=a, stroke=5)
+        C.text(d, (128, y + 74), note, 36, C.SOFT, a=a, stroke=5)
+    if t >= ch.at(8):
+        C.text(d, (128, 230 + 170 + 118), "地図データでは 14 社", 36, C.WHITE, a=C.ramp(t, ch.at(8)), stroke=5)
+    if t >= ch.at(9):
+        C.text(d, (72, 790), "古代は、川の区切りで宗教圏が違った", 44, C.WHITE, "serif", a=C.ramp(t, ch.at(9, "古代")), stroke=6)
+    return im
+
+
+def omiya(t):
+    t0 = ch.at(10)
+    im = C.photo("hikawa", (t - t0) / (ch.at(11) - t0), z0=1.15, z1=1.25, focus=(0.5, 0.4))
+    C.shade(im, "b", 0.7, 0.92)
+    d = ImageDraw.Draw(im, "RGBA")
+    C.caption(d, "武蔵一宮 氷川神社 (さいたま市大宮区)")
+    C.number(d, (72, 760), "1868", "年", 170, stroke=6)
+    C.text(d, (72, 860), "武蔵国の鎮守、勅祭の社に", 60, kind="serif", anchor="ls", a=C.ramp(t, ch.at(10, "武蔵国")), stroke=6)
+    return im
+
+
+def close(t):
+    im = base(t, 1, [(L_HIK, 1), (L_KAT, 1), (L_HIS, 1)])
+    d = ImageDraw.Draw(im, "RGBA")
+    labels(d)
+    C.text(d, (72, 330), "いつも渡る川が、", 66, kind="serif", stroke=6)
+    C.text(d, (72, 430), "信仰の境界線", 92, kind="serif", a=C.ramp(t, ch.at(11, "古代")), stroke=6)
+    C.text(d, (72, 560), "だったのかもしれない", 54, kind="serif", a=C.ramp(t, ch.at(11, "古代")), stroke=6)
+    return im
+
+
+MLIT = "国土交通省 関東地方整備局「荒川流域で祀られている水の神様」"
+RIV = "神社と川: © OpenStreetMap contributors (2026-08)"
+C.run(ch, [
+    (0, zoom, f"{C.OSM}  |  {C.GSI}"),
+    (ch.at(1) - 0.2, hikawa, f"{C.OSM}  |  {MLIT}  |  {C.GSI}"),
+    (ch.at(4) - 0.2, bands, f"{RIV}  |  {MLIT}  |  {C.GSI}"),
+    (ch.at(10) - 0.2, omiya, "武蔵一宮氷川神社 公式サイト  |  写真: Nori Norisa / Wikimedia Commons (CC BY 2.0)、切り抜き"),
+    (ch.at(11) - 0.2, close, f"{RIV}  |  {C.GSI}"),
+])

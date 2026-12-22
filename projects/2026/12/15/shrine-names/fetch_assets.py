@@ -1,6 +1,6 @@
 """写真、浮世絵、いらすとやを取り、描画機へ送りやすい大きさにして tmp/.cache/shrine-names/ に置く。
 
-一覧と出典は assets.json (写真は CC0、パブリックドメイン、CC BY だけ)。原本は共有の写真置き場 (tmp/.cache/photos/) に残る。
+一覧と出典は assets.json (写真は CC0、パブリックドメイン、CC BY だけ)。共有の写真置き場 (tmp/.cache/photos/) に原本があればそれを使う。
 作者とライセンスは Wikimedia Commons の API の値を assets.json の値と突き合わせ、違えば止める。
 
 使い方: python3 fetch_assets.py
@@ -27,6 +27,7 @@ from photos import photo_store  # noqa: E402
 CACHE = REPO / "tmp" / ".cache" / "shrine-names"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; geo-video-factory)"}
 MAX_W = 2600
+THUMB_W = 1920                                        # Wikimedia が案内している規定サイズ。原寸を続けて取ると断られる
 Image.MAX_IMAGE_PIXELS = None
 
 
@@ -43,13 +44,12 @@ def get(url: str) -> bytes:
 
 
 def commons_info(title: str) -> dict:
-    q = {"action": "query", "format": "json", "titles": "File:" + title, "prop": "imageinfo", "iiprop": "url|extmetadata"}
+    q = {"action": "query", "format": "json", "titles": "File:" + title, "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": THUMB_W}
     page = next(iter(json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q)))["query"]["pages"].values()))
     ii = page["imageinfo"][0]
     m = ii["extmetadata"]
     artist = html.unescape(re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", ""))).strip()
-    return {"source": "wikimedia_commons", "title": "File:" + title, "original_url": ii["url"], "landing_url": ii["descriptionurl"],
-            "creator": artist, "license": m["LicenseShortName"]["value"], "license_url": m.get("LicenseUrl", {}).get("value", "")}
+    return {"thumb_url": ii["thumburl"], "creator": artist, "license": m["LicenseShortName"]["value"]}
 
 
 def main() -> None:
@@ -66,11 +66,10 @@ def main() -> None:
             info = commons_info(row["title"])
             assert re.match(r"CC0|Public domain|CC BY \d", info["license"]), (row["title"], info["license"])
             assert info["license"] == row["license"], (row["title"], info["license"])
-            time.sleep(3)
-            photo_store.put(info, get(info["original_url"]))
-            src = photo_store.path(ref)
+            time.sleep(15)
+            src = io.BytesIO(get(info["thumb_url"]))
             print(row["key"], "|", info["creator"], "|", info["license"], flush=True)
-            time.sleep(5)
+            time.sleep(15)
         im = Image.open(src).convert("RGB")
         im.thumbnail((MAX_W, MAX_W), Image.LANCZOS)
         im.save(out, quality=93)

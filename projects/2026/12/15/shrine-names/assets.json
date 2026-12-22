@@ -2,29 +2,23 @@
  "photos": [
   {"key": "inari_torii", "title": "20181110 Fushimi Inari Torii 12.jpg", "license": "CC0", "creator": "Balon Greyjoy"},
   {"key": "inari_fox", "title": "Kitsune Statue at Fushimi Inari (2615371311).jpg", "license": "CC BY 2.0", "creator": "syvwlch"},
-  {"key": "inari_street1", "title": "Kannō Inari-jinja (Nishi-Asakusa, Taito) 01.jpg", "license": "CC0", "creator": ""},
-  {"key": "inari_street2", "title": "Shusse Inari-jinja (Kanda-Sudachō, Chiyoda) 01.jpg", "license": "CC0", "creator": ""},
-  {"key": "inari_street3", "title": "Shusse Inari-jinja (Kanda-Sudachō, Chiyoda) 04.jpg", "license": "CC0", "creator": ""},
+  {"key": "inari_street1", "title": "Kannō Inari-jinja (Nishi-Asakusa, Taito) 01.jpg", "license": "CC0", "creator": "Higa4"},
+  {"key": "inari_street2", "title": "Shusse Inari-jinja (Kanda-Sudachō, Chiyoda) 01.jpg", "license": "CC0", "creator": "Higa4"},
   {"key": "inari_ginza", "title": "Shrine in Ginza - Tokyo, Japan - DSC08638.jpg", "license": "CC0", "creator": "Daderot"},
   {"key": "usa", "title": "Usa shrine , 宇佐神宮 - panoramio (45).jpg", "license": "CC BY 3.0", "creator": "z tanuki"},
   {"key": "iwashimizu", "title": "石清水八幡宮楼門（八幡市）.jpg", "license": "CC0", "creator": "C2revenge"},
   {"key": "tsurugaoka", "title": "鶴岡八幡宮 - panoramio (1).jpg", "license": "CC BY 3.0", "creator": "baggio4ever"},
   {"key": "dazaifu", "title": "太宰府天満宮 - panoramio.jpg", "license": "CC BY 3.0", "creator": "Yoshio Kohara"},
   {"key": "kitano", "title": "Kitano-tenmangu Kyoto Japan41s3s4592.jpg", "license": "CC BY 2.5", "creator": "663highland"},
-  {"key": "ise_map", "title": "NDL-DC 1302527-Utagawa Hiroshige-伊勢参宮略図-安政2-cmb.jpg", "license": "Public domain", "creator": "歌川広重"},
+  {"key": "ise_map", "title": "NDL-DC 1302527-Utagawa Hiroshige-伊勢参宮略図-安政2-cmb.jpg", "license": "Public domain", "creator": "歌川広重 (国立国会図書館)"},
   {"key": "hakusan", "title": "白山比咩神社 外拝殿.JPG", "license": "Public domain", "creator": "Saigen Jiro"},
   {"key": "oyamazumi", "title": "大山祇神社 境内.jpg", "license": "CC BY 2.0", "creator": "Junichi Nishimura"},
   {"key": "hikawa", "title": "Hikawa Shrine, Omiya - Jan 2, 2025.jpg", "license": "CC BY 2.0", "creator": "Nori Norisa"},
-  {"key": "hisaizu", "title": "Koshigaya-Hisaizu Shrine.JPG", "license": "Public domain", "creator": "Abasaa"},
-  {"key": "minakata", "title": "Minakata-to-Koaze.jpg", "license": "Public domain", "creator": ""}
+  {"key": "minakata", "title": "Minakata-to-Koaze.jpg", "license": "Public domain", "creator": "撮影者不詳 (国立国会図書館デジタルコレクション)"}
  ],
  "irasutoya": [
-  {"key": "landmark_fushimi_inari", "title": "伏見稲荷大社の鳥居のイラスト", "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg25mEqRjGNip4whIb59VbU4y837swxb993jq-b54TAKvuyww5vc1nL15zr-VGXWpayGar7iBN07vL6yMMJ13n8aNvDKa69rp-lmQGIWzyaVeURXX5kd61eowmx4iktp1uoKd9rpgkDLd3J/s72-c/landmark_fushimi_inari.png"},
-  {"key": "tatemono_jinja", "title": "神社のイラスト", "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiT09nWlzz712hdkfvR9cCGmMG3V-sR845D9wKP8R4A4IWEomVvVl1vxwuKb1kmaEdjdzohCjV1OjO7V9MwKmFM9NumlK7eD4DNrCONf-v-BmiKoxRwIK3ibfxRvLe0sUvzvEsilm8Juvw/s72-c/tatemono_jinja.png"},
-  {"key": "komainu", "title": "狛犬のイラスト", "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg5sbaGGGSFXjvBhfShWhMWHbmC0wu4OvVH0RztG4XcejqQ_U9jbN72DGpU5aHM6KWQPfaTduZ0ePz7d8sI1NdoN2gqoxiNBngT9iegV2HxGumMYRCR8vyrreMK4SUUCclt2dJaT45vB_kd/s72-c/komainu.png"},
   {"key": "nigaoe_sugawarano_michizane", "title": "菅原道真の似顔絵イラスト", "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEkTWDtmm1ZvBrTxZth9qj_tEu7Ii1vhfRRtg2YHCxY7X8heQwybEqGL3lU-ThNXBOAjV8qJVL1P3PQyynxssY6c-NOWlWRidoGmEyrpuKgjfCur_tg_kPu2aw5fW6HL1FimpgT7Q8tj4m/s72-c/nigaoe_sugawarano_michizane.png"},
   {"key": "bushi_yoroikabuto", "title": "鎧兜を着た武士のイラスト", "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPJt9PbqS7GlovjSbTpUxukItGXZ-GeE98ye5zRRlV2iJKWdyehSvBXtNysmcEIe7V1GCkEHNOxcAdGgmoleHJoQan70ubSDH2nFnOeWNw8Ycsq7z0Mm_GWNOwNvq06IcAXlmrClewZ0To/s72-c/bushi_yoroikabuto.png"},
-  {"key": "animal_fox_kitsune", "title": "狐のイラスト", "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXT7fcrfGnQ0VyXbjrWb6vRFepSarCJ8pnhjmuHbre8G0-K4dzTxcYKGGXGJZddCDy_ObMIxCr7SMi9SPEdH9dvYZvSs8s42WcL8nTqhGAnyRKPj280S0EBqjHHlvN-XqNLnAd_PhvKBI/s72-c/animal_fox_kitsune.png"},
   {"key": "hatsumoude_couple", "title": "初詣のイラスト", "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgTjKUB_p4F82lmTDGXLEhtiRgzCVJqTNPjTLkazrGohI0QLu0BoC31NierQQMd-cpywZa4HLQPsD81j98pm33TktlfUBdZEbvScWZ6ZlnTUxAl-PBRGpItOqYpzWuu9YiwcWexsxi8OHg/s72-c/hatsumoude_couple.png"}
  ]
 }

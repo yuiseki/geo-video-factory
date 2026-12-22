@@ -158,7 +158,7 @@ def captions(text: str) -> list[int]:
     """字幕を切る位置。句点では必ず、長い文は読点で、SUB_MAX 字に近づくように切る。"""
     cuts, start = [0], 0
     for m in re.finditer(r"[^。]+。?", text):
-        sent, base = m[0], m.start()
+        base = m.start()
         if base != start:
             cuts.append(base)
             start = base

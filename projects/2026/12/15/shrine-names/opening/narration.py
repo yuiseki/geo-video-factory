@@ -6,8 +6,8 @@
 `narration_dry.wav`、および -14 LUFS マスター音声 (`audio_master.wav`, BGM・SE なし) を生成する。
 
 Usage:
-    python3 projects/_ideas/shrine-names/opening/narration.py
-    python3 projects/_ideas/shrine-names/opening/narration.py --voice-only
+    python3 projects/2026/12/15/shrine-names/opening/narration.py
+    python3 projects/2026/12/15/shrine-names/opening/narration.py --voice-only
 """
 from __future__ import annotations
 

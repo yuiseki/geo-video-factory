@@ -5,8 +5,8 @@
 埼玉・東京 OSM 河川データ) から 5 カット構成のオープニング動画を合成する。
 
 Usage:
-    python3 projects/_ideas/shrine-names/opening/compose.py --stills 2.5
-    python3 projects/_ideas/shrine-names/opening/compose.py
+    python3 projects/2026/12/15/shrine-names/opening/compose.py --stills 2.5
+    python3 projects/2026/12/15/shrine-names/opening/compose.py
 """
 from __future__ import annotations
 
@@ -89,29 +89,13 @@ CITIES = {
     "福岡": (33.590, 130.402),
 }
 
-FONT_CANDIDATES = {
-    "serif_b": [
-        ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", 0),
-        ("/System/Library/Fonts/ヒラギノ明朝 ProN.ttc", 2),
-    ],
-    "serif_r": [
-        ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc", 0),
-        ("/System/Library/Fonts/ヒラギノ明朝 ProN.ttc", 0),
-    ],
-    "sans_b": [
-        ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 0),
-        ("/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc", 0),
-        ("/System/Library/Fonts/Hiragino Sans GB.ttc", 1),
-    ],
-    "sans_eb": [
-        ("/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc", 0),
-        ("/System/Library/Fonts/ヒラギノ角ゴシック W8.ttc", 0),
-        ("/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc", 0),
-    ],
-    "sans_r": [
-        ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 0),
-        ("/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc", 0),
-    ],
+NOTO = "/usr/share/fonts/opentype/noto/"     # 描画機では remote_render の venv が同じ Noto のファイルに読み替える
+FONT_FILES = {
+    "serif_b": "NotoSerifCJK-Bold.ttc",
+    "serif_r": "NotoSerifCJK-Regular.ttc",
+    "sans_b": "NotoSansCJK-Bold.ttc",
+    "sans_eb": "NotoSansCJK-Black.ttc",
+    "sans_r": "NotoSansCJK-Regular.ttc",
 }
 
 _fonts: dict[tuple[str, int], ImageFont.FreeTypeFont] = {}
@@ -120,12 +104,7 @@ _fonts: dict[tuple[str, int], ImageFont.FreeTypeFont] = {}
 def get_font(kind: str, size: int) -> ImageFont.FreeTypeFont:
     k = (kind, max(8, int(size)))
     if k not in _fonts:
-        for fpath, idx in FONT_CANDIDATES[kind]:
-            if Path(fpath).exists():
-                _fonts[k] = ImageFont.truetype(fpath, k[1], index=idx)
-                break
-        else:
-            raise FileNotFoundError(f"Japanese font not found for {kind}")
+        _fonts[k] = ImageFont.truetype(NOTO + FONT_FILES[kind], k[1])
     return _fonts[k]
 
 
