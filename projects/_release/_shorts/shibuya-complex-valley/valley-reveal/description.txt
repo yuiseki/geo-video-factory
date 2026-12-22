@@ -1,0 +1,11 @@
+渋谷駅のまわりのビルを透明にして地面に沈め、標高方向を3倍に強調して、谷の形を見せます。ビルを沈める動きと生やす動きは演出です。
+建物：国土交通省 PLATEAU の3D都市モデルを加工して表示
+地図データ：© OpenStreetMap contributors (ODbL)
+空中写真と標高：国土地理院 (地理院タイル) を加工
+建物の高さと形には推定を含みます。
+地形：東京都デジタルツイン実現プロジェクトの3D点群、国土地理院の標高タイルを加工
+宮益坂の写真：Rs1421、CC BY 3.0、切り抜き
+https://commons.wikimedia.org/wiki/File:Miyamasu-Zaka-Shibuya-01.jpg
+https://creativecommons.org/licenses/by/3.0/
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

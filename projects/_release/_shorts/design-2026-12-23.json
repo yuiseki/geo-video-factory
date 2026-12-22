@@ -1,0 +1,90 @@
+[
+  {
+    "order": 1,
+    "slug": "skytree-shadow/shadow-day",
+    "title": "冬至のスカイツリーの影、朝から午後へどう動く？",
+    "features": {
+      "batch": "20261223",
+      "cell": "11",
+      "opening_building3d": true,
+      "body_building3d": true
+    }
+  },
+  {
+    "order": 2,
+    "slug": "mt-fuji-disappear/miyamasu-name",
+    "title": "渋谷の宮益坂、江戸時代はなんと呼ばれていた？",
+    "features": {
+      "batch": "20261223",
+      "cell": "00",
+      "opening_building3d": false,
+      "body_building3d": false
+    }
+  },
+  {
+    "order": 3,
+    "slug": "shibuya-complex-valley/valley-reveal",
+    "title": "渋谷駅の東も西も上り坂。ビルを沈めたら何が見える？",
+    "features": {
+      "batch": "20261223",
+      "cell": "01",
+      "opening_building3d": false,
+      "body_building3d": true
+    }
+  },
+  {
+    "order": 4,
+    "slug": "tokyo-flat-or-tall/edo-density",
+    "title": "今の東京23区と江戸の町人地、混んでいたのはどっち？",
+    "features": {
+      "batch": "20261223",
+      "cell": "10",
+      "opening_building3d": true,
+      "body_building3d": false
+    }
+  },
+  {
+    "order": 5,
+    "slug": "shibuya-complex-valley/rain-store",
+    "title": "渋谷駅の地下に、雨水をためる場所があるのはなぜ？",
+    "features": {
+      "batch": "20261223",
+      "cell": "10",
+      "opening_building3d": true,
+      "body_building3d": false
+    }
+  },
+  {
+    "order": 6,
+    "slug": "tokyo-flat-or-tall/low-tokyo",
+    "title": "高層ビルが並ぶ東京23区、平均すると何階建て？",
+    "features": {
+      "batch": "20261223",
+      "cell": "01",
+      "opening_building3d": false,
+      "body_building3d": true
+    }
+  },
+  {
+    "order": 7,
+    "slug": "skytree-shadow/burj-shadow",
+    "title": "高さ828mのビルの影が、634mのスカイツリーより短い？",
+    "features": {
+      "batch": "20261223",
+      "cell": "00",
+      "opening_building3d": false,
+      "body_building3d": false
+    }
+  },
+  {
+    "order": 8,
+    "slug": "mt-fuji-disappear/meguro-frame",
+    "title": "目黒の坂の上、ビルのすき間に富士山は見える？",
+    "features": {
+      "batch": "20261223",
+      "cell": "11",
+      "opening_building3d": true,
+      "body_building3d": true
+    }
+  }
+]
