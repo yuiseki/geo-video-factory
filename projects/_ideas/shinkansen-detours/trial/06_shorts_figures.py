@@ -51,7 +51,7 @@ def japan(text):
     view = View(128.9, 30.9, 145.9, 45.7)
     img = blank()
     d = ImageDraw.Draw(img)
-    for wkb in pq.read_table(PREFS, columns=["geometry"])["geometry"].to_pylist():
+    for wkb in pq.ParquetFile(PREFS).read(columns=["geometry"])["geometry"].to_pylist():
         geom = shapely.simplify(shapely.from_wkb(wkb), 0.01)
         for poly in getattr(geom, "geoms", [geom]):
             if poly.area > 0.0005:
@@ -155,6 +155,40 @@ def sekigahara(text):
         label(d, (x1, y0 + 60), "京都", 50, WHITE, "rm")
     return img
 
+
+# 6. 駅と駅の間を 1 つずつ: 線路とまっすぐ。数の問い (いちばん長い駅の間、いちばん短い駅の間) の下絵。
+def segment(name, a, b, zoom, color=ICE):
+    st = tracks[name]["stations"]
+    pts = part(name, a, b)
+    xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+    pad = max(max(xs) - min(xs), max(ys) - min(ys)) * 0.22 + 0.004
+    view = View(min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad)
+
+    def draw(text):
+        img = relief(view, Dem(zoom), high=1500)
+        d = ImageDraw.Draw(img)
+        pa, pb = view.xy(*st[a][:2]), view.xy(*st[b][:2])
+        line(d, [pa, pb], WHITE, 8, dash=(26, 18))
+        line(d, [view.xy(x, y) for x, y in pts], color, 11)
+        dot(d, pa), dot(d, pb)
+        if text:
+            p = pair(a, b)
+            for q, word in ((pa, a), (pb, b)):
+                up = q[1] > 540
+                label(d, (min(max(q[0], 200), 800), q[1] + (-62 if up else 62)), word, 50, WHITE)
+            label(d, (505, 90), f"線路 {p['track_km']:.1f} km", 60, color)
+            label(d, (505, 1010), f"まっすぐ {p['straight_km']:.1f} km", 60, WHITE)
+        return img
+    return draw
+
+
+for draw, name in ((segment("北海道", "奥津軽いまべつ", "木古内", 10), "s_longest_gap_okutsugaru_kikonai"),
+                   (segment("東北", "東京", "上野", 14), "s_shortest_gap_tokyo_ueno"),
+                   (segment("東海道", "米原", "京都", 10), "s_tokaido_longest_gap_maibara_kyoto"),
+                   (segment("山陽", "新下関", "小倉", 12, CORAL), "s_kanmon_shinshimonoseki_kokura"),
+                   (segment("東海道", "東京", "名古屋", 8), "s_tokyo_nagoya"),
+                   (segment("東北", "大宮", "郡山", 9), "s_straightest_omiya_koriyama")):
+    both(draw, name)
 
 for draw, name in ((japan, "n1_japan_lines"), (tokyo_osaka, "n1_tokyo_osaka"), (nagano_toyama, "n1_nagano_toyama"),
                    (bars, "n1_ratio_bars"), (sekigahara, "n2_sekigahara_profile")):
