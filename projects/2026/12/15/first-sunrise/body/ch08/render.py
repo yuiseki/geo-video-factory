@@ -50,16 +50,16 @@ def rail(t, s):
     C.text(d, (110, 210), '鉄道が元日を変えた', 90, kind='serif', a=1 - a)
     y = 600
     xs = {'新橋': 300, '川崎': 1130, '横浜': 1620}
-    b = C.ramp(t, v.at('新橋と横浜'))
+    b = C.ramp(s, 0.2, 1.2)
     d.line((300, y, C.lerp(300, 1620, b), y), fill=C.rgba(C.SOFT, b), width=14)
     for n, x in xs.items():
-        k = C.ramp(t, v.at('川崎駅') if n == '川崎' else v.at('新橋と横浜'))
+        k = C.ramp(t, v.at('川崎駅') if n == '川崎' else t_rail + 0.3)
         d.ellipse((x - 26, y - 26, x + 26, y + 26), fill=C.rgba(C.BG, k), outline=C.rgba(C.WHITE, k), width=9)
         C.text(d, (x, y + 90), n, 64, kind='serif', anchor='mm', a=k)
     tt = v.at('新橋と横浜')
     stop = v.at('川崎駅')
     x = C.lerp(300, 1130, C.ease((t - tt - 0.5) / (stop - tt)))
-    if b > 0.5:
+    if t > tt - 0.2:
         d.rounded_rectangle((x - 120, y - 130, x + 120, y - 44), 16, fill=C.CLOCK)
         for q in range(4):
             d.rounded_rectangle((x - 98 + q * 52, y - 114, x - 62 + q * 52, y - 80), 5, fill=C.BG)

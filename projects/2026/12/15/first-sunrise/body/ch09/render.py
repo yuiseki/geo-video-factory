@@ -48,12 +48,12 @@ def globe(sun, lit=0.72):
     return im
 
 
-def dots(d, a, named=False):
+def dots(d, a):
+    d.ellipse((114, 846, 140, 872), fill=C.rgba(C.WHITE, a))
+    C.text(d, (160, 859), 'キリバスの島々', 44, C.SOFT, anchor='lm', a=a)
     for n, p in KIRI.items():
         x, y, _ = wide.xy(*p)
         d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=C.rgba(C.WHITE, a))
-        if named:
-            C.pin(d, x, y, n, '', 'u' if n != 'ライン諸島' else 'd', a, C.WHITE, 32, 9)
 
 
 def intro(t, s):
@@ -73,8 +73,8 @@ def two(t, s):
     dots(d, 1)
     dateline(d, 0, C.ramp(t, v.at('日付変更線で')))
     a = C.ramp(t, v.at('日付が1日ずれて'))
-    C.text(d, (110, 270), '日付変更線が', 80, C.CLOCK, 'serif', a=C.ramp(t, v.at('日付変更線で')))
-    C.text(d, (110, 370), '国を2つに分けていた', 80, kind='serif', a=C.ramp(t, v.at('2つに分かれて')))
+    C.text(d, (110, 270), '日付変更線が', 70, C.CLOCK, 'serif', a=C.ramp(t, v.at('日付変更線で')))
+    C.text(d, (110, 370), '国を2つに分けていた', 70, kind='serif', a=C.ramp(t, v.at('2つに分かれて')))
     for x, n, q in ((110, '国の西', '1月1日'), (490, '国の東', '12月31日')):
         C.panel(d, (x, 560, x + 350, 800), a, line=C.CLOCK)
         C.text(d, (x + 175, 625), n, 54, kind='serif', anchor='mm', a=a)
@@ -114,11 +114,11 @@ def move(t, s):
     C.text(d, (110, 420), '日付変更線を東へ', 80, C.CLOCK, 'serif', a=C.ramp(t, v.at('日付変更線を東へ')))
     a = C.ramp(t, v.at('12月30日の次の日'))
     C.text(d, (110, 610), '国の東側では', 60, kind='serif', a=a)
-    C.text(d, (110, 700), '12月30日', 84, kind='black', a=a)
+    C.text(d, (110, 700), '12月30日', 72, kind='black', a=a)
     b = C.ramp(t, v.at('1月1日になり'))
-    d.line((540, 758, 640, 758), fill=C.rgba(C.CLOCK, b), width=10)
-    d.polygon([(660, 758), (630, 736), (630, 780)], fill=C.rgba(C.CLOCK, b))
-    C.text(d, (690, 700), '1月1日', 84, C.CLOCK, 'black', a=b)
+    d.line((470, 752, 560, 752), fill=C.rgba(C.CLOCK, b), width=10)
+    d.polygon([(584, 752), (554, 730), (554, 774)], fill=C.rgba(C.CLOCK, b))
+    C.text(d, (620, 700), '1月1日', 72, C.CLOCK, 'black', a=b)
     return im
 
 

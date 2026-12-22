@@ -440,7 +440,8 @@ def bigtime(d, x, y, m, size=200, col=SUN, a=1.0, anchor='mm', stroke=0):
 # ---- 書き出し ---------------------------------------------------------
 def encode(frame, total, wav, out):
     out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out.with_suffix('.part.mp4')
+    # 途中のファイルは candidates/ に置かない。remote_render.sh を並列に流すと、途中の写しが行き来して壊れる
+    tmp = Path(wav).parent / f'{out.stem}.part.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-i', str(wav), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', os.environ.get('X264_PRESET', 'medium'), '-crf', '18',
                           '-threads', os.environ.get('X264_THREADS', '4'), '-pix_fmt', 'yuv420p', '-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000', '-ac', '2',
@@ -504,14 +505,15 @@ def chapter_voice(n):
 
 # ---- 何度も使う図 -----------------------------------------------------
 def places(im, items, a=None):
-    """条件ごとの答えを横に並べる。items: [(条件, 場所 or '', 分 or None)]。a: それぞれの濃さ。"""
+    """条件ごとの答えを横に並べる。items: [(条件, 場所 or '', 分 or None)]。a: 中身の濃さ。札と「？」は初めから置いておく。"""
     d = draw(im)
     n, g = len(items), 44
     w = (W - 200 - g * (n - 1)) / n
     for i, (c, p, m) in enumerate(items):
         al = 1.0 if a is None else a[i]
         x = 100 + i * (w + g)
-        panel(d, (x, 230, x + w, 800), al, line=SUN if m else MUTED)
+        panel(d, (x, 230, x + w, 800), 1, line=mix(MUTED, SUN, al) if m else MUTED)
+        text(d, (x + w / 2, 620), '？', 110, kind='black', anchor='mm', a=1 - al if p else 1)
         cx = x + w / 2
         # 条件の形: 平地、山、島
         y = 420
@@ -524,7 +526,7 @@ def places(im, items, a=None):
             for k in range(-3, 4):
                 d.arc((cx + k * 60 - 30, y, cx + k * 60 + 30, y + 26), 180, 360, fill=rgba(MUTED, al), width=5)
         text(d, (cx, 500), c, 54, kind='serif', anchor='mm', a=al)
-        text(d, (cx, 600), p or '？', 62 if p else 90, kind='black', anchor='mm', a=al)
+        text(d, (cx, 600), p, 62, kind='black', anchor='mm', a=al)
         if m:
             bigtime(d, cx, 710, m, 118, a=al)
     return im

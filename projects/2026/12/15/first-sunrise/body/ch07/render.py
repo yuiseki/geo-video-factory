@@ -30,9 +30,12 @@ IX = lambda y, m, d: (D.date(y, m, d) - D0).days
 
 def ask(t, s):
     """昼の長さの帯が縮み、冬至でいちばん短くなる。"""
+    if t < v.at('1年でいちばん'):
+        im = C.sea(C.lerp(-1.6, 0.6, C.ease(s / v.at('1年でいちばん'))), r=140, hz=0.68)
+        C.text(C.draw(im), (W / 2, 300), '元日の朝の、もう1つの異変', 104, kind='serif', anchor='mm', stroke=5)
+        return im
     im = C.backdrop().copy()
     d = C.draw(im)
-    C.text(d, (110, 200), '元日の朝の、もう1つの異変', 76, kind='serif', a=1 - C.ramp(t, v.at('1年でいちばん'), 0.3))
     a = C.ramp(t, v.at('1年でいちばん'))
     for i, (mo, n) in enumerate(((9, '9月'), (10, '10月'), (11, '11月'), (12, '冬至'))):
         aa = C.ramp(t, v.at('1年でいちばん') + i * 0.3)
@@ -78,8 +81,8 @@ def graph(t, s):
     d.ellipse((x - 16, y - 16, x + 16, y + 16), fill=C.SUN)
     for q, name, tm, tt, side in ((IX(2026, 12, 22), '冬至', '6:47', v.at('冬至には、6時47分'), 'd'), (IX(2027, 1, 1), '元日', '6:50', v.at('元日の日の出は6時50分') + 1.4, 'u')):
         C.pin(d, X(q), Y(RISE[q]), name, tm, side, C.ramp(t, tt), C.SUN, 46, 14)
-    C.text(d, (1800, 440), '10日で3分遅い', 76, kind='serif', anchor='ra', a=C.ramp(t, v.at('3分遅くなって')) * (1 - C.ramp(t, v.at('初日の出は、1年'), 0.3)))
-    C.text(d, (1800, 440), '朝がいちばん遅い時期', 76, kind='serif', anchor='ra', a=C.ramp(t, v.at('朝がいちばん遅い')))
+    C.text(d, (1800, 440), '10日で3分遅い', 76, kind='serif', anchor='ra', a=C.ramp(t, v.at('3分遅くなって')) * (1 - C.ramp(t, v.at('日の出はさらに'), 0.3)))
+    C.text(d, (1800, 580), '朝がいちばん遅い時期', 76, kind='serif', anchor='ra', a=C.ramp(t, v.at('朝がいちばん遅い')))
     return im
 
 

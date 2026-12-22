@@ -69,7 +69,7 @@ def japan(t, s):
         C.text(d, (150, 565), '日の出を迎えた', 44, anchor='lm', a=a)
     else:
         side(d, m)
-    for n, la, lo, tt, e, sd in (('南鳥島', 24.2867, 153.9806, v.at('南鳥島に日が'), v.at('6時46分'), 'l'), ('犬吠埼', 35.7076, 140.8689, v.at('犬吠埼に届き'), 1e9, 'r')):
+    for n, la, lo, tt, e, sd in (('南鳥島', 24.2867, 153.9806, v.at('南鳥島に日が'), v.at('6時46分'), 'u'), ('犬吠埼', 35.7076, 140.8689, v.at('犬吠埼に届き'), 1e9, 'r')):
         x, y = jp.xy(la, lo)
         C.pin(d, float(x), float(y), n, '', sd, C.ramp(t, tt) * (1 - C.ramp(t, e)), C.SUN)
     return im
@@ -80,7 +80,7 @@ def minute(t, s):
     u = C.clamp((t - v.at('6時50分からの') - 0.5) / (t_tokyo - t_kanto - 1.8))
     m = 410 + u
     im = kanto.frame(m)
-    C.shade(im, (0, 130, 640, 860), 0.8)
+    C.shade(im, (0, 130, 760, 860), 0.86)
     d = C.draw(im)
     x, y = kanto.xy(35.6581, 139.7414)
     C.pin(d, float(x), float(y), '東京', '', 'r', C.ramp(t, v.at('東京の中心')), C.WHITE, 44)

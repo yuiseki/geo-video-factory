@@ -95,10 +95,10 @@ def climb(t, s):
     d.ellipse((x - 22, y - 22, x + 22, y + 22), fill=C.SUN)
     lab = f'{int(h):,} m' if u > 0 else '標高 0 m'
     side = 'l' if u < 0.97 else 'l'
-    C.pin(d, x, y, f'富士山 {lab}', C.hm(float(C.sunrise(*FUJI, h)) + 0.5), side if x > 760 else 'r', 1, C.SUN, 44, 22)
+    C.pin(d, x, y, f'富士山 {lab}', C.hm(float(C.sunrise(*FUJI, h)) + 0.5), side if x > 760 else 'u', 1, C.SUN, 44, 22)
     if u <= 0:
-        C.text(d, (tx(410), 700), '8分遅い', 80, kind='serif', anchor='mm', a=a)
-        d.line((tx(413.8), 770, tx(INUB), 770), fill=C.rgba(C.SOFT, a), width=6)
+        C.text(d, (tx(410), 560), '8分遅い', 80, kind='serif', anchor='mm', a=a)
+        d.line((tx(413.8), 640, tx(INUB), 640), fill=C.rgba(C.SOFT, a), width=6)
     a = C.ramp(t, v.at('高さだけで12分'))
     C.text(d, (330, 300), '高さだけで', 60, kind='serif', a=a)
     C.text(d, (330, 380), '12分早い', 104, C.SUN, 'serif', a=a)
@@ -120,9 +120,9 @@ def tower(t, s):
     prof = [(0, 34), (150, 22), (300, 15), (345, 15), (350, 30), (375, 32), (380, 13), (440, 12), (445, 22), (455, 22), (460, 9), (497, 8), (500, 4), (634, 3)]
     d.polygon([(cx - w * 1.6, base - z * k) for z, w in prof] + [(cx + w * 1.6, base - z * k) for z, w in prof[::-1]], fill=(120, 116, 128))
     y = base - h * k
+    d.rectangle((0, base, W, H), fill=C.PANEL)
     d.line((cx - 260, y, cx + 330, y), fill=C.SUN, width=8)
     C.text(d, (cx + 350, y - 4), f'高さ {int(h)} m', 52, anchor='lm')
-    d.rectangle((0, base, W, H), fill=C.PANEL)
     m = float(C.sunrise(35.7101, 139.8107, h)) + (0 if u < 1 else 0)
     C.text(d, (1330, 480), '東京スカイツリー', 56, kind='serif')
     C.bigtime(d, 1320, 550, round(m), 230, anchor='la', a=C.ramp(t, v.at('6時50分')))

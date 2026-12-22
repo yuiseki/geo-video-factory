@@ -36,7 +36,7 @@ def ring(im, x, y, r, col, a, fill=None):
 def define(t, s):
     """上の端が地平線にそろう瞬間が日の出。"""
     m = C.ease((t - v.at('太陽の上の端が')) / 2.2)
-    im = C.sea(C.lerp(-2.2, -0.97, m), sx=0.62, r=R, hz=HZ / H)
+    im = C.sea(C.lerp(-6, -2.2, C.ease(s / 4)) if m <= 0 else C.lerp(-2.2, -0.97, m), sx=0.62, r=R, hz=HZ / H)
     d = C.draw(im)
     a = C.ramp(t, v.at('地平線にそろう'))
     cy = HZ + R * C.lerp(2.2, 1.0, m)
@@ -52,7 +52,7 @@ def define(t, s):
 
 
 def lifted(t, s):
-    """見える太陽 (朱の点線) と、本当の太陽 (灰)。どちらも地平線の下から始まり、空気が見える太陽だけを持ち上げる。"""
+    """日の出の瞬間の、本当の太陽の位置。地平線と太陽と角度は同じ縮尺。"""
     HZ, R = 400, 105
     LIFT = 35.13 * R / 16.27
     im = C.backdrop().copy()
@@ -60,15 +60,8 @@ def lifted(t, s):
     d.rectangle((0, 0, W, HZ), fill=(64, 48, 58))
     d.rectangle((0, HZ, W, H), fill=C.PANEL)
     x = 1230
-    up = C.ease((t - v.at('太陽を浮き上がらせて')) / 1.6)
     y_real = HZ + R + LIFT
-    y_seen = y_real - LIFT * up
     d.ellipse((x - R, y_real - R, x + R, y_real + R), fill=C.rgba(GHOST, C.ramp(t, v.at('本当の太陽は'))))
-    if up > 0:
-        d.ellipse((x - R, y_seen - R, x + R, y_seen + R), fill=C.rgba(C.SUN, up * 0.92))
-        d.line((x + R + 60, y_real, x + R + 60, y_seen), fill=C.WHITE, width=8)
-        d.polygon([(x + R + 60, y_seen - 24), (x + R + 38, y_seen + 14), (x + R + 82, y_seen + 14)], fill=C.WHITE)
-        C.text(d, (x - R - 40, y_seen), '見える太陽', 56, C.SUN, 'serif', 'rm', up)
     C.text(d, (x - R - 40, y_real), '本当の太陽', 56, C.SOFT, 'serif', 'rm', C.ramp(t, v.at('本当の太陽は')))
     d.line((0, HZ, W, HZ), fill=C.WHITE, width=5)
     C.text(d, (1880, HZ - 40), '地平線', 46, anchor='rm')
@@ -114,6 +107,7 @@ def degrees(t, s):
     x = 1300
     y_real, y_seen = HZ + R + LIFT, HZ + R
     y_real, y_seen = y_real - 245, y_seen - 245
+    y_seen = C.lerp(y_real, y_seen, C.ease((s - 0.3) / 1.6))  # 空気が、見える太陽だけを持ち上げる
     d.ellipse((x - R, y_real - R, x + R, y_real + R), fill=GHOST)
     d.ellipse((x - R, y_seen - R, x + R, y_seen + R), fill=C.SUN)
     X = x + R + 70
