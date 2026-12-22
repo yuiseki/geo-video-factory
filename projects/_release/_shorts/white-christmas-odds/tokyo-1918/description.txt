@@ -1,0 +1,10 @@
+東京と札幌で、12月25日に1cm以上の積雪があった年を数えました。東京は、1900〜2025年のうち、積雪の記録が欠けている1905〜1915年を除いた115年で、1918年の1回だけです。札幌は1890〜2025年の136年間、毎年です。
+積雪は、その日のうちの最も深い値です。低気圧の動きと、冬の風と山の断面は模式図です。
+出典・素材
+気象データ：気象庁「過去の気象データ検索」の日別値を加工して作成 https://www.data.jma.go.jp/stats/etrn/
+東京の雪の仕組み：気象庁 東京管区気象台「南岸低気圧による大雪の仕組みと予報の難しさ」 https://www.data.jma.go.jp/tokyo/shosai/chiiki/tokyo-kishou/ooyuki-nangan/nangan-kadai-shikumi.html
+陸の形：国土交通省 国土数値情報 (行政区域) を加工
+地形の陰影：国土地理院 地理院タイル (陰影起伏図) を加工 https://maps.gsi.go.jp/development/ichiran.html
+日本のまわりの陸：NASA Blue Marble を加工
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

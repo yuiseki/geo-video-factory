@@ -1,0 +1,19 @@
+名古屋は東日本か、西日本か。東西の境目と言われる9本の線で調べると、東日本になるのは4本（気象庁の季節予報、古代の三関、どん兵衛の味、お雑煮の餅）、西日本になるのは5本（電気の周波数、NTT東日本とNTT西日本、方言、糸魚川静岡構造線、経済産業局）でした。線によって東にも西にもなる人は、全国で2,192万人です。
+
+地図の線は、重なって見えなくならないように、少しずつ東西にずらした模式図です。県や市町村の単位で決まっている線は、その単位で分け、県の中の例外（静岡県西部の方言など）は省きました。電気の周波数の線の富士川と、糸魚川静岡構造線は、手で置いた折れ線で、数kmの誤差があります。2,192万人は、9本の線のうち1本でも東西の答えが違う所に住む人の数です。県の数字は、その県の中で当てはまる人の数です。
+
+出典・素材
+人口　政府統計の総合窓口(e-Stat)、令和2年国勢調査 1kmメッシュ（総務省統計局）を加工して作成
+線　「アドレス・ベース・レジストリ」（デジタル庁）、「令和2年国勢調査 小地域（町丁・字等別）境界データ」（政府統計の総合窓口(e-Stat)）を加工して作成 (CC BY 4.0)
+県の形　国土数値情報 行政区域データ（国土交通省、2021年）を加工
+気象庁 予報区分の一覧表 https://www.jma.go.jp/jma/kishou/know/kisetsu_riyou/division/kubun.html
+関ケ原町歴史民俗学習館「不破関とは」 https://rekimin-sekigahara.jp/main/fuwa_no_seki/about/
+日清食品 ニュースリリース https://www.nissin.com/jp/news/13956
+農林水産省 aff 2020年1月号「地域で違う餅の形」 https://www.maff.go.jp/j/pr/aff/2001/spe2_02.html
+東京電力報（東京電力、2021年） https://www.tepco.co.jp/toudenhou/pg/1639475_9043.html
+日本電信電話株式会社等に関する法律 第2条 https://laws.e-gov.go.jp/law/359AC0000000085
+ジャパンナレッジ『方言の地図帳』について https://japanknowledge.com/contents/hogen/atlas01.html
+名古屋大学 プレスリリース（2018年9月） https://www.nagoya-u.ac.jp/about-nu/public-relations/researchinfo/upload_images/20180919_env.pdf
+関東経済産業局 管轄区域 https://www.kanto.meti.go.jp/annai/shokai/kankatsu.html
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

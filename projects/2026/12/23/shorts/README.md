@@ -10,7 +10,7 @@
 2. `python3 preview.py 作品...`: 台詞ごとに 3 コマの一覧を out/ に作る。
 3. `python3 render.py [作品]`: 30 コマ毎秒で描き、公開準備先に動画、題、概要欄を書く。書き出しは GPU 1。
 4. `python3 verify.py [作品]`: 尺、映像、音声、静止、題と概要欄を検査する。
-5. `python3 plan.py`: 公開順、割付の JSON、観測表、全場面の一覧を作る。観測表は上書きしない。
+5. 公開順、割付の JSON、観測表、全場面の一覧は、追加の 2 本と合わせて ../../24/shorts/plan.py が作る (`python3 plan.py 2026-12-23`)。
 6. `python3 -m pytest test_trial.py`: 割付の釣り合いと、効果の計算を検査する。
 
 ## 割付

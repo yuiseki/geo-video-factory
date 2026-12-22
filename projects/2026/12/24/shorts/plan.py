@@ -1,0 +1,160 @@
+"""12月23〜25日の公開順、札の JSON、観測表、全場面の一覧を作る。引数で日を限定できる。
+
+12月23日は、../../23/shorts の 8 本 (建物の 3D の比較) の後ろに 2 本を足す。
+"""
+
+from datetime import datetime
+import json
+import subprocess
+import sys
+from pathlib import Path
+from openpyxl import Workbook, load_workbook
+from openpyxl.styles import Font, PatternFill
+from openpyxl.utils import get_column_letter
+from PIL import Image
+from judge import TAGS
+from voices import stories
+
+base = Path("../../../../_release/_shorts")
+DAYS = ("2026-12-23", "2026-12-24", "2026-12-25")
+LONG_AT = {DAYS[0]: "19:00", DAYS[1]: "19:00", DAYS[2]: "17:00"}
+
+
+def items(day):
+    out = []
+    if day == DAYS[0]:
+        for i, sec in enumerate(Path("../../23/shorts/stories.txt").read_text().strip().split("\n\n")):
+            head, first = sec.splitlines()[:2]
+            slug, title = head.split(" ", 1)
+            out.append(dict(slug=slug, title=title, time=f"{10 + i}:00", cell=first.split(" ")[-1]))
+    for slug, (title, rows) in stories.items():
+        d, t = rows[0][2].split("T")
+        if day.endswith(d):
+            out.append(dict(slug=slug, title=title, time=f"{t}:00", cell=None))
+    return sorted(out, key=lambda r: r["time"])
+
+
+def table(day, rows):
+    lines = [
+        f"# {day[:4]}年{day[5:7]}月{day[8:]}日 Shorts 公開順案",
+        "",
+        f"[全{len(rows) * 6}場面](preview-{day}.jpg) ・ [観測表](check-{day}.xlsx)",
+        "",
+        f"時刻は日本時間。公開は手動。長編の公開は {LONG_AT[day]}。タイトルをクリックすると動画が開きます。",
+        "",
+    ]
+    if day == DAYS[0]:
+        lines += [
+            "1〜8 は建物の 3D の比較で、順番と割付を変えません。9 と 10 は 12 月 22 日に足した別の試しで、比較には入れません。",
+            "",
+            "確かめる仮説 (1〜8): **建物の3Dは、見たくなる理由にはならないが、見始めた人を引き止める。**",
+            "",
+            "|順|予定|冒頭5秒の建物3D|5秒以降の建物3D|タイトル|テキスト|",
+            "|---|---|---|---|---|---|",
+        ]
+        kind = lambda r: ["○" if c == "1" else "—" for c in r["cell"]] if r["cell"] else ["対象外"] * 2  # noqa: E731
+    else:
+        lines += ["|順|予定|題材|素材|タイトル|テキスト|", "|---|---|---|---|---|---|"]
+        kind = lambda r: [TAGS[r["slug"].split("/")[1]][i] for i in (0, 2)]  # noqa: E731
+    for i, r in enumerate(rows, 1):
+        s = r["slug"]
+        lines.append(
+            f"|{i}|{r['time']}|{'|'.join(kind(r))}|[{r['title']}]({s}/video.mp4)|[題]({s}/title.md)・[概要]({s}/description.txt)|"
+        )
+    return lines
+
+
+def record(i, r):
+    out = dict(order=i, slug=r["slug"], title=r["title"], time=r["time"])
+    if r["cell"]:
+        a, b = (c == "1" for c in r["cell"])
+        return out | dict(features=dict(batch="20261223", cell=r["cell"], opening_building3d=a, body_building3d=b))
+    theme, form, source, related = TAGS[r["slug"].split("/")[1]]
+    return out | dict(
+        features=dict(batch="20261223-25-questions", theme=theme, form=form, source=source,
+                      opening_building3d=False, body_building3d=False),
+        related_long=related,
+    )
+
+
+def book(day, rows):
+    wb = Workbook()
+    a = wb.active
+    a.title = "公開順"
+    b = wb.create_sheet("観測")
+    a.append(["順", "予定 JST", "札", "実際の公開日時", "動画ID", "タイトル・再生"])
+    b.append(["順", "札", "経過h", "観測予定 JST", "実際の観測日時", "再生数", "フィード表示", "EV", "視聴選択率",
+              "平均秒 (EV)", "高評価", "登録獲得", "コメント", "全再生1回の秒", "時刻判定"])
+    tag = lambda r: r["cell"] or TAGS[r["slug"].split("/")[1]][0]  # noqa: E731
+    for i, r in enumerate(rows, 1):
+        a.append([i, datetime.fromisoformat(f"{day}T{r['time']}"), tag(r), None, None, r["title"]])
+        a[f"F{i + 1}"].hyperlink = r["slug"] + "/video.mp4"
+    for h in (1, 6, 24, 48):
+        for i, r in enumerate(rows, 1):
+            n, ref = b.max_row + 1, f"公開順!D{i + 1}"
+            b.append([i, tag(r), h, f'=IF(ISNUMBER({ref}),{ref}+C{n}/24,"")', *[None] * 9,
+                      f'=IF(AND(F{n}>0,ISNUMBER(H{n}),ISNUMBER(J{n})),J{n}*H{n}/F{n},"")',
+                      f'=IF(COUNT(D{n}:E{n})=2,IF(ABS(D{n}-E{n})*1440<=15.0001,"採用","時間外"),"")'])
+    for sheet, widths, dt, edit in [(a, [6, 21, 16, 21, 19, 84], "BD", "DE"),
+                                    (b, [6, 14, 10, 21, 21, 13, 17, 12, 15, 14, 10, 12, 12, 16, 13], "DE", "EFGHIJKLM")]:
+        sheet.freeze_panes = "C2"
+        for n, v in enumerate(widths, 1):
+            sheet.column_dimensions[get_column_letter(n)].width = v
+        for row in sheet:
+            for c in row:
+                col = c.column_letter
+                c.font = Font(name="Yu Gothic", size=10, bold=c.row == 1, color="FFFFFF" if c.row == 1 else "16161D")
+                c.fill = PatternFill("solid", fgColor="145748" if c.row == 1 else "D8F7F0" if col in edit else "F4F4F5")
+                if col in dt:
+                    c.number_format = "yyyy/mm/dd hh:mm"
+                if sheet == b and col in "IN":
+                    c.number_format = "0.00%" if col == "I" else "0.0"
+    return wb
+
+
+def filled(path):
+    """人が書き込んだ欄があるか。"""
+    a, b = load_workbook(path).worksheets
+    head = [c.value for c in a[1]]
+    cols = [head.index(k) for k in ("実際の公開日時", "動画ID")]
+    return any(r[c].value for r in a.iter_rows(min_row=2) for c in cols) or any(
+        c.value for r in b.iter_rows(min_row=2, min_col=5, max_col=13) for c in r)
+
+
+def preview(day, rows):
+    sheet = Image.new("RGB", (6 * 160, 284 * len(rows)))
+    one = 160 * 284 * 3
+    for i, r in enumerate(rows):
+        raw = subprocess.check_output([
+            *("ffmpeg", "-v", "error", "-i", base / r["slug"] / "video.mp4", "-an"),
+            *("-vf", "select=not(mod(n-75\\,150)),scale=160:284"),
+            *("-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-")])
+        assert len(raw) == 6 * one, (r["slug"], len(raw) / one)
+        for j in range(6):
+            sheet.paste(Image.frombytes("RGB", (160, 284), raw[j * one : (j + 1) * one]), (160 * j, 284 * i))
+    sheet.save(base / f"preview-{day}.jpg", quality=94)
+
+
+def build(day):
+    rows = items(day)
+    for r in rows:
+        assert all((base / r["slug"] / f).exists() for f in ("video.mp4", "title.md", "description.txt")), r["slug"]
+    notes = Path(f"notes-{day[5:]}.md").read_text()
+    if day == DAYS[0]:
+        notes += Path("../../23/shorts/plan_notes.md").read_text()
+    (base / f"plan-{day}.md").write_text("\n".join(table(day, rows)) + "\n" + notes)
+    (base / f"design-{day}.json").write_text(
+        json.dumps([record(i, r) for i, r in enumerate(rows, 1)], ensure_ascii=False, indent=2) + "\n")
+    p = base / f"check-{day}.xlsx"
+    if p.exists() and filled(p):
+        print(p.name, "は記入済みなので変えない")
+    else:
+        book(day, rows).save(p)
+    preview(day, rows)
+    print(day, len(rows), "本", flush=True)
+
+
+if __name__ == "__main__":
+    for d in DAYS:
+        if not sys.argv[1:] or d in sys.argv[1:]:
+            build(d)
