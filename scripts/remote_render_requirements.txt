@@ -12,6 +12,6 @@ matplotlib==3.10.3
 scipy==1.13.1
 mapbox-vector-tile
 pmtiles==3.4.1
-lxml==6.0.2
+lxml==6.1.0
 requests
 rasterio
