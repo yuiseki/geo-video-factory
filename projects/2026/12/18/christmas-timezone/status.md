@@ -1,9 +1,9 @@
 # christmas-timezone
-- 段階: Production (通し v0.3 を母艦で書き出した。冒頭を 24.5 秒に組み直し、第 1〜3 章の語りを詰めた。15 分 8 秒。お嬢様の視聴確認の前)
+- 段階: Production (通し v0.3 を母艦で書き出した。冒頭を 24.5 秒に組み直し、第 1〜3 章の語りを詰めた。15 分 8 秒。お嬢様の視聴確認の前)。Packaging と Release の付属物 (題 7 案、サムネイル 6 案と公開枠の 3 枚、概要欄) は 2026-12-22 にそろえた。選ぶのはお嬢様。公開は 2026-12-25 の 17:00
 - 判断: Go
 - 理由: 暦を丸一日進めた島が世界の25日を延ばしたのは15分。旧首位の夏時間まで掘れる。冒頭43秒（1080p 30fps、VOICEVOX 四国めたん標準速度）に続く本編台本 `script.md`（全 7 章、語り 116 行・5,070 字、11 分超構成）およびリテイク容易な章分割パイプライン `body/{common.py,narration.py,split_chapters.py,join.sh,build_all.sh,ch01..ch07/render.py}` を作成し、全 7 章 21 枚の仮キーフレーム目視検品とレイアウト修正・配色監査（0 findings）を完了した。
-- 確かめた成果物: idea.md、../backlog.md、research/{findings.md,calendar_span.py,test_calendar_span.py,result.txt}、opening/{narration.py,compose.py,opening.md,credits.txt,candidates/opening.mp4}、script.md、body/{.gitignore,common.py,narration.py,split_chapters.py,join.sh,build_all.sh,ch01..ch07/render.py}
-- 未解決の課題: 通し v0.3 はお嬢様が未確認 (音は誰も通しで聞いていない。読みは VOICEVOX のカナで全行を確かめた)。冒頭の最初の一声は題の案の 1 つ (夜 7 時に日付はいくつ) に合わせてあり、題が別の案に決まったら 1 行目を合わせ直す。第 3 章は白と銀だけで地味、左下が空く場面がある。第 4、5、7 章の最初の数秒は左側が空く。Packaging (題、サムネイル) と概要欄、出典の一覧は別の担当。
+- 確かめた成果物: idea.md、../backlog.md、research/{findings.md,calendar_span.py,test_calendar_span.py,result.txt}、opening/{narration.py,compose.py,opening.md,credits.txt,candidates/opening.mp4}、script.md、body/{.gitignore,common.py,narration.py,split_chapters.py,join.sh,build_all.sh,ch01..ch07/render.py}、titles.md、thumbs.md、packaging/{thumbs.py,test_thumbs.py}、thumbnails/candidates/ (6 案、Git の管理外)、公開枠の titles.md、description.txt、thumbnails/v5/ (3 枚と preview.png、Git の管理外)
+- 未解決の課題: 通し v0.3 はお嬢様が未確認 (音は誰も通しで聞いていない。読みは VOICEVOX のカナで全行を確かめた)。冒頭の最初の一声は題の案の 1 つ (夜 7 時に日付はいくつ) に合わせてあり、題が別の案に決まったら 1 行目を合わせ直す。第 3 章は白と銀だけで地味、左下が空く場面がある。第 4、5、7 章の最初の数秒は左側が空く。題とサムネイルはお嬢様がまだ選んでいない (推す組み合わせは題 T1 とサムネイル D = 公開枠の 2-observation.jpg)。第 6 章の語り「1994年と1995年に最後尾に並んでいたのは…6地点でした」は、`research/result.txt` では 1995 年の最後尾が 5 地点 (カントンが無い) なので、1995 年については合わない。概要欄には 1994 年の 6 地点だけを書いた。語りを直すかはお嬢様と Production の担当が決める。画面の出典の帯は地球の画像を「NASA Earth Observatory Blue Marble」と書くが、画像のファイルは roads-to-the-moon の企画が NASA GIBS から取った物で、どちらも NASA Blue Marble。ニュージーランド政府のページは、自動の取得が 403 で断られ、2026-12-22 には開いて確かめていない。概要欄に「言語モデルで台本を作った」の断り (`publishing.md`) は入れていない (12-23 と 12-24 の概要欄にそろえた)。
 - 次の役割と作業: お嬢様が `projects/_release/2026-12/2026-12-25-christmas-timezone/video.mp4` を通しで見る。書き出しは母艦の `/usr/bin/python3` で行う (`opening/narration.py`、`body/narration.py`、`body/split_chapters.py`、`opening/compose.py`、`body/chNN/render.py`、`body/join.sh` の順。VOICEVOX は母艦の 0.26.1。実データを読むので `systemd-run` で上限を掛ける)。概要欄のチャプターは 0:00 冒頭、0:24 第 1 章、2:16 第 2 章、5:05 第 3 章、7:25 第 4 章、9:20 第 5 章、11:39 第 6 章、13:30 第 7 章。
 
 ## 履歴
@@ -32,3 +32,9 @@
   - 直した所 (仕組み): `body/common.py` の `Chapter.at` は、行や目印の読みが無いと落ちるようにした (前は黙って行頭に合わせていた)。冒頭は本編と同じ部品 (`body/common.py`、`body/narration.py`) で作る。
   - 直さなかった所: 第 3 章が白と銀だけで地味なこと、第 4、5、7 章の頭で左側が空くこと (6 分より後ろで優先が低い)。第 4 章の中の伏せ札「非公開」(章の中で問いと答えが閉じているので残した)。第 5、6 章の語りと画。題、サムネイル、概要欄 (別の担当)。
   - 通しは 15 分 8 秒 (908.53 秒、1920x1080 30 fps、H.264 と MP3 48 kHz 192 kbps、-14.5 LUFS、True Peak -2.0 dBFS)。配色監査はこの企画で 0 件。公開枠の video.mp4 を差し替えた。確かめたのは静止画 (冒頭は 1 秒おき、通しは 20 秒おき、直した第 1〜3 章は語りの行ごと) で、通しの再生と音の試聴はしていない。
+- 2026-12-22 Packaging と Release (公開後に数字と突き合わせるための記録)。
+  - 題は 7 案 (`titles.md`)。軸は、いま起きている (T1、T2、T6)、なぜ (T3、T7)、自分ごと (T4)、台本の題 (T5)。どの案も、日付変更線、IANA、協定世界時、島の名を題に置かず、答え (49 時間、20 時間、3 つ、15 分) を書いていない。推すのは T1「12月25日の夜7時、地球に日付はいくつ？世界418地点の時計で数えた結果」(動画の最初の一声と同じ問い、答えは 0:06)。公開枠の 3 案は T1、T3、T4。
+  - サムネイルは 6 案 (`thumbs.md`、`packaging/thumbs.py`)。主役は 24 日 (青)、25 日 (赤)、26 日 (緑) の日めくりの札で、暗い世界地図に赤い点の画は使っていない。様式は 12-23 と 12-24 の v5 (生成りの紙 A、B、深緑の夜 C、D、明るい地図 E、F)。公開枠の 3 枚は A (地球はいま何日？)、D (クリスマスは全部で何時間？)、E (同じ瞬間に日付が3つ？)。幅 320 px に縮めた見本で、6 案とも見出しと札の数字が読めた。配色の検査はマスタード 0.00 %、テスト 4 件が通る。
+  - 概要欄 (`description.txt`、2,741 文字) の 1 行目は T1 と同じ問い。チャプターは章ごとの mp4 の長さの足し算 (24.49、136.02、305.41、444.97、559.55、699.14、809.96 秒) と、切り替わりの前後 1 秒の静止画で確かめた。数字は `script.md` と `research/result.txt` と突き合わせた (`research` のテスト 5 件と `result.txt` の再計算は一致、tzdata は 2026f)。出典は画面の帯 (`body/common.py` の 4 種類と `opening/compose.py`) にある物をすべて書いた。
+  - 公開は 2026-12-25 の 17:00 (夜 7 時の異変の話なので、この日だけ。お嬢様が 2026-12-22 に決めた)。
+  - していない事: video.mp4 と本編のコードは変えていない。通しの再生と音の試聴はしていない。月ごとの `projects/_release/2026-12/status.md` は触っていない。
