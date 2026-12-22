@@ -2,150 +2,162 @@
   {
     "order": 1,
     "slug": "shinkansen-detours/total-594",
-    "title": "全国の新幹線は、合わせて何キロ遠回りしている？",
+    "title": "もしも全国の新幹線がまっすぐだったら、何キロ短くなる？",
     "time": "09:00",
+    "at": "2026-12-24T09:00",
     "features": {
-      "batch": "20261223-25-questions",
-      "theme": "道と線路",
-      "form": "何キロ",
+      "batch": "20261222-25-questions",
+      "theme": "新幹線",
+      "form": "もしも",
       "source": "新しく描いた",
       "opening_building3d": false,
-      "body_building3d": false
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false
     },
     "related_long": null
   },
   {
     "order": 2,
     "slug": "white-christmas-odds/tokyo-1918",
-    "title": "東京のクリスマスに雪が積もっていたのは、115年で何回？",
+    "title": "東京のクリスマスには、なぜ雪が積もらない？",
     "time": "10:00",
+    "at": "2026-12-24T10:00",
     "features": {
-      "batch": "20261223-25-questions",
+      "batch": "20261222-25-questions",
       "theme": "クリスマス",
-      "form": "何回",
+      "form": "なぜ",
       "source": "公開済みの長編",
       "opening_building3d": false,
-      "body_building3d": false
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false
     },
     "related_long": "2026-12-23-white-christmas-odds"
   },
   {
     "order": 3,
     "slug": "roads-to-the-moon/reach-moon",
-    "title": "日本の道を全部つなぐと、月まで届く？",
+    "title": "もしも日本の道を全部つないだら、月まで届く？",
     "time": "11:00",
+    "at": "2026-12-24T11:00",
     "features": {
-      "batch": "20261223-25-questions",
-      "theme": "全部つなぐと",
-      "form": "できるか",
+      "batch": "20261222-25-questions",
+      "theme": "道",
+      "form": "もしも",
       "source": "公開済みの長編",
       "opening_building3d": false,
-      "body_building3d": false
+      "body_building3d": false,
+      "answer": "はい・いいえ",
+      "number_in_title": false
     },
     "related_long": "2026-12-18-roads-to-the-moon"
   },
   {
     "order": 4,
-    "slug": "joetsu-loop/loop-line",
-    "title": "上越線は、なぜ山の中をぐるりと1周する？",
+    "slug": "farthest-from-station/okinawa-city",
+    "title": "人口14万人の沖縄市には、なぜ駅が1つもない？",
     "time": "12:00",
+    "at": "2026-12-24T12:00",
     "features": {
-      "batch": "20261223-25-questions",
-      "theme": "道と線路",
+      "batch": "20261222-25-questions",
+      "theme": "駅",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
-      "body_building3d": false
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true
     },
     "related_long": null
   },
   {
     "order": 5,
-    "slug": "east-west-lines/nagoya",
-    "title": "名古屋は、東日本？それとも西日本？",
+    "slug": "joetsu-loop/new-line",
+    "title": "新潟へ向かう上越線は、なぜ山の中を1周しない？",
     "time": "13:00",
+    "at": "2026-12-24T13:00",
     "features": {
-      "batch": "20261223-25-questions",
-      "theme": "境目と真ん中",
-      "form": "どっち",
-      "source": "公開済みの長編",
+      "batch": "20261222-25-questions",
+      "theme": "在来線",
+      "form": "なぜ",
+      "source": "新しく描いた",
       "opening_building3d": false,
-      "body_building3d": false
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true
     },
-    "related_long": "2026-12-22-east-west-lines"
+    "related_long": null
   },
   {
     "order": 6,
-    "slug": "farthest-from-station/tokyo-no-station",
-    "title": "東京都に、駅が1つもない市がある。それはどこ？",
-    "time": "14:00",
+    "slug": "shinkansen-detours/kanmon",
+    "title": "となりの駅なのに、新下関と小倉の間はなぜ1.4倍も遠回り？",
+    "time": "15:00",
+    "at": "2026-12-24T15:00",
     "features": {
-      "batch": "20261223-25-questions",
-      "theme": "駅",
-      "form": "どこ",
+      "batch": "20261222-25-questions",
+      "theme": "新幹線",
+      "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
-      "body_building3d": false
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true
     },
     "related_long": null
   },
   {
     "order": 7,
-    "slug": "shinkansen-detours/sekigahara",
-    "title": "東海道新幹線は、なぜ雪の多い関ケ原を通る？",
-    "time": "15:00",
+    "slug": "shinkansen-detours/longest-gap",
+    "title": "青函トンネルを通る新幹線は、なぜ75キロも駅がない？",
+    "time": "16:00",
+    "at": "2026-12-24T16:00",
     "features": {
-      "batch": "20261223-25-questions",
-      "theme": "道と線路",
+      "batch": "20261222-25-questions",
+      "theme": "新幹線",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
-      "body_building3d": false
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true
     },
     "related_long": null
   },
   {
     "order": 8,
-    "slug": "roads-to-the-moon/bridges",
-    "title": "日本の橋を全部つなぐと、高速道路より長い？",
-    "time": "16:00",
-    "features": {
-      "batch": "20261223-25-questions",
-      "theme": "全部つなぐと",
-      "form": "どっち",
-      "source": "公開済みの長編",
-      "opening_building3d": false,
-      "body_building3d": false
-    },
-    "related_long": "2026-12-18-roads-to-the-moon"
-  },
-  {
-    "order": 9,
     "slug": "santa-delivers-japan/one-night",
-    "title": "サンタは、一晩で日本の子ども全員に届けられる？",
+    "title": "もしもサンタが1人だけなら、一晩で日本の子ども全員に届けられる？",
     "time": "20:00",
+    "at": "2026-12-24T20:00",
     "features": {
-      "batch": "20261223-25-questions",
+      "batch": "20261222-25-questions",
       "theme": "クリスマス",
-      "form": "できるか",
+      "form": "もしも",
       "source": "公開済みの長編",
       "opening_building3d": false,
-      "body_building3d": false
+      "body_building3d": false,
+      "answer": "はい・いいえ",
+      "number_in_title": true
     },
     "related_long": "2026-12-24-santa-delivers-japan"
   },
   {
-    "order": 10,
+    "order": 9,
     "slug": "santa-delivers-japan/pacific-leap",
     "title": "サンタの道は、なぜ沖縄から太平洋へ飛び出す？",
     "time": "21:00",
+    "at": "2026-12-24T21:00",
     "features": {
-      "batch": "20261223-25-questions",
+      "batch": "20261222-25-questions",
       "theme": "クリスマス",
       "form": "なぜ",
       "source": "公開済みの長編",
       "opening_building3d": false,
-      "body_building3d": false
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false
     },
     "related_long": "2026-12-24-santa-delivers-japan"
   }

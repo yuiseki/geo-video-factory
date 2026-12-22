@@ -1,4 +1,4 @@
-"""共通の枠と書き出し。場面の絵は christmas.py、railways.py、atlas.py の scene() が返す。"""
+"""共通の枠と書き出し。場面の絵は christmas.py、railways.py、atlas.py、shinkansen.py の scene() が返す。"""
 
 from functools import lru_cache
 from pathlib import Path
@@ -19,8 +19,13 @@ def name(slug):
     return slug.split("/")[1]
 
 
+SHINKANSEN = ("kanmon", "longest-gap", "shortest-gap", "tokaido-gap", "tokyo-nagoya")
+
+
 def module(slug):
-    if slug.split("/")[0] in ("white-christmas-odds", "santa-delivers-japan", "christmas-timezone"):
+    if name(slug) in SHINKANSEN:
+        import shinkansen as m
+    elif slug.split("/")[0] in ("white-christmas-odds", "santa-delivers-japan", "christmas-timezone"):
         import christmas as m
     elif slug.split("/")[0] in ("roads-to-the-moon", "east-west-lines", "centre-of-japan"):
         import atlas as m

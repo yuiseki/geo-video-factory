@@ -1,42 +1,68 @@
-"""12月23〜25日の追加 22 本の札と、公開 48 時間後の判定。目安は公開前に固定し、成績を見て変えない。"""
+"""12月22〜25日の追加 27 本の札と、公開 48 時間後の判定。目安は公開前に固定し、成績を見て変えない。"""
 
 import json
+import re
 import sys
+from statistics import median
 from pathlib import Path
 from voices import stories
 
 # 札: 題材、問いの形、素材、関連動画にする長編
-XMAS, ROUTE, STATION = "クリスマス", "道と線路", "駅"
-JOIN, BORDER = "全部つなぐと", "境目と真ん中"
+XMAS = "クリスマス"
+SHINKANSEN = "新幹線"
+LOCAL = "在来線"
+STATION = "駅"
+ROAD = "道"
+PREF = "県と市"
 PAST, DRAWN = "公開済みの長編", "新しく描いた"
 TAGS = {
-    "fukuoka-snow": (XMAS, "どっち", PAST, "2026-12-23-white-christmas-odds"),
-    "hokuriku-detour": (ROUTE, "どこ", DRAWN, None),
-    "tokyo-1918": (XMAS, "何回", PAST, "2026-12-23-white-christmas-odds"),
-    "loop-line": (ROUTE, "なぜ", DRAWN, None),
-    "sekigahara": (ROUTE, "なぜ", DRAWN, None),
-    "one-night": (XMAS, "できるか", PAST, "2026-12-24-santa-delivers-japan"),
+    "fukuoka-snow": (XMAS, "なぜ", PAST, "2026-12-23-white-christmas-odds"),
+    "hokuriku-detour": (SHINKANSEN, "なぜ", DRAWN, None),
+    "tokyo-1918": (XMAS, "なぜ", PAST, "2026-12-23-white-christmas-odds"),
+    "loop-line": (LOCAL, "なぜ", DRAWN, None),
+    "sekigahara": (SHINKANSEN, "なぜ", DRAWN, None),
+    "one-night": (XMAS, "もしも", PAST, "2026-12-24-santa-delivers-japan"),
     "pacific-leap": (XMAS, "なぜ", PAST, "2026-12-24-santa-delivers-japan"),
-    "route12": (ROUTE, "本当か", DRAWN, None),
-    "ogasawara": (STATION, "どこ", DRAWN, None),
-    "three-dates": (XMAS, "いくつ", PAST, "2026-12-25-christmas-timezone"),
+    "route12": (ROAD, "なぜ", DRAWN, None),
+    "ogasawara": (STATION, "なぜ", DRAWN, None),
+    "three-dates": (XMAS, "なぜ", PAST, "2026-12-25-christmas-timezone"),
     "hours-49": (XMAS, "なぜ", PAST, "2026-12-25-christmas-timezone"),
-    "total-594": (ROUTE, "何キロ", DRAWN, None),
-    "reach-moon": (JOIN, "できるか", PAST, "2026-12-18-roads-to-the-moon"),
-    "nagoya": (BORDER, "どっち", PAST, "2026-12-22-east-west-lines"),
-    "tokyo-no-station": (STATION, "どこ", DRAWN, None),
-    "bridges": (JOIN, "どっち", PAST, "2026-12-18-roads-to-the-moon"),
-    "new-line": (ROUTE, "どこ", DRAWN, None),
-    "highway-earth": (JOIN, "できるか", PAST, "2026-12-18-roads-to-the-moon"),
-    "half-circle": (BORDER, "何キロ", PAST, "2026-12-16-centre-of-japan"),
-    "okinawa-city": (STATION, "どこ", DRAWN, None),
-    "straightest": (ROUTE, "どこ", DRAWN, None),
-    "second-prefecture": (JOIN, "どこ", PAST, "2026-12-18-roads-to-the-moon"),
+    "total-594": (SHINKANSEN, "もしも", DRAWN, None),
+    "reach-moon": (ROAD, "もしも", PAST, "2026-12-18-roads-to-the-moon"),
+    "nagoya": (PREF, "なぜ", PAST, "2026-12-22-east-west-lines"),
+    "tokyo-no-station": (STATION, "なぜ", DRAWN, None),
+    "bridges": (ROAD, "もしも", PAST, "2026-12-18-roads-to-the-moon"),
+    "new-line": (LOCAL, "なぜ", DRAWN, None),
+    "highway-earth": (ROAD, "もしも", PAST, "2026-12-18-roads-to-the-moon"),
+    "half-circle": (PREF, "もしも", PAST, "2026-12-16-centre-of-japan"),
+    "okinawa-city": (STATION, "なぜ", DRAWN, None),
+    "straightest": (SHINKANSEN, "なぜ", DRAWN, None),
+    "second-prefecture": (ROAD, "なぜ", PAST, "2026-12-18-roads-to-the-moon"),
+    "kanmon": (SHINKANSEN, "なぜ", DRAWN, None),
+    "longest-gap": (SHINKANSEN, "なぜ", DRAWN, None),
+    "shortest-gap": (SHINKANSEN, "なぜ", DRAWN, None),
+    "tokaido-gap": (SHINKANSEN, "なぜ", DRAWN, None),
+    "tokyo-nagoya": (SHINKANSEN, "なぜ", DRAWN, None),
 }
 # 問い 1 に使う 5 本。後から足した作品は入れない (当たりを引く機会が増えて、目安が甘くなるため)。
 QUESTION1 = ("hokuriku-detour", "loop-line", "sekigahara", "route12", "ogasawara")
 # 全再生 1 回あたりの平均視聴秒。14 以上は当たり、10 未満は外れ。
 HIT, MISS, MIN_VIEWS = 14.0, 10.0, 100
+GOAL = 10_000
+START = "2026-12-22T22:00"  # この計画の最初の公開
+
+
+def quantity(title):
+    """題の札: 答えの種類 (数、はい・いいえ、理由) と、題に数が入るか。"""
+    answer = "理由" if "なぜ" in title else "数" if re.search("何|いくつ|いくら", title) else "はい・いいえ"
+    return dict(answer=answer, number_in_title=bool(re.search(r"\d", title)))
+
+
+def summary(marks, times):
+    """札 1 つ分の集計。times は、ふだんの 1 本の何倍か。3 本未満なら結論を出さない。"""
+    known = [t for t in times if t is not None]
+    return {m: marks.count(m) for m in ("当たり", "中間", "外れ", "保留")} | dict(
+        倍率の中央値=round(median(known), 2) if len(known) >= 3 else "保留")
 
 
 def per_view(v):
@@ -64,6 +90,20 @@ def question1(marks):
     return "保留"
 
 
+def over_goal(data):
+    """公開した日ごとの、これまでに 1 万回を超えたショート動画の本数。目標は、毎日 1 本以上。"""
+    best = {}
+    for snap in data.snapshots:
+        for i, v in snap.videos.items():
+            best[i] = max(best.get(i, 0), v.get("views") or 0)
+    out = {}
+    for i, v in data.videos.items():
+        if v["format"] == "short":
+            day = v["published_at"][:10]
+            out[day] = out.get(day, 0) + (best.get(i, 0) >= GOAL)
+    return dict(sorted(out.items()))
+
+
 def main(root):
     sys.path.insert(0, str(Path("../../../../../packages/pipeline").resolve()))
     from audience.badm import load
@@ -71,7 +111,11 @@ def main(root):
 
     data = load(root)
     rows = {r["id"]: r for r in analyze(data)["rows"]}
-    marks = {}
+    views48 = {i: ((r.get("windows", {}).get("48") or {}).get("values") or {}).get("views") for i, r in rows.items()}
+    past = [views48[i] for i, v in data.videos.items()
+            if v["format"] == "short" and v["published_at"] < START and views48.get(i)]
+    usual = median(past) if past else None  # ふだんの 1 本 (この計画より前の Shorts の、48 時間後の再生数の中央値)
+    marks, times = {}, {}
     for s, (title, _) in stories.items():
         k = s.split("/")[1]
         hit = [i for i, v in data.videos.items() if v["title"] == title]
@@ -79,12 +123,23 @@ def main(root):
         v = (got or {}).get("values") or {}
         sec = per_view(v)
         marks[k] = mark(sec)
-        print(json.dumps(dict(title=title, tags=TAGS[k][:3], per_view_s=sec and round(sec, 1),
-                              views=v.get("views"), result=marks[k]), ensure_ascii=False))
+        times[k] = v["views"] / usual if v.get("views") is not None and usual else None
+        print(json.dumps(dict(title=title, tags=TAGS[k][:3], **quantity(title), per_view_s=sec and round(sec, 1),
+                              views=v.get("views"), times=times[k] and round(times[k], 2), result=marks[k]), ensure_ascii=False))
     print("問い 1:", question1(marks))
-    for theme in dict.fromkeys(t[0] for t in TAGS.values()):
-        got = [marks[k] for k in TAGS if TAGS[k][0] == theme]
-        print(theme, {m: got.count(m) for m in ("当たり", "中間", "外れ", "保留")})
+    print("公開した日ごとの、1 万回を超えた本数:", over_goal(data))
+    print("ふだんの 1 本を数えた本数:", len(past))
+    tags = {s.split("/")[1]: quantity(t) for s, (t, _) in stories.items()}
+    groups = {}
+    for k in TAGS:
+        q = tags[k]
+        for g in (TAGS[k][0], "新幹線の外" if TAGS[k][0] != SHINKANSEN else None, "答え: " + q["answer"],
+                  "新幹線 x 数" if TAGS[k][0] == SHINKANSEN and q["answer"] == "数" else None,
+                  "題に数が入る" if q["number_in_title"] else "題に数が入らない"):
+            if g:
+                groups.setdefault(g, []).append(k)
+    for g, ks in groups.items():
+        print(f"{g} ({len(ks)} 本)", summary([marks[k] for k in ks], [times[k] for k in ks]))
 
 
 if __name__ == "__main__":

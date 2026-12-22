@@ -1,9 +1,9 @@
-"""12月23〜25日の公開順、札の JSON、観測表、全場面の一覧を作る。引数で日を限定できる。
+"""12月22日の深夜から26日までの公開順、札の JSON、観測表、全場面の一覧を作る。引数で日を限定できる。
 
-12月23日は、../../23/shorts の 8 本 (建物の 3D の比較) の後ろに 2 本を足す。
+12月26日は、../../23/shorts の 8 本 (建物の 3D の比較)。12月23日から日ごと移した。
 """
 
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 import subprocess
 import sys
@@ -12,67 +12,80 @@ from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 from PIL import Image
-from judge import TAGS
+from judge import TAGS, quantity
 from voices import stories
 
 base = Path("../../../../_release/_shorts")
-DAYS = ("2026-12-23", "2026-12-24", "2026-12-25")
-LONG_AT = {DAYS[0]: "19:00", DAYS[1]: "19:00", DAYS[2]: "17:00"}
+NIGHT, TRIAL = "2026-12-22-midnight", "2026-12-26"
+DAYS = (NIGHT, "2026-12-23", "2026-12-24", "2026-12-25", TRIAL)
+LONG_AT = {"2026-12-23": "19:00", "2026-12-24": "19:00", "2026-12-25": "17:00"}
+
+
+def plan_of(at):
+    """公開の日時から、載せる計画書の日付。朝 6 時までは、前の日の深夜の計画に入れる。"""
+    day = (at - timedelta(hours=6)).date().isoformat()
+    return NIGHT if day == NIGHT[:10] else day
 
 
 def items(day):
     out = []
-    if day == DAYS[0]:
+    if day == TRIAL:
         for i, sec in enumerate(Path("../../23/shorts/stories.txt").read_text().strip().split("\n\n")):
             head, first = sec.splitlines()[:2]
             slug, title = head.split(" ", 1)
-            out.append(dict(slug=slug, title=title, time=f"{10 + i}:00", cell=first.split(" ")[-1]))
+            out.append(dict(slug=slug, title=title, at=datetime(2026, 12, 26, 10 + i), cell=first.split(" ")[-1]))
     for slug, (title, rows) in stories.items():
         d, t = rows[0][2].split("T")
-        if day.endswith(d):
-            out.append(dict(slug=slug, title=title, time=f"{t}:00", cell=None))
-    return sorted(out, key=lambda r: r["time"])
+        at = datetime(2026, 12, int(d), int(t))
+        if plan_of(at) == day:
+            out.append(dict(slug=slug, title=title, at=at, cell=None))
+    for r in out:
+        r["time"] = f"{r['at']:%H:%M}"
+    return sorted(out, key=lambda r: r["at"])
+
+
+def label(r):
+    return r["time"] if r["at"].hour >= 6 else f"{r['at'].day}日 {r['time']}"
 
 
 def table(day, rows):
+    long = f"長編の公開は {LONG_AT[day]}。" if day in LONG_AT else ""
     lines = [
-        f"# {day[:4]}年{day[5:7]}月{day[8:]}日 Shorts 公開順案",
+        f"# {day[:4]}年{day[5:7]}月{day[8:10]}日{'の深夜の' if day == NIGHT else ''} Shorts 公開順案",
         "",
         f"[全{len(rows) * 6}場面](preview-{day}.jpg) ・ [観測表](check-{day}.xlsx)",
         "",
-        f"時刻は日本時間。公開は手動。長編の公開は {LONG_AT[day]}。タイトルをクリックすると動画が開きます。",
+        f"時刻は日本時間。公開は手動。{long}タイトルをクリックすると動画が開きます。",
         "",
     ]
-    if day == DAYS[0]:
+    if day == TRIAL:
         lines += [
-            "1〜8 は建物の 3D の比較で、順番と割付を変えません。9 と 10 は 12 月 22 日に足した別の試しで、比較には入れません。",
-            "",
-            "確かめる仮説 (1〜8): **建物の3Dは、見たくなる理由にはならないが、見始めた人を引き止める。**",
+            "確かめる仮説: **建物の3Dは、見たくなる理由にはならないが、見始めた人を引き止める。**",
             "",
             "|順|予定|冒頭5秒の建物3D|5秒以降の建物3D|タイトル|テキスト|",
             "|---|---|---|---|---|---|",
         ]
-        kind = lambda r: ["○" if c == "1" else "—" for c in r["cell"]] if r["cell"] else ["対象外"] * 2  # noqa: E731
+        kind = lambda r: ["○" if c == "1" else "—" for c in r["cell"]]  # noqa: E731
     else:
         lines += ["|順|予定|題材|素材|タイトル|テキスト|", "|---|---|---|---|---|---|"]
         kind = lambda r: [TAGS[r["slug"].split("/")[1]][i] for i in (0, 2)]  # noqa: E731
     for i, r in enumerate(rows, 1):
         s = r["slug"]
         lines.append(
-            f"|{i}|{r['time']}|{'|'.join(kind(r))}|[{r['title']}]({s}/video.mp4)|[題]({s}/title.md)・[概要]({s}/description.txt)|"
+            f"|{i}|{label(r)}|{'|'.join(kind(r))}|[{r['title']}]({s}/video.mp4)|[題]({s}/title.md)・[概要]({s}/description.txt)|"
         )
     return lines
 
 
 def record(i, r):
-    out = dict(order=i, slug=r["slug"], title=r["title"], time=r["time"])
+    out = dict(order=i, slug=r["slug"], title=r["title"], time=r["time"], at=f"{r['at']:%Y-%m-%dT%H:%M}")
     if r["cell"]:
         a, b = (c == "1" for c in r["cell"])
         return out | dict(features=dict(batch="20261223", cell=r["cell"], opening_building3d=a, body_building3d=b))
     theme, form, source, related = TAGS[r["slug"].split("/")[1]]
     return out | dict(
-        features=dict(batch="20261223-25-questions", theme=theme, form=form, source=source,
-                      opening_building3d=False, body_building3d=False),
+        features=dict(batch="20261222-25-questions", theme=theme, form=form, source=source,
+                      opening_building3d=False, body_building3d=False, **quantity(r["title"])),
         related_long=related,
     )
 
@@ -87,7 +100,7 @@ def book(day, rows):
               "平均秒 (EV)", "高評価", "登録獲得", "コメント", "全再生1回の秒", "時刻判定"])
     tag = lambda r: r["cell"] or TAGS[r["slug"].split("/")[1]][0]  # noqa: E731
     for i, r in enumerate(rows, 1):
-        a.append([i, datetime.fromisoformat(f"{day}T{r['time']}"), tag(r), None, None, r["title"]])
+        a.append([i, r["at"], tag(r), None, None, r["title"]])
         a[f"F{i + 1}"].hyperlink = r["slug"] + "/video.mp4"
     for h in (1, 6, 24, 48):
         for i, r in enumerate(rows, 1):
@@ -140,7 +153,7 @@ def build(day):
     for r in rows:
         assert all((base / r["slug"] / f).exists() for f in ("video.mp4", "title.md", "description.txt")), r["slug"]
     notes = Path(f"notes-{day[5:]}.md").read_text()
-    if day == DAYS[0]:
+    if day == TRIAL:
         notes += Path("../../23/shorts/plan_notes.md").read_text()
     (base / f"plan-{day}.md").write_text("\n".join(table(day, rows)) + "\n" + notes)
     (base / f"design-{day}.json").write_text(
