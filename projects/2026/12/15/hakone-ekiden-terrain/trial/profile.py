@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np, pyarrow as pa, pyarrow.parquet as pq
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = next(p for p in HERE.parents if (p / 'AGENTS.md').exists())
 CACHE = REPO / 'tmp/.cache/hakone-ekiden-terrain'
 sys.path.insert(0, str(REPO / 'packages/pipeline'))
 from plateau_pp.gsi_footprints import _cached, default_fetch  # noqa: E402

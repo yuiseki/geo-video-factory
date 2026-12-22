@@ -10,7 +10,8 @@
 """
 import duckdb, math
 SRC = '/sata_hdd_24tb/hf_data/__published/osm-japan-src-2026-08/data/parquet/planet_osm_line.parquet'
-OUT = '/home/yuiseki/Workspaces/repos/__yuiseki/geo-video-factory/tmp/.cache/hakone-ekiden-terrain/roads.parquet'
+from pathlib import Path
+OUT = str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').exists())) + '/tmp/.cache/hakone-ekiden-terrain/roads.parquet'
 def merc(lon, lat):
     x = lon * 20037508.34 / 180
     y = math.log(math.tan((90 + lat) * math.pi / 360)) * 6378137

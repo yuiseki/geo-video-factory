@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np, pyarrow.parquet as pq
 
 HERE = Path(__file__).resolve().parent
-CACHE = HERE.parents[3] / 'tmp/.cache/hakone-ekiden-terrain'
+CACHE = next(p for p in HERE.parents if (p / 'AGENTS.md').exists()) / 'tmp/.cache/hakone-ekiden-terrain'
 OFFICIAL = {1: 21.3, 2: 23.1, 3: 21.4, 4: 20.9, 5: 20.8, 6: 20.8, 7: 21.3, 8: 21.4, 9: 23.1, 10: 23.0}
 RECORDS = {1: '1:00:28', 2: '1:05:09', 3: '59:25', 4: '1:00:00', 5: '1:07:16', 6: '56:47', 7: '1:00:43', 8: '1:03:45', 9: '1:07:15', 10: '1:07:31'}
 

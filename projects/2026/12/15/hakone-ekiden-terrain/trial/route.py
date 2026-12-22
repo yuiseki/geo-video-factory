@@ -17,7 +17,7 @@ import numpy as np, networkx as nx, pyarrow.parquet as pq, pyarrow as pa
 from shapely import wkb
 
 HERE = Path(__file__).resolve().parent
-CACHE = HERE.parents[3] / 'tmp/.cache/hakone-ekiden-terrain'
+CACHE = next(p for p in HERE.parents if (p / 'AGENTS.md').exists()) / 'tmp/.cache/hakone-ekiden-terrain'
 W = {'trunk': 1.0, 'primary': 1.0, 'trunk_link': 1.2, 'primary_link': 1.2, 'secondary': 1.5, 'secondary_link': 1.6,
      'tertiary': 2.5, 'tertiary_link': 2.5}
 import os

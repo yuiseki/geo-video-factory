@@ -12,7 +12,7 @@ import re, time, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parents[3] / 'tmp/.cache/hakone-ekiden-terrain/jma'
+OUT = next(p for p in HERE.parents if (p / 'AGENTS.md').exists()) / 'tmp/.cache/hakone-ekiden-terrain/jma'
 URL = 'https://www.data.jma.go.jp/stats/etrn/view/hourly_a1.php?prec_no=46&block_no={b}&year={y}&month=1&day={d}&view='
 ST = {'odawara': '1008', 'hakone': '0390'}
 
