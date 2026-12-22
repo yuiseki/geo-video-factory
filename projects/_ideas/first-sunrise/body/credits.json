@@ -1,0 +1,83 @@
+{
+ "inubo": {
+  "title": "Chiba Inubosaki xl.jpg",
+  "author": "Keisuke_U",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chiba_Inubosaki_xl.jpg",
+  "use": "ch01 犬吠埼灯台",
+  "date": "2023-05-03 13:30:45",
+  "description": "千葉県 犬吠埼灯台"
+ },
+ "inubo2": {
+  "title": "250821 Inubosaki Lighthouse 09.jpg",
+  "author": "Aspere",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:250821_Inubosaki_Lighthouse_09.jpg",
+  "use": "ch08 犬吠埼灯台",
+  "date": "2025-08-21 13:55:50",
+  "description": "Inubosaki Lighthouse, Choshi, Chiba, Japan"
+ },
+ "hatsuhi": {
+  "title": "2018 nen Gantan Hatsuhinode 20180101 2.jpg",
+  "author": "観光・CP課",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018_nen_Gantan_Hatsuhinode_20180101_2.jpg",
+  "use": "ch08 元日に初日の出を待つ人",
+  "date": "2018-01-01",
+  "description": "観光・CP課『2018年元旦初日の出』2018年元旦。〔原文ママ〕"
+ },
+ "hatsuhi2": {
+  "title": "2017 nen Gantan Hatsuhinode 20170101.jpg",
+  "author": "観光・CP課",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2017_nen_Gantan_Hatsuhinode_20170101.jpg",
+  "use": "ch10 初日の出",
+  "date": "2017-01-01",
+  "description": "観光・CP課『2017年元旦初日の出』2017年元旦。"
+ },
+ "fuji": {
+  "title": "Mt. Fuji sunrise Sep 2 502am.jpg",
+  "author": "Photos of Japan",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mt._Fuji_sunrise_Sep_2_502am.jpg",
+  "use": "ch02 富士山からの日の出",
+  "date": "2023-09-02 05:02:22",
+  "description": "Sunrise seen from Mt. Fuji summit."
+ },
+ "fuji2": {
+  "title": "CFAY MWR Hosts Mount Fuji Climb (9878975).jpg",
+  "author": "U.S. Navy photo by Sheryl Sullivan",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:CFAY_MWR_Hosts_Mount_Fuji_Climb_(9878975).jpg",
+  "use": "ch02 富士山頂",
+  "date": "Taken on 3 August 2026",
+  "description": "FUJINOMIYA, Japan (Aug. 4, 2026) – Hikers gather near the summit of Mount Fuji ahead of sunrise during the final leg of a Commander Fleet Activities Yokosuka (CFAY) Morale, Welfare, and Recreation (MW"
+ },
+ "minami": {
+  "title": "Aerial-View-Minamitori-Island-1987.jpg",
+  "author": "Chief Master Sergeant Don Sutherland, U.S. Air Force",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial-View-Minamitori-Island-1987.jpg",
+  "use": "ch03 南鳥島の空撮 (1987 年)",
+  "date": "18 June 1987",
+  "description": "Aerial view of Minamitori Island (Minami-Torishima), Japan. There is a runway which supported the US Coast Guard station located there prior to 1993. Minamitori Island is the easternmost island of the"
+ },
+ "yonaguni": {
+  "title": "Yonaguni Island ISS039.jpg",
+  "author": "Image Science and Analysis Laboratory, NASA-Johnson Space Center. \"The Gateway to Astronaut Photography of Earth.\"",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Yonaguni_Island_ISS039.jpg",
+  "use": "ch05 与那国島 (国際宇宙ステーションから)",
+  "date": "2014-04-16",
+  "description": "Yonaguni Island, the westernmost island in Japan, located in Okinawa Prefecture."
+ },
+ "kiritimati": {
+  "title": "Kiritimati or Christmas Island (14376735445).jpg",
+  "author": "Calvin Smith from Madrid, Spain",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kiritimati_or_Christmas_Island_(14376735445).jpg",
+  "use": "ch09 キリバスのクリスマス島",
+  "date": "2014-06-03 19:38",
+  "description": "Kiritimati or Christmas Island"
+ }
+}
