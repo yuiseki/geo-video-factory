@@ -28,6 +28,8 @@ $P/body/join.sh                         # つなぎ直す。ほかの章と冒�
 冒頭だけのときは `python3 $P/opening/narration.py`、`python3 $P/opening/render.py`、`join.sh`。
 母艦で動かすときは `systemd-run` でメモリと CPU に上限を付けます (AGENTS.md)。
 
+- 何章かまとめて描く: `body/render_chapters.sh 2 3 6` (同時に 3 章まで)。別の機械で描くときも、これを 1 回の `remote_render.sh` に渡す。
+  `remote_render.sh` を同じプロジェクトで同時に何本も呼ばない (送り直しが、描き終わったばかりの mp4 を古い版で上書きする)。
 - 章の順番を変える、章を外す: `join.sh` の `ORDER` だけを直す。
 - `render.py` は語りの行の番号と、行の中の読み (`ch.at(行, "カナ")`) で時刻を取ります。行を足したり消したりしたら番号を直します。読みが見つからないと、止まって知らせます。
 - 色、字幕、出典の帯、断面の下絵は `common.py`。ここを直したら、全章を描き直します。

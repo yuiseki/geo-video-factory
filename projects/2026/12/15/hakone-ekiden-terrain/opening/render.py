@@ -49,7 +49,7 @@ def frame(im, t, ch):
         base = y1 - 6
         C.runs(im, (110, 130), [("往路の高低差", 64, C.INK, "serif"), ("   東京・大手町 → 芦ノ湖  107.5km", 36, C.MUTED, "bold")])
         C.dashed(im, (x0, base), (x1, y1 - 728 / 960 * (y1 - y0)), C.MUTED, 6, u=C.ease(a / 0.9), alpha=1 - 0.55 * C.ramp(t, t2 + 2.0))
-        C.text(im, (900, 470), "予想", 44, C.MUTED, "bold", "rm", C.win(t, t2 + 0.5, t2b + 1.6))
+        C.text(im, (900, 470), "予想", 44, C.MUTED, "bold", "rm", C.win(t, t2 + 0.5, ch.at(1, "ロクジュウ") - 0.1))
         flat = C.ramp(t, t2 + 0.9, 1.6) * 86.7 / 107.5
         wall = C.ease((t - t2b - 0.1) / 1.5) * 20.8 / 107.5
         prof.draw(im, flat + wall)

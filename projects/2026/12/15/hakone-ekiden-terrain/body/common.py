@@ -466,7 +466,9 @@ def run(folder, frame, credit, out_name=None):
         print("stills:", len(ims))
         return
     mp4 = out / f"{out_name or folder.name}.mp4"
-    tmp = mp4.with_suffix(".part.mp4")
+    # 描きかけは candidates/ の外に置く。remote_render.sh が途中のファイルを持ち帰って送り返すと、できあがりが壊れる
+    (folder / "out").mkdir(exist_ok=True)
+    tmp = folder / "out" / mp4.name
     n = int(round(ch.total * FPS))
     p = subprocess.Popen([ffmpeg(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-i", str(ch.wav), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
