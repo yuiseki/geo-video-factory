@@ -88,6 +88,20 @@ def test_hypotheses():
     assert all(w == "差は見えない" for n, w in got.items() if "新幹線の外" in n), got
 
 
+def test_capped():
+    from judge import capped, question1
+
+    v = {f"a{i}": dict(format="short", published_at=f"2026-12-22T{10 + i}:01:00+09:00") for i in range(10)}  # 10:01〜19:01
+    v |= dict(b=dict(format="short", published_at="2026-12-22T22:02:00+09:00"),
+              c=dict(format="short", published_at="2026-12-23T00:11:00+09:00"),
+              d=dict(format="short", published_at="2026-12-23T10:00:00+09:00"),
+              e=dict(format="long", published_at="2026-12-22T09:30:00+09:00"))
+    assert capped(v) == {"b", "c"}
+    marks = {"hokuriku-detour": "外れ", "loop-line": "保留", "sekigahara": "保留", "route12": "外れ", "ogasawara": "外れ"}
+    assert question1(marks) == "保留"
+    assert "東海道という題材" in question1(marks, ["loop-line", "sekigahara"])
+
+
 def test_quantity():
     from judge import quantity, summary
 

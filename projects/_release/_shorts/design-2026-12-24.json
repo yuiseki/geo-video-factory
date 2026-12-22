@@ -1,29 +1,6 @@
 [
   {
     "order": 1,
-    "slug": "shinkansen-detours/total-594",
-    "title": "もしも全国の新幹線がまっすぐだったら、何キロ短くなる？",
-    "time": "09:00",
-    "at": "2026-12-24T09:00",
-    "features": {
-      "batch": "20261222-25-questions",
-      "theme": "新幹線",
-      "form": "もしも",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "数",
-      "number_in_title": false,
-      "principles": [
-        "もしも",
-        "数量の問い",
-        "新幹線"
-      ]
-    },
-    "related_long": null
-  },
-  {
-    "order": 2,
     "slug": "white-christmas-odds/tokyo-1918",
     "title": "東京のクリスマスには、なぜ雪が積もらない？",
     "time": "10:00",
@@ -44,7 +21,7 @@
     "related_long": "2026-12-23-white-christmas-odds"
   },
   {
-    "order": 3,
+    "order": 2,
     "slug": "roads-to-the-moon/reach-moon",
     "title": "もしも日本の道を全部つないだら、月まで届く？",
     "time": "11:00",
@@ -65,7 +42,7 @@
     "related_long": "2026-12-18-roads-to-the-moon"
   },
   {
-    "order": 4,
+    "order": 3,
     "slug": "farthest-from-station/okinawa-city",
     "title": "人口14万人の沖縄市には、なぜ駅が1つもない？",
     "time": "12:00",
@@ -86,7 +63,7 @@
     "related_long": null
   },
   {
-    "order": 5,
+    "order": 4,
     "slug": "joetsu-loop/new-line",
     "title": "新潟へ向かう上越線は、なぜ山の中を1周しない？",
     "time": "13:00",
@@ -102,6 +79,29 @@
       "number_in_title": true,
       "principles": [
         "なぜ"
+      ]
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "shinkansen-detours/total-594",
+    "title": "もしも全国の新幹線がまっすぐだったら、何キロ短くなる？",
+    "time": "14:00",
+    "at": "2026-12-24T14:00",
+    "features": {
+      "batch": "20261222-25-questions",
+      "theme": "新幹線",
+      "form": "もしも",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "もしも",
+        "数量の問い",
+        "新幹線"
       ]
     },
     "related_long": null

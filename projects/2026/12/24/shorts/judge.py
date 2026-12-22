@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+from datetime import datetime, timedelta
 from statistics import median
 from pathlib import Path
 from voices import stories
@@ -121,14 +122,27 @@ def mark(sec):
     return "当たり" if sec >= HIT else "外れ" if sec < MISS else "中間"
 
 
-def question1(marks):
+def question1(marks, stopped=()):
     """当たった型は、東海道の外でも当たるか。"""
-    m = [marks[k] for k in QUESTION1]
+    m = [marks[k] for k in QUESTION1 if k not in stopped]
     if "当たり" in m:
         return "型は東海道に限らない、と読む"
-    if all(x == "外れ" for x in m):
+    if m and all(x == "外れ" for x in m):
         return "当たったのは東海道という題材だった、と読む"
     return "保留"
+
+
+def capped(videos):
+    """1 日の 11 本目以降の Shorts。配信がほぼ止まるので、比べに入れない。
+    1 日は 9 時 (日本時間) で区切る。12 月 20〜23 日朝の公開は、1〜10 時のどこで区切っても同じ結果になる。"""
+    count, out = {}, set()
+    for i, v in sorted(videos.items(), key=lambda x: x[1]["published_at"]):
+        if v["format"] == "short":
+            day = (datetime.fromisoformat(v["published_at"]) - timedelta(hours=9)).date()
+            count[day] = count.get(day, 0) + 1
+            if count[day] > 10:
+                out.add(i)
+    return out
 
 
 def over_goal(data):
@@ -152,23 +166,28 @@ def main(root):
 
     data = load(root)
     rows = {r["id"]: r for r in analyze(data)["rows"]}
+    out = capped(data.videos)
     views48 = {i: ((r.get("windows", {}).get("48") or {}).get("values") or {}).get("views") for i, r in rows.items()}
     past = [views48[i] for i, v in data.videos.items()
-            if v["format"] == "short" and v["published_at"] < START and views48.get(i)]
+            if v["format"] == "short" and v["published_at"] < START and views48.get(i) and i not in out]
     usual = median(past) if past else None  # ふだんの 1 本 (この計画より前の Shorts の、48 時間後の再生数の中央値)
-    marks, times, big = {}, {}, {}
+    marks, times, big, stopped = {}, {}, {}, []
     for s, (title, _) in stories.items():
         k = s.split("/")[1]
         hit = [i for i, v in data.videos.items() if v["title"] == title]
-        got = rows.get(hit[0], {}).get("windows", {}).get("48") if len(hit) == 1 else None
+        got = rows.get(hit[0], {}).get("windows", {}).get("48") if len(hit) == 1 and hit[0] not in out else None
         v = (got or {}).get("values") or {}
         sec = per_view(v)
         marks[k] = mark(sec)
         big[k] = v.get("views")
         times[k] = v["views"] / usual if v.get("views") is not None and usual else None
         print(json.dumps(dict(title=title, tags=TAGS[k][:3], **quantity(title), per_view_s=sec and round(sec, 1),
-                              views=v.get("views"), times=times[k] and round(times[k], 2), result=marks[k]), ensure_ascii=False))
-    print("問い 1:", question1(marks))
+                              views=v.get("views"), times=times[k] and round(times[k], 2), result=marks[k],
+                              capped=bool(set(hit) & out)), ensure_ascii=False))
+        if set(hit) & out:
+            stopped.append(k)
+    print("1 日の 11 本目以降なので比べに入れない:", stopped)
+    print("問い 1:", question1(marks, stopped))
     print("公開した日ごとの、1 万回を超えた本数:", over_goal(data))
     print("ふだんの 1 本を数えた本数:", len(past))
     tags = {s.split("/")[1]: quantity(t) for s, (t, _) in stories.items()}
@@ -183,7 +202,8 @@ def main(root):
                   "題に数が入る" if q["number_in_title"] else None):
             if g:
                 groups.setdefault(g, []).append(k)
-    names = {s.split("/")[1]: principles(t, TAGS[s.split("/")[1]][0]) for s, (t, _) in stories.items()}
+    names = {s.split("/")[1]: principles(t, TAGS[s.split("/")[1]][0]) for s, (t, _) in stories.items()
+             if s.split("/")[1] not in stopped}
     for name, word in hypotheses(names, times).items():
         print("仮説", name, word)
     for p in ("なぜ", "もしも", "数量の問い", "新幹線"):
