@@ -60,7 +60,11 @@ upload() {
   "${SSH[@]}" "mkdir -p$(printf " '%s'" "${MKDIRS[@]}")" || return
   local s
   for s in "${SOURCES[@]}"; do
-    if [[ -d $s ]]; then
+    if [[ $s == "$PROJECT" ]]; then
+      # -u: 同じプロジェクトで別の実行が描きかけを持ち帰っていても、その古い写しで
+      # 写しの側のできあがり (より新しい) を上書きしない。
+      "${RSYNC[@]}" -u "$s/" "$HOST:$ROOT/$s/" || return
+    elif [[ -d $s ]]; then
       "${RSYNC[@]}" "$s/" "$HOST:$ROOT/$s/" || return
     else
       "${RSYNC[@]}" "$s" "$HOST:$ROOT/$s" || return
