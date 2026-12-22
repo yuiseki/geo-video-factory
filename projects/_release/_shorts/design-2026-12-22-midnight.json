@@ -1,0 +1,34 @@
+[
+  {
+    "order": 1,
+    "slug": "shinkansen-detours/sekigahara",
+    "title": "東海道新幹線は、なぜ雪の多い関ケ原を通る？",
+    "time": "22:00",
+    "at": "2026-12-22T22:00",
+    "features": {
+      "batch": "20261222-25-questions",
+      "theme": "道と線路",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "joetsu-loop/loop-line",
+    "title": "上越線は、なぜ山の中をぐるりと1周する？",
+    "time": "00:00",
+    "at": "2026-12-23T00:00",
+    "features": {
+      "batch": "20261222-25-questions",
+      "theme": "道と線路",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false
+    },
+    "related_long": null
+  }
+]
