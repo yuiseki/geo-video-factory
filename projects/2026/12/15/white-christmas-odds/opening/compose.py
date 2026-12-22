@@ -879,7 +879,7 @@ class WhiteChristmasOpening:
                 ImageDraw.Draw(glow).ellipse([fx - 54, fy - 54, fx + 54, fy + 54], fill=(217, 20, 30, int(115 * ans)))
                 im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18)))
                 draw_target_ring(d, fx, fy, 30 * pop(t, t_ans + 0.55), CRIMSON, alpha=ans, pulse_phase=(t - t_ans) * 0.75, crosshair=True)
-                draw_text(d, (fx - 46, fy + 40), "65年で 27%", 44, kind="sans_b", fill=(255, 92, 96), anchor="ra", alpha=ans, stroke=5)
+                draw_text(d, (max(56.0, fx - 240), fy + 40), "65年で 27%", 44, kind="sans_b", fill=(255, 92, 96), anchor="la", alpha=ans, stroke=5)
             else:
                 draw_target_ring(d, fx, fy, 24, (196, 196, 206), alpha=fa)
             f_col = tuple(int(245 + (c - 245) * ans) for c in (255, 92, 96))
