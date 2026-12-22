@@ -193,7 +193,7 @@ class SunMap:
             im = Image.fromarray((g * 255).astype('u1'))
             cell = k / 120  # 1 km の区画が画面で何 px か
             if cell > 1.6:
-                im = im.filter(ImageFilter.MaxFilter(int(cell) // 2 * 2 + 1))
+                im = im.filter(ImageFilter.MaxFilter(int(cell) // 2 * 2 + 3))
             glow = np.asarray(im.filter(ImageFilter.GaussianBlur(3)), 'f4')
             self.dots = Image.fromarray(np.clip(np.asarray(im, 'f4') + glow * 1.1, 0, 255).astype('u1'))
         n = np.arange(-1000, 1001) / 12.0  # 日の出からの分 (約 -83..83)
@@ -358,7 +358,7 @@ def backdrop():
     return Image.fromarray(np.broadcast_to(a, (H, W, 3)).astype('u1').copy())
 
 
-def shade(im, box, a=0.7, blur=60):
+def shade(im, box, a=0.7, blur=150):
     """写真や地図の一部を暗くして、上に置く文字を読ませる。"""
     m = Image.new('L', (W // 4, H // 4), 0)
     ImageDraw.Draw(m).rectangle([v / 4 for v in box], fill=int(255 * a))
@@ -434,7 +434,7 @@ def counter(d, n, of, label):
 
 
 def bigtime(d, x, y, m, size=200, col=SUN, a=1.0, anchor='mm', stroke=0):
-    text(d, (x, y), m, size, col, 'black', anchor, a, stroke)
+    text(d, (x, y), m if isinstance(m, str) else hm(m), size, col, 'black', anchor, a, stroke)
 
 
 # ---- 書き出し ---------------------------------------------------------
@@ -500,3 +500,47 @@ def chapter(n, question, scenes, voice, progress=None):
 
 def chapter_voice(n):
     return Voice(BODY / f'out/ch{n:02d}')
+
+
+# ---- 何度も使う図 -----------------------------------------------------
+def places(im, items, a=None):
+    """条件ごとの答えを横に並べる。items: [(条件, 場所 or '', 分 or None)]。a: それぞれの濃さ。"""
+    d = draw(im)
+    n, g = len(items), 44
+    w = (W - 200 - g * (n - 1)) / n
+    for i, (c, p, m) in enumerate(items):
+        al = 1.0 if a is None else a[i]
+        x = 100 + i * (w + g)
+        panel(d, (x, 230, x + w, 800), al, line=SUN if m else MUTED)
+        cx = x + w / 2
+        # 条件の形: 平地、山、島
+        y = 420
+        if i == 0:
+            d.line((x + 70, y, x + w - 70, y), fill=rgba(SOFT, al), width=10)
+        elif i == 1:
+            d.polygon([(cx - 150, y), (cx - 26, y - 116), (cx + 26, y - 116), (cx + 150, y)], fill=rgba(SOFT, al))
+        else:
+            d.pieslice((cx - 90, y - 50, cx + 90, y + 50), 180, 360, fill=rgba(SOFT, al))
+            for k in range(-3, 4):
+                d.arc((cx + k * 60 - 30, y, cx + k * 60 + 30, y + 26), 180, 360, fill=rgba(MUTED, al), width=5)
+        text(d, (cx, 500), c, 54, kind='serif', anchor='mm', a=al)
+        text(d, (cx, 600), p or '？', 62 if p else 90, kind='black', anchor='mm', a=al)
+        if m:
+            bigtime(d, cx, 710, m, 118, a=al)
+    return im
+
+
+def analog(d, x, y, r, m, label='', col=CLOCK, a=1.0):
+    """針の時計。"""
+    if a <= 0.01:
+        return
+    d.ellipse((x - r, y - r, x + r, y + r), fill=rgba(PANEL, a), outline=rgba(col, a), width=12)
+    for k in range(12):
+        t = math.radians(k * 30)
+        q = 0.82 if k % 3 else 0.74
+        d.line((x + r * q * math.sin(t), y - r * q * math.cos(t), x + r * 0.9 * math.sin(t), y - r * 0.9 * math.cos(t)), fill=rgba(SOFT, a), width=6)
+    for t, l, w in ((math.radians(m / 2), 0.5, 18), (math.radians(m * 6), 0.72, 10)):
+        d.line((x, y, x + r * l * math.sin(t), y - r * l * math.cos(t)), fill=rgba(WHITE, a), width=w)
+    d.ellipse((x - 14, y - 14, x + 14, y + 14), fill=rgba(col, a))
+    if label:
+        text(d, (x, y + r + 60), label, 54, kind='serif', anchor='mm', a=a)
