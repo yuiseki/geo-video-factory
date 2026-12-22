@@ -13,7 +13,10 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": false
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ]
     },
     "related_long": null
   },
@@ -31,25 +34,32 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true
+      "number_in_title": true,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ]
     },
     "related_long": null
   },
   {
     "order": 3,
     "slug": "farthest-from-station/ogasawara",
-    "title": "日本でいちばん駅から遠い町は、なぜ東京都にある？",
+    "title": "日本でいちばん駅から遠い町は、駅まで何キロ？",
     "time": "13:00",
     "at": "2026-12-25T13:00",
     "features": {
       "batch": "20261222-25-questions",
       "theme": "駅",
-      "form": "なぜ",
+      "form": "数量",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": false
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い"
+      ]
     },
     "related_long": null
   },
@@ -67,43 +77,54 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true
+      "number_in_title": true,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ]
     },
     "related_long": null
   },
   {
     "order": 5,
     "slug": "shinkansen-detours/tokyo-nagoya",
-    "title": "東京から名古屋まで、新幹線はなぜ75キロも遠回りする？",
+    "title": "東京から名古屋まで、新幹線はまっすぐより何キロ長く走る？",
     "time": "16:00",
     "at": "2026-12-25T16:00",
     "features": {
       "batch": "20261222-25-questions",
       "theme": "新幹線",
-      "form": "なぜ",
+      "form": "数量",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": true
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い",
+        "新幹線"
+      ]
     },
     "related_long": null
   },
   {
     "order": 6,
     "slug": "christmas-timezone/three-dates",
-    "title": "今夜7時、地球にはなぜ日付が3つある？",
+    "title": "今夜7時、地球に日付はいくつある？",
     "time": "18:00",
     "at": "2026-12-25T18:00",
     "features": {
       "batch": "20261222-25-questions",
       "theme": "クリスマス",
-      "form": "なぜ",
+      "form": "数量",
       "source": "公開済みの長編",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": true
+      "answer": "数",
+      "number_in_title": true,
+      "principles": [
+        "数量の問い"
+      ]
     },
     "related_long": "2026-12-25-christmas-timezone"
   },
@@ -121,7 +142,10 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ]
     },
     "related_long": "2026-12-25-christmas-timezone"
   }

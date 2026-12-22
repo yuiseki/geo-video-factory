@@ -86,17 +86,18 @@ META = {
 標高　{S_GSI}（標高タイル）を加工""",
     ),
     "longest-gap": dict(
-        sub="北海道新幹線 ｜ 青函トンネル",
-        head="なぜ駅がない？",
-        credits=[C_RELIEF, C_RELIEF, C_CALC, C_SKETCH, "模式図 ／ 廃止の年：JR北海道", C_SKETCH],
-        description=f"""北海道新幹線の奥津軽いまべつ〜木古内は、約75kmのあいだ駅がありません。大半が青函トンネルで、海と山の下を通るからです。
+        sub="全国の新幹線 ｜ 駅と駅の間",
+        head="いちばん遠くて何km？",
+        credits=[r.C_FLAT, C_RELIEF, C_CALC, C_SKETCH, "模式図 ／ 廃止の年：JR北海道", C_SKETCH],
+        description=f"""北海道新幹線の奥津軽いまべつ〜木古内は、約75kmのあいだ駅がありません。全国の新幹線で、となりの駅までがいちばん遠い区間です。間に青函トンネルがあります。
 
 {LENGTH}青函トンネルは全長53.85km、海底の下は23.3kmです。竜飛海底駅と吉岡海底駅は、在来線の列車のための駅で、2014年3月に廃止されました。同じ時に廃止された知内駅は、地上にありました。トンネルの断面は、高さを強調した模式図です。
 
 出典・素材
 海底の駅の廃止　JR北海道のサイト
 線路の形　{S_OSM}
-標高　{S_GSI}（標高タイル）を加工""",
+標高　{S_GSI}（標高タイル）を加工
+県の形　{S_PREF}""",
     ),
     "shortest-gap": dict(
         sub="東北新幹線 ｜ 東京〜上野",
@@ -127,7 +128,7 @@ META = {
     ),
     "tokyo-nagoya": dict(
         sub="東海道新幹線 ｜ 東京〜名古屋",
-        head="なぜ遠回りする？",
+        head="何キロ長い？",
         credits=[C_RELIEF] * 3 + [f"{C_RELIEF} ／ 高さを強調"] + [C_RELIEF, C_SKETCH],
         description=f"""東京〜名古屋は、まっすぐ結ぶと約268kmですが、東海道新幹線の線路は340km以上あります。まっすぐの線は、富士山の北を通り、南アルプスを横切ります。高い山をよけたから、というのは、地形からの推測です。
 
@@ -330,11 +331,11 @@ def kanmon(j, u):
     run(a, p, (u * 1.2) % 1)
     for x, n, c in ((x0, "奥津軽いまべつ", "l"), (x1, "木古内", "r")):
         dot(a, x, 600, 22, WHITE)
-    put(a, 40, 800, "奥津軽いまべつ", 54, WHITE, 1, "l")
-    put(a, 950, 800, "木古内", 54, WHITE, 1, "r")
+    put(a, 95, 800, "駅", 84, WHITE)
+    put(a, 915, 800, "となりの駅", 60, WHITE, 1, "r")
     arrow(a, (500, 920), (80, 920), WHITE, 9, 1)
     arrow(a, (500, 920), (930, 920), WHITE, 9, 1)
-    put(a, 505, 920, f"{75 * max(0.1, seg(u, 0, 0.4)):.0f}km", 110)
+    put(a, 505, 920, "？km", 130)
     ask(a, 505, 250, 300, WHITE, 1, u)
     put(a, 950, 1010, "模式図", 46, GREY, 1, "r")
     return a
@@ -384,33 +385,36 @@ def bore(a, X, u, f=1.0):
 def longest(j, u):
     p0, (t0, s0, s1, t1) = seikan()
     st = lonlat("北海道", "奥津軽いまべつ", "木古内")
-    if j < 2:
+    if j == 0:  # 駅と駅の間を次々に光らせる。答えの区間は光らせない
+        cam = drift(r.JAPAN, u, 0.05)
+        a = shot("japan", cam)
+        gaps = []
+        for n in r.ENDS:
+            line(a, xy(cam, between(n, *r.ENDS[n])), ICE, 9)
+            names = sorted(tracks()[n]["st"], key=lambda s: tracks()[n]["st"][s][2])
+            gaps += [(n, s, e) for s, e in zip(names, names[1:]) if s != "奥津軽いまべつ" and e != "奥津軽いまべつ"]
+        for i in range(3):
+            n, s, e = gaps[(int(u * 14) * 7 + i * 29) % len(gaps)]
+            p = xy(cam, between(n, s, e))
+            line(a, p, CORAL, 20)
+            dot(a, *p[0], 11, WHITE)
+            dot(a, *p[-1], 11, WHITE)
+        put(a, 60, 130, "となりの駅まで", 84, WHITE, 1, "l")
+        put(a, 60, 300 + 7 * math.sin(u * 18), "？km", 190, CORAL, 1, "l")
+        return a
+    if j == 1:
         far = fit(139.95, 41.08, 140.8, 41.74, (90, 130, 930, 980))
-        cam = drift(far, u if j == 0 else 1 + u, 0.05)
+        cam = drift(far, u, 0.05)
         a = shot("shinkansen-tsugaru", cam)
         for x, y, n in ((140.43, 41.02, "青森"), (140.1, 41.62, "北海道")):
             put(a, *xy(cam, (x, y)), n, 60, GREY)
         p, e = xy(cam, p0), xy(cam, st)
         line(a, p, ICE, 16)
-        if j == 0:
-            run(a, p, (u * 1.1 + 0.03) % 1)
-            put(a, e[0][0] + 36, e[0][1] - 12, "奥津軽", 60, WHITE, 1, "l")
-            put(a, e[0][0] + 36, e[0][1] + 56, "いまべつ", 60, WHITE, 1, "l")
-            put(a, e[1][0] + 34, e[1][1] - 20, "木古内", 60, WHITE, 1, "l")
-            ask(a, 720, 500, 300, WHITE, 1, u)
-        else:
-            f = t0 + (t1 - t0) * max(0.05, seg(u, 0, 0.5))
-            for g0, g1, c in ((t0, s0, MINT), (s0, s1, CORAL), (s1, t1, MINT)):
-                if f > g0:
-                    line(a, part(p, g0, min(f, g1)), c, 24)
-            mid = lambda g0, g1: part(p, 0, (g0 + g1) / 2)[-1]  # noqa: E731
-            put(a, *(mid(t0, s0) + [-45, 50]), "山の下", 80, MINT, seg(u, 0.12, 0.22), "r")
-            put(a, *(mid(s0, s1) + [60, 0]), "海の下", 96, CORAL, seg(u, 0.25, 0.35), "l")
-            put(a, *(mid(s1, t1) + [60, 0]), "山の下", 80, MINT, seg(u, 0.4, 0.5), "l")
-            if u > 0.5:
-                run(a, part(p, t0, t1), (u - 0.5) / 0.5)
-            for i, w in enumerate(("青函", "トンネル")):
-                put(a, 50, 610 + 90 * i, w, 84, WHITE, seg(u, 0.5, 0.6), "l")
+        run(a, p, (u * 1.1 + 0.03) % 1)
+        put(a, 930, 470, f"約{75 * max(0.1, seg(u, 0, 0.4)):.0f}km", 170, CORAL, 1, "r")
+        put(a, e[0][0] + 36, e[0][1] - 12, "奥津軽", 60, WHITE, 1, "l")
+        put(a, e[0][0] + 36, e[0][1] + 56, "いまべつ", 60, WHITE, 1, "l")
+        put(a, e[1][0] + 34, e[1][1] - 20, "木古内", 60, WHITE, 1, "l")
         for q in e:
             dot(a, *q, 17, WHITE)
         return a
@@ -823,38 +827,22 @@ def tokyo_nagoya(j, u):
     st = lonlat("東海道", "東京", "名古屋")
     line0, ground = straight()
     wide = fit(136.75, 34.5, 139.85, 35.85, (70, 260, 940, 820))
-    if j == 0:
-        cam = drift(wide, u, 0.04)
+    if j < 2:
+        cam = drift(wide, u + j, 0.04)
         a = shot("shinkansen-alps", cam)
         p, s, e = xy(cam, track), xy(cam, line0), xy(cam, st)
-        poly(a, np.vstack([p, s[::-1]]), MINT, 0.22 * seg(u, 0.25, 0.5))
-        line(a, s, WHITE, 9, max(0.05, seg(u, 0, 0.35)), DASH)
+        poly(a, np.vstack([p, s[::-1]]), MINT, 0.22 * (j or seg(u, 0.25, 0.5)))
+        line(a, s, WHITE, 9, j or max(0.05, seg(u, 0, 0.35)), DASH)
         line(a, p, ICE, 16)
         run(a, p, (u * 1.15 + 0.05) % 1)
         station(a, e[0], "東京", 0, -70, 80)
         station(a, e[1], "名古屋", 0, -92, 80)
-        ask(a, 480, 190, 290, WHITE, 1, u)
-        put(a, 500, 960, "＋約75km", 120, MINT, seg(u, 0.35, 0.5))
-        return a
-    if j == 1:
-        near = fit(137.2, 34.5, 139.2, 36.0, (60, 100, 960, 960))
-        cam = drift(move(drift(wide, 1, 0.04), near, seg(u, 0, 0.25)), u, 0.04)
-        a = shot("shinkansen-alps", cam)
-        glow(a, cam, seg(u, 0.05, 0.25))
-        p, s = xy(cam, track), xy(cam, line0)
-        line(a, s, WHITE, 9, 1, DASH)
-        line(a, p, ICE, 16)
-        hit = s[np.abs(line0[:, 0] - 138.32).argmin()]
-        go = seg(u, 0.2, 0.42)
-        x0 = s[np.abs(line0[:, 0] - 139.0).argmin()]
-        if u < 0.5:
-            dot(a, *(x0 + (hit - x0) * go), 20, WHITE)
-        cross(a, *hit, 46, CORAL, seg(u, 0.4, 0.48), 18)
-        put(a, hit[0] - 20, hit[1] - 170, "南アルプス", 104, HIGH, seg(u, 0.1, 0.22))
-        if u > 0.5:
-            run(a, p, 0.25 + 0.5 * (u - 0.5) / 0.5, tail=0.06)
-        q = xy(cam, (138.3, 34.82))
-        put(a, q[0] + 60, q[1] + 135, "よけた？", 110, ICE, seg(u, 0.55, 0.65))
+        if j == 0:
+            ask(a, 480, 190, 290, WHITE, 1, u)
+            put(a, 500, 960, "＋？km", 150, MINT)
+        else:
+            put(a, 500, 130, f"＋約{75 * max(0.1, seg(u, 0, 0.35)):.0f}km", 170, MINT)
+            put(a, 500, 960, "まっすぐの1.28倍", 100, WHITE, seg(u, 0.42, 0.55))
         return a
     if j == 2:
         cam = drift(fit(136.75, 34.5, 139.85, 35.85, (80, 170, 930, 660)), u, 0.03)

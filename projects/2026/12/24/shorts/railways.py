@@ -94,7 +94,7 @@ META = {
     ),
     "ogasawara": dict(
         sub="全国の駅からの距離",
-        head="なぜ東京都に？",
+        head="駅まで何キロ？",
         credits=[C_DIST] * 4 + ["国勢調査・駅データ.jpから計算 ／ 模式図", "模式図"],
         description=f"""日本でいちばん駅から遠い町を、地図のデータで調べました。答えは、東京都の小笠原村です。いちばん近い駅は、静岡県の伊豆急下田駅で、父島まで約898km、母島まで約945kmあります。
 
@@ -119,10 +119,10 @@ META = {
 県の形　{S_PREF}""",
     ),
     "tokyo-no-station": dict(
-        sub="東京都 ｜ 駅の地図",
-        head="なぜ駅が0？",
+        sub="全国1,741市区町村 ｜ 駅の地図",
+        head="駅が0は、いくつ？",
         credits=[C_TOWN] * 5 + ["人口：令和2年国勢調査"],
-        description=f"""東京都で、駅が1つもない市は武蔵村山市（人口70,829人）です。首都圏では、神奈川県の綾瀬市（83,913人）と茨城県の神栖市（95,454人）にも駅がありません。
+        description=f"""駅が1つもない市町村は、全国に489あります。東京都で、駅が1つもない市は武蔵村山市（人口70,829人）です。首都圏では、神奈川県の綾瀬市（83,913人）と茨城県の神栖市（95,454人）にも駅がありません。
 
 武蔵村山市には、1915年に免許が出た村山軽便鉄道などの計画がありましたが、開業しませんでした。いまは、多摩モノレールを市内へ延ばす計画があります。
 
@@ -1375,12 +1375,12 @@ def ogasawara(j, u):
                 dot(a, *xy(cam, c), 13, CORAL)
         tag(a, 50, 560, "小笠原村", 108, CORAL, seg(u, 0.3, 0.42), "l")
         tag(a, 50, 455, "東京都", 84, WHITE, seg(u, 0.12, 0.25), "l")
-        tx, ty = xy(cam, (139.69, 35.69))
-        if u > 0.12:
-            dot(a, tx, ty, 13, WHITE)
-        h = seg(u, 0.5, 0.75)
-        line(a, [(tx, ty), (x, y)], WHITE, 7, h, DASH)
-        tag(a, tx + 30, ty - 5, "都庁", 56, WHITE, seg(u, 0.4, 0.5), "l")
+        tag(a, 50, 300, f"約{900 * max(0.05, seg(u, 0, 0.35)):.0f}km", 170, CORAL, 1, "l")
+        s = xy(cam, SHIMODA)
+        if u > 0.4:
+            dot(a, *s, 16, ICE)
+            tag(a, s[0] + 30, s[1] - 5, "駅", 66, ICE, seg(u, 0.4, 0.5), "l")
+        line(a, xy(cam, arc(SHIMODA, CHICHI)[0])[::-1], WHITE, 7, seg(u, 0.5, 0.8), DASH)
         tag(a, 720, 560, "太平洋", 72, GREY, seg(u, 0.6, 0.75))
         return a
     if j in (2, 3):
@@ -1590,22 +1590,19 @@ NONE = {"武蔵村山市": 70829, "綾瀬市": 83913, "神栖市": 95454}
 
 def no_station(j, u):
     st = stations()
+    if j == 0:  # 全国の駅の光。答えの色分けは次の台詞で出す
+        cam = drift(JAPAN, u, 0.04)
+        a = shot("japan", cam)
+        p = xy(cam, st)
+        specks(a, p, ICE, 2)
+        specks(a, p, WHITE, 3, np.exp(-(((p[:, 1] - 1150 * ((u * 1.6) % 1)) / 60) ** 2)))
+        tag(a, 60, 110, "● 駅", 84, ICE, 1, "l")
+        tag(a, 60, 250, "駅が0の市町村", 84, CORAL, 1, "l")
+        ask(a, 330, 470, 290, CORAL, 1, u)
+        return a
+    j = {1: 4, 2: 1, 3: 2, 4: 3}.get(j, j)  # 答えの 489 を先に出し、市の例を後に回す
     tokyo = fit(138.98, 35.5, 139.88, 35.88, (60, 230, 940, 900))
     close = fit(139.24, 35.64, 139.53, 35.87, (60, 200, 940, 960))
-    if j == 0:
-        cam = drift(tokyo, u, 0.08)
-        a = shot("kanto", cam)
-        a = np.round(a * 0.55 + np.array(rgb(BG)) * 0.45).astype(np.uint8)
-        city(a, cam, "東京都", GREY, 0.45, 4)
-        p = xy(cam, st)
-        x = -100 + 1300 * ((u * 1.2) % 1)
-        specks(a, p, ICE, 4)
-        specks(a, p, WHITE, 5, np.exp(-(((p[:, 0] - x) / 70) ** 2)))
-        tag(a, 60, 110, "● 駅", 84, ICE, 1, "l")
-        tag(a, 285, 110, "東京都", 84, WHITE, 1, "l")
-        ask(a, 800, 880, 270, CORAL, 1, u)
-        tag(a, 60, 930, "駅が0の市は", 84, CORAL, seg(u, 0.3, 0.42), "l")
-        return a
     if j == 1:
         cam = drift(move(drift(tokyo, 1, 0.08), close, seg(u, 0, 0.3)), u, 0.05)
         a = shot("kanto", cam)

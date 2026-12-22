@@ -12,7 +12,7 @@ from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 from PIL import Image
-from judge import TAGS, quantity
+from judge import TAGS, principles, quantity
 from voices import stories
 
 base = Path("../../../../_release/_shorts")
@@ -67,8 +67,8 @@ def table(day, rows):
         ]
         kind = lambda r: ["○" if c == "1" else "—" for c in r["cell"]]  # noqa: E731
     else:
-        lines += ["|順|予定|題材|素材|タイトル|テキスト|", "|---|---|---|---|---|---|"]
-        kind = lambda r: [TAGS[r["slug"].split("/")[1]][i] for i in (0, 2)]  # noqa: E731
+        lines += ["|順|予定|題材|原則|タイトル|テキスト|", "|---|---|---|---|---|---|"]
+        kind = lambda r: [t := TAGS[r["slug"].split("/")[1]][0], "、".join(principles(r["title"], t))]  # noqa: E731
     for i, r in enumerate(rows, 1):
         s = r["slug"]
         lines.append(
@@ -85,7 +85,8 @@ def record(i, r):
     theme, form, source, related = TAGS[r["slug"].split("/")[1]]
     return out | dict(
         features=dict(batch="20261222-25-questions", theme=theme, form=form, source=source,
-                      opening_building3d=False, body_building3d=False, **quantity(r["title"])),
+                      opening_building3d=False, body_building3d=False, **quantity(r["title"]),
+                      principles=principles(r["title"], theme)),
         related_long=related,
     )
 

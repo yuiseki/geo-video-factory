@@ -7,7 +7,6 @@ def test_stories():
     assert len(set(times)) == 27
     for title, rows in stories.values():
         assert title.endswith("？") and len(title) <= 40
-        assert "なぜ" in title or title.startswith("もしも"), title
         assert len(rows) == 6 and all(len(r) == 3 for r in rows), title
         assert all(r[1].count("|") == 1 for r in rows), title
         assert max(len(x) for r in rows for x in r[1].split("|")) <= 13, title
@@ -56,6 +55,37 @@ def test_over_goal():
     data = N(videos=dict(a=video("2026-12-23", "short"), b=video("2026-12-23", "short"), c=video("2026-12-24", "long")),
              snapshots=[N(videos=dict(a=dict(views=9000), c=dict(views=20000))), N(videos=dict(a=dict(views=10000), b={}))])
     assert over_goal(data) == {"2026-12-23": 1}
+
+
+def test_principles():
+    from judge import PAIRS, TAGS, pairs, principles
+
+    got = {s.split("/")[1]: principles(t, TAGS[s.split("/")[1]][0]) for s, (t, _) in stories.items()}
+    assert all(got.values()), got
+    for p in ("なぜ", "もしも", "数量の問い", "新幹線"):
+        assert sum(p in g for g in got.values()) >= 3, p
+    assert sum({"数量の問い", "新幹線"} <= set(g) for g in got.values()) >= 3
+    for a, b in PAIRS:
+        assert "数量の問い" in got[a] and "数量の問い" not in got[b]
+        assert ("新幹線" in got[a]) == ("新幹線" in got[b])
+    times = {k: 1.0 for k in TAGS} | {a: 2.0 for a, _ in PAIRS}
+    assert pairs(times)["読み"] == "数量の問いが上"
+    assert pairs(times | {PAIRS[0][0]: 0.5, PAIRS[1][0]: 0.5})["読み"] == "差は見えない"
+    assert pairs(times | {PAIRS[0][0]: None, PAIRS[1][0]: None})["読み"] == "保留"
+
+
+def test_hypotheses():
+    from judge import TAGS, compare, hypotheses, principles
+
+    assert compare([3, 3, 3], [2, 2, 2]) == "上"
+    assert compare([2, 2, 2], [3, 3, 3]) == "下"
+    assert compare([2.9, 2.9, 2.9], [2, 2, 2]) == "差は見えない"
+    assert compare([3, 3, None], [2, 2, 2]) == "保留"
+    names = {s.split("/")[1]: principles(t, TAGS[s.split("/")[1]][0]) for s, (t, _) in stories.items()}
+    got = hypotheses(names, {k: 5.0 if "新幹線" in p else 1.0 for k, p in names.items()})
+    assert len(got) == 7 and "保留" not in got.values(), got
+    assert [w for n, w in got.items() if n.startswith("新幹線")] == ["上"]
+    assert all(w == "差は見えない" for n, w in got.items() if "新幹線の外" in n), got
 
 
 def test_quantity():

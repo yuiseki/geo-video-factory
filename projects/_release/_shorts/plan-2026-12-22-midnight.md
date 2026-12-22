@@ -4,10 +4,10 @@
 
 時刻は日本時間。公開は手動。タイトルをクリックすると動画が開きます。
 
-|順|予定|題材|素材|タイトル|テキスト|
+|順|予定|題材|原則|タイトル|テキスト|
 |---|---|---|---|---|---|
-|1|22:00|新幹線|新しく描いた|[東海道新幹線は、なぜ雪の多い関ケ原を通る？](shinkansen-detours/sekigahara/video.mp4)|[題](shinkansen-detours/sekigahara/title.md)・[概要](shinkansen-detours/sekigahara/description.txt)|
-|2|23日 00:00|在来線|新しく描いた|[上越線は、なぜ山の中をぐるりと1周する？](joetsu-loop/loop-line/video.mp4)|[題](joetsu-loop/loop-line/title.md)・[概要](joetsu-loop/loop-line/description.txt)|
+|1|22:00|新幹線|なぜ、新幹線|[東海道新幹線は、なぜ雪の多い関ケ原を通る？](shinkansen-detours/sekigahara/video.mp4)|[題](shinkansen-detours/sekigahara/title.md)・[概要](shinkansen-detours/sekigahara/description.txt)|
+|2|23日 00:00|在来線|なぜ|[上越線は、なぜ山の中をぐるりと1周する？](joetsu-loop/loop-line/video.mp4)|[題](joetsu-loop/loop-line/title.md)・[概要](joetsu-loop/loop-line/description.txt)|
 
 ## 公開の手順
 

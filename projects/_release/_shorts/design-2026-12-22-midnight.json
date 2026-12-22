@@ -13,7 +13,11 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": false
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ]
     },
     "related_long": null
   },
@@ -31,7 +35,10 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ]
     },
     "related_long": null
   }

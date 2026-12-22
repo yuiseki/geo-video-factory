@@ -13,7 +13,12 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "数",
-      "number_in_title": false
+      "number_in_title": false,
+      "principles": [
+        "もしも",
+        "数量の問い",
+        "新幹線"
+      ]
     },
     "related_long": null
   },
@@ -31,7 +36,10 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": false
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ]
     },
     "related_long": "2026-12-23-white-christmas-odds"
   },
@@ -49,7 +57,10 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "はい・いいえ",
-      "number_in_title": false
+      "number_in_title": false,
+      "principles": [
+        "もしも"
+      ]
     },
     "related_long": "2026-12-18-roads-to-the-moon"
   },
@@ -67,7 +78,10 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ]
     },
     "related_long": null
   },
@@ -85,7 +99,10 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ]
     },
     "related_long": null
   },
@@ -103,25 +120,33 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true
+      "number_in_title": true,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ]
     },
     "related_long": null
   },
   {
     "order": 7,
     "slug": "shinkansen-detours/longest-gap",
-    "title": "青函トンネルを通る新幹線は、なぜ75キロも駅がない？",
+    "title": "新幹線で、となりの駅までいちばん遠い区間は、何キロ？",
     "time": "16:00",
     "at": "2026-12-24T16:00",
     "features": {
       "batch": "20261222-25-questions",
       "theme": "新幹線",
-      "form": "なぜ",
+      "form": "数量",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": true
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い",
+        "新幹線"
+      ]
     },
     "related_long": null
   },
@@ -139,7 +164,10 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "はい・いいえ",
-      "number_in_title": true
+      "number_in_title": true,
+      "principles": [
+        "もしも"
+      ]
     },
     "related_long": "2026-12-24-santa-delivers-japan"
   },
@@ -157,7 +185,10 @@
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": false
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ]
     },
     "related_long": "2026-12-24-santa-delivers-japan"
   }

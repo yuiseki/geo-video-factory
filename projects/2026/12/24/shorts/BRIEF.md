@@ -89,7 +89,7 @@
 
 ## shinkansen.py (12 月 22 日の夜に足した 5 本)
 
-題と台詞は stories.txt の末尾の 5 つ。題はすべて「なぜ」。railways.py の部品を import して使い、新しいファイル shinkansen.py に書く (railways.py は変えない)。render.py は、この 5 本だけ shinkansen.py を読む。下絵は projects/_ideas/shinkansen-detours/trial/out の s_ で始まる PNG、線と駅は tmp/.cache/route-terrain/ の shinkansen_tracks.json と shinkansen_detours.json。書き出す順は、kanmon、longest-gap、shortest-gap、tokaido-gap、tokyo-nagoya。
+題と台詞は stories.txt の末尾の 5 つ。題は「なぜ」か、答えが数になる問い。railways.py の部品を import して使い、新しいファイル shinkansen.py に書く (railways.py は変えない)。render.py は、この 5 本だけ shinkansen.py を読む。下絵は projects/_ideas/shinkansen-detours/trial/out の s_ で始まる PNG、線と駅は tmp/.cache/route-terrain/ の shinkansen_tracks.json と shinkansen_detours.json。書き出す順は、kanmon、longest-gap、shortest-gap、tokaido-gap、tokyo-nagoya。
 
 - 台詞 0 の画は 5 本で互いに変える。5 本は問いがつながっている (前の回の最後の問いに、次の回が答える)。
 - 駅の間の長さは OpenStreetMap の線から測った値で、時刻表の営業キロとは違うことを、概要欄に書く。
