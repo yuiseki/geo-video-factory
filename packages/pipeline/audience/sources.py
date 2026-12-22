@@ -9,6 +9,11 @@ be read every few minutes. The latest state takes, value by value:
 - rates and averages (ctr, stayed_rate, avg_view_s): Studio only, since the public page has none;
 - channel subscribers: the newer of the two sources (the count can go down when people leave);
 - everything else on the channel (watch_hours_12m): Studio.
+
+Neither source reads every video every time: Studio reads the videos whose observation point is
+due, the public page reads old videos less often. A file holds only what was read at its
+`taken_at`. `latest_state` puts the files of one source together, value by value, so that a
+partial read never drops the videos it did not look at.
 """
 
 from __future__ import annotations
@@ -27,6 +32,24 @@ class Snapshot:
     # Who read Studio and in which state, e.g. {"account": "editor", "acting_as": "geo-video-factory"}.
     # Studio shows a video's subscriptions differently by observer, so the record keeps it.
     observer: dict = field(default_factory=dict)
+    # When each channel value was read; filled by latest_state, where values come from several files.
+    channel_times: dict = field(default_factory=dict)
+
+
+def latest_state(snapshots: list[Snapshot]) -> Snapshot | None:
+    """One source's newest known values: each value from the newest record that has it."""
+    if not snapshots:
+        return None
+    channel: dict = {}
+    times: dict = {}
+    videos: dict[str, dict] = {}
+    for snap in snapshots:  # oldest first, so later records overwrite
+        for key, value in snap.channel.items():
+            channel[key], times[key] = value, snap.taken_at
+        for vid, values in snap.videos.items():
+            videos.setdefault(vid, {}).update(values)
+    last = snapshots[-1]
+    return Snapshot(last.taken_at, channel, videos, last.observer, times)
 
 
 def _merge_video(studio: dict, public: dict) -> dict:
@@ -48,6 +71,7 @@ def merge(studio: Snapshot | None, public: Snapshot | None) -> Snapshot:
     videos = {vid: _merge_video(studio.videos.get(vid, {}), public.videos.get(vid, {}))
               for vid in {**studio.videos, **public.videos}}
     channel = dict(studio.channel)
-    if "subscribers" in public.channel and (public.taken_at >= studio.taken_at or "subscribers" not in channel):
+    read_at = lambda snap: snap.channel_times.get("subscribers", snap.taken_at)  # noqa: E731
+    if "subscribers" in public.channel and (read_at(public) >= read_at(studio) or "subscribers" not in channel):
         channel["subscribers"] = public.channel["subscribers"]
     return Snapshot(max(studio.taken_at, public.taken_at), channel, videos)

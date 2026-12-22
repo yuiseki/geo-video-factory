@@ -65,7 +65,7 @@ def report(data: Data, seed: int | None = None, draws: int = 2000) -> str:
         f"- 現在: 長編の総再生時間 {hours:.1f} 時間 / {GOAL_HOURS:.0f}、登録者 {subs:.0f} 人 / {GOAL_SUBSCRIBERS:.0f}",
         f"- 再生時間の内訳: Studio の直近 12 か月 {float(ch.get('watch_hours_12m', 0)):.1f} 時間"
         f" (データの日付 {ch.get('watch_hours_data_date', '不明')})、"
-        f"長編ごとの再生数 × 平均視聴時間の和 {watch_hours_fast(data):.1f} 時間。大きいほうを使う。",
+        f"長編ごとの再生時間の和 (Studio の動画ごとの値、無ければ再生数 × 平均視聴時間) {watch_hours_fast(data):.1f} 時間。大きいほうを使う。",
         f"- 長編 1 回あたりの平均視聴時間: {post.long_watch_s / 60:.1f} 分 (これまでの長編の加重平均)",
     ]
     for days in (30, 180, 365):
@@ -88,7 +88,7 @@ def report(data: Data, seed: int | None = None, draws: int = 2000) -> str:
     lines += overview(data)
     lines += ["## Studio 最新の Shorts 実測値（公開後累積）", ""]
     if data.snapshots:
-        for vid, v in data.snapshots[-1].videos.items():
+        for vid, v in data.studio.videos.items():
             meta = data.videos.get(vid, {})
             if meta.get("format") != "short":
                 continue

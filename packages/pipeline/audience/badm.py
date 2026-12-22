@@ -39,14 +39,15 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from dataclasses import dataclass
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import numpy as np
 
 from audience.conjugate import PRIORS, Beta, Gamma  # noqa: F401 (re-exported for callers)
-from audience.sources import Snapshot, merge
+from audience.sources import Snapshot
+from audience.store import JST, Data, _parse_time, _rate, load  # noqa: F401 (re-exported for callers)
 from audience.thompson import (  # noqa: F401 (public API)
     GOAL_HOURS,
     GOAL_SUBSCRIBERS,
@@ -60,7 +61,6 @@ from audience.thompson import (  # noqa: F401 (public API)
     thompson,
 )
 
-JST = timezone(timedelta(hours=9))
 
 # A Short with fewer views than this is kept out of every rate and average. Once it is this
 # old, it is taken as not handed out by the recommender (undelivered) rather than disliked by
@@ -76,81 +76,6 @@ DEFAULT_LONG_WATCH_S = 420.0
 
 SHORT_METRICS = ("stay", "like", "comment", "sub")
 LONG_METRICS = ("click", "like", "comment", "sub", "inflow")
-
-
-@dataclass
-class Data:
-    videos: dict[str, dict]
-    snapshots: list[Snapshot]  # Studio, oldest first
-    candidates: list[dict] = field(default_factory=list)
-    public: list[Snapshot] = field(default_factory=list)  # public page, oldest first
-
-    @property
-    def latest(self) -> Snapshot:
-        """The latest state, Studio and the public page merged value by value (see sources.py)."""
-        return merge(self.snapshots[-1] if self.snapshots else None, self.public[-1] if self.public else None)
-
-
-def _parse_time(text: str) -> datetime:
-    t = datetime.fromisoformat(text)
-    return t if t.tzinfo else t.replace(tzinfo=JST)
-
-
-def _read_json(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def load(root: Path) -> Data:
-    root = Path(root)
-    items = _read_json(root / "videos.json")
-    videos = {v["id"]: v for v in items}
-    if len(videos) != len(items):
-        raise ValueError("duplicate id in videos.json")
-    features = root / "features.json"
-    if features.exists():
-        for vid, values in _read_json(features).items():
-            if vid not in videos or not isinstance(values, dict):
-                raise ValueError(f"invalid features for {vid}")
-            videos[vid].setdefault("features", {}).update(values)
-    snapshots, public = _read_snapshots(root / "snapshots"), _read_snapshots(root / "public", source="public")
-    if not snapshots and not public:
-        raise ValueError(f"no snapshot in {root / 'snapshots'} or {root / 'public'}")
-    candidates_path = root / "candidates.json"
-    candidates = _read_json(candidates_path) if candidates_path.exists() else []
-    return Data(videos, snapshots, candidates, public)
-
-
-def _read_snapshots(directory: Path, source: str | None = None) -> list[Snapshot]:
-    out = []
-    for path in sorted(directory.glob("*.json")):
-        raw = _read_json(path)
-        if source is None and raw.get("source") == "public":
-            raise ValueError(f"{path}: public data in Studio directory")
-        if source is not None and raw.get("source") != source:
-            raise ValueError(f'{path} is in {directory.name}/ but does not say "source": "{source}"')
-        for vid, values in raw.get("videos", {}).items():
-            for k in (
-                "views",
-                "engaged_views",
-                "shown_in_feed",
-                "subs_gained",
-                "likes",
-                "comments",
-                "impressions",
-                "from_shorts",
-                "avg_view_s",
-            ):
-                if k in values and (type(values[k]) not in (int, float) or not np.isfinite(values[k]) or values[k] < 0):
-                    raise ValueError(f"{path}: {vid} invalid {k}")
-            for k in ("ctr", "stayed_rate"):
-                if k in values:
-                    _rate(values, k)
-        out.append(
-            Snapshot(
-                _parse_time(raw["taken_at"]), raw.get("channel", {}), raw.get("videos", {}), raw.get("observer", {})
-            )
-        )
-    return sorted(out, key=lambda s: s.taken_at)
 
 
 def as_of(data: Data, cutoff: datetime) -> Data:
@@ -201,13 +126,6 @@ def short_status(data: Data) -> dict[str, str]:
 
 def undelivered(data: Data) -> list[str]:
     return sorted(vid for vid, state in short_status(data).items() if state == "undelivered")
-
-
-def _rate(values: dict, key: str) -> float:
-    rate = float(values[key])
-    if not 0.0 <= rate <= 1.0:
-        raise ValueError(f"{key} {rate} must be a fraction within 0..1 (write 0.052, not 5.2)")
-    return rate
 
 
 def _short_counts(values: dict) -> dict[str, tuple[float, float]]:
@@ -288,15 +206,21 @@ def direct_subscribers(data: Data) -> float:
 
 
 def watch_hours_fast(data: Data) -> float:
-    """Long-form watch hours from views times the average view, faster than Studio's 12-month total."""
+    """Long-form watch hours per video, faster than Studio's 12-month total (which is days behind).
+
+    A video's measured watch_hours is used when Studio gave it, else views times the average view.
+    """
     if not data.snapshots:
         return 0.0
-    snap = data.snapshots[-1]
-    return sum(
-        float(values.get("views", 0)) * float(values["avg_view_s"]) / 3600
-        for vid, values in snap.videos.items()
-        if data.videos.get(vid, {}).get("format") == "long" and "avg_view_s" in values
-    )
+    total = 0.0
+    for vid, values in data.studio.videos.items():
+        if data.videos.get(vid, {}).get("format") != "long":
+            continue
+        if "watch_hours" in values:
+            total += float(values["watch_hours"])
+        elif "avg_view_s" in values:
+            total += float(values.get("views", 0)) * float(values["avg_view_s"]) / 3600
+    return total
 
 
 def current_hours(data: Data) -> float:
@@ -305,7 +229,7 @@ def current_hours(data: Data) -> float:
 
 
 def posteriors(data: Data) -> Posteriors:
-    snap = data.snapshots[-1] if data.snapshots else Snapshot(data.latest.taken_at, {}, {})
+    snap = data.studio or Snapshot(data.latest.taken_at, {}, {})
     skip = {
         vid
         for vid, v in snap.videos.items()

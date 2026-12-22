@@ -6,7 +6,9 @@ BADM は、再生数、高評価、登録を、最終目的ではなく、潜在
 
 この文書は、いま実装されている第 1 段のモデルを、記号、数式、日本語の説明で書く。第 1 段は、共役分布で日ごとに事後分布を更新し、企画の候補を Thompson sampling で並べる。
 
-- `badm.py`: データの読み込み、配信の状態、事後分布、動画ごとの登録と帰属不明の差分、再生時間の速報。
+- `store.py`: データの読み込みと値の検査。
+- `observe.py`: 観測の予定 (Studio でいま読む動画、公開ページを読む間隔)。
+- `badm.py`: 配信の状態、事後分布、動画ごとの登録と帰属不明の差分、再生時間の速報。
 - `sources.py`: Studio と公開ページの 2 つの出どころを、値ごとに合わせる。
 - `public.py`: 公開ページから再生数、高評価、コメント、登録者数を取り、速報として書く。
 - `thompson.py`: 目標までのペース、候補の点、Thompson sampling。
@@ -57,7 +59,15 @@ BADM は、再生数、高評価、登録を、最終目的ではなく、潜在
 - Studio (`snapshots/`): 全部の値がある。ただし、集めるのに 1 回 10 分以上かかり、Studio の画面をアップロードと取り合う。
 - 公開ページ (`public/`): 再生数、高評価、コメント、チャンネルの登録者数だけがある。誰でも 1 分ほどで読める。ファイルには `"source": "public"` と書き、Studio の記録と混ぜない。
 
-それぞれの最新の記録を $\mathcal{S}$ (Studio)、$\mathcal{P}$ (公開ページ) と書く。公開順などに使う速報値 $x$ は、値の種類ごとに次のように決める。
+どちらも、毎回すべての動画を読むわけではない。Studio は観測の時点が来た動画だけを読み、公開ページは古い動画を読む間隔を空ける。1 つのファイルには、その時刻に実際に読んだ値だけがある。
+
+出どころごとに、すべての記録から、値ごとに最新の実測を集める (`sources.latest_state`)。記録を古い順に $r_1, \dots, r_n$、動画 $v$ の値 $k$ を持つ記録の番号の集まりを $I_{v,k}$ と書くと、
+
+```math
+x_{v,k} = r_{\max I_{v,k}}[v][k]
+```
+
+である。チャンネルの値 (登録者数、総再生時間) も同じように集める。こうして集めたものを $\mathcal{S}$ (Studio)、$\mathcal{P}$ (公開ページ) と書く。公開順などに使う速報値 $x$ は、値の種類ごとに次のように決める。
 
 ```math
 x =
@@ -209,10 +219,11 @@ V = \frac{3600\, R_H}{\bar t_{\mathrm{L}}}
 
 ```math
 H = \max\left(H_{\mathcal{S}},\ H_{\mathrm{fast}}\right), \qquad
-H_{\mathrm{fast}} = \frac{1}{3600} \sum_{v:\ \phi(v) = \mathrm{L}} n_v\, \bar t_v
+H_{\mathrm{fast}} = \sum_{v:\ \phi(v) = \mathrm{L}} h_v, \qquad
+h_v = \begin{cases} w_v & \text{Studio が } w_v \text{ を出した} \\ n_v\, \bar t_v / 3600 & \text{それ以外} \end{cases}
 ```
 
-- $H_{\mathrm{fast}}$: 長編ごとの、再生回数と平均視聴秒の積の和。どちらも同じ Studio 記録の値を使う。
+- $H_{\mathrm{fast}}$: 長編ごとの再生時間の和。Studio がその長編の総再生時間 $w_v$ (`watch_hours`) を出していればそれを使い、無ければ再生回数 $n_v$ と平均視聴秒 $\bar t_v$ の積で代える。値は Studio の最新の実測である。
 - 目標の重み (次の節) も、この $H$ で計算する。
 - 1 日に要る量: 長編の再生 $V / D$、再生時間 $R_H / D$、登録者 $R_N / D$。報告では $D = 30, 180, 365$ を出す。
 
@@ -324,6 +335,7 @@ p(\theta_j) & \text{どちらにも無い (事前分布)}
   - 形は `{source: "public", taken_at, channel: {subscribers}, videos: {id: {views, likes, comments}}}`。
   - `source` が `"public"` でないファイルがあると、読み込みをエラーで止める。
   - 公開ページに出なかった値は書かない。
+  - 1 回に読むのは、間隔が来た動画だけである。間隔は公開からの時間で決まる。3 時間まで 5 分、24 時間まで 15 分、72 時間まで 30 分、7 日まで 1 時間、28 日まで 6 時間、その後は 1 日。`--all` を付けると全部を読む。
 
 - `videos.json`: 動画の一覧。
   - 項目は `id`、`format` (`long` か `short`)、`published_at` (ISO 8601、時差つき)、`duration_s`、`tags`、`title`。
@@ -332,7 +344,8 @@ p(\theta_j) & \text{どちらにも無い (事前分布)}
   - 形は `{taken_at, observer, channel: {subscribers, watch_hours_12m}, videos: {id: {...}}}`。
   - `observer` は、Studio を誰がどの状態で読んだか。たとえば `{"account": "editor", "acting_as": "geo-video-factory"}`。動画ごとの登録は観測者によって違うので、必ず書く。
   - 値はどれも公開からの累積である。
-  - 長編の値: `views`、`impressions`、`ctr`、`avg_view_s`、`likes`、`comments`、`subs_gained`、`from_shorts`。
+  - 1 回に書くのは、その時刻に実際に読んだ動画だけである。前の値を写さない。
+  - 長編の値: `views`、`watch_hours`、`impressions`、`ctr`、`avg_view_s`、`likes`、`comments`、`subs_gained`、`from_shorts`。
   - Shorts の値: `shown_in_feed`、`engaged_views`、`views`、`stayed_rate`、`avg_view_s`、`likes`、`comments`、`subs_gained`。
   - Studio に出なかった値は書かない。0 と書くと、0 件の観測として数えてしまう。
   - `ctr` と `stayed_rate` は 0〜1 の割合で書く (5.2% は 0.052)。
@@ -358,7 +371,8 @@ p(\theta_j) & \text{どちらにも無い (事前分布)}
 ## 15. 毎日の流れ
 
 1. Studio 観測担当は観測手順書に従い、各動画の公開後1・6・24・48時間を優先して `snapshots/` に記録する。
-   - 公開ページの速報は、`python3 -m audience.public` が `public/` に 30 分おきに足す (母艦の abeat の `geo-video-badm-public`)。
+   - 公開ページの速報は、`python3 -m audience.public` が `public/` に 5 分おきに足す (母艦の abeat の `geo-video-badm-public`)。
+   - 長編は、必須の時点のほかに毎日 1 回読む。いま読む動画は `python3 -m audience.observe --data <置き場>` が出す。
 2. 新しく公開した動画を `videos.json` に、新しい企画を `candidates.json` に足す。
 3. 報告を書き出す。
 
