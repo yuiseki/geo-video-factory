@@ -113,9 +113,11 @@ def get_font(kind: str, size: int) -> ImageFont.FreeTypeFont:
     k = (kind, max(8, int(size)))
     if k not in _fonts:
         for fpath, idx in FONT_CANDIDATES[kind]:
-            if Path(fpath).exists():
+            try:    # 存在を先に確かめない: 描画機では Noto のパスが読み込みのときだけ読み替えられる
                 _fonts[k] = ImageFont.truetype(fpath, k[1], index=idx)
                 break
+            except OSError:
+                continue
         else:
             raise FileNotFoundError(f"Japanese font not found for {kind}")
     return _fonts[k]
@@ -755,7 +757,7 @@ class JoyaOpening:
             bg_c = CRIMSON_DARK + (int(238 * pa),) if is_ac else (0, 62, 186, int(232 * pa))
             ol_c = RED_BRIGHT + (int(240 * pa),) if is_ac else ICE_BLUE + (int(235 * pa),)
             d.rounded_rectangle([px0, py0, px0 + pw, py0 + ph], radius=10, fill=bg_c, outline=ol_c, width=2)
-            lbl = "実測音響モデル（騒音・ビル街を加味）" if is_ac else "距離だけ（最寄りの寺から 1 km 以内）"
+            lbl = "音の計算（騒音・ビル街を加味）" if is_ac else "距離だけ（最寄りの寺から 1 km 以内）"
             draw_text(d, (px0 + pw / 2, py0 + ph / 2), lbl, 24, kind="sans_b", fill=WHITE, anchor="mm", alpha=pa)
 
         # 左側タイポグラフィ
@@ -1151,7 +1153,7 @@ class JoyaOpening:
         q2_a = ramp(t, t_q2 - 0.10, 0.35)
         if q2_a > 0.01:
             d.line([(64, 342), (648, 342)], fill=col_a(LANTERN_GLOW, 0.72 * q2_a), width=3)
-            draw_text(d, (64, 368), "今夜、あなたの家に", 48, kind="serif_b", fill=WHITE, alpha=q2_a, stroke=5)
+            draw_text(d, (64, 368), "大みそかの夜、あなたの家に", 48, kind="serif_b", fill=WHITE, alpha=q2_a, stroke=5)
             draw_text(d, (64, 434), "鐘は聞こえますか？", 58, kind="serif_b", fill=LANTERN_GLOW, alpha=q2_a, stroke=6)
 
         # 地理異変探索室プレート着地

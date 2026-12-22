@@ -1,18 +1,23 @@
 """本編（全9章）のナレーション合成（VOICEVOX 四国めたん ノーマル・標準速度 1.0）。
 
 ../script.md の各章 `語り:` ブロックを読み取り、ローカル起動中の VOICEVOX Engine
-(127.0.0.1:50021) で 1 行ずつ合成して `out/voice/<hash>.wav`・`out/timing.json`・
-`out/kana_all.txt` を生成する。
+(127.0.0.1:50021) で 1 行ずつ合成し、章ごとに `out/chNN/voice.wav` (整音済み)、`lines.json`
+(行の時刻とアクセント句)、`kana.txt` (読みの検品用) を書く。行の声は `out/voice/` に残るので、
+1 行だけ直したときはその行しか合成しない。
 
 Usage:
-    python3 projects/2026/12/15/joya-no-kane/body/narration.py
+    python3 projects/2026/12/15/joya-no-kane/body/narration.py        # 全章
+    python3 projects/2026/12/15/joya-no-kane/body/narration.py 4      # 第 4 章だけ
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -29,20 +34,25 @@ SPEED = 1.0               # VOICEVOX 標準速度
 PAUSE_LENGTH_SCALE = 1.0  # VOICEVOX 標準の間
 SAMPLE_RATE = 48000
 
-GAP = 0.45                # 行間の無音（秒）
-CHAPTER_GAP = 1.5         # 章間の目安（秒）
+LEAD, GAP, TAIL = 0.5, 0.45, 1.0  # 章の頭、行間、章の終わりの無音（秒）
 
 # 漢字・地名・数値の読み揺れ防止（字幕表記 → VOICEVOX 入力表記）
 # 注意:
 # - ひらがなの「は」は助詞「わ」と誤読されやすいため、数値は漢数字やカタカナを使う
 # - ひらがなの「に」で始まる語（にほん等）は直前の語に結合しやすいため、カタカナ「ニホン」を使う
 RESPELL: list[tuple[str, str]] = [
+    # カタカナや平仮名にすると句が割れて別の語に聞こえる地名がある (ウルマシ -> ウ'ル/マシ)。
+    # 元の漢字で正しく読める語は書き換えない。
+    ("歴史・美術センター黎明館", "歴史、美術センター、レイメイカン"),
+    ("朝6時", "朝、六時"),
+    ("行った調査", "おこなった調査"),
+    ("後の時代", "のちの時代"),
+    ("旧市街の縁", "旧市街のフチ"),
     # 固有名詞・歴史用語・難読地名
-    ("日本橋本石町", "ニホンバシ、ホンゴクチョウ"),
+    ("日本橋本石町", "ニホンバシ、本石チョウ"),
     ("石町時の鐘", "コクチョウ、トキノカネ"),
     ("鐘撞銭", "カネツキセン"),
     ("宝永8年", "ホウエイ、ハチネン"),
-    ("鋳直された", "イナオサレタ"),
     ("口径", "コウケイ"),
     ("逆転層", "ギャクテンソウ"),
     ("鐘楼", "ショウロウ"),
@@ -56,36 +66,27 @@ RESPELL: list[tuple[str, str]] = [
     ("島田裕巳", "シマダ、ヒロミ"),
     ("黎明館", "レイメイカン"),
     ("薩摩藩", "サツマハン"),
-    ("廃仏毀釈", "ハイブツキシャク"),
-    ("還俗", "ゲンゾク"),
-    ("うるま市", "ウルマシ"),
     ("浦添市", "ウラソエシ"),
-    ("宜野湾市", "ギノワンシ"),
     ("東雲", "シノノメ"),
     ("美浜区", "ミハマク"),
-    ("浦安市", "ウラヤスシ"),
-    ("滝沢市", "タキザワシ"),
     ("南大東村", "ミナミダイトウソン"),
     ("小笠原村", "オガサワラムラ"),
     ("十島村", "トシマムラ"),
-    ("新得町", "シントクチョウ"),
+    ("新得町", "新得チョウ"),
     ("小金井市", "コガネイシ"),
-    ("千手院", "センジュイン"),
+    ("千手院", "せんじゅいん"),
     ("牧之原市", "マキノハラシ"),
     ("大澤寺", "ダイタクジ"),
     ("那覇市首里", "ナハシ、シュリ"),
-    ("浄土真宗本願寺派", "ジョウドシンシュウ、ホンガンジハ"),
-    ("金属類回収令", "キンゾクルイ、カイシュウレイ"),
-    ("供出", "キョウシュツ"),
     ("煩悩", "ボンノウ"),
     ("遮音", "シャオン"),
     # 動詞の誤読防止（撞く→どうく 等）
-    ("撞かれる", "ツカれる"),
-    ("撞いた", "ツイた"),
-    ("撞きます", "ツキます"),
-    ("撞かない", "ツカない"),
-    ("撞く", "ツク"),
-    ("撞き", "ツキ"),
+    ("撞かれる", "突かれる"),
+    ("撞いた", "突いた"),
+    ("撞きます", "突きます"),
+    ("撞かない", "突かない"),
+    ("撞く", "突く"),
+    ("撞き", "突き"),
     # 日本系（ニッポン化・直前語結合防止）
     ("日本人", "ニホンジン"),
     ("日本全国", "ニホンゼンコク"),
@@ -107,23 +108,23 @@ RESPELL: list[tuple[str, str]] = [
     ("4万4000人", "四万四千人"),
     ("6万人", "六万人"),
     ("116万4622区画", "百十六万四千六百二十二クカク"),
-    ("7万6484か寺", "七万六千四百八十四かジ"),
-    ("6万6285か寺", "六万六千二百八十五かジ"),
-    ("2万9882か寺", "二万九千八百八十二かジ"),
+    ("7万6484か寺", "七万六千四百八十四ヶ寺"),
+    ("6万6285か寺", "六万六千二百八十五ヶ寺"),
+    ("2万9882か寺", "二万九千八百八十二ヶ寺"),
     ("6万6千", "六万六千"),
     ("1万1448回", "一万千四百四十八回"),
     ("2964人", "二千九百六十四人"),
     ("1066の寺", "千六十六の寺"),
-    ("478か寺", "四百七十八かジ"),
-    ("106か寺", "百六かジ"),
-    ("87か寺", "八十七かジ"),
+    ("478か寺", "四百七十八ヶ寺"),
+    ("106か寺", "百六ヶ寺"),
+    ("87か寺", "八十七ヶ寺"),
     ("718か所", "七百十八か所"),
     ("410の町", "四百十の町"),
-    ("27.4か寺", "ニジュウナナテンヨンかジ"),
-    ("20.3か寺", "ニジュッテンサンかジ"),
-    ("18.0か寺", "ジュウハッテンゼロかジ"),
-    ("12.1か寺", "ジュウニテンイチかジ"),
-    ("4.2か寺", "ヨンテンニかジ"),
+    ("27.4か寺", "ニジュウナナテンヨンヶ寺"),
+    ("20.3か寺", "ニジュッテンサンヶ寺"),
+    ("18.0か寺", "ジュウハッテンゼロヶ寺"),
+    ("12.1か寺", "ジュウニテンイチヶ寺"),
+    ("4.2か寺", "ヨンテンニヶ寺"),
     ("1754メートル", "千七百五十四メートル"),
     ("1256メートル", "千二百五十六メートル"),
     ("1038メートル", "千三十八メートル"),
@@ -143,13 +144,13 @@ RESPELL: list[tuple[str, str]] = [
     ("1.1キロ", "イッテンイチキロ"),
     ("令和6年度", "レイワ、ロクネンド"),
     ("明治2年", "メイジ、ニネン"),
-    ("8月30日", "はちがつさんじゅうにち"),
-    ("9月1日", "くがつついたち"),
+    ("8月30日", "八月三十日"),
+    ("9月1日", "九月一日"),
     ("夜10時から朝6時", "よるじゅうじから、あさろくじ"),
     ("6分か7分", "ろっぷんか、ななふん"),
     ("1人", "ひとり"),
-    ("16人", "じゅうろくにん"),
-    ("17人", "じゅうななにん"),
+    ("16人", "、十六人"),
+    ("17人", "十七人"),
     ("4分の1", "ヨンブンノイチ"),
     ("1つ目", "ひとつめ"),
     ("2つ目", "ふたつめ"),
@@ -161,7 +162,6 @@ RESPELL: list[tuple[str, str]] = [
     ("2つあります", "ふたつあります"),
     ("4つを", "よっつを"),
     ("4倍以上", "よんばいいじょう"),
-    ("2倍", "にばい"),
     ("9割", "きゅうわり"),
     ("3割台から8割台", "さんわりだいから、はちわりだい"),
 ]
@@ -199,7 +199,6 @@ WRONG: list[str] = [
     "ドウキ",
     "ドウイ",
     "オオサワデラ",
-    "トオキョオワ",
     "トウウン",
 ]
 
@@ -273,11 +272,6 @@ def extract_phrases(query: dict) -> list[list]:
     return phrases
 
 
-def wav_seconds(path: Path) -> float:
-    with wave.open(str(path), "rb") as w:
-        return w.getnframes() / float(w.getframerate())
-
-
 def synth(text: str) -> tuple[Path, str, list[list]]:
     sp = spoken(text)
     key = hashlib.sha1(f"{SPEAKER}:{SPEED}:{PAUSE_LENGTH_SCALE}:{SAMPLE_RATE}:{sp}".encode("utf-8")).hexdigest()[:16]
@@ -315,56 +309,76 @@ def synth(text: str) -> tuple[Path, str, list[list]]:
     return wav_path, kana, phrases
 
 
-def main() -> int:
-    VOICE_DIR.mkdir(parents=True, exist_ok=True)
-    script_text = (HERE.parent / "script.md").read_text(encoding="utf-8")
-    items = lines_from_script(script_text)
-    if not items:
-        print("ERROR: no lines parsed from script.md", file=sys.stderr)
-        return 1
+def find_ffmpeg() -> str:
+    for cand in (shutil.which("ffmpeg"), "/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"):
+        if cand and Path(cand).exists():
+            return cand
+    raise FileNotFoundError("ffmpeg not found")
 
-    rows, t, prev, fails = [], 0.0, None, 0
-    report: list[str] = []
-    for chap, text in items:
-        if prev is not None and chap != prev:
-            t += CHAPTER_GAP
+
+def master(ffmpeg: str, src: Path, dst: Path) -> None:
+    """ナレーションだけを -14 LUFS / -1.5 dBTP、ステレオ 48 kHz に整える (2 段の loudnorm)。"""
+    pre = "pan=stereo|c0=c0|c1=c0,highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120"
+    norm = "loudnorm=I=-14:TP=-1.5:LRA=11"
+    log = subprocess.run([ffmpeg, "-hide_banner", "-nostats", "-i", str(src), "-af", f"{pre},{norm}:print_format=json",
+                          "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
+    m = json.loads(log[log.rindex("{"):log.rindex("}") + 1])
+    measured = (f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+                f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
+    subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(src), "-af", f"{pre},{norm}{measured}",
+                    "-ar", str(SAMPLE_RATE), "-ac", "2", str(dst)], check=True)
+
+
+def build_chapter(chap: str, texts: list[str], ffmpeg: str) -> tuple[float, int]:
+    """1 章だけを合成して out/chNN/ に voice.wav、lines.json、kana.txt を書く。ほかの章には触れない。"""
+    out = OUT / f"ch{int(chap):02d}"
+    out.mkdir(parents=True, exist_ok=True)
+    pcm, rows, report, t, fails = [bytes(int(LEAD * SAMPLE_RATE) * 2)], [], [], LEAD, 0
+    for i, text in enumerate(texts):
         wav, kana, phrases = synth(text)
-        d = wav_seconds(wav)
+        with wave.open(str(wav), "rb") as w:
+            assert (w.getframerate(), w.getsampwidth(), w.getnchannels()) == (SAMPLE_RATE, 2, 1), wav
+            data = w.readframes(w.getnframes())
+        d = len(data) / 2 / SAMPLE_RATE
         bad = check(text, kana)
         fails += bool(bad)
-        rows.append({
-            "chapter": chap,
-            "text": text,
-            "spoken": spoken(text),
-            "kana": kana,
-            "start": round(t, 2),
-            "dur": round(d, 2),
-            "wav": str(wav.relative_to(HERE)),
-            "phrases": phrases,
-        })
-        report.append(
-            f"{'NG' if bad else 'ok'} {chap:>2} {t:7.1f} {d:5.1f}  {text}\n   {kana}"
-            + (f"\n   FAIL: {bad}" if bad else "")
-        )
-        t += d + GAP
-        prev = chap
+        rows.append({"text": text, "kana": kana, "start": round(t, 3), "dur": round(d, 3), "phrases": phrases})
+        report.append(f"{'NG' if bad else 'ok'} {i:>2} {t:6.1f}  {text}\n      {kana}" + (f"\n   FAIL: {bad}" if bad else ""))
+        pause = TAIL if i == len(texts) - 1 else GAP
+        pcm += [data, bytes(int(pause * SAMPLE_RATE) * 2)]
+        t += d + pause
+    dry = out / "voice_dry.wav"
+    with wave.open(str(dry), "wb") as w:
+        w.setparams((1, 2, SAMPLE_RATE, 0, "NONE", "not compressed"))
+        w.writeframes(b"".join(pcm))
+    master(ffmpeg, dry, out / "voice.wav")
+    dry.unlink()
+    (out / "lines.json").write_text(
+        json.dumps({"total": round(t, 3), "speaker": SPEAKER, "speed": SPEED, "lines": rows}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    (out / "kana.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
+    print(f"ch{int(chap):02d}: {t:6.1f} s, {len(texts)} lines, {fails} fail")
+    print("\n".join(r for r in report if r.startswith("NG")), end="")
+    return t, fails
 
-    per: dict[str, list] = {}
-    for r in rows:
-        per.setdefault(r["chapter"], [0.0, 0, 0])
-        per[r["chapter"]][0] += r["dur"] + GAP
-        per[r["chapter"]][1] += len(r["text"])
-        per[r["chapter"]][2] += 1
-    summary = [f"chapter {int(c):02d}: {v[0]:6.1f} s, {v[1]:4d} chars, {v[2]:2d} lines" for c, v in per.items()]
-    summary.append(
-        f"body total {t:.1f} s ({t / 60:.2f} min), {sum(len(r['text']) for r in rows)} chars, {len(rows)} lines, {fails} fail"
-    )
-    (OUT / "timing.json").write_text(
-        json.dumps({"total": round(t, 2), "speaker": SPEAKER, "speed": SPEED, "lines": rows}, ensure_ascii=False, indent=1),
-        encoding="utf-8",
-    )
-    (OUT / "kana_all.txt").write_text("\n".join(report + [""] + summary) + "\n", encoding="utf-8")
-    print("\n".join([r for r in report if r.startswith("NG")] + summary))
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("chapters", nargs="*", type=int, help="合成し直す章の番号 (省くと全章)")
+    a = ap.parse_args()
+    VOICE_DIR.mkdir(parents=True, exist_ok=True)
+    chapters: dict[str, list[str]] = {}
+    for chap, text in lines_from_script((HERE.parent / "script.md").read_text(encoding="utf-8")):
+        chapters.setdefault(chap, []).append(text)
+    want = [str(n) for n in a.chapters] or list(chapters)
+    if not chapters or any(c not in chapters for c in want):
+        print(f"ERROR: chapters in script.md are {list(chapters)}, asked {want}", file=sys.stderr)
+        return 1
+    ffmpeg, total, fails = find_ffmpeg(), 0.0, 0
+    for c in want:
+        t, f = build_chapter(c, chapters[c], ffmpeg)
+        total, fails = total + t, fails + f
+    print(f"total {total:.1f} s ({total / 60:.2f} min), {fails} fail")
     return 1 if fails else 0
 
 
