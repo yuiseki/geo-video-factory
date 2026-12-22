@@ -1,7 +1,8 @@
 """第2章: 「24時間たす24時間」を実測すると、何時間になるのか — IANA 418地点の帯と 49時間 / 50時間。
 
-画面の字は 28px 以上、主役の数字は 56px 以上。前半は語りに合わせて 3 つの場面
-(48時間？の式 → 使ったデータ → 数えるもの) を入れ替え、後半は 418 地点の帯だけを大きく出す。
+画面の字は 28px 以上、主役の数字は 56px 以上。答え (49時間) の前は 2 つの場面 (48時間？の式 → 418地点を数える)
+だけで、すぐ 418 地点の帯を大きく出す。数えた物の決め方、zone.tab と zone1970.tab の検算、50時間の話は
+答えのあとに帯の下の札で見せ、最後に「日本の25日が終わったあとの20時間」を帯の上で先に見せる。
 帯はどれも「その地点の 12月25日」なので赤 (1 色 1 意味)。先頭、東京、最後尾は明るい赤で示す。
 """
 from __future__ import annotations
@@ -28,18 +29,24 @@ def main() -> None:
     unique_offs = sorted({loc["off26_h"] for loc in locs}, reverse=True)
     bg = C.dark_bg()
 
-    t_iana = ch.at(2)
-    t_def = ch.at(5)
-    t_gantt = ch.at(7)
-    t_49 = ch.at(11, "ゴオケエ")
-    t_gap = ch.at(13)
-    t_fill = ch.at(14)
-    t_all = ch.at(15)
-    t_50 = ch.at(16)
-    t_etc = ch.at(17)
-    t_ext = ch.at(18, "コレオ")
-    t_sea = ch.at(19)
-    t_end = ch.at(20)
+    t_data = ch.at(2)
+    t_gantt = ch.at(3)
+    t_49 = ch.at(7, "ゴオケエ")
+    t_gap = ch.at(9)
+    t_fill = ch.at(10)
+    t_all = ch.at(11)
+    t_def = ch.at(12)
+    t_src = ch.at(13)
+    t_50 = ch.at(15)
+    t_etc = ch.at(16)
+    t_ext = ch.at(17, "コレオ")
+    t_sea = ch.at(18)
+    t_end = ch.at(19)
+    t_teaser = ch.at(20)
+
+    def win(t: float, t_in: float, t_out: float) -> float:
+        """t_in で現れ、t_out の手前で引っ込む札の濃さ。"""
+        return C.ramp(t, t_in - 0.2, 0.4) * (1.0 - C.ramp(t, t_out - 0.45, 0.3))
 
     def scene_guess(im: Image.Image, t: float) -> None:
         """素朴な見積もり: 24時間 + 24時間 = 48時間？"""
@@ -58,48 +65,19 @@ def main() -> None:
         C.text(d, (1520, 540), "48時間？", 124, fill=C.RED_BRIGHT, kind="sans_xb", anchor="mm", alpha=a3)
 
     def scene_data(im: Image.Image, t: float) -> None:
-        """実測に使ったデータ: IANA タイムゾーンデータベースの 418 地点、312 地点で検算。"""
+        """数えた物: 世界中のスマートフォンやパソコンが使う時刻のデータの 418 地点。"""
         d = ImageDraw.Draw(im, "RGBA")
-        C.text(d, (W2, 212), "IANA タイムゾーンデータベース", 68, fill=C.WHITE, kind="serif_b", anchor="mm")
-        a3 = C.ramp(t, ch.at(3) - 0.2, 0.4)
-        if a3 > 0.01:
-            C.card(d, (84, 300, 940, 890), fill=C.PANEL_DARK, outline=C.WHITE, width=3, alpha=a3)
-            C.text(d, (512, 372), "zone.tab", 48, fill=C.SILVER, anchor="mm", alpha=a3)
-            C.text(d, (512, 580), "418地点", 170, fill=C.WHITE, kind="sans_xb", anchor="mm", alpha=a3)
-            C.text(d, (512, 800), "暮らしの標準時の代表", 44, fill=C.SILVER, anchor="mm", alpha=a3)
-        a4 = C.ramp(t, ch.at(4, "サンビャクジュウ") - 0.2, 0.4)
-        if a4 > 0.01:
-            C.card(d, (980, 300, 1836, 890), fill=C.PANEL_DARK, outline=C.GRID_COL, width=2, alpha=a4)
-            C.text(d, (1408, 372), "zone1970.tab で検算", 48, fill=C.SILVER, anchor="mm", alpha=a4)
-            C.text(d, (1408, 580), "312地点", 170, fill=C.SILVER, kind="sans_xb", anchor="mm", alpha=a4)
-            C.text(d, (1408, 800), "最初と最後の時刻が一致", 44, fill=C.WHITE, anchor="mm",
-                   alpha=C.ramp(t, ch.at(4, "サイショト") - 0.2, 0.4))
-
-    def scene_define(im: Image.Image, t: float) -> None:
-        """数えるもの: どこか 1 か所でも 12月25日 である時間 (各地の 25日 を重ねた端から端まで)。"""
-        d = ImageDraw.Draw(im, "RGBA")
-        C.text(d, (84, 200), "数えるもの", 44, fill=C.SILVER, anchor="lm")
-        C.text(d, (84, 290), "418地点のどこか1か所でも", 64, fill=C.WHITE, kind="serif_b", anchor="lm")
-        C.text(d, (84, 380), "12月25日である時間", 64, fill=C.RED_BRIGHT, kind="serif_b", anchor="lm")
-        a = C.ramp(t, ch.at(5, "スクナクトモ") - 0.2, 0.5)
-        C.text(d, (84, 560), "各地の", 40, fill=C.SILVER, anchor="lm", alpha=a)
-        C.text(d, (84, 612), "12月25日", 40, fill=C.RED_BRIGHT, anchor="lm", alpha=a)
-        for i in range(4):
-            x0 = 420 + i * 160
-            y0 = 480 + i * 62
-            d.rectangle((x0, y0, x0 + 700, y0 + 46), fill=C.col_a(C.ANOMALY_RED, 0.9 * a))
-        a2 = C.ramp(t, ch.at(5, "アイダニ") - 0.2, 0.5)
-        if a2 > 0.01:
-            wc = C.col_a(C.WHITE, a2)
-            d.line([(420, 770), (1600, 770)], fill=wc, width=4)
-            d.line([(420, 748), (420, 792)], fill=wc, width=4)
-            d.line([(1600, 748), (1600, 792)], fill=wc, width=4)
-            C.text(d, (1010, 836), "この長さを数える", 52, fill=C.WHITE, anchor="mm", alpha=a2)
+        C.card(d, (240, 200, 1680, 880), fill=C.PANEL_DARK, outline=C.WHITE, width=3)
+        C.text(d, (W2, 290), "スマートフォンやパソコンが使う 時刻のデータ", 52, fill=C.SILVER, anchor="mm")
+        C.text(d, (W2, 520), "418地点", 230, fill=C.WHITE, kind="sans_xb", anchor="mm")
+        a2 = C.ramp(t, ch.at(2, "ジュウニガツ") - 0.2, 0.4)
+        C.text(d, (W2 - 20, 770), "12月25日", 84, fill=C.RED_BRIGHT, kind="sans_xb", anchor="rm", alpha=a2)
+        C.text(d, (W2 + 10, 774), "を数える", 68, fill=C.WHITE, anchor="lm", alpha=a2)
 
     def scene_gantt(im: Image.Image, t: float) -> None:
         """418 地点の 12月25日 を日本時間で重ねた帯。49時間、すき間、50時間の順に見せる。"""
         d = ImageDraw.Draw(im, "RGBA")
-        shrink = C.ramp(t, t_50 - 0.3, 0.6)
+        shrink = C.ramp(t, t_def - 0.3, 0.6) * (1.0 - C.ramp(t, t_teaser - 0.3, 0.6))
         g_top = 140
         g_bot = C.lerp(905.0, 560.0, shrink)
         C.card(d, (54, g_top, 1866, g_bot), fill=C.PANEL_DARK, outline=C.GRID_COL)
@@ -123,11 +101,11 @@ def main() -> None:
         if a49 > 0.01:
             C.text(d, (1836, g_top + 112), "49時間", 100, fill=C.WHITE, kind="sans_xb", anchor="rs", alpha=a49)
             C.text(d, (1500, g_top + 72), "2日と1時間", 44, fill=C.SILVER, anchor="rm",
-                   alpha=a49 * C.ramp(t, ch.at(12, "フツカト") - 0.2))
+                   alpha=a49 * C.ramp(t, ch.at(8, "フツカト") - 0.2))
 
         # 端の時刻 (語りが言う順に出す)
-        a_s = C.ramp(t, ch.at(8) - 0.2)
-        a_e = C.ramp(t, ch.at(10) - 0.2)
+        a_s = C.ramp(t, ch.at(4) - 0.2)
+        a_e = C.ramp(t, ch.at(6) - 0.2)
         d.line([(tx_of(0), gy0 - 6), (tx_of(0), gy1 + 8)], fill=C.col_a(C.WHITE, 0.7 * a_s), width=2)
         C.text(d, (tx_of(0), gy1 + 34), "24日 夜7時", 30, fill=C.WHITE, anchor="lm", alpha=a_s)
         d.line([(tx_of(49), gy0 - 6), (tx_of(49), gy1 + 8)], fill=C.col_a(C.WHITE, 0.7 * a_e), width=2)
@@ -139,7 +117,7 @@ def main() -> None:
         n_bands = len(unique_offs)
         n_vis = max(1, int(round(n_bands * sweep_u)))
         bh = (gy1 - gy0) / float(n_bands + 3)
-        a_last = C.ramp(t, ch.at(9, "サイコオビワ") - 0.2)
+        a_last = C.ramp(t, ch.at(5, "サイコオビワ") - 0.2)
         a_tokyo = C.ramp(t, t_fill - 0.2)
 
         for idx in range(n_vis):
@@ -176,14 +154,45 @@ def main() -> None:
             C.text(d, (tx_of(24.5), gy1 + 34), "25日 夜7時〜8時", 30, fill=C.WHITE, anchor="mm", alpha=ga)
 
         # Etc/GMT+12 (UTC-12) を足したときの 1 本: 12/25 21:00 〜 12/26 21:00 JST
-        a_x = C.ramp(t, t_ext - 0.2, 0.5)
+        a_x = C.ramp(t, t_ext - 0.2, 0.5) * (1.0 - C.ramp(t, t_teaser - 0.4, 0.3))
         if a_x > 0.01:
             ey0 = gy0 + (n_bands + 0.6) * bh
             d.rectangle((tx_of(26), ey0, tx_of(50), ey0 + 2 * bh), fill=C.col_a(C.ANOMALY_RED, 0.35 * a_x),
                         outline=C.col_a(C.WHITE, a_x), width=2)
 
         # 下段: 49時間 と 50時間 の比べ (50時間の話のあいだだけ)
-        a50 = C.ramp(t, t_50, 0.45)
+        a_d = win(t, t_def, t_src)
+        if a_d > 0.01:
+            C.card(d, (54, 580, 1866, 905), fill=C.CARD_DARK, outline=C.WHITE, width=3, alpha=a_d)
+            C.text(d, (96, 640), "数えたもの", 40, fill=C.SILVER, anchor="lm", alpha=a_d)
+            C.text(d, (96, 742), "418地点のどこか1か所でも", 72, fill=C.WHITE, kind="serif_b", anchor="lm", alpha=a_d)
+            C.text(d, (96, 842), "12月25日", 72, fill=C.RED_BRIGHT, kind="serif_b", anchor="lm", alpha=a_d)
+            C.text(d, (96 + C.get_font("serif_b", 72).getlength("12月25日"), 842), "である時間", 72, fill=C.WHITE, kind="serif_b", anchor="lm", alpha=a_d)
+
+        # 下段: 使ったデータと検算 (IANA の zone.tab 418地点、zone1970.tab 312地点)
+        a_z = win(t, t_src, t_50)
+        if a_z > 0.01:
+            C.card(d, (54, 580, 940, 905), fill=C.CARD_DARK, outline=C.WHITE, width=3, alpha=a_z)
+            C.text(d, (88, 602), "IANA の一覧 zone.tab", 38, fill=C.SILVER, alpha=a_z)
+            C.text(d, (88, 800), "418地点", 124, fill=C.WHITE, kind="sans_xb", anchor="ls", alpha=a_z)
+            C.text(d, (88, 884), "24日 夜7時 〜 26日 夜8時", 34, fill=C.SILVER, anchor="ls", alpha=a_z)
+            ar = a_z * C.ramp(t, ch.at(14) - 0.2, 0.4)
+            C.card(d, (980, 580, 1866, 905), fill=C.CARD_DARK, outline=C.GRID_COL, width=2, alpha=ar)
+            C.text(d, (1014, 602), "別の一覧 zone1970.tab で検算", 38, fill=C.SILVER, alpha=ar)
+            C.text(d, (1014, 800), "312地点", 124, fill=C.SILVER, kind="sans_xb", anchor="ls", alpha=ar)
+            C.text(d, (1014, 884), "最初と最後の時刻が一致", 34, fill=C.WHITE, anchor="ls",
+                   alpha=ar * C.ramp(t, ch.at(14, "サイショト") - 0.2, 0.4))
+
+        # 先出し: 東京の 12月25日 が終わってから (26日 午前0時)、最後尾が終わるまで (26日 夜8時) の 20時間
+        a_t = C.ramp(t, ch.at(20, "チキュウノ") - 0.3, 0.5)
+        if a_t > 0.01:
+            x29, x49 = tx_of(29), tx_of(49)
+            d.rectangle((x29, gy0 - 6, x49, gy1 + 4), fill=C.col_a(C.PANEL_DARK, 0.45 * a_t), outline=C.col_a(C.WHITE, a_t), width=4)
+            C.text(d, ((x29 + x49) / 2, (gy0 + gy1) / 2 - 70), "日本の25日が終わったあと", 44, fill=C.WHITE, anchor="mm", stroke=5, alpha=a_t)
+            C.text(d, ((x29 + x49) / 2, (gy0 + gy1) / 2 + 50), "20時間", 150, fill=C.WHITE, kind="sans_xb", anchor="mm", stroke=6, alpha=a_t)
+            C.text(d, (x29, gy1 + 34), "26日 午前0時", 30, fill=C.WHITE, anchor="mm", alpha=a_t)
+
+        a50 = win(t, t_50, t_teaser)
         if a50 > 0.01:
             final = C.ramp(t, t_end - 0.2, 0.5)
             C.card(d, (54, 580, 940, 905), fill=C.CARD_DARK, outline=C.RED_BRIGHT, width=2 + int(round(2 * final)), alpha=a50)
@@ -202,7 +211,7 @@ def main() -> None:
                 C.text(d, (1014, 884), "終わりが 26日 夜9時に延びる", 34, fill=C.WHITE, anchor="ls", alpha=ar * a_x)
 
     W2 = C.W / 2
-    scenes = [(0.0, scene_guess), (t_iana, scene_data), (t_def, scene_define), (t_gantt, scene_gantt)]
+    scenes = [(0.0, scene_guess), (t_data, scene_data), (t_gantt, scene_gantt)]
 
     def frame(t: float) -> Image.Image:
         k = max(i for i, (t0, _) in enumerate(scenes) if t >= t0 - 0.25 or i == 0)

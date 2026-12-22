@@ -34,6 +34,9 @@ CHAPTER_GAP = 1.4        # 章間の目安（秒）
 # 漢字・地名・数値の読み揺れ防止（字幕表記 → VOICEVOX 入力表記）
 RESPELL: list[tuple[str, str]] = [
     ("IANAタイムゾーンデータベース", "アイエーエヌエー、タイムゾーンデータベース"),
+    ("zone.tab です", "ゾーンタブです"),          # 字幕の空白で「、です」と切れるのを防ぐ
+    ("zone1970.tab で", "ゾーン、せんきゅうひゃくななじゅう、タブで"),
+    ("Etc/GMT+12 という", "イーティーシー、ジーエムティー、プラスじゅうにという"),
     ("zone1970.tab", "ゾーン、せんきゅうひゃくななじゅう、タブ"),
     ("zone.tab", "ゾーンタブ"),
     ("Etc/GMT+12", "イーティーシー、ジーエムティー、プラスじゅうに"),
@@ -122,6 +125,14 @@ RESPELL: list[tuple[str, str]] = [
     ("夜はじじゅうごふん", "夜はちじじゅうごふん"),
 ]
 
+# 漢字のまま渡したほうが正しく読まれる所 (RESPELL の「時間帯」→「じかんたい」を当てない)。
+# VOICEVOX 0.26.1 では、ひらがなにすると「というじ/かんたいが」「じかんたいはぬしに」と崩れる。
+KEEP: list[str] = [
+    "という時間帯が",
+    "この時間帯は主に",
+    "遅い時間帯で",
+]
+
 RULES: list[tuple[str, str]] = [
     ("キリティマティ島", "キリティマティトオ"),
     ("チャタム諸島", "チャタムショトオ"),
@@ -140,6 +151,8 @@ WRONG: list[str] = [
     "ウワヤ",
     "ワチテン",
     "イッピョウ",
+    "ハヌシニ",
+    "ジ/カンタイ",
 ]
 
 
@@ -166,8 +179,12 @@ def lines_from_script(md: str) -> list[tuple[str, str]]:
 
 def spoken(text: str) -> str:
     out = text
+    for i, k in enumerate(KEEP):
+        out = out.replace(k, chr(0xE000 + i))
     for k, v in RESPELL:
         out = out.replace(k, v)
+    for i, k in enumerate(KEEP):
+        out = out.replace(chr(0xE000 + i), k)
     return out
 
 

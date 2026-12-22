@@ -1,7 +1,7 @@
 """第1章: 夜7時の食卓に並ぶ、3つの日付 — 18:59→19:00→19:59→20:00 JST 実時刻同期マップ。
 
 画面の字は 28px 以上、主役の数字は 56px 以上。前半は「3 地点の時計 + 地図 + 日付の数」だけ、
-後半 (語り 11 行目から) は地図をしまって「先頭と最後尾の 12月25日 は重ならない」帯だけを出す。
+後半 (語り 10 行目から) は地図をしまって「先頭と最後尾の 12月25日 は重ならない」帯だけを出す。
 色は 1 色 1 意味: 赤 = 12月25日、青 = 12月24日、緑 = 12月26日。
 """
 from __future__ import annotations
@@ -57,18 +57,18 @@ def main() -> None:
     bg = C.dark_bg()
     idl_pts = [(lat_max, 187.86)] + [p for p in C.IDL_1995_PTS if lat_min <= p[0] <= lat_max] + [(lat_min, 180.0)]
 
-    t_1859 = ch.at(1)
+    # 冒頭で見せた夜7時 (日付が 3 つ) から始め、「1分だけ戻して」で 18:59 (日付が 2 つ) に戻す
+    t_1859 = ch.at(1) + 0.9
     t_pp = ch.at(2)
     t_ki = ch.at(3)
-    t_count = ch.at(4)
-    t_1900 = ch.at(5)
-    t_1959 = ch.at(9)
-    t_2000 = ch.at(10)
-    t_gap = ch.at(11)
-    t_head = ch.at(12)
-    t_tail = ch.at(13)
-    t_shift = ch.at(14)
-    t_zero = ch.at(15)
+    t_1900 = ch.at(5, "ヨル")
+    t_1959 = ch.at(7)
+    t_2000 = ch.at(8)
+    t_gap = ch.at(9)
+    t_head = ch.at(10)
+    t_tail = ch.at(11)
+    t_shift = ch.at(12)
+    t_zero = ch.at(13)
 
     def scene_map(im: Image.Image, t: float) -> None:
         """前半: 3 地点の時計、地図、地球の上にある日付の数。"""
@@ -77,7 +77,9 @@ def main() -> None:
 
         # 時刻進行 (2026-12-25 JST)。19:00 は語りが 3 地点を読み終えるまで止め、
         # 「夜7時59分まで1時間続きます」の行で 19:59 まで進める。
-        if t < t_1900:
+        if t < t_1859:
+            jst_min = 19 * 60.0
+        elif t < t_1900:
             jst_min = 18 * 60 + 59.0
         elif t < t_1959:
             jst_min = 19 * 60.0
@@ -113,9 +115,10 @@ def main() -> None:
         tx, ty = vw.xy(35.68, 139.77, map_x, map_y)
         px_p, py_p = vw.xy(-14.27, -170.70, map_x, map_y)
         kx, ky = vw.xy(1.87, -157.33, map_x, map_y)
-        a_tk = C.ramp(t, t_1859 - 0.2)
-        a_pp = C.ramp(t, t_pp - 0.2)
-        a_ki = C.ramp(t, t_ki - 0.2)
+        a_tk = a_pp = a_ki = C.ramp(t, 0.1)
+        # 語りがその地点を読んでいるあいだ、札と地図の印を白い枠で示す
+        f_pp = C.ramp(t, t_pp - 0.2) * (1.0 - C.ramp(t, t_ki - 0.4))
+        f_ki = C.ramp(t, t_ki - 0.2) * (1.0 - C.ramp(t, ch.at(4) - 0.4))
 
         C.draw_target_ring(d, tx, ty, 16, DAY_COL[jst_dt.day][0], alpha=a_tk, pulse_phase=t * 0.7)
         C.text(d, (tx + 28, ty), "東京", 30, fill=C.WHITE, anchor="lm", stroke=4, alpha=a_tk)
@@ -128,9 +131,12 @@ def main() -> None:
         place_clock(d, (54, 140, 694, 320), "キリティマティ島（キリバス）", ki_dt, a_ki)
         place_clock(d, (54, 336, 694, 516), "東京（日本時間）", jst_dt, a_tk)
         place_clock(d, (54, 532, 694, 712), "パゴパゴ（アメリカ領サモア）", pp_dt, a_pp)
+        for f, box in ((f_ki, (46, 132, 702, 328)), (f_pp, (46, 524, 702, 720))):
+            if f > 0.01:
+                d.rounded_rectangle(box, radius=18, outline=C.col_a(C.WHITE, f), width=4)
 
         # 地球の上にある日付の数
-        a_n = C.ramp(t, t_count - 0.2)
+        a_n = C.ramp(t, 0.1)
         if a_n > 0.01:
             C.text(d, (58, 764), "地球の上にある日付", 34, fill=C.SILVER, anchor="lm", alpha=a_n)
             C.text(d, (694, 762), f"{len(dates_set)}つ", 68, fill=C.WHITE, kind="sans_xb", anchor="rm", alpha=a_n)

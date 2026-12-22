@@ -1,6 +1,6 @@
 """第3章: 同じ国なのに、月曜日の電話がつながらない — キリバス 1994→1995 の日付変更線の移動。
 
-画面の字は 28px 以上、主役の数字は 56px 以上。左の列は語りに合わせて 6 つの場面を入れ替え、
+画面の字は 28px 以上、主役の数字は 56px 以上。左の列は語りに合わせて 5 つの場面を入れ替え、
 1 つの場面に札は 2〜3 個まで。右の地図は日付変更線の張り出しだけを動かす。
 この章には 12月24日 / 25日 / 26日 の区別が出てこないので、赤・青・緑は使わず白と銀で組む。
 """
@@ -17,13 +17,6 @@ sys.path.insert(0, str(HERE.parent))
 import common as C  # noqa: E402
 
 LX0, LX1 = 58, 868  # 左の列の左右
-
-
-def fit_size(s: str, size: int, max_w: float, kind: str = "sans_b", floor: int = 28) -> int:
-    """幅に収まるまで字を縮める (28px より小さくはしない)。"""
-    while size > floor and C.get_font(kind, size).getlength(s) > max_w:
-        size -= 2
-    return size
 
 
 def offset_card(d: ImageDraw.ImageDraw, y0: float, y1: float, name: str, value: str, a_card: float, a_value: float) -> None:
@@ -82,12 +75,11 @@ def main() -> None:
 
     t_rewind = ch.at(3, "トケエオ")   # 時計を 1994 年まで巻き戻す
     t_work = ch.at(8)
-    t_shift = ch.at(12)
-    t_bulge = ch.at(12, "ヒズケダケオ")
-    t_clock = ch.at(13, "キリティマティトオノ")
-    t_jump = ch.at(14, "ヒズケワ")
-    t_tarawa = ch.at(16)
-    t_align = ch.at(19)
+    t_shift = ch.at(11)
+    t_bulge = ch.at(11, "ヒズケダケオ")
+    t_clock = ch.at(12, "キリティマティトオノ")
+    t_jump = ch.at(13, "ヒズケワ")
+    t_align = ch.at(15)
 
     def P(lat: float, lon: float) -> tuple[float, float]:
         return vw.xy(lat, lon, map_x, map_y)
@@ -134,7 +126,6 @@ def main() -> None:
 
         # 地点
         tx, ty = P(1.42, 173.0)
-        cx, cy = P(-2.78, -171.72)
         kx, ky = P(1.87, -157.33)
         px, py = P(-14.27, -170.70)
 
@@ -149,13 +140,9 @@ def main() -> None:
         C.text(d, (tx + 66, ty + 78), "＋12時間", 30, fill=C.SILVER, anchor="rm", stroke=4,
                alpha=C.ramp(t, ch.at(6, "シュトタラワノ") - 0.2))
 
-        a_cn = C.ramp(t, t_tarawa - 0.3, 0.4)
-        C.draw_target_ring(d, cx, cy, 12, C.SILVER, alpha=a_cn, pulse_phase=t * 0.5)
-        C.text(d, (cx, cy + 38), "カントン島", 30, fill=C.WHITE, anchor="mm", stroke=4, alpha=a_cn)
-
         plus14 = t < t_rewind or (after and mu > 0.75)
         C.draw_target_ring(d, kx, ky, 16, C.WHITE, alpha=0.96, pulse_phase=t * 0.8, crosshair=plus14)
-        C.text(d, (kx + 70, ky + 40), "キリティマティ島", 28, fill=C.WHITE, anchor="rm", stroke=4)  # カントン島の印を避けて 28px
+        C.text(d, (kx + 70, ky + 40), "キリティマティ島", 28, fill=C.WHITE, anchor="rm", stroke=4)
         if plus14:
             C.text(d, (kx + 70, ky + 78), "＋14時間", 30, fill=C.WHITE, anchor="rm", stroke=4)
         elif t >= ch.at(6, "ヒガシガワノ") - 0.2:
@@ -191,16 +178,14 @@ def main() -> None:
         """平日の曜日くらべ: 同時に開くのは週 4 日。"""
         tarawa = [("月", True), ("火", True), ("水", True), ("木", True), ("金", True), ("土", False)]
         kiri = [("日", False), ("月", True), ("火", True), ("水", True), ("木", True), ("金", True)]
-        if t >= ch.at(11) - 0.2:
+        if t >= ch.at(10) - 0.2:
             focus = {1, 2, 3, 4}
-        elif t >= ch.at(10) - 0.2:
-            focus = {5}
         elif t >= ch.at(9) - 0.2:
-            focus = {0}
+            focus = {5}
         else:
-            focus = None
+            focus = {0}
         week_rows(d, 150, ("首都タラワ 朝9時", tarawa), ("同じ瞬間のキリティマティ島 午前11時", kiri), focus)
-        a = C.ramp(t, ch.at(11, "イッシュウカンニ") - 0.2)
+        a = C.ramp(t, ch.at(10, "イッシュウカンニ") - 0.2)
         C.text(d, (LX0, 610), "役所が同じ平日に開く日", 44, fill=C.SILVER, anchor="lm", alpha=a)
         C.text(d, (LX0, 752), "1週間に4日", 124, fill=C.WHITE, kind="sans_xb", anchor="lm", alpha=a)
 
@@ -232,36 +217,20 @@ def main() -> None:
                         d.rounded_rectangle(box, radius=10, fill=C.col_a(C.PAPER_WHITE, 0.96 * a_s))
                         C.text(d, (x0 + 129, 723), lbl, 44, fill=C.PANEL_DARK, kind="sans_xb", anchor="mm", alpha=a_s)
             C.text(d, (LX0, 846), "大みそかが1日まるごと無い", 56, fill=C.WHITE, kind="serif_b", anchor="lm",
-                   alpha=C.ramp(t, ch.at(15, "オオミソカガ") - 0.2))
-
-    def island_clock(d: ImageDraw.ImageDraw, y0: float, name: str, verdict: str, date_s: str, times: str, a: float) -> None:
-        if a <= 0.01:
-            return
-        C.card(d, (LX0, y0, LX1, y0 + 310), fill=C.PANEL_DARK, outline=C.GRID_COL, width=2, alpha=a)
-        C.text(d, (LX0 + 32, y0 + 22), name, 44, fill=C.WHITE, alpha=a)
-        C.text(d, (LX1 - 28, y0 + 136), verdict, 32, fill=C.SILVER, anchor="rm", alpha=a)
-        C.text(d, (LX0 + 32, y0 + 104), date_s, 56, fill=C.WHITE, kind="sans_xb", alpha=a)
-        size = fit_size(times, 76, LX1 - LX0 - 64, kind="sans_xb")
-        C.text(d, (LX0 + 32, y0 + 284), times, size, fill=C.WHITE, kind="sans_xb", anchor="ls", alpha=a)
-
-    def left_others(d: ImageDraw.ImageDraw, t: float) -> None:
-        """同じ瞬間のタラワとカントン島: 日付は飛ばない。"""
-        C.text(d, (LX0, 186), "同じ瞬間の ほかの島", 50, fill=C.WHITE, kind="serif_b", anchor="lm")
-        island_clock(d, 240, "首都タラワ", "日付は飛ばない", "1994年12月31日", "21:59:59 → 22:00:00", C.ramp(t, ch.at(17) - 0.2))
-        island_clock(d, 570, "カントン島（−11時間）", "切り替えは別の時刻", "1994年12月30日", "22:59:59 → 23:00:00", C.ramp(t, ch.at(18) - 0.2))
+                   alpha=C.ramp(t, ch.at(14, "オオミソカガ") - 0.2))
 
     def left_aligned(d: ImageDraw.ImageDraw, t: float) -> None:
         """変更後: タラワの月曜朝9時 = キリティマティ島の月曜午前11時。"""
         C.text(d, (LX0, 186), "キリティマティ島は ＋14時間へ", 50, fill=C.WHITE, kind="serif_b", anchor="lm")
         days = [(c, True) for c in "月火水木金"]
-        a_b = C.ramp(t, ch.at(19, "キリティマティノ") - 0.2)
+        a_b = C.ramp(t, ch.at(15, "キリティマティノ") - 0.2)
         week_rows(d, 250, ("首都タラワ 朝9時", days), ("同じ瞬間のキリティマティ島 午前11時", days), None, a_bottom=a_b)
-        a = C.ramp(t, ch.at(19, "ソロウ") - 0.2)
+        a = C.ramp(t, ch.at(15, "ソロウ") - 0.2)
         C.text(d, (LX0, 700), "月曜から金曜まで", 52, fill=C.SILVER, anchor="lm", alpha=a)
         C.text(d, (LX0, 806), "曜日がそろう", 100, fill=C.WHITE, kind="sans_xb", anchor="lm", alpha=a)
 
     scenes = [(0.0, left_why49), (t_rewind, left_1994), (t_work, left_week), (t_shift, left_jump),
-              (t_tarawa, left_others), (t_align, left_aligned)]
+              (t_align, left_aligned)]
 
     def frame(t: float) -> Image.Image:
         im = bg.copy()

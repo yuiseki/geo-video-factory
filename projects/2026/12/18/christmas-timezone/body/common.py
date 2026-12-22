@@ -469,23 +469,30 @@ def add_left_scrim(im: Image.Image, width: int = 760, max_alpha: float = 0.88, s
 class Chapter:
     """章ごとの音声・タイミング管理。"""
 
-    def __init__(self, num: int) -> None:
+    def __init__(self, num: int, out_dir: Path | None = None) -> None:
         self.num = num
-        self.dir = HERE / "out" / f"ch{num:02d}"
+        self.dir = Path(out_dir) if out_dir else HERE / "out" / f"ch{num:02d}"
         meta = json.loads((self.dir / "lines.json").read_text(encoding="utf-8"))
         self.total = float(meta["total"])
         self.lines: list[dict] = meta["lines"]
         self.voice_wav = self.dir / "voice.wav"
 
     def at(self, idx: int, kana_prefix: str | None = None) -> float:
-        idx = max(0, min(idx, len(self.lines) - 1))
+        """語りの idx 行目 (0 始まり) の始まりの秒。kana_prefix を渡すと、その読みで始まるアクセント句の秒。
+
+        行が無い、または目印の読みが見つからないときは落とす。黙って行頭に合わせると、語りを直したあとで
+        場面が気づかれないままずれる (VOICEVOX の版が変わって句の切れ目が動いたときも同じ)。
+        """
+        if not 0 <= idx < len(self.lines):
+            raise IndexError(f"ch{self.num:02d}: line {idx} does not exist ({len(self.lines)} lines)")
         l = self.lines[idx]
         if kana_prefix is None:
             return float(l["start"])
         for k, dt in l.get("phrases", []):
             if k.startswith(kana_prefix):
                 return float(l["start"]) + float(dt)
-        return float(l["start"])
+        raise KeyError(f"ch{self.num:02d}: line {idx} has no phrase starting with {kana_prefix!r}: "
+                       f"{[k for k, _ in l.get('phrases', [])]}")
 
     def end(self, idx: int) -> float:
         idx = max(0, min(idx, len(self.lines) - 1))
