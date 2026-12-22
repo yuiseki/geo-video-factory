@@ -1,0 +1,6 @@
+out/
+candidates/
+assets/
+audio/
+__pycache__/
+flyover/shots/*.json
