@@ -1,6 +1,6 @@
 """The Joetsu Line between Minakami and Echigo-Nakazato: the old line with two loops, and the new line.
 
-データ: shinkansen-sekigahara/trial/01_extract_rail.py の joetsu_lines.parquet (OSM 2026-08-31)、
+データ: shinkansen-detours/trial/01_extract_rail.py の joetsu_lines.parquet (OSM 2026-08-31)、
       国土地理院 標高タイル DEM10B (z14)
 方法:
   1. 上越線の線を、水上駅と越後中里駅の間で 1 本にする。古い線 (1931 年、いまの上り線) は、名前が「新」で始まる
