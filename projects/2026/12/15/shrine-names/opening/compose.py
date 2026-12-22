@@ -160,6 +160,8 @@ def draw_text(
         return
     a = int(round(255 * clamp01(alpha)))
     f = get_font(kind, size)
+    if anchor[1] == "a":     # 座標は仮想ボディの上端 (アセント 0.88) で決めてある。Noto のアセントは大きいので差を引く
+        xy = (xy[0], xy[1] - round(f.getmetrics()[0] - 0.88 * f.size))
     d.text(
         xy, s, font=f, fill=fill + (a,), anchor=anchor,
         stroke_width=stroke, stroke_fill=stroke_col + (int(a * 0.92),) if stroke else None,
@@ -1072,7 +1074,7 @@ class ShrineNamesOpening:
             # Middle = Hisaizu + rivers note
             d.rounded_rectangle((64, 548, 648, 636), radius=10, fill=CARD_BG + (int(228 * ca),), outline=BORDER_MUTED + (int(190 * ca),), width=2)
             d.ellipse((88, 582, 108, 602), fill=HISAIZU_PINK + (int(255 * ca),))
-            draw_text(d, (124, 592), "間の流域：久伊豆神社    —  荒川・元荒川・中川・利根川", 22, kind="sans_b", fill=SOFT_TEXT, anchor="lm", alpha=ca)
+            draw_text(d, (124, 592), "間の流域：久伊豆神社 (元荒川と利根川のあいだ)", 22, kind="sans_b", fill=SOFT_TEXT, anchor="lm", alpha=ca)
             draw_text(d, (66, 676), "なぜ川を一本挟むだけで切り替わるのか？", 28, kind="sans_b", fill=PAPER_WHITE, alpha=ca, stroke=4)
 
         im.alpha_composite(ov)

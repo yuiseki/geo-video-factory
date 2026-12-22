@@ -22,6 +22,7 @@ def book(d, x, t, head, sub, rows, t0):
     C.text(d, (x + 36, 246), sub, 30, C.SOFT, a=C.ramp(t, t0))
     for k, (key, v, label, t1) in enumerate(rows):
         a, y = C.ramp(t, t1), 326 + k * 128
+        d.rounded_rectangle((x + 36, y + 6, x + 640, y + 74), 8, fill=C.rgba(C.LAND, 1 - a))      # 開くまでは伏せておく
         C.text(d, (x + 36, y + 40), C.SHORT.get(key, key), 46, C.TEXT[key], "serif", "lm", a)
         d.rectangle((x + 160, y, x + 160 + 400 * v / 32000 * C.ease((t - t1) / 0.8), y + 80), fill=C.rgba(C.FILL[key], a))
         C.text(d, (x + 180 + 400 * v / 32000, y + 40), label, 50, C.WHITE, "black", "lm", a)
@@ -31,13 +32,14 @@ def sources(t):
     im = C.plain().copy()
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "いちばん多い神社は、稲荷か、八幡か")
-    t1, t2, t3, t4 = (ch.at(i) for i in (1, 2, 3, 4))
+    t2, t4 = ch.at(2), ch.at(4)
     book(d, 60, t, "文化庁『宗教年鑑』", "本文にある、およその社数",
          [("稲荷", 32000, "約 32,000", ch.at(1, "3万2000")), ("八幡", 25000, "約 25,000", t2), ("神明 (伊勢)", 18000, "約 18,000", ch.at(2, "神明")),
-          ("天神 (天満)", 10500, "約 10,500", ch.at(2, "天神"))], t1)
+          ("天神 (天満)", 10500, "約 10,500", ch.at(2, "天神"))], -1)
     book(d, 990, t, "神社本庁の全国調査", "神社の名前で分類した社数",
          [("八幡", 7817, "7,817", t4), ("神明 (伊勢)", 4425, "4,425", ch.at(4, "2位は")), ("天神 (天満)", 3953, "3,953", ch.at(4, "3位は")),
-          ("稲荷", 2970, "2,970", ch.at(4, "稲荷は"))], t3)
+          ("稲荷", 2970, "2,970", ch.at(4, "稲荷は"))], -1)
+    C.text(d, (96, 868), "伏見稲荷大社の公式サイトでは、全国に 3 万社", 32, C.SOFT, a=C.ramp(t, ch.at(2, "京都の")))
     a = C.ramp(t, ch.at(5))
     for x, key in ((60, "稲荷"), (990, "八幡")):                      # 1 位の行だけを囲む
         d.rounded_rectangle((x + 16, 312, x + 854, 420), 10, outline=C.rgba(C.WHITE, a), width=5)
@@ -87,6 +89,11 @@ def bands(t):
             d.rectangle((x0, 770 - h, x0 + 200, 770), fill=C.rgba(C.FILL[key], aa))
             C.text(d, (x0 + 100, 770 - h - 14), str(v), 68, C.TEXT[key], "black", "ms", aa)
             C.text(d, (x0 + 100, 740), key, 40, C.WHITE, "serif", "ms", aa)
+    g = 1 - C.ramp(t, ch.at(9, "稲荷"))                                  # 棒が出るまでは、境目の広さを同じ縮尺の正方形で見せる
+    for x, v in ((660, 30), (1260, 150)):
+        side = 24 * v ** 0.5
+        d.rectangle((x - side / 2, 620 - side, x + side / 2, 620), fill=C.rgba(C.MUTED, g))
+        C.text(d, (x, 640), f"{v}㎡", 48, C.WHITE, "serif", "ma", g)
     b = C.ramp(t, ch.at(12))
     for x, s0, ink, w in ((120, "稲荷が 1 位", C.INARI_T, "小さな祠"), (1320, "八幡が 1 位", C.HACHIMAN_T, "大きな社")):
         C.text(d, (x + 240, 210), s0, 54, ink, "serif", "ms", b * C.ramp(t, ch.at(12, w)))
@@ -106,9 +113,9 @@ def answer(t):
 
 
 C.run(ch, [
-    (0, sources, f"{C.NENKAN} 本文  |  {C.YATA}"),
+    (0, sources, f"{C.NENKAN} 本文  |  {C.YATA}  |  伏見稲荷大社 公式サイト"),
     (ch.at(6) - 0.2, photos, "写真: Wikimedia Commons  出世稲荷神社 Higa4 (CC0)、石清水八幡宮 C2revenge (CC0)"),
     (ch.at(7) - 0.2, total, f"{C.OSM}  |  {C.GSI}"),
-    (ch.at(8) - 0.2, bands, f"{C.OSM}。面積は、建物または境内の輪郭から計算"),
+    (ch.at(8, "輪郭の面積") - 0.2, bands, f"{C.OSM}。面積は、建物または境内の輪郭から計算"),
     (ch.at(13) - 0.2, answer, f"{C.NENKAN} 本文  |  {C.YATA}"),
 ])

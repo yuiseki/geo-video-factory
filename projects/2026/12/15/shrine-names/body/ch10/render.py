@@ -14,7 +14,7 @@ kinki = C.Map(lon0=130.9, lat1=36.1, k=300)
 m_kin = kinki.paint({24: W2, 30: W2}, [24, 30])
 m_plain, m_all = jp.paint(), jp.paint(col)
 ISE, KUM = (34.4551, 136.7258), (33.8406, 135.7736)
-CITIES = [("札幌", "稲荷", 43.06, 141.35, (-180, -20)), ("東京", "稲荷", 35.68, 139.76, (200, 90)), ("京都", "稲荷", 35.01, 135.77, (-90, -230)),
+CITIES = [("札幌", "稲荷", 43.06, 141.35, (-180, -20)), ("東京", "稲荷", 35.68, 139.76, (200, 90)), ("京都", "稲荷", 35.01, 135.77, (-130, -120)),
           ("仙台", "八幡", 38.27, 140.87, (180, 0)), ("広島", "八幡", 34.39, 132.46, (-150, -150)), ("新潟", "諏訪", 37.90, 139.04, (-190, -70)),
           ("名古屋", "神明 (伊勢)", 35.18, 136.91, (70, 190)), ("福岡", "天神 (天満)", 33.59, 130.40, (-150, 130))]
 
@@ -27,12 +27,12 @@ def few(t):
     a, b = C.ramp(t, ch.at(1)), C.ramp(t, ch.at(1, "熊野"))
     C.tag(d, kinki.xy(*ISE), 230, 60, "伊勢神宮", "三重県", C.WHITE, a, 42)
     C.tag(d, kinki.xy(*KUM), -300, 60, "熊野三山", "和歌山県", C.WHITE, b, 42)
-    C.text(d, (72, 220), "三重県", 50, kind="serif", a=C.ramp(t, ch.at(2, "三重県")), stroke=5)
-    C.number(d, (72, 360), "851", "社", 120, a=C.ramp(t, ch.at(2, "851")), stroke=6)
-    C.text(d, (72, 384), "少ないほうから 9 番目", 36, C.SOFT, a=C.ramp(t, ch.at(2, "全国で少ない")), stroke=5)
-    C.text(d, (72, 500), "和歌山県", 50, kind="serif", a=C.ramp(t, ch.at(2, "和歌山県")), stroke=5)
-    C.number(d, (72, 640), "442", "社", 120, a=C.ramp(t, ch.at(2, "442")), stroke=6)
-    C.text(d, (72, 664), "沖縄県を除けば全国最少", 36, C.SOFT, a=C.ramp(t, ch.at(2, "沖縄")), stroke=5)
+    C.text(d, (72, 170), "三重県", 50, kind="serif", a=C.ramp(t, ch.at(2, "三重県")), stroke=5)
+    C.number(d, (72, 372), "851", "社", 120, a=C.ramp(t, ch.at(2, "851")), stroke=6)
+    C.text(d, (72, 392), "少ないほうから 9 番目", 36, C.SOFT, a=C.ramp(t, ch.at(2, "全国で少ない")), stroke=5)
+    C.text(d, (72, 480), "和歌山県", 50, kind="serif", a=C.ramp(t, ch.at(2, "和歌山県")), stroke=5)
+    C.number(d, (72, 682), "442", "社", 120, a=C.ramp(t, ch.at(2, "442")), stroke=6)
+    C.text(d, (72, 702), "沖縄県を除けば全国最少", 36, C.SOFT, a=C.ramp(t, ch.at(2, "沖縄")), stroke=5)
     return im
 
 
@@ -105,7 +105,7 @@ def cities(t):
     im = C.steps(t, [(0, m_plain), (ch.at(12, "札幌"), m_all)], 1.0)
     C.shade(im, "l", 0.36)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "8 つの都市がある都道府県で、いちばん多い系統")
+    C.title(d, "8 つの都市がある都道府県の 1 位")
     n, hold = 0, t >= ch.at(13)
     for name, key, la, lo, off in CITIES:
         t0, short = ch.at(12, name), C.SHORT.get(key, key)

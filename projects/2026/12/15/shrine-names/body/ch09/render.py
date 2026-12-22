@@ -19,17 +19,17 @@ SECOND = [([17, 18], "石川県と福井県", "白山 10% 前後", (-190, -170),
           ([4], "宮城県", "熊野 8.0%", (190, 10), "宮城県"), ([33], "岡山県", "荒神 8.5%", (-70, 210), "岡山県")]
 
 
-def inset(im, t, key, label, t0, t1):
+def inset(im, t, key, label, t0, t1, zoom=1.0, focus=(0.5, 0.5)):
     a = min(C.ramp(t, t0), 1 - C.ramp(t, t1, 0.3))
     if a > 0.01:
-        im.paste(C.photo(key, C.clamp((t - t0) / 8), (690, 440)), (72, 420), Image.new("L", (690, 440), int(255 * a)))
+        im.paste(C.photo(key, C.clamp((t - t0) / 8), (690, 440), focus, zoom, zoom * 1.07), (72, 420), Image.new("L", (690, 440), int(255 * a)))
         C.caption(ImageDraw.Draw(im, "RGBA"), label, a, x=88, y=436, anchor="la")
 
 
 def first(t):
     im = C.steps(t, [(0, m_all), (ch.at(1, "茨城県"), m_ib), (ch.at(2), m_eh)])
     C.shade(im, "l", 0.36)
-    inset(im, t, "oyamazumi", "大山祇神社 (愛媛県今治市)", ch.at(2, "大山祇"), 1e9)
+    inset(im, t, "oyamazumi", "大山祇神社 (愛媛県今治市)", ch.at(2, "大山祇"), 1e9, 1.7, (0.5, 0.2))
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "特定の地域に根を張る神様")
     for code, name, v, ink, off, ln, w in FIRST:

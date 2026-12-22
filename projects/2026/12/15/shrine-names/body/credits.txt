@@ -1,0 +1,33 @@
+【音声】
+VOICEVOX:四国めたん（ノーマル）
+
+【データ・資料】
+- OpenStreetMap contributors（日本抽出 2026-08-31、ODbL: 神社、河川）
+- 地図・地形: 国土地理院（地理院タイル 陰影起伏図）、都道府県行政界データ（jp-admin-2026-09）を加工
+- 文化庁『宗教年鑑 令和7年版』
+- 日本フランチャイズチェーン協会 コンビニエンスストア統計調査月報（2026年10月度）
+- 矢田浩（2015）『宗像大社神宝館研究紀要』vol.07（神社本庁 平成7年調査の社名と祭神の集計）
+- 国土交通省関東地方整備局「荒川流域で祀られている水の神様」
+- 伏見稲荷大社、石清水八幡宮、北野天満宮、諏訪大社、武蔵一宮氷川神社の各公式サイト
+- 橘敏夫「三河における文政おかげ参りの類型化」（愛知大学）、中陽「文政十三年おかげ参りに関する考察」（関西大学）
+- 芳賀直哉「南方熊楠と神社合祀（上）」（静岡大学）、南方熊楠「神社合祀に関する意見」（青空文庫）
+
+【写真・絵】（Wikimedia Commons。切り抜き、縮小、明るさの調整をしています）
+- 20181110 Fushimi Inari Torii 12 / Balon Greyjoy / CC0（3 章） https://commons.wikimedia.org/wiki/File:20181110_Fushimi_Inari_Torii_12.jpg
+- Kitsune Statue at Fushimi Inari (2615371311) / syvwlch / CC BY 2.0（3 章） https://commons.wikimedia.org/wiki/File:Kitsune_Statue_at_Fushimi_Inari_%282615371311%29.jpg
+- Kannō Inari-jinja (Nishi-Asakusa, Taito) 01 / Higa4 / CC0（3、10 章） https://commons.wikimedia.org/wiki/File:Kann%C5%8D_Inari-jinja_%28Nishi-Asakusa%2C_Taito%29_01.jpg
+- Shusse Inari-jinja (Kanda-Sudachō, Chiyoda) 01 / Higa4 / CC0（2 章） https://commons.wikimedia.org/wiki/File:Shusse_Inari-jinja_%28Kanda-Sudach%C5%8D%2C_Chiyoda%29_01.jpg
+- Shrine in Ginza - Tokyo, Japan - DSC08638 / Daderot / CC0（3 章） https://commons.wikimedia.org/wiki/File:Shrine_in_Ginza_-_Tokyo%2C_Japan_-_DSC08638.jpg
+- Usa shrine , 宇佐神宮 - panoramio (45) / z tanuki / CC BY 3.0（4 章） https://commons.wikimedia.org/wiki/File:Usa_shrine_%2C_%E5%AE%87%E4%BD%90%E7%A5%9E%E5%AE%AE_-_panoramio_%2845%29.jpg
+- 石清水八幡宮楼門（八幡市） / C2revenge / CC0（2 章） https://commons.wikimedia.org/wiki/File:%E7%9F%B3%E6%B8%85%E6%B0%B4%E5%85%AB%E5%B9%A1%E5%AE%AE%E6%A5%BC%E9%96%80%EF%BC%88%E5%85%AB%E5%B9%A1%E5%B8%82%EF%BC%89.jpg
+- 鶴岡八幡宮 - panoramio (1) / baggio4ever / CC BY 3.0（4 章） https://commons.wikimedia.org/wiki/File:%E9%B6%B4%E5%B2%A1%E5%85%AB%E5%B9%A1%E5%AE%AE_-_panoramio_%281%29.jpg
+- 太宰府天満宮 - panoramio / Yoshio Kohara / CC BY 3.0（5 章） https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E5%AE%B0%E5%BA%9C%E5%A4%A9%E6%BA%80%E5%AE%AE_-_panoramio.jpg
+- Kitano-tenmangu Kyoto Japan41s3s4592 / 663highland / CC BY 2.5（5 章） https://commons.wikimedia.org/wiki/File:Kitano-tenmangu_Kyoto_Japan41s3s4592.jpg
+- NDL-DC 1302527-Utagawa Hiroshige-伊勢参宮略図-安政2-cmb / 歌川広重 (国立国会図書館) / Public domain（6 章） https://commons.wikimedia.org/wiki/File:NDL-DC_1302527-Utagawa_Hiroshige-%E4%BC%8A%E5%8B%A2%E5%8F%82%E5%AE%AE%E7%95%A5%E5%9B%B3-%E5%AE%89%E6%94%BF2-cmb.jpg
+- 白山比咩神社 外拝殿 / Saigen Jiro / Public domain（9 章） https://commons.wikimedia.org/wiki/File:%E7%99%BD%E5%B1%B1%E6%AF%94%E5%92%A9%E7%A5%9E%E7%A4%BE_%E5%A4%96%E6%8B%9D%E6%AE%BF.JPG
+- 大山祇神社 境内 / Junichi Nishimura / CC BY 2.0（9 章） https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%B1%B1%E7%A5%87%E7%A5%9E%E7%A4%BE_%E5%A2%83%E5%86%85.jpg
+- Hikawa Shrine, Omiya - Jan 2, 2025 / Nori Norisa / CC BY 2.0（1、8 章） https://commons.wikimedia.org/wiki/File:Hikawa_Shrine%2C_Omiya_-_Jan_2%2C_2025.jpg
+- Minakata-to-Koaze / 撮影者不詳 (国立国会図書館デジタルコレクション) / Public domain（10 章） https://commons.wikimedia.org/wiki/File:Minakata-to-Koaze.jpg
+
+【イラスト】
+- いらすとや: 菅原道真の似顔絵イラスト、鎧兜を着た武士のイラスト、初詣のイラスト

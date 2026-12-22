@@ -211,11 +211,11 @@ def sticker(im: Image.Image, key: str, height: int, x: float, y: float, a: float
 def photo(key: str, u: float, size: tuple = (W, H), focus: tuple = (0.5, 0.5), z0: float = 1.0, z1: float = 1.07) -> Image.Image:
     """写真を枠いっぱいに切り抜き、u (0〜1) に合わせてゆっくり寄る。"""
     src, (w, h) = source(key), size
-    k = min(src.width / w, src.height / h) / lerp(z0, z1, u)
+    k = min(src.width / w, src.height / h) / lerp(z0, z1, clamp(u))
     cw, ch = w * k, h * k
-    x0 = min(max(src.width * focus[0] - cw / 2, 0), src.width - cw)
-    y0 = min(max(src.height * focus[1] - ch / 2, 0), src.height - ch)
-    return src.resize((w, h), Image.BILINEAR, (x0, y0, x0 + cw, y0 + ch), reducing_gap=2.0)
+    x0 = max(0.0, min(src.width * focus[0] - cw / 2, src.width - cw))
+    y0 = max(0.0, min(src.height * focus[1] - ch / 2, src.height - ch))
+    return src.resize((w, h), Image.BILINEAR, (x0, y0, min(x0 + cw, src.width), min(y0 + ch, src.height)), reducing_gap=2.0)
 
 
 @functools.lru_cache(maxsize=None)
@@ -467,7 +467,8 @@ def run(ch: Chapter, scenes: list[tuple]) -> None:
     exe = shutil.which("ffmpeg")
     if not exe:
         raise FileNotFoundError("ffmpeg not found in PATH")
-    n, tmp = round(ch.total * FPS), out / "part.mp4"
+    n, tmp = round(ch.total * FPS), ch.dir / "out" / "part.mp4"          # 書きかけは持ち帰りの対象 (candidates/) の外に置く
+    tmp.parent.mkdir(exist_ok=True)
     p = subprocess.Popen([exe, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-i", str(ch.dir / "voice" / "voice.wav"), "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"),
                           "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "libmp3lame", "-b:a", "192k", "-ar", "48000", "-ac", "2",

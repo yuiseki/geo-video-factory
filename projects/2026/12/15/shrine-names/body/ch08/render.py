@@ -14,13 +14,15 @@ ch = C.Chapter(8)
 jp = C.japan()
 m_jp, m_jp2 = jp.paint(C.top_colors()), jp.paint(C.top_colors(), [11, 13])
 kanto = C.Map(lon0=138.52, lat1=36.36, k=1060, detail="kanto")
-m_k = kanto.paint(None, [11, 13])
+near = C.Map(lon0=138.80, lat1=36.31, k=1500, detail="kanto")      # 川と 3 つの系統を重ねる場面は、もう一段寄る
+m_k, m_n = kanto.paint(None, [11, 13]), near.paint(None, [11, 13])
 s = C.shrines()
 name = s["name"]
 hik = s["kei"] == "氷川"
 his = np.char.find(name, "久伊豆") >= 0
 kat = np.char.find(name, "香取") >= 0
-L_HIK, L_HIS, L_KAT = (kanto.dots(m, c, r, 0.2) for m, c, r in ((hik, C.HIKAWA, 7), (his, C.HISAIZU, 9), (kat, C.KATORI, 6)))
+L_WIDE = kanto.dots(hik, C.HIKAWA, 7, 0.2)
+L_HIK, L_HIS, L_KAT = (near.dots(m, c, r, 0.2) for m, c, r in ((hik, C.HIKAWA, 8), (his, C.HISAIZU, 11), (kat, C.KATORI, 8)))
 assert hik.sum() == 170 and his.sum() == 14, (hik.sum(), his.sum())
 
 
@@ -30,12 +32,12 @@ def _rivers():
     for f in json.loads((C.CACHE / "saitama_rivers.geojson").read_text(encoding="utf-8"))["features"]:
         g = f["geometry"]
         for line in g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]:
-            d.line([kanto.xy(la, lo) for lo, la, *_ in line], fill=(*C.RIVER, 235), width=6 if f["properties"]["name"] in ("荒川", "利根川", "江戸川") else 4, joint="curve")
+            d.line([near.xy(la, lo) for lo, la, *_ in line], fill=(*C.RIVER, 235), width=8 if f["properties"]["name"] in ("荒川", "利根川", "江戸川") else 5, joint="curve")
     return im
 
 
 L_RIV = _rivers()
-RIVERS = [("荒川", 36.075, 139.46), ("利根川", 36.20, 139.52), ("元荒川", 36.045, 139.60), ("綾瀬川", 35.90, 139.755), ("中川", 35.985, 139.835), ("江戸川", 35.93, 139.885)]
+RIVERS = [("荒川", 36.03, 139.44), ("利根川", 35.895, 140.10), ("元荒川", 36.06, 139.575), ("綾瀬川", 35.90, 139.755), ("中川", 35.985, 139.835), ("江戸川", 35.93, 139.885)]
 
 
 def zoom(t):
@@ -52,8 +54,8 @@ def zoom(t):
     return im
 
 
-def base(t, rivers=1.0, layers=()):
-    im = m_k.copy()
+def base(t, rivers=1.0, layers=(), ground=None):
+    im = (ground or m_n).copy()
     C.lay(im, L_RIV, rivers)
     for layer, a in layers:
         C.lay(im, layer, a)
@@ -63,12 +65,12 @@ def base(t, rivers=1.0, layers=()):
 
 def labels(d, a=1.0):
     for n, la, lo in RIVERS:
-        x, y = kanto.xy(la, lo)
+        x, y = near.xy(la, lo)
         C.text(d, (x, y), n, 32, C.RIVER, "sans", "mm", a, 5)
 
 
 def hikawa(t):
-    im = base(t, 0, [(L_HIK, C.ramp(t, ch.at(1, "氷川"), 0.8))])
+    im = base(t, 0, [(L_WIDE, C.ramp(t, ch.at(1, "氷川"), 0.8))], m_k)
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "埼玉と東京に集まる氷川神社")
     if t < ch.at(3):
