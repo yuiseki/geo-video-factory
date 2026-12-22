@@ -92,7 +92,7 @@ def close(t):
 C.run(ch, [
     (0, first, f"{C.OSM}  |  {C.GSI}  |  写真: Junichi Nishimura / Wikimedia Commons (CC BY 2.0)、切り抜き"),
     (ch.at(3) - 0.2, second, f"{C.OSM}  |  {C.GSI}  |  写真: Saigen Jiro / Wikimedia Commons (パブリックドメイン)"),
-    (ch.at(5) - 0.2, quiz, C.GSI),
-    (ch.at(8) - 0.2, ranks, "矢田浩 (2015)『宗像大社神宝館研究紀要』vol.07"),
+    (ch.at(5) - 0.2, quiz, f"矢田浩 (2015)『宗像大社神宝館研究紀要』vol.07  |  {C.GSI}"),
+    (ch.at(8, "福岡県") - 0.2, ranks, "矢田浩 (2015)『宗像大社神宝館研究紀要』vol.07"),
     (ch.at(10) - 0.2, close, f"矢田浩 (2015)『宗像大社神宝館研究紀要』vol.07  |  {C.GSI}"),
 ])
