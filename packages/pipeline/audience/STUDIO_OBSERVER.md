@@ -35,6 +35,7 @@
 |Shorts|engaged_views|エンゲージビュー（EV）の実測件数。ユニーク視聴者数とは別です。|
 |Shorts|stayed_rate|視聴を継続した割合。68.2% は 0.682。スワイプ率と取り違えないでください。|
 |長編|watch_hours|総再生時間（時間）。必ず取得を試みます。最上位の目標の速報は、長編ごとのこの値の和です。0.2 のように画面の表示どおりに書きます。|
+|長編|engaged_views|長編のエンゲージビューの実測件数。毎日の読みで必ず取得を試みます。`engaged_views ÷ views` が「見始めてすぐに離れなかった人の割合」で、題と最初の数秒の効き目を測る値です。|
 |長編|impressions、ctr|サムネイルのインプレッション数とクリック率。2.6% は 0.026。|
 |長編|from_shorts|トラフィックソース「Shorts」から当該長編への視聴回数。項目なしは欠測。毎日の読みで必ず確認します。Shorts が長編の再生時間につながっているかを測る、ただ 1 つの値です。|
 |チャンネル|subscribers|観測時の登録者総数。毎回確認します。|
@@ -55,7 +56,7 @@
   "channel": {"subscribers": 25},
   "videos": {
     "SHORT_ID": {"views": 1200, "engaged_views": 451, "stayed_rate": 0.418, "avg_view_s": 18, "likes": 3, "comments": 0, "subs_gained": 0},
-    "LONG_ID": {"views": 90, "watch_hours": 4.1, "impressions": 2500, "ctr": 0.021, "avg_view_s": 163, "likes": 1, "comments": 0, "subs_gained": 1, "from_shorts": 2}
+    "LONG_ID": {"views": 90, "engaged_views": 34, "watch_hours": 4.1, "impressions": 2500, "ctr": 0.021, "avg_view_s": 163, "likes": 1, "comments": 0, "subs_gained": 1, "from_shorts": 2}
   }
 }
 ```
