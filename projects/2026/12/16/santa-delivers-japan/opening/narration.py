@@ -25,12 +25,14 @@ OUT = HERE / "out" / "voice"
 VOICE, SPEED = 2, 0.95               # 四国めたん (ノーマル), the owner's choice (2026-12-15)
 VOICEVOX = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 GAP = 0.45                           # quiet after each line, seconds
-GAPS = {"anomaly": 0.6, "everyone": 0.9, "cells": 0.5, "start": 0.3, "east": 0.2, "leap": 1.4, "q3": 0.8}
+GAPS = {"question": 0.5, "anomaly": 0.6, "everyone": 0.9, "cells": 0.5, "start": 0.3, "east": 0.2, "leap": 1.4, "q3": 0.8}
 
 # (key, text shown as the subtitle). The key names the cut the line belongs to (make_opening_shot.py).
 LINES = [
     # the series 地理異変探索室 (the owner, 2026-12-15): this episode's anomaly is one we cause ourselves
-    ("anomaly", "今夜は、こちらから日本に異変を起こします。"),
+    # the first words are the title's question (the review of 2026-12-22); the anomaly line comes second
+    ("question", "サンタは、一晩で日本の子ども全員にプレゼントを届けられるのでしょうか。"),
+    ("anomaly", "今夜は、こちらから日本に異変を起こして確かめます。"),
     ("everyone", "サンタに、子どものいる全部の家を一晩で回ってもらいます。"),
     # the children light up: 1 km squares of the 2020 census, 0-14 years
     ("children", "日本の子どもは、1,496万人。"),

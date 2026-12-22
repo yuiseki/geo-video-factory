@@ -3,7 +3,7 @@
     python3 make_opening_shot.py
 
 One take, no cuts (the HUD, the three questions, subtitles and credits are drawn by compose.py):
-  anomaly, everyone  Japan on the globe at night
+  question, anomaly, everyone  Japan on the globe at night
   children, cells    every 1 km square with children lights up (yellow: children, the whole video)
   one                the camera flies down to Yonaguni, the westernmost island
   start              the squares of Yonaguni outlined; Santa's road (red: the road, the whole video) hops through them

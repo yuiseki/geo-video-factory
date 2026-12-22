@@ -6,7 +6,8 @@ Reads out/timeline.json (make_opening_shot.py), out/map/frames/*.jpg and out/voi
 Writes candidates/opening.mp4 (1920x1080, 30 fps, H.264 + MP3 so VS Code can play it).
 
 On top of the map:
-  - the 「異変」 seal on the word 異変 (the series 地理異変探索室), gone by the next line
+  - the title's question in big letters on the first line (the first words are the question, 2026-12-22)
+  - the 「異変」 seal on the word 異変 in the second line (the series 地理異変探索室), gone by the next line
   - the legend first (yellow: a 1 km square with children; red: Santa's road), kept for the whole opening
   - the children counted up to 14,955,692, then the squares to 127,058
   - Santa's road so far in km, counted as the road is drawn; at the leap the digits run on into ？
@@ -114,6 +115,14 @@ class Hud:
         at, end = self.at, self.end
         q0 = at("q1") - 0.5
 
+        # the title's question, on the first line; gone when the anomaly line starts
+        tq = at("question")
+        a = ramp(t, tq + 0.1, 0.3) * (1 - ramp(t, at("anomaly") - 0.3, 0.4))
+        if a > 0:
+            text(d, (110, 150), "サンタは一晩で", 88, alpha=a, stroke=6)
+            text(d, (110, 262), "日本の子ども全員に", 88, alpha=a, stroke=6)
+            text(d, (110, 374), "届けられる？", int(118 * pop(t, tq + 0.1, 0.35)), alpha=a, stroke=7)
+
         # the seal, on the word 異変
         ts = at("anomaly", "イヘンオ")
         a = ramp(t, ts, 0.2) * (1 - ramp(t, end("everyone"), 0.5))
@@ -123,15 +132,15 @@ class Hud:
             s.putalpha(Image.fromarray((np.asarray(s.getchannel("A")) * a).astype(np.uint8)))
             im.alpha_composite(s, (1480 - s.width // 2, 330 - s.height // 2))
 
-        # Santa, on his name in the second line, until the children light up
-        t1 = at("everyone")
+        # Santa, on his name in the first line, until the children light up
+        t1 = at("question")
         a = ramp(t, t1, 0.3) * (1 - ramp(t, at("children") + 0.3, 0.5))
         if a > 0:
             k = pop(t, t1, 0.35)
             sp = self.santa.resize((round(420 * k), round(420 * k * self.santa.height / self.santa.width)), Image.LANCZOS)
             sp.putalpha(Image.fromarray((np.asarray(sp.getchannel("A")) * a).astype(np.uint8)))
-            drift = 60 * (t - t1)
-            im.alpha_composite(sp, (int(1180 + drift - sp.width / 2), int(560 + 10 * math.sin(t * 2.6) - sp.height / 2)))
+            drift = 400 * (t - t1) / (at("children") + 0.8 - t1)
+            im.alpha_composite(sp, (int(1280 + drift - sp.width / 2), int(560 + 10 * math.sin(t * 2.6) - sp.height / 2)))
 
         # the legend: yellow from the children's line, red from the road's
         ly = 64

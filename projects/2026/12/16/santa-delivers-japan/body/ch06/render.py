@@ -4,7 +4,8 @@
     python3 render.py --stills 2   # out/stills.jpg
 
 Scenes (cross-faded 0.3 s): mystery card -> clock + speed cards -> ISS photo -> speed chart -> per-square cards and
-counters -> "Santa physics" on the Earth -> uniform vs. real distribution -> mystery card with the answer.
+counters -> "Santa physics" on the Earth -> uniform vs. real distribution -> mystery card with the answer
+-> what is still to come (the town-by-town times at the end, and how the road was drawn).
 """
 from __future__ import annotations
 
@@ -25,10 +26,10 @@ from common import W, H, HILITE, YELLOW, RED, WHITE, GREY, PALE, DARK, text, fon
 ch = c.Chapter(6)
 PHOTO_REF = "commons:International_Space_Station_after_undocking_of_STS-132.jpg"
 CREDIT_ISS = "写真: NASA/STS-132 乗組員 / Wikimedia Commons (パブリックドメイン)"
-CREDIT_PHYS = "サンタの物理: Snopes (snopes.com/holidays/christmas/physics.asp)"
-CREDIT_SPEED = "音速: 15℃の空気中で約1,225 km/h、国際宇宙ステーション: 秒速約7.66 km (NASA)"
+CREDIT_PHYS = "サンタの物理: インターネットで転載されている文章「Is There a Santa Claus?」"
+CREDIT_SPEED = "音速: 15℃の空気中で約1,225 km/h、国際宇宙ステーション: 時速約27,600 km (Caltech IPAC Cool Cosmos)"
 
-T = [ch.at(i) for i in range(10)]
+T = [ch.at(i) for i in range(12)]
 T_ISS_END = ch.at(4, "サンタノ")
 T_ANS = ch.at(9, "マニアイマス")
 T_FINAL = T_ANS - 0.6      # the mysteries come back just before "間に合います"
@@ -267,7 +268,7 @@ def scene_earth(t):
     a1 = P(t, t1)
     if a1 > 0:
         c.card(d, (1000, 200, 1840, 480), alpha=a1)
-        text(d, (1420, 270), "1990年ごろから出回る", 44, anchor="mm", alpha=a1, fill=PALE)
+        text(d, (1420, 270), "インターネットで出回る", 44, anchor="mm", alpha=a1, fill=PALE)
         text(d, (1420, 360), "「サンタの物理」", int(84 * pop(t, t1)), anchor="mm", alpha=a1, bold=True, stroke=4)
         text(d, (1420, 435), "世界中の子どもに届ける計算", 44, anchor="mm", alpha=a1, fill=PALE)
     t2 = ch.at(7, "オンソクノ")
@@ -360,6 +361,26 @@ def scene_diagram(t):
     return im
 
 
+# ---------------------------------------------------------------- scene 9: what is still to come
+def scene_next(t):
+    """The three mysteries are answered by here (this chapter plays third, 2026-12-22): a reason to stay to the end."""
+    im = japan_bg().copy()
+    veil(im, 0.6)
+    d = ImageDraw.Draw(im, "RGBA")
+    a = P(t, T[10])
+    c.card(d, (260, 130, 1660, 540), alpha=a)
+    text(d, (960, 215), "サンタがあなたの街の上を通るのは", 56, anchor="mm", alpha=a, fill=PALE)
+    text(d, (960, 345), "何時ごろ？", int(150 * pop(t, T[10] + 0.2)), anchor="mm", alpha=a, bold=True, stroke=5)
+    t1 = T[10] + (ch.end(10) - T[10]) * 0.58       # the second sentence of the line
+    text(d, (960, 475), "動画の最後に、街ごとの時刻を出します", 48, anchor="mm", alpha=P(t, t1), fill=HILITE, bold=True)
+    b = P(t, T[11])
+    if b > 0:
+        c.card(d, (260, 590, 1660, 850), alpha=b)
+        text(d, (960, 655), "その前に", 44, anchor="mm", alpha=b, fill=PALE)
+        text(d, (960, 760), "この道は、どうやって引いた？", int(84 * pop(t, T[11] + 0.2)), anchor="mm", alpha=b, bold=True, stroke=4)
+    return im
+
+
 # ---------------------------------------------------------------- the whole chapter
 SCENES = [
     (0.0, scene_mystery_first, c.credits(c.CREDIT_CENSUS, c.CREDIT_EARTH)),
@@ -370,6 +391,7 @@ SCENES = [
     (T[7], scene_earth, c.credits(CREDIT_PHYS, c.CREDIT_EARTH)),
     (T[8], scene_diagram, c.credits(c.CREDIT_CENSUS, c.CREDIT_ROUTE, c.CREDIT_EARTH)),
     (T_FINAL, scene_mystery_last, c.credits(c.CREDIT_CENSUS, c.CREDIT_EARTH)),
+    (T[10], scene_next, c.credits(c.CREDIT_CENSUS, c.CREDIT_EARTH)),
 ]
 
 

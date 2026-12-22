@@ -5,7 +5,8 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 parts=("$here/../opening/candidates/opening.mp4")
-for n in 01 02 03 04 05 06 07 08 09; do parts+=("$here/ch$n/candidates/ch$n.mp4"); done
+# the order played (2026-12-22): the three mysteries' answers (01, 04, 06) first, then how it was done
+for n in 01 04 06 02 03 05 07 08 09; do parts+=("$here/ch$n/candidates/ch$n.mp4"); done
 args=(); filt=""
 for i in "${!parts[@]}"; do
   test -s "${parts[$i]}" || { echo "missing ${parts[$i]}" >&2; exit 1; }
