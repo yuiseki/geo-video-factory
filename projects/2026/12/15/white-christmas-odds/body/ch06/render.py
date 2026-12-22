@@ -97,11 +97,11 @@ def main() -> None:
 
             u65 = C.ramp(t, t_65y, 0.45)
             C.card(d, (rx0, 592, rx1, 902), alpha=u65, fill=C.CARD, outline=C.RED, width=3)
-            C.text(d, (rx0 + 28, 616), "65年間（1961–2025年）の定義Aで比べると", 26, fill=C.WHITE, alpha=u65)
+            C.text(d, (rx0 + 28, 616), "59年間（1967–2025年）の定義Aで比べると", 26, fill=C.WHITE, alpha=u65)
             rows_65 = [
-                ("広島（65年）", 29, C.RED),
-                ("福岡（65年）", 27, C.RED),
-                ("東京（65年）", 5, C.MUTED),
+                ("広島（59年）", 29, C.RED),
+                ("福岡（59年）", 27, C.RED),
+                ("東京（59年）", 5, C.MUTED),
             ]
             C.hbars(d, rx0 + 24, 674, rx1 - rx0 - 250, rows_65, 35.0, row_h=68, size=26, alpha=u65, grow=C.ease_out(C.clamp01((t - t_65y) / 1.2)), label_w=190, val_w=90)
 

@@ -157,7 +157,7 @@ def main() -> None:
             # 下段: 65年間でゼロ回の比較カード
             u_65 = C.ramp(t, t_65y, 0.5)
             C.card(d, (rx0, 586, rx0 + 454, 906), alpha=u_65, fill=C.CARD, outline=C.CYAN, width=3)
-            C.text(d, (rx0 + 28, 610), "定義A（65年間：1961–2025）", 23, fill=C.CYAN, alpha=u_65)
+            C.text(d, (rx0 + 28, 610), "定義A（59年間：1967–2025）", 23, fill=C.CYAN, alpha=u_65)
             C.text(d, (rx0 + 28, 650), "ゼロ回は わずか", 26, fill=C.PALE, alpha=u_65)
             C.text(d, (rx0 + 28, 692), "3 都市だけ", 60, fill=C.WHITE, kind="serif_b", alpha=u_65)
             C.text(d, (rx0 + 28, 792), "千葉（※）・宮崎・那覇", 26, fill=C.CORAL, alpha=u_65)
@@ -165,7 +165,7 @@ def main() -> None:
 
             u_uk = C.ramp(t, t_uk65, 0.5)
             C.card(d, (rx0 + 480, 586, rx1, 906), alpha=u_uk, fill=C.CARD, outline=C.GREEN, width=3)
-            C.text(d, (rx0 + 508, 610), "参考 UK式（65年間）", 23, fill=C.GREEN, alpha=u_uk)
+            C.text(d, (rx0 + 508, 610), "参考 UK式（59年間）", 23, fill=C.GREEN, alpha=u_uk)
             C.text(d, (rx0 + 508, 650), "ゼロ回は", 26, fill=C.PALE, alpha=u_uk)
             C.text(d, (rx0 + 508, 692), "4 都市だけ", 60, fill=C.WHITE, kind="serif_b", alpha=u_uk)
             C.text(d, (rx0 + 508, 792), "熊谷・千葉・宮崎・那覇", 25, fill=C.GREEN, alpha=u_uk)

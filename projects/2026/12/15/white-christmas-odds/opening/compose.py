@@ -870,7 +870,7 @@ class WhiteChristmasOpening:
             draw_target_ring(d, tx, ty, 24, (196, 196, 206), alpha=ta)
             draw_text(d, (tx + 32, ty - 28), "東京", 58, kind="serif_b", fill=WHITE, alpha=ta, stroke=6)
             if ans > 0.01:
-                draw_text(d, (min(tx + 32, W - 380), ty + 40), "65年で 5%", 40, kind="sans_b", fill=(218, 218, 226), alpha=ans, stroke=5)
+                draw_text(d, (min(tx + 32, W - 380), ty + 40), "59年で 5%", 40, kind="sans_b", fill=(218, 218, 226), alpha=ans, stroke=5)
 
         fa = ramp(t, t_q + 0.85, 0.30)
         if fa > 0.01:
@@ -879,7 +879,7 @@ class WhiteChristmasOpening:
                 ImageDraw.Draw(glow).ellipse([fx - 54, fy - 54, fx + 54, fy + 54], fill=(217, 20, 30, int(115 * ans)))
                 im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18)))
                 draw_target_ring(d, fx, fy, 30 * pop(t, t_ans + 0.55), CRIMSON, alpha=ans, pulse_phase=(t - t_ans) * 0.75, crosshair=True)
-                draw_text(d, (max(56.0, fx - 240), fy + 40), "65年で 27%", 44, kind="sans_b", fill=(255, 92, 96), anchor="la", alpha=ans, stroke=5)
+                draw_text(d, (max(56.0, fx - 240), fy + 40), "59年で 27%", 44, kind="sans_b", fill=(255, 92, 96), anchor="la", alpha=ans, stroke=5)
             else:
                 draw_target_ring(d, fx, fy, 24, (196, 196, 206), alpha=fa)
             f_col = tuple(int(245 + (c - 245) * ans) for c in (255, 92, 96))
