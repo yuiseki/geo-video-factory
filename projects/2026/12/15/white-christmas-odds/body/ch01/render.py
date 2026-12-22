@@ -69,11 +69,9 @@ def main() -> None:
     t_tokyo = ch.at(2)
     t_osaka = ch.at(3)
     t_sapporo = ch.at(4)
-    t_scene2 = ch.at(6)
-    t_song = ch.at(7)
-    t_film = ch.at(8)
-    t_radio = ch.at(9)
-    t_bridge = ch.at(10)
+    # 歌「ホワイト・クリスマス」の場面は 2026-12-22 に語りごと外した (1〜2 分の所で地図とデータから離れないため)。
+    # 場面 2 の描画は残してあるが、始まりの時刻を章の終わりより後ろに置いて出さない。
+    t_scene2 = t_song = t_film = t_radio = t_bridge = ch.total + 60.0
 
     def frame(t: float) -> Image.Image:
         im = bg.copy()

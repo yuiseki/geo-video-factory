@@ -43,19 +43,20 @@ RESPELL: list[tuple[str, str]] = [
     ("136年間", "百三十六年間"),
     ("158地点", "百五十八地点"),
     ("65年間", "六十五年間"),
+    ("65年の", "六十五年の"),
     ("聖夜", "せいや"),
+    ("降りやすい", "ふりやすい"),
     ("何パーセント", "なんパーセント"),
 ]
 
-# (key, display_text, gap_after_sec) — VOICEVOX 標準速度で聞き取りやすい簡潔な 7 セリフ
+# (key, display_text, gap_after_sec) — 最初の一声は題と同じ問い、異変のせりふは 3 行目 (2026-12-22 の決まり)
 LINES: list[tuple[str, str, float]] = [
-    ("anomaly", "12月25日、クリスマスの日本地図に異変が起きます。", 0.38),
-    ("flip", "ホワイトクリスマスの定義を一つ変えるだけで、列島の白さが消えます。", 0.45),
-    ("fukuoka", "しかも雪が降る確率は、北の東京より南の福岡のほうが高いんです。", 0.42),
-    ("tokyo_sapporo", "東京の積雪は115年でたった1回。いっぽう札幌は136年間、毎年です。", 0.45),
-    ("population", "気象庁158地点を人口に重ねると、日本人の大半は白い聖夜を見ません。", 0.42),
-    ("trend", "さらに温暖化が進んだはずの65年間で、聖夜の積雪は減っていません。", 0.45),
-    ("promise", "あなたの街の確率は何パーセントか。クリスマスの異変をデータで確かめましょう。", 1.05),
+    ("question", "クリスマスに雪が降りやすいのは、東京と福岡のどちらでしょうか。", 0.32),
+    ("answer", "答えは、南の福岡です。", 0.22),
+    ("anomaly", "クリスマスの日本地図には、こんな異変がいくつもあります。", 0.36),
+    ("tokyo_sapporo", "東京の積雪は115年でたった1回。いっぽう札幌は136年間、毎年です。", 0.38),
+    ("why", "なぜ南の福岡のほうが降るのか。あなたの街の確率は何パーセントか。", 0.22),
+    ("promise", "気象庁の65年の記録で確かめます。", 0.60),
 ]
 
 
@@ -191,24 +192,13 @@ def main() -> None:
 
     total = round(t_cur, 3)
     by_k = {r["key"]: r for r in records}
+    def end(key: str, pad: float) -> float:
+        return round(by_k[key]["start"] + by_k[key]["dur"] + pad, 3)
+
     cuts = {
-        "flip_map": [0.0, round(by_k["flip"]["start"] + by_k["flip"]["dur"] + 0.22, 3)],
-        "fukuoka_inversion": [
-            round(by_k["flip"]["start"] + by_k["flip"]["dur"] + 0.22, 3),
-            round(by_k["fukuoka"]["start"] + by_k["fukuoka"]["dur"] + 0.20, 3),
-        ],
-        "tokyo_vs_sapporo": [
-            round(by_k["fukuoka"]["start"] + by_k["fukuoka"]["dur"] + 0.20, 3),
-            round(by_k["tokyo_sapporo"]["start"] + by_k["tokyo_sapporo"]["dur"] + 0.22, 3),
-        ],
-        "population_trend": [
-            round(by_k["tokyo_sapporo"]["start"] + by_k["tokyo_sapporo"]["dur"] + 0.22, 3),
-            round(by_k["trend"]["start"] + by_k["trend"]["dur"] + 0.22, 3),
-        ],
-        "promise": [
-            round(by_k["trend"]["start"] + by_k["trend"]["dur"] + 0.22, 3),
-            total,
-        ],
+        "fukuoka_inversion": [0.0, end("anomaly", 0.20)],
+        "tokyo_vs_sapporo": [end("anomaly", 0.20), end("tokyo_sapporo", 0.22)],
+        "promise": [end("tokyo_sapporo", 0.22), total],
     }
 
     timing = {

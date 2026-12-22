@@ -5,7 +5,8 @@ set -euo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 here="$(cd "$(dirname "$0")" && pwd)"
 parts=("$here/../opening/candidates/opening.mp4")
-for n in 01 02 03 04 05 06 07 08 09 10; do
+# 流す順: 題の問い (福岡と東京) の答えと理由を先に置く (2026-12-22)
+for n in 01 06 07 02 03 04 05 08 09 10; do
   parts+=("$here/ch$n/candidates/ch$n.mp4")
 done
 args=()

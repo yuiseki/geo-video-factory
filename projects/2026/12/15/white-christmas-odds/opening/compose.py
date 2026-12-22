@@ -851,47 +851,66 @@ class WhiteChristmasOpening:
         d = ImageDraw.Draw(ov)
         self.draw_snow_motes(d, t, 0.75)
 
-        t_f = self.L["fukuoka"]["start"]
+        t_q = self.L["question"]["start"]
+        t_ans = self.L["answer"]["start"]
+        t_an = self.L["anomaly"]["start"]
         tx, ty = P(*CITIES["東京"])
         fx, fy = P(*CITIES["福岡"])
+        ans = ramp(t, t_ans + 0.55, 0.25)  # 「南の福岡です」で答えを開ける
 
         lat_a = ramp(t, a + 0.35, 0.45)
         if lat_a > 0.01:
             draw_dashed_line(d, (160, ty), (W - 70, ty), (180, 180, 192, int(155 * lat_a)), width=2, dash=14, gap=10)
-            draw_text(d, (W - 76, ty - 12), "北緯 35.7°", 26, kind="sans_b", fill=(210, 210, 218), anchor="rs", alpha=lat_a, stroke=3)
+            draw_text(d, (W - 76, ty - 12), "北緯 35.7°", 30, kind="sans_b", fill=(210, 210, 218), anchor="rs", alpha=lat_a, stroke=3)
             draw_dashed_line(d, (160, fy), (W - 70, fy), (255, 86, 92, int(195 * lat_a)), width=2, dash=14, gap=10)
-            draw_text(d, (W - 76, fy + 10), "北緯 33.6°（南）", 26, kind="sans_b", fill=(255, 122, 126), anchor="ra", alpha=lat_a, stroke=3)
+            draw_text(d, (W - 76, fy + 10), "北緯 33.6°（南）", 30, kind="sans_b", fill=(255, 122, 126), anchor="ra", alpha=lat_a, stroke=3)
 
-        ta = ramp(t, t_f + 1.35, 0.30)
+        ta = ramp(t, t_q + 0.45, 0.30)
         if ta > 0.01:
             draw_target_ring(d, tx, ty, 24, (196, 196, 206), alpha=ta)
-            draw_text(d, (tx + 32, ty - 28), "東京", 54, kind="serif_b", fill=WHITE, alpha=ta, stroke=6)
-            draw_text(d, (min(tx + 32, W - 340), ty + 34), "雪が降る確率：ごくわずか", 24, kind="sans_b", fill=(218, 218, 226), alpha=ta, stroke=4)
+            draw_text(d, (tx + 32, ty - 28), "東京", 58, kind="serif_b", fill=WHITE, alpha=ta, stroke=6)
+            if ans > 0.01:
+                draw_text(d, (min(tx + 32, W - 380), ty + 40), "65年で 5%", 40, kind="sans_b", fill=(218, 218, 226), alpha=ans, stroke=5)
 
-        fa = ramp(t, t_f + 2.55, 0.25)
+        fa = ramp(t, t_q + 0.85, 0.30)
         if fa > 0.01:
-            glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            ImageDraw.Draw(glow).ellipse([fx - 54, fy - 54, fx + 54, fy + 54], fill=(217, 20, 30, int(115 * fa)))
-            im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18)))
-            draw_target_ring(d, fx, fy, 30 * pop(t, t_f + 2.55), CRIMSON, alpha=fa, pulse_phase=(t - t_f) * 0.75, crosshair=True)
-            draw_text(d, (fx - 46, fy - 34), "福岡", 64, kind="serif_b", fill=(255, 92, 96), anchor="ra", alpha=fa, stroke=6)
-            draw_text(d, (fx - 46, fy + 38), "雪が降る確率：高い", 26, kind="sans_b", fill=CRIMSON, anchor="ra", alpha=fa, stroke=4)
+            if ans > 0.01:
+                glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                ImageDraw.Draw(glow).ellipse([fx - 54, fy - 54, fx + 54, fy + 54], fill=(217, 20, 30, int(115 * ans)))
+                im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18)))
+                draw_target_ring(d, fx, fy, 30 * pop(t, t_ans + 0.55), CRIMSON, alpha=ans, pulse_phase=(t - t_ans) * 0.75, crosshair=True)
+                draw_text(d, (fx - 46, fy + 40), "65年で 27%", 44, kind="sans_b", fill=(255, 92, 96), anchor="ra", alpha=ans, stroke=5)
+            else:
+                draw_target_ring(d, fx, fy, 24, (196, 196, 206), alpha=fa)
+            f_col = tuple(int(245 + (c - 245) * ans) for c in (255, 92, 96))
+            draw_text(d, (fx - 46, fy - 34), "福岡", 64, kind="serif_b", fill=f_col, anchor="ra", alpha=fa, stroke=6)
 
-        arc_u = ease((t - (t_f + 2.85)) / 0.85)
-        if arc_u > 0.01:
+        mx, my = (tx + fx) / 2, (ty + fy) / 2 - 125
+        tq = t_q + 3.0
+        if t >= tq and ans < 0.99:
+            draw_text(d, (mx, my), "どちら？", int(64 * pop(t, tq)), kind="serif_b", fill=AMBER, anchor="mm",
+                      alpha=ramp(t, tq, 0.20) * (1.0 - ans), stroke=7)
+        if ans > 0.01:
+            arc_u = ease((t - (t_ans + 0.75)) / 0.85)
             pts = [(tx + (fx - tx) * (k / 40), ty + (fy - ty) * (k / 40) - 95.0 * math.sin(math.pi * k / 40))
                    for k in range(int(40 * arc_u) + 1)]
             if len(pts) >= 2:
                 d.line(pts, fill=(217, 20, 30, 235), width=4)
+            draw_text(d, (mx, my), "南の福岡が およそ5倍", int(58 * pop(t, t_ans + 0.55)), kind="serif_b", fill=AMBER, anchor="mm",
+                      alpha=ans, stroke=7)
 
-        tq = t_f + 3.55
-        if t >= tq:
-            draw_text(d, ((tx + fx) / 2, (ty + fy) / 2 - 125), "南のほうが降る？", int(54 * pop(t, tq)),
-                      kind="serif_b", fill=AMBER, anchor="mm", alpha=ramp(t, tq, 0.20), stroke=7)
+        ha = ramp(t, a + 0.10, 0.30)
+        draw_text(d, (62, 124), "クリスマスに雪が降りやすいのは？", 62, kind="serif_b", fill=WHITE, alpha=ha, stroke=6)
+        draw_text(d, (62, 206), "北の東京  それとも  南の福岡", 40, kind="sans_b", fill=ICE, alpha=ha, stroke=4)
 
-        ha = ramp(t, a + 0.15, 0.35)
-        draw_text(d, (62, 124), "北の東京 vs 南の福岡", 62, kind="serif_b", fill=WHITE, alpha=ha, stroke=6)
-        draw_text(d, (62, 204), "緯度と逆転する降雪確率（定義A）", 30, kind="sans_b", fill=ICE, alpha=ha, stroke=4)
+        t_ihen = t_an + 2.45  # 「異変が」の所で判子
+        if t >= t_ihen:
+            k, ia = pop(t, t_ihen), ramp(t, t_ihen, 0.14)
+            bw, bh = int(232 * k), int(108 * k)
+            cx, cy = 62 + 116, 286 + 54
+            d.rectangle([cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2],
+                        fill=CRIMSON_DARK + (int(235 * ia),), outline=(255, 82, 88, int(245 * ia)), width=3)
+            draw_text(d, (cx, cy), "異 変", int(66 * k), kind="serif_b", fill=WHITE, anchor="mm", alpha=ia)
         im.alpha_composite(ov)
         return im
 
@@ -1103,7 +1122,7 @@ class WhiteChristmasOpening:
         w_k = get_font("serif_b", 88).getlength("確率は")
         draw_text(d, (64 + w_k + 8, 240), "？%", 102, kind="serif_b", fill=CRIMSON, alpha=qa, stroke=8)
 
-        t_seal = t_pr + 2.95
+        t_seal = t_pr + 0.35
         if t >= t_seal:
             sa, ks = ramp(t, t_seal, 0.22), pop(t, t_seal)
             bw, bh = int(580 * ks), int(126 * ks)
@@ -1120,10 +1139,8 @@ class WhiteChristmasOpening:
     def render_cut_by_name(self, name: str, t: float) -> Image.Image:
         a, b = self.cuts[name]
         return getattr(self, {
-            "flip_map": "render_cut1",
             "fukuoka_inversion": "render_cut2",
             "tokyo_vs_sapporo": "render_cut3",
-            "population_trend": "render_cut4",
             "promise": "render_cut5",
         }[name])(t, a, b)
 
