@@ -160,7 +160,8 @@ def main() -> None:
             bx0, bx1, by0, by1 = 96, 1824, 600, 680
             d.rounded_rectangle((bx0, by0, bx1, by1), radius=12, fill=C.col_a(C.BAR_BG, a3), outline=C.col_a(C.GRID_COL, 0.6 * a3), width=2)
             if u_prog > 0.01:
-                d.rounded_rectangle((bx0, by0, bx0 + (bx1 - bx0) * u_prog, by1), radius=12, fill=C.col_a(C.ANOMALY_RED, 0.92 * a3))
+                if (bx1 - bx0) * u_prog >= 28:  # 幅が角の丸みより狭いと PIL が落ちる
+                    d.rounded_rectangle((bx0, by0, bx0 + (bx1 - bx0) * u_prog, by1), radius=12, fill=C.col_a(C.ANOMALY_RED, 0.92 * a3))
             C.text(d, (bx0, 700), "日本の25日が終わる", 34, fill=C.SILVER, alpha=a3)
             C.text(d, (bx1, 700), "地球の25日が終わる", 34, fill=C.RED_BRIGHT, anchor="ra", alpha=a3)
             C.text(d, (960, 825), "さらに 20時間", 120, fill=C.WHITE, kind="serif_b", anchor="mm", alpha=a3 * C.ramp(t, t_plus20 - 0.2, 0.4))
