@@ -29,3 +29,20 @@ $P/body/join.sh                                # つなぎ直す
 - 写真: `python3 body/fetch_photos.py` (作者とライセンスは `body/credits.json`)。
 - 人口と海岸線: `python3 trial/population.py` (`tmp/.cache/first-sunrise/`)。
 - 国立天文台の値との照合: `python3 trial/check_nao.py`。
+
+## 何章もまとめて描くとき
+
+同じ企画で `scripts/remote_render.sh` を同時に 2 本以上流さない。呼ぶたびに `candidates/` を丸ごと送り返して持ち帰るので、別の実行が描いている mp4 を、終了コード 0 のまま壊す。並列は、1 回の実行の中で `body/render_chapters.sh` が行う (3 章ずつ)。
+
+```bash
+scripts/remote_render.sh $P --cache first-sunrise -- $P/body/render_chapters.sh 01 04 10
+ffmpeg -v error -i $P/body/ch04/candidates/ch04.mp4 -f null -   # 何も出なければ、最後まで復号できている
+```
+
+## 概要欄に書くもの
+
+- 音声: VOICEVOX:四国めたん
+- 写真: `body/credits.json` の作者、ライセンス、URL (画面の下の帯にも、作者とライセンスを出している)
+- 地球画像: NASA Blue Marble
+- 時刻: 国立天文台暦計算室。地図の線と人口の集計は、同じ定義による自前の計算
+- 人口: 令和 2 年国勢調査 1 km メッシュ。海岸線: 国土数値情報 (国土交通省) を加工

@@ -305,7 +305,7 @@ def sea(alt, w=W, h=H, hz=0.62, sx=0.5, r=70, k=None):
     g = np.exp(-up * 3.2) * np.exp(-(dx * 1.7) ** 2)
     sky = top + (low - top) * g[..., None]
     dn = np.clip((yy - y0) / (h - y0), 0, 1)
-    se = np.array(mix((17, 17, 24), (74, 78, 88), b), 'f4') * (1 - 0.35 * dn[..., None])
+    se = np.array(mix((17, 17, 24), (82, 80, 86), b), 'f4') * (1 - 0.35 * dn[..., None])
     path = np.exp(-(dx / (0.035 + 0.10 * dn)) ** 2) * (1 - 0.55 * dn) * clamp((alt + 1.6) / 2)
     ripple = 0.62 + 0.38 * np.sin(yy * (0.9 - 0.5 * dn) + _noise(xx.shape[1], h) * 2.2)
     se = se + (np.array(SUN_SOFT, 'f4') - se) * (path * ripple)[..., None]
