@@ -371,7 +371,7 @@ def scene_next(t):
     c.card(d, (260, 130, 1660, 540), alpha=a)
     text(d, (960, 215), "サンタがあなたの街の上を通るのは", 56, anchor="mm", alpha=a, fill=PALE)
     text(d, (960, 345), "何時ごろ？", int(150 * pop(t, T[10] + 0.2)), anchor="mm", alpha=a, bold=True, stroke=5)
-    t1 = T[10] + (ch.end(10) - T[10]) * 0.58       # the second sentence of the line
+    t1 = ch.at(10, "ドオガノ")
     text(d, (960, 475), "動画の最後に、街ごとの時刻を出します", 48, anchor="mm", alpha=P(t, t1), fill=HILITE, bold=True)
     b = P(t, T[11])
     if b > 0:
