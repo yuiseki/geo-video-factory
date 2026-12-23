@@ -55,3 +55,5 @@ for PP, name in [(P, "airphotos.png"), (Q, "airphotos_zoom.png")]:
         a.set_xlim(0, n); a.set_ylim(n, 0); a.set_title(t, fontsize=18); a.axis("off"); im.save(C / f"{k}.png")
     fig.text(.01, .01, "写真: 地理院タイル (国土地理院)。黄 = 街の区域 (2020 年国勢調査の町丁字)、赤 = 営業中の線路、白 = 駅 (国土数値情報 鉄道データ 2025 年)", fontsize=16)
     fig.tight_layout(rect=(0, .03, 1, 1)); fig.savefig(OUT / name, dpi=75)
+for f in (Path(__file__).resolve().parent / "out").glob("*.png"):  # 1 枚 1 MB 以下にする
+    if f.stat().st_size > 1_000_000: Image.open(f).convert("RGB").quantize(256).save(f, optimize=True)
