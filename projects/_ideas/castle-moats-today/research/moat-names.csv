@@ -1,0 +1,193 @@
+城,名前,形,種類
+二条城,下堀川町,point,neighbourhood
+二条城,二条城外堀 公衆トイレ,polygon,toilets
+二条城,二条城外堀北西部北側石垣の発掘調査,point,
+二条城,京都市立堀川音楽高校,polygon,school
+二条城,内濠,point,
+二条城,内濠,polygon,water
+二条城,北東から見た二条城本丸の城壁と内堀の眺望,point,
+二条城,堀川 ～清流の復活～,point,
+二条城,堀川丸太町,point,bus_stop
+二条城,堀川大日不動尊,point,
+二条城,堀川御池,point,bus_stop
+二条城,堀川御池,point,traffic_signals
+二条城,堀川御池ギャラリー,polygon,
+二条城,堀川御池橋跡,point,
+二条城,堀川御池（北東）,point,subway_entrance
+二条城,堀川押小路（西南）,point,subway_entrance
+二条城,堀川沿いを走るチンチン電車,point,
+二条城,堀川通,line,primary
+二条城,外濠,point,
+二条城,外濠,polygon,water
+二条城,押堀町,point,neighbourhood
+二条城,東堀川通,line,residential
+二条城,東堀川通,line,unclassified
+二条城,東堀川通 (Higashi-Horikawa-dori),line,unclassified
+佐賀城,佐賀城 北濠,polygon,water
+佐賀城,佐賀城 南濠,polygon,water
+佐賀城,佐賀城 東濠,polygon,water
+佐賀城,佐賀城 西濠,polygon,water
+佐賀城,北堀端,point,city_block
+佐賀城,北御堀端小路,point,
+佐賀城,南堀端,point,city_block
+佐賀城,堀川町,point,neighbourhood
+佐賀城,堀川町,point,traffic_signals
+佐賀城,堀川町通り,line,residential
+佐賀城,堀日和（ほりびより）,point,
+佐賀城,堀端南通り,line,tertiary
+佐賀城,堀端南通り,line,unclassified
+佐賀城,堀端西通り,line,tertiary
+名古屋城,堀川,line,river
+名古屋城,堀川堀留跡の碑,point,
+名古屋城,堀端公園,polygon,park
+名古屋城,堀端町,point,quarter
+名古屋城,樋ノ口堀端町線,line,tertiary
+和歌山城,三木町堀詰,point,quarter
+和歌山城,堀端通り,line,residential
+和歌山城,市堀川,line,river
+和歌山城,市堀川遊歩道,line,footway
+和歌山城,市堀川遊歩道,line,steps
+和歌山城,海堀法律事務所,point,
+大坂城,内堀,polygon,water
+大坂城,北外堀,polygon,water
+大坂城,南外堀,point,
+大坂城,南外堀,polygon,water
+大坂城,東外堀,polygon,water
+大坂城,空堀,polygon,grassland
+大坂城,西外堀,point,
+姫路城,三国堀,polygon,water
+姫路城,内堀跡,polygon,water
+姫路城,史蹟 姫路城 中濠,point,
+姫路城,史蹟姫路城 中濠,point,
+姫路城,外堀川,line,river
+姫路城,姫山・鷺山と三国堀,point,
+姫路城,東部中濠保存整備工事完工記念,point,
+姫路城,砥堀本町線,line,secondary
+姫路城,竪濠,point,
+姫路城,野里堀留町,point,neighbourhood
+小田原城,お堀端クリニック,point,doctors
+小田原城,お堀端通り,line,tertiary
+小田原城,お堀端通り,line,unclassified
+小田原城,お堀端通り,point,traffic_signals
+小田原城,伝 障子堀,point,
+小田原城,小田原城お濠の夜桜,point,
+小田原城,小田原城三の丸元蔵跡第Ⅱ地点・三の丸元蔵堀第Ⅱ地点の発掘調査,point,
+小田原城,本丸東堀跡,point,
+小田原城,東堀花菖蒲園,polygon,
+小田原城,浅野記念御濠端幼稚園,point,kindergarten
+小田原城,銅門と住吉堀の発掘調査,point,
+尼崎城,尼崎城跡（四角堀・伏見門跡）,point,
+山形城,山形城の堀・土塁,point,
+山形城,山形城三の丸濠跡（稲荷口付近）,point,
+岡山城,岡山城内堀,point,
+岡崎城,青海堀,point,
+岡崎城,龍城堀,polygon,
+広島城,(仮称)中区八丁堀建築計画,polygon,
+広島城,(仮称)広島市中区上八丁堀7番計画,polygon,
+広島城,Belle 八丁堀,polygon,
+広島城,Bus 11-3: 八丁堀(東急ハンズ前)→緑ヶ丘入口,line,
+広島城,Bus 11-4: 八丁堀(東急ハンズ前)→大迫団地,line,
+広島城,JDS八丁堀ビル,polygon,
+広島城,JEI広島八丁堀ビル,polygon,
+広島城,NTT上八丁堀ビル,point,bicycle_rental
+広島城,NTT上八丁堀ビル,polygon,
+広島城,WAKO 八丁堀ビル,polygon,
+広島城,アーバンビュー八丁堀,polygon,
+広島城,エイトバレー八丁堀,polygon,
+広島城,カーパーク八丁堀,point,parking
+広島城,コスモス八丁堀薬局,point,pharmacy
+広島城,ラクピー 八丁堀第4,point,bicycle_rental
+広島城,リビオーヌ八丁堀,polygon,
+広島城,上八丁堀,point,neighbourhood
+広島城,上八丁堀,point,traffic_signals
+広島城,上八丁堀4番,point,traffic_signals
+広島城,上田循環器八丁堀クリニック,point,doctors
+広島城,中堀跡・三の丸南東隅櫓跡,point,
+広島城,八丁堀,point,neighbourhood
+広島城,八丁堀,point,traffic_signals
+広島城,八丁堀,point,tram_stop
+広島城,八丁堀(りそな銀行前),point,bus_stop
+広島城,八丁堀(ハンズ前),point,bus_stop
+広島城,八丁堀(ヤマダ電機前),point,bus_stop
+広島城,八丁堀(広島信用金庫前),point,bus_stop
+広島城,八丁堀(白島通り),point,bus_stop
+広島城,八丁堀(福屋別館前),point,bus_stop
+広島城,八丁堀(福屋前),point,bus_stop
+広島城,八丁堀11番,point,traffic_signals
+広島城,八丁堀7番,point,traffic_signals
+広島城,八丁堀GRIT,polygon,
+広島城,八丁堀iBLD,polygon,
+広島城,八丁堀やまとビル,polygon,
+広島城,八丁堀パーキング,point,parking
+広島城,八丁堀パーキング,polygon,parking
+広島城,八丁堀マエダビル,polygon,
+広島城,八丁堀伊藤久芳堂ビル,polygon,
+広島城,八丁堀宮田ビル,polygon,
+広島城,八丁堀栗村ビル,polygon,
+広島城,八丁堀歯科,point,dentist
+広島城,八丁堀第一鯉城ビル,polygon,
+広島城,八丁堀脳外科,point,doctors
+広島城,八丁堀西,point,traffic_signals
+広島城,内堀,polygon,water
+広島城,広島八丁堀呼吸器クリニック,point,clinic
+広島城,広島八丁堀郵便局,point,post_office
+広島城,広島城中堀跡,point,
+広島城,広島城八丁堀外濠跡,point,
+広島城,広島電鉄9号線 (八丁堀 => 白島),line,
+広島城,広島電鉄9号線 (白島 => 八丁堀),line,
+彦根城,中濠東西通り,line,primary
+彦根城,堀田書店,point,
+彦根城,大堀切と出郭,point,
+彦根城,彦根城中堀,polygon,water
+彦根城,彦根城内堀,polygon,water
+彦根城,彦根城堀,polygon,water
+徳島城,徳島中央公園の堀川にすむ魚たち,point,
+徳島城,徳島城お堀,polygon,water
+明石城,千石堀,polygon,
+明石城,薬研堀,polygon,water
+松山城,ソウヅ古川屋台 南堀端店,point,restaurant
+松山城,南堀端,point,bus_stop
+松山城,南堀端,point,traffic_signals
+松山城,南堀端,point,tram_stop
+松山城,南堀端町,point,quarter
+松山城,堀（濠）,point,
+松山城,西堀端,point,bus_stop
+松山城,西堀端,point,tram_stop
+松山城,西堀端交差点,point,traffic_signals
+桑名城,内堀,point,quarter
+桑名城,内堀公園,polygon,park
+桑名城,外堀,point,quarter
+桑名城,桑名警察署内堀交番,point,police
+津城,旧町名 南堀端,point,
+津城,津城跡北堀,point,
+福井城,御本丸緑地「内堀公園」,point,
+福井城,旧百間堀,point,
+福井城,百間堀,point,
+福井城,西三ノ丸の堀,point,
+福井城,西二ノ丸の堀,point,
+福山城,堀端公園,polygon,park
+福岡城,MODERN PALAZZO 大濠公園Ⅱ,polygon,
+福岡城,UNIVERSE 大濠,polygon,
+福岡城,史跡　福岡城跡堀石垣,polygon,
+福岡城,大濠 JOY ビル,polygon,
+福岡城,大濠公園,point,station
+福岡城,大濠公園,point,stop
+福岡城,大濠公園,point,traffic_signals
+福岡城,大濠公園駐輪場(1-B),point,bicycle_parking
+福岡城,大濠公園駐輪場(1-C),point,bicycle_parking
+福岡城,大濠公園駐輪場(2),point,bicycle_parking
+福岡城,大濠公園駐輪場(3),point,bicycle_parking
+福岡城,大濠公園駐輪場(4),polygon,bicycle_parking
+福岡城,大濠公園駐輪場(5),polygon,bicycle_parking
+福岡城,大濠変電所,polygon,
+福岡城,福岡大濠郵便局,point,post_office
+駿府城,二の丸堀,polygon,water
+駿府城,外堀北ポケットパーク,point,bicycle_rental
+駿府城,本丸堀,point,
+駿府城,本丸堀,polygon,
+駿府城,駿府城外堀跡,polygon,water
+高崎城,お濠端通り,line,tertiary
+高崎城,お濠端通り,line,unclassified
+高松城,外堀,point,
+高松城,高松城外濠の常盤橋と高札場の辻跡,point,
+高知城,高知城内堀跡西側地区緑地,polygon,park
