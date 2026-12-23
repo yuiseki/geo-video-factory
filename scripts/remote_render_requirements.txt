@@ -1,7 +1,7 @@
 # 描画用の venv に入れるパッケージ。母艦と同じ絵になるよう、版を固定する
 # (pillow と numpy の版がずれると、文字や図形の画素が変わりうる)。
 numpy==1.26.4
-pillow==11.3.0
+pillow==13.0.0
 pyarrow==20.0.0
 pandas==2.2.3
 shapely==2.1.1
