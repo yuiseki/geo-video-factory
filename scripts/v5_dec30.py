@@ -26,7 +26,8 @@ from thumbnail_v5 import (
 
 EPISODE = ROOT / "projects/2026/12/15/joya-no-kane"
 CACHE = ROOT / "tmp/.cache/joya-no-kane"
-PHOTO = EPISODE / "body/assets/chionin_joya.jpg"
+PHOTO = EPISODE / "body/assets/chionin_monks.jpg"
+PHOTO_TOP = 1212  # 写真を幅 1280 にしたときの、切り抜きの上の端
 SCALE = 2  # 地図は 2 倍で描いて縮める
 
 
@@ -135,14 +136,19 @@ def mystery():
     """大みそかの鐘の写真で、日本人の何割に聞こえるかを問う。"""
     with Image.open(PHOTO) as source:
         photo = source.convert("RGB")
+    # 縦長の写真から、鐘の胴と縁、下の綱までを横長に切り抜く。綱の下に並ぶ人の顔は入れない。
     photo = photo.resize((1280, round(photo.height * 1280 / photo.width)), LANCZOS)
+    photo = photo.crop((0, PHOTO_TOP, 1280, PHOTO_TOP + 545))
     photo = ImageEnhance.Brightness(photo).enhance(1.35)
-    photo = ImageEnhance.Color(photo).enhance(0.8)
+    # 電球の照明の黄色かぶりを抜き、青銅の灰緑に戻す。
+    balance = np.asarray(photo, np.float32) * [0.96, 0.97, 1.32]
+    photo = Image.fromarray(np.clip(balance, 0, 255).astype("uint8"))
+    photo = ImageEnhance.Color(photo).enhance(0.7)
     # 見出しの下から写真が始まるように、鐘の上の梁だけを白へ溶かす。
     alpha = np.broadcast_to(np.clip((np.arange(545)[:, None] - 30) * 3, 0, 255), (545, 1280))
     mask = Image.fromarray(alpha.astype("uint8"))
     base = Image.new("RGB", SIZE, "#fbfaf4")
-    base.paste(photo.crop((0, 0, 1280, 545)), (0, 175), mask)
+    base.paste(photo, (0, 175), mask)
     im = bright(base, "大みそかの除夜の鐘")
     text(im, 57, 118, "日本人の", 88, INK, SANS)
     text(im, 412, 98, "何割", 130, RED, SANS)

@@ -67,12 +67,13 @@
 
 ### 3-mystery.jpg (C 地理ミステリー)「日本人の何割に聞こえる？」
 
-- 画: 知恩院の除夜の鐘の写真 (`body/assets/chionin_joya.jpg`、CC BY 2.1 JP、本編の第 5 章で使う物)。
+- 画: 知恩院の除夜の鐘の写真 (`body/assets/chionin_monks.jpg`、Fumihiko Ueno、CC BY 3.0、Wikimedia Commons、本編の第 5 章で使う物)。縦長の写真から、鐘の胴と縁、下の綱までを横長に切り抜いた。綱の下に並ぶ人の顔は入れていない。
+- 加工: 切り抜き、縮小、明るさと鮮やかさと色合い (照明の黄色かぶりを抜く) の調整、上の端を白くぼかす処理、文字と印の追加。
 - 狙い: 除夜の鐘の話だと一目で伝え、割合を予想させる。疑問は「何割？」。
 - 回収: 第 4 章、第 8 章。
 
 ### 計算の条件と作り直し方
 
 - 鐘が届く所は、すべての寺が鐘を撞き、鐘の音が 5 m で 80 dB、聞く人が屋外にいる場合の計算の値 (`ok_out`)。
-- データ: `tmp/.cache/joya-no-kane/` の `joya_gsi_mesh.npz` と `joya_gsi_temples.npz` (`trial/09_export_render_cache.py` の出力)。都道府県の輪郭データは、東京湾の上に面と直線が出るので使わず、人の住むマスの形で陸を見せた。
+- データ: `tmp/.cache/joya-no-kane/` の `joya_gsi_mesh.npz` と `joya_gsi_temples.npz` (`trial/09_export_render_cache.py` の出力)。都道府県の輪郭データは使わず、人の住むマスの形で陸を見せた。
 - リポジトリの直下で、資源の上限を掛けて `python3 scripts/v5_dec30.py`。検査は scripts/ の中で `python3 -m unittest test_v5_dec30`。
