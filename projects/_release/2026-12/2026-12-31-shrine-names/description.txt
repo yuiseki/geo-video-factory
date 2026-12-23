@@ -70,8 +70,5 @@ OpenStreetMapに載っている神社のうち、名前の付いた2万9277社�
 
 ■ サムネイル
 ・地図の神社の数、境界、地形は、上の出典と同じです。
-・空中写真と衛星画像：地理院タイル（全国最新写真（シームレス））（国土地理院）を加工して作成。標高：地理院タイル（標高タイル（基盤地図情報数値標高モデル））（国土地理院）を加工して作成（URLは地形と同じ）
-・データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）
-・Images on 世界衛星モザイク画像 obtained from site https://lpdaac.usgs.gov/data_access maintained by the NASA Land Processes Distributed Active Archive Center (LP DAAC), USGS/Earth Resources Observation and Science (EROS) Center, Sioux Falls, South Dakota, (Year). Source of image data product.
 
 声：VOICEVOX:四国めたん

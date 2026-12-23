@@ -76,3 +76,29 @@ systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400
 要る物: `tmp/.cache/shrine-names/` の `photos/`、`gsi/`、`prefectures_japan.geojson` (`fetch_assets.py` と `prepare_data.py` が作る) と、`projects/2026/12/15/east-west-lines/packaging/out/chubu/frames/00000.jpg` (同じ場所の `thumbs.py` の説明にあるレンダー)。
 
 概要欄に足す出典: 「空中写真：国土地理院 (地理院タイル「全国最新写真(シームレス)」) を加工」「標高：国土地理院 (地理院タイル「標高タイル」) を加工」。ほかの素材は `body/credits.txt` にある。
+
+---
+
+## v5.1 の 3 案 (公開用、2026-12-23)
+
+スキルの v5.1 に合わせた作り直し。置き場は `projects/_release/2026-12/2026-12-31-shrine-names/thumbnails/v5.1/` (画像は Git 管理外)。上の v5 の 3 案も `thumbnails/v5/` に残してある。
+
+- A 調査記録 `1-archive.jpg`「多い神社どっち？」
+  - 狙いと素材は v5 と同じ (稲荷と八幡の写真、どちらも CC0)。縦書きは 1 列 4 文字までなので、「日本一多い」を「多い神社」に縮めた。「日本一」は題が受け持つ。
+  - 回収箇所: 冒頭の後半と 2 章。
+- B 異変観測 `2-observation.jpg`「あなたの県 何の神様？」
+  - 狙いと素材は v5 と同じ。地図は字を避けて右へ寄せた。
+  - 回収箇所: 冒頭と 3〜7 章、9 章。
+- C 地理ミステリー `3-mystery.jpg`「隣は別の神様？」
+  - 狙い: 県名の札を岐阜と長野の 2 つに絞り、隣り合う 2 つの県だけを濃く塗って「隣の県では神様が違うのか」と思わせる。2 つの県の 1 位の系統が違うことはテストで確かめている。
+  - 回収箇所: 6 章 (岐阜の神明) と 7 章 (長野の諏訪)。
+  - 素材: 空中写真をやめ、地理院タイルの陰影起伏図に系統の色を重ねた。ほかの県は同じ色を淡く塗った。概要欄の出典は本編の地形と同じ行で足りる。
+
+作り直し方 (リポジトリの直下で):
+
+```sh
+systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% -- python3 scripts/v51_dec31.py
+systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% -- python3 -m unittest discover -s scripts -p 'test_v51_dec31.py'
+```
+
+要る物は `tmp/.cache/shrine-names/` の `photos/`、`gsi/`、`prefectures_japan.geojson`。中部の陰影 (`gsi/gsi_chubu_hill_z8.png`) は、無ければスクリプトが地理院タイルから取る。
