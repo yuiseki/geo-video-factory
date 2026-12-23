@@ -8,7 +8,7 @@ from common import *  # noqa: E402,F403
 
 CALC = f"{CREDIT_GSI}  |  {CREDIT_POP}"
 CHION = "108の意味: 浄土宗総本山 知恩院「除夜の鐘」"
-SHIMADA = "普及の時期: 島田裕巳（プレジデントオンライン）"
+SHIMADA = "普及の時期: 島田裕巳「NHKが大復活させた「大晦日のしきたり」の正体」（プレジデントオンライン）"
 
 
 def build(ch):

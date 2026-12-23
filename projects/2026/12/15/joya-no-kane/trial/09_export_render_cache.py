@@ -1,14 +1,18 @@
 """描画用の軽いキャッシュを書き出す (冒頭 opening/compose.py と本編 body/common.py が読む)。
 
 データ: tmp/.cache/joya-no-kane/gsi_mesh.parquet (03 の出力)、gsi_temples.parquet (04 の出力)、
-        --admin で渡す jp-admin-2026-09 の data/ (prefectures.parquet、municipalities.parquet)
+        --admin で渡す jp-admin-2026-09 の data/ (prefectures.parquet、municipalities.parquet)、
+        --boundary で渡す令和2年国勢調査 小地域境界の parquet/ (r2ka01〜47.parquet)
 出力: tmp/.cache/joya-no-kane/ に
       joya_gsi_mesh.npz    pref, pop, lon, lat, dist, n1k, ok_out, ok_in (250 m マスごと)
       joya_gsi_temples.npz lon, lat, pref
-      joya_jp_low.json, joya_jp_hi.json  都道府県の輪郭 (約 1.5 km と約 120 m に単純化)
+      joya_jp_low.json, joya_jp_hi.json  都道府県の陸の輪郭 (約 1.5 km と約 120 m に単純化)。
+                           jp-admin の面は水面調査区 (HCODE 8154) を含み、東京湾や伊勢湾の海の上に
+                           角ばった線が出るので、町丁・字 (HCODE 8101) だけを溶かして作る
       joya_stats.json      (宗教統計調査は dl_estat/r6_pref.xls) 台本の数字の検算と、章のグラフの元 (全国、都道府県、章で使う市区町村)
 使い方: ホストの資源制限の下で
-      python3 trial/09_export_render_cache.py --admin <jp-admin-2026-09/data>
+      python3 trial/09_export_render_cache.py --admin <jp-admin-2026-09/data> --boundary <estat-boundary-2020/data/parquet>
+      輪郭だけ作り直すときは --outlines-only を足す
 """
 from __future__ import annotations
 
@@ -41,12 +45,33 @@ def prune(g: dict, tol: float) -> dict:
     return {"type": "MultiPolygon", "coordinates": out}
 
 
+def write_outlines(con: duckdb.DuckDBPyConnection, admin: Path, boundary: Path) -> None:
+    names = dict(con.execute(f"SELECT DISTINCT pref_code, pref FROM '{admin}/prefectures.parquet'").fetchall())
+    feats: dict[str, list] = {"low": [], "hi": []}
+    for code in sorted(names):
+        # KIGO_D = D1 は、ほかの都府県の飛び地を囲む側の県が埋めている面 (同じ土地の二重どり)
+        con.execute(f"CREATE OR REPLACE TEMP TABLE land AS SELECT ST_Union_Agg(ST_MakeValid(ST_GeomFromWKB(geometry))) g "
+                    f"FROM '{boundary}/r2ka{code}.parquet' WHERE HCODE = '8101' AND KIGO_D IS DISTINCT FROM 'D1'")
+        for name, tol in (("low", 0.015), ("hi", 0.0012)):
+            g = con.execute(f"SELECT ST_AsGeoJSON(ST_SimplifyPreserveTopology(g, {tol})) FROM land").fetchone()[0]
+            feats[name].append({"pref_code": code, "pref": names[code], "geom": prune(json.loads(g), tol)})
+        print("outline", code, names[code], flush=True)
+    for name, f in feats.items():
+        (CACHE / f"joya_jp_{name}.json").write_text(json.dumps(f, ensure_ascii=False), encoding="utf-8")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--admin", required=True, type=Path)
+    ap.add_argument("--boundary", required=True, type=Path)
+    ap.add_argument("--outlines-only", action="store_true")
     a = ap.parse_args()
     con = duckdb.connect()
     con.execute("SET memory_limit='5GB'; SET threads=4; INSTALL spatial; LOAD spatial;")
+
+    write_outlines(con, a.admin, a.boundary)
+    if a.outlines_only:
+        return
 
     m = con.execute(f"SELECT * FROM '{CACHE}/gsi_mesh.parquet'").fetchnumpy()
     m = {k: np.asarray(v) for k, v in m.items()}
@@ -57,14 +82,6 @@ def main() -> None:
     t = con.execute(f"SELECT lon, lat, pref_code FROM '{CACHE}/gsi_temples.parquet'").fetchnumpy()
     np.savez(CACHE / "joya_gsi_temples.npz", lon=np.asarray(t["lon"]), lat=np.asarray(t["lat"]),
              pref=np.asarray(t["pref_code"]).astype("U2"))
-
-    for name, tol in (("low", 0.015), ("hi", 0.0012)):
-        rows = con.execute(
-            f"SELECT pref_code, pref, ST_AsGeoJSON(ST_SimplifyPreserveTopology(geometry::GEOMETRY, {tol})) "
-            f"FROM '{a.admin}/prefectures.parquet' ORDER BY 1").fetchall()
-        feats = [{"pref_code": c, "pref": n, "geom": prune(json.loads(g), tol)} for c, n, g in rows]
-        (CACHE / f"joya_jp_{name}.json").write_text(json.dumps(feats, ensure_ascii=False), encoding="utf-8")
-        print(name, len(feats))
 
     pop, dist, n1k = m["pop"].astype(float), m["dist"], m["n1k"]
     dens = pop / 0.0625

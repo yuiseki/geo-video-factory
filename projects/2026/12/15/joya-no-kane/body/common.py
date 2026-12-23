@@ -50,7 +50,7 @@ RED_HI = (255, 86, 92)          # 同じ意味の、暗い地に置く文字用
 
 CREDIT_GSI = "寺の位置: 国土地理院 地理院地図Vector（寺院記号）を加工"
 CREDIT_POP = "人口: 令和2年国勢調査 250mメッシュ（総務省統計局）"
-CREDIT_ADMIN = "行政界: jp-admin-2026-09（e-Stat 境界データを加工）"
+CREDIT_ADMIN = "県の境と海岸線: e-Stat 令和2年国勢調査 境界データを加工"
 CREDIT_MAP = f"{CREDIT_GSI}  |  {CREDIT_POP}  |  {CREDIT_ADMIN}"
 CREDIT_IRA = "イラスト: いらすとや"
 
@@ -389,7 +389,8 @@ def illust(name: str, h: int) -> Image.Image:
 @lru_cache(maxsize=None)
 def photo_credit(name: str) -> str:
     row = next(r for r in json.loads((HERE / "credits.json").read_text(encoding="utf-8"))["photos"] if r["file"] == f"{name}.jpg")
-    who = "歌川広重" if name == "nihonbashi_snow" else row["creator"].split("(")[0].strip()[:40]
+    who = {"nihonbashi_snow": "歌川広重", "haibutsu_burn": "横河秋濤『開化乃入口』の挿絵", "haibutsu_bell": "田中長嶺"}.get(
+        name, row["creator"].split("(")[0].strip()[:40])
     kind = "絵" if name in ("nihonbashi_snow", "haibutsu_burn", "haibutsu_bell") else "写真"
     return f"{kind}: {who} / Wikimedia Commons（{row['license'].replace('Public domain', 'パブリックドメイン')}）"
 

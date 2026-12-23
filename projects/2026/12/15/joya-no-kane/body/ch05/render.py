@@ -88,7 +88,7 @@ def build(ch):
         c.note("鐘の形は模式。人の大きさは鐘の高さに合わせた。", 1840, 896, anchor="rs")
 
     def monks(c, t):
-        c.photo("chionin_joya", t, ch.cut(10), ch.cut(11) - ch.cut(10), focus=(0.5, 0.5), zoom=(1.0, 1.08), dark=0.92)
+        c.photo("chionin_monks", t, ch.cut(10), ch.cut(11) - ch.cut(10), focus=(0.5, 0.86), zoom=(1.0, 1.08), dark=0.92)
         c.shade("b", 470, 0.93)
         c.text(90, 640, "知恩院の除夜の鐘を撞く僧侶", 48, WHITE, "serif", "la", 1, 5)
         t1, t2, t3 = ch.at(10, "親綱に"), ch.at(10, "子綱に"), ch.at(10, "17人")
@@ -102,17 +102,17 @@ def build(ch):
     def inscription(c, t):
         c.photo("chionin_1890", t, ch.cut(11), ch.total - ch.cut(11), focus=(0.5, 0.35), zoom=(1.5, 1.62), dark=0.38)
         c.heading("大鐘に刻まれている言葉", 90, 70, 66)
-        t1, t2, t3, t4 = ch.at(11, "念仏"), ch.at(11, "鐘を造った職人"), ch.at(11, "鐘を造った由来"), ch.at(12, "争い")
+        t1, t2, t3, t4 = ch.at(11, "念仏"), ch.at(11, "鐘を造った職人"), ch.at(11, "鐘を造った由来"), ch.at(12, "論難")
         for x, s, tt, on in ((400, "念仏", t1, True), (960, "造った職人の名前", t2, True), (1520, "造った由来", t3, False)):
             a = ramp(t, tt)
             c.rect(x - 250, 280, x + 250, 480, PANEL, a * 0.95, 16, INDOOR if on else LINE, 4 if on else 2)
             c.text(x, 350, s, 48, WHITE if on else MUTED, "bold", "mm", a)
             c.text(x, 425, "刻まれている" if on else "書かれていない", 36, INDOOR if on else MUTED, "bold", "mm", a)
-        c.text(960, 640, "言葉尻から、争いや災いを招かないように", 62, WHITE, "serif", "mm", ramp(t, t4), 5)
-        c.text(960, 740, "知恩院の説明", 34, SILVER, "bold", "mm", ramp(t, t4 + 0.4), 4)
+        c.text(960, 640, "「後の論難や災いを避けるための霊巌上人の配慮とされています」", 50, WHITE, "serif", "mm", ramp(t, t4), 5)
+        c.text(960, 740, "知恩院「除夜の鐘」から引用", 34, SILVER, "bold", "mm", ramp(t, t4 + 0.4), 4)
 
     return [(0, crowd, CREDIT_GSI), (ch.cut(1), sanjo, CREDIT_MAP), (ch.cut(4), ranks, CALC), (ch.cut(8), bell_photo, photo_credit("chionin_1890")),
-            (ch.cut(9), spec, CHION), (ch.cut(10), monks, f"{CHION}  |  {photo_credit('chionin_joya')}"),
+            (ch.cut(9), spec, CHION), (ch.cut(10), monks, f"{CHION}  |  {photo_credit('chionin_monks')}"),
             (ch.cut(11), inscription, f"{CHION}  |  {photo_credit('chionin_1890')}")]
 
 

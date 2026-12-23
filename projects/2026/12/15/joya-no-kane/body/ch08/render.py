@@ -6,8 +6,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import *  # noqa: E402,F403
 
 MODEL = "この動画の計算（寺の位置、人口、夜の騒音、建物の仮定から）"
-CASES = (("東京都小金井市 千手院", "2014年から、除夜の鐘を中止", "寺の建て替えで鐘の位置が変わり、近隣から苦情"),
-         ("静岡県牧之原市 大澤寺", "2006年に、昼間の鐘へ変更", "苦情を受けて深夜をやめたら、参拝者が増えた"),
+NIKKEI = "日本経済新聞「昼間に響く「除夜の鐘」 参拝者減や「騒音」苦情で」（2018年12月27日）"
+CASES = (("東京都小金井市 千手院", "2014年から、除夜の鐘を中止", "工事で鐘を移したあと、近隣から苦情"),
+         ("静岡県牧之原市 大澤寺", "2014年から、昼間に鐘を撞く", "いったんやめて、昼に再開。多い年は300人近くが集まる"),
          ("沖縄県那覇市", "2018年に、中止や時間短縮", "人手不足による中止、小さな鐘への切り替えも"))
 
 
@@ -175,7 +176,9 @@ def build(ch):
 
     return [(0, sealed, MODEL), (ch.cut(1), model, f"{MODEL}  |  {CREDIT_IRA}"), (ch.cut(2), hear, MODEL), (ch.cut(6), sens, MODEL),
             (ch.cut(7), robust, MODEL), (ch.cut(8), tokyo, CREDIT_MAP), (ch.cut(10), bottom, MODEL), (ch.cut(11), top, MODEL),
-            (ch.cut(13), flip, MODEL), (ch.cut(18), cases, f"弁護士ドットコム（小金井市）  |  Precious.jp（牧之原市）  |  琉球新報（那覇市）  |  {CREDIT_IRA}")]
+            (ch.cut(13), flip, MODEL), (ch.cut(18), cases, CREDIT_IRA),
+            (ch.cut(19), cases, f"{NIKKEI}  |  弁護士ドットコム「近所からの苦情で「除夜の鐘」を自粛する寺も…」（2017年12月31日）"),
+            (ch.cut(20), cases, NIKKEI), (ch.cut(21), cases, "琉球新報「減りゆく除夜の鐘 沖縄県内 人手不足や騒音で」（2018年12月30日）")]
 
 
 if __name__ == "__main__":

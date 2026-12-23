@@ -56,7 +56,7 @@
 ## 色と出典
 
 - 色は前の版と同じ。地は Eigengrau `#16161D`、届く所は朱色と白、届かない所は紫がかった灰、寺は青 `#0055FF`、数と問いは朱色。`scripts/check_video_colors.py` で 0 findings。
-- 画面の下の帯: 国土地理院 地理院地図Vector (寺院記号)、令和 2 年国勢調査 250 m メッシュ、jp-admin-2026-09。VOICEVOX は `opening/credits.txt` (概要欄) に書く。
+- 画面の下の帯: 国土地理院 地理院地図Vector (寺院記号)、令和 2 年国勢調査 250 m メッシュ、e-Stat の令和 2 年国勢調査 境界データ (県の境と海岸線)。VOICEVOX は `opening/credits.txt` (概要欄) に書く。
 
 ## 題とサムネイルの案との関係
 

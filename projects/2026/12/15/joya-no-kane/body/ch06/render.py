@@ -5,8 +5,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import *  # noqa: E402,F403
 
-REIMEI = "鹿児島県歴史・美術センター黎明館 調査研究報告"
-ROUDOU = "廃寺と還俗の数: 鹿児島県労働委員会コラムが引く文献"
+REIMEI = "鹿児島県歴史・美術センター黎明館 調査研究報告 小水流一樹「鹿児島における廃仏毀釈の思想的原動力」"
+ROUDOU = "廃寺と還俗の数: 鹿児島県労働委員会コラム「廃仏毀釈について」が引く、名越護『鹿児島藩の廃仏毀釈』"
 BUNKA = "寺の数: 文化庁 宗教統計調査（令和6年度）"
 
 
@@ -51,18 +51,18 @@ def build(ch):
 
     def haibutsu(c, t):
         c.photo("haibutsu_burn", t, ch.cut(5), ch.cut(7) - ch.cut(5), zoom=(1.0, 1.08), dark=0.42)
-        t1, t2, t3, t4 = ch.at(5, "明治2年"), ch.at(5, "島津家"), ch.at(5, "廃仏毀釈"), ch.at(6)
+        t1, t2, t3, t4 = ch.at(5, "1868年"), ch.at(5, "明治2年"), ch.at(5, "廃仏毀釈"), ch.at(6)
         c.heading("廃仏毀釈（はいぶつきしゃく）", 90, 64, 72, ramp(t, t3))
         c.text(94, 172, "寺や仏像を壊し、仏教を退けた動き", 38, SILVER, alpha=ramp(t, t3 + 0.3), stroke=4)
         c.line([(240, 470), (1680, 470)], SILVER, 6)
-        for x, a1, a2, tt, col in ((380, "1869年（明治2年）", "島津家が神道へ改宗", t1, WHITE), (960, "同じ年", "薩摩藩で廃仏毀釈", t3, WHITE),
-                                   (1540, "11月まで", "藩内のすべての寺が廃止", t4, RED_HI)):
+        for x, a1, a2, tt, col in ((380, "1868年", "寺の廃合が始まる", t1, WHITE), (960, "1869年（明治2年）", "島津家が神道へ改宗", t2, WHITE),
+                                   (1540, "同じ年の11月まで", "藩内のすべての寺が廃止", t4, RED_HI)):
             a = ramp(t, tt)
             c.circle(x, 470, 18, col, a)
             c.text(x, 400, a1, 46, col, "black", "mm", a, 5)
-            c.text(x, 545, a2, 44, WHITE, "bold", "mm", a if a2 != "島津家が神道へ改宗" else ramp(t, t2), 5)
+            c.text(x, 545, a2, 44, WHITE, "bold", "mm", a, 5)
         c.text(960, 720, "藩内の寺が、すべてなくなった", 80, WHITE, "serif", "mm", ramp(t, ch.at(6, "すべての寺")), 7)
-        c.tag(90, 850, "廃仏毀釈を描いた1884年の絵（場所は鹿児島とは限らない）", 28, anchor="l")
+        c.tag(90, 850, "廃仏毀釈を描いた明治6〜7年の本の挿絵（場所は鹿児島とは限らない）", 28, anchor="l")
 
     def ban(c, t):
         c.bg(bg)
@@ -70,7 +70,7 @@ def build(ch):
         c.illust("job_obousan", 500, 800, 470)
         a = ramp(t, ch.at(7, "浄土真宗"))
         c.text(1220, 380, "浄土真宗を禁止", 100, WHITE, "serif", "mm", a, 6)
-        c.text(1220, 540, "仏教への統制が強い土地柄だった", 50, SILVER, "bold", "mm", ramp(t, ch.at(7, "仏教への")))
+        c.text(1220, 540, "当時の呼び名は、一向宗", 50, SILVER, "bold", "mm", ramp(t, ch.at(7, "一向宗")))
 
     def lost(c, t):
         c.bg(bg)

@@ -5,8 +5,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import *  # noqa: E402,F403
 
-SRC = "東京都中央区  |  鎌倉市 歴史文化資料"
-HONGAN = "浄土真宗本願寺派 2021年の調査（紹介記事から）"
+SRC = "金属類回収令: 東京都中央区 平和祈念バーチャルミュージアム"
+KAMAKURA = "大三輪龍哉「浄光明寺所蔵の戦時下金属類回収（金属供出）関係史料について」（鎌倉市の公開資料）"
+HONGAN = "浄土真宗本願寺派 2020年の調査:『宗報』2021年3月号「「宗門寺院と戦争・平和問題」調査報告（その5）」"
 CHUO = "石町時の鐘: 東京都中央区「銅鐘 石町時の鐘」"
 
 
@@ -27,12 +28,12 @@ def build(ch):
         c.heading("鐘が、金属として集められた", 90, 64, 72)
         c.line([(240, 480), (1680, 480)], SILVER, 6)
         for x, a1, a2, tt in ((380, "1941年8月30日", "金属類回収令が出る", ch.at(1, "1941年")), (960, "9月1日", "実施", ch.at(1, "9月1日")),
-                              (1540, "1942年", "寺の鐘の供出が本格化", ch.at(2, "翌1942年"))):
+                              (1540, "1942年", "これ以降、全国で寺の鐘を供出", ch.at(2, "翌1942年"))):
             a = ramp(t, tt)
             c.circle(x, 480, 18, WHITE, a)
             c.text(x, 405, a1, 52, WHITE, "black", "mm", a, 5)
             c.text(x, 555, a2, 44, WHITE, "bold", "mm", a, 5)
-        c.text(960, 690, "大きな鐘は、金属回収の最大の標的だった", 60, WHITE, "serif", "mm", ramp(t, ch.at(2, "大きな鐘")), 6)
+        c.text(960, 690, "「梵鐘が最大の標的であったことは間違いないだろう」", 60, WHITE, "serif", "mm", ramp(t, ch.at(2, "梵鐘が")), 6)
 
     def survive(c, t):
         c.bg(bg)
@@ -116,7 +117,7 @@ def build(ch):
         c.text(960, 630, "調べてほしい、あなたの街の異変も", 48, WHITE, "bold", "mm", a)
         c.text(960, 705, "コメント欄で教えてください", 48, WHITE, "bold", "mm", a)
 
-    return [(0, war, SRC), (ch.cut(3), survive, HONGAN),
+    return [(0, war, SRC), (ch.cut(2), war, KAMAKURA), (ch.cut(3), survive, HONGAN),
             (ch.cut(5), koku, f"{CHUO}  |  {photo_credit('nihonbashi_snow')}"), (ch.cut(6), answer, CREDIT_MAP), (ch.cut(7), push, CREDIT_MAP),
             (ch.cut(9), subscribe, photo_credit("zojoji_newyear")), (ch.cut(10), ask, photo_credit("joya_mitsutera"))]
 

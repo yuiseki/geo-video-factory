@@ -31,11 +31,11 @@ from photos import photo_store  # noqa: E402
 UA = {"User-Agent": "geo-video-factory/1.0"}
 # 置く名前: (Wikimedia Commons のファイル名、使う章と場面)
 PHOTOS = {
-    "nihonbashi_snow": ("東都名所. , 日本橋雪中 - 広重画Nihonbashi Secchū - Hiroshige-ga - btv1b105267708.jpg", "第1章 江戸の町"),
-    "zojoji_newyear": ("New Year 2009 at Zojoji 18.jpg", "第5章 港区の寺"),
+    "nihonbashi_snow": ("東都名所. , 日本橋雪中 - 広重画Nihonbashi Secchū - Hiroshige-ga - btv1b105267708.jpg", "第1章と第9章 江戸の町"),
+    "zojoji_newyear": ("New Year 2009 at Zojoji 18.jpg", "第9章 チャンネル登録の呼びかけ"),
     "joya_kumagaya": ("Shōgan-ji temple, Kumagaya - Dec 31, 2023.jpg", "第4章 大みそかの寺"),
-    "joya_mitsutera": ("New Year's Eve Bell at Mitsutera Mido-Suji.jpg", "第8章 都会の除夜の鐘"),
-    "chionin_joya": ("除夜の鐘（2016年1月1日施行) 232617147 org.v1557176442.jpg", "第5章 知恩院の除夜の鐘"),
+    "joya_mitsutera": ("New Year's Eve Bell at Mitsutera Mido-Suji.jpg", "第9章 視聴者への問いかけ"),
+    "chionin_monks": ("Rinkacho, Higashiyama Ward, Kyoto, Kyoto Prefecture 605-0062, Japan - panoramio (2).jpg", "第5章 知恩院の除夜の鐘"),
     "chionin_1890": ("Grote klok in de Chion-in tempel in Kyoto, Japan, RP-F-2003-147-88.jpg", "第5章 知恩院の大鐘"),
     "haibutsu_burn": ("Haibutsu kishaku in the Meiji.jpg", "第6章 廃仏毀釈"),
     "haibutsu_bell": ("Nagane Tanaka Haibutsu Kishaku.jpg", "第6章 廃仏毀釈"),
@@ -43,7 +43,12 @@ PHOTOS = {
     "toyosu_wide": ("Toyosu IMG 5517.jpg", "第7章 豊洲"),
     "bell_tokyo": ("Anyo-ji bell tower 2025-08-03.jpg", "第1章 東京の寺の鐘楼"),
 }
-IRASUTOYA = ["joyanokane", "joyanokane_obousan", "job_obousan", "jinja_kannushi", "edojidai_man", "edojidai_woman",
+# Commons の日付が撮影日や刊行年でない物。根拠は調べた記録にある
+DATES = {
+    "haibutsu_burn": "1873〜74年（明治6〜7年）刊『開化乃入口』の挿絵。Commons の 1884 は合わない",
+    "joya_mitsutera": "撮影日は不明。Commons の 2024-08-17 は投稿の時刻",
+}
+IRASUTOYA = ["joyanokane", "joyanokane_obousan", "job_obousan", "edojidai_man", "edojidai_woman",
              "house_souon", "radio", "radio_happy_man", "kotatsu_couple", "window_nijumado_snow",
              "toshikoshi_soba_family", "meiwaku_bike_souon_night"]
 
@@ -88,7 +93,7 @@ def main() -> None:
             raise SystemExit(f"{title}: licence {lic!r} is not CC0 / PD / CC BY")
         row = {"source": "wikimedia_commons", "title": page["title"], "original_url": info["url"].split("?")[0],
                "landing_url": info["descriptionurl"], "license": lic, "license_url": m.get("LicenseUrl", {}).get("value", ""),
-               "creator": plain(m.get("Artist", {}).get("value", "")), "date": plain(m.get("DateTimeOriginal", {}).get("value", ""))}
+               "creator": plain(m.get("Artist", {}).get("value", "")), "date": DATES.get(name) or plain(m.get("DateTimeOriginal", {}).get("value", ""))}
         ref = photo_store.photo_ref(row)
         if photo_store.path(ref) is None:
             photo_store.put(row, get(info["thumburl"].split("?")[0]))

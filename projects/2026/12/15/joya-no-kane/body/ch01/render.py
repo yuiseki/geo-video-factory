@@ -41,7 +41,7 @@ def build(ch):
         c.bell(1230, 512, 118, INDOOR)
         c.heading("石町時の鐘", 90, 150, 88, ramp(t, ch.at(1, "石町時の鐘")))
         c.text(94, 268, "（こくちょう ときのかね）", 32, SILVER, alpha=ramp(t, ch.at(1, "石町時の鐘")))
-        c.text(94, 330, "いまの中央区 日本橋本石町にあった", 32, SILVER, alpha=ramp(t, ch.at(1, "日本橋")))
+        c.text(94, 330, "いまの日本橋本町と日本橋室町のあたりにあった", 32, SILVER, alpha=ramp(t, ch.at(1, "日本橋")))
         c.text(94, 378, "江戸の町に時刻を知らせる鐘", 32, SILVER, alpha=ramp(t, ch.at(1, "江戸の町")))
         if t > t1:
             c.text(94, 520, "鐘の音が届く町の数", 38, WHITE, alpha=ramp(t, t1))

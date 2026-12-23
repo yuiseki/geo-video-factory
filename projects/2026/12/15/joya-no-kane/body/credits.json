@@ -2,7 +2,7 @@
  "photos": [
   {
    "file": "nihonbashi_snow.jpg",
-   "scene": "第1章 江戸の町",
+   "scene": "第1章と第9章 江戸の町",
    "photo": "commons:東都名所._,_日本橋雪中_-_広重画Nihonbashi_Secchū_-_Hiroshige-ga_-_btv1b105267708.jpg",
    "title": "File:東都名所. , 日本橋雪中 - 広重画Nihonbashi Secchū - Hiroshige-ga - btv1b105267708.jpg",
    "creator": "Utagawa Hiroshige issei (1797-1858). Dessinateur du modèle",
@@ -14,7 +14,7 @@
   },
   {
    "file": "zojoji_newyear.jpg",
-   "scene": "第5章 港区の寺",
+   "scene": "第9章 チャンネル登録の呼びかけ",
    "photo": "commons:New_Year_2009_at_Zojoji_18.jpg",
    "title": "File:New Year 2009 at Zojoji 18.jpg",
    "creator": "Syced",
@@ -38,26 +38,26 @@
   },
   {
    "file": "joya_mitsutera.jpg",
-   "scene": "第8章 都会の除夜の鐘",
+   "scene": "第9章 視聴者への問いかけ",
    "photo": "commons:New_Year's_Eve_Bell_at_Mitsutera_Mido-Suji.jpg",
    "title": "File:New Year's Eve Bell at Mitsutera Mido-Suji.jpg",
    "creator": "Mr.ちゅらさん",
    "license": "CC0",
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "landing_url": "https://commons.wikimedia.org/wiki/File:New_Year%27s_Eve_Bell_at_Mitsutera_Mido-Suji.jpg",
-   "date": "2024-08-17 02:43:52",
+   "date": "撮影日は不明。Commons の 2024-08-17 は投稿の時刻",
    "changes": "切り抜き、縮小、明るさの調整"
   },
   {
-   "file": "chionin_joya.jpg",
+   "file": "chionin_monks.jpg",
    "scene": "第5章 知恩院の除夜の鐘",
-   "photo": "commons:除夜の鐘（2016年1月1日施行)_232617147_org.v1557176442.jpg",
-   "title": "File:除夜の鐘（2016年1月1日施行) 232617147 org.v1557176442.jpg",
-   "creator": "Photozou（フォト蔵） user karesansui",
-   "license": "CC BY 2.1 jp",
-   "license_url": "https://creativecommons.org/licenses/by/2.1/jp/deed.en",
-   "landing_url": "https://commons.wikimedia.org/wiki/File:%E9%99%A4%E5%A4%9C%E3%81%AE%E9%90%98%EF%BC%882016%E5%B9%B41%E6%9C%881%E6%97%A5%E6%96%BD%E8%A1%8C)_232617147_org.v1557176442.jpg",
-   "date": "2016-01-01",
+   "photo": "commons:Rinkacho,_Higashiyama_Ward,_Kyoto,_Kyoto_Prefecture_605-0062,_Japan_-_panoramio_(2).jpg",
+   "title": "File:Rinkacho, Higashiyama Ward, Kyoto, Kyoto Prefecture 605-0062, Japan - panoramio (2).jpg",
+   "creator": "Fumihiko Ueno",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "landing_url": "https://commons.wikimedia.org/wiki/File:Rinkacho,_Higashiyama_Ward,_Kyoto,_Kyoto_Prefecture_605-0062,_Japan_-_panoramio_(2).jpg",
+   "date": "Taken on 1 January 2011",
    "changes": "切り抜き、縮小、明るさの調整"
   },
   {
@@ -81,7 +81,7 @@
    "license": "CC0",
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "landing_url": "https://commons.wikimedia.org/wiki/File:Haibutsu_kishaku_in_the_Meiji.jpg",
-   "date": "1884",
+   "date": "1873〜74年（明治6〜7年）刊『開化乃入口』の挿絵。Commons の 1884 は合わない",
    "changes": "切り抜き、縮小、明るさの調整"
   },
   {
@@ -140,7 +140,6 @@
    "joyanokane.png",
    "joyanokane_obousan.png",
    "job_obousan.png",
-   "jinja_kannushi.png",
    "edojidai_man.png",
    "edojidai_woman.png",
    "house_souon.png",

@@ -23,7 +23,7 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent
@@ -64,7 +64,7 @@ MUTED = (158, 160, 170)         # 補助ラベル
 CREDIT = (
     "寺の位置: 国土地理院 地理院地図Vector（寺院記号 66,285 点）を加工  |  "
     "人口: 令和2年国勢調査 250mメッシュ（総務省統計局）  |  "
-    "行政界: jp-admin-2026-09（e-Stat 境界データを加工）"
+    "県の境と海岸線: e-Stat 令和2年国勢調査 境界データを加工"
 )
 
 FONT_CANDIDATES = {
@@ -532,19 +532,36 @@ def load_pref_rings(path: Path, pref_code: str) -> list[np.ndarray]:
     return rings
 
 
-def overlay_outline(im: Image.Image, view: MapView, rings: list[np.ndarray], color=WHITE, width: int = 4) -> Image.Image:
-    out = im.convert("RGBA")
-    ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(ov)
-    for ring in rings:
-        x, y = view.xy(ring[:, 1], ring[:, 0])
-        if x.max() < 0 or x.min() > view.w or y.max() < 0 or y.min() > view.h:
-            continue
-        pts = list(zip(x.tolist(), y.tolist()))
-        d.line(pts + [pts[0]], fill=PANEL_DARK + (230,), width=width + 4, joint="curve")
-        d.line(pts + [pts[0]], fill=color + (255,), width=width, joint="curve")
-    out.alpha_composite(ov)
-    return out.convert("RGB")
+def overlay_outline(im: Image.Image, view: MapView, rings: list[np.ndarray], others: list[np.ndarray], color=WHITE,
+                    width: int = 4) -> Image.Image:
+    """rings (1 つの都道府県の陸) の外周の線。
+
+    ほかの都道府県 (others) の陸に接する所は太い線、海に面した所は細い線にする。
+    海岸まで太くすると、埋立地と運河の並ぶ港が線で埋まる。海の上には線を引かない。
+    """
+    def visible(rs: list[np.ndarray]) -> list[list[tuple[float, float]]]:
+        out = []
+        for r in rs:
+            x, y = view.xy(r[:, 1], r[:, 0])
+            if x.max() >= 0 and x.min() <= view.w and y.max() >= 0 and y.min() <= view.h:
+                out.append(list(zip(x.tolist(), y.tolist())))
+        return out
+
+    near = Image.new("L", im.size, 0)
+    dn = ImageDraw.Draw(near)
+    for pts in visible(others):
+        dn.polygon(pts, fill=255)
+    near = near.filter(ImageFilter.MaxFilter(4 * width - 1))
+    out = im.convert("RGB")
+    own = visible(rings)
+    for extra, col, a in ((4, PANEL_DARK, 230), (0, color, 255)):
+        border, coast = Image.new("L", im.size, 0), Image.new("L", im.size, 0)
+        for layer, w in ((border, width + extra), (coast, width // 2 + extra // 2)):
+            d = ImageDraw.Draw(layer)
+            for pts in own:
+                d.line(pts + [pts[0]], fill=a, width=w, joint="curve")
+        out.paste(col, (0, 0), ImageChops.lighter(ImageChops.multiply(border, near), coast))
+    return out
 
 
 def overlay_temple_dots(im: Image.Image, view: MapView, t_lon: np.ndarray, t_lat: np.ndarray, radius: int) -> Image.Image:
@@ -619,6 +636,7 @@ class JoyaOpening:
         self.polys_low = load_polygons(CACHE / "joya_jp_low.json")
         self.polys_hi = load_polygons(CACHE / "joya_jp_hi.json")
         self.tokyo_rings = load_pref_rings(CACHE / "joya_jp_hi.json", "13")
+        self.other_rings = [r for c in ("08", "11", "12", "14", "19") for r in load_pref_rings(CACHE / "joya_jp_hi.json", c)]
         self._build_bases()
 
     def at(self, key: str, kana_prefix: str | None = None) -> float:
@@ -639,7 +657,7 @@ class JoyaOpening:
         coast, _ = render_coast_canvas(self.v_tokyo, self.polys_hi, grid_step=0.0, coast_width=2, halo_blur=10)
         im = self._mesh(coast, self.v_tokyo)
         im = overlay_temple_dots(im, self.v_tokyo, self.t_lon, self.t_lat, radius=2)
-        im = overlay_outline(im, self.v_tokyo, self.tokyo_rings, WHITE, 4)
+        im = overlay_outline(im, self.v_tokyo, self.tokyo_rings, self.other_rings, WHITE, 4)
         lx, ly = self.v_tokyo.xy(35.835, 139.06)     # 都の西の、人の住むマスが無い山の上に名前を置く
         draw_text(ImageDraw.Draw(im, "RGBA"), (float(lx), float(ly)), "東京都", 56, kind="serif_b", fill=WHITE, anchor="mm", stroke=6)
         self.tokyo_base = add_left_scrim(im, width=800, max_alpha=0.94, solid_width=620)

@@ -6,8 +6,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import *  # noqa: E402,F403
 
-SOUMU = "音の減り方: 総務省「音響の基礎」"
-PRECIOUS = "鐘の音の大きさの目安: テレビ番組の計測を紹介した Precious.jp の記事"
+SOUMU = "音の性質: 加来治郎（小林理学研究所）「音響の基礎：音の発生と伝搬」（総務省の公開資料）"
+PRECIOUS = "鐘の音の大きさ: テレビ番組の計測を伝えた Precious.jp「なぜ除夜の鐘は「うるさい」と言われるようになったのか？」"
 MODEL = "届く距離: この動画の計算（音の減り方、夜の騒音、建物の仮定から）"
 KANKYO = "基準: 環境省「騒音に係る環境基準について」"
 ROAD = SILVER
@@ -222,7 +222,7 @@ def build(ch):
 
     return [(0, intro, MODEL), (ch.cut(1), halve, SOUMU), (ch.cut(2), curves, f"{SOUMU}  |  {CREDIT_IRA}"),
             (ch.cut(4), loud, PRECIOUS), (ch.cut(7), low, SOUMU),
-            (ch.cut(9), inversion, "逆転層と音: アラスカ大学フェアバンクス校 Geophysical Institute  |  " + CREDIT_IRA),
+            (ch.cut(9), inversion, "逆転層と音: アラスカ大学フェアバンクス校「Jets in the Living Room? Blame Inversions」  |  " + CREDIT_IRA),
             (ch.cut(11), block, CREDIT_IRA), (ch.cut(12), standard, KANKYO), (ch.cut(13), city, MODEL),
             (ch.cut(14), cond, CREDIT_POP), (ch.cut(15), reach, MODEL)]
 
