@@ -11,8 +11,8 @@ CACHE = jan01.sun.CACHE
 
 
 @unittest.skipUnless(
-    (CACHE / "mesh.npz").exists() and (CACHE / "photos/hatsuhi.jpg").exists(),
-    "ローカルの人口、海岸線、写真が必要",
+    (CACHE / "mesh.npz").exists() and (CACHE / "coast.npz").exists(),
+    "ローカルの人口と海岸線が必要",
 )
 class Jan01(unittest.TestCase):
     def test_band_matches_chapter_4(self):
@@ -23,6 +23,11 @@ class Jan01(unittest.TestCase):
         west, cape = 6 * 60 + 46, float(jan01.sun.sunrise(*jan01.NOSAPPU))
         self.assertLess(jan01.APPROACH, west)
         self.assertGreater(cape, west)  # 東の岬は負ける
+
+    def test_real_sun_is_wholly_below_the_horizon(self):
+        top = jan01.RADIUS * jan01.APPARENT_LIFT - jan01.RADIUS
+        self.assertGreater(top, 17)  # 地平線と、下の太陽の上の端の間が見える
+        self.assertLess(jan01.HORIZON + top + 2 * jan01.RADIUS, 720)
 
     def test_render(self):
         with TemporaryDirectory(dir=Path.home() / ".cache") as folder:

@@ -36,7 +36,7 @@
 ・人数と地図の線は、国立天文台の定義を使ってこの動画が計算した推定です。国立天文台が作成した図ではありません。
 ・初日の出を拝む習慣の始まりを示す史料は、見つかりませんでした。引用した1803年の本は、その年にはもう習慣があったことを示す物です。
 ・列車の時刻は、2026年12月に発表されていた予定です。
-・海と太陽の絵、塔、地球の丸みや光の曲がりの図、日付変更線は、模式図や概形です。
+・海と太陽の絵、塔、地球の丸みや光の曲がりの図、日付変更線は、模式図や概形です。サムネイルの地球と太陽の図も模式図です。
 
 ■ 出典：時刻と天文
 ・日の出の時刻：国立天文台 暦計算室「初日の出情報」「こよみの計算」「各地のこよみ」、こよみ用語解説 https://eco.mtk.nao.ac.jp/koyomi/
@@ -67,7 +67,6 @@
 ・元日の海の鳥居（2枚）：掛川市 観光・CP課「初日の出スポットの写真」、CC BY 4.0。出典：掛川市ウェブサイト（https://www.city.kakegawa.shizuoka.jp/opendata/dataset/11580.html ）を加工して作成
 https://commons.wikimedia.org/wiki/File:2018_nen_Gantan_Hatsuhinode_20180101_2.jpg
 https://commons.wikimedia.org/wiki/File:2017_nen_Gantan_Hatsuhinode_20170101.jpg
-・サムネイルの鳥居と太陽の写真：上の掛川市の写真の1枚目を切り抜き、色を調整し、文字を入れて作成
 ・「Kiritimati or Christmas Island」Calvin Smith、CC BY 2.0 https://commons.wikimedia.org/wiki/File:Kiritimati_or_Christmas_Island_(14376735445).jpg
 ・「Mt. Fuji sunrise Sep 2 502am」Photos of Japan、CC0 https://commons.wikimedia.org/wiki/File:Mt._Fuji_sunrise_Sep_2_502am.jpg
 ・「Aerial-View-Minamitori-Island-1987」Don Sutherland, U.S. Air Force、1987年、パブリックドメイン https://commons.wikimedia.org/wiki/File:Aerial-View-Minamitori-Island-1987.jpg

@@ -1,4 +1,4 @@
-"""1月1日 初日の出の回の v5.1 サムネイル 3 案。負ける東の岬、1 分間の人数、見えている太陽を問う。"""
+"""1月1日 初日の出の回の v5.1 サムネイル 3 案。負ける東の岬、1 分間の人数、本物の太陽の位置を問う。"""
 
 import numpy as np
 import thumbnail_v51 as v51
@@ -8,7 +8,8 @@ from v5_jan01 import NOSAPPU, minute_mask, sun
 SLUG = "2027-01-01-first-sunrise"
 LINE = "#e0301e"  # 日の出の線と、日の出を迎えた区画。見出しの色ではない
 APPROACH = 6 * 60 + 36  # 日の出の線がまだ本土のどこにも届いていない時刻
-PHOTO_SUN = (1020, 915)  # 掛川市の写真の中の太陽
+APPARENT_LIFT = 35 / 16  # 地平線での浮き上がり (約 35 分角) を、太陽の半径 (約 16 分角) で割った値
+HORIZON, RADIUS, EARTH = 386, 98, 1700
 
 
 def archive():
@@ -51,20 +52,39 @@ def observation():
     return v51.observe(im, "初日の出", "1分で何人？")
 
 
-def mystery(scale=0.68):
-    """元日の海の太陽。見えている太陽は、空気が浮き上がらせた像。"""
-    photo = Image.open(sun.CACHE / "photos/hatsuhi.jpg").convert("RGB")
-    x0 = min(max(PHOTO_SUN[0] - 700 / scale, 0), photo.width - 1280 / scale)
-    y0 = PHOTO_SUN[1] - 590 / scale
-    photo = photo.transform(
-        v51.SIZE, Image.Transform.AFFINE, (1 / scale, 0, x0, 0, 1 / scale, y0), Image.Resampling.BICUBIC
-    )
-    # 朝焼けの黄土色を、本編の太陽の色 (朱) に寄せる。
-    a = np.asarray(photo, "f4")
-    warm = np.clip(a[..., 0] - a[..., 2], 0, None)
-    a = a + warm[..., None] * np.array([0.05, -0.30, 0.04], "f4")
-    photo = Image.fromarray(np.clip(a * 1.15, 0, 255).astype("uint8"))
-    return v51.ask(photo, ("初日の出は", v51.INK), ("本物？", v51.RED))
+def mystery():
+    """地球の断面。地平線の上に見えている太陽と、同じ瞬間に地平線の下にある本当の太陽。
+
+    太陽の大きさと 2 つのずれの比は実際のとおり。地球の丸みと鳥居の大きさは模式図。
+    """
+    w, h = v51.SIZE
+    x, low = 780, round(HORIZON + RADIUS * APPARENT_LIFT)
+    yy, xx = np.mgrid[0:h, 0:w].astype("f4")
+
+    def blend(a, b, t):
+        return np.array(a, "f4") + (np.array(b, "f4") - np.array(a, "f4")) * np.clip(t, 0, 1)[..., None]
+
+    near = np.exp(-np.hypot((xx - x) / 2.4, yy - HORIZON) / 170)
+    im = Image.fromarray(blend((255, 214, 196), (255, 128, 92), near * 1.2).astype("uint8"))
+    # 縁をなめらかにするため、4 倍で描いて縮める。
+    big = im.resize((w * 4, h * 4))
+    d = ImageDraw.Draw(big)
+
+    def disc(cx, cy, r, fill):
+        d.ellipse([4 * v for v in (cx - r, cy - r, cx + r, cy + r)], fill=fill)
+
+    disc(x, HORIZON, RADIUS + 9, "white")
+    disc(x, HORIZON, RADIUS, LINE)
+    disc(x, HORIZON + EARTH, EARTH + 9, "white")
+    disc(x, HORIZON + EARTH, EARTH, "#123c35")
+    disc(x, low, RADIUS + 9, "white")
+    disc(x, low, RADIUS, LINE)
+    ground = HORIZON + (x - 330) ** 2 / (2 * EARTH)  # 鳥居の足もと
+    for left, top, right, bottom in (
+        (248, -138, 412, -118), (266, -96, 394, -82), (284, -120, 300, 12), (360, -120, 376, 12)
+    ):
+        d.rectangle([4 * v for v in (left, ground + top, right, ground + bottom)], fill=v51.INK)
+    return v51.ask(big.resize((w, h), v51.LANCZOS), ("本物の太陽は", v51.INK), ("下？", v51.RED), seal=(92, 378))
 
 
 def render(root):
