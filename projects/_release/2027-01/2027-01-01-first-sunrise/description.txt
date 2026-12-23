@@ -1,0 +1,77 @@
+本土のいちばん東にある納沙布岬に、日本でいちばん早い初日の出は来ません。では、2027年の元日、日本でいちばん早い初日の出はどこで見られるのでしょうか。
+
+国立天文台の日の出の時刻をもとに、平地、山の上、離島の3つの条件で答えを探しました。さらに、2020年の国勢調査で人が住んでいた約17万8千か所の区画について、日の出の時刻を1つずつ計算し、日本の人たちが初日の出を迎える順番を地図に重ねました。
+
+■ チャプター
+0:00 東の岬に、いちばん早い初日の出は来ない
+0:27 本土の平地で、いちばん早いのは？
+2:27 高い所に登れば、もっと早い？
+3:52 離島まで入れると、どこまで早くなる？
+5:50 日本人の半分が迎えるのは、何時何分？
+7:32 日本の時計は、2つあった？
+8:57 昇った太陽は、本当にそこにある？
+9:49 冬至を過ぎたのに、朝が遅くなる？
+10:58 初日の出を見る習慣は、いつから？
+12:39 世界でいちばん早い初日の出は？
+14:08 あなたの街の初日の出は、何時何分？
+
+この動画が面白かったら、チャンネル登録と高評価をお願いします。あなたの街の初日の出の時刻と、あなたの街で見つけた異変を、コメントで教えてください。次に調べてほしい地理の謎もお待ちしています。
+
+■ 2027年の初日の出を調べた結果
+・本土の平地でいちばん早いのは、犬吠埼の6時46分。納沙布岬は6時49分
+・本土の山の上でいちばん早いのは、富士山頂の6時42分。同じ場所が標高0mなら6時54分
+・離島まで入れると、いちばん早いのは南鳥島の5時27分。いちばん遅いのは与那国島の7時32分
+・東京は6時50分、東京スカイツリーの高さ450mでは6時46分
+・6時50分からの1分間に初日の出を迎える人は、約1,622万人。7時までに、日本人の半分が迎え終わる
+・東京の日の出がいちばん遅いのは元日ではなく、6時51分が続く1月2日から13日
+・人が定住する場所で世界でいちばん早いのは、ニュージーランドのピット島。日本時間の午前1時5分ごろ
+
+■ 計算について
+・日の出は、太陽の上の端が地平線にそろう時刻です。時刻は、ことわりのない限り標高0mの値で、山や建物が太陽をさえぎる効果は入れていません。東に山や建物があると、太陽が見えるのは遅くなります。
+・大気が光を曲げる角度（大気の屈折）は、約35分角の決まった値としています。実際の角度は、その日の気温や気圧で変わります。
+・天気は考えていません。人数は、その時刻に日の出を迎える場所に住む人の数で、実際に初日の出を見る人の数ではありません。
+・富士山頂は、標高3,776mの高さから、さえぎる物のない地平線を見る条件です。高い所の時刻は、計算のしかたで2分ほど変わります。
+・南鳥島は標高0mの条件です。一般の人は上陸できないので、見に行ける場所の順位ではありません。
+・「本土」は、北海道、本州、四国、九州です。
+・人数と地図の線は、国立天文台の定義を使ってこの動画が計算した推定です。国立天文台が作成した図ではありません。
+・初日の出を拝む習慣の始まりを示す史料は、見つかりませんでした。引用した1803年の本は、その年にはもう習慣があったことを示す物です。
+・列車の時刻は、2026年12月に発表されていた予定です。
+・海と太陽の絵、塔、地球の丸みや光の曲がりの図、日付変更線は、模式図や概形です。
+
+■ 出典：時刻と天文
+・日の出の時刻：国立天文台 暦計算室「初日の出情報」「こよみの計算」「各地のこよみ」、こよみ用語解説 https://eco.mtk.nao.ac.jp/koyomi/
+・国立天文台 暦Wiki「日の出入りの早い場所・遅い場所」「標準時」 https://eco.mtk.nao.ac.jp/koyomi/wiki/
+・国立天文台 よくある質問「初日の出が日本でいちばん早い場所はどこ？」 https://www.nao.ac.jp/faq/a0106.html
+・米国海軍天文台「First Sunrise of the New Year」 https://aa.usno.navy.mil/faq/first_sunrise
+
+■ 出典：地図と人口（動画とサムネイル）
+・人口：「令和2年国勢調査 地域メッシュ統計（1kmメッシュ）」（総務省統計局）を加工して作成。出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）
+・日本の輪郭（画面の「海岸線」）：「国土数値情報（行政区域データ）」（国土交通省、2021年1月1日時点）を加工して作成 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2021.html
+・地球の画像：NASA Earth Observatory「Blue Marble: Next Generation」（2004年8月）を加工 https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/
+
+■ 出典：場所と歴史
+・東京スカイツリー公式サイト「フロアガイド」 https://www.tokyo-skytree.jp/floor/
+・国土交通省「南鳥島の概要」 https://www.mlit.go.jp/common/001025383.pdf
+・気象庁 南鳥島気象観測所「南鳥島の位置」 https://www.data.jma.go.jp/minamitorishima/mcmap.html 「よくある質問」 https://www.data.jma.go.jp/minamitorishima/faq.html
+・国立公文書館ニュース Vol.10「あの日の公文書」 https://www.archives.go.jp/naj_news/10/anohi.html
+・e-Gov 法令検索「明治二十八年勅令第百六十七号」 https://laws.e-gov.go.jp/law/128IO0000000167
+・引用「深川洲崎にて日の出を拝する人、明七ツ時頃より群集す。」：『増補江戸年中行事』享和3年（1803年）版。原本ではなく、三田村鳶魚『江戸年中行事』（春陽堂、1927年）173頁の翻刻を、国立国会図書館デジタルコレクションで見ました https://dl.ndl.go.jp/pid/1464045/1/104
+・斎藤月岑『東都歳事記』（1838年。博文館の1893年刊を、国立国会図書館デジタルコレクションで確認） https://dl.ndl.go.jp/pid/764254/1/12
+・JR東日本「お正月の風物詩『初詣』誕生と鉄道会社のかかわり」 https://media.jreast.co.jp/articles/2440
+明治18年1月2日の新聞『東日』（東京日日新聞）と、平山昇『鉄道が変えた社寺参詣』（交通新聞社、2012年）の内容は、このJR東日本の記事を通して読みました。新聞の紙面と本の本文は確認していません。
+・JR東日本「【2027】特急『犬吠初日の出』で行く！」 https://media.jreast.co.jp/articles/7079
+・R. H. van Gent「A History of the International Date Line」（ユトレヒト大学） https://webspace.science.uu.nl/~gent0113/idl/idl_recent.htm
+
+■ 出典：写真（切り抜き、拡大し、一部を暗くして、文字と図を重ねて使用）
+・犬吠埼灯台（© Keisuke_U / FIND/47、クリエイティブ・コモンズ・ライセンス【表示4.0 国際】）を改変して作成 https://search.find47.jp/ja/i/o0BXv
+・元日の海の鳥居（2枚）：掛川市 観光・CP課「初日の出スポットの写真」、CC BY 4.0。出典：掛川市ウェブサイト（https://www.city.kakegawa.shizuoka.jp/opendata/dataset/11580.html ）を加工して作成
+https://commons.wikimedia.org/wiki/File:2018_nen_Gantan_Hatsuhinode_20180101_2.jpg
+https://commons.wikimedia.org/wiki/File:2017_nen_Gantan_Hatsuhinode_20170101.jpg
+・サムネイルの鳥居と太陽の写真：上の掛川市の写真の1枚目を切り抜き、色を調整し、文字を入れて作成
+・「Kiritimati or Christmas Island」Calvin Smith、CC BY 2.0 https://commons.wikimedia.org/wiki/File:Kiritimati_or_Christmas_Island_(14376735445).jpg
+・「Mt. Fuji sunrise Sep 2 502am」Photos of Japan、CC0 https://commons.wikimedia.org/wiki/File:Mt._Fuji_sunrise_Sep_2_502am.jpg
+・「Aerial-View-Minamitori-Island-1987」Don Sutherland, U.S. Air Force、1987年、パブリックドメイン https://commons.wikimedia.org/wiki/File:Aerial-View-Minamitori-Island-1987.jpg
+・「Yonaguni Island ISS039」NASA、パブリックドメイン https://commons.wikimedia.org/wiki/File:Yonaguni_Island_ISS039.jpg
+・ライセンス：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ 、CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+
+声：VOICEVOX:四国めたん
