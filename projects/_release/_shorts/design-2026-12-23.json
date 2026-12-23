@@ -16,7 +16,8 @@
       "number_in_title": false,
       "principles": [
         "数量の問い"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": "2026-12-18-roads-to-the-moon"
   },
@@ -38,7 +39,8 @@
       "principles": [
         "なぜ",
         "新幹線"
-      ]
+      ],
+      "terrain": "灰色"
     },
     "related_long": null
   },
@@ -60,7 +62,8 @@
       "principles": [
         "もしも",
         "数量の問い"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": "2026-12-16-centre-of-japan"
   },
@@ -81,7 +84,8 @@
       "number_in_title": true,
       "principles": [
         "数量の問い"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": null
   },
@@ -102,7 +106,8 @@
       "number_in_title": false,
       "principles": [
         "なぜ"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": "2026-12-18-roads-to-the-moon"
   },
@@ -123,7 +128,8 @@
       "number_in_title": false,
       "principles": [
         "なぜ"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": "2026-12-22-east-west-lines"
   },
@@ -144,7 +150,8 @@
       "number_in_title": false,
       "principles": [
         "もしも"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": "2026-12-18-roads-to-the-moon"
   },
@@ -166,7 +173,8 @@
       "principles": [
         "なぜ",
         "新幹線"
-      ]
+      ],
+      "terrain": "灰色"
     },
     "related_long": null
   },
@@ -187,7 +195,8 @@
       "number_in_title": false,
       "principles": [
         "なぜ"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": "2026-12-23-white-christmas-odds"
   }

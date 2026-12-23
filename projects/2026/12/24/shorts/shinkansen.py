@@ -31,10 +31,13 @@ r.SPEC.update(
 
 
 
+r.TINTED |= {n: 1 for n in r.SPEC if n.startswith("shinkansen-")}
+
+
 def lowland(names=("shinkansen-ueno", "shinkansen-omiya", "shinkansen-alps", "shinkansen-biwa")):
     """海面より低い土地 (東京の東、名古屋の西) を、海でなく陸として下絵に描く。値の無い画素だけが海。琵琶湖は水面として抜く。"""
     for name in names:
-        f = OUT / f"railways-{name}.png"
+        f = r.base_file(name)
         if f.exists():
             continue
         real = r.dem
@@ -55,7 +58,7 @@ def lowland(names=("shinkansen-ueno", "shinkansen-omiya", "shinkansen-alps", "sh
 
         r.dem = Lifted
         try:
-            a, g = r.relief(*r.SPEC[name])
+            a, g = r.relief(*r.SPEC[name], r.TINTED[name])
         finally:
             r.dem = real
         Image.fromarray(a).save(f)
@@ -406,8 +409,6 @@ def longest(j, u):
         far = fit(139.95, 41.08, 140.8, 41.74, (90, 130, 930, 980))
         cam = drift(far, u, 0.05)
         a = shot("shinkansen-tsugaru", cam)
-        for x, y, n in ((140.43, 41.02, "青森"), (140.1, 41.62, "北海道")):
-            put(a, *xy(cam, (x, y)), n, 60, GREY)
         p, e = xy(cam, p0), xy(cam, st)
         line(a, p, ICE, 16)
         run(a, p, (u * 1.1 + 0.03) % 1)
@@ -770,11 +771,6 @@ def tokaido(j, u):
         q = seg(u, 0.42, 0.54)
         put(a, 940, base - km[order[0]] * k - 130, "米原〜京都", 72, CORAL, q, "r")
         put(a, 940, base - km[order[0]] * k - 50 + 3 * math.sin(u * 20), "約68km", 74, CORAL, q, "r")
-        assert names[order[1]] == "新横浜"
-        q = seg(u, 0.62, 0.74)
-        y = base - km[order[1]] * k
-        put(a, 60, y - 130, "2位 新横浜〜小田原", 50, WHITE, q, "l")
-        put(a, 60, y - 56, "約51km", 72, WHITE, q, "l")
         return a
     a = blank()
     e = np.array([(860, 330), (130, 560)])

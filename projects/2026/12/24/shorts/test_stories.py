@@ -102,6 +102,31 @@ def test_capped():
     assert "東海道という題材" in question1(marks, ["loop-line", "sekigahara"])
 
 
+def test_terrain():
+    """地形の下絵を呼ぶ回と、配色の札が合う。"""
+    import re
+    from judge import TAGS, TERRAIN
+    import railways as r
+    import shinkansen as s
+    from voices import stories as all_
+
+    fn = {"kanmon": s.kanmon, "longest-gap": s.longest, "shortest-gap": s.shortest, "tokaido-gap": s.tokaido,
+          "tokyo-nagoya": s.tokyo_nagoya, "hokuriku-detour": r.hokuriku, "loop-line": r.loop_line,
+          "sekigahara": r.sekigahara, "route12": r.route12, "ogasawara": r.ogasawara, "total-594": r.total,
+          "tokyo-no-station": r.no_station, "new-line": r.new_line, "straightest": r.straightest, "okinawa-city": r.okinawa}
+    import inspect
+
+    for k, f in fn.items():
+        src = inspect.getsource(f) + (inspect.getsource(s.strait_map) if k == "kanmon" else "")
+        used = {n for n in re.findall(r'shot\("([^"]+)"', src) if isinstance(r.SPEC[n][5], int)}
+        if k in ("ogasawara", "tokyo-no-station"):  # 左上の小さな枠の沖縄だけなので、地形なしと数える
+            used -= {"okinawa"}
+        assert bool(used) == (k in TERRAIN), (k, used)
+        if TERRAIN.get(k) == "緑と茶":
+            assert used <= set(r.TINTED), (k, used)
+    assert set(TERRAIN) <= set(TAGS) and len(all_) == len(TAGS)
+
+
 def test_quantity():
     from judge import quantity, summary
 

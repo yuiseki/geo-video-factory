@@ -59,6 +59,11 @@ def quantity(title):
     return dict(answer=answer, number_in_title=bool(re.search(r"\d", title)))
 
 
+# 地形の下絵の配色。ここに無い回は、地形を使わない
+TERRAIN = dict.fromkeys(("sekigahara", "loop-line", "straightest", "hokuriku-detour"), "灰色") | dict.fromkeys(
+    ("new-line", "okinawa-city", "kanmon", "longest-gap", "route12", "shortest-gap", "tokaido-gap", "tokyo-nagoya"),
+    "緑と茶")
+
 # 題材の似た 2 本の組。左が数量の問い、右が「なぜ」か「もしも」
 PAIRS = (("longest-gap", "tokaido-gap"), ("tokyo-nagoya", "kanmon"), ("tokyo-no-station", "okinawa-city"),
          ("ogasawara", "route12"), ("highway-earth", "bridges"), ("three-dates", "hours-49"))
@@ -199,6 +204,7 @@ def main(root):
                   "新幹線の外" if "新幹線" not in two else None,
                   "新幹線 x " + ("数量の問い" if "数量の問い" in two else "なぜ") if "新幹線" in two else None,
                   "数量の問い x 新幹線の外" if "数量の問い" in two and "新幹線" not in two else None,
+                  "地形: " + TERRAIN.get(k, "なし"),
                   "題に数が入る" if q["number_in_title"] else None):
             if g:
                 groups.setdefault(g, []).append(k)

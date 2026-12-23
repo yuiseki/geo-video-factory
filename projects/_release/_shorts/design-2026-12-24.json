@@ -16,7 +16,8 @@
       "number_in_title": false,
       "principles": [
         "なぜ"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": "2026-12-23-white-christmas-odds"
   },
@@ -37,7 +38,8 @@
       "number_in_title": false,
       "principles": [
         "もしも"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": "2026-12-18-roads-to-the-moon"
   },
@@ -58,7 +60,8 @@
       "number_in_title": true,
       "principles": [
         "なぜ"
-      ]
+      ],
+      "terrain": "緑と茶"
     },
     "related_long": null
   },
@@ -79,7 +82,8 @@
       "number_in_title": true,
       "principles": [
         "なぜ"
-      ]
+      ],
+      "terrain": "緑と茶"
     },
     "related_long": null
   },
@@ -102,7 +106,8 @@
         "もしも",
         "数量の問い",
         "新幹線"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": null
   },
@@ -124,7 +129,8 @@
       "principles": [
         "なぜ",
         "新幹線"
-      ]
+      ],
+      "terrain": "緑と茶"
     },
     "related_long": null
   },
@@ -146,7 +152,8 @@
       "principles": [
         "数量の問い",
         "新幹線"
-      ]
+      ],
+      "terrain": "緑と茶"
     },
     "related_long": null
   },
@@ -167,7 +174,8 @@
       "number_in_title": true,
       "principles": [
         "もしも"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": "2026-12-24-santa-delivers-japan"
   },
@@ -188,7 +196,8 @@
       "number_in_title": false,
       "principles": [
         "なぜ"
-      ]
+      ],
+      "terrain": "なし"
     },
     "related_long": "2026-12-24-santa-delivers-japan"
   }

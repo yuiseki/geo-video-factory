@@ -314,6 +314,16 @@ SPEC = {  # 西, 南, 東, 北, 横の画素, 標高のズーム (数でなけ�
 }
 
 
+# 標高を緑と茶で塗る下絵 (2026/12/22/shorts/terrain.py と同じ配色)。ここに無い地形は灰色のまま。
+TINTED = {"minakami": 0.62, "loop": 0.62, "hokkaido": 1, "bibai": 1, "tokachi": 1, "okinawa": 1}  # 値は明るさ
+HYPSO = np.array([[41, 102, 94], [80, 137, 104], [156, 166, 119], [157, 134, 115], [243, 244, 244.0]])
+METRES = [0, 260, 850, 1600, 3300]
+
+
+def base_file(name):
+    return OUT / f"railways-{name}{'-tinted' if name in TINTED else ''}.png"
+
+
 def dem(z):
     sys.path.insert(0, str(REPO / "projects/_ideas/shinkansen-detours/trial"))
     import terrain
@@ -325,7 +335,7 @@ def dem(z):
     return terrain.Dem(z)
 
 
-def relief(west, south, east, north, w, z, high):
+def relief(west, south, east, north, w, z, high, tinted=0):
     k = w / (east - west)
     h = round((merc(north) - merc(south)) * k)
     grid, lons, lats = dem(z).grid(west - 0.01, south - 0.01, east + 0.01, north + 0.01)
@@ -348,6 +358,8 @@ def relief(west, south, east, north, w, z, high):
     shade = np.clip(0.5 + (dx - dy) * 0.9 * max(1, metres / 60), 0, 1)[..., None]
     t = np.clip(g / high, 0, 1)[..., None]
     c = (np.array([62, 60, 66.0]) + np.array([78, 74, 64.0]) * t) * (0.45 + 0.85 * shade)
+    if tinted:
+        c = np.stack([np.interp(g, METRES, q) for q in HYPSO.T], -1) * (0.36 + 0.84 * shade) * tinted
     c[sea] = rgb(BG)
     return np.clip(c, 0, 255).astype(np.uint8), g
 
@@ -469,14 +481,14 @@ def with_roads(a, west, north, k):
 def layer(name):
     """下絵と、その半分ずつの縮小。無ければ作って out/ に置く。"""
     west, south, east, north, w, z, high = SPEC[name]
-    f = OUT / f"railways-{name}.png"
+    f = base_file(name)
     if not f.exists():
         if z is None:
             a = flat(west, south, east, north, w)
         elif isinstance(z, str):
             a = towns(west, south, east, north, w, z)
         else:
-            a, g = relief(west, south, east, north, w, z, high)
+            a, g = relief(west, south, east, north, w, z, high, TINTED.get(name, 0))
             if name in ("bibai", "tokachi"):
                 a = with_roads(a, west, north, w / (east - west))
             if name == "nagano":  # 標高 2,000 m 以上の所
@@ -1234,7 +1246,7 @@ def route12(j, u):
         for e, h in zip(xy(cam, p), north):
             if not h and far > 0:
                 ring(a, *e.mean(0), (20 + 5 * math.sin(u * 24)) * far, WHITE, 5)
-        tag(a, 60, 110, "10km以上まっすぐ", 54, WHITE, 1, "l")
+        tag(a, 60, 110, "10km以上まっすぐ", 66, WHITE, 1, "l")
         tag(a, 60, 215, f"{n}本", 130, WHITE, 1, "l")
         w = 470
         f = seg(u, 0.42, 0.6)
@@ -1731,8 +1743,8 @@ def new_line(j, u):
             tag(a, 600, 330, "長いトンネル", 84, WHITE, seg(u, 0.6, 0.72))
         dot(a, *s, 14, WHITE)
         dot(a, *e, 14, WHITE)
-        tag(a, s[0] - 30, s[1] + 30, "水上駅", 54, WHITE, 1, "r")
-        tag(a, e[0] + 30, e[1] - 40, "越後中里駅", 54, WHITE, 1, "l")
+        tag(a, s[0] - 30, s[1] + 30, "水上駅", 68, WHITE, 1, "r")
+        tag(a, e[0] + 30, e[1] - 40, "越後中里駅", 68, WHITE, 1, "l")
         return a
     if j == 2:
         a = blank()
@@ -1968,7 +1980,7 @@ def okinawa(j, u):
             x, y = 125 + 125 * (i % 7), 330 + 200 * (i // 7)
             hop = 16 * max(0, math.sin(u * 14 - i * 0.5))
             person(a, x, y - hop, 2.5, CORAL)
-        tag(a, 60, 660, "1人が1万人", 50, GREY, 1, "l")
+        tag(a, 60, 660, "1人が1万人", 60, GREY, 1, "l")
         tag(a, 60, 860, "駅", 170, ICE, 1, "l")
         q = seg(u, 0.18, 0.32)
         tag(a, 250, 860, "0", 230, ICE, q, "l")
