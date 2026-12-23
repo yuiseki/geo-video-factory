@@ -28,7 +28,8 @@
 
 ## はじめから作る
 
-1. `python3 ../trial/09_export_render_cache.py --admin <jp-admin-2026-09 の data> --boundary <estat-boundary-2020 の data/parquet>` で `tmp/.cache/joya-no-kane/` に描画用の軽いデータを書く。
+1. 音の条件 (鐘の音、減り方、聞こえる仮定) は `../trial/bell_model.py` の 1 か所で決めている。変えたら `../trial/03_distance.py --name gsi --temples <gsi_temples.parquet>`、`08_sensitivity.py`、`09_export_render_cache.py --skip-outlines` の順に流し直す。
+   はじめから作るときは `python3 ../trial/09_export_render_cache.py --admin <jp-admin-2026-09 の data> --boundary <estat-boundary-2020 の data/parquet>` で `tmp/.cache/joya-no-kane/` に描画用の軽いデータを書く。
 2. `python3 fetch_materials.py` で写真とイラストを `assets/` に取る。
 3. `python3 narration.py` で全章の声、`python3 ../opening/narration.py` で冒頭の声。
 4. 各章の `render.py` と `../opening/compose.py`、最後に `./join.sh`。

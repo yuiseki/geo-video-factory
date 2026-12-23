@@ -487,7 +487,7 @@ def mesh_map(base: Image.Image, view: MapView, codes: np.ndarray, colors, min_px
 
 
 def code_sound() -> np.ndarray:
-    """1: 聞こえない (人が少ない)、2: 聞こえない、3: 屋外なら、4: 家の中でも (80 dB の場合)。"""
+    """1: 聞こえない (人が少ない)、2: 聞こえない、3: 屋外なら、4: 家の中でも (鐘から 5 m で 90 dB の場合)。"""
     m = mesh()
     return np.where(m["ok_in"], 4, np.where(m["ok_out"], 3, np.where(m["pop"] >= 350, 2, 1))).astype(np.uint8)
 

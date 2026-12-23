@@ -12,7 +12,7 @@
       joya_stats.json      (宗教統計調査は dl_estat/r6_pref.xls) 台本の数字の検算と、章のグラフの元 (全国、都道府県、章で使う市区町村)
 使い方: ホストの資源制限の下で
       python3 trial/09_export_render_cache.py --admin <jp-admin-2026-09/data> --boundary <estat-boundary-2020/data/parquet>
-      輪郭だけ作り直すときは --outlines-only を足す
+      輪郭だけ作り直すときは --outlines-only、輪郭に触らないときは --skip-outlines を足す
 """
 from __future__ import annotations
 
@@ -23,15 +23,11 @@ from pathlib import Path
 import duckdb
 import numpy as np
 
+import bell_model as bm
+
 REPO = next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").exists())
 CACHE = REPO / "tmp" / ".cache" / "joya-no-kane"
-# 05_audible_distance.py の値 (m): 田舎、郊外、住宅の密集地、ビル街
-REACH = {"out80": (4008, 1355, 477, 156), "out86": (6210, 2413, 901, 308),
-         "in80": (593, 477, 273, 156), "in86": (1110, 901, 532, 308)}
-
-
-def reach(dens: np.ndarray, r: tuple[int, ...]) -> np.ndarray:
-    return np.where(dens < 1000, r[0], np.where(dens < 4000, r[1], np.where(dens < 10000, r[2], r[3])))
+REACH = bm.reach_table()
 
 
 def prune(g: dict, tol: float) -> dict:
@@ -63,13 +59,15 @@ def write_outlines(con: duckdb.DuckDBPyConnection, admin: Path, boundary: Path) 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--admin", required=True, type=Path)
-    ap.add_argument("--boundary", required=True, type=Path)
+    ap.add_argument("--boundary", type=Path, help="輪郭を作るときに要る")
     ap.add_argument("--outlines-only", action="store_true")
+    ap.add_argument("--skip-outlines", action="store_true")
     a = ap.parse_args()
     con = duckdb.connect()
     con.execute("SET memory_limit='5GB'; SET threads=4; INSTALL spatial; LOAD spatial;")
 
-    write_outlines(con, a.admin, a.boundary)
+    if not a.skip_outlines:
+        write_outlines(con, a.admin, a.boundary)
     if a.outlines_only:
         return
 
@@ -85,7 +83,7 @@ def main() -> None:
 
     pop, dist, n1k = m["pop"].astype(float), m["dist"], m["n1k"]
     dens = pop / 0.0625
-    ok = {k: dist <= reach(dens, r) for k, r in REACH.items()}
+    ok = {k: dist <= bm.reach_of(dens, r) for k, r in REACH.items()}
 
     def summary(sel: np.ndarray) -> dict:
         p, d = pop[sel], dist[sel]
@@ -97,10 +95,10 @@ def main() -> None:
                 "n1k": float((n1k[sel] * p).sum() / p.sum()), **{k: p[v[sel]].sum() / p.sum() for k, v in ok.items()}}
 
     names = dict(con.execute(f"SELECT DISTINCT pref_code, pref FROM '{a.admin}/prefectures.parquet'").fetchall())
-    stats: dict = {"japan": summary(np.ones(len(pop), bool)), "pref": {}, "muni": {}}
+    stats: dict = {"reach_m": REACH, "japan": summary(np.ones(len(pop), bool)), "pref": {}, "muni": {}}
     for c in sorted(names):
         stats["pref"][c] = {"name": names[c], **summary(pref == c)}
-    for key in ("w1000", "out80", "in80"):
+    for key in ("w1000", *REACH):
         for i, c in enumerate(sorted(names, key=lambda c: -stats["pref"][c][key]), 1):
             stats["pref"][c]["rank_" + key] = i
     # 宗教統計調査 (令和 6 年度) と OSM の寺の数を県ごとに並べる

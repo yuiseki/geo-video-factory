@@ -620,17 +620,17 @@ class JoyaOpening:
         mesh = np.load(CACHE / "joya_gsi_mesh.npz")
         self.m_pref, self.m_pop = mesh["pref"], mesh["pop"]
         self.m_lon, self.m_lat = mesh["lon"], mesh["lat"]
-        # 音の計算 (trial/09: 5 m で 80 dB、人口密度ごとの届く距離): 家の中でも届く 2、屋外なら届く 1、届かない 0
+        # 音の計算 (trial/09: 5 m で 90 dB、人口密度ごとの届く距離): 家の中でも届く 2、屋外なら届く 1、届かない 0
         self.state = np.where(mesh["ok_in"], 2, np.where(mesh["ok_out"], 1, 0)).astype(np.uint8)
 
-        # 画面に出す数は、描くのと同じデータから数える。本編 8 章の値 (20.0 %、66,285) と食い違ったら止める。
+        # 画面に出す数は、描くのと同じデータから数える。本編 8 章の値 (19.4 %、66,285) と食い違ったら止める。
         tokyo = self.m_pref == "13"
         pop = self.m_pop.astype(np.float64)
         self.tokyo_out = float((pop[tokyo] * mesh["ok_out"][tokyo]).sum() / pop[tokyo].sum())
         temples = np.load(CACHE / "joya_gsi_temples.npz")
         self.t_lon, self.t_lat = temples["lon"], temples["lat"]
         self.n_temples = int(len(self.t_lon))
-        assert round(self.tokyo_out * 100, 1) == 20.0, self.tokyo_out
+        assert round(self.tokyo_out * 100, 1) == 19.4, self.tokyo_out
         assert self.n_temples == 66285, self.n_temples
 
         self.polys_low = load_polygons(CACHE / "joya_jp_low.json")
@@ -724,7 +724,7 @@ class JoyaOpening:
             for i in range(5):
                 pa = ramp(t, t_num + 0.15 + 0.07 * i, 0.2)
                 draw_person(d, 100 + i * 112, 666, 84, MESH_OUTDOOR if i == 0 else MESH_SILENT_HI, pa)
-            draw_text(d, (56, 776), "屋外、計算の値 20.0%", 46, kind="sans_b", fill=SILVER, alpha=ramp(t, t_num + 0.5, 0.3), stroke=4)
+            draw_text(d, (56, 776), "屋外、計算の値 19.4%", 46, kind="sans_b", fill=SILVER, alpha=ramp(t, t_num + 0.5, 0.3), stroke=4)
         im.alpha_composite(ov)
         return im
 

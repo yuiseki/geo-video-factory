@@ -16,12 +16,15 @@
 使い方: systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=0 -p CPUQuota=200% -- \
         uv run --no-project --with 'duckdb>=1.5.5' --with scipy --with numpy --with pyarrow python -I trial/03_distance.py --name gsi --temples <parquet>
 """
-import argparse, csv, json
+import argparse, csv, json, sys
+from pathlib import Path
 import duckdb, numpy as np
 from scipy.spatial import cKDTree
-REPO = '/home/yuiseki/Workspaces/repos/__yuiseki/geo-video-factory'
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bell_model as bm
+REPO = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').exists())
 CACHE = f'{REPO}/tmp/.cache/joya-no-kane'
-OUT = f'{REPO}/projects/_ideas/joya-no-kane/trial/out'
+OUT = Path(__file__).resolve().parent / 'out'
 MESH = '/sata_hdd_24tb/hf_data/__published/estat-census-mesh-250m-2020/data/parquet/T001102.parquet'
 MUNI = '/sata_hdd_24tb/hf_data/__published/jp-admin-2026-09/data/municipalities.parquet'
 R = 6371008.8
@@ -68,12 +71,10 @@ for frac in [1.0, 0.5, 0.25]:
     order = np.argsort(dist); cs = np.cumsum(pop[order]) / pop.sum()
     sc['median_dist_m'] = float(dist[order][np.searchsorted(cs, 0.5)])
     sc['p90_dist_m'] = float(dist[order][np.searchsorted(cs, 0.9)])
-    # 人口密度で鐘の届く距離を変える場合 (05_audible_distance.py の屋外の値。密度は 250 m マスの人口 / 0.0625 km2)
+    # 人口密度で鐘の届く距離を変える場合 (距離は bell_model.py。密度は 250 m マスの人口 / 0.0625 km2)
     dens = pop / 0.0625
-    for tag, reach in (('adaptive_outdoor_L80', (4008, 1355, 477, 156)), ('adaptive_outdoor_L86', (6210, 2413, 901, 308)),
-                       ('adaptive_indoor_L80', (593, 477, 273, 156)), ('adaptive_indoor_L86', (1110, 901, 532, 308))):
-        rr = np.where(dens < 1000, reach[0], np.where(dens < 4000, reach[1], np.where(dens < 10000, reach[2], reach[3])))
-        sc[tag] = round(float(pop[dist <= rr].sum() / pop.sum()), 4)
+    for tag, reach in bm.reach_table().items():
+        sc[tag] = round(float(pop[dist <= bm.reach_of(dens, reach)].sum() / pop.sum()), 4)
     if frac == 1.0:
         chord1k = 2 * np.sin(1000 / (2 * R))
         n1k = tree.query_ball_point(P, chord1k, return_length=True)
@@ -86,13 +87,12 @@ for frac in [1.0, 0.5, 0.25]:
     print(frac, json.dumps(sc, ensure_ascii=False), flush=True)
 dist, n1k = full_dist, full_n
 dens = pop / 0.0625
-def adaptive(reach):
-    return np.where(dens < 1000, reach[0], np.where(dens < 4000, reach[1], np.where(dens < 10000, reach[2], reach[3])))
-ok_out = dist <= adaptive((4008, 1355, 477, 156)); ok_in = dist <= adaptive((593, 477, 273, 156))
+REACH = bm.reach_table()
+ok_out = dist <= bm.reach_of(dens, REACH[f'out{bm.MID}']); ok_in = dist <= bm.reach_of(dens, REACH[f'in{bm.MID}'])
 # 都道府県別
 pnames = dict(con.execute(f"SELECT DISTINCT pref_code, pref FROM '{MUNI}'").fetchall())
 with open(f'{OUT}/{a.name}_by_pref.csv', 'w', newline='') as f:
-    w = csv.writer(f); w.writerow(['pref_code', 'pref', 'population'] + [f'share_within_{r}m' for r in RADII] + ['median_dist_m', 'mean_temples_within_1km', 'adaptive_outdoor_L80', 'adaptive_indoor_L80'])
+    w = csv.writer(f); w.writerow(['pref_code', 'pref', 'population'] + [f'share_within_{r}m' for r in RADII] + ['median_dist_m', 'mean_temples_within_1km', 'out90', 'in90'])
     for pc in sorted(set(pref)):
         m = pref == pc; pp = pop[m]; dd = dist[m]; o = np.argsort(dd); cs = np.cumsum(pp[o]) / pp.sum()
         w.writerow([pc, pnames.get(pc), int(pp.sum())] + [round(pp[dd <= r].sum() / pp.sum(), 4) for r in RADII]
@@ -123,7 +123,7 @@ for pc, cname in CAPITALS.items():
                 + [round(float(dd[o2][np.searchsorted(cs, 0.5)]), 1), round(float((n1k[ii] * pp).sum() / pp.sum()), 2),
                    round(float(pp[ok_out[ii]].sum() / pp.sum()), 4), round(float(pp[ok_in[ii]].sum() / pp.sum()), 4)])
 with open(f'{OUT}/{a.name}_capitals.csv', 'w', newline='') as f:
-    w = csv.writer(f); w.writerow(['pref_code', 'pref', 'city', 'population'] + [f'share_within_{r}m' for r in RADII] + ['median_dist_m', 'mean_temples_within_1km', 'adaptive_outdoor_L80', 'adaptive_indoor_L80'])
+    w = csv.writer(f); w.writerow(['pref_code', 'pref', 'city', 'population'] + [f'share_within_{r}m' for r in RADII] + ['median_dist_m', 'mean_temples_within_1km', 'out90', 'in90'])
     w.writerows(caps)
 mesh_tbl = pa.table({'code': code, 'pref': pref, 'pop': pop, 'lon': lon, 'lat': lat, 'dist': dist, 'n1k': n1k, 'ok_out': ok_out, 'ok_in': ok_in})
 con.register('mt', mesh_tbl); con.execute(f"COPY mt TO '{CACHE}/{a.name}_mesh.parquet'")
