@@ -24,6 +24,14 @@ def fit(s, width, size, font=SANS):
     return size
 
 
+def column(d, x, y, s, size, fill):
+    """縦書きの 1 列。字の墨ではなく枠をそろえ、「ー」などは縦書き用の字形にする。"""
+    f = ImageFont.truetype(SERIF, size, layout_engine=ImageFont.Layout.RAQM)
+    for i, c in enumerate(s):
+        # 1 字ずつ em の枠に置く。CJK の枠は、基線の上 0.88 em から下 0.12 em まで。
+        d.text((x - size / 2, y + i * size + 0.88 * size), c, fill, f, anchor="ls", features=["vert"])
+
+
 def paper(first, second, figure):
     """A 調査記録。右の列 first (墨) と左の列 second (真っ赤) を縦書きにする。各 4 文字まで。"""
     if max(len(first), len(second)) > 4:
@@ -33,9 +41,7 @@ def paper(first, second, figure):
     d = ImageDraw.Draw(im)
     for x, s, col in ((345, first, INK), (125, second, RED)):
         size = 160 if s is first else 168
-        f = ImageFont.truetype(SERIF, size)
-        for i, c in enumerate(s):
-            d.text((x, 28 + i * size), c, col, f, anchor="mt")
+        column(d, x, 28, s, size, col)
     im.paste(figure.convert("RGB").resize((800, 668), LANCZOS), (454, 26))
     d.rectangle((454, 26, 1253, 693), outline=INK, width=3)
     stamp(im, centre=(1175, 104), size=120, color=(181, 37, 26))

@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import thumbnail_v51 as v51
-from PIL import Image, ImageChops, ImageColor
+from PIL import Image, ImageChops, ImageColor, ImageDraw
 
 BLUE = Image.new("RGB", v51.SIZE, "#336699")
 
@@ -38,6 +38,19 @@ class ThumbnailV51(unittest.TestCase):
         self.assertTrue(has(v51.observe(BLUE, "線路が", "1周？"), "#ffe600"))
         self.assertTrue(has(v51.paper("新幹線は", "なぜ回る", BLUE), "#e60000"))
         self.assertTrue(has(v51.ask(BLUE, ("駅ゼロ？", v51.RED)), "#e60000"))
+
+    def test_vertical_glyphs_sit_in_the_middle_of_their_cell(self):
+        for c in "一ー周":
+            im = Image.new("L", (400, 600))
+            v51.column(ImageDraw.Draw(im), 200, 0, "日" + c, 200, 255)
+            _, top, _, bottom = im.crop((0, 200, 400, 400)).getbbox()
+            self.assertAlmostEqual((top + bottom) / 2, 100, delta=25, msg=c)  # 「一」は右端の飾りで少し上に出る
+
+    def test_long_vowel_mark_is_vertical(self):
+        im = Image.new("L", (400, 400))
+        v51.column(ImageDraw.Draw(im), 200, 0, "ー", 200, 255)
+        left, top, right, bottom = im.getbbox()
+        self.assertGreater(bottom - top, right - left)
 
     def test_all_three_can_be_saved(self):
         images = (v51.paper("新幹線は", "なぜ回る", BLUE), v51.observe(BLUE, "線路が", "1周？"),
