@@ -1,0 +1,70 @@
+箱根駅伝（正式表記「東京箱根間往復大学駅伝競走」）の5区は、なぜあんなに特別なのでしょうか。
+この動画は、大会の主催者とは関係のない解説です。
+
+大手町から芦ノ湖までを往復する217kmのコースを、国土地理院の標高データとOpenStreetMapの道の線から組み直し、登りと下りを測りました。公式サイトに載っている21大会分の区間の記録も集計し、走る人の差がどの区間で開くのかを調べました。
+
+■ チャプター
+0:00 箱根駅伝の5区に起きている異変
+0:24 217kmのコースを真横から見る
+1:23 権太坂は、本当に難所なのか
+2:34 5区を小田原から1kmずつ登る
+3:48 いちばん差がつくのは、どの区間か
+5:09 登り坂が差を広げる仕組みを考える
+6:31 下りの6区は、楽なのか
+8:01 5区がいまより長かった時代
+9:26 そもそも、なぜ箱根だったのか
+10:51 5区を特別にしたもの
+
+この動画が面白かったら、チャンネル登録と高評価をお願いします。調べてほしい坂や、あなたの街の異変を、ぜひコメントで教えてください。
+
+■ 測った結果
+・登りの合計は、1区から4区が383m、5区が864m。往路の登りの69%が5区に集まる
+・いちばん急な所の傾きは、権太坂3.3%、戸塚の手前4.6%、遊行寺坂6.9%、5区10.2%
+・区間1位と10位の差（2017〜2026年の平均）は、5区が3分5秒で最大。2区は1分43秒、6区は1分52秒。5区の差が最大だったのは10大会のうち4回
+・平地に換算すると、5区の20.8kmは25.4km分、6区の20.8kmは17.9km分
+・5区が23km台だった2006〜2016年の差は、平均4分48秒
+
+■ 計算について
+・標高データからの推定で、測量ではありません。傾きは200mごとの値で、橋の盛り上がりは測れません。
+・平地への換算は、一定の速さで走った実験の式によるもので、レースの速さは予測できません。
+・1位と10位の差は、公式の記録から参考記録の走者を除いて集計しました。
+・5区で差が開き、6区で開きにくい理由は仮説です。
+・5区の最高地点の気温は、100mで0.65度下がるとした推定です。
+・3Dの画は、高さを1.6倍に強調しています。サムネイルの3Dの画は、切り抜いて明るさを変え、文字などを重ねた物です。断面の図も、高さを大きく強調しています。
+・大会の始まりには諸説あります。
+
+■ 出典：記録、コース、歴史
+・箱根駅伝公式サイト（関東学生陸上競技連盟、読売新聞社）
+「過去の記録」を集計 https://www.hakone-ekiden.jp/record/
+「コース紹介」区間距離、文の引用 https://www.hakone-ekiden.jp/course/
+「箱根駅伝とは」 https://www.hakone-ekiden.jp/about/
+・関東学生陸上競技連盟の発表
+「東京箱根間往復大学駅伝競走における距離変更とそれに伴う記録の取り扱いについて」（2014年） http://www.kgrr.org/event/2014/kgrr/91-hakone/hakoneekiden_kyorihenkou.pdf
+「東京箱根間往復大学駅伝競走 第4区・第5区の区間距離の変更とそれに伴う中継所の変更について」（2016年） http://www.kgrr.org/event/2016/kgrr/93hakone_ekiden/hakone_ekiden4ku5ku_hennkou.pdf
+・岡尾惠市「陸上競技のルーツをさぐる22」（筑波大学陸上競技部OB・OG会のサイト） https://tsukuba-ac-ob.com/kiko/okao_20190122/
+・Wikipedia「東京箱根間往復大学駅伝競走」（始まりの異説） https://ja.wikipedia.org/wiki/東京箱根間往復大学駅伝競走
+
+■ 出典：体と気温
+・Minetti AE et al. (2002) Energy cost of walking and running at extreme uphill and downhill slopes. J Appl Physiol 93:1039 https://doi.org/10.1152/japplphysiol.01177.2001
+・Pugh LGCE (1971) The influence of wind resistance in running and walking and the mechanical efficiency of work against horizontal or vertical forces. J Physiol 213:255 https://pubmed.ncbi.nlm.nih.gov/5574828/
+・Eston RG et al. (1995) Eccentric activation and muscle damage: biomechanical and physiological considerations during downhill running. Br J Sports Med 29:89 https://pmc.ncbi.nlm.nih.gov/articles/PMC1332286/
+・気象庁「過去の気象データ検索」（小田原、2011〜2026年）を加工して作成 https://www.data.jma.go.jp/stats/etrn/
+
+■ 出典：地形と地図（動画とサムネイル）
+・空中写真：地理院タイル（全国最新写真（シームレス））（国土地理院）を加工して作成 https://maps.gsi.go.jp/development/ichiran.html
+データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）
+Images on 世界衛星モザイク画像 obtained from site https://lpdaac.usgs.gov/data_access maintained by the NASA Land Processes Distributed Active Archive Center (LP DAAC), USGS/Earth Resources Observation and Science (EROS) Center, Sioux Falls, South Dakota, (Year). Source of image data product.
+・標高：地理院タイル（標高タイル（基盤地図情報数値標高モデル））（国土地理院）を加工して作成
+・衛星画像：NASA Earth Observatory「Blue Marble」。We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).
+・コースの線：© OpenStreetMap contributors（道の線を加工）。データは Open Database License (ODbL) で提供されています https://www.openstreetmap.org/copyright
+
+■ 出典：写真と絵（切り抜き、拡大し、文字などを重ねて使用。PDはパブリックドメイン）
+・「権太坂上交差点」Quercus acuta、2017年、CC0 https://commons.wikimedia.org/wiki/File:権太坂上交差点.jpg
+・「Lake Ashi and Hakone volcano 20101204」Batholith、2010年、PD https://commons.wikimedia.org/wiki/File:Lake_Ashi_and_Hakone_volcano_20101204.jpg
+・「Hakone Volcano 20121110」Batholith、2012年、PD https://commons.wikimedia.org/wiki/File:Hakone_Volcano_20121110.jpg
+・絵はがき「Old Hakone Road, Hakone.」作者不明、PD。From The New York Public Library https://digitalcollections.nypl.org/items/c2630359-a037-1508-e040-e00a180613de
+・絵はがき「Old Hakone postcard」作者不明、PD https://commons.wikimedia.org/wiki/File:Old_Hakone_postcard.jpg
+・歌川広重「東海道五十三次之内 箱根 湖水図」メトロポリタン美術館、CC0 https://www.metmuseum.org/art/collection/search/36932
+・イラスト：いらすとや https://www.irasutoya.com/
+
+声：VOICEVOX:四国めたん
