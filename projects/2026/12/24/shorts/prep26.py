@@ -164,6 +164,50 @@ def akabane():
     return out
 
 
+def stock():
+    """在庫の新幹線の回: 県の形、県ごとの線路の長さと県境を越えた所、駅から 1 km の人口、青函トンネル。"""
+    import pyarrow.parquet as pq
+    import shapely
+
+    def data(rel):
+        return next(p for p in (HF / rel, HF / "__published" / rel) if p.exists())
+
+    t = pq.read_table(data("jp-admin-2026-09/data/prefectures.parquet"), columns=["pref", "geometry"]).to_pydict()
+    shape = {n: shapely.from_wkb(g) for n, g in zip(t["pref"], t["geometry"])}
+    for g in shape.values():
+        shapely.prepare(g)
+    track = json.loads((ROUTE.parent / "shinkansen-detours/tracks_on_track.json").read_text())
+    runs, passed, stops = {}, set(), set()
+    for name, v in track.items():
+        last, rows, tr = None, [], v["track"]
+        for a, b in zip(tr, tr[1:]):
+            n = max(1, int((b[2] - a[2]) / 0.02))  # 20 m ごと
+            for i in range(n):
+                f = (i + 0.5) / n
+                x, y = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
+                p = shapely.Point(x, y)
+                if last is None or not shape[last].contains(p):
+                    last = next((k for k, g in shape.items() if g.contains(p)), last)
+                if not rows or rows[-1][0] != last:
+                    rows.append([last, x, y, a[2] + (b[2] - a[2]) * f, 0.0])
+                rows[-1][4] += (b[2] - a[2]) / n
+        runs[name] = rows
+        passed |= {r[0] for r in rows}
+        stops |= {k for x, y, _ in v["stations"].values() for k, g in shape.items() if g.contains(shapely.Point(x, y))}
+        print(name, len(rows) - 1, {k: round(sum(r[4] for r in rows if r[0] == k), 1) for k in dict.fromkeys(r[0] for r in rows)})
+    print("通る", len(passed), "通るのに駅が無い", passed - stops)
+    want = {"静岡県": 0.002, "茨城県": 0.001, "宮城県": 0.0003, "岩手県": 0.0003} | dict.fromkeys(
+        ("東京都", "埼玉県", "栃木県", "福島県", "青森県"), 0.003)
+    prefs = {n: [np.round(np.array(p.exterior.coords)[:, :2], 5).tolist() for p in getattr(g, "geoms", [g]) if p.area > 5e-4]
+             for n, d in want.items() for g in [shapely.simplify(shape[n], d)]}
+    c = db()
+    seikan = [np.round(json.loads(g)["coordinates"], 5).tolist() for (g,) in c.execute(f"""with t as (select name, tunnel,
+        ST_Transform(way, 'EPSG:3857', 'EPSG:4326', always_xy := true) g from '{osm("line")}' where railway = 'rail' and name like '%海峡線%' or name like '%青函トンネル%' or name like '%北海道新幹線%')
+        select ST_AsGeoJSON(g) from t where ST_Intersects(g, ST_MakeEnvelope(140.2, 41.0, 140.7, 41.7)) and ST_Length(g) > 0.2""").fetchall()]
+    print("青函", [(q[0], q[-1], len(q)) for q in seikan])
+    return dict(runs=runs, prefs=prefs, seikan=seikan)
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         got = globals()[n]()

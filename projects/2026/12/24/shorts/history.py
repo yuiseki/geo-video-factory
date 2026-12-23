@@ -30,9 +30,9 @@ r.TINTED |= dict.fromkeys(SPEC, 1)
 UP = {"h-tokyo": 9}  # 高さを何倍に強調して塗るか。数 m の崖を見せるため
 
 
-def terrain():
+def terrain(spec=None):
     """下絵を 1 度だけ作る。低い土地も陸として塗る。値の無い所だけが海。"""
-    for name in SPEC:
+    for name in spec or SPEC:
         f = r.base_file(name)
         if f.exists():
             continue

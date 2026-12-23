@@ -7,7 +7,7 @@ import subprocess
 import sys
 from PIL import Image, ImageDraw
 from design import BG, ICE, MINT, WHITE, label
-from voices import every as stories
+from voices import every as stories, stock
 
 base = Path("../../../../_release/_shorts")
 FPS = 30
@@ -24,7 +24,9 @@ SHINKANSEN = ("kanmon", "longest-gap", "shortest-gap", "tokaido-gap", "tokyo-nag
 
 
 def module(slug):
-    if slug.split("/")[0] in ("old-roads", "rails", "borders"):
+    if slug in stock:
+        import stock_scenes as m
+    elif slug.split("/")[0] in ("old-roads", "rails", "borders"):
         import history as m
     elif name(slug) in AGAIN:
         import again as m

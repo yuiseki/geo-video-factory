@@ -15,3 +15,9 @@
 5. `python3 plan.py [日]`: 12 月 22 日の深夜から 26 日までの公開順、札の JSON、観測表、全場面の一覧を作る。`2027-01-building3d` は ../../23/shorts の 8 本 (公開日は未定)。記入済みの観測表は変えない。
 6. `python3 -m pytest test_stories.py`: 台本の形、公開の時刻、判定を検査する。
 7. `python3 judge.py`: 公開 48 時間後の判定。
+
+## 公開日を決めていない在庫
+
+- `stories-stock.txt` に台詞、`stock_scenes.py` に場面を書きます。日時の欄は「未定」です。材料は `python3 prep26.py stock` で作ります。
+- 公開日が決まったら、その日の stories へ行を移し、`judge.py` に札を足して、`plan.py` で計画書を作ります。
+- ショート動画全体の在庫は [台帳](../../../../_release/_shorts/STOCK.md) にあります。リポジトリの直下で `python3 scripts/shorts_stock.py` を実行すると作り直せます。

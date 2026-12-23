@@ -1,4 +1,4 @@
-from voices import every, later, stories
+from voices import every, later, stock, stories
 
 
 def test_stories():
@@ -6,7 +6,8 @@ def test_stories():
 
     assert len(stories) == 29 and HELD == ["reach-moon"]
     times = [t for _, rows in every.values() if (t := rows[0][2]) != "未定"]
-    assert len(set(times)) == len(times) == len(every) - 1
+    assert len(set(times)) == len(times) == len(every) - len(stock) - 1
+    assert all(rows[0][2] == "未定" for _, rows in stock.values())
     for title, rows in every.values():
         assert title.endswith("？") and len(title) <= 40
         assert len(rows) == 6 and all(len(r) == 3 for r in rows), title
@@ -47,7 +48,7 @@ def test_schedule():
             tag = TAGS.get(r["slug"].split("/")[1])
             if tag and tag[3] and tag[3].startswith(day[:10]):
                 assert r["time"] > LONG_AT[day], r["title"]
-    assert sum(count.values()) == len(every) - 1
+    assert sum(count.values()) == len(every) - len(stock) - 1
     assert count.pop(22) == 1 and max(count.values()) <= 10
     assert [len(items(d)) for d in (NIGHT, "2026-12-24", "2026-12-25", NEXT)] == [2, 9, 8, len(later)]
 

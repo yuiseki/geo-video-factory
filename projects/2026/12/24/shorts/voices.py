@@ -21,7 +21,8 @@ def load(name):
 
 stories = load("stories.txt")  # 12月22日の深夜〜25日
 later = load("stories-26.txt") if Path("stories-26.txt").exists() else {}  # 12月26日。集計は別
-every = stories | later
+stock = load("stories-stock.txt")  # 公開日を決めていない在庫。日を決めたら later か、その日の stories へ移す
+every = stories | later | stock
 
 if __name__ == "__main__":
     for slug, (_, rows) in every.items():
