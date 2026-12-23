@@ -19,12 +19,8 @@ def source(t, head, rows, vmax, pre=""):
     im = C.plain().copy()
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, head)
-    for k, (key, v, t1) in enumerate(rows):
-        y, a = 160 + k * 178, 1 - C.ramp(t, t1)
-        d.rounded_rectangle((72, y + 20, 1200, y + 110), 10, fill=C.rgba(C.LAND, a))
-        C.text(d, (100, y + 65), f"{k + 1}位", 64, C.SOFT, "serif", "lm", a)
     C.bars(d, [(C.SHORT.get(key, key), v, C.FILL[key], C.TEXT[key], t1) for key, v, t1 in rows],
-           72, 160, 740, vmax, t, bar_h=130, pitch=178, label_w=230, size=80, pre=lambda v: pre)
+           72, 160, 740, vmax, t, bar_h=130, pitch=178, label_w=230, size=80, pre=lambda v: pre, ghosts=["1位", "2位", "3位", "4位"])
     return im, d
 
 
@@ -129,11 +125,7 @@ def band(k):
         im = C.plain().copy()
         d = ImageDraw.Draw(im, "RGBA")
         C.title(d, f"{name}: {note}", size=80)
-        for j, (key, _, _, i) in enumerate(rows):     # 数を言うまでは、名前と空の枠だけを見せる
-            y, a = 190 + 260 * j, 1 - C.ramp(t, ch.at(ln, key))
-            d.rectangle((332, y, 1332, y + 190), fill=C.rgba(C.LAND, 0.6 * a))
-            C.text(d, (304, y + 95), key, 96, i, "serif", "rm", a, 4)
-        C.bars(d, [(key, v, fill, i, ch.at(ln, key)) for key, v, fill, i in rows], 72, 190, 1000, 636, t, bar_h=190, pitch=260, label_w=260, size=96, num=210)
+        C.bars(d, [(key, v, fill, i, ch.at(ln, key)) for key, v, fill, i in rows], 72, 190, 1000, 636, t, bar_h=190, pitch=260, label_w=260, size=96, num=210, ghosts=[r[0] for r in rows])
         C.text(d, (W / 2, 800), verdict, 112, ink, "serif", "mm", C.ramp(t, ch.at(ln, w)))
         C.counter(d, k + 1, 3)
         return im

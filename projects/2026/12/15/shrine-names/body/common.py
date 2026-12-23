@@ -148,10 +148,19 @@ def counter(d: ImageDraw.ImageDraw, k: int, n: int, a: float = 1.0) -> None:
 
 
 def bars(d: ImageDraw.ImageDraw, rows: list[tuple], x: int, y: int, w: int, vmax: float, t: float, bar_h: int = 120, pitch: int = 180,
-         label_w: int = 220, size: int = 64, unit: str = "社", fmt=lambda v: f"{v:,.0f}", num: int = BIG, pre=lambda v: "") -> None:
-    """横棒。rows = [(名前, 値, 塗り, 文字の色, 現れる秒)]。値に合わせて伸ばし、先端に数字を置く。"""
+         label_w: int = 220, size: int = 64, unit: str = "社", fmt=lambda v: f"{v:,.0f}", num: int = BIG, pre=lambda v: "",
+         ghosts: list[str] | None = None) -> None:
+    """横棒。rows = [(名前, 値, 塗り, 文字の色, 現れる秒)]。値に合わせて伸ばし、先端に数字を置く。
+
+    ghosts に見出しを渡すと、数を言うまでのあいだ、どの行も同じ長さの伏せた棒と「？」を出す (長さと色で答えを明かさない)。
+    """
     for k, (name, v, fill, ink, t0) in enumerate(rows):
         a, u = ramp(t, t0, 0.3), ease((t - t0) / 0.9)
+        if ghosts and a <= 0.5:
+            yy, g = y + k * pitch, 1 - 2 * a
+            text(d, (x + label_w - 28, yy + bar_h / 2), ghosts[k], size, SOFT, "serif", "rm", g, 4)
+            hidden(d, (x + label_w, yy, x + label_w + w, yy + bar_h), g)
+            continue
         if a <= 0.01:
             continue
         yy = y + k * pitch
@@ -159,6 +168,13 @@ def bars(d: ImageDraw.ImageDraw, rows: list[tuple], x: int, y: int, w: int, vmax
         x1 = x + label_w + max(4.0, w * v / vmax * u)
         d.rectangle((x + label_w, yy, x1, yy + bar_h), fill=rgba(fill, a))
         number(d, (x1 + 24, yy + bar_h / 2 + num * 0.365), fmt(v * u) if u < 1 else fmt(v), unit, num, WHITE, a, stroke=4, pre=pre(v))
+
+
+def hidden(d: ImageDraw.ImageDraw, box: tuple, a: float = 1.0) -> None:
+    """まだ言っていない数の代わりに置く、伏せた枠と「？」。"""
+    if a > 0.01:
+        d.rectangle(box, fill=rgba((84, 84, 98), a), outline=rgba(MUTED, a), width=3)
+        text(d, ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), "？", min(110, int(min(box[3] - box[1], box[2] - box[0]) * 0.8)), WHITE, "black", "mm", a)
 
 
 def legend(d: ImageDraw.ImageDraw, keys: list[str], x: int, y: int, a: float = 1.0, pitch: int = 76, focus: str | None = None) -> None:
@@ -475,12 +491,20 @@ def _credit(d: ImageDraw.ImageDraw, s: str) -> None:
 
 
 def check(frame, total: float, step: float = 0.5) -> int:
-    """全編を step 秒おきに描き、文字のはみ出しと、文字や札の重なりを数える。"""
+    """全編を step 秒おきに描き、文字のはみ出し、文字や札の重なり、題のほかに見る物が無いまま 3 秒を超える所を数える。"""
     global LOG
     seen: dict[tuple, float] = {}
+    empty = None                                                          # 空き始めた秒
     for k in range(int(total / step)):
         LOG, t = [], k * step + 0.45 * step
-        frame(t)
+        im = frame(t)
+        body = np.asarray(im.crop((0, 130, W, SAFE)).resize((480, 198), Image.BILINEAR)).max(axis=2)
+        if (body > 100).mean() > 0.012:                                   # 暗い地図と軸だけの画も、空きとして数える
+            if empty is not None and t - empty > 3:
+                seen[("空き", f"{t - empty:.1f} 秒", round(empty, 1))] = empty
+            empty = None
+        elif empty is None:
+            empty = t
         for n, (b, s) in enumerate(LOG):
             if b[0] < 24 or b[1] < 8 or b[2] > W - 24 or b[3] > SAFE:
                 seen.setdefault(("はみ出し", s, tuple(round(v) for v in b)), t)
@@ -488,6 +512,8 @@ def check(frame, total: float, step: float = 0.5) -> int:
                 if min(b[2], b2[2]) - max(b[0], b2[0]) > 2 and min(b[3], b2[3]) - max(b[1], b2[1]) > 2:
                     seen.setdefault(("重なり", s2, s), t)
     LOG = None
+    if empty is not None and total - empty > 3:
+        seen[("空き", f"{total - empty:.1f} 秒")] = empty
     for key, t in seen.items():
         print(f"{t:6.1f} s", *key)
     return len(seen)
@@ -507,7 +533,7 @@ def run(ch: Chapter, scenes: list[tuple]) -> None:
 
     --stills 秒,秒,...  その時刻の静止画だけを candidates/stills/ に書く
     --sheet             --step 秒おきの静止画を幅 390 px に縮めて並べた一覧だけを書く
-    --check             書き出さずに、文字のはみ出しと重なりを調べる
+    --check             書き出さずに、文字のはみ出しと重なり、見る物の無い時間を調べる
     """
     ap = argparse.ArgumentParser()
     ap.add_argument("--stills")

@@ -37,7 +37,7 @@ def _rivers():
 
 
 L_RIV = _rivers()
-RIVERS = [("荒川", 36.03, 139.44), ("利根川", 35.895, 140.10), ("元荒川", 36.06, 139.575), ("綾瀬川", 35.90, 139.755), ("中川", 35.985, 139.835), ("江戸川", 35.86, 139.905)]
+RIVERS = [("荒川", 36.03, 139.44), ("利根川", 35.895, 140.10), ("元荒川", 36.06, 139.575), ("綾瀬川", 35.90, 139.755), ("中川", 35.985, 139.835)]
 
 
 def zoom(t):
@@ -63,15 +63,23 @@ def base(t, rivers=1.0, layers=(), ground=None):
     return im
 
 
-def labels(d, a=1.0):
+def labels(d, a=1.0, extra=0.0):
+    """いつも出すのは、境目になる 3 つの川だけ。綾瀬川と中川 (extra) は、語りが名前を言うあいだだけ出す。"""
     for n, la, lo in RIVERS:
         x, y = near.xy(la, lo)
-        C.text(d, (x, y), n, 56, C.RIVER, "sans", "mm", a, 5)
+        C.text(d, (x, y), n, 56, C.RIVER, "sans", "mm", a if n in ("荒川", "元荒川", "利根川") else extra, 5)
 
 
 def hikawa(t):
     im = base(t, 0, [(L_WIDE, C.ramp(t, ch.at(1, "氷川"), 0.8))], m_k)
     d = ImageDraw.Draw(im, "RGBA")
+    if t < ch.at(1, "氷川"):                          # 名前を言うまでは、問いと県の名前だけを出す
+        C.title(d, "埼玉と東京の神社", size=72)
+        C.text(d, (72, 230), "この地域だけに", 104, kind="serif", stroke=7)
+        C.text(d, (72, 370), "集まる神様は？", 104, kind="serif", stroke=7)
+        C.tag(d, kanto.xy(35.99, 139.58), 0, 0, "埼玉県", "", C.WHITE, 1, 84)
+        C.tag(d, kanto.center(13), 160, 0, "東京都", "", C.WHITE, 1, 84)
+        return im
     C.title(d, "埼玉と東京に集まる氷川神社", size=72)
     if t < ch.at(3):
         a = C.ramp(t, ch.at(2))
@@ -91,22 +99,28 @@ def bands(t):
     a5, a6, a7 = C.ramp(t, ch.at(5, "アクア"), 0.8), C.ramp(t, ch.at(6, "今度は"), 0.8), C.ramp(t, ch.at(7, "久伊豆"), 0.8)
     im = base(t, C.ramp(t, ch.at(4), 0.8), [(L_HIK, a5), (L_KAT, a6), (L_HIS, a7)])
     d = ImageDraw.Draw(im, "RGBA")
-    labels(d, C.ramp(t, ch.at(4), 0.8))
+    labels(d, C.ramp(t, ch.at(4), 0.8), C.ramp(t, ch.at(6)) * (1 - C.ramp(t, ch.at(7))))
     C.title(d, "川を境に、神社の系統が変わる", size=72)
-    for k, (n, note, c, a) in enumerate((("氷川神社", "荒川の流域", C.HIKAWA, a5), ("久伊豆神社", "元荒川と利根川の間", C.HISAIZU, a7), ("香取神社", "利根川の流域", C.KATORI, a6))):
-        y = 160 + k * 164
-        d.ellipse((72, y + 14, 120, y + 62), fill=C.rgba(c, a))
-        C.text(d, (140, y), n, 72, c, "serif", a=a, stroke=5)
-        C.text(d, (140, y + 86), note, 56, C.SOFT, a=a, stroke=5)
-    if ch.at(8) <= t < ch.at(9):
+    for k, (n, c, a) in enumerate((("氷川神社", C.HIKAWA, a5), ("久伊豆神社", C.HISAIZU, a7), ("香取神社", C.KATORI, a6))):
+        y = 170 + k * 130
+        d.ellipse((72, y + 26, 120, y + 74), fill=C.rgba(c, a))
+        C.text(d, (140, y), n, 84, c, "serif", a=a, stroke=5)
+    if t >= ch.at(8):
         a8 = C.ramp(t, ch.at(8, "14社"))
         C.text(d, (72, 676), "地図にある久伊豆神社", 60, C.WHITE, a=a8, stroke=5)
         C.number(d, (72, 890), "14", "社", 170, C.HISAIZU, a8, stroke=7)
-    if t >= ch.at(9):
-        a9 = C.ramp(t, ch.at(9, "古代"))
-        C.text(d, (72, 676), "「古代は各河川の区切りによって", 64, C.WHITE, "serif", a=a9, stroke=6)
-        C.text(d, (104, 760), "宗教圏が異なり」", 64, C.WHITE, "serif", a=a9, stroke=6)
-        C.text(d, (104, 846), "国土交通省の資料より", 56, C.SOFT, a=a9, stroke=5)
+    return im
+
+
+def quote(t):
+    """引用だけを読ませる。川と 3 つの系統の点は、暗くして後ろに残す。"""
+    im = Image.blend(base(t, 1, [(L_HIK, 1), (L_KAT, 1), (L_HIS, 1)]), C.plain(), 0.72)
+    d = ImageDraw.Draw(im, "RGBA")
+    a, b = C.ramp(t, ch.at(9)), C.ramp(t, ch.at(9, "宗教圏"))
+    C.text(d, (120, 190), "「古代は", 116, kind="serif", a=a, stroke=6)
+    C.text(d, (178, 350), "各河川の区切りによって", 116, kind="serif", a=a, stroke=6)
+    C.text(d, (178, 510), "宗教圏が異なり」", 116, C.RIVER, "serif", a=b, stroke=6)
+    C.text(d, (178, 730), "国土交通省 関東地方整備局の資料より", 60, C.SOFT, a=a, stroke=5)
     return im
 
 
@@ -124,7 +138,6 @@ def omiya(t):
 def close(t):
     im = base(t, 1, [(L_HIK, 1), (L_KAT, 1), (L_HIS, 1)])
     d = ImageDraw.Draw(im, "RGBA")
-    labels(d)
     C.text(d, (72, 250), "いつも渡る川が、", 84, kind="serif", stroke=6)
     C.text(d, (72, 380), "信仰の境界線", 108, kind="serif", a=C.ramp(t, ch.at(11, "古代")), stroke=6)
     C.text(d, (72, 540), "だったのかもしれない", 64, kind="serif", a=C.ramp(t, ch.at(11, "古代")), stroke=6)
@@ -137,6 +150,7 @@ C.run(ch, [
     (0, zoom, f"{C.OSM}  |  {C.GSI}"),
     (ch.at(1) - 0.2, hikawa, f"{C.OSM}  |  {MLIT}  |  {C.GSI}"),
     (ch.at(4) - 0.2, bands, f"{RIV}  |  {MLIT}  |  {C.GSI}"),
+    (ch.at(9) - 0.2, quote, f"{MLIT}  |  {RIV}  |  {C.GSI}"),
     (ch.at(10) - 0.2, omiya, "武蔵一宮氷川神社 公式サイト  |  写真: Nori Norisa / Wikimedia Commons (CC BY 2.0)、切り抜き"),
     (ch.at(11) - 0.2, close, f"{RIV}  |  {C.GSI}"),
 ])

@@ -39,6 +39,9 @@ def squares(t):
     for key, v, fill, ink in (("住吉", 315, C.MUTED, C.WHITE), ("春日", 203, C.MUTED, C.WHITE), ("八幡", 153, C.HACHIMAN, C.HACHIMAN_T), ("稲荷", 50, C.INARI, C.INARI_T)):
         side, a = 25 * v ** 0.5, C.ramp(t, ch.at(1, "稲荷の" if key == "稲荷" else key))
         w = max(side, 370)
+        g = 1 - 2 * a                                  # 広さを言うまでは、同じ大きさの伏せた枠を置く
+        C.hidden(d, (x + w / 2 - 120, 540, x + w / 2 + 120, 780), g)
+        C.text(d, (x + w / 2, 800), key, 80, C.SOFT, "serif", "ma", g)
         d.rectangle((x + w / 2 - side / 2, 780 - side, x + w / 2 + side / 2, 780), fill=C.rgba(fill, a))
         C.number(d, (x + w / 2, 780 - side - 22), str(v), "㎡", 160, ink, a, "ms")
         C.text(d, (x + w / 2, 800), key, 80, ink, "serif", "ma", a)
@@ -54,8 +57,10 @@ def dots(t):
     for i in range(1299):                             # 1 マスが 1 社
         r, c = i % 26, i // 26
         x, y = 72 + c * 21.6, 160 + r * 28.4
-        d.rectangle((x, y, x + 16, y + 22), fill=C.INARI if i < lit else (92, 52, 58))
+        d.rectangle((x, y, x + 16, y + 22), fill=C.INARI if i < lit else (116, 66, 72))
     a, b = C.ramp(t, ch.at(2, "37")), C.ramp(t, ch.at(2, "485"))
+    C.text(d, (1210, 260), "広さがわかる稲荷", 72, C.WHITE, "serif", a=1 - 2 * a)
+    C.number(d, (1210, 540), "1,299", "社", 180, C.WHITE, 1 - 2 * a)
     C.text(d, (1210, 180), "30㎡ 未満", 84, C.WHITE, "serif", a=C.ramp(t, ch.at(2, "37")))
     C.number(d, (1210, 520), "37", "%", 240, C.INARI_T, a)
     C.number(d, (1210, 800), "485", "社", 200, C.INARI_T, b)

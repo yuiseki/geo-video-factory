@@ -28,9 +28,9 @@ def region(t):
 def reversal(t):
     im = C.plain().copy()
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "諏訪が占める割合は、新潟県のほうが高い")
+    C.title(d, "諏訪が占める割合" if t < ch.at(3, "お隣の") else "諏訪が占める割合は、新潟県のほうが高い")
     C.bars(d, [("長野県", 9.4, C.SUWA, C.WHITE, ch.at(3, "長野県")), ("新潟県", 13.1, C.SUWA, C.WHITE, ch.at(3, "お隣の")), ("山梨県", 8.2, C.SUWA, C.WHITE, ch.at(4, "山梨県"))],
-           72, 220, 640, 13.1, t, bar_h=160, pitch=240, label_w=290, size=76, num=170, unit="%", fmt=lambda v: f"{v:.1f}")
+           72, 220, 640, 13.1, t, bar_h=160, pitch=240, label_w=290, size=76, num=170, unit="%", fmt=lambda v: f"{v:.1f}", ghosts=["長野県", "新潟県", "山梨県"])
     for k, (n, w) in enumerate(((72, "72社"), (97, "97社"), (13, "山梨県"))):
         C.number(d, (W - 72, 362 + 240 * k), str(n), "社", 170, C.SUWA_T, C.ramp(t, ch.at(4, w)), "rs")
     C.text(d, (W - 72, 176), "諏訪の社の数", 60, C.SOFT, anchor="rm", a=C.ramp(t, ch.at(4)))
@@ -72,10 +72,10 @@ def kuni(t):
 def counts(t):
     im = C.plain().copy()
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "諏訪の社の数は、数え方で 4 倍違う")
+    C.title(d, "諏訪の社の数" if t < ch.at(9, "こちらも") else "諏訪の社の数は、数え方で 4 倍違う")
     C.bars(d, [("諏訪大社の公式サイト", 10000, C.SUWA, C.WHITE, ch.at(9)), ("社名で数える", 2616, C.SUWA, C.WHITE, ch.at(9, "社名調査")),
                ("祭神で数える", 3734, C.SUWA, C.WHITE, ch.at(9, "祭神"))], 60, 180, 400, 10000, t, bar_h=160, pitch=240, label_w=640, size=60, num=170,
-           pre=lambda v: "約" if v > 9000 else "")
+           pre=lambda v: "約" if v > 9000 else "", ghosts=["諏訪大社の公式サイト", "社名で数える", "祭神で数える"])
     return im
 
 

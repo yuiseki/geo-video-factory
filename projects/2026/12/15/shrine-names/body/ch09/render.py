@@ -48,6 +48,11 @@ def second(t):
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "2 位まで見ると現れる、土地の顔", size=72)
     n = sum(t >= ch.at(4, r[-1]) for r in SECOND)
+    q = C.ramp(t, ch.at(3) + 0.2) * (1 - C.ramp(t, ch.at(4) - 0.1))
+    C.text(d, (72, 230), "県の 2 位は？", 128, kind="serif", a=q, stroke=7)
+    for codes, *_, off, _w in SECOND:
+        pts = [jp.center(c) for c in codes]
+        C.tag(d, (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)), *off, "2 位", "？", C.WHITE, q * C.ramp(t, ch.at(3, "2位")), 56)
     for codes, name, kei, _, unit, off, w in SECOND:
         pts = [jp.center(c) for c in codes]
         C.tag(d, (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)), *off, name, kei, C.WHITE, C.ramp(t, ch.at(4, w)), 56)
@@ -62,7 +67,10 @@ def quiz(t):
     im = jp.paint().copy()
     C.shade(im, "l", 0.36)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "宗像の神様をまつる神社が、いちばん多い県は？", size=76)
+    b = C.ramp(t, ch.at(6))
+    C.title(d, "もう一つの、意外な逆転" if t < ch.at(6) else "海の神様、宗像の神様をまつる神社", size=76)
+    C.text(d, (72, 180), "1 位は、どこ？", 150, kind="serif", a=1 - 2 * b, stroke=7)
+    C.text(d, (72, 180), "いちばん多い県は？", 128, kind="serif", a=2 * b - 1, stroke=7)
     a = C.ramp(t, ch.at(7))
     C.tag(d, jp.xy(33.831, 130.514), -300, -170, "宗像大社", "福岡県", C.WHITE, a, 80)
     return im
@@ -73,7 +81,7 @@ def ranks(t):
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "宗像の神様をまつる神社、全国 3,532 社", size=72)
     t1, t2 = ch.at(9, "三重県"), ch.at(8, "福岡県")
-    C.bars(d, [("1位 三重県", 296, C.WHITE, C.WHITE, t1), ("6位 福岡県", 141, C.MUTED, C.SOFT, t2)], 72, 180, 760, 296, t, bar_h=190, pitch=370, label_w=440, size=76, num=210)
+    C.bars(d, [("1位 三重県", 296, C.WHITE, C.WHITE, t1), ("6位 福岡県", 141, C.MUTED, C.SOFT, t2)], 72, 180, 760, 296, t, bar_h=190, pitch=370, label_w=440, size=76, num=210, ghosts=["1位", "6位"])
     C.text(d, (512, 392), "県内の神社の 35.7%", 84, C.WHITE, "serif", a=C.ramp(t, ch.at(9, "35.7")))
     C.text(d, (512, 762), "県内の神社の 4.2%", 84, C.SOFT, "serif", a=C.ramp(t, ch.at(8, "4.2")))
     return im
@@ -99,7 +107,7 @@ def ranks2(t):
     t1 = ch.at(11, "1位は")
     rows = [("1位 広島県", 240, t1), ("2位 山口県", 162, t1 + 0.8), ("3位 愛媛県", 142, t1 + 1.1), ("4位 三重県", 134, t1 + 1.4), ("5位 福岡県", 124, ch.at(11, "福岡県"))]
     C.bars(d, [(n, v, C.WHITE if k in (0, 4) else C.MUTED, C.WHITE if k in (0, 4) else C.SOFT, a) for k, (n, v, a) in enumerate(rows)],
-           72, 160, 900, 240, t, bar_h=116, pitch=152, label_w=420, size=72)
+           72, 160, 900, 240, t, bar_h=116, pitch=152, label_w=420, size=72, ghosts=["1位", "2位", "3位", "4位", "5位"])
     return im
 
 

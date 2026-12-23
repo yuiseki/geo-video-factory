@@ -45,6 +45,8 @@ def merger(t):
     for k, (name, v, pre, num, unit, ln, w) in enumerate(COLS):
         t0, x = ch.at(ln, w), 110 + k * 420
         a, h = C.ramp(t, t0), 460 * v / 19 * C.ease((t - t0) / 1.0)
+        C.hidden(d, (x, 470, x + 340, 810), 1 - 2 * a)      # 数を言うまでは、同じ高さの伏せた棒と年代だけを見せる
+        C.text(d, (x + 170, 824), name, 64, C.SOFT, "serif", "ma", 1 - 2 * a)
         d.rectangle((x, 810 - h, x + 340, 810), fill=C.rgba(C.WHITE if k < 2 else C.MUTED, a))
         C.number(d, (x + 170, 810 - h - 20), num, unit, 160, C.WHITE, a, "ms", pre=pre)
         C.text(d, (x + 170, 824), name, 64, C.SOFT, "serif", "ma", a)

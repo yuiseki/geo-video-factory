@@ -56,7 +56,7 @@ def counts(t):
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "神明の社の数")
     C.bars(d, [("神社本庁の社名調査", 4425, C.SHINMEI, C.WHITE, ch.at(4)), ("宗教年鑑", 18000, C.SHINMEI, C.WHITE, ch.at(4, "宗教年鑑"))],
-           60, 180, 430, 18000, t, bar_h=170, pitch=380, label_w=570, size=60, num=180, pre=lambda v: "約" if v > 9000 else "")
+           60, 180, 430, 18000, t, bar_h=170, pitch=380, label_w=570, size=60, num=180, pre=lambda v: "約" if v > 9000 else "", ghosts=["神社本庁の社名調査", "宗教年鑑"])
     C.text(d, (632, 380), "八幡に次ぐ 2 位", 80, C.SHINMEI_T, "serif", "la", C.ramp(t, ch.at(4, "八幡に次ぐ")))
     return im
 

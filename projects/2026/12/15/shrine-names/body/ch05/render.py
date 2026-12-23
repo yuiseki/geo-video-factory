@@ -78,10 +78,10 @@ def places(t):
 def counts(t):
     im = C.plain().copy()
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "天神の社の数は、資料で 3 倍違う")
+    C.title(d, "天神の社の数" if t < ch.at(8) else "天神の社の数は、資料で 3 倍違う")
     C.bars(d, [("北野天満宮", 12000, C.TENJIN, C.WHITE, ch.at(7)), ("宗教年鑑", 10500, C.TENJIN, C.WHITE, ch.at(7, "文化庁")),
                ("神社本庁の社名調査", 3953, C.TENJIN, C.WHITE, ch.at(7, "いっぽう"))], 60, 160, 500, 12000, t, bar_h=150, pitch=205, label_w=570, size=60,
-           pre=lambda v: "約" if v > 9000 else "")
+           pre=lambda v: "約" if v > 9000 else "", ghosts=["北野天満宮", "宗教年鑑", "神社本庁の社名調査"])
     a = C.ramp(t, ch.at(8, "こちらも"))
     C.text(d, (W / 2, 830), "小さな社や、合祀された社を、どこまで含めるか", 76, kind="serif", anchor="mm", a=a)
     return im

@@ -46,7 +46,7 @@ def deity(t):
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "八幡を、名前で数えるか、祭神で数えるか")
     C.bars(d, [("社名が八幡", 7817, C.HACHIMAN, C.HACHIMAN_T, ch.at(3)), ("八幡神をまつる", 13488, C.HACHIMAN, C.HACHIMAN_T, ch.at(4, "八幡神"))],
-           72, 170, 570, 13488, t, bar_h=160, pitch=250, label_w=500, size=64, num=180)
+           72, 170, 570, 13488, t, bar_h=160, pitch=250, label_w=500, size=64, num=180, ghosts=["社名が八幡", "八幡神をまつる"])
     a = C.ramp(t, ch.at(5, "1.7倍"))
     C.number(d, (W / 2, 850), "1.7", "倍", 200, C.WHITE, a, "ms", pre="およそ")
     return im
@@ -57,7 +57,7 @@ def rank(t):
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "まつられている神様で数えた順位")
     C.bars(d, [("1位 八幡神", 13488, C.HACHIMAN, C.HACHIMAN_T, ch.at(6, "1位が")), ("2位 アマテラス", 11315, C.SHINMEI, C.SHINMEI_T, ch.at(6, "2位が")),
-               ("3位 スサノオ", 9211, C.MUTED, C.WHITE, ch.at(6, "3位に"))], 72, 160, 540, 13488, t, bar_h=124, pitch=176, label_w=510, size=64)
+               ("3位 スサノオ", 9211, C.MUTED, C.WHITE, ch.at(6, "3位に"))], 72, 160, 540, 13488, t, bar_h=124, pitch=176, label_w=510, size=64, ghosts=["1位", "2位", "3位"])
     x = 640
     for w in ("八坂", "須賀", "八雲", "津島", "祇園"):
         a = C.ramp(t, ch.at(7, w))
@@ -101,6 +101,9 @@ def east(t):
     p, q, r = west.xy(*USA), west.xy(*OTOKO), west.xy(*KAMA)
     C.arrow(d, p, q, 1, C.HACHIMAN_T, bend=0.22)
     C.arrow(d, q, r, C.ease((t - ch.at(10, "武士")) / 1.8), C.HACHIMAN_T, bend=0.22)
+    g = 1 - C.ramp(t, t2 - 0.4)
+    C.tag(d, p, -260, -130, "宇佐神宮", "大分県", C.HACHIMAN_T, g, 64)
+    C.tag(d, q, 60, -260, "石清水八幡宮", "都の守り神", C.HACHIMAN_T, 1, 64)
     C.tag(d, r, 40, 230, "鶴岡八幡宮", "鎌倉市", C.HACHIMAN_T, C.ramp(t, t2), 64)
     C.sticker(im, "bushi_yoroikabuto", 280, 452, 900, C.ramp(t, ch.at(10, "武士")))
     return im
