@@ -41,7 +41,11 @@ def build(ch):
             c.text(px(k), y1 + 54, f"{k:,}m" if k else "0", 60, SILVER, "bold", "mm")
         c.line([(x0, y0), (x0, y1), (x1, y1)], LINE, 3)
         t2, t3 = ch.at(1, "494"), ch.at(2, "日本人の9割")
-        u = ease((t - ch.cut(1) - 0.3) / 4.2) * 0.62 + ease((t - t3) / 1.6) * 0.38
+        if t < t2:
+            c.text(1330, 430, "日本人のちょうど真ん中の人は", 60, SILVER, "bold", "mm")
+            c.text(1330, 515, "寺まで", 72, WHITE, "bold", "mm")
+            c.number(1330, 740, "？", "m", 220, MUTED, 1, "m")
+        u = ease((t - ch.cut(1) + 0.5) / 4.2) * 0.62 + ease((t - t3) / 1.6) * 0.38
         pts = [(px(m), py(s)) for m, s in cdf if m <= 2000 * u]
         if len(pts) > 1:
             c.line(pts, TEMPLE, 9)
