@@ -5,31 +5,36 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import v51_dec30 as dec30
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 
-def ink(size, draw):
-    """描いた記号を墨の枠で切り、40 px 四方の 0〜1 の濃さにする。"""
-    im = Image.new("L", (size, size))
-    draw(ImageDraw.Draw(im))
-    return np.asarray(im.crop(im.getbbox()).resize((40, 40)), float) / 255
+TRIAL = dec30.v51.ROOT / "projects/2026/12/15/joya-no-kane/trial/09_export_render_cache.py"
 
 
-class MapSymbol(unittest.TestCase):
-    def test_the_symbol_is_the_left_facing_manji(self):
-        mark = ink(300, lambda d: dec30.manji(d, 150, 150, 200, 255))
-        font = ImageFont.truetype(dec30.v5.SANS, 200)
-        for char, same in (("\u534d", True), ("\u5350", False)):
-            glyph = ink(300, lambda d: d.text((150, 150), char, 255, font, anchor="mm"))
-            mirrored = np.abs(mark - glyph[:, ::-1]).mean()
-            self.assertEqual(np.abs(mark - glyph).mean() < mirrored, same, char)
-        self.assertGreater(mark[2, 10], 0.9)  # 上の腕は左へ
-        self.assertLess(mark[2, 28], 0.1)
+class Circle(unittest.TestCase):
+    def test_the_circle_is_as_wide_as_its_radius_on_the_ground(self):
+        rim = dec30.circle(dec30.RADIUS)
+        width = np.ptp(rim[:, 0])
+        # カメラから 2,900 m 先の 616 m。幅 36 mm、焦点 50 mm のレンズで 1280 px に写す。
+        self.assertAlmostEqual(width, 2 * dec30.RADIUS / dec30.CAMERA[2] * 50 / 36 * 1280, delta=4)
+        self.assertTrue(0.27 < width / 1280 < 0.33)
+
+    def test_the_circle_clears_the_headline_the_edge_and_the_clock(self):
+        x, y = dec30.circle(dec30.RADIUS).T
+        half = dec30.RIM_WIDTH / 2
+        self.assertGreater(dec30.RIM_WIDTH, 17)
+        self.assertLess(x.max() + half, 1270)
+        self.assertLess(y.max() + half, 625)
+        self.assertGreater(x.min() - half, 840)
+
+    def test_the_radius_is_the_one_the_story_computed(self):
+        self.assertIn(str(dec30.RADIUS), TRIAL.read_text(encoding="utf-8"))
 
 
 @unittest.skipUnless(
     all((dec30.v5.CACHE / n).exists() for n in ("joya_gsi_mesh.npz", "joya_jp_hi.json"))
-    and dec30.v5.PHOTO.exists(),
+    and dec30.v5.PHOTO.exists()
+    and dec30.CITY.exists(),
     "計算済みデータと写真が必要",
 )
 class Dec30(unittest.TestCase):
@@ -44,18 +49,27 @@ class Dec30(unittest.TestCase):
         self.assertLess(near(35.681, 139.70), 0.5)  # 新宿と渋谷のあいだ
         self.assertGreater(near(36.08, 140.11), 0.6)  # つくば
 
-    def test_symbols_stand_on_real_temples_and_clear_the_headline(self):
-        picked = dec30.thin(dec30.TOKYO, dec30.MARK, dec30.CELL)
-        data = dec30.v5.data("joya_gsi_temples.npz")
-        real = set(zip(data["lon"].tolist(), data["lat"].tolist()))
-        self.assertGreater(len(picked), 10)
-        self.assertTrue(all((lon, lat) in real for lon, lat in picked.tolist()))
-        x, y = (a / dec30.v5.SCALE for a in dec30.TOKYO.xy(picked[:, 0], picked[:, 1]))
-        half = dec30.MARK / 2
-        for x0, y0, x1, y1 in dec30.KEEP_CLEAR:
-            self.assertFalse(((x + half > x0) & (x - half < x1) & (y + half > y0) & (y - half < y1)).any())
-        gap = np.maximum(np.abs(x[:, None] - x), np.abs(y[:, None] - y)) + np.eye(len(x)) * 9999
-        self.assertGreater(gap.min(), dec30.MARK)
+    def test_the_centre_is_a_temple_among_dense_buildings(self):
+        temples = dec30.v5.data("joya_gsi_temples.npz")
+        east, north = (temples["lon"] - dec30.TEMPLE[0]) * 90400, (temples["lat"] - dec30.TEMPLE[1]) * 111000
+        self.assertLess(np.hypot(east, north).min(), 2)
+        mesh = dec30.v5.data("joya_gsi_mesh.npz")
+        east, north = (mesh["lon"] - dec30.TEMPLE[0]) * 90400, (mesh["lat"] - dec30.TEMPLE[1]) * 111000
+        self.assertGreaterEqual(mesh["pop"][np.hypot(east, north) < 330].min() / 0.0625, 10000)
+
+    def test_the_drawn_ground_matches_the_circle(self):
+        """Blender が描いた地面の位置と、円の投影が同じ縮尺である。"""
+        with np.load(dec30.CITY) as city:
+            pos, hit = city["pos"], city["hit"]
+        rows, cols = np.nonzero(hit == 2)
+        pick = np.random.default_rng(0).integers(0, len(rows), 4000)
+        rows, cols = rows[pick], cols[pick]
+        ground = pos[rows, cols]
+        near = np.hypot(ground[:, 0], ground[:, 1]) < 800
+        x, y = dec30.project(ground[near]).T
+        off = np.hypot(x - (cols[near] + 0.5) / 2, y - (rows[near] + 0.5) / 2)
+        self.assertGreater(near.sum(), 200)
+        self.assertLess(np.median(off), 0.5)
 
     def test_render(self):
         with TemporaryDirectory(dir=Path.home() / ".cache") as folder:
