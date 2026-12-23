@@ -39,11 +39,11 @@ def answer(t, s):
     C.runners(a, cam, s, None, 0.14)
     im = C.pil(a)
     d = C.draw(im)
-    C.text(d, (90, 220), C.QUESTION[0], 56, C.WHITE, 'black', 'lm', 1, 6)
-    C.text(d, (90, 300), C.QUESTION[1], 56, C.WHITE, 'black', 'lm', 1, 6)
+    C.text(d, (90, 185), C.QUESTION[0], 60, C.WHITE, 'black', 'lm', 1, 6)
+    C.text(d, (90, 265), C.QUESTION[1], 60, C.WHITE, 'black', 'lm', 1, 6)
     q = t_594 + 1.0
-    C.number(d, (90, 640), '+' + C.count((t - q) / 1.0, 594), 'km', 260, C.EXTRA, C.ramp(t, q), label='8つの路線の合計', lsize=52)
-    C.text(d, (96, 740), '線路の 5 分の 1', 72, C.WHITE, 'black', 'lm', C.ramp(t, v.at('線路の5分の1')), 6)
+    C.number(d, (90, 670), '+' + C.count((t - q) / 1.0, 594), 'km', 260, C.EXTRA, C.ramp(t, q), label='8つの路線の合計', lsize=60)
+    C.text(d, (96, 775), '線路の 5 分の 1', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('線路の5分の1')), 6)
     return im
 
 
@@ -61,7 +61,9 @@ def hokuriku(t, s):
     d = C.draw(im)
     C.text(d, (90, 240), '1位 北陸新幹線', 84, C.TRACK, 'black', 'lm', 1, 6)
     C.number(d, (90, 540), '1.71', '倍', 250, C.TRACK, C.ramp(s, 0.8))
-    C.text(d, (90, 680), '北アルプスを、日本海へ回る', 56, C.WHITE, 'black', 'lm', C.ramp(t, v.at('北アルプスを')), 5)
+    q = C.ramp(t, v.at('北アルプスを'))
+    C.text(d, (90, 680), '北アルプスを、', 80, C.WHITE, 'black', 'lm', q, 5)
+    C.text(d, (90, 780), '日本海へ回る', 80, C.WHITE, 'black', 'lm', q, 5)
     return im
 
 
@@ -77,14 +79,14 @@ def tokaido(t, s):
     im = C.pil(a)
     C.left_shade(im, 700, 0.64)
     d = C.draw(im)
-    for n, k in (('富士山', (138.7274, 35.3606)), ('南アルプス', (138.2, 35.5)), ('鈴鹿山脈', (136.42, 35.05))):
-        C.place(d, cam, k, n, 'u' if n == '南アルプス' else 'd', C.ramp(t, v.at('山をよけていました') - 1.5), 44, C.PEAK if n != '富士山' else C.WHITE, r=0 if n != '富士山' else 9)
-    C.place(d, cam, (136.4666, 35.3633), '関ケ原', 'u', 1, 46, C.WHITE, r=10)
-    C.text(d, (80, 240), '雪の関ケ原は', 64, C.WHITE, 'black', 'lm', 1, 6)
-    C.text(d, (80, 340), '特別ではなかった', 64, C.WHITE, 'black', 'lm', 1, 6)
+    for n, k, side, dy in (('富士山', (138.7274, 35.3606), 'u', -44), ('南アルプス', (138.2, 35.45), 'l', -34), ('鈴鹿山脈', (136.42, 35.05), 'd', 50)):
+        C.place(d, cam, k, n, side, C.ramp(t, v.at('山をよけていました') - 1.5), 56, C.WHITE, r=0 if n != '富士山' else 9, dy=dy)
+    C.place(d, cam, (136.4666, 35.3633), '関ケ原', 'u', 1, 56, C.WHITE, r=10)
+    C.text(d, (80, 240), '雪の関ケ原は', 80, C.WHITE, 'black', 'lm', 1, 6)
+    C.text(d, (80, 340), '特別ではなかった', 80, C.WHITE, 'black', 'lm', 1, 6)
     q = C.ramp(t, v.at('同じくらいの割合'))
-    C.text(d, (80, 520), '名古屋〜京都 1.29倍', 52, C.TRACK, 'black', 'lm', q, 5)
-    C.text(d, (80, 600), '東京〜名古屋 1.28倍', 52, C.TRACK, 'black', 'lm', q, 5)
+    C.text(d, (80, 520), '名古屋〜京都 1.29倍', 60, C.TRACK, 'black', 'lm', q, 5)
+    C.text(d, (80, 600), '東京〜名古屋 1.28倍', 60, C.TRACK, 'black', 'lm', q, 5)
     return im
 
 
@@ -99,16 +101,16 @@ def linear(t, s):
     im = C.pil(a)
     C.left_shade(im, 700, 0.64)
     d = C.draw(im)
-    C.place(d, cam, C.station('東海道', '東京'), '東京', 'u', 1, 46, r=11)
-    C.place(d, cam, C.station('東海道', '名古屋'), '名古屋', 'd', 1, 46, r=11)
-    C.place(d, cam, (138.2, 35.5), '南アルプス', 'u', 1, 50, C.PEAK, r=0)
-    C.text(d, (80, 240), 'リニア中央新幹線', 68, C.WHITE, 'black', 'lm', 1, 6)
-    C.text(d, (80, 350), '南アルプスを貫く計画', 56, C.PEAK, 'black', 'lm', C.ramp(t, v.at('南アルプスをトンネルで')), 5)
+    C.place(d, cam, C.station('東海道', '東京'), '東京', 'u', 1, r=11)
+    C.place(d, cam, C.station('東海道', '名古屋'), '名古屋', 'd', 1, r=11)
+    C.place(d, cam, (138.2, 35.5), '南アルプス', 'u', 1, 56, C.WHITE, r=0)
+    C.text(d, (80, 220), 'リニア中央新幹線', 76, C.WHITE, 'black', 'lm', 1, 6)
+    C.text(d, (80, 330), '南アルプスを貫く計画', 60, C.PEAK, 'black', 'lm', C.ramp(t, v.at('南アルプスをトンネルで')), 5)
     q = C.ramp(t, v.at('その線は、この動画では'))
-    C.text(d, (80, 540), 'リニアの線の長さは', 64, C.WHITE, 'black', 'lm', q, 6)
-    C.text(d, (80, 640), 'まだ測っていない', 64, C.WHITE, 'black', 'lm', C.ramp(t, v.at('まだ測っていません')), 6)
-    C.text(d, (80, 800), '点線: 東京駅と名古屋駅を', 38, C.SOFT, 'sans', 'lm', 1, 5)
-    C.text(d, (80, 850), '結ぶ計算上の直線（計画の線ではない）', 38, C.SOFT, 'sans', 'lm', 1, 5)
+    C.text(d, (80, 500), 'リニアの線の長さは', 68, C.WHITE, 'black', 'lm', q, 6)
+    C.text(d, (80, 600), 'まだ測っていない', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('まだ測っていません')), 6)
+    C.text(d, (80, 780), '点線は、計算上の直線', 56, C.SOFT, 'sans', 'lm', 1, 5)
+    C.text(d, (66, 855), '（計画の線ではない）', 56, C.SOFT, 'sans', 'lm', 1, 5)
     return im
 
 
@@ -123,15 +125,15 @@ def you(t, s):
     im = C.pil(a)
     d = C.draw(im)
     if t < t_sub:
-        C.text(d, (90, 300), 'あなたがよく乗る区間は', 68, C.WHITE, 'black', 'lm', 1, 6)
-        C.text(d, (90, 420), 'まっすぐ結んだ線より', 68, C.WHITE, 'black', 'lm', C.ramp(s, 1.0), 6)
+        C.text(d, (90, 300), 'あなたがよく乗る区間は', 80, C.WHITE, 'black', 'lm', 1, 6)
+        C.text(d, (90, 420), 'まっすぐ結んだ線より', 80, C.WHITE, 'black', 'lm', C.ramp(s, 1.0), 6)
         C.text(d, (90, 580), '何キロ長い？', 120, C.EXTRA, 'black', 'lm', C.ramp(s, 2.2), 8)
     else:
         C.text(d, (90, 330), 'チャンネル登録', 92, C.WHITE, 'black', 'lm', C.ramp(t, v.at('チャンネル登録と')), 6)
         C.text(d, (90, 460), '高評価', 92, C.WHITE, 'black', 'lm', C.ramp(t, v.at('高評価を')), 6)
         q = C.ramp(t, t_com)
-        C.text(d, (90, 660), '調査のアイデアは', 64, C.TRACK, 'black', 'lm', q, 6)
-        C.text(d, (90, 760), 'コメント欄へ', 64, C.TRACK, 'black', 'lm', C.ramp(t, v.at('ぜひコメント欄')), 6)
+        C.text(d, (90, 660), '調査のアイデアは', 80, C.TRACK, 'black', 'lm', q, 6)
+        C.text(d, (90, 760), 'コメント欄へ', 80, C.TRACK, 'black', 'lm', C.ramp(t, v.at('ぜひコメント欄')), 6)
     return im
 
 

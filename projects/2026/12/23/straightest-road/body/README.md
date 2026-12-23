@@ -22,6 +22,8 @@ $P/body/join.sh                                # つなぎ直す
 - 語り: `script.md` の「- 「...」」の行。画の中の時刻は、語りの一部の言葉 (`v.at('...')`) に合わせてある。その言葉を消すと、描画は KeyError で止まる。
 - 読み間違い: `body/narration.py` の RESPELL (表記の置き換え)。必ず誤る読みは WRONG に入れてあり、カナに出たら合成が止まる。全行の送った文とカナは `body/out/kana_all.txt`。
 - 色、字幕、出典の帯、地図の描き方: `body/common.py`。変えたら冒頭と全部の章を描き直す。
+- 文字の大きさ: 字幕は 80 px の 1 行。長い文は `common.py` の `chunks` が句読点で分け、`quiet` が声の切れ目に合わせる。図の中の文字は 56 px より小さいと止まる (出典の帯だけ `small=True`)。
+- 描き出す前に `python3 body/chNN/render.py --check` (冒頭は `opening/compose.py --check`) で、文字の重なり、はみ出し、字幕の裏に入った文字が 0 件かを確かめる。文字と線や棒のぶつかりは見つけないので、静止画を目で見る。字幕の分け方のテストは `cd body && python3 -m unittest test_common`。
 - 動画の題を画面に出す所: `body/common.py` の QUESTION だけ (冒頭が使う)。
 
 ## 色の意味

@@ -46,9 +46,9 @@ def tokai_base(cam, t):
     return a, p, e
 
 
-def ends(d, cam, names=(('東京', 'u'), ('新大阪', 'u'))):
+def ends(d, cam, names=(('東京', 'u'), ('新大阪', 'd'))):
     for n, side in names:
-        C.place(d, cam, C.station('東海道', n), n, side, size=48, r=12)
+        C.place(d, cam, C.station('東海道', n), n, side, r=12)
 
 
 def tokyo_osaka(t, s):
@@ -66,9 +66,9 @@ def tokyo_osaka(t, s):
     d = C.draw(im)
     ends(d, cam)
     u = C.clamp((t - 1.2) / 1.5)
-    C.number(d, (RX, 500), C.count(u, 402), 'km', 190, C.WHITE, C.ramp(t, 1.2, 0.25), label='まっすぐ結ぶと', lsize=52)
+    C.number(d, (RX, 500), C.count(u, 402), 'km', 190, C.WHITE, C.ramp(t, 1.2, 0.25), label='まっすぐ結ぶと', lsize=60)
     u = C.clamp((t - t_515 - 0.9) / 1.7)
-    C.number(d, (RX, 800), C.count(u, 515), 'km', 190, C.TRACK, C.ramp(t, t_515 + 0.9, 0.25), label='新幹線の線路', lsize=52)
+    C.number(d, (RX, 800), C.count(u, 515), 'km', 190, C.TRACK, C.ramp(t, t_515 + 0.9, 0.25), label='新幹線の線路', lsize=60)
     return im
 
 
@@ -86,8 +86,8 @@ def question(t, s):
     C.shade(im, (RX - 60, 230, W, 900), 0.55)
     d = C.draw(im)
     ends(d, cam)
-    C.number(d, (RX, 500), '402', 'km', 190, C.WHITE, label='まっすぐ結ぶと', lsize=52)
-    C.number(d, (RX, 800), '515', 'km', 190, C.TRACK, label='新幹線の線路', lsize=52)
+    C.number(d, (RX, 500), '402', 'km', 190, C.WHITE, label='まっすぐ結ぶと', lsize=60)
+    C.number(d, (RX, 800), '515', 'km', 190, C.TRACK, label='新幹線の線路', lsize=60)
     return im
 
 
@@ -98,15 +98,15 @@ def diff(t, s):
     x0, k = 120, 1500 / 515
     C.text(d, (x0, 290), '東京 〜 新大阪', 60, C.WHITE, 'black', 'lm')
     g = C.ease(s / 0.5)
-    C.bar(d, x0, 350, 402 * k * g, 96, C.WHITE, 1, 'まっすぐ', '402 km', 52)
-    C.bar(d, x0, 476, 515 * k * g, 96, C.TRACK, 1, '線路', '', 52)
+    C.bar(d, x0, 350, 402 * k * g, 96, C.WHITE, 1, 'まっすぐ', '402 km', 60)
+    C.bar(d, x0, 476, 515 * k * g, 96, C.TRACK, 1, '線路', '', 60)
     u = C.clamp((s - 0.6) / 1.2)
     if u > 0:
         C.bar(d, x0 + 402 * k, 476, 113 * k * C.ease(u), 96, C.EXTRA)
         d.line((x0 + 402 * k, 340, x0 + 402 * k, 590), fill=C.rgba(C.BG), width=6)
-    C.text(d, (x0 + 515 * k + 16, 524), '515 km', 60, C.TRACK, 'black', 'lm', 1, 5)
+    C.text(d, (x0 + 515 * k + 16, 524), '515 km', 68, C.TRACK, 'black', 'lm', 1, 5)
     C.number(d, (W / 2, 850), '+' + C.count(u, 113), 'km', 230, C.EXTRA, C.ramp(s, 0.6, 0.25), 'm')
-    C.text(d, (W / 2 - 520, 790), '差は', 76, C.WHITE, 'black', 'rm', C.ramp(s, 0.6, 0.25))
+    C.text(d, (W / 2 - 520, 790), '差は', 80, C.WHITE, 'black', 'rm', C.ramp(s, 0.6, 0.25))
     return im
 
 
@@ -125,9 +125,9 @@ def mishima(t, s):
     d = C.draw(im)
     C.place(d, cam, TK, '東京', 'u', size=56, r=14)
     C.place(d, cam, C.station('東海道', '三島'), '三島', 'd', C.ramp(s, 1.9), 56, r=14)
-    C.number(d, (RX, 520), C.count(C.clamp((s - 0.5) / 1.6), 111), 'km', 190, C.EXTRA, label='東京 〜 三島の線路', lsize=50)
-    C.text(d, (RX, 660), '遠回り 113 km と', 56, C.WHITE, 'black', 'lm', C.ramp(s, 2.2), 6)
-    C.text(d, (RX, 740), 'ほぼ同じ長さ', 56, C.WHITE, 'black', 'lm', C.ramp(s, 2.2), 6)
+    C.number(d, (RX, 520), C.count(C.clamp((s - 0.5) / 1.6), 111), 'km', 190, C.EXTRA, label='東京 〜 三島の線路')
+    C.text(d, (RX, 650), '遠回り 113 km と', 72, C.WHITE, 'black', 'lm', C.ramp(s, 2.2), 6)
+    C.text(d, (RX, 760), 'ほぼ同じ長さ', 80, C.WHITE, 'black', 'lm', C.ramp(s, 2.2), 6)
     return im
 
 
@@ -147,7 +147,7 @@ def nation(t, s):
     im = C.pil(a)
     d = C.draw(im)
     C.number(d, (110, 600), C.count(C.clamp(s / 1.6), 8), '路線', 300, C.TRACK, label='全国の新幹線', lsize=64)
-    C.text(d, (116, 700), '線路 2,956 km', 72, C.WHITE, 'black', 'lm', C.ramp(s, 1.7), 6)
+    C.text(d, (116, 700), '線路 2,956 km', 80, C.WHITE, 'black', 'lm', C.ramp(s, 1.7), 6)
     return im
 
 
@@ -174,7 +174,7 @@ def measure(t, s):
     im = C.pil(a)
     d = C.draw(im)
     C.number(d, (110, 600), str(n), '組', 300, C.WHITE, label='駅と駅のあいだ', lsize=64)
-    C.text(d, (116, 700), '線路 ÷ まっすぐ を計算', 60, C.WHITE, 'black', 'lm', C.ramp(s, 2.6), 6)
+    C.text(d, (116, 700), '線路 ÷ まっすぐ を計算', 72, C.WHITE, 'black', 'lm', C.ramp(s, 2.6), 6)
     return im
 
 
@@ -191,8 +191,9 @@ def total(t, s):
     im = C.pil(a)
     d = C.draw(im)
     u = C.clamp((s - 0.9) / 1.5)
-    C.number(d, (100, 610), '+' + C.count(u, 594), 'km', 280, C.EXTRA, C.ramp(s, 0.9, 0.25), label='8 路線の遠回りの合計', lsize=60)
-    C.text(d, (110, 700), '線路 2,956 km の 5 分の 1', 60, C.WHITE, 'black', 'lm', C.ramp(s, 2.7), 6)
+    C.number(d, (100, 580), '+' + C.count(u, 594), 'km', 280, C.EXTRA, C.ramp(s, 0.9, 0.25), label='8 路線の遠回りの合計', lsize=60)
+    C.text(d, (110, 690), '線路 2,956 km の', 80, C.WHITE, 'black', 'lm', C.ramp(s, 2.7), 6)
+    C.text(d, (110, 800), '5 分の 1', 80, C.WHITE, 'black', 'lm', C.ramp(s, 2.7), 6)
     return im
 
 
@@ -211,7 +212,7 @@ def hachinohe(t, s):
     C.place(d, cam, C.station('東北', '東京'), '東京', 'l', size=56, r=14)
     C.place(d, cam, C.station('東北', '八戸'), '八戸', 'r', C.ramp(s, 2.2), 56, r=14)
     C.number(d, (100, 610), C.count(C.clamp((s - 0.4) / 1.8), 594), 'km', 280, C.EXTRA, label='東京 〜 八戸の線路', lsize=60)
-    C.text(d, (110, 700), '遠回りの合計と同じ長さ', 60, C.WHITE, 'black', 'lm', C.ramp(s, 2.4), 6)
+    C.text(d, (110, 700), '遠回りの合計と同じ長さ', 80, C.WHITE, 'black', 'lm', C.ramp(s, 2.4), 6)
     return im
 
 
@@ -221,16 +222,16 @@ def double(t, s):
     d = C.draw(im)
     x0, k = 150, 760
     g = C.ease(s / 0.5)
-    C.bar(d, x0, 300, k * g, 110, C.WHITE, 1, 'まっすぐ', '1', 56)
+    C.bar(d, x0, 300, k * g, 110, C.WHITE, 1, 'まっすぐ', '1', 64)
     u = C.clamp((s - 0.5) / 1.5)
-    C.bar(d, x0, 450, k * (1 + 0.94 * C.ease(u)) * g, 110, C.TRACK, 1, '線路', '', 56)
+    C.bar(d, x0, 450, k * (1 + 0.94 * C.ease(u)) * g, 110, C.TRACK, 1, '線路', '', 64)
     if s > 0.5:  # 同じ速さの 2 つの点。まっすぐの点が着いても、線路の点はまだ走っている
         f = ((s - 0.5) * 0.62) % 1.3
         for y, lim, col in ((355, 1.0, C.TRACK), (505, 1 + 0.94 * C.ease(u), C.WHITE)):
             xx = x0 + k * min(f * 1.94, lim)
             d.ellipse((xx - 20, y - 20, xx + 20, y + 20), fill=C.rgba(col), outline=C.rgba(C.BG), width=5)
     C.number(d, (W / 2, 850), C.count(u, 1.94, '{:.2f}'), '倍', 250, C.TRACK, C.ramp(s, 0.5, 0.25), 'm')
-    C.text(d, (W / 2 + 420, 800), 'の区間', 72, C.WHITE, 'black', 'lm', C.ramp(s, 2.0))
+    C.text(d, (W / 2 + 420, 800), 'の区間', 80, C.WHITE, 'black', 'lm', C.ramp(s, 2.0))
     return im
 
 
@@ -278,11 +279,11 @@ def sekigahara(t, s):
     im = C.pil(a)
     C.shade(im, (RX - 60, 230, W, 900), 0.55)
     d = C.draw(im)
-    C.place(d, cam, C.station('東海道', '名古屋'), '名古屋', 'd', size=52, r=13)
-    C.place(d, cam, C.station('東海道', '京都'), '京都', 'd', size=52, r=13)
+    C.place(d, cam, C.station('東海道', '名古屋'), '名古屋', 'd', r=13)
+    C.place(d, cam, C.station('東海道', '京都'), '京都', 'd', r=13)
     C.place(d, cam, (136.4666, 35.3633), '関ケ原', 'u', C.ramp(s, 1.2), 64, C.SNOW, r=0, dy=-70)
     if t < t_rank:
-        C.text(d, (RX, 440), '雪で有名な', 72, C.SNOW, 'black', 'lm', C.ramp(s, 0.9), 6)
+        C.text(d, (RX, 440), '雪で有名な', 80, C.SNOW, 'black', 'lm', C.ramp(s, 0.9), 6)
         C.text(d, (RX, 560), '関ケ原の', 100, C.WHITE, 'black', 'lm', C.ramp(s, 1.6), 8)
         C.text(d, (RX, 700), '遠回り', 130, C.TRACK, 'black', 'lm', C.ramp(s, 2.3), 8)
     else:
@@ -305,7 +306,7 @@ def promise(t, s):
     C.text(d, (110, 400), '遠回りの順位', 120, C.TRACK, 'black', 'lm', C.ramp(s, 0.2), 8)
     q = C.ramp(t, v.at('理由になった山'))
     C.text(d, (110, 580), '理由になった山', 120, C.PEAK, 'black', 'lm', q, 8)
-    C.text(d, (110, 740), 'を、地図で確かめる', 72, C.WHITE, 'black', 'lm', C.ramp(t, v.at('地図で確かめます')), 6)
+    C.text(d, (110, 740), 'を、地図で確かめる', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('地図で確かめます')), 6)
     return im
 
 

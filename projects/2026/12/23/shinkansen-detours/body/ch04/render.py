@@ -43,10 +43,10 @@ def snow_bars(d, cam, t):
         q = C.ramp(t, t0 + 0.2)
         if q <= 0.01:
             continue
-        hgt = cm * 2.6 * C.ease((t - t0 - 0.2) / 0.9)
+        hgt = cm * 2.4 * C.ease((t - t0 - 0.2) / 0.9)
         d.rectangle((x - 26, y - hgt, x + 26, y), fill=C.rgba(C.SNOW, q))
         d.ellipse((x - 10, y - 10, x + 10, y + 10), fill=C.rgba(C.WHITE, q))
-        C.text(d, (x, y + 44), n, 46, C.WHITE, 'black', 'mm', q, 6)
+        C.text(d, (x, y + 48), n, 56, C.WHITE, 'black', 'mm', q, 6)
         C.text(d, (x, y - hgt - 44), f'{cm * C.ease((t - t0 - 0.2) / 0.9):.0f} cm', 60, C.SNOW, 'black', 'mm', q, 6)
 
 
@@ -74,16 +74,17 @@ def snow(t, s):
     C.left_shade(im, 700, 0.62)
     d = C.draw(im)
     snow_bars(d, cam, t)
-    C.text(d, (80, 210), '1年に降る雪の深さの合計', 50, C.WHITE, 'black', 'lm', C.ramp(t, t_jma), 5)
-    C.text(d, (80, 280), '気象庁の平年値', 40, C.SOFT, 'sans', 'lm', C.ramp(t, t_jma), 5)
+    C.text(d, (80, 170), '1年に降る雪の', 56, C.WHITE, 'black', 'lm', C.ramp(t, t_jma), 5)
+    C.text(d, (80, 242), '深さの合計', 56, C.WHITE, 'black', 'lm', C.ramp(t, t_jma), 5)
+    C.text(d, (80, 314), '気象庁の平年値', 56, C.SOFT, 'sans', 'lm', C.ramp(t, t_jma), 5)
     if t < t_wind:
         q = v.at('名古屋の11倍')
-        C.number(d, (80, 600), C.count((t - q) / 0.8, 11), '倍', 260, C.SNOW, C.ramp(t, q), label='関ケ原は、名古屋の', lsize=50)
+        C.number(d, (80, 660), C.count((t - q) / 0.8, 11), '倍', 260, C.SNOW, C.ramp(t, q), label='関ケ原は、名古屋の')
     else:
-        C.place(d, cam, (135.72, 35.66), '若狭湾', 'l', C.ramp(t, v.at('若狭湾から')), 52, C.SOFT, r=0)
-        C.place(d, cam, (136.08, 35.26), '琵琶湖', 'd', C.ramp(t, v.at('琵琶湖の上')), 48, C.SOFT, r=0)
-        C.text(d, (80, 470), '冬の季節風が', 64, C.SNOW, 'black', 'lm', 1, 6)
-        C.text(d, (80, 570), '切れ目へ吹き込む', 64, C.WHITE, 'black', 'lm', C.ramp(t, v.at('この切れ目へ')), 6)
+        C.place(d, cam, (135.72, 35.66), '若狭湾', 'l', C.ramp(t, v.at('若狭湾から')), 56, C.SOFT, r=0)
+        C.place(d, cam, (136.08, 35.26), '琵琶湖', 'd', C.ramp(t, v.at('琵琶湖の上')), 56, C.SOFT, r=0)
+        C.text(d, (80, 470), '冬の季節風が', 80, C.SNOW, 'black', 'lm', 1, 6)
+        C.text(d, (80, 580), '切れ目へ吹き込む', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('この切れ目へ')), 6)
     return im
 
 
@@ -99,16 +100,16 @@ def intro(t, s):
     C.dot(a, *C.cut(p_, 0, (s * 0.2) % 1)[-1], 11, C.TRACK)
     im = C.pil(a)
     d = C.draw(im)
-    C.text(d, (W / 2, 240), '関ケ原の遠回りの、よく語られる説', 64, C.WHITE, 'black', 'mm')
+    C.text(d, (W / 2, 240), '関ケ原の遠回りの、よく語られる説', 80, C.WHITE, 'black', 'mm')
     n = C.count(s / 1.2, 3)
     C.number(d, (W / 2, 620), n, 'つ', 330, C.TRACK, 1, 'm')
-    C.text(d, (W / 2, 780), '当時の資料で、1つずつ確かめる', 60, C.WHITE, 'black', 'mm', C.ramp(s, 1.8))
+    C.text(d, (W / 2, 790), '当時の資料で、1つずつ確かめる', 80, C.WHITE, 'black', 'mm', C.ramp(s, 1.8))
     return im
 
 
 def title(d, i):
-    C.text(d, (100, 200), f'説 {i + 1}', 60, C.TRACK, 'black', 'lm')
-    C.text(d, (260, 200), f'「{MYTHS[i][0]}」', 60, C.WHITE, 'black', 'lm')
+    C.text(d, (100, 180), f'説 {i + 1}', 72, C.TRACK, 'black', 'lm')
+    C.text(d, (290, 180), f'「{MYTHS[i][0]}」', 72, C.WHITE, 'black', 'lm')
 
 
 def olympic(t, s):
@@ -118,11 +119,11 @@ def olympic(t, s):
     title(d, 0)
     kx = 205 + 28 * C.clamp(s / (t_m2 - t_m1))  # 年表は、場面のあいだ、ゆっくり伸び続ける
     x = lambda year: 200 + (year - 1958) * kx
-    y = 560
+    y = 520
     d.line((x(1958), y, x(1965) - 60, y), fill=C.rgba(C.MUTED), width=6)
     for yr in range(1958, 1965):
         d.line((x(yr), y - 14, x(yr), y + 14), fill=C.rgba(C.MUTED), width=4)
-        C.text(d, (x(yr), y + 52), str(yr), 38, C.SOFT, 'sans', 'mm')
+        C.text(d, (x(yr), y + 58), str(yr), 56, C.SOFT, 'sans', 'mm')
     # 時間が流れる印。語りに合わせて進み、場面のあいだ、動き続ける
     now = float(np.interp(t, [t_m1, t_m1a + 0.5, v.at('その10か月あと') + 0.8, t_m2 - 0.3], [1958.0, 1958.52, 1959.40, 1964.75]))
     d.line((x(1958), y, x(now), y), fill=C.rgba(C.WHITE), width=6)
@@ -134,16 +135,16 @@ def olympic(t, s):
         if q <= 0.01:
             continue
         d.ellipse((x(yr) - 18, y - 18, x(yr) + 18, y + 18), fill=C.rgba(col, q))
-        yy = y - 120 if side < 0 else y + 150
-        d.line((x(yr), y - 18 * side * -1, x(yr), yy + 40 * side), fill=C.rgba(col, q), width=4)
+        y_when, y_name = (y - 235, y - 165) if side < 0 else (y + 220, y + 150)
+        d.line((x(yr), y + 18 * side, x(yr), y_when + 28 * side), fill=C.rgba(col, q), width=4)
         an = 'lm' if yr < 1963 else 'rm'
-        C.text(d, (x(yr) - (20 if an == 'lm' else -20), yy - 30 * side * -1 - (0 if side < 0 else -60)), name, 52, col, 'black', an, q)
-        C.text(d, (x(yr) - (20 if an == 'lm' else -20), yy - 30 * side * -1 - (60 if side < 0 else -120)), when, 44, C.SOFT, 'sans', an, q)
+        C.text(d, (x(yr) + (24 if an == 'lm' else -24), y_name), name, 56, col, 'black', an, q)
+        C.text(d, (x(yr) + (24 if an == 'lm' else -24), y_when), when, 56, C.SOFT, 'sans', an, q)
     q = C.ramp(t, v.at('その10か月あと'))
     x0, x1 = x(1958 + 6.2 / 12), x(1959 + 4.8 / 12)
     d.line((x0, y, x0 + (x1 - x0) * C.ease((t - v.at('その10か月あと')) / 0.8), y), fill=C.rgba(C.EXTRA, q), width=16)
-    C.text(d, ((x0 + x1) / 2, y - 250), '10か月', 76, C.EXTRA, 'black', 'mm', q)
-    C.text(d, (W / 2, 880), '工期 5 年の目標は、開催の決定より先にあった', 56, C.WHITE, 'black', 'mm', C.ramp(t, t_m1b))
+    C.text(d, (x0 + 24, y - 75), '10か月', 80, C.EXTRA, 'black', 'lm', q)
+    C.text(d, (W / 2, 850), '工期 5 年の目標は、開催の決定より先にあった', 80, C.WHITE, 'black', 'mm', C.ramp(t, v.at('その10か月あと') + 0.3))  # 場面の終わりまで 2 秒あまり読ませる
     return im
 
 
@@ -158,14 +159,14 @@ def ohno(t, s):
     d = C.draw(im)
     title(d, 1)
     if t < t_m2a - 0.2:
-        C.place(d, cam, C.station('東海道', '岐阜羽島'), '岐阜羽島', 'd', 1, 50, r=12)
-        C.place(d, cam, (136.7566, 35.4095), '岐阜', 'u', 1, 50, C.SOFT, r=12)
-        C.place(d, cam, C.station('東海道', '名古屋'), '名古屋', 'r', 1, 50, r=12)
+        C.place(d, cam, C.station('東海道', '岐阜羽島'), '岐阜羽島', 'd', 1, r=12)
+        C.place(d, cam, (136.7566, 35.4095), '岐阜', 'u', 1, 56, C.SOFT, r=12)
+        C.place(d, cam, C.station('東海道', '名古屋'), '名古屋', 'r', 1, r=12)
     else:
         q0 = C.ramp(t, t_m2a)
-        C.quote(d, (160, 290, 1760, 730), ['「全く事実と逆である」', '「国鉄の計画のとおり技術的にぎりぎりの線まで', '　北へ上げるだけでよろしい」（大野伴睦の言葉として）'],
+        C.quote(d, (110, 260, 1810, 740), ['「全く事実と逆である」', '「国鉄の計画のとおり技術的にぎりぎりの線まで', '　北へ上げるだけでよろしい」（大野伴睦の言葉として）'],
                 '1964年6月2日 衆議院予算委員会　国鉄副総裁 磯崎叡の答弁', [C.ramp(t, v.at('事実は逆だ')) if q0 > 0.5 else q0 * 0.02 + 0.02, C.ramp(t, v.at('国鉄の計画どおりでよい')), C.ramp(t, v.at('国鉄の計画どおりでよい'))])
-        C.text(d, (W / 2, 820), '答弁では、大野伴睦は国鉄の計画のほうに付いた', 56, C.WHITE, 'black', 'mm', C.ramp(t, v.at('あいだに入った側')), 6)
+        C.text(d, (W / 2, 836), '答弁では、大野伴睦は国鉄の計画のほうに付いた', 80, C.WHITE, 'black', 'mm', C.ramp(t, v.at('あいだに入った側')), 6)
     return im
 
 
@@ -190,20 +191,21 @@ def sprinkler(t, s):
                 x = bx - 160 + off * 320 - life * 120
                 y = y0 - 30 - math.sin(life * 3.1) * (60 + 90 * sz)
                 d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=C.rgba(C.WHITE, 0.9))
-            C.text(d, (cx, 390), '列車の風で舞い上がる', 46, C.WHITE, 'sans', 'mm')
+            C.text(d, (cx, 390), '列車の風で舞い上がる', 56, C.WHITE, 'sans', 'mm')
             q2 = C.ramp(t, v.at('雪が車両の下に'))
-            C.text(d, (cx, 770), '車両の下に付いて固まり、落ちて', 44, C.WHITE, 'sans', 'mm', q2)
-            C.text(d, (cx, 830), '線路の石をはね上げる', 44, C.TRACK, 'black', 'mm', q2)
+            C.text(d, (cx, 765), '車両の下に付いて固まり、落ちて', 56, C.WHITE, 'sans', 'mm', q2)
+            C.text(d, (cx, 840), '線路の石をはね上げる', 56, C.TRACK, 'black', 'mm', q2)
         elif on:
             if t < t_m3b:
                 for i in range(7):  # スプリンクラーの水
                     xx = cx - 330 + i * 110
                     g = (s * 1.5 + i * 0.3) % 1
                     d.arc((xx - 60 * g, y0 - 30 - 110 * g, xx + 60 * g, y0 - 30 + 30), 180, 360, fill=C.rgba(C.SNOW, 1 - g), width=5)
-            C.text(d, (cx, 390), '舞い上がりにくい', 46, C.SNOW, 'black', 'mm', C.ramp(t, t_m3b))
-            C.text(d, (cx, 800), 'スプリンクラーの役目は「雪を濡らす」', 44, C.WHITE, 'sans', 'mm', C.ramp(t, v.at('雪を濡らすこと')))
+            C.text(d, (cx, 390), '舞い上がりにくい', 56, C.SNOW, 'black', 'mm', C.ramp(t, t_m3b))
+            C.text(d, (cx, 765), 'スプリンクラーの役目は', 56, C.WHITE, 'sans', 'mm', C.ramp(t, v.at('雪を濡らすこと')))
+            C.text(d, (cx, 840), '「雪を濡らす」', 56, C.SNOW, 'black', 'mm', C.ramp(t, v.at('雪を濡らすこと')))
     d.line((W / 2, 290, W / 2, 860), fill=C.rgba(C.MUTED), width=3)
-    C.text(d, (W - 60, 260), '模式図', 36, C.SOFT, 'sans', 'rm')
+    C.text(d, (W - 60, 310), '模式図', 56, C.SOFT, 'sans', 'rm')
     return im
 
 

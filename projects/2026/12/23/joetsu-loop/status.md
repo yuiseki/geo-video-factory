@@ -34,12 +34,13 @@
 
 ここが最新。上の「確かめた成果物」「未解決の課題」のうち、長さ、題とサムネイル、出典の行は古い。
 
-- 公開物: projects/_release/2026-12/2026-12-29-joetsu-loop/ に video.mp4、description.txt、titles.md (3 案)、thumbnails/v5/ (3 枚と preview.png)、ab-result.md (空)
+- 公開物: projects/_release/2026-12/2026-12-29-joetsu-loop/ に video.mp4、description.txt、titles.md (3 案)、thumbnails/v5.1/ (3 枚と preview.png)、ab-result.md (空)
 - video.mp4: 663.0 秒 (11 分 3 秒)、1920x1080、30 fps、-14.5 LUFS、ピーク -2.0 dBTP、最後まで復号できる。scripts/place_release.py で置き、章の時刻は各部分の実際の長さから作った
 - 推す組み合わせ: 題 1 と 2-observation.jpg。サムネイルは scripts/v5_dec26_29.py で描き直せる
 - 出典の確認 (research/source-check.md) で直した所: 3 章の最高点を 665 m と 600 m から 676 m と 618 m (計算) へ、「1961年に国鉄が比べた」を「1961年に始まる複線化で」へ、4 章の「世界でも9番目」に「鉄道のトンネルでは」
 - 確かめきれていない所: 殉職者は 44 名と 48 名で資料が割れる (画面に出典を出し、概要欄で断った)。新清水トンネルの 618 m は、そう書いた資料が無い計算の値
-- 残り: お嬢様の目と耳での通しの確認。本編の字幕は 42 px で、2026-12-23 の決まり (geo-video-art-direction の原則 F、80 px 以上) に届いていない
+- 文字の大きさ: 2026-12-23 に原則 F に合わせて、冒頭と全部の章を描き直した (字幕 80 px の 1 行、図の中の文字 56 px 以上)。声、長さ、章の時刻は変えていない。`--check` は 0 件。並べて比べる数字は 60〜130 px のままにした。冒頭は `render_chapters.sh` ではなく `opening/compose.py` で描く
+- 残り: お嬢様の目と耳での通しの確認
 
 ## 履歴
 - 2026-12-22 Ideation と Selection Go: backlog.md の K02

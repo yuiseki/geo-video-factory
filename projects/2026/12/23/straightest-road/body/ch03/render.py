@@ -45,8 +45,8 @@ def what(t, s):
     C.stroke(im, [(x, 600 + y * 0.25 * amp) for x, y in WIG], C.R12, 14, 1, 0)
     d = C.draw(im)
     C.text(d, (W / 2, 330), 'まっすぐとは、何か？', 120, C.WHITE, 'serif', 'mm')
-    C.text(d, (160, 800), '細かく見ると、道は少し揺れている', 60, C.WHITE, 'black', 'ls', C.ramp(t, t_wig))
-    C.text(d, (160, 830), '模式図（揺れを大きく描いている）', 40, C.SOFT, a=C.ramp(t, t_wig))
+    C.text(d, (160, 780), '細かく見ると、道は少し揺れている', 60, C.WHITE, 'black', 'ls', C.ramp(t, t_wig))
+    C.text(d, (160, 820), '模式図（揺れを大きく描いている）', 56, C.WHITE, a=C.ramp(t, t_wig))
     return im
 
 
@@ -67,8 +67,8 @@ def define(t, s):
     d = C.draw(im)
     C.text(d, (160, 300), '2つの地点を結ぶ最短の線', 56, C.WHITE, 'black', 'ls', g1)
     for sgn in (-1, 1):
-        d.line((1800, y0, 1800, y0 + sgn * 110 * g2), fill=C.rgba(C.WHITE, g2), width=5)
-        C.text(d, (1820, y0 + sgn * 55), '20m', 48, C.WHITE, 'black', 'lm', g2)
+        d.line((1715, y0 + sgn * 6, 1715, y0 + sgn * 110 * g2), fill=C.rgba(C.WHITE, g2), width=5)
+        C.text(d, (1695, y0 + sgn * 56), '20m', 56, C.WHITE, 'black', 'rm', g2)
     if t >= t_keep - 0.2:
         g3 = C.ease((t - t_keep) / 2.0)
         xe = 160 + (1392 - 160) * g3   # 道が帯を出る所まで
@@ -76,8 +76,8 @@ def define(t, s):
         C.Pen().line([(1392, y0 - 130), (1392, 730)], 4).put(im, C.WHITE, C.ramp(g3, 0.95, 0.05))
         d = C.draw(im)
         C.text(d, (160, 800), 'まっすぐな長さ ＝ 帯の中に収まり続ける長さ', 60, C.WHITE, 'black', 'ls')
-        C.text(d, (1410, 350), '帯から出る', 48, C.WHITE, 'black', 'ls', C.ramp(g3, 0.95, 0.05))
-    C.text(d, (160, 830), '模式図（横のずれを大きく描いている）', 40, C.SOFT)
+        C.text(d, (1410, 350), '帯から出る', 56, C.WHITE, 'black', 'ls', C.ramp(g3, 0.95, 0.05))
+    C.text(d, (160, 830), '模式図（横のずれを大きく描いている）', 56, C.WHITE)
     return im
 
 
@@ -95,7 +95,7 @@ def real(t, s):
     C.text(d, (110, 330), '国道12号', 60, C.R12, 'black', 'ls', stroke=6)
     C.text(d, (110, 450), '帯の幅', 56, C.WHITE, 'black', 'ls', stroke=6)
     C.num(d, 110, 640, f'片側{half:.0f}', 'm', 170, C.WHITE)
-    C.text(d, (110, 760), '道の幅 ＋ 地図の誤差', 52, C.WHITE, 'black', 'ls', C.ramp(t, v.at('道の幅と')) * (1 - C.ramp(t, t_5)), 6)
+    C.text(d, (110, 760), '道の幅 ＋ 地図の誤差', 56, C.WHITE, 'black', 'ls', C.ramp(t, v.at('道の幅と')) * (1 - C.ramp(t, t_5)), 6)
     C.text(d, (110, 760), '細くすると？', 64, C.WHITE, 'black', 'ls', C.ramp(t, t_5 + 0.3), 6)
     return im
 
@@ -113,7 +113,7 @@ def shrink(t, s):
     C.shade(im, (0, 150, 720, 960), 0.7)
     d = C.draw(im)
     C.text(d, (110, 330), '国道12号', 60, C.R12, 'black', 'ls', stroke=6)
-    C.text(d, (110, 420), '片側5mの帯で測ると', 52, C.WHITE, 'black', 'ls', stroke=6)
+    C.text(d, (110, 425), '片側5mの帯で測ると', 56, C.WHITE, 'black', 'ls', stroke=6)
     C.num(d, 110, 620, f'{C.lerp(29.4, 13.9, u):.1f}', 'km', 200, C.R12)
     return im
 
@@ -129,10 +129,10 @@ def lanes(t, s):
     C.shade(im, (0, 150, 700, 960), 0.85)
     d = C.draw(im)
     C.text(d, (110, 330), '4車線の国道12号', 60, C.R12, 'black', 'ls', stroke=6)
-    C.text(d, (110, 470), '左右の車線が', 64, C.WHITE, 'black', 'ls', stroke=6)
-    C.text(d, (110, 560), '別々の線', 64, C.WHITE, 'black', 'ls', stroke=6)
-    C.text(d, (110, 700), '白: 片側5mの帯', 46, C.WHITE, 'black', 'ls', stroke=5)
-    C.text(d, (110, 770), '水色: 地図の線', 46, C.R12, 'black', 'ls', stroke=5)
+    C.text(d, (110, 470), '左右の車線が', 80, C.WHITE, 'black', 'ls', stroke=6)
+    C.text(d, (110, 570), '別々の線', 80, C.WHITE, 'black', 'ls', stroke=6)
+    C.text(d, (110, 700), '白: 片側5mの帯', 56, C.WHITE, 'black', 'ls', stroke=5)
+    C.text(d, (110, 785), '水色: 地図の線', 56, C.R12, 'black', 'ls', stroke=5)
     return im
 
 
@@ -146,17 +146,17 @@ def fine(t, s):
     f = C.clamp((s - 1.2) / 2.6)
     if f > 0:
         C.road(im, c, 'h5', C.FINE, 12, 27.1 * C.ease(f))
-    C.shade(im, (0, 150, 760, 960), 0.8)
+    C.shade(im, (0, 150, 820, 960), 0.8)
     d = C.draw(im)
     a = C.pt(c, C.chord_pts('h5')[0])
-    C.plate(d, *a, '東5線', 50, C.FINE, 'r', C.ramp(s, 1.2))
-    C.text(d, (110, 300), '片側5mの帯での順位', 52, C.WHITE, 'black', 'ls', stroke=6)
+    C.plate(d, *a, '東5線', 56, C.FINE, 'r', C.ramp(s, 1.2))
+    C.text(d, (110, 300), '片側5mの帯での順位', 56, C.WHITE, 'black', 'ls', stroke=6)
     for i, (n, val, col) in enumerate(RANK):
         g = C.ramp(s, 1.0 + 0.5 * i)
         y = 400 + 130 * i + (40 if i == 3 else 0)
-        C.text(d, (110, y), f'{i + 1}位' if i < 3 else '…', 48, C.WHITE, 'black', 'ls', g, 5)
-        C.text(d, (210, y), n, 50, col, 'black', 'ls', g, 5)
-        C.text(d, (700, y), f'{val:.1f}km', 50, col, 'black', 'rs', g, 5)
+        C.text(d, (110, y), f'{i + 1}位' if i < 3 else '…', 56, C.WHITE, 'black', 'ls', g, 5)
+        C.text(d, (225, y), n, 56, col, 'black', 'ls', g, 5)
+        C.text(d, (760, y), f'{val:.1f}km', 56, col, 'black', 'rs', g, 5)
     return im
 
 
@@ -170,8 +170,8 @@ def stay(t, s):
     d = C.draw(im)
     C.text(d, (110, 330), '十勝平野 東5線', 64, C.FINE, 'black', 'ls', stroke=6)
     C.num(d, 110, 560, C.count(f, 27.0), 'km', 210, C.FINE)
-    C.text(d, (110, 690), '細い帯から', 60, C.WHITE, 'black', 'ls', C.ramp(t, v.at('細い帯から')), 6)
-    C.text(d, (110, 780), '一度も出ない', 60, C.WHITE, 'black', 'ls', C.ramp(t, v.at('一度も出ません')), 6)
+    C.text(d, (110, 690), '細い帯から', 80, C.WHITE, 'black', 'ls', C.ramp(t, v.at('細い帯から')), 6)
+    C.text(d, (110, 790), '一度も出ない', 80, C.WHITE, 'black', 'ls', C.ramp(t, v.at('一度も出ません')), 6)
     return im
 
 
@@ -179,7 +179,7 @@ def five(t, s):
     """27 km の 5 地点。空中写真に、計算した線と片側 5 m の帯を重ねる。"""
     im = Image.new('RGB', (W, H), C.BG)
     n = 5
-    pw, ph, gap = 340, 640, 18
+    pw, ph, gap = 340, 520, 18
     x0 = (W - n * pw - (n - 1) * gap) / 2
     for i, P in enumerate(D['panels']['h5'][::-1]):   # 北から南へ、左から右に並べる
         g = C.ease((t - t_chk - 0.4 - i * ((t_two - t_chk - 3.0) / n)) / 0.5)
@@ -196,12 +196,12 @@ def five(t, s):
         C.Pen().line([a, b], 2).put(tile, C.FINE)
         x = x0 + i * (pw + gap)
         crop = tile.crop((W // 2 - pw // 2, H // 2 - ph // 2, W // 2 + pw // 2, H // 2 + ph // 2))
-        im.paste(crop, (int(x), 190 + int(30 * (1 - g))), Image.new('L', crop.size, int(255 * g)))
-        C.text(C.draw(im), (x + pw / 2, 880), f'{27.0 - P["km"]:.0f}km地点', 44, C.WHITE, 'black', 'mm', g)
+        im.paste(crop, (int(x), 215 + int(30 * (1 - g))), Image.new('L', crop.size, int(255 * g)))
+        C.text(C.draw(im), (x + pw / 2, 774), f'{27.0 - P["km"]:.0f}km地点', 56, C.WHITE, 'black', 'mm', g)
     d = C.draw(im)
-    C.text(d, (x0, 150), '東5線の5地点', 50, C.FINE, 'black', 'ls')
-    C.text(d, (x0 + 420, 150), '緑の線: 計算した線　白い帯: 片側5m', 40, C.SOFT, anchor='ls')
-    C.text(d, (W - x0, 150), 'どの地点でも 線は道の上', 50, C.WHITE, 'black', 'rs', C.ramp(t, v.at('どの地点でも')))
+    C.text(d, (x0, 192), '東5線の5地点', 56, C.FINE, 'black', 'ls')
+    C.text(d, (W - x0, 192), '緑の線: 計算した線　白い帯: 片側5m', 56, anchor='rs')
+    C.text(d, (W / 2, 908), 'どの地点でも 線は道の上', 80, C.WHITE, 'black', 'ms', C.ramp(t, v.at('どの地点でも')))
     return im
 
 
@@ -213,12 +213,12 @@ def two(t, s):
         g = C.ramp(t, tt - 0.2)
         x = 130 + 860 * i
         C.panel(d, (x, 190, x + 800, 690), g, line=col, w=6)
-        C.text(d, (x + 40, 270), h, 48, C.WHITE, 'black', 'ls', g)
+        C.text(d, (x + 40, 270), h, 56, C.WHITE, 'black', 'ls', g)
         C.text(d, (x + 40, 410), n, 100, col, 'black', 'ls', g)
         C.num(d, x + 40, 640, val, 'km', 190, col, g, stroke=0)
     g = C.ramp(t, t_but)
     C.text(d, (130, 770), '5mの差は、地図の誤差と同じくらい', 56, C.WHITE, 'black', 'ls', g)
-    C.text(d, (130, 845), 'この順位は確定ではない', 56, C.WHITE, 'black', 'ls', C.ramp(t, v.at('この順位は')))
+    C.text(d, (130, 875), 'この順位は確定ではない', 80, C.WHITE, 'black', 'ls', C.ramp(t, v.at('この順位は')))
     return im
 
 
@@ -233,7 +233,7 @@ def track(t, s):
     C.text(d, (110, 330), '東5線', 64, C.FINE, 'black', 'ls', stroke=6)
     C.text(d, (110, 470), '農道の区間 9.4km', 72, C.WHITE, 'black', 'ls', stroke=7)
     C.text(d, (110, 600), '車で走り通せるかは', 56, C.WHITE, 'black', 'ls', C.ramp(t, v.at('車で走り通せるか')), 6)
-    C.text(d, (110, 690), '確かめていない', 56, C.WHITE, 'black', 'ls', C.ramp(t, v.at('確かめていません')), 6)
+    C.text(d, (110, 705), '確かめていない', 80, C.WHITE, 'black', 'ls', C.ramp(t, v.at('確かめていません')), 6)
     return im
 
 
@@ -249,7 +249,7 @@ def north(t, s):
         if g > 0:
             C.chord(im, c, key, col, 9, g)
             x, y = C.pt(c, C.chord_pts(key, 3)[1])
-            C.plate(C.draw(im), x, y, n, 42, col, sd, g)
+            C.plate(C.draw(im), x, y + (30 if sd == 'd' else 0), n, 56, col, sd, g)
     d = C.draw(im)
     C.text(d, (110, 420), '上位は', 72, C.WHITE, 'black', 'ls', stroke=7)
     C.text(d, (110, 560), '北海道', 130, C.HOKKAI, 'black', 'ls', stroke=8)

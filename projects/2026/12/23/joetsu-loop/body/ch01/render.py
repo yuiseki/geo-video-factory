@@ -27,8 +27,8 @@ def between(t, s):
     for i, (p, n) in enumerate(zip(S.loops_xy(cam), ('湯檜曽の輪（群馬県）', '松川の輪（新潟県）'))):
         a = C.ramp(s, 0.4 + 0.5 * i)
         C.ring(im, p[0], p[1], (62 + 6 * math.sin(s * 5 + i)) * a + 1, C.WHITE, 8, a)
-        C.tag(d, p[0], p[1] - 116, n, 48, C.WHITE, a)
-    C.exag_tag(d, 2, 40, 150)
+        C.tag(d, p[0], p[1] - 134, n, C.MIN, C.WHITE, a)
+    C.exag_tag(d, 2)
     return im
 
 
@@ -59,11 +59,15 @@ def size(t, s):
             e = c + 402 * cam.s * np.array([math.cos(ang), math.sin(ang)])
             C.stroke(im, [c, e], C.WHITE, 6, a, halo=2)
             C.dot(im, c[0], c[1], 9, C.WHITE, a=a)
-            C.tag(d, c[0], c[1] + 56, '半径 402m', 48, C.WHITE, a)
+            C.tag(d, c[0], c[1] + 60, '半径 402m', C.MIN, C.WHITE, a)
         C.tag(d, x + W / 4, 170, Lp['name'], 60, C.WHITE, 1, kind='serif')
-        C.bignum(d, x + W / 4, 720, f'1周 約{2.6 * lap:.1f}km', 84, a=C.ramp(t, v.at('1周およそ') - 0.6))
-        a = C.ramp(t, v.at('約46.5') - 0.3 if k == 0 else v.at('約44メートル') - 0.3)
-        C.bignum(d, x + W / 4, 830, f'高さの差 約{Lp["rise"]:g}m', 84, C.OLD, a)
+        # 1 周の長さを読み終えたら、同じ場所を高さの差に替える
+        a = C.ramp(t, v.at('1周およそ') - 0.6) * (1 - C.ramp(t, L[2] - 0.1, 0.25))
+        C.text(d, (x + W / 4, 706), '1周の長さ', 64, anchor='mm', a=a, stroke=6)
+        C.bignum(d, x + W / 4, 820, f'約{2.6 * lap:.1f}km', 160, a=a)
+        a = C.ramp(t, L[2] + 0.3 if k == 0 else v.at('約44メートル') - 0.3)
+        C.text(d, (x + W / 4, 706), '1周で変わる高さ', 64, anchor='mm', a=a, stroke=6)
+        C.bignum(d, x + W / 4, 820, f'約{Lp["rise"]:g}m', 160, C.OLD, a)
     C.draw(im).rectangle((W / 2 - 3, 130, W / 2 + 3, 940), fill=C.BG)
     return im
 
@@ -85,7 +89,7 @@ def ramp_scene(t, s):
     C.bignum(d, 1560, 480, '×', 96, a=C.ramp(s, 0.6))
     C.bignum(d, 1560, 600, '鉄のレール', 96, a=C.ramp(s, 1.0))
     C.bignum(d, 1560, 760, '滑りやすい', 84, C.OLD, C.ramp(t, v.at('滑りやすく') - 0.2))
-    C.text(d, (60, 150), '模式図', 40, C.SOFT, anchor='lm')
+    C.text(d, (60, 168), '模式図', C.MIN, C.SOFT, anchor='lm')
     return im
 
 
@@ -107,31 +111,31 @@ def permil(t, s):
     a = C.ramp(t, v.at('何メートル登るか') - 0.2)
     xr = PX0 + (PX1 - PX0) * (1.0 if lim else max(g, 0.02))
     d.line((xr + 26, PY, xr + 26, PY - n * PK), fill=C.rgba(C.WHITE, a), width=5)
-    C.text(d, (xr + 50, PY - n * PK / 2), f'{n:.0f}m', 110, kind='black', anchor='lm', a=a)
+    C.text(d, (xr + 50, PY - n * PK / 2), f'{n:.0f}m', 130, kind='black', anchor='lm', a=a)
     C.bignum(d, 1600, 330, f'{n:.0f}‰', 250, C.OLD if lim else C.WHITE, a, stroke=0)
     C.text(d, (1600, 500), 'パーミル', 60, C.SOFT, anchor='mm', a=C.ramp(s, 0.3))
     if lim:
         z = 1 + 0.2 * (1 - C.ramp(t, v.at('坂の限度を') - 0.2, 0.4))
         C.bignum(d, 1600, 640, '当時の限度', 84 * z, C.OLD, C.ramp(t, v.at('坂の限度を') - 0.2), stroke=0)
-        C.text(d, (1600, 740), '機関車の力から', 48, C.SOFT, anchor='mm', a=C.ramp(t, v.at('当時の機関車') - 0.2))
-    C.text(d, (60, 150), '高さを強調した模式図', 40, C.SOFT, anchor='lm')
+        C.text(d, (1600, 740), '機関車の力から', C.MIN, C.SOFT, anchor='mm', a=C.ramp(t, v.at('当時の機関車') - 0.2))
+    C.text(d, (60, 168), '高さを強調した模式図', C.MIN, C.SOFT, anchor='lm')
     return im
 
 
 def direct(name, t0, label, val):
     def f(t, s):
         """輪の入口と出口をまっすぐ結ぶ (計算の上の線)。"""
-        cam = S.loop_cam(name, (35 if name == 'yubiso' else 200) + 3 * s, 52, 0.60 * (1 + 0.012 * s))
+        cam = S.loop_cam(name, (35 if name == 'yubiso' else 200) + 3 * s, 52, 0.60 * (1 + 0.012 * s), cy=530, cx=690)
         im = cam.image()
         S.loop_rail(im, cam, name, a=0.6, w=9)
         g = C.seg(t, t0 - 1.4, t0 + 0.2)
         S.straight(im, cam, name, g)
         d = C.draw(im)
-        C.tag(d, 60, 240, S.LOOPS[name]['name'], 64, C.WHITE, 1, 'lm', 'serif')
+        C.tag(d, 60, 270, S.LOOPS[name]['name'], 64, C.WHITE, 1, 'lm', 'serif')
         a = C.ramp(t, t0 - 0.2)
-        C.bignum(d, 1480, 300, f'{val * C.seg(t, t0 - 0.2, t0 + 0.7):.0f}‰', 260, a=a)
-        C.tag(d, 1480, 470, label, 50, C.WHITE, a)
-        C.exag_tag(d, 3, 60, 320)
+        C.bignum(d, 1450, 300, f'{val * C.seg(t, t0 - 0.2, t0 + 0.7):.0f}‰', 260, a=a)
+        C.tag(d, 1450, 470, label, C.MIN, C.WHITE, a)
+        C.exag_tag(d, 3)
         return im
     return f
 
@@ -139,16 +143,16 @@ def direct(name, t0, label, val):
 def estimate(t, s):
     """線路の高さの図。トンネルの中 (破線) は補間。"""
     im = C.blank()
-    X, Y = S.profile(im, (240, 260, 1780, 780), grow=C.seg(s, 0, 2.6))
+    X, Y = S.profile(im, (240, 260, 1780, 780), grow=C.seg(s, 0, 2.6), zr=(380, 770))
     d = C.draw(im)
     C.text(d, (240, 170), '線路の高さ（地形のデータから）', 56, kind='serif', anchor='lm')
     a = C.ramp(t, v.at('トンネルの中の高さ') - 0.2)
-    C.tag(d, X(13.5), Y(700), '破線: トンネルの中（前後からの見積もり）', 48, C.WHITE, a)
-    C.text(d, (1780, 880), '縦を強調した模式図', 40, C.SOFT, anchor='rm')
+    C.tag(d, X(13.5), Y(733), '破線: トンネルの中（前後からの見積もり）', C.MIN, C.WHITE, a)
     return im
 
 
 BARS = [('当時の限度', 20, C.OLD, 0), ('湯檜曽をまっすぐ（計算）', 58, C.WHITE, 0), ('碓氷峠（歯車の線路）', 66.7, C.MUTED, 1), ('松川をまっすぐ（計算）', 86, C.WHITE, 0)]
+BK = 9.6  # 1‰ の棒の長さ (px)
 
 
 def usui(t, s):
@@ -157,23 +161,23 @@ def usui(t, s):
     d = C.draw(im)
     t_u = v.at('66.7パーミル') - 0.8
     for i, (name, val, col, late) in enumerate(BARS):
-        y = 230 + 160 * i
+        y = 170 + 165 * i
         g = C.seg(t, t_u, t_u + 0.9) if late else C.seg(s, 0.1 + 0.1 * i, 0.7 + 0.1 * i)
-        C.text(d, (620, y + 40), name, 46, anchor='rm')
-        C.bar(d, 660, y, 11.5 * val * g, 80, col)
-        C.text(d, (660 + 11.5 * val * g + 24, y + 40), f'{val * g:.1f}‰' if val % 1 else f'{val * g:.0f}‰', 84, col if col != C.MUTED else C.WHITE, 'black', 'lm', a=1 if g > 0.02 else 0)
-    d.line((660, 200, 660, 860), fill=C.WHITE, width=4)
+        C.text(d, (706, y + 50), name, C.MIN, anchor='rm')
+        C.bar(d, 730, y, BK * val * g, 100, col)
+        C.text(d, (730 + BK * val * g + 20, y + 50), f'{val * g:.1f}‰' if val % 1 else f'{val * g:.0f}‰', 130, col if col != C.MUTED else C.WHITE, 'black', 'lm', a=1 if g > 0.02 else 0)
+    d.line((730, 150, 730, 780), fill=C.WHITE, width=4)
     a = C.ramp(t, L[11] + 0.6)
     if a > 0:
-        y = 230 + 160 * 3
-        d.rounded_rectangle((640, y - 14, 660 + 11.5 * 86 + 260, y + 94), 12, outline=C.rgba(C.WHITE, a), width=6)
-        C.text(d, (1880, 890), '松川は、碓氷峠より急', 72, C.WHITE, 'black', 'rm', a=a)
+        y = 170 + 165 * 3
+        d.rounded_rectangle((710, y - 14, 730 + BK * 86 + 325, y + 126), 12, outline=C.rgba(C.WHITE, a), width=6)
+        C.text(d, (1880, 866), '松川は、碓氷峠より急', 88, C.WHITE, 'black', 'rm', a=a)
     return im
 
 
 def fits(t, s):
     """輪を描くと、同じ高さを 3.5 km あまりかけて登れる。"""
-    cam = S.loop_cam('yubiso', 40 + 3.5 * s, 58, 0.66)
+    cam = S.loop_cam('yubiso', 40 + 3.5 * s, 58, 0.66, cx=690)
     im = cam.image()
     S.loop_rail(im, cam, a=0.5, w=9)
     lo, hi = C.YUBISO
@@ -183,30 +187,30 @@ def fits(t, s):
         C.dot(im, p[0], p[1], 17, C.WHITE)
     d = C.draw(im)
     C.bignum(d, 1470, 280, f'{3.6 * g:.1f}km', 200, a=C.ramp(s, 0.2))
-    C.tag(d, 1470, 410, '輪を描いた線路（湯檜曽、計算）', 44, a=C.ramp(s, 0.2))
+    C.tag(d, 1450, 420, '輪を描いた線路（湯檜曽、計算）', C.MIN, a=C.ramp(s, 0.2))
     a = C.ramp(t, v.at('およそ20パーミル') - 0.3)
     C.bignum(d, 1470, 640, '約20‰', 180, C.OLD, a)
-    C.tag(d, 1470, 770, '限度に収まる', 56, C.WHITE, a)
-    C.exag_tag(d, 3, 40, 150)
+    C.tag(d, 1470, 790, '限度に収まる', 80, C.WHITE, a)
+    C.exag_tag(d, 3)
     return im
 
 
 def answer(t, s):
     """題の問いの答え。輪で高さだけを稼ぐ。"""
     u = C.seg(s, 0, 1.4)
-    cam = S.loop_cam('yubiso', 54 + 4 * s, 62, C.lerp(0.66, 1.0, u), cy=C.lerp(560, 620, u), at=(C.lerp(S.LOOPS['yubiso']['centre'][0], S.LOOPS['yubiso']['cross'][0], u * 0.6), C.lerp(S.LOOPS['yubiso']['centre'][1], S.LOOPS['yubiso']['cross'][1], u * 0.6)))
+    cam = S.loop_cam('yubiso', 54 + 4 * s, 62, C.lerp(0.66, 1.0, u), cy=C.lerp(560, 620, u), cx=C.lerp(690, 560, u), at=(C.lerp(S.LOOPS['yubiso']['centre'][0], S.LOOPS['yubiso']['cross'][0], u * 0.6), C.lerp(S.LOOPS['yubiso']['centre'][1], S.LOOPS['yubiso']['cross'][1], u * 0.6)))
     im = cam.image(fade=C.lerp(1, 0.6, u))
     S.loop_rail(im, cam, w=12)
     p0, p1 = S.gap(im, cam, a=u)
     lo, hi = C.YUBISO
     S.runner(im, cam, OLD, lo + ((s / 4.0) % 1) * (hi - lo))
     d = C.draw(im)
-    C.tag(d, p1[0] + 40, (p0[1] + p1[1]) / 2, '約46.5m', 84, C.WHITE, u, 'lm', 'black')
+    C.tag(d, p0[0] + 70, p0[1] - 12, '約46.5m', 160, C.WHITE, u, 'lm', 'black')
     C.shade(im, (1060, 180, 1900, 560), 0.75)
     d = C.draw(im)
     C.text(d, (1480, 250), '坂は 20‰ のまま', 84, kind='serif', anchor='mm', a=C.ramp(t, v.at('決まりの坂のまま') - 0.3))
     C.text(d, (1480, 400), '高さだけを稼ぐ', 110, C.OLD, 'serif', 'mm', a=C.ramp(t, v.at('高さだけを稼ぐ') - 0.3))
-    C.exag_tag(d, 3, 40, 150)
+    C.exag_tag(d, 3)
     return im
 
 
@@ -229,9 +233,12 @@ def wall(t, s):
         q = cam.xy(lon, lat, z)
         C.dot(im, q[0], q[1], 12, C.WHITE)
         a = C.ramp(t, v.at(key) - 0.3)
-        C.tag(d, q[0], q[1] + 50, name, 44)
-        C.tag(d, q[0], q[1] + 130, f'{z}m', 84, C.WHITE, a, kind='black')
-    C.exag_tag(d, 2, 40, 150)
+        C.tag(d, q[0], q[1] + C.LABEL_DY.get(name, 60), name)
+        if name == '水上駅':
+            C.tag(d, q[0] - 120, q[1] + 60, f'{z}m', 160, C.WHITE, a, 'rm', 'black')
+        else:
+            C.tag(d, q[0], q[1] + 256, f'{z}m', 160, C.WHITE, a, kind='black')
+    C.exag_tag(d, 2)
     return im
 
 
@@ -257,7 +264,7 @@ def promise(t, s):
             q = cam.xy(r[3], r[4], 620)
             C.bignum(d, q[0], q[1] - 30, '？', 170 * (1 + 0.12 * math.sin(s2 * 5 + i)), C.NEW, C.ramp(s2, 1.0 + 0.5 * i))
         C.bignum(d, 420, 300, '◀ 新潟へ', 130, a=C.ramp(s2, 0.2))
-    C.exag_tag(d, 2, 40, 150)
+    C.exag_tag(d, 2)
     return im
 
 

@@ -24,7 +24,7 @@ t_prof = v.at('まっすぐ結んだ線の下の地面')
 t_41 = v.at('87キロのうち41キロ')
 t_sea = v.at('北陸新幹線は、この山脈を')
 t_plan = v.at('1973年に国が決めた')
-t_both = v.at('富山市の近く') + 1.6
+t_both = v.at('富山市の近く') + 0.9  # 場面の終わりまで 1.5 秒より長く読ませる
 t_next = v.at('では、雪で有名な関ケ原')
 
 WIDE = C.fit(135.6, 35.3, 139.5, 37.4, (1000, 150, 1880, 900))
@@ -34,9 +34,9 @@ P = np.array(C.profiles()['長野〜富山']['profile'])
 
 
 def names(d, cam, a=1.0, ueda=0.0):
-    C.place(d, cam, NAG, '長野', 'r', a, 50, r=12)
-    C.place(d, cam, TOY, '富山', 'l', a, 50, r=12)
-    C.place(d, cam, UEDA, '上田', 'r', ueda, 50, r=12)
+    C.place(d, cam, NAG, '長野', 'r', a, r=12)
+    C.place(d, cam, TOY, '富山', 'l', a, r=12)
+    C.place(d, cam, UEDA, '上田', 'r', ueda, r=12)
 
 
 def find(t, s):
@@ -49,14 +49,14 @@ def find(t, s):
     im = C.pil(a)
     C.left_shade(im, 1000, 0.6)
     d = C.draw(im)
-    C.place(d, cam, NAG, '長野', 'r', q, 50, r=12)
-    C.place(d, cam, TOY, '富山', 'l', q, 50, r=12)
-    C.place(d, cam, C.station('北陸', '高崎'), '高崎', 'd', 1, 40, C.SOFT, r=9)
-    C.place(d, cam, C.station('北陸', '敦賀'), '敦賀', 'd', 1, 40, C.SOFT, r=9)
-    C.text(d, (90, 240), '北陸新幹線の遠回り', 72, C.TRACK, 'black', 'lm', 1, 6)
-    C.text(d, (90, 340), '+196 km は', 72, C.EXTRA, 'black', 'lm', 1, 6)
+    C.place(d, cam, NAG, '長野', 'r', q, r=12)
+    C.place(d, cam, TOY, '富山', 'l', q, r=12)
+    C.place(d, cam, C.station('北陸', '高崎'), '高崎', 'd', 1, 56, C.SOFT, r=9)
+    C.place(d, cam, C.station('北陸', '敦賀'), '敦賀', 'r', 1 - C.ramp(s, 4.0), 56, C.SOFT, r=9)  # 寄ると字幕の裏へ入るので、先に消す
+    C.text(d, (90, 240), '北陸新幹線の遠回り', 80, C.TRACK, 'black', 'lm', 1, 6)
+    C.text(d, (90, 340), '+196 km は', 80, C.EXTRA, 'black', 'lm', 1, 6)
     C.text(d, (90, 520), '長野 〜 富山', 110, C.WHITE, 'black', 'lm', q, 8)
-    C.text(d, (90, 650), 'に集まっている', 72, C.WHITE, 'black', 'lm', q, 6)
+    C.text(d, (90, 650), 'に集まっている', 80, C.WHITE, 'black', 'lm', q, 6)
     return im
 
 
@@ -73,21 +73,23 @@ def numbers(t, s):
     C.left_shade(im, 980, 0.7)
     d = C.draw(im)
     names(d, cam)
-    C.number(d, (90, 330), C.count((t - t_87 - 0.5) / 1.1, 87), 'km', 150, C.WHITE, C.ramp(t, t_87 + 0.5), label='まっすぐ結ぶと', lsize=46)
+    C.number(d, (90, 340), C.count((t - t_87 - 0.5) / 1.1, 87), 'km', 160, C.WHITE, C.ramp(t, t_87 + 0.5), label='まっすぐ結ぶと')
     if t < t_169:
         q = C.ramp(t, v.at('東京から熱海'))
-        k = 4.4
-        C.bar(d, 90, 420, 95 * k, 56, C.MUTED, q, '東京 〜 熱海の線路 95 km', '', 38)
-        C.bar(d, 90, 490, 87 * k, 56, C.WHITE, q, '長野 〜 富山 87 km', '', 38)
-    C.number(d, (520, 330), C.count((t - t_169 - 0.6) / 1.6, 169), 'km', 150, C.TRACK, C.ramp(t, t_169 + 0.6), label='線路', lsize=46)
+        k = 7.4
+        C.text(d, (90, 480), '東京 〜 熱海の線路 95 km', 56, C.SOFT, 'black', 'lm', q, 5)
+        C.bar(d, 90, 520, 95 * k, 70, C.MUTED, q)
+        C.text(d, (90, 670), '長野 〜 富山 87 km', 56, C.WHITE, 'black', 'lm', q, 5)
+        C.bar(d, 90, 710, 87 * k, 70, C.WHITE, q)
+    C.number(d, (540, 340), C.count((t - t_169 - 0.6) / 1.6, 169), 'km', 160, C.TRACK, C.ramp(t, t_169 + 0.6), label='線路')
     if t < t_82:
-        C.number(d, (90, 620), C.count((t - t_194 - 0.3) / 1.0, 1.94, '{:.2f}'), '倍', 250, C.TRACK, C.ramp(t, t_194 + 0.3))
-        C.text(d, (96, 720), 'ほぼ 2 倍の線路', 64, C.WHITE, 'black', 'lm', C.ramp(t, v.at('ほぼ2倍の線路')), 6)
+        C.number(d, (90, 640), C.count((t - t_194 - 0.3) / 1.0, 1.94, '{:.2f}'), '倍', 250, C.TRACK, C.ramp(t, t_194 + 0.3))
+        C.text(d, (96, 750), 'ほぼ 2 倍の線路', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('ほぼ2倍の線路')), 6)
     else:
-        C.number(d, (90, 580), '+' + C.count((t - t_82 - 0.2) / 1.0, 82), 'km', 190, C.EXTRA, label='遠回り', lsize=46)
+        C.number(d, (90, 605), '+' + C.count((t - t_82 - 0.2) / 1.0, 82), 'km', 190, C.EXTRA, label='遠回り')
         q = v.at('時速260キロ')
-        C.text(d, (96, 660), '時速 260 km で走り続けても', 52, C.WHITE, 'black', 'lm', C.ramp(t, q), 5)
-        C.number(d, (90, 860), '約' + C.count((t - q - 1.2) / 1.0, 19), '分', 170, C.WHITE, C.ramp(t, q + 1.2))
+        C.text(d, (96, 690), '時速 260 km で走り続けても', 56, C.WHITE, 'black', 'lm', C.ramp(t, q), 5)
+        C.number(d, (90, 890), '約' + C.count((t - q - 1.2) / 1.0, 19), '分', 170, C.WHITE, C.ramp(t, q + 1.2))
     return im
 
 
@@ -105,9 +107,9 @@ def alps(t, s):
     C.text(d, (90, 300), 'なぜ、ここまで', 80, C.WHITE, 'black', 'lm', 1, 6)
     C.text(d, (90, 400), '回るのか？', 80, C.WHITE, 'black', 'lm', 1, 6)
     q = C.ramp(t, t_alps + 0.8)
-    C.place(d, cam, (137.62, 36.52), '飛騨山脈（北アルプス）', 'd', q, 60, C.PEAK, r=0)
+    C.place(d, cam, (137.62, 36.52), '飛騨山脈（北アルプス）', 'd', q, 64, C.WHITE, r=0)
     d.rectangle((90, 560, 140, 610), fill=C.rgba(C.PEAK, q))
-    C.text(d, (160, 585), '標高 2,000 m より上', 48, C.WHITE, 'black', 'lm', q, 5)
+    C.text(d, (160, 585), '標高 2,000 m より上', 56, C.WHITE, 'black', 'lm', q, 5)
     return im
 
 
@@ -115,23 +117,23 @@ def section(t, s):
     """まっすぐの線の下の地面の断面。最高およそ 2,300 m、41 km が 1,000 m より上。"""
     im = C.backdrop()
     d = C.draw(im)
-    box = (260, 300, 1700, 800)
+    box = (290, 330, 1700, 800)
     f = C.ease(s / 3.0)
     lv = 1000 if t >= t_41 - 0.3 else None
     X, Y = C.profile(d, box, P[:, 0], P[:, 1], f, 2800, level=lv, ticks=(1000, 2000))
     if f >= 1:
-        C.sweep(d, X, Y, P[:, 0], P[:, 1], s - 3, 7.0)
-    C.text(d, (260, 850), '長野', 54, C.WHITE, 'black', 'mm')
-    C.text(d, (1700, 850), '富山', 54, C.WHITE, 'black', 'mm', C.ramp(s, 2.6))
-    C.text(d, (980, 850), 'まっすぐ結んだ線 87 km', 44, C.SOFT, 'sans', 'mm')
+        C.sweep(d, X, Y, P[:, 0], P[:, 1], s - 3, 7.0, label=lv is None)
+    C.text(d, (290, 855), '長野', 56, C.WHITE, 'black', 'mm')
+    C.text(d, (1700, 855), '富山', 56, C.WHITE, 'black', 'mm', C.ramp(s, 2.6))
+    C.text(d, (995, 855), 'まっすぐ結んだ線 87 km', 56, C.SOFT, 'sans', 'mm')
     i = int(P[:, 1].argmax())
     q = C.ramp(t, v.at('いちばん高い所は'))
-    d.line((X(P[i, 0]), Y(P[i, 1]) - 6, X(P[i, 0]), 250), fill=C.rgba(C.WHITE, q), width=4)
-    C.number(d, (X(P[i, 0]) + 30, 290), '約2,300', 'm', 120, C.WHITE, q)
+    d.line((X(P[i, 0]), Y(P[i, 1]) - 6, X(P[i, 0]), 170), fill=C.rgba(C.WHITE, q), width=4)
+    C.number(d, (X(P[i, 0]) + 30, 290), '約2,300', 'm', 160, C.WHITE, q)
     if lv:
         q = C.ramp(t, t_41 + 0.3)
-        C.number(d, (1240, 560), C.count((t - t_41 - 0.3) / 1.0, 41), 'km', 170, C.PEAK, q, label='標高 1,000 m より上', lsize=46)
-    C.text(d, (260, 200), '模式図（高さを強調）', 36, C.SOFT, 'sans', 'lm')
+        C.number(d, (1240, 560), C.count((t - t_41 - 0.3) / 1.0, 41), 'km', 170, C.PEAK, q, label='標高 1,000 m より上')
+    C.text(d, (290, 180), '模式図（高さを強調）', 56, C.SOFT, 'sans', 'lm')
     return im
 
 
@@ -150,7 +152,7 @@ def coast(t, s):
     d = C.draw(im)
     names(d, cam)
     C.place(d, cam, (137.75, 37.22), '日本海', 'u', C.ramp(t, v.at('北の日本海')), 64, C.SOFT, r=0)
-    C.place(d, cam, C.station('北陸', '糸魚川'), '糸魚川', 'd', C.ramp(t, v.at('海沿いを回って')), 44, r=10)
+    C.place(d, cam, C.station('北陸', '糸魚川'), '糸魚川', 'd', C.ramp(t, v.at('海沿いを回って')), r=10)
     C.text(d, (90, 300), '山脈を', 80, C.PEAK, 'black', 'lm', 1, 6)
     C.text(d, (90, 400), '貫かずに', 80, C.WHITE, 'black', 'lm', 1, 6)
     C.text(d, (90, 560), '海沿いを回る', 80, C.TRACK, 'black', 'lm', C.ramp(t, v.at('海沿いを回って')), 6)
@@ -175,11 +177,12 @@ def plan(t, s):
     C.place(d, cam, NAG, '長野', 'r', C.ramp(t, v.at('長野市の近く')), 56, r=0, dx=30)
     C.place(d, cam, TOY, '富山', 'l', C.ramp(t, v.at('富山市の近く')), 56, r=0, dx=-30)
     C.text(d, (90, 220), '1973年 整備計画', 80, C.WHITE, 'serif', 'lm', C.ramp(s, 0.3))
-    C.text(d, (90, 330), '北陸新幹線の主な通り道', 50, C.SOFT, 'sans', 'lm', C.ramp(s, 1.5))
+    C.text(d, (90, 330), '北陸新幹線の主な通り道', 56, C.SOFT, 'sans', 'lm', C.ramp(s, 1.5))
     C.text(d, (90, 470), '長野市の近く', 84, C.WHITE, 'serif', 'lm', C.ramp(t, v.at('長野市の近く')))
     C.text(d, (90, 590), '富山市の近く', 84, C.WHITE, 'serif', 'lm', C.ramp(t, v.at('富山市の近く')))
     q = C.ramp(t, t_both)
-    C.text(d, (90, 780), '北アルプスをはさんだ 2 つの町', 56, C.TRACK, 'black', 'lm', q, 5)
+    C.text(d, (90, 750), '北アルプスをはさんだ', 80, C.TRACK, 'black', 'lm', q, 6)
+    C.text(d, (90, 850), '2 つの町', 80, C.TRACK, 'black', 'lm', q, 6)
     return im
 
 
@@ -194,11 +197,12 @@ def teaser(t, s):
     im = C.pil(a)
     C.left_shade(im, 700, 0.6)
     d = C.draw(im)
-    C.place(d, cam, C.station('東海道', '名古屋'), '名古屋', 'd', 1, 50, r=12)
-    C.place(d, cam, C.station('東海道', '京都'), '京都', 'd', 1, 50, r=12)
+    C.place(d, cam, C.station('東海道', '名古屋'), '名古屋', 'd', 1, r=12)
+    C.place(d, cam, C.station('東海道', '京都'), '京都', 'd', 1, r=12)
     C.place(d, cam, (136.4666, 35.3633), '関ケ原', 'u', C.ramp(s, 1.0), 60, C.SNOW, r=12)
-    C.text(d, (90, 320), '雪で有名な', 72, C.SNOW, 'black', 'lm', 1, 6)
-    C.text(d, (90, 430), '関ケ原の遠回りは？', 72, C.WHITE, 'black', 'lm', C.ramp(s, 0.6), 6)
+    C.text(d, (90, 320), '雪で有名な', 80, C.SNOW, 'black', 'lm', 1, 6)
+    C.text(d, (90, 430), '関ケ原の', 80, C.WHITE, 'black', 'lm', C.ramp(s, 0.6), 6)
+    C.text(d, (90, 540), '遠回りは？', 80, C.WHITE, 'black', 'lm', C.ramp(s, 0.6), 6)
     return im
 
 

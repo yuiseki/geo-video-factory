@@ -14,7 +14,9 @@ import argparse
 import json
 import math
 import os
+import re
 import subprocess
+import wave
 from functools import lru_cache
 from pathlib import Path
 
@@ -88,7 +90,14 @@ def rgba(c, a=1.0):
     return tuple(c[:3]) + (int(255 * clamp(a)),)
 
 
-def text(d, xy, s, size, fill=WHITE, kind='sans', anchor='la', a=1.0, stroke=0, sc=BG):
+LOG = None  # --check のときだけ、描いた文字の枠をためる
+SUB, MIN = 80, 56  # 字幕と、図の中の文字の下限 (geo-video-art-direction の原則 F)。小さいのは出典の帯だけ
+
+
+def text(d, xy, s, size, fill=WHITE, kind='sans', anchor='la', a=1.0, stroke=0, sc=BG, small=False):
+    assert small or size >= MIN, f'{size} px は小さい: {s}'
+    if LOG is not None and a > 0.3 and s.strip():
+        LOG.append((d.textbbox(xy, s, font=font(size, kind), anchor=anchor), s, small))
     if a > 0.01:
         d.text(xy, s, font=font(size, kind), fill=rgba(fill, a), anchor=anchor, stroke_width=stroke, stroke_fill=rgba(sc, a) if stroke else None)
 
@@ -296,7 +305,7 @@ JAPAN_OPEN = fit(129.6, 31.2, 141.6, 42.0, (1000, 225, 1880, 900))
 JAPAN = fit(129.6, 31.2, 141.6, 42.0, (1000, 120, 1880, 930))
 
 
-def place(d, cam, lonlat, name, side='r', a=1.0, size=40, col=WHITE, r=10, dx=0, dy=0):
+def place(d, cam, lonlat, name, side='r', a=1.0, size=MIN, col=WHITE, r=10, dx=0, dy=0):
     """地図の上の地名。点と、縁取りの字。"""
     if a <= 0.01:
         return
@@ -329,53 +338,81 @@ class Voice:
         return l['start'] + l['dur']
 
 
-def _wrap(s, f, mw):
-    if f.getlength(s) <= mw:
+BREAK = 'はがをにでともへ'
+
+
+def chunks(s, width, mw):
+    """1 行に収まる長さに分ける。句読点で切り、足りなければ助詞のあとで切る。数の途中では切らない。"""
+    if width(s) <= mw:
         return [s]
-    ok = lambda i: f.getlength(s[:i]) <= mw and f.getlength(s[i:]) <= mw
-    cut = [i + 1 for i, c in enumerate(s[:-1]) if c in '、。' and ok(i + 1)] or [i + 1 for i, c in enumerate(s[:-1]) if c in 'はがをにでと' and ok(i + 1)] or [i for i in range(1, len(s)) if ok(i)]
-    if not cut:  # 2 行に収まらない長い行は、句点か読点で 3 行に分ける
-        cut = [i + 1 for i, c in enumerate(s[:-1]) if c in '、。' and f.getlength(s[:i + 1]) <= mw]
-        i = max(cut)
-        return [s[:i]] + _wrap(s[i:], f, mw)
-    i = min(cut, key=lambda k: abs(f.getlength(s[:k]) - f.getlength(s[k:])))
-    return [s[:i], s[i:]]
+    if '。' in s[:-1]:  # 文の終わりでは必ず分ける
+        i = s.index('。') + 1
+        return chunks(s[:i], width, mw) + chunks(s[i:], width, mw)
+    best = None
+    for i in range(1, len(s)):
+        c, nx = s[i - 1], s[i]
+        if nx in '、。」』をーっゃゅょァィゥェォッャュョ' or c in '「『' or (c.isdigit() and nx.isdigit()):
+            continue
+        cost = 0 if c in '、。' else 1 if c == 'を' or c in BREAK and not ('ぁ' <= nx <= 'ん') else 6
+        w0, w1 = width(s[:i]), width(s[i:])
+        rows = math.ceil(w0 / mw) + math.ceil(w1 / mw)
+        k = (cost == 6 or min(i, len(s) - i) < 6, cost, rows, abs(w0 - w1))
+        if w0 <= mw or w1 <= mw or rows > 2:
+            best = min(best, (k, i)) if best else (k, i)
+    i = best[1]
+    return chunks(s[:i], width, mw) + chunks(s[i:], width, mw)
+
+
+def quiet(folder, t, reach=0.6):
+    """t のまわりで、声がいちばん静かな所の秒。字幕の切り替えを読点の間に合わせる。"""
+    x, sr = wave_of(folder)
+    n = int(0.06 * sr)
+    ts = np.arange(max(0, t - reach), t + reach, 0.02)
+    e = [float(np.abs(x[int(u * sr):int(u * sr) + n]).mean()) if int(u * sr) + n < len(x) else 0.0 for u in ts]
+    lo = min(e)
+    return float(min((u for u, k in zip(ts, e) if k <= lo * 1.5 + 1e-4), key=lambda u: abs(u - t)) + 0.03)
+
+
+@lru_cache(None)
+def wave_of(folder):
+    with wave.open(str(Path(folder) / 'voice.wav')) as w:
+        assert w.getsampwidth() == 2
+        return np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, w.getnchannels())[:, 0].astype('f4') / 32768, w.getframerate()
+
+
+@lru_cache(None)
+def cues(folder, kind):
+    """[(始まり, 終わり, 1 行の字幕)]。"""
+    v = Voice(folder)
+    width = font(SUB, kind).getlength
+    out = []
+    for l in v.lines:
+        cs = chunks(l['text'], width, W - 90)
+        at, ts = 0, [l['start'] - 0.05]
+        for c in cs[:-1]:
+            at += len(c)
+            g = l['start'] + l['dur'] * at / len(l['text'])
+            ts.append(quiet(folder, g) if c[-1] in '、。' else g)
+        ts.append(l['start'] + l['dur'] + 0.2)
+        assert all(b - a > 0.8 for a, b in zip(ts, ts[1:])), f'字幕が 0.8 秒より短い: {cs} {ts}'
+        out += [(a, b, c) for a, b, c in zip(ts, ts[1:], cs)]
+    return out
 
 
 def subtitle(d, v, t):
-    f = font(42)
-    for l in v.lines:
-        if l['start'] - 0.05 <= t <= l['start'] + l['dur'] + 0.2:
-            rows = _wrap(l['text'], f, W - 220)
-            w = max(f.getlength(r) for r in rows)
-            y1 = 1034
-            y0 = y1 - 54 * len(rows) - 14
-            d.rounded_rectangle((W / 2 - w / 2 - 26, y0, W / 2 + w / 2 + 26, y1), 10, fill=rgba(BG, 0.86))
-            for i, r in enumerate(rows):
-                text(d, (W / 2, y0 + 7 + 54 * i + 27), r, 42, anchor='mm')
+    for a, b, s in cues(v.dir, 'sans'):
+        if a <= t < b:
+            w = font(SUB).getlength(s)
+            d.rounded_rectangle((W / 2 - w / 2 - 26, 928, W / 2 + w / 2 + 26, 1036), 10, fill=rgba(BG, 0.88))
+            text(d, (W / 2, 982), s, SUB, anchor='mm')
             return
 
 
-def _split(s, f, mw):
-    """1 行に収まらない語りを、読点で前後に分ける (冒頭の大きな字幕用)。"""
-    if f.getlength(s) <= mw:
-        return [s]
-    cuts = [i + 1 for i, c in enumerate(s[:-1]) if c in '、。']
-    ok = [i for i in cuts if f.getlength(s[:i]) <= mw and f.getlength(s[i:]) <= mw] or cuts
-    i = min(ok, key=lambda k: abs(len(s[:k]) - len(s[k:])))
-    return [s[:i], s[i:]]
-
-
-def subtitle_big(d, v, t, size=64, y=962):
-    """冒頭の字幕。大きく、太く、縁取りで、1 行ずつ。長い行は読点で分けて、順に出す。"""
-    f = font(size, 'black')
-    for l in v.lines:
-        if l['start'] - 0.05 <= t <= l['start'] + l['dur'] + 0.25:
-            parts = _split(l['text'], f, W - 120)
-            i = 0
-            if len(parts) > 1 and t > l['start'] + l['dur'] * len(parts[0]) / len(l['text']):
-                i = 1
-            text(d, (W / 2, y), parts[i].rstrip('、'), size, WHITE, 'black', 'mm', 1, 9)
+def subtitle_big(d, v, t):
+    """冒頭の字幕。太く、縁取りを付けて、1 行で出す。"""
+    for a, b, s in cues(v.dir, 'black'):
+        if a <= t < b:
+            text(d, (W / 2, 972), s, SUB, kind='black', anchor='mm', stroke=9)
             return
 
 
@@ -384,7 +421,7 @@ def heading_big(d):
     d.rectangle((0, 0, W, 196), fill=rgba(BG, 0.94))
     d.rectangle((0, 196, W, 202), fill=rgba(TRACK))
     for i, q in enumerate(QUESTION):
-        text(d, (W / 2, 54 + 88 * i), q, 76, WHITE, 'black', 'mm')
+        text(d, (W / 2, 54 + 88 * i), q, 80, WHITE, 'black', 'mm')
 
 
 def credit_bar(d, s):
@@ -393,23 +430,23 @@ def credit_bar(d, s):
     n = 22
     while font(n, 'reg').getlength(s) > W - 40:
         n -= 1
-    text(d, (W / 2, H - 18), s, n, SOFT, 'reg', 'mm')
+    text(d, (W / 2, H - 18), s, n, SOFT, 'reg', 'mm', small=True)
 
 
 def heading(d, q, light=False):
     """章の問い。左上に出したまま動かさない。"""
-    w = font(42, 'serif').getlength(q)
-    d.rectangle((0, 30, w + 92, 104), fill=rgba(BG, 0.9))
-    d.rectangle((0, 30, 14, 104), fill=rgba(TRACK))
-    text(d, (46, 67), q, 42, kind='serif', anchor='lm')
+    w = font(MIN, 'serif').getlength(q)
+    d.rectangle((0, 26, w + 92, 112), fill=rgba(BG, 0.88))
+    d.rectangle((0, 26, 14, 112), fill=rgba(TRACK))
+    text(d, (46, 69), q, MIN, kind='serif', anchor='lm')
 
 
 def counter(d, n, of, label):
     """羅列の進み具合 (n/全部)。右上に出し続ける。"""
     s = f'{label} {n}/{of}'
-    w = font(40).getlength(s)
-    d.rectangle((W - w - 64, 30, W, 104), fill=rgba(BG, 0.9))
-    text(d, (W - 32, 67), s, 40, anchor='rm')
+    w = font(MIN).getlength(s)
+    d.rectangle((W - w - 60, 26, W, 112), fill=rgba(BG, 0.88))
+    text(d, (W - 30, 69), s, MIN, anchor='rm')
 
 
 # ---- 何度も使う図 -----------------------------------------------------
@@ -418,22 +455,23 @@ def count(u, v, form='{:.0f}'):
     return form.format(v * ease(u))
 
 
-def number(d, xy_, s, unit='', size=170, col=WHITE, a=1.0, anchor='l', label='', lsize=44):
+def number(d, xy_, s, unit='', size=170, col=WHITE, a=1.0, anchor='l', label='', lsize=MIN):
     """大きな数と単位。label は上に置く小さな見出し。"""
     if a <= 0.01:
         return
     x, y = xy_
     wn = font(size, 'black').getlength(s)
-    wu = font(size * 0.42, 'black').getlength(unit) if unit else 0
+    us = max(MIN, size * 0.42)
+    wu = font(us, 'black').getlength(unit) if unit else 0
     x0 = x if anchor == 'l' else x - (wn + wu + 10) / 2 if anchor == 'm' else x - wn - wu - 10
     text(d, (x0, y), s, size, col, 'black', 'ls', a, 8)
     if unit:
-        text(d, (x0 + wn + 10, y), unit, size * 0.42, col, 'black', 'ls', a, 6)
+        text(d, (x0 + wn + 10, y), unit, us, col, 'black', 'ls', a, 6)
     if label:
         text(d, (x0 + 6, y - size * 0.86 - 10), label, lsize, WHITE, 'sans', 'ls', a, 6)
 
 
-def bar(d, x, y, w, h, col, a=1.0, label='', value='', size=44, vcol=None):
+def bar(d, x, y, w, h, col, a=1.0, label='', value='', size=MIN, vcol=None):
     """横の棒 (軸は 0 から)。label は棒の中の左、value は棒の右。"""
     if a <= 0.01:
         return
@@ -479,11 +517,38 @@ def encode(frame, total, wav, out):
     print('wrote', out.relative_to(ROOT), f'{total:.1f} s')
 
 
+def check(frame, total, name, starts, step=1.0):
+    """step 秒ごとに描いて、文字どうしの重なりと、画面の端へのはみ出しを数える。見つけた数を返す。"""
+    global LOG
+    NUM = lambda q: re.sub(r'[\d,.]+', '#', q)
+    bad = {}
+    for i in range(int(total / step)):
+        t = i * step
+        if any(0 <= t - q < 0.4 for q in starts[1:]):  # 場面の境目は 2 つの画が溶けている
+            t += 0.45
+        LOG = []
+        frame(min(t, total - 0.05))
+        for k, (b, s, small) in enumerate(LOG):
+            if not small and (b[0] < 20 or b[2] > W - 20):
+                bad.setdefault(('端', NUM(s), ''), [t, b])
+            if not small and 911 < b[3] and b[1] < 925:  # 字幕の板は y 928 から
+                bad.setdefault(('字幕の裏', NUM(s), ''), [t, b])
+            for c, u, _ in LOG[k + 1:]:
+                ox, oy = min(b[2], c[2]) - max(b[0], c[0]), min(b[3], c[3]) - max(b[1], c[1])
+                if ox > 4 and oy > 4 and not (s == u or abs(b[0] - c[0]) < 3 and abs(b[1] - c[1]) < 3):
+                    bad.setdefault(('重なり', NUM(s), NUM(u)), [t, b, c])
+    for (kind, s, u), v in bad.items():
+        print(f'{name} {v[0]:6.1f} 秒 {kind}: {s} / {u} {[tuple(map(int, q)) for q in v[1:]]}')
+    print(f'{name}: {len(bad)} 件')
+    return 1 if bad else 0
+
+
 def run(folder, name, question, scenes, voice, progress=None, big=False):
     """scenes: [(始まりの秒, 描く関数 (t, 場面の中の秒) -> 画像, 出典の文字列)]。始まりの順。場面の境目は 0.3 秒で溶かす。
     question: 左上に出し続ける章の問い (None なら出さない)。progress(t) -> (n, 全部, 名前) か None。big: 冒頭の 1 分の見出しと字幕。"""
     ap = argparse.ArgumentParser()
     ap.add_argument('--stills', nargs='*', type=float, help='秒を並べる。並べなければ場面ごとに 1 枚')
+    ap.add_argument('--check', action='store_true', help='文字の重なり、はみ出し、字幕の場所への入り込みを探す')
     args = ap.parse_args()
     starts = [s[0] for s in scenes]
     assert starts == sorted(starts), f'場面の順が時刻と合わない: {starts}'
@@ -508,6 +573,8 @@ def run(folder, name, question, scenes, voice, progress=None, big=False):
         credit_bar(d, scenes[i][2])
         return im
 
+    if args.check:
+        raise SystemExit(check(frame, voice.total, name, starts))
     out = Path(folder) / 'candidates'
     if args.stills is not None:
         ends = starts[1:] + [voice.total]
@@ -552,15 +619,16 @@ def runners(a, cam, s, names=None, speed=0.2, r=10, col=WHITE):
         dot(a, *cut(xy(cam, between(n)), 0, (s * speed + i * 0.13) % 1)[-1], r, col)
 
 
-def sweep(d, X, Y, km, h, s, period=6.0, col=WHITE, unit=' m'):
-    """断面の上を行き来する印と、その場所の標高。X、Y は profile() が返す関数。"""
+def sweep(d, X, Y, km, h, s, period=6.0, col=WHITE, unit=' m', label=True):
+    """断面の上を行き来する印と、その場所の標高。X、Y は profile() が返す関数。標高は、縦軸の数字に重ならない所で止める。"""
     f = 0.5 - 0.5 * math.cos(s / period * 2 * math.pi)
     k = km.min() + (km.max() - km.min()) * f
     hh = float(np.interp(k, km, h))
     x, y = X(k), Y(hh)
     d.line((x, y, x, y - 46), fill=rgba(col), width=4)
     d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=rgba(col))
-    text(d, (x, y - 70), f'{hh:,.0f}{unit}', 40, col, 'black', 'mm', 1, 5)
+    if label:
+        text(d, (max(x, X(km.min()) + 120), y - 80), f'{hh:,.0f}{unit}', MIN, col, 'black', 'mm', 1, 5)
 
 
 def tracer(a, pts, s, speed=0.2, r=11, col=WHITE):
@@ -602,7 +670,7 @@ def profile(d, box, km, h, f=1.0, top=None, col=SOFT, level=None, lcol=PEAK, a=1
     d.line((x0, y1, x1, y1), fill=rgba(WHITE, a), width=4)
     for m in ticks:
         d.line((x0, Y(m), x1, Y(m)), fill=rgba(MUTED, 0.7 * a), width=2)
-        text(d, (x0 - 14, Y(m)), f'{m:,} {unit}', 36, SOFT, 'sans', 'rm', a)
+        text(d, (x0 - 14, Y(m)), f'{m:,} {unit}', MIN, SOFT, 'sans', 'rm', a)
     return X, Y
 
 
@@ -611,11 +679,11 @@ def quote(d, box, rows, who, a_rows, col=WHITE):
     x0, y0, x1, y1 = box
     panel(d, box, max(a_rows), line=MUTED, op=0.94)
     d.rectangle((x0, y0, x0 + 12, y1), fill=rgba(col, max(a_rows)))
-    y = y0 + 64
+    y = y0 + 70
     for r, a in zip(rows, a_rows):
-        text(d, (x0 + 56, y), r, 54, col, 'serif', 'lm', a)
-        y += 84
-    text(d, (x0 + 56, y1 - 44), who, 36, SOFT, 'sans', 'lm', max(a_rows))
+        text(d, (x0 + 44, y), r, 60, col, 'serif', 'lm', a)
+        y += 100
+    text(d, (x0 + 44, y1 - 56), who, MIN, SOFT, 'sans', 'lm', max(a_rows))
 
 
 def left_shade(im, x=960, a=0.62):

@@ -54,9 +54,9 @@ def neighbours(t, s):
     C.runners(a, cam, s, [n for n in C.ENDS if n != '西九州'], 0.1, 12)
     im = C.pil(a)
     d = C.draw(im)
-    C.text(d, (90, 230), 'いちばん細かい物差し', 60, C.WHITE, 'black', 'lm', 1, 6)
-    C.text(d, (90, 340), '隣り合う駅と駅のあいだ', 76, C.WHITE, 'black', 'lm', C.ramp(t, v.at('隣り合う駅と駅のあいだ')), 6)
-    C.number(d, (90, 780), C.count((t - t_97 - 0.8) / 1.2, 97), '組', 300, C.WHITE, C.ramp(t, t_97 + 0.8), label='7つの路線で', lsize=56)
+    C.text(d, (90, 230), 'いちばん細かい物差し', 64, C.WHITE, 'black', 'lm', 1, 6)
+    C.text(d, (90, 340), '隣り合う駅と駅のあいだ', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('隣り合う駅と駅のあいだ')), 6)
+    C.number(d, (90, 780), C.count((t - t_97 - 0.8) / 1.2, 97), '組', 300, C.WHITE, C.ramp(t, t_97 + 0.8), label='7つの路線で', lsize=64)
     return im
 
 
@@ -64,7 +64,7 @@ def hist(t, s):
     """97 組の倍率を小さい順に並べた棒。軸は 0 から。中央値 1.04 倍。"""
     im = C.backdrop()
     d = C.draw(im)
-    x0, x1, y1, k = 160, 1760, 820, 400
+    x0, x1, y1, k = 200, 1800, 775, 330
     n = len(RATIO)
     w = (x1 - x0) / n
     g = C.ease(s / 1.5)
@@ -74,27 +74,28 @@ def hist(t, s):
         hgt = max(r, 0) * k * g
         d.rectangle((x0 + i * w + 1, y1 - hgt, x0 + (i + 1) * w - 1, y1), fill=C.rgba(col))
     d.line((x0, y1, x1, y1), fill=C.rgba(C.WHITE), width=4)
+    for m, lab in ((1.0, '1倍'), (1.2, '1.2倍')):
+        d.line((x0, y1 - m * k, x1, y1 - m * k), fill=C.rgba(C.WHITE if m == 1 else C.MUTED), width=3)
+        C.text(d, (x0 - 14, y1 - m * k), lab, 56, C.WHITE, 'sans', 'rm')
     if s > 1.5:  # 1 組ずつ、順になぞる
         i_ = int((s - 1.5) * 9) % n
         d.rectangle((x0 + i_ * w - 2, y1 - RATIO[i_] * k - 14, x0 + (i_ + 1) * w + 2, y1), fill=C.rgba(C.WHITE))
-        C.text(d, (x0 + (i_ + 0.5) * w, y1 - RATIO[i_] * k - 44), f'{RATIO[i_]:.2f}', 38, C.WHITE, 'black', 'mm')
-    for m, lab in ((1.0, '1倍'), (1.2, '1.2倍')):
-        d.line((x0, y1 - m * k, x1, y1 - m * k), fill=C.rgba(C.WHITE if m == 1 else C.MUTED), width=3)
-        C.text(d, (x0 - 14, y1 - m * k), lab, 38, C.WHITE, 'sans', 'rm')
-    C.text(d, (x0 - 14, y1), '0', 38, C.WHITE, 'sans', 'rm')
-    C.text(d, (x0, 880), '← まっすぐに近い', 40, C.SOFT, 'sans', 'lm')
-    C.text(d, (x1, 880), '遠回り →', 40, C.SOFT, 'sans', 'rm')
-    C.text(d, ((x0 + x1) / 2, 880), '隣り合う駅 97 組を、倍率の小さい順に並べた', 40, C.SOFT, 'sans', 'mm')
+        C.text(d, (max(x0 + (i_ + 0.5) * w, x0 + 85), y1 - RATIO[i_] * k - 48), f'{RATIO[i_]:.2f}', 56, C.WHITE, 'black', 'mm', 1, 6)
+    C.text(d, (x0 - 14, y1), '0', 56, C.WHITE, 'sans', 'rm')
+    C.text(d, (x0, 814), '← まっすぐに近い', 56, C.SOFT, 'sans', 'lm')
+    C.text(d, (x1, 814), '遠回り →', 56, C.SOFT, 'sans', 'rm')
+    C.text(d, ((x0 + x1) / 2, 880), '隣り合う駅 97 組を、倍率の小さい順に並べた', 56, C.SOFT, 'sans', 'mm')
     if not four:
         q = C.ramp(t, t_med + 0.3)
         xm = x0 + 48.5 * w
-        d.line((xm, y1 + 10, xm, 330), fill=C.rgba(C.WHITE, q), width=5)
-        C.number(d, (xm + 30, 330), C.count((t - t_med - 0.3) / 0.8, 1.04, '{:.2f}'), '倍', 190, C.WHITE, q, label='中央値', lsize=50)
+        d.line((xm, y1 + 10, xm, 190), fill=C.rgba(C.WHITE, q), width=5)
+        C.number(d, (xm + 30, 330), C.count((t - t_med - 0.3) / 0.8, 1.04, '{:.2f}'), '倍', 180, C.WHITE, q, label='中央値')
         q = C.ramp(t, v.at('半分以上の組が'))
-        C.text(d, (170, 250), '54 組が 1.05 倍に届かない', 56, C.WHITE, 'black', 'lm', q)
-        C.text(d, (170, 170), '隣の駅までは、ほとんどまっすぐ', 64, C.TRACK, 'black', 'lm', C.ramp(t, t_str))
+        C.text(d, (200, 150), '54 組が 1.05 倍に届かない', 56, C.WHITE, 'black', 'lm', q)
+        C.text(d, (200, 230), '隣の駅までは、', 80, C.TRACK, 'black', 'lm', C.ramp(t, t_str))
+        C.text(d, (200, 316), 'ほとんどまっすぐ', 80, C.TRACK, 'black', 'lm', C.ramp(t, t_str))
     else:
-        C.number(d, (170, 330), C.count((t - t_four) / 0.6, 4), '組だけ', 190, C.TRACK, 1, label='1.2倍を超えるのは', lsize=50)
+        C.number(d, (200, 345), C.count((t - t_four) / 0.6, 4), '組だけ', 190, C.TRACK, 1, label='1.2倍を超えるのは')
     return im
 
 
@@ -116,15 +117,19 @@ def four(t, s):
     C.left_shade(im, 900, 0.66)
     d = C.draw(im)
     rows = [('新下関 〜 小倉', 1.40, '関門海峡'), ('奥津軽いまべつ 〜 木古内', 1.25, '津軽海峡'), ('安中榛名 〜 軽井沢', 1.21, '碓氷峠'), ('高崎 〜 安中榛名', 1.20, '碓氷峠')]
-    for i, ((nm, r, why), t0) in enumerate(zip(rows, ks)):
-        q = C.ramp(t, t0 + 0.1 + (0.5 if i == 3 else 0))
-        y = 200 + 140 * i
-        C.text(d, (80, y), nm, 46, C.WHITE, 'black', 'lm', q, 5)
-        C.text(d, (80, y + 66), f'{r:.2f}倍', 64, C.TRACK, 'black', 'lm', q, 5)
-        C.text(d, (330, y + 66), why, 50, C.WHITE, 'black', 'lm', q, 5)
-    q = C.ramp(t, v.at('海峡と、大きな山脈'))
-    C.text(d, (80, 770), '遠回りは、海峡と', 54, C.WHITE, 'black', 'lm', q, 5)
-    C.text(d, (80, 840), '大きな山脈をよける所で生まれる', 54, C.WHITE, 'black', 'lm', q, 5)
+    t1 = v.at('海峡と、大きな山脈')
+    if t < t1:
+        for i, ((nm, r, why), t0) in enumerate(zip(rows, ks)):
+            q = C.ramp(t, t0 + 0.1 + (0.5 if i == 3 else 0))
+            y = 185 + 185 * i
+            C.text(d, (80, y), nm, 56, C.WHITE, 'black', 'lm', q, 5)
+            C.text(d, (80, y + 78), f'{r:.2f}倍', 80, C.TRACK, 'black', 'lm', q, 5)
+            C.text(d, (400, y + 78), why, 64, C.WHITE, 'black', 'lm', q, 5)
+    else:  # 結論では 4 組の表を下げ、海峡と峠の名前を地図に残す
+        for i, s_ in enumerate(('遠回りは、海峡と', '大きな山脈を', 'よける所で生まれる')):
+            C.text(d, (80, 330 + 110 * i), s_, 88, C.WHITE, 'black', 'lm', C.ramp(t, t1), 6)
+        for p, nm, side in (((130.92, 33.95), '関門海峡', 'u'), ((140.45, 41.3), '津軽海峡', 'l'), ((138.72, 36.33), '碓氷峠', 'l')):
+            C.place(d, cam, p, nm, side, C.ramp(t, t1), r=0, dx=-44 if side == 'l' else 0, dy=-40 if side == 'u' else 0)
     return im
 
 
@@ -135,23 +140,25 @@ def method(t, s):
     """測り方の断り。OpenStreetMap の線から測った長さと、公表の実キロ。"""
     im = C.backdrop()
     d = C.draw(im)
-    C.text(d, (140, 190), '線路の長さは、OpenStreetMap の線をつないで測った値', 54, C.WHITE, 'black', 'lm')
-    k = 1.55
+    C.text(d, (140, 170), '線路の長さは、OpenStreetMap の線をつないで測った値', 60, C.WHITE, 'black', 'lm')
+    k = 1.25
     q0 = C.ramp(t, t_real)
-    d.rectangle((1080, 258, 1120, 290), fill=C.rgba(C.TRACK))
-    C.text(d, (1136, 274), '測った長さ', 40, C.WHITE, 'sans', 'lm')
-    d.rectangle((1400, 258, 1440, 290), fill=C.rgba(C.SOFT, q0))
-    C.text(d, (1456, 274), '公表の実キロ', 40, C.WHITE, 'sans', 'lm', q0)
+    d.rectangle((900, 232, 940, 272), fill=C.rgba(C.TRACK))
+    C.text(d, (956, 252), '測った長さ', 56, C.WHITE, 'sans', 'lm')
+    d.rectangle((1360, 232, 1400, 272), fill=C.rgba(C.SOFT, q0))
+    C.text(d, (1416, 252), '公表の実キロ', 56, C.WHITE, 'sans', 'lm', q0)
     for i, (n, m, r) in enumerate(REAL):
-        y = 300 + 98 * i
+        y = 306 + 95 * i
         g = C.ease((s - 0.3 - 0.12 * i) / 0.9)
-        C.text(d, (300, y + 44), n, 48, C.WHITE, 'black', 'rm')
-        C.bar(d, 330, y, m * k * g, 40, C.TRACK, 1, '', f'{m:.1f} km', 36)
-        C.bar(d, 330, y + 46, r * k, 40, C.SOFT, q0, '', f'{r:.1f} km', 36)
-        C.bar_runner(d, 330, y, m * k * g, 40, s, 380, C.WHITE)
+        C.text(d, (300, y + 36), n, 56, C.WHITE, 'black', 'rm')
+        C.bar(d, 330, y, m * k * g, 34, C.TRACK)
+        C.bar(d, 330, y + 38, r * k, 34, C.SOFT, q0)
+        C.text(d, (1200, y + 36), f'{m:.1f} km', 64, C.TRACK, 'black', 'lm', C.ramp(s, 0.6 + 0.12 * i))
+        C.text(d, (1540, y + 36), f'{r:.1f} km', 64, C.SOFT, 'black', 'lm', q0)
+        C.bar_runner(d, 330, y, m * k * g, 34, s, 380, C.WHITE)
         if q0 > 0.9:
-            C.bar_runner(d, 330, y + 46, r * k, 40, s, 380, C.BG)
-    C.text(d, (W / 2, 850), '5つの路線で、差はどれも 1 km より小さい', 60, C.WHITE, 'black', 'mm', C.ramp(t, v.at('差はどれも')))
+            C.bar_runner(d, 330, y + 38, r * k, 34, s, 380, C.BG)
+    C.text(d, (W / 2, 850), '5つの路線で、差はどれも 1 km より小さい', 80, C.WHITE, 'black', 'mm', C.ramp(t, v.at('差はどれも')))
     return im
 
 
@@ -159,14 +166,14 @@ def fare(t, s):
     """営業キロは別の数字。東海道新幹線は 552.6 km で、実際より 37 km 長い。"""
     im = C.backdrop()
     d = C.draw(im)
-    k = 2.6
-    C.text(d, (140, 200), '東海道新幹線　東京 〜 新大阪', 60, C.WHITE, 'black', 'lm')
+    k = 2.5
+    C.text(d, (140, 180), '東海道新幹線　東京 〜 新大阪', 72, C.WHITE, 'black', 'lm')
     g = C.ease(s / 0.8)
-    C.text(d, (140, 310), '実際の線路の長さ（実キロ）', 46, C.WHITE, 'black', 'lm')
+    C.text(d, (140, 300), '実際の線路の長さ（実キロ）', 60, C.WHITE, 'black', 'lm')
     C.bar(d, 140, 350, 515.4 * k * g, 90, C.TRACK, 1, '', '515.4 km', 60)
     C.bar_runner(d, 140, 350, 515.4 * k * g, 90, s, 520, C.WHITE)
     q = v.at('東海道新幹線では552.6')
-    C.text(d, (140, 530), 'きっぷの運賃に使う営業キロ', 46, C.WHITE, 'black', 'lm', C.ramp(t, q))
+    C.text(d, (140, 520), 'きっぷの運賃に使う営業キロ', 60, C.WHITE, 'black', 'lm', C.ramp(t, q))
     C.bar(d, 140, 570, 552.6 * k * C.ease((t - q) / 0.9), 90, C.SOFT, C.ramp(t, q), '', '552.6 km', 60)
     if t > q + 0.9:
         C.bar_runner(d, 140, 570, 552.6 * k, 90, s, 520, C.BG)
@@ -184,12 +191,13 @@ def excluded(t, s):
     im = C.pil(a)
     C.left_shade(im, 900, 0.62)
     d = C.draw(im)
-    C.place(d, cam, (140.3276, 38.2485), '山形', 'l', C.ramp(s, 0.3), 54, C.SOFT, r=12)
-    C.place(d, cam, (140.1297, 39.7169), '秋田', 'l', C.ramp(s, 1.2), 54, C.SOFT, r=12)
+    C.place(d, cam, (140.3276, 38.2485), '山形', 'l', C.ramp(s, 0.3), 56, C.SOFT, r=12)
+    C.place(d, cam, (140.1297, 39.7169), '秋田', 'l', C.ramp(s, 1.2), 56, C.SOFT, r=12)
     C.text(d, (80, 300), '山形新幹線', 80, C.SOFT, 'black', 'lm', C.ramp(s, 0.3), 6)
     C.text(d, (80, 410), '秋田新幹線', 80, C.SOFT, 'black', 'lm', C.ramp(s, 1.2), 6)
-    C.text(d, (80, 580), '在来線の線路を走るので', 56, C.WHITE, 'black', 'lm', C.ramp(t, v.at('在来線の線路を走る')), 5)
-    C.text(d, (80, 670), '今回の計算に入れていない', 56, C.WHITE, 'black', 'lm', C.ramp(t, v.at('今回の計算には')), 5)
+    C.text(d, (80, 560), '在来線の線路を走るので', 64, C.WHITE, 'black', 'lm', C.ramp(t, v.at('在来線の線路を走る')), 5)
+    C.text(d, (80, 690), '今回の計算に', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('今回の計算には')), 5)
+    C.text(d, (80, 790), '入れていない', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('今回の計算には')), 5)
     return im
 
 

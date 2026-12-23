@@ -68,9 +68,9 @@ def grid(t, s):
         C.road(im, c, 'h6', C.WHITE, 8, a=C.ramp(t, v.at('東6線という') - 0.2))
         d = C.draw(im)
         x, y = C.pt(c, on_chord('h5', 43.181))
-        C.plate(d, x, y, '東5線', 50, C.FINE, 'l', C.ramp(g, 0.0, 0.3))
+        C.plate(d, x, y, '東5線', 56, C.FINE, 'l', C.ramp(g, 0.0, 0.3))
         x, y = C.pt(c, on_chord('h6', 43.181))
-        C.plate(d, x, y, '東6線', 50, C.WHITE, 'r', C.ramp(t, v.at('東6線という') - 0.2))
+        C.plate(d, x, y, '東6線', 56, C.WHITE, 'r', C.ramp(t, v.at('東6線という') - 0.2))
     C.shade(im, (0, 150, 640, 620), 0.8)
     d = C.draw(im)
     C.text(d, (110, 330), '十勝平野', 60, C.WHITE, 'black', 'ls', stroke=6)
@@ -104,7 +104,7 @@ def plan(t, s):
     C.text(d, (110, 440), '入植する土地を', 64, C.WHITE, 'black', 'ls', C.ramp(t, v.at('入植する土地を') - 0.2), 6)
     C.text(d, (110, 530), '先に碁盤の目に区切った', 64, C.WHITE, 'black', 'ls', C.ramp(t, v.at('あらかじめ碁盤') - 0.2), 6)
     C.text(d, (110, 740), '殖民区画', 150, C.FINE, 'black', 'ls', C.ramp(t, t_shoku + 0.3), 8)
-    C.text(d, (110, 900), '白い線: 546mおきの格子（重ね描き）', 40, C.SOFT, 'black', 'ls', stroke=4)
+    C.text(d, (110, 900), '白い線: 546mおきの格子（重ね描き）', 56, C.WHITE, 'black', 'ls', stroke=6)
     return im
 
 
@@ -125,29 +125,29 @@ def block(t, s):
     C.shade(im, (0, 150, 760, 960), 0.85)
     d = C.draw(im)
     mx, my = (pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2
-    C.plate(d, mx, my - 8, 'およそ546m', 48, C.WHITE, 'u', C.ramp(g, 0.4, 0.2) * (1 - C.ramp(t, t_meas)))
+    C.plate(d, mx, my - 8, 'およそ546m', 56, C.WHITE, 'u', C.ramp(g, 0.4, 0.2) * (1 - C.ramp(t, t_meas)))
     if t >= t_meas:
         f = C.ease((t - t_meas - 0.3) / 1.2)
         C.Pen().line([pts[0], (C.lerp(pts[0][0], pts[1][0], f), C.lerp(pts[0][1], pts[1][1], f))], 12).put(im, C.WHITE)
         C.marker(im, *pts[0], C.WHITE, 10)
         C.marker(im, C.lerp(pts[0][0], pts[1][0], f), C.lerp(pts[0][1], pts[1][1], f), C.WHITE, 10)
         d = C.draw(im)
-        C.plate(d, mx, my - 14, '550mあまり', 52, C.WHITE, 'u', C.ramp(f, 0.8, 0.2))
+        C.plate(d, mx, my - 14, '550mあまり', 56, C.WHITE, 'u', C.ramp(f, 0.8, 0.2))
     C.text(d, (110, 330), '基本の区画', 56, C.WHITE, 'black', 'ls', stroke=6)
     C.num(d, 110, 510, '300', '間', 170, C.FINE)
     C.text(d, (110, 620), 'およそ546m四方', 68, C.WHITE, 'black', 'ls', C.ramp(t, v.at('およそ546') - 0.2), 7)
     q = 1 - C.ramp(t, t_meas - 0.3, 0.25)
     C.text(d, (110, 800), '区画の境目が', 64, C.WHITE, 'black', 'ls', C.ramp(t, t_road) * q, 6)
-    C.text(d, (110, 890), 'そのまま道になった', 64, C.FINE, 'black', 'ls', C.ramp(t, v.at('そのまま道に') - 0.2) * q, 6)
+    C.text(d, (110, 890), 'そのまま道になった', 80, C.FINE, 'black', 'ls', C.ramp(t, v.at('そのまま道に') - 0.2) * q, 6)
     C.text(d, (110, 800), '地図で測ると 550mあまり', 56, C.WHITE, 'black', 'ls', C.ramp(t, t_meas + 0.2), 6)
-    C.text(d, (110, 890), '300間とほぼ同じ幅', 64, C.FINE, 'black', 'ls', C.ramp(t, v.at('300間の区画と')), 6)
+    C.text(d, (110, 890), '300間とほぼ同じ幅', 80, C.FINE, 'black', 'ls', C.ramp(t, v.at('300間の区画と')), 6)
     return im
 
 
 def township(t, s):
     """手本はアメリカのタウンシップ制 (模式図)。"""
     im = Image.new('RGB', (W, H), C.BG)
-    x0, y0, n, cell = 1050, 220, 6, 115
+    x0, y0, n, cell = 1200, 160, 6, 95
     g = C.clamp(s / 2.4)
     pen = C.Pen()
     for i in range(n + 1):
@@ -163,8 +163,9 @@ def township(t, s):
     C.text(d, (110, 330), '手本にしたのは', 56, C.WHITE, 'black', 'ls')
     C.text(d, (110, 460), 'アメリカの', 76, C.WHITE, 'black', 'ls', C.ramp(t, v.at('アメリカの') - 0.2))
     C.text(d, (110, 590), 'タウンシップ制', 110, C.FINE, 'black', 'ls', C.ramp(t, v.at('タウンシップ制') - 0.3))
-    C.text(d, (110, 720), '土地を正方形に区切る方法', 52, C.WHITE, 'black', 'ls', C.ramp(t, v.at('タウンシップ制') + 0.4))
-    C.text(d, (x0, y0 + n * cell + 60), '模式図（区画の数と大きさは実物と違う）', 40, C.SOFT, anchor='ls')
+    C.text(d, (110, 720), '土地を正方形に区切る方法', 56, C.WHITE, 'black', 'ls', C.ramp(t, v.at('タウンシップ制') + 0.4))
+    C.text(d, (x0, y0 + n * cell + 75), '模式図（区画の数と', 56, C.WHITE, anchor='ls')
+    C.text(d, (x0, y0 + n * cell + 150), '大きさは実物と違う）', 56, C.WHITE, anchor='ls')
     return im
 
 
@@ -172,15 +173,15 @@ def wind(t, s):
     """防風林。およそ 2 km ごとに、区画の線の上に残された。"""
     c = C.cam(43.21, 143.30, 19000 * (1 + 0.1 * C.clamp(s / 6)), 1150, 560)
     im = C.shot('tokachi14', c)
+    C.shade(im, (0, 150, 760, 700), 0.85)
     # 2 km の物差し
-    p0 = C.pt(c, (43.172, 143.262))
+    p0 = C.pt(c, (43.1993, 143.262))
     wpx = 2000 / (KX / c[2])
     g = C.ease((s - 1.0) / 1.2)
     if g > 0:
         pen = C.Pen().line([p0, (p0[0] + wpx * g, p0[1])], 8)
         pen.line([(p0[0], p0[1] - 22), (p0[0], p0[1] + 22)], 6).line([(p0[0] + wpx * g, p0[1] - 22), (p0[0] + wpx * g, p0[1] + 22)], 6).put(im, C.WHITE)
-        C.plate(C.draw(im), p0[0] + wpx / 2, p0[1] - 30, '2km', 50, C.WHITE, 'u', C.ramp(g, 0.7, 0.2))
-    C.shade(im, (0, 150, 760, 700), 0.85)
+        C.plate(C.draw(im), p0[0] + wpx / 2, p0[1] - 30, '2km', 56, C.WHITE, 'u', C.ramp(g, 0.7, 0.2))
     d = C.draw(im)
     C.text(d, (110, 330), '風を防ぐ林', 60, C.WHITE, 'black', 'ls', stroke=6)
     C.text(d, (110, 460), '防風林', 120, C.FINE, 'black', 'ls', stroke=8)
@@ -197,12 +198,12 @@ def first(t, s):
     for key, col, w in (('h5', C.FINE, 11), ('h6', C.WHITE, 8)):
         C.road(im, c, key, col, w, 28 * C.ease(f))
     d = C.draw(im)
-    C.plate(d, *C.pt(c, C.chord_pts('h5')[1]), '東5線 27.0km', 44, C.FINE, 'l', C.ramp(f, 0.9, 0.1))
-    C.plate(d, *C.pt(c, C.chord_pts('h6')[0]), '東6線 24.7km', 44, C.WHITE, 'r', C.ramp(f, 0.2, 0.2))
+    C.plate(d, *C.pt(c, C.chord_pts('h5')[1]), '東5線 27.0km', 56, C.FINE, 'l', C.ramp(f, 0.9, 0.1))
+    C.plate(d, *C.pt(c, C.chord_pts('h6')[0]), '東6線 24.7km', 56, C.WHITE, 'r', C.ramp(f, 0.2, 0.2))
     C.text(d, (110, 380), '線が先', 110, C.FINE, 'black', 'ls', stroke=8)
     C.text(d, (110, 520), '入植が後', 110, C.WHITE, 'black', 'ls', C.ramp(t, t_first + 0.9), 8)
-    C.text(d, (110, 680), 'だから何十キロも', 60, C.WHITE, 'black', 'ls', C.ramp(t, v.at('線は何十キロも') - 0.2), 6)
-    C.text(d, (110, 770), 'まっすぐ伸びた', 60, C.WHITE, 'black', 'ls', C.ramp(t, v.at('まっすぐ伸びた') - 0.2), 6)
+    C.text(d, (110, 670), 'だから何十キロも', 80, C.WHITE, 'black', 'ls', C.ramp(t, v.at('線は何十キロも') - 0.2), 6)
+    C.text(d, (110, 770), 'まっすぐ伸びた', 80, C.WHITE, 'black', 'ls', C.ramp(t, v.at('まっすぐ伸びた') - 0.2), 6)
     return im
 
 
@@ -217,7 +218,7 @@ def ten(t, s):
     C.shade(im, (0, 600, W, 1000), 0.88)
     d = C.draw(im)
     a, b = (C.pt(c, p) for p in C.chord_pts('ten'))
-    C.plate(d, *a, '斜里町', 46, side='u')
+    C.plate(d, *a, '斜里町', 56, side='u')
     C.text(d, (110, 270), '天に続く道も、区画から生まれた道', 60, C.WHITE, 'black', 'ls', stroke=6)
     t_m = v.at('同じ物差しで測ると')
     if t_m <= t < t_hill:
@@ -225,20 +226,20 @@ def ten(t, s):
         C.text(d, (110, 790), '同じ物差しで', 56, C.WHITE, 'black', 'ls', q, 6)
         C.num(d, 520, 880, C.count((t - t_m) / 1.0, 28.2), 'km', 170, C.WHITE, q)
         g = C.ramp(t, v.at('公式の28.1') - 0.2) * q
-        C.text(d, (1150, 790), '公式の値', 52, C.SOFT, 'black', 'ls', g, 6)
-        C.num(d, 1150, 880, '28.1', 'km', 110, C.SOFT, g)
+        C.text(d, (1150, 740), '公式の値', 56, C.SOFT, 'black', 'ls', g, 6)
+        C.num(d, 1150, 880, '28.1', 'km', 160, C.SOFT, g)
     if t >= t_hill - 0.3:
         f = C.clamp((t - t_hill) / 3.4)
         vals = D['profile']['ten']
-        box = (700, 690, 1780, 900)
+        box = (700, 620, 1780, 785)
         x, y, q = C.profile(im, box, vals, C.WHITE, C.ease(f), 140)
         C.marker(im, x, y, C.FINE, 11)
         d = C.draw(im)
-        C.text(d, (700, 945), '東（丘の上）', 40, C.SOFT, anchor='ls')
-        C.text(d, (1780, 945), '西', 40, C.SOFT, anchor='rs')
-        C.text(d, (1240, 945), '縦を大きく引きのばした模式図', 40, C.SOFT, anchor='ms')
-        C.text(d, (110, 720), '丘の上の標高', 52, C.WHITE, 'black', 'ls')
-        C.num(d, 110, 880, '123', 'm', 170, C.WHITE)
+        C.text(d, (700, 846), '東（丘の上）', 56, C.WHITE, anchor='ls')
+        C.text(d, (1780, 846), '西', 56, C.WHITE, anchor='rs')
+        C.text(d, (700, 912), '縦を大きく引きのばした模式図', 56, C.WHITE, anchor='ls')
+        C.text(d, (110, 690), '丘の上の標高', 56, C.WHITE, 'black', 'ls')
+        C.num(d, 110, 850, '123', 'm', 170, C.WHITE)
     return im
 
 

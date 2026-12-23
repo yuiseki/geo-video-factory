@@ -22,6 +22,8 @@ $P/body/join.sh                                # つなぎ直す
 - 語り: `script.md` の「- 「...」」の行。画の中の時刻は、行の番号 (`L[n]`) と、語りの一部の言葉 (`v.at('...')`) に合わせてある。行を足したり消したりしたら、その章の `render.py` の `L[n]` を直す。言葉を消すと、描画は止まって知らせる。
 - 読み間違い: `body/narration.py` の RESPELL (表記の置き換え) と KANA (読みの置き換え)。必ず誤る読みは WRONG に足す。全行のカナは `body/out/kana_all.txt` にまとめて読む。
 - 色、字幕、出典の帯、地形の 3D、線路を描く部品: `body/common.py`。何章も使う場面の部品 (輪のカメラ、広い地形、線路の高さの図、山の模式図、案の札): `body/scenes.py`。変えたら、使っている章を描き直す。
+- 文字の大きさ: 字幕は 80 px の 1 行。長い文は `common.py` の `chunks` が句読点で分け、`quiet` が声の切れ目に合わせる。図の中の文字は 56 px より小さいと止まる (出典の帯だけは別)。
+- 描き出す前に `python3 body/chNN/render.py --check` と `python3 opening/compose.py --check` で、文字の重なり、はみ出し、字幕の裏に入った文字が 0 件かを確かめる。文字と線路、棒、点のぶつかりは検査に出ないので、`--stills <秒> ...` の絵を目で見る。テストは `cd body && python3 -m unittest test_common`。
 - 動画の題を画面に出す所: `body/common.py` の QUESTION だけ (冒頭が使う)。
 
 ## 色の意味

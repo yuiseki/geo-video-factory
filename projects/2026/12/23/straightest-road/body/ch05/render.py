@@ -54,15 +54,15 @@ def kamikawa(t, s):
     pts = [C.pt(c, p) for p in KAMI]
     C.stroke(im, C.cut(pts, C.ease(f)), C.R12, 10)
     d = C.draw(im)
-    C.plate(d, *pts[0], '三笠市', 46, side='l', a=C.ramp(t, t_88 - 0.2))
-    C.plate(d, *pts[-1], '旭川市', 46, side='r', a=C.ramp(t, t_88 + 0.8))
-    C.text(d, (110, 330), '国道12号のもとになった道', 50, C.WHITE, 'black', 'ls', stroke=6)
-    C.text(d, (110, 450), '上川道路', 110, C.R12, 'black', 'ls', stroke=8)
+    C.plate(d, *pts[0], '三笠市', 56, side='l', a=C.ramp(t, t_88 - 0.2))
+    C.plate(d, *pts[-1], '旭川市', 56, side='r', a=C.ramp(t, t_88 + 0.8))
+    C.text(d, (110, 215), '国道12号のもとになった道', 56, C.WHITE, 'black', 'ls', stroke=6)
+    C.text(d, (110, 340), '上川道路', 110, C.R12, 'black', 'ls', stroke=8)
     g = C.ramp(t, t_year - 0.2)
-    C.num(d, 110, 640, '1886', '年', 170, C.WHITE, g)
-    C.text(d, (110, 720), '明治19年', 56, C.WHITE, 'black', 'ls', C.ramp(t, t_year + 1.0), 6)
+    C.num(d, 110, 530, '1886', '年', 170, C.WHITE, g)
+    C.text(d, (110, 615), '明治19年', 56, C.WHITE, 'black', 'ls', C.ramp(t, t_year + 1.0), 6)
     g = C.ramp(t, t_88 + 1.4)
-    C.num(d, 110, 890, 'およそ88', 'km', 110, C.R12, g)
+    C.num(d, 110, 830, 'およそ88', 'km', 160, C.R12, g)
     return im
 
 
@@ -82,31 +82,31 @@ def report(t, s):
         n2 = int(len('なるべく直線の道にする') * C.clamp((t - t_quote - 1.1) / 1.4) + 0.5)
         C.text(d, (150, 500), '重要な道なので、'[:n1], 72, C.WHITE, 'serif', 'ls', g)
         C.text(d, (150, 630), 'なるべく直線の道にする'[:n2], 88, C.R12, 'serif', 'ls', g)
-        C.text(d, (110, 760), '報告書の趣旨（言い換え）', 40, C.SOFT, a=g)
-    C.text(d, (110, 900), '直線は、最初から目指したもの', 64, C.WHITE, 'black', 'ls', C.ramp(t, v.at('最初から目指した') - 0.2), 7)
+        C.text(d, (110, 725), '報告書の趣旨（言い換え）', 56, C.WHITE, a=g)
+    C.text(d, (110, 895), '直線は最初から目指したもの', 80, C.WHITE, 'black', 'ls', C.ramp(t, v.at('最初から目指した') - 0.2), 7)
     return im
 
 
 def flat(t, s):
     """石狩川に沿った平野。標高は 20〜43 m。"""
-    c = C.zoom(SOR, 1 + 0.03 * C.clamp(s / 9))
+    c = C.zoom(C.fit(141.5, 43.27, 142.3, 43.585, (900, 130, 1840, 540)), 1 + 0.03 * C.clamp(s / 9))   # 下半分は断面図。道の線を数字の裏に通さない
     im = C.shot('sorachi', c)
     C.chord(im, c, 'r12', C.R12, 12)
-    C.shade(im, (0, 520, W, 1000), 0.88)
+    C.shade(im, (0, 540, W, 1100), 1.0, 110)
     d = C.draw(im)
     C.text(d, (110, 300), '石狩川に沿った平野', 64, C.WHITE, 'black', 'ls', stroke=6)
     if t >= t_elev - 0.3:
         f = C.clamp((t - t_elev) / 3.0)
-        box = (140, 640, 1320, 900)
+        box = (140, 610, 1170, 785)
         x, y, q = C.profile(im, box, D['profile']['r12'], C.R12, C.ease(f), 130)
         C.marker(im, x, y, C.WHITE, 9)
         d = C.draw(im)
-        C.text(d, (140, 610), '国道12号の直線 29kmの標高', 44, C.WHITE, 'black', 'ls')
-        C.text(d, (140, 945), '美唄市 光珠内', 40, C.SOFT, anchor='ls')
-        C.text(d, (1320, 945), '滝川市', 40, C.SOFT, anchor='rs')
-        C.text(d, (735, 945), '縦を大きく引きのばした模式図', 40, C.SOFT, anchor='ms')
-        C.num(d, 1400, 800, '20〜43', 'm', 130, C.R12, C.ramp(t, v.at('20メートルから') - 0.2))
-        C.text(d, (1400, 880), 'ほとんど平ら', 56, C.WHITE, 'black', 'ls', C.ramp(t, v.at('間に収まります') - 0.3))
+        C.text(d, (140, 585), '国道12号の直線 29kmの標高', 56, C.WHITE, 'black', 'ls')
+        C.text(d, (140, 846), '美唄市 光珠内', 56, C.WHITE, anchor='ls')
+        C.text(d, (1170, 846), '滝川市', 56, C.WHITE, anchor='rs')
+        C.text(d, (140, 912), '縦を大きく引きのばした模式図', 56, C.WHITE, anchor='ls')
+        C.num(d, 1230, 740, '20〜43', 'm', 160, C.R12, C.ramp(t, v.at('20メートルから') - 0.2))
+        C.text(d, (1240, 840), 'ほとんど平ら', 64, C.WHITE, 'black', 'ls', C.ramp(t, v.at('間に収まります') - 0.3))
     return im
 
 
@@ -121,13 +121,13 @@ def convicts(t, s):
     x, y = C.pt(c, TSUKI)
     C.marker(im, x, y, C.WHITE, 12)
     d = C.draw(im)
-    C.plate(d, x, y, '樺戸集治監（月形町）', 46, side='l')
+    C.plate(d, x, y, '樺戸集治監（月形町）', 56, side='l')
     C.text(d, (110, 330), '工事を担ったのは', 56, C.WHITE, 'black', 'ls', stroke=6)
     C.text(d, (110, 440), '樺戸と空知の集治監の囚人たち', 76, C.WHITE, 'black', 'ls', C.ramp(t, v.at('樺戸と空知の') - 0.2), 7)
     if t >= t_may:
         C.text(d, (110, 640), '5月 着工', 84, C.WHITE, 'black', 'ls', C.ramp(t, v.at('5月に着工') - 0.2), 7)
         C.text(d, (110, 760), '8月 開通', 84, C.R12, 'black', 'ls', C.ramp(t, v.at('8月に開通') - 0.2), 7)
-        C.text(d, (110, 840), '原野を切り開く仮の道', 46, C.SOFT, 'black', 'ls', stroke=5)
+        C.text(d, (110, 850), '原野を切り開く仮の道', 56, C.SOFT, 'black', 'ls', stroke=5)
     return im
 
 
@@ -143,17 +143,19 @@ def era(t, s):
         C.marker(im, *a, C.WHITE, 9)
         C.marker(im, *b, C.WHITE, 9, C.ramp(f, 0.9, 0.1))
         d = C.draw(im)
-        C.plate(d, *a, '旭川', 42, side='l')
-        C.plate(d, *b, '網走', 42, side='r', a=C.ramp(f, 0.9, 0.1))
+        C.plate(d, *a, '旭川', 56, side='l')
+        C.plate(d, *b, '網走', 56, side='r', a=C.ramp(f, 0.9, 0.1))
     d = C.draw(im)
     C.text(d, (110, 330), '明治の北海道の新しい道', 56, C.WHITE, 'black', 'ls', stroke=6)
     C.text(d, (110, 440), '多くが囚人の労働', 76, C.WHITE, 'black', 'ls', C.ramp(t, v.at('囚人の労働で') - 0.3), 7)
     if t >= t_kita - 0.2:
-        C.text(d, (110, 640), '北見道路の工事', 56, C.WHITE, 'black', 'ls', stroke=6)
+        C.text(d, (110, 570), '北見道路の工事', 56, C.WHITE, 'black', 'ls', stroke=6)
         g = C.ramp(t, v.at('200人を超える') - 0.2, 0.6)
-        C.text(d, (110, 760), '亡くなった人', 56, C.WHITE, 'black', 'ls', g, 6)
-        C.text(d, (110, 880), '200人を超えるとされる', 76, C.WHITE, 'black', 'ls', g, 7)
-        C.text(d, (1830, 940), '破線は旭川と網走を結んだだけで、道の形ではない', 36, C.SOFT, anchor='rs')
+        C.text(d, (110, 650), '亡くなった人', 56, C.WHITE, 'black', 'ls', g, 6)
+        C.num(d, 110, 795, '200', '人', 160, C.WHITE, g)
+        C.text(d, (110, 885), 'を超えるとされる', 72, C.WHITE, 'black', 'ls', g, 7)
+        C.text(d, (1830, 815), '破線は旭川と網走を結んだだけで、', 56, C.WHITE, anchor='rs', stroke=6)
+        C.text(d, (1830, 890), '道の形ではない', 56, C.WHITE, anchor='rs', stroke=6)
     return im
 
 
@@ -167,13 +169,13 @@ def monument(t, s):
     x, y = C.pt(c, SUNA)
     C.Pen().ring(x, y, 26, 6).put(im, C.WHITE)
     d = C.draw(im)
-    C.plate(d, x + 14, y, '砂川市', 46, side='r')
+    C.plate(d, x + 14, y, '砂川市', 56, side='r')
     C.text(d, (110, 330), '砂川市の神社', 56, C.WHITE, 'black', 'ls', stroke=6)
     C.text(d, (110, 440), '上川道路 開鑿記念碑', 68, C.WHITE, 'black', 'ls', C.ramp(t, t_mon + 0.6), 7)
-    C.text(d, (110, 530), '工事の犠牲者を慰める', 52, C.WHITE, 'black', 'ls', C.ramp(t, v.at('犠牲者を慰める') - 0.2), 6)
+    C.text(d, (110, 530), '工事の犠牲者を慰める', 56, C.WHITE, 'black', 'ls', C.ramp(t, v.at('犠牲者を慰める') - 0.2), 6)
     if t >= t_29 - 0.2:
         C.num(d, 110, 790, C.count((t - t_29) / 2.2, 29.4), 'km', 170, C.R12)
-        C.text(d, (110, 880), '直線の大部分は、その道の上', 52, C.WHITE, 'black', 'ls', stroke=6)
+        C.text(d, (110, 880), '直線の大部分は、その道の上', 80, C.WHITE, 'black', 'ls', stroke=6)
     return im
 
 

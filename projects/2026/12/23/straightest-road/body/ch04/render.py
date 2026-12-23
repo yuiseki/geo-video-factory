@@ -65,15 +65,16 @@ def collect(t, s):
     C.text(d, (110, 270), '10km以上まっすぐな道', 56, C.WHITE, 'black', 'ls', stroke=6)
     C.num(d, 110, 440, f'{n}', '本', 170, C.WHITE)
     g = C.ease((t - t_190) / 1.2)
-    if g > 0:
-        C.text(d, (110, 560), '北海道', 56, C.HOKKAI, 'black', 'ls', stroke=6)
-        C.num(d, 330, 570, f'{190 * g:.0f}', '本', 120, C.HOKKAI)
-        d.rounded_rectangle((110, 600, 110 + 560, 650), 8, fill=C.rgba(C.WHITE))
-        d.rounded_rectangle((110, 600, 110 + 560 * 190 / 197 * g, 650), 8, fill=C.rgba(C.HOKKAI))
-        C.num(d, 110, 780, f'{96 * C.ease((t - v.at("全体の96") + 0.8) / 0.7):.0f}', '%', 150, C.HOKKAI, C.ramp(t, v.at('全体の96') - 0.8))
+    if 0 < g and t < t_7:   # 北海道の外の話に移ったら、同じ場所を 7 本に入れ替える
+        C.text(d, (110, 600), '北海道', 56, C.HOKKAI, 'black', 'ls', stroke=6)
+        C.num(d, 310, 600, f'{190 * g:.0f}', '本', 160, C.HOKKAI)
+        d.rounded_rectangle((110, 635, 110 + 560, 685), 8, fill=C.rgba(C.WHITE))
+        d.rounded_rectangle((110, 635, 110 + 560 * 190 / 197 * g, 685), 8, fill=C.rgba(C.HOKKAI))
+        C.num(d, 110, 845, f'{96 * C.ease((t - v.at("全体の96") + 0.8) / 0.7):.0f}', '%', 160, C.HOKKAI, C.ramp(t, v.at('全体の96') - 0.8))
     g = C.ramp(t, t_7)
-    C.text(d, (110, 865), '北海道の外 7本', 60, C.WHITE, 'black', 'ls', g, 6)
-    C.text(d, (110, 940), '合わせて約80km', 60, C.WHITE, 'black', 'ls', C.ramp(t, v.at('7本を合わせても')), 6)
+    C.text(d, (110, 560), '北海道の外', 60, C.WHITE, 'black', 'ls', g, 6)
+    C.num(d, 110, 720, '7', '本', 170, C.WHITE, g)
+    C.text(d, (110, 840), '合わせて約80km', 72, C.WHITE, 'black', 'ls', C.ramp(t, v.at('7本を合わせても')), 6)
     return im
 
 
@@ -88,12 +89,12 @@ def area(t, s):
         g = C.ease((t - tt - 0.2) / 1.2)
         if t < tt - 0.2:
             continue
-        y = 330 + 300 * i
+        y = 215 + 315 * i
         C.text(d, (x0, y), n, 56, C.WHITE, 'black', 'ls', stroke=6)
-        d.rounded_rectangle((x0, y + 30, x0 + wd, y + 100), 8, fill=C.rgba(C.MUTED))
-        d.rounded_rectangle((x0, y + 30, x0 + max(8, wd * val * g), y + 100), 8, fill=C.rgba(C.HOKKAI))
-        C.text(d, (x0, y + 190), lab, 84, C.HOKKAI, 'black', 'ls', C.ramp(g, 0.6, 0.3), 7)
-    C.text(d, (x0, 920), '灰色の棒が日本全体', 40, C.SOFT, 'black', 'ls', stroke=4)
+        d.rounded_rectangle((x0, y + 18, x0 + wd, y + 74), 8, fill=C.rgba(C.MUTED))
+        d.rounded_rectangle((x0, y + 18, x0 + max(8, wd * val * g), y + 74), 8, fill=C.rgba(C.HOKKAI))
+        C.text(d, (x0, y + 230), lab, 160, C.HOKKAI, 'black', 'ls', C.ramp(g, 0.6, 0.3), 7)
+    C.text(d, (x0, 870), '灰色の棒が日本全体', 56, C.WHITE, 'black', 'ls', stroke=4)
     return im
 
 
@@ -106,17 +107,17 @@ def rail(t, s):
     C.marker(im, *tip, C.WHITE, 11)
     a, b = (C.pt(c, p) for p in C.chord_pts('muroran'))
     d = C.draw(im)
-    C.plate(d, *a, '沼ノ端', 44, side='u')
-    C.plate(d, *b, '白老', 44, side='d', a=C.ramp(f, 0.9, 0.1))
-    C.text(d, (110, 270), '線路でいちばん長いとされる直線', 48, C.WHITE, 'black', 'ls', stroke=6)
-    C.text(d, (110, 390), '室蘭本線', 110, C.WHITE, 'black', 'ls', C.ramp(t, v.at('北海道の室蘭本線') - 0.2), 8)
+    C.plate(d, *a, '沼ノ端', 56, side='u')
+    C.plate(d, *b, '白老', 56, side='d', a=C.ramp(f, 0.9, 0.1))
+    C.text(d, (110, 200), '線路でいちばん長いとされる直線', 56, C.WHITE, 'black', 'ls', stroke=6)
+    C.text(d, (110, 325), '室蘭本線', 110, C.WHITE, 'black', 'ls', C.ramp(t, v.at('北海道の室蘭本線') - 0.2), 8)
     g = C.ramp(t, v.at('公表は28.7') - 0.2)
-    C.text(d, (110, 500), '公表', 52, C.SOFT, 'black', 'ls', g, 6)
-    C.num(d, 330, 510, '28.7', 'km', 110, C.SOFT, g)
+    C.text(d, (110, 480), '公表', 56, C.SOFT, 'black', 'ls', g, 6)
+    C.num(d, 260, 480, '28.7', 'km', 160, C.SOFT, g)
     g = C.ramp(t, v.at('地図の線から測ると、29.3') - 0.2)
-    C.text(d, (110, 610), '地図の線から', 52, C.WHITE, 'black', 'ls', g, 6)
-    C.num(d, 110, 775, C.count((t - v.at('地図の線から測ると、29.3')) / 1.0, 29.3), 'km', 170, C.WHITE, g)
-    C.text(d, (110, 860), '線路の端から端までを測った', 46, C.WHITE, 'black', 'ls', C.ramp(t, v.at('まっすぐな線路の端') - 0.2), 5)
+    C.text(d, (110, 580), '地図の線から', 56, C.WHITE, 'black', 'ls', g, 6)
+    C.num(d, 110, 735, C.count((t - v.at('地図の線から測ると、29.3')) / 1.0, 29.3), 'km', 170, C.WHITE, g)
+    C.text(d, (110, 860), '線路の端から端までを測った', 56, C.WHITE, 'black', 'ls', C.ramp(t, v.at('まっすぐな線路の端') - 0.2), 5)
     return im
 
 
@@ -146,12 +147,12 @@ def aqua(t, s):
         C.road(im, c, 'aqua', C.WHITE, 11, 13.5 * C.ease(f))
     a, b = (C.pt(c, p) for p in C.chord_pts('aqua'))
     d = C.draw(im)
-    C.plate(d, *a, '川崎', 46, side='l', a=C.ramp(t, t_kw - 0.2))
-    C.plate(d, *b, '木更津', 46, side='r', a=C.ramp(t, t_kw + 0.5))
+    C.plate(d, *a, '川崎', 56, side='l', a=C.ramp(t, t_kw - 0.2))
+    C.plate(d, *b, '木更津', 56, side='r', a=C.ramp(t, t_kw + 0.5))
     C.text(d, (110, 330), '東京湾アクアライン', 64, C.WHITE, 'black', 'ls', stroke=6)
     C.num(d, 110, 550, C.count(f, 13.4), 'km', 200, C.WHITE)
-    C.text(d, (110, 680), '海の下のトンネルと', 52, C.WHITE, 'black', 'ls', C.ramp(t, v.at('海の下の')), 6)
-    C.text(d, (110, 760), '海の上の橋', 52, C.WHITE, 'black', 'ls', C.ramp(t, v.at('海の上の橋')), 6)
+    C.text(d, (110, 680), '海の下のトンネルと', 56, C.WHITE, 'black', 'ls', C.ramp(t, v.at('海の下の')), 6)
+    C.text(d, (110, 760), '海の上の橋', 56, C.WHITE, 'black', 'ls', C.ramp(t, v.at('海の上の橋')), 6)
     return im
 
 
@@ -159,22 +160,30 @@ def land(t, s):
     """陸の上: 大田原広域農道 11.7 km。関越トンネル付近 9.7 km。海の上、山の中、広い農地。"""
     c = C.move(BAY, KAN, s / 1.6)
     im = C.over(C.shot('honshu', c), 'kanto', c)
-    items = (('aqua', '東京湾アクアライン 13.4km', '海の上', 'r', 0), ('ohtawara', '大田原広域農道 11.7km', '広い農地', 'r', t_oh), ('kanetsu', '関越トンネル付近 9.7km', '山の中', 'l', t_ka))
-    for key, n, kind, sd, tt in items:
+    items = (('aqua', '東京湾アクアライン', '13.4km', '海の上', 'r', 0), ('ohtawara', '大田原広域農道', '11.7km', '広い農地', 'r', t_oh), ('kanetsu', '関越トンネル付近', '9.7km', '山の中', 'l', t_ka))
+    for key, n, km, kind, sd, tt in items:
         g = C.clamp((t - tt - 0.2) / 1.2)
         if g > 0:
             C.road(im, c, key, C.WHITE, 10, 20 * C.ease(g))
             x, y = C.pt(c, C.chord_pts(key, 3)[1])
             d = C.draw(im)
-            C.plate(d, x, y, n if t < t_3 else kind, 44 if t < t_3 else 56, side=sd, a=C.ramp(g, 0.3, 0.3))
+            q = C.ramp(g, 0.3, 0.3) * (C.ramp(s, 1.5) if key == 'aqua' else 1)   # 地図が動き終わってから出す
+            if t >= t_3:
+                C.plate(d, x, y, kind, 56, side=sd, a=q)
+            elif key == 'aqua':   # 右には入らないので左へ、下は字幕なので上へ重ねる
+                C.plate(d, x, y - 84, n, 56, side='l', a=q)
+                C.plate(d, x, y, km, 56, side='l', a=q)
+            else:
+                C.plate(d, x, y, n, 56, side=sd, a=q)
+                C.plate(d, x, y + 84, km, 56, side=sd, a=q)
     d = C.draw(im)
     C.text(d, (110, 330), '北海道の外の', 60, C.WHITE, 'black', 'ls', stroke=6)
     C.text(d, (110, 420), '長い直線', 60, C.WHITE, 'black', 'ls', stroke=6)
     C.text(d, (110, 600), '町を避けた所', 84, C.WHITE, 'black', 'ls', C.ramp(t, v.at('町を避けた所') - 0.2), 7)
     g = C.ramp(t, t_hon)
-    C.text(d, (110, 740), '本州の道は', 52, C.SOFT, 'black', 'ls', g, 6)
-    C.text(d, (110, 820), '町と町を結び', 52, C.SOFT, 'black', 'ls', g, 6)
-    C.text(d, (110, 900), '川や山をよけて曲がる', 52, C.SOFT, 'black', 'ls', C.ramp(t, v.at('川や山をよけて')), 6)
+    C.text(d, (110, 740), '本州の道は', 56, C.SOFT, 'black', 'ls', g, 6)
+    C.text(d, (110, 820), '町と町を結び', 56, C.SOFT, 'black', 'ls', g, 6)
+    C.text(d, (110, 900), '川や山をよけて曲がる', 56, C.SOFT, 'black', 'ls', C.ramp(t, v.at('川や山をよけて')), 6)
     return im
 
 
@@ -186,8 +195,8 @@ def why(t, s):
     lines(im, c, n, 6, other=False)
     d = C.draw(im)
     C.text(d, (110, 400), '北海道 190本', 84, C.HOKKAI, 'black', 'ls', stroke=7)
-    C.text(d, (110, 560), 'なぜ、町の中まで', 68, C.WHITE, 'black', 'ls', C.ramp(t, v.at('町の中にまで') - 0.3), 7)
-    C.text(d, (110, 660), '直線を引けた？', 68, C.WHITE, 'black', 'ls', C.ramp(t, v.at('長い直線を引けた') - 0.3), 7)
+    C.text(d, (110, 560), 'なぜ、町の中まで', 80, C.WHITE, 'black', 'ls', C.ramp(t, v.at('町の中にまで') - 0.3), 7)
+    C.text(d, (110, 670), '直線を引けた？', 80, C.WHITE, 'black', 'ls', C.ramp(t, v.at('長い直線を引けた') - 0.3), 7)
     return im
 
 

@@ -11,13 +11,13 @@
 
 ここが最新。上の「確かめた成果物」「未解決の課題」のうち、長さ、題とサムネイル、出典の行は古い。
 
-- 公開物: projects/_release/2026-12/2026-12-26-farthest-from-station/ に video.mp4、description.txt、titles.md (3 案)、thumbnails/v5/ (3 枚と preview.png)、ab-result.md (空)
+- 公開物: projects/_release/2026-12/2026-12-26-farthest-from-station/ に video.mp4、description.txt、titles.md (3 案)、thumbnails/v5.1/ (3 枚と preview.png)、ab-result.md (空)
 - video.mp4: 652.3 秒 (10 分 52 秒)、1920x1080、30 fps、-14.5 LUFS、ピーク -2.0 dBTP、最後まで復号できる。scripts/place_release.py で置き、章の時刻は各部分の実際の長さから作った
 - 推す組み合わせ: 題 1 と 2-observation.jpg。サムネイルは scripts/v5_dec26_29.py で描き直せる
 - 出典の確認 (research/source-check.md) で直した所: 3 章「国鉄から」を「国鉄やJRから」へ、4 章の「那覇駅が焼けて」を「大きな被害」へ、沖縄市に「もともと駅が無かった」を「県営鉄道の駅は無く、来ていたのは馬車軌道」へ、冒頭の「南鳥島にいるのは9人」を「国勢調査で数えられたのは9人」へ
 - 確かめきれていない所: 土飯線の戦時中の工事と、県営鉄道の線路の幅は Wikipedia だけ。官報と社史には当たっていない
 - 文字の大きさ: 原則 F に合わせて冒頭と全 7 章を描き直した (字幕 80 px の 1 行、地名と札 56 px 以上)。声と長さは変えていない。6 章の 47 都道府県の表は、上位 10 県と下位 5 都府県の大きい表と、47 枚の札に分け、全部の割合は概要欄に書いた。`render.py --check` の重なり、はみ出し、字幕の裏は 0 件
-- 残り: お嬢様の目と耳での通しの確認。この見え方でよければ、残り 3 本 (shinkansen-detours、straightest-road、joetsu-loop) も同じ形で直す
+- 残り: お嬢様の目と耳での通しの確認。残り 3 本 (shinkansen-detours、straightest-road、joetsu-loop) も同じ形で直した
 
 ## 履歴
 

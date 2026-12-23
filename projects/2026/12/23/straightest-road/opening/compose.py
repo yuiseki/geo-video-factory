@@ -57,7 +57,7 @@ def found(t, s):
     f = C.clamp((t - 0.5) / 1.5)
     d = C.draw(im)
     x, y = C.pt(c, C.chord_pts('r12')[1])
-    C.plate(d, x, y, '国道12号 29.2km', 46, C.R12, 'r')
+    C.plate(d, x, y, '国道12号 29.2km', 56, C.R12, 'r')
     if f > 0:
         tip = C.chord(im, c, 'tok30', C.RIVAL, 9, C.ease(f))
         C.marker(im, *tip, C.WHITE, 9)
@@ -83,11 +83,11 @@ def question(t, s):
     d = C.draw(im)
     for i, (n, val, col) in enumerate((('国道12号（公表）', 29.2, C.R12), ('見つかった道', 30.7, C.RIVAL))):
         g = C.ease((s - 0.2 - 0.5 * i) / 0.9)
-        y = 345 + 285 * i
-        C.text(d, (1230, y - 16), n, 48, C.WHITE, 'black', 'ls', stroke=5)
-        d.rounded_rectangle((1230, y, 1230 + max(10, 600 * val / 30.7 * g), y + 70), 8, fill=C.rgba(col))
-        C.num(d, 1230, y + 165, f'{val * g:.1f}', 'km', 92, col, stroke=6)
-    C.text(d, (1720, 480 + 8 * math.sin(t * 5)), '？', 230, C.WHITE, 'black', 'mm', C.ramp(t, v.at('本当に')), 8)
+        y = 320 + 325 * i
+        C.text(d, (1230, y - 16), n, 56, C.WHITE, 'black', 'ls', stroke=5)
+        d.rounded_rectangle((1230, y, 1230 + max(10, 600 * val / 30.7 * g), y + 56), 8, fill=C.rgba(col))
+        C.num(d, 1230, y + 192, f'{val * g:.1f}', 'km', 160, col, stroke=6)
+    C.text(d, (1805, 480 + 8 * math.sin(t * 5)), '？', 170, C.WHITE, 'black', 'mm', C.ramp(t, v.at('本当に')), 8)
     return im
 
 
@@ -118,14 +118,14 @@ def measure(t, s):
     C.shade(im, (1100, 250, W, 900), 0.75)
     d = C.draw(im)
     a, b = (C.pt(c, p) for p in C.chord_pts('r12'))
-    C.plate(d, *a, '美唄市', 44, side='l')
-    C.plate(d, *b, '滝川市', 44, side='l', a=C.ramp(f, 0.9, 0.1))
-    C.text(d, (1200, 400), '国道12号（地図の線から）', 52, C.WHITE, 'black', 'ls', stroke=6)
+    C.plate(d, *a, '美唄市', 56, side='l')
+    C.plate(d, *b, '滝川市', 56, side='l', a=C.ramp(f, 0.9, 0.1))
+    C.text(d, (1200, 400), '国道12号（地図の線から）', 56, C.WHITE, 'black', 'ls', stroke=6)
     C.num(d, 1200, 600, C.count(f, 29.4), 'km', 220, C.R12)
     g = C.ramp(t, t_same)
-    C.text(d, (1200, 720), '公表の値', 52, C.WHITE, 'black', 'ls', g, 6)
-    C.num(d, 1200, 850, '29.2', 'km', 130, C.WHITE, g)
-    C.text(d, (1640, 810), 'ほぼ同じ', 64, C.R12, 'black', 'lm', C.ramp(t, v.at('ほぼ同じ')), 6)
+    C.text(d, (1200, 720), '公表の値', 56, C.WHITE, 'black', 'ls', g, 6)
+    C.num(d, 1200, 870, '29.2', 'km', 160, C.WHITE, g)
+    C.text(d, (1480, 725), 'ほぼ同じ', 80, C.R12, 'black', 'ls', C.ramp(t, v.at('ほぼ同じ')), 6)
     return im
 
 
@@ -159,8 +159,8 @@ def field(t, s):
     C.shade(im, (1150, 250, W, 900), 0.8)
     d = C.draw(im)
     a, b = (C.pt(c, p) for p in C.chord_pts('tok30'))
-    C.plate(d, *a, '上士幌町', 44, side='r')
-    C.plate(d, *b, '音更町', 44, side='r', a=C.ramp(f, 0.9, 0.1))
+    C.plate(d, *a, '上士幌町', 56, side='r')
+    C.plate(d, b[0], b[1] - 30, '音更町', 56, side='r', a=C.ramp(f, 0.9, 0.1))
     C.num(d, 1200, 620, C.count(f, 30.7), 'km', 210, C.RIVAL)
     C.text(d, (1206, 400), '畑の中を南北に', 60, C.WHITE, 'black', 'ls', stroke=6)
     return im
@@ -172,21 +172,21 @@ def compare(t, s):
     k = 520 / 30.74  # 1 km あたりの画素
     y1 = 880
     g = C.ease(s / 0.8)
-    for x, n, val, col in ((560, '国道12号', 29.38, C.R12), (1010, '十勝の道', 30.74, C.RIVAL)):
+    for x, n, val, col in ((560, '国道12号', 29.38, C.R12), (1100, '十勝の道', 30.74, C.RIVAL)):
         C.stroke(im, [(x, y1), (x, y1 - val * k * g)], col, 22, 1, 0)
     d = C.draw(im)
-    for x, n, val, col in ((560, '国道12号', 29.38, C.R12), (1010, '十勝の道', 30.74, C.RIVAL)):
-        C.text(d, (x - 40, y1 - 40), n, 54, C.WHITE, 'black', 'rs')
-        C.num(d, x - 40, y1 - 110, f'{val * g:.1f}', 'km', 110, col, anchor='r', stroke=0)
+    for x, n, val, col in ((560, '国道12号', 29.38, C.R12), (1100, '十勝の道', 30.74, C.RIVAL)):
+        C.text(d, (x - 40, y1 - 40), n, 56, C.WHITE, 'black', 'rs')
+        C.num(d, x - 40, y1 - 110, f'{val * g:.1f}', 'km', 160, col, anchor='r', stroke=0)
     a = C.ramp(t, v.at('1キロあまり') - 0.3)
     ya, yb = y1 - 29.38 * k, y1 - 30.74 * k
-    d.line((1060, ya, 1330, ya), fill=C.rgba(C.WHITE, a), width=5)
-    d.line((1060, yb, 1330, yb), fill=C.rgba(C.WHITE, a), width=5)
+    d.line((1150, ya, 1400, ya), fill=C.rgba(C.WHITE, a), width=5)
+    d.line((1150, yb, 1400, yb), fill=C.rgba(C.WHITE, a), width=5)
     C.num(d, 1350, ya + 190, '+1.36', 'km', 150, C.WHITE, a, stroke=0)
-    C.text(d, (1350, ya + 250), '同じ縮尺で並べた図', 40, C.SOFT, a=a)
+    C.text(d, (1350, ya + 250), '同じ縮尺で並べた図', 56, C.WHITE, a=a)
     if t >= t_swap:
         u = 0.5 - 0.5 * math.cos((t - t_swap) * 3.4)
-        x = C.lerp(560, 1010, u)
+        x = C.lerp(560, 1100, u)
         C.plate(d, x, 240, '日本一？', 72, C.WHITE, 'd', gap=10, kind='black')
     return im
 
@@ -215,14 +215,15 @@ def ruler(t, s):
     C.stroke(im, pts, C.R12, 12, 1, 0)
     d = C.draw(im)
     C.text(d, (120, 330), '物差しの幅', 56, C.WHITE, 'black', 'ls')
-    C.num(d, 520, 340, f'{C.lerp(40, 10, u):.0f}', 'm', 130, C.WHITE, stroke=0)
-    C.text(d, (120, 800), '模式図', 40, C.SOFT)
+    C.num(d, 450, 345, f'{C.lerp(40, 10, u):.0f}', 'm', 160, C.WHITE, stroke=0)
+    C.text(d, (120, 800), '模式図', 56, C.WHITE)
     g = C.ease((t - v.at('順位が') + 0.2) / 0.7)
     for i, (n, col) in enumerate((('国道12号', C.R12), ('別の道', C.FINE))):
         j = C.lerp(i, 1 - i, g)
         y = 400 + 220 * j
-        C.panel(d, (1180, y, 1800, y + 170), 1, line=col, w=6)
-        C.text(d, (1215, y + 85), n, 84, col, 'black', 'lm')
+        q = C.clamp(abs(1 - 2 * g) * 1.6 - 0.6)   # すれ違うあいだは消して、名前どうしを重ねない
+        C.panel(d, (1180, y, 1800, y + 170), q, line=col, w=6)
+        C.text(d, (1215, y + 85), n, 84, col, 'black', 'lm', q)
     for i in range(2):
         C.text(d, (1160, 485 + 220 * i), f'{i + 1}位', 64, C.WHITE, 'black', 'rm')
     return im
@@ -252,7 +253,7 @@ def why(t, s):
 def promise(t, s):
     """日本の地図から国道12号へ寄り、そのまま本編の最初の地図になる。"""
     end = C.fit(141.2, 43.1, 142.6, 43.75, (700, 150, 1840, 960))
-    c = C.move(C.fit(139.3, 41.35, 146.0, 45.6, (60, 250, 1100, 900)), end, s / (v.total - t_end - 0.3))
+    c = C.move(C.fit(139.3, 41.35, 146.0, 45.6, (800, 250, 1840, 900)), end, s / (v.total - t_end - 0.3))
     q = C.clamp((c[2] - 700) / 700)
     im = C.over(C.shot('hokkaido', c), 'sorachi', c, q)
     r12_all(im, c)

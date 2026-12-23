@@ -27,7 +27,7 @@ t_end = v.at('東海道新幹線は、富士山と南アルプスを')
 
 AREA = (700, 150, 1880, 900)
 ALL = C.fit(135.0, 33.9, 140.3, 36.4, AREA)
-TN = C.fit(136.5, 34.3, 140.1, 36.2, AREA)
+TN = C.fit(136.5, 34.3, 140.1, 36.2, (880, 150, 1860, 900))  # 京都へ続く線が、左の数字にかからない位置
 ST = lambda n: C.station('東海道', n)
 P = np.array(C.profiles()['東京〜名古屋']['profile'])
 FUJI, AKAISHI, SUZUKA, ISE, GOKO = (138.7274, 35.3606), (138.2, 35.45), (136.42, 35.05), (136.85, 34.78), (138.75, 35.50)
@@ -35,7 +35,7 @@ FUJI, AKAISHI, SUZUKA, ISE, GOKO = (138.7274, 35.3606), (138.2, 35.45), (136.42,
 
 def ends(d, cam, names=('東京', '名古屋', '京都', '新大阪'), a=1.0):
     for n in names:
-        C.place(d, cam, ST(n), n, 'u' if n in ('東京', '京都') else 'd', a, 46, r=11)
+        C.place(d, cam, ST(n), n, 'u' if n in ('東京', '京都') else 'd', a, r=11)
 
 
 def recap(t, s):
@@ -50,17 +50,18 @@ def recap(t, s):
     C.left_shade(im, 700, 0.66)
     d = C.draw(im)
     ends(d, cam, ('東京', '名古屋', '京都', '新大阪') if t < t_tn + 0.6 else ('東京', '名古屋'))
-    C.text(d, (80, 220), '名古屋 〜 京都（関ケ原）', 50, C.WHITE, 'black', 'lm', 1, 5)
-    C.number(d, (80, 400), C.count((t - t_129 - 0.2) / 0.8, 1.29, '{:.2f}'), '倍', 170, C.TRACK, C.ramp(t, t_129 + 0.2))
-    if t >= t_tn:
-        C.text(d, (80, 500), '東京 〜 名古屋', 50, C.WHITE, 'black', 'lm', C.ramp(t, t_tn + 0.3), 5)
-        if t < t_128:
-            C.number(d, (80, 690), C.count((t - t_268 - 0.5) / 0.9, 268), 'km', 120, C.WHITE, C.ramp(t, t_268 + 0.5), label='まっすぐ', lsize=40)
-            q = v.at('線路は、342キロ')
-            C.number(d, (80, 890), C.count((t - q - 0.2) / 0.9, 342), 'km', 120, C.TRACK, C.ramp(t, q + 0.2), label='線路', lsize=40)
-        else:
-            C.number(d, (80, 690), C.count((t - t_128 - 0.2) / 0.8, 1.28, '{:.2f}'), '倍', 170, C.TRACK, C.ramp(t, t_128 + 0.2))
-            C.text(d, (80, 800), 'ほとんど同じ', 76, C.WHITE, 'black', 'lm', C.ramp(t, v.at('ほとんど同じです')), 6)
+    if t_tn <= t < t_128:  # 東京〜名古屋の長さを出す間は、関ケ原の区間の倍率を下げる
+        C.text(d, (80, 190), '東京 〜 名古屋', 72, C.WHITE, 'black', 'lm', C.ramp(t, t_tn + 0.3), 5)
+        C.number(d, (80, 500), C.count((t - t_268 - 0.5) / 0.9, 268), 'km', 170, C.WHITE, C.ramp(t, t_268 + 0.5), label='まっすぐ')
+        q = v.at('線路は、342キロ')
+        C.number(d, (80, 780), C.count((t - q - 0.2) / 0.9, 342), 'km', 170, C.TRACK, C.ramp(t, q + 0.2), label='線路')
+    else:
+        C.text(d, (80, 180), '名古屋 〜 京都（関ケ原）', 56, C.WHITE, 'black', 'lm', 1, 5)
+        C.number(d, (80, 370), C.count((t - t_129 - 0.2) / 0.8, 1.29, '{:.2f}'), '倍', 170, C.TRACK, C.ramp(t, t_129 + 0.2))
+    if t >= t_128:
+        C.text(d, (80, 480), '東京 〜 名古屋', 56, C.WHITE, 'black', 'lm', 1, 5)
+        C.number(d, (80, 670), C.count((t - t_128 - 0.2) / 0.8, 1.28, '{:.2f}'), '倍', 170, C.TRACK, C.ramp(t, t_128 + 0.2))
+        C.text(d, (80, 800), 'ほとんど同じ', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('ほとんど同じです')), 6)
     return im
 
 
@@ -72,15 +73,15 @@ def same(t, s):
     g = C.ease(s / 0.8)
     rows = [('名古屋 〜 京都（関ケ原）', 1.29), ('東京 〜 名古屋', 1.28), ('東海道新幹線の全線', 1.28)]
     for i, (n, r) in enumerate(rows):
-        y = 250 + 190 * i
+        y = 180 + 180 * i
         q = 1 if i < 2 else C.ramp(s, 1.4)
-        C.text(d, (140, y), n, 52, C.WHITE, 'black', 'lm', q)
+        C.text(d, (140, y), n, 56, C.WHITE, 'black', 'lm', q)
         C.bar(d, 140, y + 44, r * k * g, 84, C.TRACK, q, '', f'{r:.2f}倍', 64)
         if q > 0.9:
             C.bar_runner(d, 140, y + 44, r * k * g, 84, s, 700)
-    d.line((140 + k, 220, 140 + k, 790), fill=C.rgba(C.WHITE), width=4)
-    C.text(d, (140 + k, 820), '1倍（まっすぐ）', 40, C.SOFT, 'sans', 'mm')
-    C.text(d, (W / 2, 900), '関ケ原は、特別な遠回りではなかった', 64, C.WHITE, 'black', 'mm', C.ramp(s, 0.6))
+    d.line((140 + k, 220, 140 + k, 680), fill=C.rgba(C.WHITE), width=4)
+    C.text(d, (140 + k, 720), '1倍（まっすぐ）', 56, C.SOFT, 'sans', 'mm')
+    C.text(d, (W / 2, 840), '関ケ原は、特別な遠回りではなかった', 80, C.WHITE, 'black', 'mm', C.ramp(s, 0.6))
     return im
 
 
@@ -94,20 +95,20 @@ def mountains(t, s):
     C.shade(im, (0, 560, W, 1000), 0.9, 60)
     d = C.draw(im)
     ends(d, cam, ('東京', '名古屋'))
-    C.place(d, cam, FUJI, '富士山', 'd', C.ramp(t, v.at('富士山の北')), 50, C.WHITE, r=10)
-    C.place(d, cam, AKAISHI, '南アルプス', 'u', C.ramp(t, v.at('南アルプスを横切り')), 54, C.PEAK, r=0)
+    C.place(d, cam, FUJI, '富士山', 'd', C.ramp(t, v.at('富士山の北')), 56, C.WHITE, r=10, dx=-34)
+    C.place(d, cam, AKAISHI, '南アルプス', 'u', C.ramp(t, v.at('南アルプスを横切り')), 56, C.WHITE, r=0, dy=-22)
     box = (300, 640, 1620, 840)
     f = C.ease((s - 1.0) / 3.0)
-    X, Y = C.profile(d, box, P[::-1, 0].max() - P[::-1, 0], P[::-1, 1], f, 3200, ticks=(1000, 2000, 3000))
+    X, Y = C.profile(d, box, P[::-1, 0].max() - P[::-1, 0], P[::-1, 1], f, 3200, ticks=(1000, 2000))
     if f >= 1 and t < t_high:
         C.sweep(d, X, Y, P[::-1, 0].max() - P[::-1, 0], P[::-1, 1], s - 4.0, 8.0)
-    C.text(d, (300, 876), '名古屋', 40, C.WHITE, 'black', 'mm')
-    C.text(d, (1620, 876), '東京', 40, C.WHITE, 'black', 'mm')
+    C.text(d, (300, 878), '名古屋', 56, C.WHITE, 'black', 'mm')
+    C.text(d, (1620, 878), '東京', 56, C.WHITE, 'black', 'mm')
     q = C.ramp(t, t_high + 0.6)
     i = int(P[:, 1].argmax())
     xx = X(P[:, 0].max() - P[i, 0])
-    C.number(d, (xx + 40, 700), '約2,500', 'm', 100, C.PEAK, q)
-    C.text(d, (960, 876), '断面は模式図（高さを強調）', 36, C.SOFT, 'sans', 'mm')
+    C.number(d, (xx + 40, 700), '約2,500', 'm', 160, C.PEAK, q)
+    C.text(d, (960, 878), '断面は模式図（高さを強調）', 56, C.SOFT, 'sans', 'mm')
     return im
 
 
@@ -128,14 +129,16 @@ def kato(t, s):
     C.shade(im, (0, 640, W, 1000), 0.92, 60)
     d = C.draw(im)
     ends(d, cam, ('東京', '新大阪'))
-    C.place(d, cam, GOKO, '富士五湖', 'u', C.ramp(t, v.at('富士五湖の下')), 46, C.WHITE, r=9)
-    C.place(d, cam, AKAISHI, '南アルプス', 'd', C.ramp(t, v.at('南アルプスを横断')), 46, C.PEAK, r=0, dy=10)
-    C.place(d, cam, SUZUKA, '鈴鹿山脈', 'u', C.ramp(t, v.at('鈴鹿山脈をトンネル')), 46, C.PEAK, r=0)
-    C.text(d, (120, 700), '1961年の講演　国鉄新幹線総局 計画審議室長 加藤一郎', 40, C.SOFT, 'sans', 'lm', C.ramp(s, 0.4))
-    C.text(d, (120, 780), '「東京‐大阪間を一直線に結べば約400kmとなるが」', 54, C.WHITE, 'serif', 'lm', C.ramp(t, t_line))
-    C.text(d, (120, 860), '「実際には路線とならない」', 54, C.WHITE, 'serif', 'lm', C.ramp(t, v.at('実際には路線にならない')))
-    if t >= t_402:
-        C.number(d, (1300, 890), '402', 'km', 150, C.WHITE, C.ramp(t, t_402 + 0.3), label='この動画の計算', lsize=40)
+    C.place(d, cam, GOKO, '富士五湖', 'u', C.ramp(t, v.at('富士五湖の下')), 56, C.WHITE, r=9)
+    C.place(d, cam, AKAISHI, '南アルプス', 'd', C.ramp(t, v.at('南アルプスを横断')), 56, C.WHITE, r=0, dy=42)
+    C.place(d, cam, SUZUKA, '鈴鹿山脈', 'u', C.ramp(t, v.at('鈴鹿山脈をトンネル')), 56, C.WHITE, r=0, dy=-26)
+    if t < t_402:
+        C.text(d, (120, 690), '1961年の講演　国鉄新幹線総局 計画審議室長 加藤一郎', 56, C.SOFT, 'sans', 'lm', C.ramp(s, 0.4))
+        C.text(d, (120, 780), '「東京‐大阪間を一直線に結べば約400kmとなるが」', 64, C.WHITE, 'serif', 'lm', C.ramp(t, t_line))
+        C.text(d, (120, 868), '「実際には路線とならない」', 64, C.WHITE, 'serif', 'lm', C.ramp(t, v.at('実際には路線にならない')))
+    else:  # 引用を下げて、講演の数とこの動画の数を並べる
+        C.number(d, (120, 890), '約400', 'km', 180, C.SOFT, label='1961年の講演')
+        C.number(d, (1000, 890), '402', 'km', 180, C.WHITE, C.ramp(t, t_402 + 0.3), label='この動画で計算した直線')
     return im
 
 
@@ -150,13 +153,13 @@ def south(t, s):
     C.left_shade(im, 700, 0.62)
     d = C.draw(im)
     ends(d, cam, ('東京', '新大阪'))
-    C.place(d, cam, FUJI, '富士山', 'u', 1, 44, C.WHITE, r=9)
-    C.place(d, cam, AKAISHI, '南アルプス', 'u', 1, 44, C.PEAK, r=0)
-    C.place(d, cam, (136.4666, 35.3633), '関ケ原', 'u', C.ramp(t, v.at('関ケ原は、そのよけ方')), 50, C.WHITE, r=11)
-    C.text(d, (80, 300), '山を、南の', 72, C.WHITE, 'black', 'lm', 1, 6)
-    C.text(d, (80, 400), '海沿いへよけた', 72, C.TRACK, 'black', 'lm', 1, 6)
+    C.place(d, cam, FUJI, '富士山', 'u', 1, 56, C.WHITE, r=9, dy=-44)
+    C.place(d, cam, AKAISHI, '南アルプス', 'l', 1, 56, C.WHITE, r=0, dy=-34)
+    C.place(d, cam, (136.4666, 35.3633), '関ケ原', 'u', C.ramp(t, v.at('関ケ原は、そのよけ方')), 56, C.WHITE, r=11)
+    C.text(d, (80, 300), '山を、南の', 80, C.WHITE, 'black', 'lm', 1, 6)
+    C.text(d, (80, 400), '海沿いへよけた', 80, C.TRACK, 'black', 'lm', 1, 6)
     q = C.ramp(t, v.at('関ケ原は、そのよけ方'))
-    C.text(d, (80, 600), '関ケ原は', 72, C.WHITE, 'black', 'lm', q, 6)
+    C.text(d, (80, 600), '関ケ原は', 80, C.WHITE, 'black', 'lm', q, 6)
     C.text(d, (80, 700), '最後の 1 つ', 96, C.WHITE, 'black', 'lm', C.ramp(t, v.at('最後の1つ')), 6)
     return im
 

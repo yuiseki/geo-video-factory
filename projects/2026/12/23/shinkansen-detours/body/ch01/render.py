@@ -53,39 +53,43 @@ def rule(t, s):
     C.runners(a, cam, s + 4, speed=0.12)
     im = C.pil(a)
     d = C.draw(im)
-    C.text(d, (90, 230), '8つの新幹線を', 76, C.WHITE, 'black', 'lm', C.ramp(s, 0.3), 6)
-    C.text(d, (90, 330), '同じ物差しで並べる', 76, C.WHITE, 'black', 'lm', C.ramp(s, 0.3), 6)
+    C.text(d, (90, 230), '8つの新幹線を', 80, C.WHITE, 'black', 'lm', C.ramp(s, 0.3), 6)
+    C.text(d, (90, 330), '同じ物差しで並べる', 80, C.WHITE, 'black', 'lm', C.ramp(s, 0.3), 6)
     q = C.ramp(t, t_rule + 0.5)
-    C.text(d, (90, 520), '倍率 ＝', 84, C.WHITE, 'black', 'lm', q, 6)
-    C.text(d, (420, 470), '線路の長さ', 84, C.TRACK, 'black', 'lm', C.ramp(t, v.at('線路の長さを、端の駅')), 6)
-    d.line((420, 524, 900, 524), fill=C.rgba(C.WHITE, q), width=6)
-    C.text(d, (420, 580), 'まっすぐの長さ', 72, C.WHITE, 'black', 'lm', C.ramp(t, v.at('まっすぐ結んだ長さで割')), 6)
+    C.text(d, (90, 520), '倍率 ＝', 80, C.WHITE, 'black', 'lm', q, 6)
+    C.text(d, (420, 470), '線路の長さ', 80, C.TRACK, 'black', 'lm', C.ramp(t, v.at('線路の長さを、端の駅')), 6)
+    d.line((420, 524, 980, 524), fill=C.rgba(C.WHITE, q), width=6)
+    C.text(d, (420, 580), 'まっすぐの長さ', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('まっすぐ結んだ長さで割')), 6)
     q = C.ramp(t, t_calc + 0.4)
-    d.line((92, 730, 212, 730), fill=C.rgba(C.WHITE, q), width=7)
-    d.line((132, 720, 172, 740), fill=C.rgba(C.BG, q), width=24)
-    C.text(d, (236, 730), 'まっすぐ: 2つの駅を結ぶ', 52, C.WHITE, 'sans', 'lm', q, 5)
-    C.text(d, (236, 800), 'いちばん短い線（計算の上の線）', 52, C.WHITE, 'sans', 'lm', q, 5)
+    d.line((92, 710, 212, 710), fill=C.rgba(C.WHITE, q), width=7)
+    d.line((132, 700, 172, 720), fill=C.rgba(C.BG, q), width=24)
+    for i, s_ in enumerate(('まっすぐ: 2つの駅を結ぶ', 'いちばん短い線', '（計算の上だけの線）')):
+        C.text(d, (236, 710 + 74 * i), s_, 56, C.WHITE, 'sans', 'lm', q, 5)
     return im
+
+
+X0, K = 390, 290  # 順位の表の棒の左端と、1 倍の長さ
 
 
 def table(d, t, upto, now=None):
     """左の順位の表。棒の軸は 0 から。下が 8 位。"""
-    x0, k = 330, 300
-    C.text(d, (90, 168), '倍率（線路 ÷ まっすぐ）', 44, C.SOFT, 'sans', 'lm')
+    x0, k = X0, K
+    C.text(d, (90, 168), '倍率（線路 ÷ まっすぐ）', 56, C.SOFT, 'sans', 'lm')
     d.line((x0 + k, 200, x0 + k, 850), fill=C.rgba(C.MUTED), width=3)
-    C.text(d, (x0 + k, 880), '1倍', 38, C.SOFT, 'sans', 'mm')
+    C.text(d, (x0 + k, 880), '1倍', 56, C.SOFT, 'sans', 'mm')
     for i, (n, r, _) in enumerate(ROWS):
         y = 780 - i * 80
         rank = 8 - i
         shown = i <= upto
         q = C.ramp(t, T[i] + 0.25) if shown else 0
-        C.text(d, (90, y + 30), f'{rank}位', 50, C.WHITE if shown else C.MUTED, 'black', 'lm')
+        C.text(d, (90, y + 30), f'{rank}位', 56, C.WHITE if shown else C.MUTED, 'black', 'lm')
         if not shown:
             continue
         hot = n == now
         col = C.TRACK if hot or n == '北陸' else C.DIM
-        C.text(d, (316, y + 30), n, 44, C.WHITE, 'black', 'rm', q, 4)
-        C.bar(d, x0, y, r * k * C.ease((t - T[i] - 0.2) / 0.7), 60, col, q, '', f'{r:.2f}倍', 44, C.WHITE)
+        C.text(d, (X0 - 14, y + 30), n, 56, C.WHITE, 'black', 'rm', q, 4)
+        C.bar(d, x0, y, r * k * C.ease((t - T[i] - 0.2) / 0.7), 60, col, q)
+        C.text(d, (X0 + K * 1.3 + 14, y + 30), f'{r:.2f}倍', 64, C.WHITE, 'black', 'lm', q, 5)  # 値は 1.3 倍の線の右にそろえる
 
 
 def ranking(i):
@@ -102,8 +106,8 @@ def ranking(i):
         im = C.pil(a)
         C.left_shade(im, 1000, 0.72)
         d = C.draw(im)
-        for st, side in zip(C.ENDS[name], 'ud' if name in ('東北', '北海道', '上越', '西九州') else 'du'):
-            C.place(d, cam, C.station(name, st), st, side, C.ramp(s, 0.8), 40, r=9)
+        for st, side in zip(C.ENDS[name], 'du' if name in ('東北', '北海道', '上越') else 'ud'):
+            C.place(d, cam, C.station(name, st), st, 'r' if (name, st) == ('東北', '東京') else side, C.ramp(s, 0.8), r=9)
         table(d, t, i, name)
         return im
     return scene
@@ -121,16 +125,16 @@ def hokuriku(t, s):
     im = C.pil(a)
     C.left_shade(im, 1000, 0.72)
     d = C.draw(im)
-    C.place(d, cam, C.station('北陸', '高崎'), '高崎', 'r', size=46, r=11)
-    C.place(d, cam, C.station('北陸', '敦賀'), '敦賀', 'd', C.ramp(t, t_km + 0.5), 46, r=11)
-    C.text(d, (90, 200), '1位', 110, C.WHITE, 'black', 'lm', 1, 6)
-    C.text(d, (300, 204), '北陸新幹線', 96, C.TRACK, 'black', 'lm', C.ramp(s, 0.5), 6)
-    C.number(d, (90, 440), C.count((t - t_km - 0.8) / 1.2, 275), 'km', 130, C.WHITE, C.ramp(t, t_km + 0.8), label='まっすぐ結べば', lsize=44)
-    C.number(d, (520, 440), C.count((t - v.at('そこに、470キロ') - 0.3) / 1.2, 470), 'km', 130, C.TRACK, C.ramp(t, v.at('そこに、470キロ') + 0.3), label='線路', lsize=44)
+    C.place(d, cam, C.station('北陸', '高崎'), '高崎', 'd', r=11)
+    C.place(d, cam, C.station('北陸', '敦賀'), '敦賀', 'd', C.ramp(t, t_km + 0.5), r=11)
+    C.text(d, (90, 180), '1位', 96, C.WHITE, 'black', 'lm', 1, 6)
+    C.text(d, (270, 180), '北陸新幹線', 96, C.TRACK, 'black', 'lm', C.ramp(s, 0.5), 6)
+    C.number(d, (90, 470), C.count((t - t_km - 0.8) / 1.2, 275), 'km', 160, C.WHITE, C.ramp(t, t_km + 0.8), label='まっすぐ結べば')
+    C.number(d, (560, 470), C.count((t - v.at('そこに、470キロ') - 0.3) / 1.2, 470), 'km', 160, C.TRACK, C.ramp(t, v.at('そこに、470キロ') + 0.3), label='線路')
     C.number(d, (90, 700), C.count((t - t_ratio - 0.3) / 1.0, 1.71, '{:.2f}'), '倍', 210, C.TRACK, C.ramp(t, t_ratio + 0.3))
     q = v.at('北陸新幹線だけで')
-    C.number(d, (90, 890), '+' + C.count((t - q - 0.6) / 1.0, 196), 'km', 130, C.EXTRA, C.ramp(t, q + 0.6), label='', lsize=44)
-    C.text(d, (560, 850), '遠回り', 56, C.EXTRA, 'black', 'lm', C.ramp(t, q + 0.6), 5)
+    C.number(d, (90, 892), '+' + C.count((t - q - 0.6) / 1.0, 196), 'km', 160, C.EXTRA, C.ramp(t, q + 0.6))
+    C.text(d, (640, 836), '遠回り', 80, C.EXTRA, 'black', 'lm', C.ramp(t, q + 0.6), 5)
     return im
 
 
@@ -145,11 +149,11 @@ def jump(t, s):
     C.left_shade(im, 1000, 0.72)
     d = C.draw(im)
     table(d, t, 6)
-    x = 330 + 300 * 1.3
+    x = X0 + K * 1.3
     q = C.ramp(s, 0.5)
     d.line((x, 250, x, 850), fill=C.rgba(C.WHITE, q), width=5)
-    C.text(d, (x + 14, 880), '1.3倍', 40, C.WHITE, 'black', 'lm', q)
-    C.text(d, (330, 250), '？', 70, C.TRACK, 'black', 'lm', C.ramp(t, t_jump))
+    C.text(d, (x + 14, 880), '1.3倍', 56, C.WHITE, 'black', 'lm', q)
+    C.text(d, (X0, 250), '？', 80, C.TRACK, 'black', 'lm', C.ramp(t, t_jump))
     return im
 
 
@@ -166,17 +170,17 @@ def total(t, s):
     im = C.pil(a)
     d = C.draw(im)
     k = 820 / 2956
-    C.text(d, (90, 200), '8つの路線の合計', 60, C.WHITE, 'black', 'lm', 1, 6)
+    C.text(d, (90, 200), '8つの路線の合計', 80, C.WHITE, 'black', 'lm', 1, 6)
     C.bar(d, 90, 260, 2956 * k * g, 90, C.TRACK)
-    C.text(d, (110, 305), '線路 2,956 km', 50, C.BG, 'black', 'lm', C.ramp(s, 0.8))
+    C.text(d, (110, 305), '線路 2,956 km', 60, C.BG, 'black', 'lm', C.ramp(s, 0.8))
     q = v.at('線路はまっすぐより594キロ') - 0.3
     u = C.clamp((t - q - 0.3) / 1.2)
     if u > 0:
         C.bar(d, 90 + 2362 * k, 260, 594 * k * C.ease(u), 90, C.EXTRA)
-    C.number(d, (90, 640), '+' + C.count(u, 594), 'km', 260, C.EXTRA, C.ramp(t, q + 0.3), label='まっすぐ結ぶより', lsize=52)
-    C.text(d, (96, 740), '線路の 5 分の 1 が遠回り', 64, C.WHITE, 'black', 'lm', C.ramp(t, v.at('5分の1が遠回り')), 6)
+    C.number(d, (90, 660), '+' + C.count(u, 594), 'km', 250, C.EXTRA, C.ramp(t, q + 0.3), label='まっすぐ結ぶより')
+    C.text(d, (96, 750), '線路の 5 分の 1 が遠回り', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('5分の1が遠回り')), 6)
     if t >= t_ans:
-        C.text(d, (96, 860), '1位 北陸新幹線 1.71倍', 64, C.TRACK, 'black', 'lm', C.ramp(t, t_ans + 0.3), 6)
+        C.text(d, (96, 860), '1位 北陸新幹線 1.71倍', 80, C.TRACK, 'black', 'lm', C.ramp(t, t_ans + 0.3), 6)
     return im
 
 
@@ -195,7 +199,7 @@ def ahead(t, s):
     d = C.draw(im)
     C.text(d, (90, 300), '北陸新幹線は', 80, C.TRACK, 'black', 'lm', 1, 6)
     C.text(d, (90, 410), 'どこで回っている？', 80, C.WHITE, 'black', 'lm', C.ramp(s, 0.6), 6)
-    C.place(d, cam, (136.4666, 35.3633), '関ケ原', 'd', C.ramp(t, q2), 48, C.SNOW, r=12)
+    C.place(d, cam, (136.4666, 35.3633), '関ケ原', 'd', C.ramp(t, q2), 56, C.SNOW, r=12)
     C.text(d, (90, 620), '雪の関ケ原は', 80, C.SNOW, 'black', 'lm', C.ramp(t, q2), 6)
     C.text(d, (90, 730), '何番目？', 80, C.WHITE, 'black', 'lm', C.ramp(t, q2 + 0.8), 6)
     return im

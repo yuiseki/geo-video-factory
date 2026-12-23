@@ -46,7 +46,7 @@ def route(t, s):
     for p, n, sd in ((SAPPORO, '札幌', 'l'), (ASAHI, '旭川', 'r')):
         x, y = C.pt(c, p)
         C.marker(im, x, y, C.WHITE, 10)
-        C.plate(C.draw(im), x, y, n, 46, side=sd)
+        C.plate(C.draw(im), x, y, n, 56, side=sd)
     d = C.draw(im)
     C.text(d, (110, 420), '国道12号', 120, C.R12, 'black', 'ls', stroke=8)
     C.text(d, (114, 520), '札幌 〜 旭川', 60, C.WHITE, 'black', 'ls', C.ramp(t, v.at('札幌と旭川')), 6)
@@ -63,8 +63,8 @@ def section(t, s):
     C.marker(im, *tip, C.WHITE, 11)
     a, b = (C.pt(c, p) for p in C.chord_pts('r12'))
     d = C.draw(im)
-    C.plate(d, *a, '美唄市 光珠内', 46, side='r', a=C.ramp(t, v.at('美唄市の') - 0.2))
-    C.plate(d, *b, '滝川市の市街地', 46, side='r', a=C.ramp(t, v.at('滝川市の') - 0.2))
+    C.plate(d, *a, '美唄市 光珠内', 56, side='r', a=C.ramp(t, v.at('美唄市の') - 0.2))
+    C.plate(d, *b, '滝川市の市街地', 56, side='r', a=C.ramp(t, v.at('滝川市の') - 0.2))
     C.text(d, (110, 420), 'まっすぐな区間', 84, C.WHITE, 'black', 'ls', stroke=7)
     return im
 
@@ -94,8 +94,8 @@ def length(t, s):
     C.num(d, 110, 520, f'{29.38 * C.ease(f):.2f}', 'km', 180, C.R12)
     g = C.ramp(t, t_pub)
     C.text(d, (110, 640), '公表の値', 56, C.WHITE, 'black', 'ls', g, 6)
-    C.num(d, 110, 770, '29.2', 'km', 130, C.WHITE, g)
-    C.text(d, (110, 880), '差は約200m', 64, C.R12, 'black', 'ls', C.ramp(t, v.at('差は、200') - 0.2), 6)
+    C.num(d, 110, 783, '29.2', 'km', 160, C.WHITE, g)
+    C.text(d, (110, 890), '差は約200m', 80, C.R12, 'black', 'ls', C.ramp(t, v.at('差は、200') - 0.2), 6)
     return im
 
 
@@ -120,20 +120,20 @@ def tokyo(t, s):
     C.marker(im, *b, C.WHITE, 10)
     C.shade(im, (0, 150, 800, 960), 0.75)
     d = C.draw(im)
-    C.plate(d, *a, '東京駅', 46, side='u')
-    C.plate(d, *b, '横浜駅', 46, side='l', a=C.ramp(f, 0.8, 0.1))
-    C.text(d, (110, 320), '東京駅〜横浜駅（直線）', 52, C.WHITE, 'black', 'ls', stroke=6)
-    C.num(d, 110, 440, f'{27.3 * C.ease(f):.1f}', 'km', 110, C.WHITE)
-    C.text(d, (110, 540), '国道12号の直線', 52, C.R12, 'black', 'ls', C.ramp(g, 0.05, 0.2), 6)
-    C.num(d, 110, 660, f'{29.4 * C.ease(g):.1f}', 'km', 110, C.R12, C.ramp(g, 0.05, 0.2))
+    C.plate(d, *a, '東京駅', 56, side='u')
+    C.plate(d, *b, '横浜駅', 56, side='l', a=C.ramp(f, 0.8, 0.1))
+    C.text(d, (110, 205), '東京駅〜横浜駅（直線）', 56, C.WHITE, 'black', 'ls', stroke=6)
+    C.num(d, 110, 345, f'{27.3 * C.ease(f):.1f}', 'km', 160, C.WHITE)
+    C.text(d, (110, 455), '国道12号の直線', 56, C.R12, 'black', 'ls', C.ramp(g, 0.05, 0.2), 6)
+    C.num(d, 110, 595, f'{29.4 * C.ease(g):.1f}', 'km', 160, C.R12, C.ramp(g, 0.05, 0.2))
     if t >= t_min:
         u = C.clamp((t - t_min - 0.3) / 2.2)
         q = 1 - C.ramp(t, t_mar - 0.3, 0.25)
-        C.text(d, (110, 770), '時速60kmで', 52, C.WHITE, 'black', 'ls', q, 6)
-        C.num(d, 110, 900, f'約{30 * C.ease(u):.0f}', '分', 130, C.WHITE, q)
+        C.text(d, (110, 710), '時速60kmで', 56, C.WHITE, 'black', 'ls', q, 6)
+        C.num(d, 110, 860, f'約{30 * C.ease(u):.0f}', '分', 160, C.WHITE, q)
         q = C.ramp(t, t_mar)
-        C.text(d, (110, 770), 'フルマラソンの', 52, C.WHITE, 'black', 'ls', q, 6)
-        C.num(d, 110, 900, f'約{7 * C.ease((t - t_mar) / 0.8):.0f}', '割', 130, C.WHITE, q)
+        C.text(d, (110, 710), 'フルマラソンの', 56, C.WHITE, 'black', 'ls', q, 6)
+        C.num(d, 110, 860, f'約{7 * C.ease((t - t_mar) / 0.8):.0f}', '割', 160, C.WHITE, q)
     return im
 
 
@@ -164,10 +164,10 @@ def nxt(t, s):
     x, y = C.pt(c, C.chord_pts('tok30', 3)[1])
     C.Pen().ring(x, y, 60 + 10 * math.sin(s * 6), 7).put(im, C.WHITE)
     d = C.draw(im)
-    C.num(d, x - 100, y + 10, '30.7', 'km', 150, C.RIVAL, anchor='r')
+    C.num(d, x - 100, y + 10, '30.7', 'km', 160, C.RIVAL, anchor='r')
     C.text(d, (x - 100, y + 110 + 6 * math.sin(s * 5)), '何者？', 84, C.WHITE, 'black', 'rs', stroke=7)
     x, y = C.pt(c, C.chord_pts('r12')[1])
-    C.plate(d, x, y, '国道12号 29.4km', 44, C.R12, 'l')
+    C.plate(d, x, y, '国道12号 29.4km', 56, C.R12, 'r')
     return im
 
 

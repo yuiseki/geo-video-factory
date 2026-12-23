@@ -75,7 +75,7 @@ def wide_base(cam, old=1.0, new=0.0, shin=0.0, labels=('水上駅', '越後中�
         lon, lat = C.PLACES[name]
         p = cam.xy(lon, lat, float(C.terrain('wide').height(lon, lat)))
         C.dot(im, p[0], p[1], 12, C.WHITE)
-        C.tag(d, p[0], p[1] + 50, name, 44)
+        C.tag(d, p[0], p[1] + C.LABEL_DY.get(name, 60), name)
     return im, d
 
 
@@ -99,7 +99,7 @@ def profile(im, box, grow=1.0, new=0.0, zr=(380, 720), marks=True, old=1.0):
     d.line((x0, y1, x1, y1), fill=C.rgba(C.MUTED), width=3)
     for z in range(400, zr[1], 100):
         d.line((x0, Y(z), x1, Y(z)), fill=C.rgba(C.MUTED, 0.35), width=2)
-        C.text(d, (x0 - 14, Y(z)), f'{z}m', 36, C.SOFT, anchor='rm')
+        C.text(d, (x0 - 14, Y(z)), f'{z}m', C.MIN, C.SOFT, anchor='rm')
     for rows, col, a, g in ((OLD, C.OLD, old, grow), (NEW, C.NEW, new, 1.0)):
         if a <= 0:
             continue
@@ -113,8 +113,9 @@ def profile(im, box, grow=1.0, new=0.0, zr=(380, 720), marks=True, old=1.0):
                 C.stroke(im, p[i0:i1 + 1], C.mix(col, C.BG, 1 - a), 8, 1, (14, 10) if r[i0, 2] else None)
     if marks:
         d = C.draw(im)
-        C.text(d, (X(0), y1 + 16), '水上駅', 38, anchor='ma')
-        C.text(d, (X(27.27), y1 + 16), '越後中里駅', 38, anchor='ma')
+        C.text(d, (X(0) - 60, y1 + 10), '水上駅', C.MIN, anchor='la')
+        C.text(d, (W / 2, y1 + 10), '縦を強調した模式図', C.MIN, C.SOFT, anchor='ma')
+        C.text(d, (X(27.27) + 100, y1 + 10), '越後中里駅', C.MIN, anchor='ra')
     return X, Y
 
 
@@ -145,22 +146,22 @@ def mountain(im, box=(160, 200, 1760, 820), show=(1, 0, 0), grow=(1, 1, 1), labe
         C.stroke(im, [(xa, Y(z)), (xa + (xb - xa) * max(g, 0.01), Y(z))], C.mix(col, C.BG, 1 - a), 14, 1)
         if labels:
             d = C.draw(im)
-            C.text(d, (xb + 30, Y(z)), f'{name}', 44, col, anchor='lm', a=a)
+            C.text(d, (xb + 30, Y(z) + (-30 if len(out) == 0 else 34)), f'{name}', C.MIN, col, anchor='lm', a=a)
         out.append((xa, xb, Y(z)))
-    C.text(C.draw(im), (x0, y1 + 20), '模式図（山の形は、トンネルの長さと高さに合わせて描いた）', 36, C.SOFT)
+    C.text(C.draw(im), (60, y1 + 14), '模式図（山の形は、トンネルの長さと高さに合わせて描いた）', C.MIN, C.SOFT)
     return out, Y
 
 
-def cards(d, items, x0=110, y0=230, w=540, h=250, gap=40, sel=None, a=None):
+def cards(d, items, x0=60, y0=130, w=580, h=276, gap=30, sel=None, a=None):
     """案を横に並べる札。items: [(題, 大きな字, 小さな字)]。sel: 枠を光らせる札。"""
     for i, (title, big, small) in enumerate(items):
         al = 1.0 if a is None else a[i]
         x = x0 + i * (w + gap)
         dim = sel is not None and sel != i
         C.panel(d, (x, y0, x + w, y0 + h), 1, line=C.WHITE if sel == i else C.MUTED, w=7 if sel == i else 3)
-        C.text(d, (x + w / 2, y0 + 46), title, 44, C.SOFT, anchor='mm')
+        C.text(d, (x + w / 2, y0 + 44), title, C.MIN, C.SOFT, anchor='mm')
         if al > 0.01:
-            C.text(d, (x + w / 2, y0 + 128), big, 96, C.MUTED if dim else C.WHITE, 'black', 'mm', al)
-            C.text(d, (x + w / 2, y0 + 208), small, 40, C.MUTED if dim else C.SOFT, anchor='mm', a=al)
+            C.text(d, (x + w / 2, y0 + 140), big, 116, C.MUTED if dim else C.WHITE, 'black', 'mm', al)
+            C.text(d, (x + w / 2, y0 + 232), small, C.MIN, C.MUTED if dim else C.SOFT, anchor='mm', a=al)
         else:
-            C.text(d, (x + w / 2, y0 + 150), '？', 110, C.MUTED, 'black', 'mm')
+            C.text(d, (x + w / 2, y0 + 160), '？', 116, C.MUTED, 'black', 'mm')

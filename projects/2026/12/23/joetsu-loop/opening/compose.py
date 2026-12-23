@@ -107,7 +107,7 @@ def lift(t, s):
             if i < n and bh / 15 > 8:
                 d.rectangle((bx + 8, y1 - bh / 15 + 4, bx + bw - 8, y1 - 3), fill=C.rgba(C.WHITE, a))
         C.bignum(d, bx + bw + 40, by - bh / 2 - 30, f'{max(n, 1)}階', 180, a=a, anchor='lm')
-        C.tag(d, bx + bw + 46, by - bh / 2 + 110, '約45m', 80, C.WHITE, a, 'lm', 'black')
+        C.tag(d, bx + bw + 46, by - bh / 2 + 130, '約45m', 110, C.WHITE, a, 'lm', 'black')
     C.tag(d, 60, 200, '上越線', 84, C.OLD, 1, 'lm', 'black')
     C.exag_tag(d, EX, 60, 300)
     return im
@@ -128,8 +128,8 @@ def straight(t, s):
         C.dot(im, q[0], q[1], 16, C.WHITE)
     C.dot(im, p0[0], p0[1], 12, C.WHITE)
     d = C.draw(im)
-    C.bignum(d, 1240, 330, 'まっすぐ', 170, a=C.ramp(s, 0.5), anchor='mm')
-    C.bignum(d, 1240, 520, '登ると？', 170, a=C.ramp(s, 1.6), anchor='mm')
+    C.bignum(d, 1560, 330, 'まっすぐ', 160, a=C.ramp(s, 0.5), anchor='mm')
+    C.bignum(d, 1560, 515, '登ると？', 160, a=C.ramp(s, 1.6), anchor='mm')
     C.exag_tag(d, EX, 60, 200)
     return im
 
@@ -147,22 +147,22 @@ def slopes(t, s, slide=False):
     d.line((BX0, BY + 26, BX1, BY + 26), fill=C.WHITE, width=5)
     for x in (BX0, BX1):
         d.line((x, BY + 10, x, BY + 42), fill=C.WHITE, width=5)
-    C.text(d, ((BX0 + BX1) / 2, BY + 30), ' 1km ', 54, anchor='mm', stroke=14)
-    C.bignum(d, 1130, 300, f'{n:.0f}m', 250, anchor='lm', stroke=0)
-    C.text(d, (1140, 150), 'まっすぐ結ぶと（計算）', 50, C.SOFT, anchor='lm')
+    C.text(d, ((BX0 + BX1) / 2, BY + 30), ' 1km ', C.MIN, anchor='mm', stroke=14)
+    C.bignum(d, 1130, 325, f'{n:.0f}m', 250, anchor='lm', stroke=0)
+    C.text(d, (1140, 178), 'まっすぐ結ぶと（計算）', C.MIN, C.SOFT, anchor='lm')
     a = C.ramp(t, L[6] + 0.3)
     if a > 0:
         g2 = C.seg(t, L[6] + 0.3, v.at('20メートル') + 0.6)
         C.slope(d, BX0, BY, BX1 - BX0, 20, C.OLD, K, grow=g2, fillop=1)
-        C.bignum(d, 1130, 660, f'{20 * g2:.0f}m', 250, C.OLD, a, 'lm', 0)
-        C.text(d, (1140, 510), '当時の決まり', 50, C.OLD, anchor='lm', a=a)
+        C.bignum(d, 1130, 670, f'{20 * g2:.0f}m', 250, C.OLD, a, 'lm', 0)
+        C.text(d, (1140, 520), '当時の決まり', C.MIN, C.OLD, anchor='lm', a=a)
     if slide:
         deg = math.degrees(math.atan(58 * K / (BX1 - BX0)))
         f = 0.50 + 0.16 * C.seg(s, 0, 0.5) - 0.42 * C.clamp((s - 0.6) / 1.1) ** 2
         x = BX0 + f * (BX1 - BX0)
         C.train(d, x, BY - (x - BX0) * 58 * K / (BX1 - BX0), deg, 0.9, C.WHITE, 1)
         C.bignum(d, 470, 330, '登れない', 150, a=C.ramp(s, 0.5), anchor='mm')
-    C.text(d, (60, 180), '高さを強調した模式図', 40, C.SOFT, anchor='lm')
+    C.text(d, (60, 180), '高さを強調した模式図', C.MIN, C.SOFT, anchor='lm')
     return im
 
 
@@ -176,8 +176,8 @@ def around(t, s):
     if p is not None:
         C.dot(im, p[0], p[1], 17, C.WHITE)
     d = C.draw(im)
-    C.bignum(d, 1380, 330, 'だから', 170, a=C.ramp(s, 0.1), anchor='mm')
-    C.bignum(d, 1380, 520, '回る', 200, C.OLD, C.ramp(s, 0.5), 'mm')
+    C.bignum(d, 1580, 330, 'だから', 170, a=C.ramp(s, 0.1), anchor='mm')
+    C.bignum(d, 1580, 520, '回る', 200, C.OLD, C.ramp(s, 0.5), 'mm')
     C.exag_tag(d, EX, 60, 200)
     return im
 
@@ -194,7 +194,7 @@ def wide_base(cam, old=1.0, labels=True):
         for name, r in ENDS.items():
             p = cam.xy(r[3], r[4], r[1])
             C.dot(im, p[0], p[1], 12, C.WHITE)
-            C.tag(d, p[0], p[1] + 50, name, 44)
+            C.tag(d, p[0], p[1] + C.LABEL_DY.get(name, 60), name)
     return im, d
 
 
@@ -249,7 +249,7 @@ def niigata(t, s):
         a = C.ramp(s, 2.2 + 0.5 * i)
         z = 1 + 0.12 * math.sin(s * 5 + i)
         C.bignum(d, q[0], q[1] - 30, '？', 170 * z, C.NEW, a)
-    C.bignum(d, 420, 300, '◀ 新潟へ', 150, a=C.ramp(s, 0.3), anchor='mm')
+    C.bignum(d, 420, 322, '◀ 新潟へ', 150, a=C.ramp(s, 0.3), anchor='mm')
     C.exag_tag(d, 2, 60, 200)
     return im
 
@@ -264,9 +264,9 @@ def plan(t, s):
     g = C.seg(s, 0.5, v.at('22キロ') - L[12] + 0.9)
     C.stroke(im, [p0, p0 + (p1 - p0) * max(g, 0.01)], C.WHITE, 12, 1, (26, 16), 3)
     C.dot(im, p1[0], p1[1], 12, C.WHITE, a=C.ramp(s, 0.4))
-    C.tag(d, p1[0], p1[1] + 50, '越後湯沢駅', 44, a=C.ramp(s, 0.4))
+    C.tag(d, p1[0], p1[1] + 60, '越後湯沢駅', a=C.ramp(s, 0.4))
     C.bignum(d, 960, 300, f'{22 * g:.0f}km', 250, a=C.ramp(s, 0.4), anchor='mm')
-    C.tag(d, 960, 470, '見送ったトンネルの案（位置は概略）', 50, a=C.ramp(s, 0.8))
+    C.tag(d, 960, 470, '見送ったトンネルの案（位置は概略）', C.MIN, a=C.ramp(s, 0.8))
     C.exag_tag(d, 2, 60, 200)
     return im
 
@@ -285,8 +285,8 @@ def posts(t, s):
         dd.line((a[0], a[1], b[0], b[1]), fill=C.rgba(C.WHITE, 0.55), width=2)
     if n > 1:
         C.stroke(im, top, C.WHITE, 5, 1, halo=2)
-    C.bignum(d, 960, 300, '100mごと', 200, a=C.ramp(s, 0.3), anchor='mm')
-    C.tag(d, 960, 450, '線路の高さを調べる', 56, a=C.ramp(s, 0.9))
+    C.bignum(d, 960, 322, '100mごと', 170, a=C.ramp(s, 0.3), anchor='mm')
+    C.tag(d, 960, 452, '線路の高さを調べる', 56, a=C.ramp(s, 0.9))
     C.exag_tag(d, 2, 60, 200)
     return im
 

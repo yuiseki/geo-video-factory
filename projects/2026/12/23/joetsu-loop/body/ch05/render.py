@@ -24,7 +24,7 @@ ROUTES = {  # 主な駅を直線で結んだ模式図
     'banetsu': ('磐越西線ルート', ['東京', '大宮', '宇都宮', '郡山', '会津若松', '新津', '新潟'], C.SOFT, 1914, 420),
     'joetsu': ('上越線ルート', ['東京', '大宮', '高崎', '水上', '長岡', '新潟'], C.OLD, 1931, 335),
 }
-M = C.JapanMap(139.25, 36.78, 330, 700, 560)
+M = C.JapanMap(139.25, 36.78, 300, 660, 572)
 
 
 def part(pts, g):
@@ -47,21 +47,22 @@ def base(t, gs, names=('東京', '新潟'), w=(10, 10, 12)):
     for n in names:
         p = M.xy(*P[n])
         C.dot(im, p[0], p[1], 13, C.WHITE)
-        C.tag(C.draw(im), p[0] + {'長野': -60, '郡山': 70, '会津若松': -90}.get(n, 60), p[1] + (44 if n == '郡山' else -44), n, 46)
-    C.text(C.draw(im), (40, 150), '模式図（主な駅を直線で結んだ線）', 36, C.SOFT, anchor='lm')
+        dx, dy = {'新潟': (-108, 20), '長野': (-90, -46), '郡山': (76, 50), '会津若松': (-96, 58), '直江津': (-122, -8), '東京': (112, -20), '水上': (100, 0), '長岡': (108, 10), '高崎': (90, -40)}.get(n, (60, -48))
+        C.tag(C.draw(im), p[0] + dx, p[1] + dy, n)
+    C.tag(C.draw(im), 40, 164, '模式図（主な駅を直線で結んだ線）', C.MIN, C.SOFT, anchor='lm')
     return im, C.draw(im)
 
 
 def side(d, rows):
     """右に、ルートの名前と年と長さを積む。"""
     for i, (name, col, year, km, a) in enumerate(rows):
-        y = 220 + 190 * i
+        y = 225 + 200 * i
         if a > 0.01:
-            C.panel(d, (1290, y, 1880, y + 165), a)
-            d.rectangle((1290, y, 1304, y + 165), fill=C.rgba(col, a))
-            C.text(d, (1330, y + 48), f'{name}', 46, anchor='lm', a=a)
-            C.text(d, (1330, y + 114), f'{year}年', 60, col if col != C.MUTED else C.WHITE, 'black', 'lm', a)
-            C.text(d, (1850, y + 114), f'約{km}km', 60, kind='black', anchor='rm', a=a)
+            C.panel(d, (1260, y, 1890, y + 182), a)
+            d.rectangle((1260, y, 1274, y + 182), fill=C.rgba(col, a))
+            C.text(d, (1296, y + 50), f'{name}', C.MIN, anchor='lm', a=a)
+            C.text(d, (1296, y + 130), f'{year}年', 64, col if col != C.MUTED else C.WHITE, 'black', 'lm', a)
+            C.text(d, (1872, y + 130), f'約{km}km', 76, kind='black', anchor='rm', a=a)
 
 
 def detour(t, s):
@@ -106,10 +107,10 @@ def usui(t, s):
         x = x0 + f * (x1 - x0)
         C.train(d, x, y0 - f * 66.7 * k - 18, deg, 0.8, C.WHITE, 1)
     C.bignum(d, 1500, 300, f'{66.7 * g:.1f}‰', 220, stroke=0)
-    C.text(d, (1500, 450), '碓氷峠（信越線）', 52, C.SOFT, anchor='mm')
-    C.text(d, (1500, 640), '20‰', 130, C.OLD, 'black', 'mm')
-    C.text(d, (1500, 740), '上越線の限度', 46, C.OLD, anchor='mm')
-    C.text(d, (40, 150), '高さを強調した模式図', 36, C.SOFT, anchor='lm')
+    C.text(d, (1500, 450), '碓氷峠（信越線）', C.MIN, C.SOFT, anchor='mm')
+    C.text(d, (1500, 640), '20‰', 160, C.OLD, 'black', 'mm')
+    C.text(d, (1500, 765), '上越線の限度', C.MIN, C.OLD, anchor='mm')
+    C.text(d, (40, 168), '高さを強調した模式図', C.MIN, C.SOFT, anchor='lm')
     return im
 
 
@@ -118,9 +119,9 @@ def hours(t, s):
     im, d = base(t, (1, 0.0, 0), ('東京', '新潟', '高崎', '長野', '直江津'))
     C.shade(im, (1180, 200, 1900, 760), 0.7)
     d = C.draw(im)
-    C.text(d, (1560, 300), '信越線を回る急行', 56, anchor='mm')
-    C.bignum(d, 1560, 480, f'{11 * C.seg(s, 0.3, v.at("11時間以上") - L[7] + 0.6):.0f}時間', 220, stroke=0)
-    C.bignum(d, 1560, 650, '以上', 110, a=C.ramp(t, v.at('11時間以上') + 0.5), stroke=0)
+    C.text(d, (1520, 300), '信越線を回る急行', 56, anchor='mm')
+    C.bignum(d, 1520, 480, f'{11 * C.seg(s, 0.3, v.at("11時間以上") - L[7] + 0.6):.0f}時間', 210, stroke=0)
+    C.bignum(d, 1520, 660, '以上', 110, a=C.ramp(t, v.at('11時間以上') + 0.5), stroke=0)
     q = part(M.xy(*zip(*[P[n] for n in ROUTES['shinetsu'][1]])), (s / 4.0) % 1)
     C.dot(im, q[-1][0], q[-1][1], 16, C.WHITE)
     return im
@@ -138,22 +139,24 @@ def shorter(t, s):
     """道のりと時間の棒 (軸は 0 から)。"""
     im = C.blank()
     d = C.draw(im)
-    C.text(d, (200, 190), '東京と新潟のあいだ（1931年）', 54, kind='serif', anchor='lm')
+    C.text(d, (200, 172), '東京と新潟のあいだ（1931年）', C.MIN, kind='serif', anchor='lm')
     rows = [('信越線ルート', 445, 11, C.MUTED), ('上越線ルート', 335, 7, C.OLD)]
     time = t >= L[10] - 0.1
     for i, (name, km, h, col) in enumerate(rows):
-        y = 320 + 200 * i
+        y = 296 + 232 * i
         g = C.seg(s, 0.1 + 0.4 * i, 1.0 + 0.4 * i)
-        C.text(d, (200, y - 34), name, 46, anchor='lm')
-        C.bar(d, 200, y, 2.6 * km * g, 60, col)
-        C.text(d, (200 + 2.6 * km * g + 20, y + 30), f'約{km * g:.0f}km', 70, kind='black', anchor='lm')
+        C.text(d, (200, y - 40), name, C.MIN, anchor='lm')
+        C.bar(d, 200, y, 2.6 * km * g, 70, col)
+        C.text(d, (200 + 2.6 * km * g + 20, y + 35), f'約{km * g:.0f}km', 84, kind='black', anchor='lm')
         if time:
             g2 = C.seg(t, L[10], L[10] + 0.9)
-            C.bar(d, 200, y + 76, 100 * h * g2, 46, C.mix(col, C.BG, 0.35))
-            C.text(d, (200 + 100 * h * g2 + 20, y + 99), f'約{h * g2:.0f}時間' if i else f'{h * g2:.0f}時間以上', 60, kind='black', anchor='lm')
-    d.line((200, 270, 200, 700), fill=C.WHITE, width=4)
-    C.bignum(d, 640, 820, '約100km 短い', 110, a=C.ramp(t, v.at('およそ100キロ') - 0.2), stroke=0)
-    C.bignum(d, 1420, 820, '約4時間 短い', 110, C.OLD, C.ramp(t, v.at('およそ4時間') - 0.2), stroke=0)
+            C.bar(d, 200, y + 82, 100 * h * g2, 62, C.mix(col, C.BG, 0.35))
+            C.text(d, (200 + 100 * h * g2 + 20, y + 113), f'約{h * g2:.0f}時間' if i else f'{h * g2:.0f}時間以上', 72, kind='black', anchor='lm')
+    d.line((200, 280, 200, 690), fill=C.WHITE, width=4)
+    for x, num, col, key in ((60, '約100km', C.WHITE, 'およそ100キロ'), (1010, '約4時間', C.OLD, 'およそ4時間')):
+        a = C.ramp(t, v.at(key) - 0.2)
+        C.bignum(d, x, 818, num, 160, col, a, 'lm', 0)
+        C.bignum(d, x + C.font(160, 'black').getlength(num) + 16, 832, '短い', 84, col, a, 'lm', 0)
     return im
 
 
@@ -164,15 +167,15 @@ def grades(t, s):
     for i, (name, frac, pm, col, key) in enumerate((('信越線', '1/15', 66.7, C.MUTED, '15分の1'), ('磐越西線', '1/40', 25, C.SOFT, '40分の1'), ('上越線', '1/50', 20, C.OLD, '50分の1'))):
         x = 130 + 600 * i
         g = C.seg(t, v.at(key) - 0.5, v.at(key) + 0.3)
-        C.slope(d, x, 730, 480, pm, col, 6.0, grow=g, fillop=1)
+        C.slope(d, x, 760, 480, pm, col, 4.3, grow=g, fillop=1)
         a = C.ramp(t, v.at(key) - 0.5)
-        C.text(d, (x + 240, 210), name, 60, kind='serif', anchor='mm', a=a)
-        C.text(d, (x + 240, 330), frac, 130, col if col != C.MUTED else C.WHITE, 'black', 'mm', a=a)
-    C.text(d, (40, 150), 'いちばんきつい坂。高さを強調した模式図', 36, C.SOFT, anchor='lm')
+        C.text(d, (x + 240, 250), name, 64, kind='serif', anchor='mm', a=a)
+        C.text(d, (x + 240, 370), frac, 160, col if col != C.MUTED else C.WHITE, 'black', 'mm', a=a)
+    C.text(d, (40, 168), 'いちばんきつい坂。高さを強調した模式図', C.MIN, C.SOFT, anchor='lm')
     if t >= L[12]:
         a = C.ramp(t, L[12] + 0.3)
-        d.rounded_rectangle((1300, 150, 1850, 750), 14, outline=C.rgba(C.OLD, a), width=8)
-        C.text(d, (960, 815), 'ゆるい坂 + 電気機関車 → たくさん運べる', 60, C.WHITE, 'black', 'mm', a=C.ramp(t, v.at('比べものにならない') - 0.5))
+        d.rounded_rectangle((1300, 206, 1850, 784), 14, outline=C.rgba(C.OLD, a), width=8)
+        C.text(d, (960, 855), 'ゆるい坂 + 電気機関車 → たくさん運べる', 80, C.WHITE, 'black', 'mm', a=C.ramp(t, v.at('比べものにならない') - 0.5))
     return im
 
 
@@ -183,7 +186,7 @@ def gate(t, s):
     for i, p in enumerate(S.loops_xy(cam)):
         C.ring(im, p[0], p[1], 56 + 8 * math.sin(s * 5 + i), C.WHITE, 8)
     C.bignum(C.draw(im), 960, 300, '近道の入口', 170, a=C.ramp(t, v.at('近道の') - 0.3))
-    C.exag_tag(C.draw(im), 2, 40, 150)
+    C.exag_tag(C.draw(im), 2)
     return im
 
 

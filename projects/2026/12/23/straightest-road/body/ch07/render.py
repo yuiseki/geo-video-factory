@@ -44,21 +44,26 @@ def world(t, s):
     vmax = 160.0
     for n, val, col, tt in ROWS[2:]:
         vmax = C.lerp(vmax, val * 1.09, C.ease((t - tt + 0.2) / 1.0))
-    x0, wmax = 130, 1500
+    x0, wmax = 130, 1200
     for i, (n, val, col, tt) in enumerate(ROWS):
         if t < tt - 0.2:
             continue
         g = C.ease((t - tt) / 1.3)
         y = 250 + 170 * i
-        C.text(d, (x0, y - 14), n, 44, C.WHITE, 'black', 'ls')
+        C.text(d, (x0, y - 14), n, 56, C.WHITE, 'black', 'ls')
         d.rounded_rectangle((x0, y, x0 + max(8, wmax * val * g / vmax), y + 76), 8, fill=C.rgba(col))
-        C.text(d, (x0 + max(8, wmax * val * g / vmax) + 20, y + 38), f'{val * g:.1f} km' if val < 400 else f'{val * g:.0f} km', 64, col, 'black', 'lm')
-    d.line((x0 - 6, 200, x0 - 6, 900), fill=C.rgba(C.SOFT), width=4)
-    C.text(d, (x0, 940), '棒の左端が 0 km', 36, C.MUTED, anchor='ls')
-    C.text(d, (1790, 300), 'およそ5倍', 84, C.R12, 'black', 'rs', C.ramp(t, t_5x) * (1 - C.ramp(t, t_saudi - 0.3)))
+        s_ = f'{val * g:.1f}' if val < 400 else f'{val * g:.0f}'
+        q = 0 if i == 0 else 1 - C.ramp(t, ROWS[i + 1][3] - 0.2, 0.3) if i + 1 < len(ROWS) else 1   # いま語っている長さだけ大きく、次が出たら縮める
+        C.num(d, 1850, y + 96, s_, 'km', 160, col, q, anchor='r', stroke=0)
+        C.text(d, (x0 + max(8, wmax * val * g / vmax) + 20, y + 38), s_ + ' km', 96, col, 'black', 'lm', 1 - q)
+    d.line((x0 - 6, 190, x0 - 6, 850), fill=C.rgba(C.SOFT), width=4)
+    C.text(d, (x0, 905), '棒の左端が 0 km', 56, C.SOFT, anchor='ls')
+    C.text(d, (1850, 330), 'およそ5倍', 160, C.R12, 'black', 'rs', C.ramp(t, t_5x) * (1 - C.ramp(t, t_saudi - 0.3)))
     t8 = v.at('その8分の1')
-    C.text(d, (1790, 300), '世界一とされる', 60, C.WHITE, 'black', 'rs', C.ramp(t, v.at('世界一とされて') - 0.2) * (1 - C.ramp(t, t8 - 0.3, 0.25)))
-    C.text(d, (1790, 300), '国道12号は その約8分の1', 60, C.R12, 'black', 'rs', C.ramp(t, t8) * (1 - C.ramp(t, t_rail - 0.3)))
+    C.text(d, (1850, 300), '世界一とされる', 110, C.WHITE, 'black', 'rs', C.ramp(t, v.at('世界一とされて') - 0.2) * (1 - C.ramp(t, t8 - 0.3, 0.25)))
+    q = C.ramp(t, t8) * (1 - C.ramp(t, t_rail - 0.3))
+    C.text(d, (1850, 190), '国道12号は その', 56, C.R12, 'black', 'rs', q)
+    C.text(d, (1850, 345), '約8分の1', 160, C.R12, 'black', 'rs', q)
     return im
 
 
@@ -75,15 +80,15 @@ def shizuoka(t, s):
     C.marker(im, *C.cut([a, b], C.ease(f))[-1], C.WHITE, 12)
     C.marker(im, *a, C.WHITE, 10)
     d = C.draw(im)
-    C.plate(d, *a, '東京駅', 46, side='r')
-    C.plate(d, *b, '静岡駅', 46, side='l', a=C.ramp(f, 0.9, 0.1))
-    C.text(d, (110, 330), 'エア・ハイウェイの直線', 52, C.WHITE, 'black', 'ls', stroke=6)
-    C.num(d, 110, 500, C.count(f, 146.6), 'km', 150, C.WHITE)
-    C.text(d, (110, 620), '東京駅〜静岡駅（直線）', 52, C.WHITE, 'black', 'ls', stroke=6)
-    C.num(d, 110, 750, '147.8', 'km', 110, C.SOFT)
+    C.plate(d, *a, '東京駅', 56, side='r')
+    C.plate(d, *b, '静岡駅', 56, side='l', a=C.ramp(f, 0.9, 0.1))
+    C.text(d, (110, 330), 'エア・ハイウェイの直線', 56, C.WHITE, 'black', 'ls', stroke=6)
+    C.num(d, 110, 500, C.count(f, 146.6), 'km', 160, C.WHITE)
+    C.text(d, (110, 620), '東京駅〜静岡駅（直線）', 56, C.WHITE, 'black', 'ls', stroke=6)
+    C.num(d, 110, 765, '147.8', 'km', 160, C.SOFT)
     t100 = v.at('時速100キロ')
-    C.text(d, (110, 860), '一度も曲がらない', 64, C.WHITE, 'black', 'ls', C.ramp(t, v.at('一度も曲がらずに') - 0.2) * (1 - C.ramp(t, t100 - 0.3, 0.25)), 7)
-    C.text(d, (110, 860), '時速100kmで 約1時間半', 64, C.WHITE, 'black', 'ls', C.ramp(t, t100), 7)
+    C.text(d, (110, 870), '一度も曲がらない', 72, C.WHITE, 'black', 'ls', C.ramp(t, v.at('一度も曲がらずに') - 0.2) * (1 - C.ramp(t, t100 - 0.3, 0.25)), 7)
+    C.text(d, (110, 870), '時速100kmで 約1時間半', 72, C.WHITE, 'black', 'ls', C.ramp(t, t100), 7)
     if t >= t100:
         C.marker(im, *C.cut([a, b], C.clamp((t - t100) / 3.5))[-1], C.R12, 14)
     return im
@@ -102,11 +107,11 @@ def osaka(t, s):
     C.marker(im, *a, C.WHITE, 10)
     C.marker(im, *b, C.WHITE, 10, C.ramp(f, 0.9, 0.1))
     d = C.draw(im)
-    C.plate(d, *a, '東京', 46, side='u')
-    C.plate(d, *b, '大阪', 46, side='u', a=C.ramp(f, 0.9, 0.1))
-    C.text(d, (110, 290), '東京〜大阪（直線） 403km', 52, C.SOFT, 'black', 'ls', stroke=6)
+    C.plate(d, *a, '東京', 56, side='u')
+    C.plate(d, *b, '大阪', 56, side='u', a=C.ramp(f, 0.9, 0.1))
+    C.text(d, (110, 290), '東京〜大阪（直線） 403km', 56, C.SOFT, 'black', 'ls', stroke=6)
     C.text(d, (110, 470), '線路の直線', 56, C.WHITE, 'black', 'ls', stroke=6)
-    C.num(d, 480, 490, C.count(g, 478, 0), 'km', 150, C.WHITE)
+    C.num(d, 480, 490, C.count(g, 478, 0), 'km', 160, C.WHITE)
     return im
 
 
@@ -125,10 +130,10 @@ def weak(t, s):
     C.marker(im, *C.cut(path, u)[-1], C.WHITE, 14)
     d = C.draw(im)
     C.text(d, (140, 320), 'まっすぐすぎる道の弱点', 76, C.WHITE, 'black', 'ls')
-    C.text(d, (x1, 730), '破線: 長い直線', 44, C.SOFT, anchor='rs')
-    C.text(d, (140, 800), '付け替えで、長い直線をわざと避けた', 60, C.WHITE, 'black', 'ls', C.ramp(t, t_avoid + 0.6))
-    C.text(d, (140, 890), '運転する人の退屈と疲れを防ぐため、とされる', 60, C.WHITE, 'black', 'ls', C.ramp(t, t_tired))
-    C.text(d, (x1, 320), '模式図', 40, C.SOFT, anchor='rs')
+    C.text(d, (x1, 395), '破線: 長い直線', 56, C.WHITE, anchor='rs')
+    C.text(d, (140, 812), '付け替えで、長い直線をわざと避けた', 80, C.WHITE, 'black', 'ls', C.ramp(t, t_avoid + 0.6))
+    C.text(d, (140, 906), '運転する人の退屈と疲れを防ぐため、とされる', 80, C.WHITE, 'black', 'ls', C.ramp(t, t_tired))
+    C.text(d, (x1, 320), '模式図', 56, C.WHITE, anchor='rs')
     return im
 
 
@@ -142,26 +147,26 @@ def summary(t, s):
     C.chord(im, c, 'r12', C.R12, 12, C.clamp(s / 1.5))
     x, y = C.pt(c, C.chord_pts('r12')[1])
     d = C.draw(im)
-    C.plate(d, x, y, '国道12号', 44, C.R12, 'l')
+    C.plate(d, x, y, '国道12号', 56, C.R12, 'u')
     if t >= t_fine - 0.2:
         C.chord(im, c, 'h5', C.FINE, 12, C.clamp((t - t_fine) / 1.5))
         x, y = C.pt(c, C.chord_pts('h5')[0])
         d = C.draw(im)
-        C.plate(d, x, y, '東5線', 44, C.FINE, 'r', C.ramp(t, t_fine + 0.4))
-    C.text(d, (110, 300), '日本でいちばんまっすぐな道', 56, C.WHITE, 'black', 'ls', stroke=6)
-    C.text(d, (110, 420), '国道12号', 96, C.R12, 'black', 'ls', C.ramp(t, v.at('国道12号の29キロでした') - 0.2), 8)
-    C.num(d, 560, 430, C.count((t - v.at('国道12号の29キロでした')) / 1.0, 29.4), 'km', 130, C.R12, C.ramp(t, v.at('国道12号の29キロでした') - 0.2))
+        C.plate(d, x, y, '東5線', 56, C.FINE, 'r', C.ramp(t, t_fine + 0.4))
+    C.text(d, (110, 205), '日本でいちばんまっすぐな道', 56, C.WHITE, 'black', 'ls', stroke=6)
+    C.text(d, (110, 345), '国道12号', 96, C.R12, 'black', 'ls', C.ramp(t, v.at('国道12号の29キロでした') - 0.2), 8)
+    C.num(d, 545, 345, C.count((t - v.at('国道12号の29キロでした')) / 1.0, 29.4), 'km', 160, C.R12, C.ramp(t, v.at('国道12号の29キロでした') - 0.2))
     g = C.ramp(t, t_fine)
-    C.text(d, (110, 560), '物差しを片側5mにすると', 52, C.WHITE, 'black', 'ls', g, 6)
-    C.text(d, (110, 680), '十勝の東5線', 84, C.FINE, 'black', 'ls', C.ramp(t, v.at('1位は十勝の東5線') - 0.2), 8)
-    C.num(d, 630, 690, '27.0', 'km', 110, C.FINE, C.ramp(t, v.at('1位は十勝の東5線') - 0.2))
+    C.text(d, (110, 455), '物差しを片側5mにすると', 56, C.WHITE, 'black', 'ls', g, 6)
+    C.text(d, (110, 595), '十勝の東5線', 84, C.FINE, 'black', 'ls', C.ramp(t, v.at('1位は十勝の東5線') - 0.2), 8)
+    C.num(d, 605, 595, '27.0', 'km', 160, C.FINE, C.ramp(t, v.at('1位は十勝の東5線') - 0.2))
     if t >= t_width - 0.2:
         q = C.ramp(t, t_width - 0.2)
         wd = 34 + 26 * math.sin((t - t_width) * 2.2)
         C.Pen().poly([(110, 850 - wd), (900, 850 - wd), (900, 850 + wd), (110, 850 + wd)]).put(im, C.WHITE, 0.25 * q)
         C.Pen().line([(110 + i * 7.9, 850 + 22 * math.sin(i * 0.13) * math.sin(i * 0.031 + 1)) for i in range(101)], 8).put(im, C.WHITE, q)
         d = C.draw(im)
-        C.text(d, (110, 770), '答えは、物差しの幅で変わる', 56, C.WHITE, 'black', 'ls', q, 6)
+        C.text(d, (110, 740), '答えは、物差しの幅で変わる', 80, C.WHITE, 'black', 'ls', q, 6)
     return im
 
 
