@@ -1,0 +1,10 @@
+[
+{"slug": "kurume-nagatoishi", "title": "福岡県久留米市 長門石: 筑後川の向こう側", "lat": 33.324, "lon": 130.49, "z": 14, "w": 700, "h": 700, "river": "筑後川", "old": "ort_old10", "oldname": "1961〜1969 年ごろの空中写真"},
+{"slug": "kurume-shimoda-sakaguchi", "title": "福岡県久留米市 下田、佐賀県みやき町 坂口と天建寺: 互いに川の向こう側", "lat": 33.279, "lon": 130.445, "z": 14, "w": 800, "h": 800, "river": "筑後川", "old": "ort_old10", "oldname": "1961〜1969 年ごろの空中写真"},
+{"slug": "toride-ohori", "title": "茨城県取手市 小堀: 利根川の向こう側", "lat": 35.885, "lon": 140.083, "z": 14, "w": 700, "h": 600, "river": "利根川", "old": "ort_old10", "oldname": "1961〜1969 年ごろの空中写真"},
+{"slug": "toyonaka-toshikuranishi", "title": "大阪府豊中市 利倉西: 猪名川の向こう側", "lat": 34.7628, "lon": 135.453, "z": 15, "w": 700, "h": 700, "river": "猪名川", "old": "ort_USA10", "oldname": "1945〜1950 年ごろの空中写真"},
+{"slug": "niigata-yakeyama", "title": "新潟県新潟市 沢海焼山のあたり: 阿賀野川の向こう側", "lat": 37.828, "lon": 139.172, "z": 14, "w": 700, "h": 700, "river": "阿賀野川", "old": "ort_old10", "oldname": "1961〜1969 年ごろの空中写真"},
+{"slug": "kimotsuki", "title": "鹿児島県 肝属川: 曲がった町の境", "lat": 31.353, "lon": 130.985, "z": 14, "w": 800, "h": 650, "river": "肝属川", "old": "ort_old10", "oldname": "1961〜1969 年ごろの空中写真"},
+{"slug": "ishikari-hokuto", "title": "北海道岩見沢市と月形町のあたり: 石狩川の向こう側", "lat": 43.283, "lon": 141.656, "z": 13, "w": 700, "h": 700, "river": "石狩川", "old": "ort_old10", "oldname": "1961〜1969 年ごろの空中写真"},
+{"slug": "adachi-shinden", "title": "東京都足立区 新田: 荒川の向こう側", "lat": 35.774, "lon": 139.743, "z": 15, "w": 800, "h": 700, "river": "荒川", "old": "ort_USA10", "oldname": "1945〜1950 年ごろの空中写真"}
+]
