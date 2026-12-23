@@ -39,13 +39,14 @@ def paper(first, second, figure, seal=(1175, 104)):
 
     印の中心 seal は、図版の空いた所へ動かせる (日本全図なら左上の (533, 104))。
     """
-    if max(len(first), len(second)) > 4:
+    longest = max(len(first), len(second))
+    if longest > 4:
         raise ValueError("縦書きは 1 列 4 文字まで")
     noise = np.random.default_rng(20).normal(0, 4, (720, 1280, 1))
     im = Image.fromarray((noise + [239, 231, 211]).astype("uint8"))
     d = ImageDraw.Draw(im)
     for x, s, col in ((345, first, INK), (125, second, RED)):
-        size = 160 if s is first else 168
+        size = 204 if longest <= 3 else 160 if s is first else 168
         column(d, x, 28, s, size, col)
     im.paste(figure.convert("RGB").resize((800, 668), LANCZOS), (454, 26))
     d.rectangle((454, 26, 1253, 693), outline=INK, width=3)
