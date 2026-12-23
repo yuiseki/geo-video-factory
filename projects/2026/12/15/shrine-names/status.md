@@ -3,7 +3,7 @@
 - 判断: Go
 - 理由: 予想を裏切る発見が 2 つ、実データと公的資料で確かめられた。1 つ目は「稲荷か八幡か」の 1 位が、小さな祠まで数えるかどうかで入れ替わること。2 つ目は、割合の 1 位で日本が塗り分けられ、埼玉では氷川、久伊豆、香取が川で分かれること。
 - 確かめた成果物:
-  - 通し動画 `body/candidates/full.mp4` (21 分 49.7 秒、1920x1080、30 fps、H.264 + MP3 stereo 48 kHz、-14.5 LUFS)。冒頭 `opening/candidates/opening.mp4` (47.4 秒) と全 10 章 `body/chNN/candidates/chNN.mp4`。mp4 はコミットしていない。
+  - 通し動画 `body/candidates/full.mp4` (21 分 31.5 秒、1920x1080、30 fps、H.264 + MP3 stereo 48 kHz、-14.5 LUFS)。冒頭 `opening/candidates/opening.mp4` (29.0 秒) と全 10 章 `body/chNN/candidates/chNN.mp4`。mp4 はコミットしていない。
   - 章ごとに差し替えられる作り: `body/chNN/render.py`、`body/common.py`、`body/join.sh`、`body/build_all.sh`。1 章だけ直す手順は `body/README.md`。
   - 台本 `script.md` (数字を再集計と突き合わせて訂正済み)、`prepare_data.py`、`fetch_assets.py`、`assets.json`、`body/credits.txt` (概要欄用)。
   - idea.md、research/、titles.md (7 案)、thumbs.md (6 案)、packaging/thumbs.py。
@@ -23,3 +23,4 @@
 - 2026-12-18 Prototyping 試作完了: 冒頭 47.39 秒プロトタイプ (`opening/candidates/opening.mp4`, 1920x1080 30fps H.264 + MP3 stereo 48kHz, VOICEVOX 四国めたん標準速度ナレーションのみ `-14.3 LUFS`, `check_video_colors.py` 0 findings) を実データ (OSM 神社・河川・47 都道府県・国土地理院タイル) で合成し、全 5 カット目視検品済み。タイトル 7 案・サムネイル 6 案は未絞り込みで全案整合。
 - 2026-12-19 アイデア卒業・Production 開始: `projects/_ideas/shrine-names` から `projects/2026/12/15/shrine-names` へ `git mv` で移動 (`opening/compose.py` のパス解決も更新)。本編台本 `script.md`（全 10 章・語り 122 行）を執筆し、`yomiyasu`・`nihongo`・`natural-japanese` の 3 スキルで推敲・検品した。
 - 2026-12-22 本編初版: 台本を実データと突き合わせて訂正し、音声、全 10 章の映像、結合までを作った。章ごとに疎結合で、描画は macOS の描画機で行った。
+- 2026-12-23 冒頭の作り直し: 冒頭の検品の案 B に沿って、47.4 秒から 29.0 秒にした。最初のコマから 47 都道府県の塗り分けを出し、「あなたの県でいちばん多い神社は、何の神様でしょうか」で始める。引きは、県の 1 位 (八幡 17 県、稲荷 15 都道府県) と、文化庁と神社本庁の資料の食い違いの 2 つ。大きさで逆転する話と埼玉の川は冒頭から外した。描画は本編の `body/common.py` を使う。

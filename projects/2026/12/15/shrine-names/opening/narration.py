@@ -1,13 +1,13 @@
-"""冒頭プロトタイプ用のナレーション合成 (VOICEVOX 四国めたん ノーマル・標準速度) と音声マスタリング。
+"""冒頭のナレーションの合成 (VOICEVOX 四国めたん ノーマル、速度 1.0) と音声の仕上げ。
 
-ローカルで起動中の VOICEVOX Engine (127.0.0.1:50021) を使い、四国めたん「ノーマル」(ID=2)
-の標準設定 (speed=1.0, pauseLengthScale=1.0) で 7 セリフを合成する。
-全セリフの /audio_query 読みカナとフレーズ開始時刻を出力・保存し、`voice/timing.json`、
-`narration_dry.wav`、および -14 LUFS マスター音声 (`audio_master.wav`, BGM・SE なし) を生成する。
+VOICEVOX Engine (127.0.0.1:50021) で LINES を 1 行ずつ合成し、次の 3 つを書く。
+    voice/timing.json     行ごとの文、カナ、開始と長さ、アクセント句ごとの開始
+    narration_dry.wav     行を並べただけの音声
+    audio_master.wav      -14 LUFS のステレオ (BGM と効果音なし)。compose.py が動画に入れる
 
-Usage:
-    python3 projects/2026/12/15/shrine-names/opening/narration.py
-    python3 projects/2026/12/15/shrine-names/opening/narration.py --voice-only
+使い方:
+    python3 opening/narration.py
+    python3 opening/narration.py --voice-only
 """
 from __future__ import annotations
 
@@ -32,28 +32,23 @@ SAMPLE_RATE = 48000
 
 # 漢字・数字の読み揺れ防止（字幕表記 → VOICEVOX 入力テキスト）
 RESPELL: list[tuple[str, str]] = [
-    ("日本一", "にっぽんいち"),
+    ("日本で", "ニホンで"),
     ("八幡", "はちまん"),
+    ("何の神様", "なんの神様"),
     ("1位", "いちい"),
     ("3万社", "さんまんしゃ"),
-    ("社の大きさ", "やしろのおおきさ"),
-    ("神明", "しんめい"),
-    ("祀られる", "まつられる"),
-    ("初詣", "はつもうで"),
-    ("何系", "なにけい"),
-    ("8万", "はちまん"),
 ]
 
-# (key, display_text, gap_after_sec)
-# 結論の具体数字（30m2未満で4倍、150m2以上で2倍、7,817社、氷川95%等）は本編へ残す。
+LEAD = 0.25  # 最初の一声の前の無音 (秒)
+
+# (key, 字幕の文, 次の行までの無音の秒)
+# 2 つの資料の数 (約 3 万 2000 社、7817 社) と、大きさで 1 位が入れ替わる話は本編の 2 章で明かす。
 LINES: list[tuple[str, str, float]] = [
-    ("anomaly", "日本の神社に、奇妙な異変があります。街角に並ぶ、お稲荷さんです。", 0.36),
-    ("contradiction", "日本一多いのは、稲荷か、八幡か。実は公式の資料どうしで、1位が食い違っています。", 0.36),
-    ("size_flip", "全国3万社の地図を、社の大きさで分けると、ある境目で1位が逆転します。", 0.42),
-    ("territory", "さらに名前で都道府県を塗ると、列島にくっきり、神様の勢力図が現れます。", 0.32),
-    ("regions", "西日本は八幡、九州北部は天神、東海は神明、関東は稲荷。", 0.44),
-    ("saitama", "埼玉と東京では、川を挟んだだけで、祀られる神様が切り替わります。", 0.44),
-    ("promise", "初詣の前に、あなたの地元の神社は何系か。全国8万を超えるデータで確かめましょう。", 1.05),
+    ("your_pref", "あなたの県でいちばん多い神社は、何の神様でしょうか。", 0.30),
+    ("regions", "九州の北は天神、西日本は八幡が多く、関東はほとんど稲荷です。", 0.34),
+    ("count", "1位の数は、八幡が17県、稲荷が15都道府県。", 0.34),
+    ("contradiction", "では、日本でいちばん多い神社は、稲荷か、八幡か。文化庁と神社本庁の資料で、答えが食い違っています。", 0.34),
+    ("promise", "およそ3万社の名前を地図で数えて、確かめます。", 0.80),
 ]
 
 
@@ -147,7 +142,7 @@ def main() -> None:
 
     ffmpeg = find_ffmpeg()
     VOICE_DIR.mkdir(parents=True, exist_ok=True)
-    t_cur = 0.40
+    t_cur = LEAD
     records = []
     for idx, (key, text, gap) in enumerate(LINES, 1):
         raw = VOICE_DIR / f"{idx:02d}_{key}_raw.wav"
@@ -168,20 +163,6 @@ def main() -> None:
         t_cur += dur + gap
 
     total = round(t_cur, 3)
-    by_k = {r["key"]: r for r in records}
-    t_c1_end = round(by_k["anomaly"]["start"] + by_k["anomaly"]["dur"] + 0.18, 3)
-    t_c2_end = round(by_k["size_flip"]["start"] + by_k["size_flip"]["dur"] + 0.22, 3)
-    t_c3_end = round(by_k["regions"]["start"] + by_k["regions"]["dur"] + 0.22, 3)
-    t_c4_end = round(by_k["saitama"]["start"] + by_k["saitama"]["dur"] + 0.22, 3)
-
-    cuts = {
-        "inari_anomaly": [0.0, t_c1_end],
-        "size_reversal": [t_c1_end, t_c2_end],
-        "pref_territory": [t_c2_end, t_c3_end],
-        "saitama_river": [t_c3_end, t_c4_end],
-        "promise": [t_c4_end, total],
-    }
-
     timing = {
         "total": total,
         "engine": "VOICEVOX",
@@ -190,7 +171,6 @@ def main() -> None:
         "speed": SPEED,
         "pause_length_scale": PAUSE_LENGTH_SCALE,
         "lines": records,
-        "cuts": cuts,
     }
     (VOICE_DIR / "timing.json").write_text(json.dumps(timing, ensure_ascii=False, indent=2), encoding="utf-8")
 
