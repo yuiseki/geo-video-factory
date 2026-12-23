@@ -9,6 +9,7 @@ P=projects/2026/12/15/first-sunrise
 python3 $P/body/narration.py 4                 # 語りを変えたとき。script.md の「## 4.」を読む
 python3 $P/body/ch04/render.py --stills        # 場面ごとの静止画の一覧で確かめる
 python3 $P/body/ch04/render.py --stills 12 30  # 秒を指定して確かめる
+python3 $P/body/ch04/render.py --check         # 文字の重なり、はみ出し、字幕の場所への入り込みを探す
 python3 $P/body/ch04/render.py                 # 書き出す
 $P/body/join.sh                                # つなぎ直す
 ```
@@ -21,6 +22,7 @@ $P/body/join.sh                                # つなぎ直す
 - 章の順番、章を抜く、冒頭を外す: `body/join.sh` の先頭の PARTS だけ。
 - 語り: `script.md` の「- 「...」」の行。画の中の時刻は、語りの一部の言葉 (`v.at('...')`) に合わせてある。その言葉を消すと、描画は黙ってずれずに止まる。
 - 読み間違い: `body/narration.py` の RESPELL (表記の置き換え) と KANA (読みの置き換え)。
+- 字の大きさ: 字幕 80 px (1 行ずつ、読点で分ける)、図の中の字 56 px 以上、主役の数 160 px 以上。`common.py` の `text` は 56 px 未満で止まる (出典の帯だけ例外)。画の字は y 911 より上に置く。字幕の切れ目が悪い行は `CUT` に足す。
 - 色、字幕、出典の帯、地図、地球、海の絵: `body/common.py`。変えたら全部の章を描き直す。
 - 動画の題を画面に出す所: `body/common.py` の QUESTION だけ (冒頭が使う)。
 
