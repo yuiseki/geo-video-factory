@@ -1,13 +1,11 @@
-"""冒頭プロトタイプ用のナレーション合成 (VOICEVOX 四国めたん ノーマル・標準速度) と整音。
+"""冒頭の語りの合成 (VOICEVOX 四国めたん ノーマル、速度 1.0) と整音。
 
-ローカル起動中の VOICEVOX Engine (既定: http://127.0.0.1:50021) を使い、
-四国めたん「ノーマル」(speaker ID=2) の標準設定 (speedScale=1.0, pauseLengthScale=1.0)
-で全セリフを合成し、全行の /audio_query 読みカナとアクセント句ごとの開始時刻を
-`out/voice/timing.json` に書き出す。
+起動している VOICEVOX Engine (既定: http://127.0.0.1:50021) で LINES の全行を合成し、
+全行の読みカナ (/audio_query の kana) と、アクセント句ごとの開始の秒、カットの区切りを
+`out/voice/timing.json` に書く。compose.py はこの時刻で画を動かす。
 
-チャンネル方針 (地理異変探索室) に従い、BGM・効果音は付けずナレーションのみで
-Integrated -14.0 LUFS / True Peak -1.5 dBTP のステレオ 48kHz マスター音声
-(`out/audio_master.wav`) を生成する。
+BGM と効果音は付けない。語りだけを -14 LUFS、ピーク -1.5 dBTP のステレオ 48 kHz に整えて
+`out/audio_master.wav` に書く。
 
 Usage:
     python3 projects/2026/12/15/joya-no-kane/opening/narration.py
@@ -35,25 +33,22 @@ SPEED = 1.0  # VOICEVOX 標準速度
 PAUSE_LENGTH_SCALE = 1.0  # VOICEVOX 標準の間
 SAMPLE_RATE = 48000
 
-# 字幕表記 → VOICEVOX 読み補正（/audio_query の kana を全行検品して調整）
-# 注意: ひらがなの語頭「は」は助詞「わ」と誤読されやすいため、漢数字・漢字・カタカナを優先
+# 字幕の表記 → VOICEVOX に渡す表記 (/audio_query の kana を全行読んで決める)
 RESPELL: list[tuple[str, str]] = [
     ("6万6千", "六万六千"),
-    ("1億2600万人", "一億二千六百万人"),
+    ("5人に1人", "五人に一人"),
 ]
 
-# (key, display_text, gap_after_sec)
-# 1 セリフは全角 40 字以内に収め、視認性とテンポを両立する。
-# ネタバレ (83.4%, 25-53%, 東京20%/46位, 鹿児島, 沖縄, 京都106寺) は一切明かさない。
+# (key, 字幕, 次の声までの間の秒)
+# 2026-12-23 の検品で作り直した。最初の一声に食い違いと数を 1 つ (東京都、屋外、5 m で 80 dB の計算で 20.0 %)。
+# 東京都の順位 (46 位) と全国の割合は本編 8 章で明かすので、ここでは言わない。
+# 計算の結果なので「聞こえません」「測った」とは言わない。地図に見えることだけを言う。
 LINES: list[tuple[str, str, float]] = [
-    ("anomaly_1", "大みそかの東京に、異変があります。", 0.32),
-    ("anomaly_2", "寺は歩いて行ける所にあるのに、除夜の鐘が聞こえません。", 0.50),
-    ("scale_1", "国土地理院の地図から、全国6万6千の寺を集め、", 0.18),
-    ("scale_2", "1億2600万人の居住地に、音の広がりを重ねました。", 0.48),
-    ("kyoto_tokyo", "同じ条件でも、京都は一面が鐘に包まれ、東京の中心だけ暗く抜けます。", 0.48),
-    ("bay_void", "さらに東京湾岸の埋立地や、ある地域には、鐘が届かない空白が広がっていました。", 0.52),
-    ("question_1", "除夜の鐘は、日本人の何割に届くのか。", 0.35),
-    ("question_2", "大みそかの夜、あなたの家に、鐘は聞こえますか。", 1.25),
+    ("gap", "東京は、寺が歩いて行ける所にあるのに、計算では、5人に1人にしか除夜の鐘が届きません。", 0.40),
+    ("method", "全国6万6千の寺で、音の広がりを計算しました。", 0.40),
+    ("kyoto_tokyo", "同じ縮尺で京都と並べると、東京の街には、鐘の届かない紫色が広く残ります。", 0.40),
+    ("anomaly", "これが、大みそかの東京の異変です。", 0.35),
+    ("question", "東京で鐘が届かないのは、なぜでしょうか。", 0.90),
 ]
 
 
@@ -147,7 +142,7 @@ def main() -> None:
 
     ffmpeg = find_ffmpeg()
     VOICE_DIR.mkdir(parents=True, exist_ok=True)
-    t_cur = 0.45
+    t_cur = 0.15
     records: list[dict] = []
 
     for idx, (key, text, gap) in enumerate(LINES, 1):
@@ -171,17 +166,15 @@ def main() -> None:
     total = round(t_cur, 3)
     by_k = {r["key"]: r for r in records}
 
-    c1_end = round(by_k["anomaly_2"]["start"] + by_k["anomaly_2"]["dur"] + 0.25, 3)
-    c2_end = round(by_k["scale_2"]["start"] + by_k["scale_2"]["dur"] + 0.24, 3)
-    c3_end = round(by_k["kyoto_tokyo"]["start"] + by_k["kyoto_tokyo"]["dur"] + 0.24, 3)
-    c4_end = round(by_k["bay_void"]["start"] + by_k["bay_void"]["dur"] + 0.26, 3)
+    def cut_end(key: str) -> float:
+        return round(by_k[key]["start"] + by_k[key]["dur"] + 0.20, 3)
 
+    c1_end, c2_end, c3_end = cut_end("gap"), cut_end("method"), cut_end("kyoto_tokyo")
     cuts = {
-        "tokyo_donut": [0.0, c1_end],
-        "japan_scale": [c1_end, c2_end],
+        "tokyo_gap": [0.0, c1_end],
+        "japan_method": [c1_end, c2_end],
         "kyoto_vs_tokyo": [c2_end, c3_end],
-        "bay_landfill": [c3_end, c4_end],
-        "closing_question": [c4_end, total],
+        "question": [c3_end, total],
     }
 
     timing = {

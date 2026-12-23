@@ -1,13 +1,15 @@
-"""冒頭 39 秒プロトタイプ (1920x1080, 30 fps) 合成スクリプト — joya-no-kane (地理異変探索室)。
+"""冒頭 26 秒 (1920x1080, 30 fps) の合成 — joya-no-kane (地理異変探索室)。
 
-実測データ (国土地理院 地理院地図 Vector の寺院記号 66,285 点 × 令和 2 年国勢調査 250 m メッシュ
-1,164,622 セル × 音響減衰モデル × 日本行政界データ) から 5 カット構成のオープニングを描画し、
-VOICEVOX 四国めたん（ノーマル・標準速度 1.0）のナレーション音声のみ (-14.0 LUFS, MP3 stereo
-192 kbps / 48 kHz) と合わせて `candidates/opening.mp4` を書き出す。
+国土地理院 地理院地図 Vector の寺院記号 66,285 点、令和 2 年国勢調査 250 m メッシュ、音の広がりの計算
+(trial/09_export_render_cache.py が書く描画用データ) から 4 カットを描き、VOICEVOX 四国めたんの語りだけの
+音声 (narration.py が書く out/audio_master.wav) と合わせて candidates/opening.mp4 を書く。
+
+2026-12-23 の検品で作り直した: 最初の画が東京都の寺と鐘の届く範囲の地図、最初の一声に数を 1 つ、
+調べ方は 1 文、問いは 1 つ。画面の字は 44 px 以上 (出典の帯だけ本編と同じ 20 px)。
 
 Usage:
     python3 projects/2026/12/15/joya-no-kane/opening/compose.py --stills 2.0
-    python3 projects/2026/12/15/joya-no-kane/opening/compose.py --keyframes
+    python3 projects/2026/12/15/joya-no-kane/opening/compose.py --at 0.5
     python3 projects/2026/12/15/joya-no-kane/opening/compose.py
 """
 from __future__ import annotations
@@ -60,9 +62,9 @@ MUTED = (158, 160, 170)         # 補助ラベル
 
 # 2026-12-16 運用ルール: VOICEVOX クレジットは画面下バーに出さず credits.txt（概要欄）へ記載
 CREDIT = (
-    "寺院位置: 国土地理院 地理院地図Vector（寺院記号 66,285 点）を加工  |  "
-    "人口: 令和2年国勢調査 250mメッシュ  |  "
-    "行政界: 日本行政界データ（jp-admin-2026-09）"
+    "寺の位置: 国土地理院 地理院地図Vector（寺院記号 66,285 点）を加工  |  "
+    "人口: 令和2年国勢調査 250mメッシュ（総務省統計局）  |  "
+    "行政界: jp-admin-2026-09（e-Stat 境界データを加工）"
 )
 
 FONT_CANDIDATES = {
@@ -90,17 +92,6 @@ FONT_CANDIDATES = {
 }
 
 _fonts: dict[tuple[str, int], ImageFont.FreeTypeFont] = {}
-
-CITIES_JP = {
-    "札幌": (43.062, 141.354),
-    "仙台": (38.268, 140.869),
-    "東京": (35.681, 139.767),
-    "名古屋": (35.171, 136.882),
-    "京都": (35.012, 135.768),
-    "大阪": (34.694, 135.502),
-    "福岡": (33.590, 130.402),
-}
-
 
 def find_ffmpeg() -> str:
     for cand in (shutil.which("ffmpeg"), "/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"):
@@ -526,47 +517,109 @@ def zoom_pan(im: Image.Image, z: float, cx_norm: float = 0.5, cy_norm: float = 0
     return im.transform(out_size, Image.AFFINE, (vw / ow, 0.0, x0, 0.0, vh / oh, y0), resample=Image.BILINEAR)
 
 
+TEMPLE_BLUE = ICE_BLUE           # 寺の位置 (本編の common.TEMPLE と同じ色)
+SUB_SIZE = 50                    # 字幕
+
+
+def load_pref_rings(path: Path, pref_code: str) -> list[np.ndarray]:
+    rings: list[np.ndarray] = []
+    for f in json.loads(path.read_text(encoding="utf-8")):
+        if f.get("pref_code") != pref_code:
+            continue
+        g = f["geom"]
+        polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+        rings += [np.asarray(poly[0], dtype=np.float32) for poly in polys if len(poly[0]) >= 3]
+    return rings
+
+
+def overlay_outline(im: Image.Image, view: MapView, rings: list[np.ndarray], color=WHITE, width: int = 4) -> Image.Image:
+    out = im.convert("RGBA")
+    ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    for ring in rings:
+        x, y = view.xy(ring[:, 1], ring[:, 0])
+        if x.max() < 0 or x.min() > view.w or y.max() < 0 or y.min() > view.h:
+            continue
+        pts = list(zip(x.tolist(), y.tolist()))
+        d.line(pts + [pts[0]], fill=PANEL_DARK + (230,), width=width + 4, joint="curve")
+        d.line(pts + [pts[0]], fill=color + (255,), width=width, joint="curve")
+    out.alpha_composite(ov)
+    return out.convert("RGB")
+
+
+def overlay_temple_dots(im: Image.Image, view: MapView, t_lon: np.ndarray, t_lat: np.ndarray, radius: int) -> Image.Image:
+    """寺の位置。白と朱色と紫のどのマスの上でも見えるように、暗い縁の付いた青い点で描く。"""
+    m = (t_lon >= view.lon_min) & (t_lon <= view.lon_max) & (t_lat >= view.lat_min) & (t_lat <= view.lat_max)
+    xs, ys = view.xy(t_lat[m], t_lon[m])
+    out = im.convert("RGBA")
+    ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    r = radius
+    for x, y in zip(xs.tolist(), ys.tolist()):
+        d.ellipse((x - r - 1.5, y - r - 1.5, x + r + 1.5, y + r + 1.5), fill=PANEL_DARK + (235,))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=DATA_BLUE + (255,))
+    out.alpha_composite(ov)
+    return out.convert("RGB")
+
+
+def add_top_scrim(im: Image.Image, height: int, max_alpha: float = 0.90, solid: int = 0) -> Image.Image:
+    arr = np.asarray(im, dtype=np.float32)
+    ys = np.arange(im.size[1], dtype=np.float32)
+    u = np.clip((height - ys) / max(float(height - solid), 1.0), 0.0, 1.0)
+    a = (u * u * (3.0 - 2.0 * u)) * max_alpha
+    bg = np.array(BG_DARK, dtype=np.float32)[None, None, :]
+    out = arr * (1.0 - a[:, None, None]) + bg * a[:, None, None]
+    return Image.fromarray(np.clip(out, 0.0, 255.0).astype(np.uint8))
+
+
+def wrap_subtitle(s: str, size: int, max_w: float) -> list[str]:
+    f = get_font("sans_b", size)
+    if f.getlength(s) <= max_w:
+        return [s]
+    cuts = [i + 1 for i, c in enumerate(s[:-1]) if c == "、"]
+    ok = [i for i in cuts if f.getlength(s[:i]) <= max_w and f.getlength(s[i:]) <= max_w]
+    if not ok:
+        raise ValueError(f"subtitle too long for two rows: {s}")
+    i = min(ok, key=lambda k: abs(f.getlength(s[:k]) - f.getlength(s[k:])))
+    return [s[:i], s[i:]]
+
+
+def draw_person(d: ImageDraw.ImageDraw, cx: float, top: float, h: float, color, alpha: float) -> None:
+    c = col_a(color, alpha)
+    r = h * 0.19
+    d.ellipse([cx - r, top, cx + r, top + 2 * r], fill=c)
+    bw = h * 0.30
+    d.rounded_rectangle([cx - bw, top + 2 * r + h * 0.05, cx + bw, top + h], radius=int(bw * 0.7), fill=c)
+
+
 class JoyaOpening:
     def __init__(self) -> None:
-        timing_p = HERE / "out" / "voice" / "timing.json"
-        self.meta = json.loads(timing_p.read_text(encoding="utf-8"))
+        self.meta = json.loads((HERE / "out" / "voice" / "timing.json").read_text(encoding="utf-8"))
         self.total = float(self.meta["total"])
         self.cuts = self.meta["cuts"]
         self.lines = self.meta["lines"]
         self.L = {l["key"]: l for l in self.lines}
 
         mesh = np.load(CACHE / "joya_gsi_mesh.npz")
-        self.m_pref = mesh["pref"]
-        self.m_pop = mesh["pop"]
-        self.m_lon = mesh["lon"]
-        self.m_lat = mesh["lat"]
-        self.m_dist = mesh["dist"]
-        self.m_n1k = mesh["n1k"]
-        self.m_ok_out = mesh["ok_out"]
-        self.m_ok_in = mesh["ok_in"]
+        self.m_pref, self.m_pop = mesh["pref"], mesh["pop"]
+        self.m_lon, self.m_lat = mesh["lon"], mesh["lat"]
+        # 音の計算 (trial/09: 5 m で 80 dB、人口密度ごとの届く距離): 家の中でも届く 2、屋外なら届く 1、届かない 0
+        self.state = np.where(mesh["ok_in"], 2, np.where(mesh["ok_out"], 1, 0)).astype(np.uint8)
 
+        # 画面に出す数は、描くのと同じデータから数える。本編 8 章の値 (20.0 %、66,285) と食い違ったら止める。
+        tokyo = self.m_pref == "13"
+        pop = self.m_pop.astype(np.float64)
+        self.tokyo_out = float((pop[tokyo] * mesh["ok_out"][tokyo]).sum() / pop[tokyo].sum())
         temples = np.load(CACHE / "joya_gsi_temples.npz")
-        self.t_lon = temples["lon"]
-        self.t_lat = temples["lat"]
-        self.t_pref = temples["pref"]
+        self.t_lon, self.t_lat = temples["lon"], temples["lat"]
+        self.n_temples = int(len(self.t_lon))
+        assert round(self.tokyo_out * 100, 1) == 20.0, self.tokyo_out
+        assert self.n_temples == 66285, self.n_temples
 
         self.polys_low = load_polygons(CACHE / "joya_jp_low.json")
         self.polys_hi = load_polygons(CACHE / "joya_jp_hi.json")
-
-        # 状態配列: 音響モデル (ok_in=2, ok_out=1, silent=0) vs 距離のみ (<=500m=2, <=1000m=1, >1000m=0)
-        self.state_acoustic = np.where(self.m_ok_in, 2, np.where(self.m_ok_out, 1, 0)).astype(np.uint8)
-        self.state_distance = np.where(self.m_dist <= 500.0, 2, np.where(self.m_dist <= 1000.0, 1, 0)).astype(np.uint8)
-
-        self._build_cut_bases()
-
-        # 静かな冬の夜気パーティクル（極めて控えめな光の粒）
-        rng = np.random.default_rng(1231)
-        self.mote_x0 = rng.uniform(0, W, 38)
-        self.mote_y0 = rng.uniform(0, H, 38)
-        self.mote_vx = rng.uniform(-8, 6, 38)
-        self.mote_vy = rng.uniform(-16, -5, 38)
-        self.mote_r = rng.uniform(1.2, 2.6, 38)
-        self.mote_a = rng.uniform(28, 76, 38)
+        self.tokyo_rings = load_pref_rings(CACHE / "joya_jp_hi.json", "13")
+        self._build_bases()
 
     def at(self, key: str, kana_prefix: str | None = None) -> float:
         l = self.L[key]
@@ -575,623 +628,156 @@ class JoyaOpening:
         for k, dt in l.get("phrases", []):
             if k.startswith(kana_prefix):
                 return float(l["start"]) + float(dt)
-        return float(l["start"])
+        raise KeyError(f"{key}: no phrase starts with {kana_prefix}")
 
-    def _build_cut_bases(self) -> None:
-        # --- Cut 1: 関東マップ (距離のみ vs 実測音響ドーナツ) ---
-        self.v_kanto = MapView(W, H, lon_min=138.32, lon_span=2.28, lat_max=36.18, lat0=35.68)
-        kanto_coast, _ = render_coast_canvas(self.v_kanto, self.polys_hi, grid_step=0.25, coast_width=2, halo_blur=10)
-        kanto_dist_raw = rasterize_mesh_layer(
-            kanto_coast, self.v_kanto, self.m_lon, self.m_lat, self.state_distance, self.m_pop, cell_px=None, glow_sigma=2.2
-        )
-        kanto_dist_raw = overlay_temples_points(
-            kanto_dist_raw, self.v_kanto, self.t_lon, self.t_lat, color=PAPER_WHITE, radius=1, alpha=0.50
-        )
-        kanto_ac_raw = rasterize_mesh_layer(
-            kanto_coast, self.v_kanto, self.m_lon, self.m_lat, self.state_acoustic, self.m_pop, cell_px=None, glow_sigma=2.6
-        )
-        self.kanto_dist = add_left_scrim(kanto_dist_raw, width=850, max_alpha=0.92, solid_width=470)
-        self.kanto_ac = add_left_scrim(kanto_ac_raw, width=850, max_alpha=0.92, solid_width=470)
+    def _mesh(self, coast: Image.Image, view: MapView, cell_px=None, glow: float = 2.6) -> Image.Image:
+        return rasterize_mesh_layer(coast, view, self.m_lon, self.m_lat, self.state, self.m_pop, cell_px=cell_px, glow_sigma=glow)
 
-        # --- Cut 2 & Cut 5: 全国日本列島マップ（北海道〜九州が字幕帯の上へ綺麗に収まる画角） ---
+    def _build_bases(self) -> None:
+        # カット 1 と 4: 東京都 (島を除く) が画面の右 6 割に収まる地図。左 700 px は字の場所
+        self.v_tokyo = MapView(W, H, lon_min=138.25, lon_span=1.75, lat_max=36.08, lat0=35.68)
+        coast, _ = render_coast_canvas(self.v_tokyo, self.polys_hi, grid_step=0.0, coast_width=2, halo_blur=10)
+        im = self._mesh(coast, self.v_tokyo)
+        im = overlay_temple_dots(im, self.v_tokyo, self.t_lon, self.t_lat, radius=2)
+        im = overlay_outline(im, self.v_tokyo, self.tokyo_rings, WHITE, 4)
+        lx, ly = self.v_tokyo.xy(35.835, 139.06)     # 都の西の、人の住むマスが無い山の上に名前を置く
+        draw_text(ImageDraw.Draw(im, "RGBA"), (float(lx), float(ly)), "東京都", 56, kind="serif_b", fill=WHITE, anchor="mm", stroke=6)
+        self.tokyo_base = add_left_scrim(im, width=800, max_alpha=0.94, solid_width=620)
+
+        # カット 2: 全国
         self.v_jp = MapView(W, H, lon_min=113.4, lon_span=37.6, lat_max=46.65, lat0=36.5)
-        jp_coast, _ = render_coast_canvas(self.v_jp, self.polys_low, grid_step=5.0, coast_width=2, halo_blur=12)
-        self.jp_coast = add_left_scrim(jp_coast, width=740, max_alpha=0.78, solid_width=420)
-
-        jp_ac_raw = rasterize_mesh_layer(
-            jp_coast, self.v_jp, self.m_lon, self.m_lat, self.state_acoustic, self.m_pop, cell_px=2, glow_sigma=2.2
-        )
-        self.jp_ac = add_left_scrim(jp_ac_raw, width=760, max_alpha=0.84, solid_width=440)
-
-        # 66,285 寺の北→南ソート済みスクリーン座標（Cut 2 の点灯アニメーション用）
+        jp_coast, _ = render_coast_canvas(self.v_jp, self.polys_low, grid_step=0.0, coast_width=2, halo_blur=12)
+        self.jp_coast = add_left_scrim(jp_coast, width=860, max_alpha=0.86, solid_width=560)
+        self.jp_ac = add_left_scrim(self._mesh(jp_coast, self.v_jp, cell_px=2, glow=2.2), width=860, max_alpha=0.86, solid_width=560)
         tx, ty = self.v_jp.xy(self.t_lat, self.t_lon)
-        inb = (tx >= 540) & (tx < W - 20) & (ty >= 20) & (ty < H - 40)
+        inb = (tx >= 0) & (tx < W) & (ty >= 0) & (ty < H - 40)
         order = np.argsort(ty[inb])
         self.jp_tx = np.round(tx[inb][order]).astype(np.int32)
         self.jp_ty = np.round(ty[inb][order]).astype(np.int32)
 
-        # --- Cut 3: 京都盆地 vs 東京中心（同一緯度経度スケール 0.56° 幅・シームレス 250m 面描画） ---
+        # カット 3: 京都と東京を同じ縮尺 (どちらも経度の幅 0.56 度を 960 px) で並べる
         self.v_kyoto = MapView(960, H, lon_min=135.48, lon_span=0.56, lat_max=35.24, lat0=35.01)
-        ky_coast, _ = render_coast_canvas(self.v_kyoto, self.polys_hi, grid_step=0.1, coast_width=2, halo_blur=8)
-        ky_ac = rasterize_mesh_layer(
-            ky_coast, self.v_kyoto, self.m_lon, self.m_lat, self.state_acoustic, self.m_pop, cell_px=None, glow_sigma=3.2
-        )
-        self.kyoto_base = overlay_temples_points(
-            ky_ac, self.v_kyoto, self.t_lon, self.t_lat, color=WHITE, radius=2, alpha=0.80
-        )
-
         self.v_tokyo_c = MapView(960, H, lon_min=139.46, lon_span=0.56, lat_max=35.91, lat0=35.68)
-        tyo_coast, _ = render_coast_canvas(self.v_tokyo_c, self.polys_hi, grid_step=0.1, coast_width=2, halo_blur=8)
-        tyo_ac = rasterize_mesh_layer(
-            tyo_coast, self.v_tokyo_c, self.m_lon, self.m_lat, self.state_acoustic, self.m_pop, cell_px=None, glow_sigma=3.0
-        )
-        # 東京の暗い中心部にも「寺は確かに存在する」ことを示す微小寺院点
-        self.tokyo_c_base = overlay_temples_points(
-            tyo_ac, self.v_tokyo_c, self.t_lon, self.t_lat, color=ICE_BLUE, radius=2, alpha=0.64
-        )
+        halves = []
+        for v in (self.v_kyoto, self.v_tokyo_c):
+            c, _ = render_coast_canvas(v, self.polys_hi, grid_step=0.0, coast_width=2, halo_blur=8)
+            halves.append(add_top_scrim(overlay_temple_dots(self._mesh(c, v, glow=3.0), v, self.t_lon, self.t_lat, radius=2), 300, 0.94, 150))
+        self.split_base = Image.new("RGB", (W, H), BG_DARK)
+        self.split_base.paste(halves[0], (0, 0))
+        self.split_base.paste(halves[1], (960, 0))
 
-        # --- Cut 4: 東京湾岸ズーム（江東湾岸・浦安・幕張の空白・シームレス 250m 面描画） ---
-        self.v_bay = MapView(W, H, lon_min=139.44, lon_span=0.76, lat_max=35.81, lat0=35.64)
-        bay_coast, _ = render_coast_canvas(self.v_bay, self.polys_hi, grid_step=0.1, coast_width=2, halo_blur=10)
-        bay_ac = rasterize_mesh_layer(
-            bay_coast, self.v_bay, self.m_lon, self.m_lat, self.state_acoustic, self.m_pop, cell_px=None, glow_sigma=3.2
-        )
-        bay_ac = overlay_temples_points(
-            bay_ac, self.v_bay, self.t_lon, self.t_lat, color=PAPER_WHITE, radius=2, alpha=0.80
-        )
-        self.bay_base = add_left_scrim(bay_ac, width=840, max_alpha=0.93, solid_width=470)
-
-        # Cut 4 右下の「ある地域」シークレット・ミニプレビュー（名称・数値は完全非公開）
-        v_south = MapView(382, 208, lon_min=127.00, lon_span=1.72, lat_max=26.92, lat0=26.45)
-        s_coast, _ = render_coast_canvas(v_south, self.polys_hi, grid_step=0.0, coast_width=2, halo_blur=6)
-        s_ac = rasterize_mesh_layer(
-            s_coast, v_south, self.m_lon, self.m_lat, self.state_acoustic, self.m_pop, cell_px=3, glow_sigma=2.0
-        )
-        self.secret_inset = s_ac
-
-    def draw_night_motes(self, d: ImageDraw.ImageDraw, t: float, alpha_mult: float = 0.75) -> None:
-        xs = (self.mote_x0 + self.mote_vx * t) % W
-        ys = (self.mote_y0 + self.mote_vy * t) % (H - 36)
-        for x, y, r, a in zip(xs, ys, self.mote_r, self.mote_a):
-            aa = clamp01((a / 255.0) * alpha_mult)
-            if aa > 0.02:
-                d.ellipse([x - r, y - r, x + r, y + r], fill=col_a(PAPER_WHITE, aa))
-
-    def draw_viewfinder(self, d: ImageDraw.ImageDraw, t: float) -> None:
-        c = (168, 170, 182, 92)
-        pad, clen = 34, 26
-        for x0, y0, dx, dy in [
-            (pad, pad, 1, 1),
-            (W - pad, pad, -1, 1),
-            (pad, H - 56, 1, -1),
-            (W - pad, H - 56, -1, -1),
-        ]:
-            d.line([(x0, y0), (x0 + dx * clen, y0)], fill=c, width=2)
-            d.line([(x0, y0), (x0, y0 + dy * clen)], fill=c, width=2)
-        a = ramp(t, 0.10, 0.35)
-        if a > 0.01:
-            pulse = 0.55 + 0.45 * math.sin(t * 3.6)
-            d.ellipse([54, 48, 68, 62], fill=col_a(ANOMALY_RED, a * pulse))
-            draw_text(
-                d,
-                (80, 42),
-                "ACOUSTIC-1231  //  大みそか 23:45 音響観測",
-                22,
-                kind="sans_b",
-                fill=SILVER,
-                alpha=a * 0.90,
-                stroke=2,
-            )
-
-    def draw_legend(self, d: ImageDraw.ImageDraw, alpha: float, x0: int = W - 360, y0: int = H - 224) -> None:
-        if alpha <= 0.01:
-            return
-        d.rounded_rectangle(
-            [x0, y0, x0 + 308, y0 + 132],
-            radius=10,
-            fill=PANEL_DARK + (int(224 * alpha),),
-            outline=(116, 116, 128, int(190 * alpha)),
-            width=1,
-        )
-        items = [
-            (MESH_INDOOR, "家の中でも聞こえる"),
-            (MESH_OUTDOOR, "屋外なら聞こえる"),
-            (MESH_SILENT_HI, "聞こえない（騒音・距離）"),
-        ]
-        for idx, (col, lbl) in enumerate(items):
-            yy = y0 + 24 + idx * 36
-            d.rectangle([x0 + 18, yy, x0 + 42, yy + 20], fill=col_a(col, alpha), outline=col_a(SILVER, 0.45 * alpha))
-            draw_text(d, (x0 + 54, yy + 10), lbl, 21, kind="sans_b", fill=PAPER_WHITE, anchor="lm", alpha=alpha)
-
-    # -------------------------------------------------------------------------
-    # Cut 1: 関東マップ（距離のみ → 実測音響ドーナツへのライブ切替）
-    # -------------------------------------------------------------------------
-    def render_cut1(self, t: float, a: float, b: float) -> Image.Image:
-        t_ihen = self.at("anomaly_1", "イヘンガ")
-        t_tera = self.at("anomaly_2", "テラワ")
-        t_kane = self.at("anomaly_2", "ジョヤノカネガ")
-        t_kiko = self.at("anomaly_2", "キコエマセン")
-
-        sweep_start = t_kane - 0.55
-        sweep_dur = 1.55
-        su = ease((t - sweep_start) / sweep_dur)
-        scan_x = int(660 + (1890 - 660) * su)
-
-        if su <= 0.0:
-            base = self.kanto_dist.copy()
-        elif su >= 1.0:
-            base = self.kanto_ac.copy()
-        else:
-            out = np.asarray(self.kanto_dist).copy()
-            out[:, :scan_x] = np.asarray(self.kanto_ac)[:, :scan_x]
-            base = Image.fromarray(out)
-
-        im = base.convert("RGBA")
-        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(ov)
-        self.draw_night_motes(d, t, 0.70)
-
-        # スキャンライン演出
-        if 0.0 < su < 1.0:
-            ba = math.sin(math.pi * su)
-            for dx, wa in [(-24, 20), (-12, 46), (-4, 110), (0, 240), (4, 110), (12, 46)]:
-                xx = scan_x + dx
-                if 0 <= xx < W:
-                    d.line([(xx, 78), (xx, H - 64)], fill=(217, 20, 30, int(wa * ba)), width=3)
-            draw_text(
-                d,
-                (min(scan_x + 18, W - 290), 144),
-                "夜の騒音・ビル街を加味",
-                25,
-                kind="sans_b",
-                fill=RED_BRIGHT,
-                alpha=ba,
-                stroke=3,
-            )
-
-        # 右上モードピル
-        pa = ramp(t, 0.20, 0.30)
-        if pa > 0.01:
-            px0, py0, pw, ph = W - 520, 44, 464, 62
-            is_ac = su >= 0.42
-            bg_c = CRIMSON_DARK + (int(238 * pa),) if is_ac else (0, 62, 186, int(232 * pa))
-            ol_c = RED_BRIGHT + (int(240 * pa),) if is_ac else ICE_BLUE + (int(235 * pa),)
-            d.rounded_rectangle([px0, py0, px0 + pw, py0 + ph], radius=10, fill=bg_c, outline=ol_c, width=2)
-            lbl = "音の計算（騒音・ビル街を加味）" if is_ac else "距離だけ（最寄りの寺から 1 km 以内）"
-            draw_text(d, (px0 + pw / 2, py0 + ph / 2), lbl, 24, kind="sans_b", fill=WHITE, anchor="mm", alpha=pa)
-
-        # 左側タイポグラフィ
-        ha = 0.88 + 0.12 * ramp(t, 0.0, 0.25)
-        draw_text(d, (62, 134), "12月31日  大みそか", 40, kind="sans_b", fill=ICE_BLUE, alpha=ha, stroke=4)
-        draw_text(d, (62, 196), "東京の夜に、", 78, kind="serif_b", fill=WHITE, alpha=ha, stroke=6)
-        draw_text(d, (62, 290), "除夜の鐘", 92, kind="serif_b", fill=PAPER_WHITE, alpha=ha, stroke=7)
-
-        # 異変スタンプ
-        if t >= t_ihen - 0.05:
-            k = pop(t, t_ihen - 0.05)
-            ia = ramp(t, t_ihen - 0.05, 0.14)
-            bw, bh = int(192 * k), int(88 * k)
-            cx, cy = 468 + 96, 294 + 44
-            d.rectangle(
-                [cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2],
-                fill=CRIMSON_DARK + (int(240 * ia),),
-                outline=RED_BRIGHT + (int(248 * ia),),
-                width=3,
-            )
-            draw_text(d, (cx, cy), "異 変", int(52 * k), kind="serif_b", fill=WHITE, anchor="mm", alpha=ia)
-
-        # 事前常識カード（「寺はすぐ近くにある」→「聞こえない」へ反転）
-        ca = ramp(t, t_tera - 0.15, 0.28)
-        if ca > 0.01:
-            d.line([(62, 424), (664, 424)], fill=(120, 122, 136, int(160 * ca)), width=2)
-            if su < 0.55:
-                draw_text(d, (62, 448), "歩いて行ける距離に、寺が密集", 34, kind="sans_b", fill=PAPER_WHITE, alpha=ca, stroke=4)
-                draw_text(d, (62, 502), "距離だけで見れば、都心は一面の明かり", 26, kind="sans_b", fill=SILVER, alpha=ca, stroke=3)
+    # 凡例。字は 44 px
+    def draw_legend(self, d: ImageDraw.ImageDraw, x: float, y: float, alpha: float = 1.0, size: int = 44) -> None:
+        rows = [((MESH_INDOOR, MESH_OUTDOOR), "計算で鐘が届く所"), ((MESH_SILENT_HI,), "計算で鐘が届かない所"), (None, "寺")]
+        for k, (cols, label) in enumerate(rows):
+            cy = y + k * (size + 22) + size / 2
+            if cols is None:
+                d.ellipse([x + 28, cy - 12, x + 52, cy + 12], fill=col_a(PANEL_DARK, alpha))
+                d.ellipse([x + 31, cy - 9, x + 49, cy + 9], fill=col_a(DATA_BLUE, alpha))
             else:
-                ra = ramp(t, sweep_start + sweep_dur * 0.45, 0.25)
-                draw_text(d, (62, 448), "東京のど真ん中だけ、暗く沈む", 36, kind="sans_b", fill=RED_BRIGHT, alpha=ra, stroke=4)
-                # 黒塗り調査票カード（順位の数字は非公開で伏せる）
-                rx0, ry0, rw, rh = 62, 514, 596, 178
-                d.rounded_rectangle(
-                    [rx0, ry0, rx0 + rw, ry0 + rh],
-                    radius=12,
-                    fill=PANEL_DARK + (int(240 * ra),),
-                    outline=ANOMALY_RED + (int(235 * ra),),
-                    width=3,
-                )
-                draw_text(d, (rx0 + 26, ry0 + 22), "除夜の鐘が聞こえる人の割合｜東京都", 26, kind="sans_b", fill=SILVER, alpha=ra)
-                draw_text(d, (rx0 + 26, ry0 + 76), "全国順位", 36, kind="serif_b", fill=WHITE, alpha=ra)
-                bx, by, bw2, bh2 = rx0 + 196, ry0 + 68, 250, 62
-                d.rectangle([bx, by, bx + bw2, by + bh2], fill=(32, 32, 40, int(255 * ra)), outline=ANOMALY_RED + (int(220 * ra),), width=2)
-                draw_text(d, (bx + bw2 / 2, by + bh2 / 2), "非 公 開", 30, kind="serif_b", fill=SILVER, anchor="mm", alpha=ra)
-                draw_text(d, (bx + bw2 + 16, by + 6), "位", 44, kind="serif_b", fill=WHITE, alpha=ra)
-                draw_text(d, (rx0 + 26, ry0 + 144), "※ 寺は近いのに、都心だけ「沈黙のドーナツ」に", 21, kind="sans_b", fill=MUTED, alpha=ra)
+                w = 80 // len(cols)
+                for j, c in enumerate(cols):
+                    d.rectangle([x + j * w, cy - 20, x + (j + 1) * w, cy + 20], fill=col_a(c, alpha))
+                d.rectangle([x, cy - 20, x + 80, cy + 20], outline=col_a(SILVER, 0.7 * alpha), width=2)
+            draw_text(d, (x + 100, cy), label, size, kind="sans_b", fill=WHITE, anchor="lm", alpha=alpha, stroke=3)
 
-        # 東京中心部への赤照準ロック（スキャン通過後・東京湾の暗海域へラベル配置）
-        tx, ty = (float(v) for v in self.v_kanto.xy(35.681, 139.740))
-        if su > 0.48:
-            ta = ramp(t, t_kiko - 0.35, 0.25)
-            draw_target_ring(d, tx, ty, 64 * pop(t, t_kiko - 0.35), ANOMALY_RED, alpha=ta, pulse_phase=(t - t_kane) * 0.7, crosshair=True)
-            lx, ly = tx + 164, ty + 112
-            d.line([(tx + 46, ty + 46), (lx - 84, ly - 24)], fill=col_a(ANOMALY_RED, 0.90 * ta), width=2)
-            d.rounded_rectangle(
-                [lx - 110, ly - 48, lx + 110, ly + 48],
-                radius=10,
-                fill=PANEL_DARK + (int(232 * ta),),
-                outline=ANOMALY_RED + (int(225 * ta),),
-                width=2,
-            )
-            draw_text(d, (lx, ly - 16), "東京23区", 34, kind="serif_b", fill=WHITE, anchor="mm", alpha=ta)
-            draw_text(d, (lx, ly + 22), "沈黙の中心", 24, kind="sans_b", fill=RED_BRIGHT, anchor="mm", alpha=ta)
-        else:
-            ta0 = ramp(t, 0.35, 0.30)
-            draw_target_ring(d, tx, ty, 36, ICE_BLUE, alpha=ta0 * 0.85, pulse_phase=t * 0.45)
-            draw_pill_label(d, tx + 136, ty + 4, "東京23区", 30, kind="serif_b", fill=WHITE, outline=ICE_BLUE, alpha=ta0)
+    @staticmethod
+    def _zoomed(base: Image.Image, z: float, cy: float = 0.47) -> Image.Image:
+        return base if z <= 1.0005 else zoom_pan(base, z, 0.0, cy)
 
-        self.draw_legend(d, ramp(t, 0.25, 0.35))
-        im.alpha_composite(ov)
-        return im
-
-    # -------------------------------------------------------------------------
-    # Cut 2: 全国 66,285 寺 × 1 億 2,614 万人 250 m 音響実測スケール
-    # -------------------------------------------------------------------------
-    def render_cut2(self, t: float, a: float, b: float) -> Image.Image:
-        t_s1 = self.at("scale_1")
-        t_s2 = self.at("scale_2")
-        t_oto = self.at("scale_2", "オトノ")
-
-        u = (t - a) / max(b - a, 1e-6)
-        bloom_u = ease((t - (t_oto - 0.35)) / 1.45)
-
-        # 寺院の北→南点灯フェーズ + 音響メッシュ展開フェーズ
-        if bloom_u <= 0.01:
-            base = self.jp_coast.copy()
-        elif bloom_u >= 0.99:
-            base = self.jp_ac.copy()
-        else:
-            base = Image.blend(self.jp_coast, self.jp_ac, bloom_u)
-
-        z = 1.0 + 0.05 * ease(u)
-        base = zoom_pan(base, z, 0.54, 0.49)
-
-        im = base.convert("RGBA")
+    # カット 1: 東京都の寺と、鐘が届く範囲。最初のコマから地図と題と凡例が出ている
+    def render_tokyo_gap(self, t: float, a: float, b: float) -> Image.Image:
+        # 数は、声が「5人に1人」と言う (4.8 秒) より少し前、「計算では」の声の途中から画面に出す
+        t_num = self.at("gap", "ケエサンデワ") + 0.45
+        im = self._zoomed(self.tokyo_base, 1.0 + 0.035 * ease((t - a) / (b - a))).convert("RGBA")
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
 
-        # 66,285 寺が北海道から九州へ光点として点灯する（bloom 完了にかけて音響マップへ溶け込む）
-        dot_u = ease_out((t - (t_s1 + 0.35)) / 3.85)
-        dot_vis = 1.0 - 0.65 * bloom_u
-        if dot_u > 0.01 and dot_vis > 0.02:
-            n_show = int(len(self.jp_tx) * dot_u)
-            vw, vh = W / z, H / z
-            x0 = max(0.0, min(W - vw, W * 0.54 - vw / 2.0))
-            y0 = max(0.0, min(H - vh, H * 0.49 - vh / 2.0))
-            # 66,285 点をサブサンプリングせず配列演算で高速描画
-            pts_x = np.round((self.jp_tx[:n_show] - x0) * W / vw).astype(np.int32)
-            pts_y = np.round((self.jp_ty[:n_show] - y0) * H / vh).astype(np.int32)
-            ok = (pts_x >= 560) & (pts_x < W - 4) & (pts_y >= 4) & (pts_y < H - 34)
-            dot_buf = np.zeros((H, W, 4), dtype=np.uint8)
-            a_val = int(round(230 * dot_vis))
-            dot_buf[pts_y[ok], pts_x[ok]] = [LANTERN_GLOW[0], LANTERN_GLOW[1], LANTERN_GLOW[2], a_val]
-            # 1px 広げて視認性確保
-            dot_buf[np.minimum(pts_y[ok] + 1, H - 1), pts_x[ok]] = [PAPER_WHITE[0], PAPER_WHITE[1], PAPER_WHITE[2], int(a_val * 0.85)]
-            im.alpha_composite(Image.fromarray(dot_buf, "RGBA"))
+        draw_text(d, (56, 34), "東京都の寺と", 62, kind="serif_b", fill=WHITE, stroke=5)
+        draw_text(d, (56, 110), "除夜の鐘が届く範囲", 62, kind="serif_b", fill=WHITE, stroke=5)
+        self.draw_legend(d, 60, 206)
 
-        self.draw_night_motes(d, t, 0.65)
-
-        # 左側データ実測カウントアップ
-        c1_a = ramp(t, a + 0.15, 0.35)
-        n_temples = int(round(66285 * ease_out((t - (t_s1 + 0.30)) / 3.2)))
-        draw_text(d, (62, 128), "全国音響シミュレーション", 34, kind="sans_b", fill=ICE_BLUE, alpha=c1_a, stroke=4)
-        draw_text(d, (62, 184), "国土地理院 地図記号「寺院」", 26, kind="sans_b", fill=SILVER, alpha=c1_a, stroke=3)
-        draw_text(d, (62, 224), f"{n_temples:,}", 94, kind="sans_xb", fill=PAPER_WHITE, alpha=c1_a, stroke=6)
-        w_nt = get_font("sans_xb", 94).getlength(f"{n_temples:,}")
-        draw_text(d, (62 + w_nt + 14, 272), "か寺", 42, kind="serif_b", fill=LANTERN_GLOW, alpha=c1_a, stroke=5)
-
-        c2_a = ramp(t, t_s2 - 0.10, 0.35)
-        if c2_a > 0.01:
-            n_pop = int(round(12614 * ease_out((t - t_s2) / 2.2)))
-            d.line([(62, 356), (636, 356)], fill=(120, 122, 136, int(150 * c2_a)), width=2)
-            draw_text(d, (62, 378), "令和2年国勢調査 250mメッシュ", 26, kind="sans_b", fill=SILVER, alpha=c2_a, stroke=3)
-            if n_pop >= 10000:
-                s4 = f"{n_pop % 10000:04d}"
-                pop_str = f"1億{s4[0]},{s4[1:]}万人"
-            else:
-                pop_str = f"{n_pop:,}万人"
-            draw_text(d, (62, 420), pop_str, 70, kind="serif_b", fill=WHITE, alpha=c2_a, stroke=6)
-
-        # 音の減衰モデル小図（科学的精度の裏付け）
-        m_a = ramp(t, t_oto - 0.25, 0.40)
-        if m_a > 0.01:
-            mx0, my0, mw, mh = 62, 536, 566, 250
-            d.rounded_rectangle(
-                [mx0, my0, mx0 + mw, my0 + mh],
-                radius=12,
-                fill=PANEL_DARK + (int(232 * m_a),),
-                outline=(104, 106, 122, int(200 * m_a)),
-                width=2,
-            )
-            draw_text(d, (mx0 + 24, my0 + 20), "梵鐘の音響伝搬モデル", 27, kind="sans_b", fill=WHITE, alpha=m_a)
-            draw_text(d, (mx0 + 24, my0 + 56), "倍距離 -6 dB ＋ 空気吸収 ＋ 夜の暗騒音・建物遮音", 20, kind="sans_b", fill=MUTED, alpha=m_a)
-            # 減衰カーブ描画（田舎 vs ビル街）
-            gx0, gy0, gx1, gy1 = mx0 + 36, my0 + 104, mx0 + mw - 36, my0 + mh - 46
-            d.line([(gx0, gy1), (gx1, gy1)], fill=col_a(SILVER, 0.55 * m_a), width=2)
-            d.line([(gx0, gy0), (gx0, gy1)], fill=col_a(SILVER, 0.55 * m_a), width=2)
-            curve_u = ease((t - (t_oto - 0.05)) / 1.4)
-            n_seg = max(2, int(40 * curve_u))
-            pts_rural, pts_city = [], []
-            for k in range(n_seg):
-                frac = k / 39.0
-                xx = gx0 + (gx1 - gx0) * frac
-                y_r = gy0 + (gy1 - gy0) * (1.0 - math.exp(-1.5 * frac)) * 0.72
-                y_c = gy0 + (gy1 - gy0) * (1.0 - math.exp(-5.2 * frac)) * 0.94
-                pts_rural.append((xx, y_r))
-                pts_city.append((xx, y_c))
-            if len(pts_rural) >= 2:
-                d.line(pts_rural, fill=col_a(LANTERN_GLOW, m_a), width=4)
-                d.line(pts_city, fill=col_a(ANOMALY_RED, m_a), width=4)
-            draw_text(d, (gx1, gy0 + 18), "静かな郊外（遠くまで届く）", 19, kind="sans_b", fill=LANTERN_GLOW, anchor="ra", alpha=m_a)
-            draw_text(d, (gx1, gy1 - 10), "都心のビル街（急減衰）", 19, kind="sans_b", fill=RED_BRIGHT, anchor="rs", alpha=m_a)
-            draw_text(d, (gx0, gy1 + 10), "寺 0m", 18, kind="sans_b", fill=MUTED, alpha=m_a)
-            draw_text(d, (gx1, gy1 + 10), "距離", 18, kind="sans_b", fill=MUTED, anchor="ra", alpha=m_a)
-
-        if bloom_u > 0.35:
-            self.draw_legend(d, ramp(t, t_oto + 0.4, 0.35))
-
+        na = ramp(t, t_num - 0.25, 0.3)
+        if na > 0.01:
+            d.line([(56, 412), (640, 412)], fill=col_a(SILVER, 0.6 * na), width=2)
+            draw_text(d, (56, 426), "東京都で鐘が届く人は", 52, kind="sans_b", fill=WHITE, alpha=na, stroke=4)
+            k = pop(t, t_num - 0.1)
+            draw_text(d, (50, 486), "5人に1人", int(132 * k), kind="serif_b", fill=LANTERN_GLOW, alpha=na, stroke=8)
+            for i in range(5):
+                pa = ramp(t, t_num + 0.15 + 0.07 * i, 0.2)
+                draw_person(d, 100 + i * 112, 666, 84, MESH_OUTDOOR if i == 0 else MESH_SILENT_HI, pa)
+            draw_text(d, (56, 776), "屋外、計算の値 20.0%", 46, kind="sans_b", fill=SILVER, alpha=ramp(t, t_num + 0.5, 0.3), stroke=4)
         im.alpha_composite(ov)
         return im
 
-    # -------------------------------------------------------------------------
-    # Cut 3: 京都（一面が鐘） vs 東京（寺があるのに沈黙の中心） 2分割比較
-    # -------------------------------------------------------------------------
-    def render_cut3(self, t: float, a: float, b: float) -> Image.Image:
-        t_ky = self.at("kyoto_tokyo", "キョオトワ")
-        t_tyo = self.at("kyoto_tokyo", "トオキョオノ")
-        t_dark = self.at("kyoto_tokyo", "クラクヌケマス")
-
-        u_l = (t - a) / max(b - a, 1e-6)
-        u_r = max(0.0, (t - (t_tyo - 0.35)) / max(b - (t_tyo - 0.35), 1e-6))
-        zl = 1.0 + 0.08 * ease(u_l)
-        zr = 1.0 + 0.08 * ease(u_r)
-
-        left_bg = zoom_pan(self.kyoto_base, zl, 0.50, 0.50, out_size=(960, H))
-        right_bg = zoom_pan(self.tokyo_c_base, zr, 0.50, 0.50, out_size=(960, H))
-
-        r_rev = ease((t - (t_tyo - 0.45)) / 0.55)
-        if r_rev < 1.0:
-            right_bg = Image.fromarray((np.asarray(right_bg, np.float32) * (0.24 + 0.76 * r_rev)).astype(np.uint8))
-
-        base = Image.new("RGB", (W, H), BG_DARK)
-        base.paste(left_bg, (0, 0))
-        base.paste(right_bg, (960, 0))
-
-        def p_half(view: MapView, lat: float, lon: float, z_val: float, x_off: int) -> tuple[float, float]:
-            px, py = (float(v) for v in view.xy(lat, lon))
-            vw, vh = 960.0 / z_val, H / z_val
-            return x_off + (px - (960.0 - vw) / 2.0) * 960.0 / vw, (py - (H - vh) / 2.0) * H / vh
-
+    # カット 2: 調べ方は 1 文。全国の寺が北から灯り、音の計算の地図に替わる
+    def render_japan_method(self, t: float, a: float, b: float) -> Image.Image:
+        u = clamp01((t - a) / 1.5)
+        arr = np.asarray(self.jp_coast).copy()
+        n = int(len(self.jp_tx) * (0.25 + 0.75 * u))
+        x, y = self.jp_tx[:n], self.jp_ty[:n]
+        arr[y, x] = MESH_INDOOR
+        arr[np.clip(y + 1, 0, H - 1), x] = MESH_OUTDOOR
+        base = Image.fromarray(arr)
+        mix_u = ease((t - (a + 1.7)) / 0.9)
+        if mix_u > 0.0:
+            base = Image.blend(base, self.jp_ac, mix_u)
         im = base.convert("RGBA")
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
-
-        # 上部スクリム（パネル見出しの可読性確保）
-        scrim_h = 315
-        scrim = np.zeros((scrim_h, W, 4), dtype=np.uint8)
-        for yy in range(scrim_h):
-            scrim[yy, :, 0:3] = PANEL_DARK
-            u_sc = clamp01((scrim_h - yy) / 145.0) if yy > 170 else 1.0
-            scrim[yy, :, 3] = int(234 * (u_sc * u_sc * (3.0 - 2.0 * u_sc)))
-        im.alpha_composite(Image.fromarray(scrim, "RGBA"), (0, 0))
-
-        # 中央仕切り線＋同一スケールバッジ
-        d.line([(960, 0), (960, H - 30)], fill=col_a(SILVER, 0.78), width=3)
-        ba = ramp(t, a + 0.15, 0.30)
-        if ba > 0.01:
-            d.rounded_rectangle([720, 38, 1200, 92], radius=10, fill=PANEL_DARK + (int(242 * ba),), outline=col_a(SILVER, 0.78 * ba), width=2)
-            draw_text(d, (960, 65), "同一スケール・同一条件 250m 音響比較", 24, kind="sans_b", fill=PAPER_WHITE, anchor="mm", alpha=ba)
-
-        # 左: 京都盆地
-        la = ramp(t, a + 0.15, 0.35)
-        kx, ky = p_half(self.v_kyoto, 35.005, 135.776, zl, 0)
-        draw_sound_ripple(d, kx, ky, 150, PAPER_WHITE, (t - a) * 0.42, rings=3, alpha=la * 0.90)
-        draw_text(d, (64, 118), "京都盆地", 74, kind="serif_b", fill=PAPER_WHITE, alpha=la, stroke=6)
-        k_ky = pop(t, t_ky) if t >= t_ky else 1.0
-        draw_text(d, (382, 134), "一面の鐘", int(50 * k_ky), kind="serif_b", fill=LANTERN_GLOW, alpha=la, stroke=6)
-        draw_text(d, (66, 208), "盆地全体がいくつもの鐘の音に重なって包まれる", 25, kind="sans_b", fill=SILVER, alpha=la, stroke=3)
-        draw_pill_label(d, kx + 150, ky + 66, "京都中心部（寺院密集地）", 22, kind="sans_b", fill=PAPER_WHITE, outline=LANTERN_GLOW, alpha=la)
-
-        # 右: 東京中心
-        ra = ramp(t, t_tyo - 0.35, 0.35)
-        if ra > 0.01:
-            tx, ty = p_half(self.v_tokyo_c, 35.681, 139.740, zr, 960)
-            draw_text(d, (1016, 118), "東京中心", 74, kind="serif_b", fill=WHITE, alpha=ra, stroke=6)
-            k_tyo = pop(t, t_dark) if t >= t_dark else 1.0
-            draw_text(d, (1334, 134), "沈黙の中心", int(50 * k_tyo), kind="serif_b", fill=RED_BRIGHT, alpha=ra, stroke=6)
-            draw_text(d, (1018, 208), "青い点＝実在する寺院（寺はあるのに音が消える）", 25, kind="sans_b", fill=ICE_BLUE, alpha=ra, stroke=3)
-            if t >= t_dark - 0.25:
-                da = ramp(t, t_dark - 0.25, 0.25)
-                draw_target_ring(d, tx, ty, 78 * pop(t, t_dark - 0.25), ANOMALY_RED, alpha=da, pulse_phase=(t - t_dark) * 0.75, crosshair=True)
-                draw_pill_label(d, tx, ty + 114, "夜の騒音・ビル街で届かない", 24, kind="sans_b", fill=RED_BRIGHT, outline=ANOMALY_RED, alpha=da)
-
+        draw_text(d, (56, 250), "この動画は、全国の寺", 60, kind="serif_b", fill=WHITE, stroke=5)
+        draw_text(d, (50, 330), f"{self.n_temples:,}", 170, kind="serif_b", fill=LANTERN_GLOW, stroke=8)
+        draw_text(d, (56, 540), "か所で、鐘の音の", 60, kind="serif_b", fill=WHITE, stroke=5)
+        draw_text(d, (56, 620), "広がりを計算した", 60, kind="serif_b", fill=WHITE, stroke=5)
         im.alpha_composite(ov)
         return im
 
-    # -------------------------------------------------------------------------
-    # Cut 4: 東京湾岸ズーム（埋立地の静かな空白 ＋ ある地域の気配）
-    # -------------------------------------------------------------------------
-    def render_cut4(self, t: float, a: float, b: float) -> Image.Image:
-        t_bay = self.at("bay_void", "トオキョオワンガンノ")
-        t_ume = self.at("bay_void", "ウメタテチヤ")
-        t_aru = self.at("bay_void", "アル")
-        t_void = self.at("bay_void", "クウハクガ")
-
-        u = (t - a) / max(b - a, 1e-6)
-        z = 1.0 + 0.09 * ease(u)
-        cx_n = 0.52 + 0.03 * ease(u)
-        cy_n = 0.50 + 0.01 * ease(u)
-        base = zoom_pan(self.bay_base, z, cx_n, cy_n)
-
-        vw, vh = W / z, H / z
-        x0 = max(0.0, min(W - vw, W * cx_n - vw / 2.0))
-        y0 = max(0.0, min(H - vh, H * cy_n - vh / 2.0))
-
-        def p_bay(lat: float, lon: float) -> tuple[float, float]:
-            px, py = (float(v) for v in self.v_bay.xy(lat, lon))
-            return (px - x0) * W / vw, (py - y0) * H / vh
-
-        im = base.convert("RGBA")
+    # カット 3: 京都と東京を同じ縮尺で並べる
+    def render_kyoto_vs_tokyo(self, t: float, a: float, b: float) -> Image.Image:
+        t_tokyo = self.at("kyoto_tokyo", "トオキョオノ")
+        im = self.split_base.convert("RGBA")
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
-        self.draw_night_motes(d, t, 0.55)
-
-        # 左側タイポグラフィ
-        ha = ramp(t, a + 0.15, 0.35)
-        d.rounded_rectangle([62, 122, 424, 170], radius=8, fill=DATA_BLUE + (int(230 * ha),), outline=ICE_BLUE + (int(220 * ha),), width=2)
-        draw_text(d, (243, 146), "東京湾岸 250m 拡大地図", 25, kind="sans_b", fill=WHITE, anchor="mm", alpha=ha)
-
-        draw_text(d, (62, 196), "埋立地では", 86, kind="serif_b", fill=WHITE, alpha=ha, stroke=7)
-        k_ume = pop(t, t_ume) if t >= t_ume else 1.0
-        draw_text(d, (62, 304), "鐘が鳴らない", int(82 * k_ume), kind="serif_b", fill=ICE_BLUE, alpha=ha, stroke=7)
-
-        sub_a = ramp(t, t_ume + 0.25, 0.35)
-        if sub_a > 0.01:
-            d.rounded_rectangle([62, 430, 610, 520], radius=10, fill=PANEL_DARK + (int(235 * sub_a),), outline=ICE_BLUE + (int(220 * sub_a),), width=2)
-            draw_text(d, (88, 475), "新しい街に、寺は移らなかった", 32, kind="sans_b", fill=PAPER_WHITE, anchor="lm", alpha=sub_a)
-            draw_text(d, (66, 550), "白い点＝国土地理院の寺院（旧市街の縁で止まる）", 23, kind="sans_b", fill=SILVER, alpha=sub_a, stroke=3)
-
-        # 湾岸3地点の空白ラベル（字幕帯にかからない上〜中段に配置）
-        spots = [
-            ("江東湾岸", 35.642, 139.798, (0, 82), t_bay + 0.5),
-            ("浦安", 35.645, 139.908, (0, -80), t_ume + 0.1),
-            ("幕張", 35.648, 140.042, (0, -80), t_ume + 0.45),
-        ]
-        for nm, slat, slon, (dx, dy), t_s in spots:
-            sa = ramp(t, t_s, 0.30)
-            if sa > 0.01:
-                px, py = p_bay(slat, slon)
-                draw_target_ring(d, px, py, 24, ICE_BLUE, alpha=sa, pulse_phase=(t - t_s) * 0.55)
-                lx, ly = px + dx, py + dy
-                d.line([(px, py + (24 if dy > 0 else -24)), (lx, ly + (-22 if dy > 0 else 22))], fill=col_a(ICE_BLUE, 0.85 * sa), width=2)
-                draw_pill_label(d, lx, ly, nm, 28, kind="serif_b", fill=WHITE, outline=ICE_BLUE, alpha=sa)
-
-        # 「ある地域には」のシークレット・インセット（名称・数値は完全非公開）
-        sec_a = ramp(t, t_aru, 0.35)
-        if sec_a > 0.01:
-            ix0, iy0, iw, ih = W - 448, 622, 396, 268
-            d.rounded_rectangle(
-                [ix0, iy0, ix0 + iw, iy0 + ih],
-                radius=12,
-                fill=PANEL_DARK + (int(244 * sec_a),),
-                outline=ANOMALY_RED + (int(238 * sec_a),),
-                width=2,
-            )
-            ins_rgba = self.secret_inset.convert("RGBA")
-            ins_rgba.putalpha(int(248 * sec_a))
-            ov.alpha_composite(ins_rgba, (ix0 + 7, iy0 + 48))
-            d.rectangle([ix0 + 7, iy0 + 48, ix0 + 7 + 382, iy0 + 48 + 208], outline=col_a(SILVER, 0.35 * sec_a), width=1)
-            draw_text(d, (ix0 + iw / 2, iy0 + 24), "さらに「ある地域」にも巨大な空白", 22, kind="sans_b", fill=RED_BRIGHT, anchor="mm", alpha=sec_a)
-            if t >= t_void:
-                va = ramp(t, t_void, 0.25)
-                d.rounded_rectangle([ix0 + 98, iy0 + 196, ix0 + 298, iy0 + 240], radius=6, fill=PANEL_DARK + (int(232 * va),), outline=ANOMALY_RED + (int(230 * va),), width=2)
-                draw_text(d, (ix0 + 198, iy0 + 218), "地域名：非公開", 22, kind="sans_b", fill=PAPER_WHITE, anchor="mm", alpha=va)
-
+        d.line([(960, 0), (960, H - 36)], fill=WHITE + (235,), width=4)
+        draw_text(d, (56, 36), "京都", 110, kind="serif_b", fill=WHITE, stroke=7)
+        draw_text(d, (1016, 36), "東京", 110, kind="serif_b", fill=WHITE, stroke=7)
+        draw_pill_label(d, 960, 222, "同じ縮尺、同じ計算", 46, fill=WHITE, outline=SILVER, pad_x=26, pad_y=14)
+        ta = ramp(t, t_tokyo - 0.1, 0.35)
+        draw_text(d, (1250, 64), "鐘の届かない", 54, kind="sans_b", fill=WHITE, alpha=ta, stroke=5)
+        draw_text(d, (1250, 126), "紫色が広い", 54, kind="sans_b", fill=WHITE, alpha=ta, stroke=5)
         im.alpha_composite(ov)
         return im
 
-    # -------------------------------------------------------------------------
-    # Cut 5: 全国マップ回帰 ＋ 開いた問い ＋ 地理異変探索室の印
-    # -------------------------------------------------------------------------
-    def render_cut5(self, t: float, a: float, b: float) -> Image.Image:
-        t_q1 = self.at("question_1")
-        t_nan = self.at("question_1", "ナンワリニ")
-        t_q2 = self.at("question_2")
-        t_end = self.at("question_2", "キコエマスカ")
-
-        u = (t - a) / max(b - a, 1e-6)
-        z = 1.02 + 0.06 * ease(u)
-        base = zoom_pan(self.jp_ac, z, 0.54, 0.49)
-
-        vw, vh = W / z, H / z
-        x0 = max(0.0, min(W - vw, W * 0.54 - vw / 2.0))
-        y0 = max(0.0, min(H - vh, H * 0.49 - vh / 2.0))
-
-        def p_jp(lat: float, lon: float) -> tuple[float, float]:
-            px, py = (float(v) for v in self.v_jp.xy(lat, lon))
-            return (px - x0) * W / vw, (py - y0) * H / vh
-
-        im = base.convert("RGBA")
+    # カット 4: 東京の地図へ戻って、問いを 1 つ
+    def render_question(self, t: float, a: float, b: float) -> Image.Image:
+        t_ihen = self.at("anomaly", "オオミソカノ")
+        t_q = self.at("question")
+        t_naze = self.at("question", "ナゼ")
+        im = self._zoomed(self.tokyo_base, 1.035 - 0.035 * ease((t - a) / (b - a))).convert("RGBA")
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
-        self.draw_night_motes(d, t, 0.85)
 
-        # 全国主要都市に順次 `?` レーダーピン点灯（ネタバレなし・ラベル重なりゼロ配置）
-        pin_list = [
-            ("札幌", -18, 0),
-            ("仙台", 18, 0),
-            ("東京", 20, 4),
-            ("名古屋", 22, 26),
-            ("京都", -22, -22),
-            ("大阪", -22, 26),
-            ("福岡", -20, -4),
-        ]
-        for idx, (cname, dx, dy) in enumerate(pin_list):
-            tp = a + 0.25 + idx * 0.26
-            pa = ramp(t, tp, 0.25)
-            if pa > 0.01:
-                px, py = p_jp(*CITIES_JP[cname])
-                c_pin = ANOMALY_RED if cname == "東京" else LANTERN_GLOW
-                draw_target_ring(d, px, py, 10, c_pin, alpha=pa * 0.92, pulse_phase=(t - tp) * 0.55)
-                anc = "rm" if dx < 0 else "lm"
-                draw_text(d, (px + dx, py + dy), f"{cname} ？", 26, kind="sans_b", fill=WHITE, anchor=anc, alpha=pa * 0.96, stroke=4)
-
-        # 左側ヒーロー問いかけ
-        q1_a = ramp(t, t_q1 - 0.15, 0.35)
-        draw_text(d, (64, 132), "除夜の鐘は、日本人の", 52, kind="serif_b", fill=SILVER, alpha=q1_a, stroke=5)
-        k_nan = pop(t, t_nan) if t >= t_nan else 1.0
-        draw_text(d, (62, 206), "何割に届く？", int(96 * k_nan), kind="serif_b", fill=PAPER_WHITE, alpha=q1_a, stroke=8)
-
-        q2_a = ramp(t, t_q2 - 0.10, 0.35)
-        if q2_a > 0.01:
-            d.line([(64, 342), (648, 342)], fill=col_a(LANTERN_GLOW, 0.72 * q2_a), width=3)
-            draw_text(d, (64, 368), "大みそかの夜、あなたの家に", 48, kind="serif_b", fill=WHITE, alpha=q2_a, stroke=5)
-            draw_text(d, (64, 434), "鐘は聞こえますか？", 58, kind="serif_b", fill=LANTERN_GLOW, alpha=q2_a, stroke=6)
-
-        # 地理異変探索室プレート着地
-        t_seal = t_end - 0.15
-        if t >= t_seal:
-            sa = ramp(t, t_seal, 0.22)
-            ks = pop(t, t_seal)
-            bw, bh = int(586 * ks), int(124 * ks)
-            cx, cy = 64 + 293, 558 + 62
-            d.rectangle(
-                [cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2],
-                fill=CRIMSON_DARK + (int(240 * sa),),
-                outline=RED_BRIGHT + (int(248 * sa),),
-                width=4,
-            )
-            draw_text(d, (cx, cy - 2), "地理異変探索室", int(68 * ks), kind="serif_b", fill=WHITE, anchor="mm", alpha=sa)
-            draw_text(
-                d,
-                (66, 706),
-                "DEC 31 ACOUSTIC ANOMALY  //  66,285 TEMPLES",
-                24,
-                kind="sans_b",
-                fill=SILVER,
-                alpha=sa,
-                stroke=4,
-            )
-
+        ia = ramp(t, t_ihen - 0.15, 0.25)
+        if ia > 0.01:
+            d.rectangle([56, 60, 646, 150], fill=col_a(CRIMSON_DARK, 0.96 * ia), outline=col_a(RED_BRIGHT, ia), width=4)
+            draw_text(d, (351, 103), "大みそかの東京の異変", 54, kind="serif_b", fill=WHITE, anchor="mm", alpha=ia)
+        qa = ramp(t, t_q - 0.1, 0.3)
+        draw_text(d, (56, 214), "東京で、除夜の鐘が", 62, kind="serif_b", fill=WHITE, alpha=qa, stroke=5)
+        draw_text(d, (56, 296), "届かないのは", 62, kind="serif_b", fill=WHITE, alpha=qa, stroke=5)
+        za = ramp(t, t_naze - 0.1, 0.25)
+        draw_text(d, (46, 380), "なぜ？", int(200 * pop(t, t_naze - 0.1)), kind="serif_b", fill=LANTERN_GLOW, alpha=za, stroke=9)
+        sa = ramp(t, t_naze + 0.55, 0.3)
+        draw_text(d, (56, 700), "地理異変探索室", 64, kind="serif_b", fill=SILVER, alpha=sa, stroke=5)
         im.alpha_composite(ov)
         return im
 
     def render_cut_by_name(self, name: str, t: float) -> Image.Image:
         a, b = self.cuts[name]
         fn = {
-            "tokyo_donut": self.render_cut1,
-            "japan_scale": self.render_cut2,
-            "kyoto_vs_tokyo": self.render_cut3,
-            "bay_landfill": self.render_cut4,
-            "closing_question": self.render_cut5,
+            "tokyo_gap": self.render_tokyo_gap,
+            "japan_method": self.render_japan_method,
+            "kyoto_vs_tokyo": self.render_kyoto_vs_tokyo,
+            "question": self.render_question,
         }[name]
         return fn(t, a, b)
 
@@ -1205,43 +791,28 @@ class JoyaOpening:
         t0 = self.cuts[cur][0]
         if idx > 0 and t < t0 + 0.28:
             prev = names[idx - 1]
-            im = Image.blend(
-                self.render_cut_by_name(prev, self.cuts[prev][1] - 1.0 / FPS),
-                im,
-                ease((t - t0) / 0.28),
-            )
+            im = Image.blend(self.render_cut_by_name(prev, self.cuts[prev][1] - 1.0 / FPS), im, ease((t - t0) / 0.28))
 
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
-        self.draw_viewfinder(d, t)
 
-        # 字幕ピル
-        for l in self.lines:
-            if l["start"] - 0.04 <= t <= l["start"] + l["dur"] + 0.22:
-                s = l["text"]
-                size = 44
-                f = get_font("sans_b", size)
-                tw = f.getlength(s)
-                if tw > W - 160:
-                    size = int(size * (W - 160) / tw)
-                    tw = get_font("sans_b", size).getlength(s)
-                cy = 998
-                x0_p, y0_p = W / 2 - tw / 2 - 30, cy - size / 2 - 12
-                x1_p, y1_p = W / 2 + tw / 2 + 30, cy + size / 2 + 12
-                d.rounded_rectangle(
-                    [x0_p, y0_p, x1_p, y1_p],
-                    radius=12,
-                    fill=PANEL_DARK + (224,),
-                    outline=(112, 114, 128, 175),
-                    width=1,
-                )
-                draw_text(d, (W / 2, cy), s, size, kind="sans_b", fill=WHITE, anchor="mm", stroke=4)
+        # 字幕。長い行は読点で 2 行に割る
+        for k, l in enumerate(self.lines):
+            end = self.lines[k + 1]["start"] - 0.1 if k + 1 < len(self.lines) else l["start"] + l["dur"] + 0.4
+            if l["start"] - 0.05 <= t < end:
+                rows = wrap_subtitle(l["text"], SUB_SIZE, W - 160)
+                f = get_font("sans_b", SUB_SIZE)
+                tw = max(f.getlength(r) for r in rows)
+                step = SUB_SIZE + 14
+                y0 = 1034 - step * len(rows) - 14
+                d.rounded_rectangle([W / 2 - tw / 2 - 30, y0, W / 2 + tw / 2 + 30, 1034], radius=12, fill=PANEL_DARK + (230,))
+                for j, r in enumerate(rows):
+                    draw_text(d, (W / 2, y0 + 7 + step * j + step / 2), r, SUB_SIZE, kind="sans_b", fill=WHITE, anchor="mm", stroke=3)
                 break
 
-        # 画面下クレジット帯（VOICEVOX は含めない）
-        d.rectangle([0, H - 30, W, H], fill=PANEL_DARK + (255,))
-        d.line([(0, H - 30), (W, H - 30)], fill=col_a(ANOMALY_RED, 0.65), width=1)
-        draw_text(d, (W / 2, H - 15), CREDIT, 15, kind="sans_b", fill=SILVER, anchor="mm")
+        # 出典の帯 (本編の common.credit_bar と同じ高さと字の大きさ)。VOICEVOX は概要欄 (credits.txt) に書く
+        d.rectangle([0, H - 36, W, H], fill=PANEL_DARK + (255,))
+        draw_text(d, (W / 2, H - 18), CREDIT, 20, kind="sans_b", fill=SILVER, anchor="mm")
 
         im.alpha_composite(ov)
         return im.convert("RGB")
@@ -1249,15 +820,15 @@ class JoyaOpening:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stills", type=float, default=None, help="N秒ごとのコンタクトシートを書き出す")
-    ap.add_argument("--keyframes", action="store_true", help="各カットの代表原寸フレーム(1920x1080)を書き出す")
+    ap.add_argument("--stills", type=float, default=None, help="N 秒ごとの一覧を 1 枚に書く")
+    ap.add_argument("--at", type=float, nargs="+", default=None, help="その秒の原寸の 1 枚を out/keyframes/ に書く")
     ap.add_argument("--out", type=str, default=None)
     args = ap.parse_args()
 
     op = JoyaOpening()
 
     if args.stills:
-        ts = np.arange(0.5, op.total, args.stills)
+        ts = np.arange(0.0, op.total, args.stills)
         cols = 4
         rows = math.ceil(len(ts) / cols)
         sheet = Image.new("RGB", (cols * 480, rows * 270), BG_DARK)
@@ -1270,20 +841,13 @@ def main() -> None:
         print("Saved:", sp)
         return
 
-    if args.keyframes:
-        kf_dir = HERE / "out" / "keyframes"
+    if args.at:
+        kf_dir = Path(args.out) if args.out else (HERE / "out" / "keyframes")
         kf_dir.mkdir(parents=True, exist_ok=True)
-        picks = [
-            ("01_cut1_before.jpg", 4.4),
-            ("02_cut1_after.jpg", 7.1),
-            ("03_cut2_scale.jpg", 15.8),
-            ("04_cut3_split.jpg", 22.8),
-            ("05_cut4_bay.jpg", 28.8),
-            ("06_cut5_close.jpg", 37.6),
-        ]
-        for fn, t_s in picks:
-            op.frame(int(round(t_s * FPS))).save(kf_dir / fn, quality=92)
-            print("Saved:", kf_dir / fn)
+        for t_s in args.at:
+            fp = kf_dir / f"at_{t_s:05.2f}.jpg"
+            op.frame(int(round(t_s * FPS))).save(fp, quality=92)
+            print("Saved:", fp)
         return
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
