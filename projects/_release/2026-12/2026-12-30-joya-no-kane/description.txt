@@ -4,14 +4,14 @@
 ■ チャプター
 0:00 東京は寺が近いのに、鐘が届きにくい
 0:26 江戸の町と、鐘の聞こえる範囲
-1:55 鐘の音はどこまで届くのか
-5:41 日本に寺はいくつあるのか
-7:41 いちばん近い寺までの距離で測る
-9:50 鐘が重なり合う街、京都と港区
-11:51 寺が消えた県、鹿児島
-13:45 寺から遠い街、沖縄と埋立地
-16:07 街の音と建物を加えると、順位はどうなる？
-20:19 いま鳴る鐘の歴史と、あなたの街
+0:41 鐘の音はどこまで届くのか
+3:46 日本に寺はいくつあるのか
+5:45 いちばん近い寺までの距離で測る
+7:55 鐘が重なり合う街、京都と港区
+9:56 寺が消えた県、鹿児島
+11:49 寺から遠い街、沖縄と埋立地
+14:12 街の音と建物を加えると、順位はどうなる？
+18:23 いま鳴る鐘の歴史と、あなたの街
 
 チャンネル登録と高評価をいただけるとうれしいです。あなたの家で除夜の鐘は聞こえますか。調べてほしい街の異変も、コメント欄で教えてください。
 
@@ -40,7 +40,6 @@
 ・大熊恒靖「梵鐘の音」（騒音制御 24巻3号、2000年） https://www.jstage.jst.go.jp/article/souonseigyo1977/24/3/24_3_183/_article
 ・R. Shima, A. Tamura「Survey on sound environment of the central part of Odawara」（J. Acoust. Soc. Jpn. (E) 14(3)、1993年） https://www.jstage.jst.go.jp/article/ast1980/14/3/14_3_181/_article
 ・アラスカ大学フェアバンクス校「Jets in the Living Room? Blame Inversions」 https://www.gi.alaska.edu/alaska-science-forum/jets-living-room-blame-inversions
-・環境省「騒音に係る環境基準について」 https://www.env.go.jp/kijun/oto1-1.html
 ・知恩院「除夜の鐘」（霊巌上人の配慮の一文は引用） https://www.chion-in.or.jp/special/joya
 ・島田裕巳「NHKが大復活させた「大晦日のしきたり」の正体」（プレジデントオンライン、2019年12月31日） https://president.jp/articles/-/30959
 ・小水流一樹「鹿児島における廃仏毀釈の思想的原動力」（黎明館 調査研究報告） https://www.pref.kagoshima.jp/ab23/reimeikan/siroyu/documents/6757_20220518103741-1.pdf
@@ -54,7 +53,6 @@
 
 ■ 写真と絵（Wikimedia Commons。切り抜き、縮小、明るさを調整）
 ・日本橋雪中（東都名所） / 歌川広重 / パブリックドメイン https://commons.wikimedia.org/?curid=160185329
-・安養寺の鐘楼（東京都武蔵野市） / Asanagi / CC0 https://commons.wikimedia.org/?curid=181197667
 ・Shōgan-ji temple, Kumagaya - Dec 31, 2023 / Nori Norisa / CC BY 2.0 https://commons.wikimedia.org/?curid=143665597
 ・知恩院の大鐘（撮影者不詳） / Rijksmuseum / CC0 https://commons.wikimedia.org/?curid=149111813
 ・Rinkacho, Higashiyama Ward, Kyoto - panoramio (2)（知恩院の除夜の鐘） / Fumihiko Ueno / CC BY 3.0 https://commons.wikimedia.org/?curid=53779803

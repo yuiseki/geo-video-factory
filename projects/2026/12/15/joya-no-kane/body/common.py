@@ -302,6 +302,8 @@ class Canvas:
 
     def step(self, n, total):
         """羅列の進み具合 (n/total) を右上に出し続ける。"""
+        if n < 1:
+            return
         self.text(W - 70, 40, f"{n}/{total}", 72, WHITE, "black", "ra", 1.0, 4)
 
     def number(self, x, y, value, unit, size=170, color=WHITE, alpha=1.0, anchor="l", unit_size=None, pre=""):

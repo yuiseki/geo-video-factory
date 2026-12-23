@@ -41,7 +41,6 @@ PHOTOS = {
     "haibutsu_bell": ("Nagane Tanaka Haibutsu Kishaku.jpg", "第6章 廃仏毀釈"),
     "toyosu": ("Toyosu mansions.jpg", "第7章 豊洲"),
     "toyosu_wide": ("Toyosu IMG 5517.jpg", "第7章 豊洲"),
-    "bell_tokyo": ("Anyo-ji bell tower 2025-08-03.jpg", "第1章 東京の寺の鐘楼"),
 }
 # Commons の日付が撮影日や刊行年でない物。根拠は調べた記録にある
 DATES = {
