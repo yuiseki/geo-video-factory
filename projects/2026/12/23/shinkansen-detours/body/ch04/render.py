@@ -165,12 +165,12 @@ def ohno(t, s):
         q0 = C.ramp(t, t_m2a)
         C.quote(d, (160, 290, 1760, 730), ['「全く事実と逆である」', '「国鉄の計画のとおり技術的にぎりぎりの線まで', '　北へ上げるだけでよろしい」（大野伴睦の言葉として）'],
                 '1964年6月2日 衆議院予算委員会　国鉄副総裁 磯崎叡の答弁', [C.ramp(t, v.at('事実は逆だ')) if q0 > 0.5 else q0 * 0.02 + 0.02, C.ramp(t, v.at('国鉄の計画どおりでよい')), C.ramp(t, v.at('国鉄の計画どおりでよい'))])
-        C.text(d, (W / 2, 820), '大野伴睦は、国鉄の計画のほうに付いた', 56, C.WHITE, 'black', 'mm', C.ramp(t, v.at('あいだに入った側')), 6)
+        C.text(d, (W / 2, 820), '答弁では、大野伴睦は国鉄の計画のほうに付いた', 56, C.WHITE, 'black', 'mm', C.ramp(t, v.at('あいだに入った側')), 6)
     return im
 
 
 def sprinkler(t, s):
-    """模式図: 乾いた雪は舞い上がって床下に付き、落ちて石をはね上げる。濡れた雪は舞い上がらない。"""
+    """模式図: 乾いた雪は舞い上がって床下に付き、落ちて石をはね上げる。濡れた雪は舞い上がりにくい。"""
     im = C.backdrop()
     d = C.draw(im)
     title(d, 2)
@@ -200,7 +200,7 @@ def sprinkler(t, s):
                     xx = cx - 330 + i * 110
                     g = (s * 1.5 + i * 0.3) % 1
                     d.arc((xx - 60 * g, y0 - 30 - 110 * g, xx + 60 * g, y0 - 30 + 30), 180, 360, fill=C.rgba(C.SNOW, 1 - g), width=5)
-            C.text(d, (cx, 390), '舞い上がらない', 46, C.SNOW, 'black', 'mm', C.ramp(t, t_m3b))
+            C.text(d, (cx, 390), '舞い上がりにくい', 46, C.SNOW, 'black', 'mm', C.ramp(t, t_m3b))
             C.text(d, (cx, 800), 'スプリンクラーの役目は「雪を濡らす」', 44, C.WHITE, 'sans', 'mm', C.ramp(t, v.at('雪を濡らすこと')))
     d.line((W / 2, 290, W / 2, 860), fill=C.rgba(C.MUTED), width=3)
     C.text(d, (W - 60, 260), '模式図', 36, C.SOFT, 'sans', 'rm')

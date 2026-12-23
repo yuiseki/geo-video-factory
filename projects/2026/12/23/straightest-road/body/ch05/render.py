@@ -27,7 +27,7 @@ t_may = v.at('原野を切り開く')
 t_era = v.at('この時代')
 t_kita = v.at('続く北見道路')
 t_mon = v.at('砂川市の神社')
-t_29 = v.at('29キロの直線は')
+t_29 = v.at('29キロの直線の大部分は')
 t_next = v.at('では、十勝の')
 
 R12F = [(la, lo) for lo, la in D['r12full']]
@@ -123,7 +123,7 @@ def convicts(t, s):
     d = C.draw(im)
     C.plate(d, x, y, '樺戸集治監（月形町）', 46, side='l')
     C.text(d, (110, 330), '工事を担ったのは', 56, C.WHITE, 'black', 'ls', stroke=6)
-    C.text(d, (110, 440), '樺戸集治監の囚人たち', 76, C.WHITE, 'black', 'ls', C.ramp(t, v.at('樺戸集治監に') - 0.2), 7)
+    C.text(d, (110, 440), '樺戸と空知の集治監の囚人たち', 76, C.WHITE, 'black', 'ls', C.ramp(t, v.at('樺戸と空知の') - 0.2), 7)
     if t >= t_may:
         C.text(d, (110, 640), '5月 着工', 84, C.WHITE, 'black', 'ls', C.ramp(t, v.at('5月に着工') - 0.2), 7)
         C.text(d, (110, 760), '8月 開通', 84, C.R12, 'black', 'ls', C.ramp(t, v.at('8月に開通') - 0.2), 7)
@@ -173,7 +173,7 @@ def monument(t, s):
     C.text(d, (110, 530), '工事の犠牲者を慰める', 52, C.WHITE, 'black', 'ls', C.ramp(t, v.at('犠牲者を慰める') - 0.2), 6)
     if t >= t_29 - 0.2:
         C.num(d, 110, 790, C.count((t - t_29) / 2.2, 29.4), 'km', 170, C.R12)
-        C.text(d, (110, 880), 'その道の上に引かれた直線', 52, C.WHITE, 'black', 'ls', stroke=6)
+        C.text(d, (110, 880), '直線の大部分は、その道の上', 52, C.WHITE, 'black', 'ls', stroke=6)
     return im
 
 

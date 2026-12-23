@@ -86,7 +86,7 @@ def high(t, s):
     box = (120, 210, 1380, 800)
     S.mountain(im, box=box, show=(0, 0, 0), labels=False, zr=(380, 1100))
     d = C.draw(im)
-    z = C.lerp(470, 665, C.seg(t, L[6] + 0.6, v.at('短くしました') + 0.2))
+    z = C.lerp(470, 676, C.seg(t, L[6] + 0.6, v.at('短くしました') + 0.2))
     km = float(np.interp(z, S._MZ, S._MW))
     cx, kx = (box[0] + box[2]) / 2, (box[2] - box[0]) / 30.0
     y = box[3] - (box[3] - box[1]) * (z - 380) / 720
@@ -122,9 +122,9 @@ def cost(t, s):
     else:
         s2 = t - L[9]
         C.text(d, (960, 250), '清水トンネル 9,702m（1931年）', 60, kind='serif', anchor='mm', a=C.ramp(s2, 0.1))
-        C.bignum(d, 560, 500, '日本一', 220, C.OLD, C.ramp(t, v.at('日本一、世界') - 0.3))
+        C.bignum(d, 560, 500, '日本一', 220, C.OLD, C.ramp(t, v.at('日本一、鉄道') - 0.3))
         C.bignum(d, 1360, 500, '世界9位', 220, a=C.ramp(t, v.at('世界でも9番目') - 0.3))
-        C.text(d, (960, 700), '当時の長さの順位', 46, C.SOFT, anchor='mm', a=C.ramp(s2, 0.4))
+        C.text(d, (960, 700), '鉄道トンネルの、当時の長さの順位', 46, C.SOFT, anchor='mm', a=C.ramp(s2, 0.4))
     return im
 
 
@@ -187,7 +187,7 @@ if __name__ == '__main__':
     C.chapter(4, '1931年には、なぜ長いトンネルを掘らなかった？', [
         (0, why, f'{C.CREDIT_JSCE}  |  {C.CREDIT_MAP}'), (L[2], twice, C.CREDIT_JSCE),
         (L[4], snow, f'{C.CREDIT_NIIGATA}  |  {C.CREDIT_MAP}'), (L[5], tech, f'{C.CREDIT_JSCE}  |  {C.CREDIT_MAP}'),
-        (L[6], high, f'{C.CREDIT_NIIGATA}  |  長さと高さ: 土木学会関東支部'),
+        (L[6], high, f'{C.CREDIT_NIIGATA}  |  長さ: 土木学会関東支部  |  高さ: 土木学会誌 50巻9号（1965年）の図'),
         (L[8], cost, f'工期と順位: 土木学会関東支部  |  殉職者 44 名: {C.CREDIT_NIIGATA}  |  {C.CREDIT_MAP}'),
         (L[10], electric, f'{C.CREDIT_JSCE}  |  {C.CREDIT_MAP}'), (L[12], yukiguni, '引用: 川端康成『雪国』'),
         (L[14], tunnel, f'{C.CREDIT_NIIGATA}  |  {C.CREDIT_MAP}')], v)

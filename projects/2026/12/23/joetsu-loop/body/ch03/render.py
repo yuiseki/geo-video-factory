@@ -64,7 +64,7 @@ def later(t, s):
     d = C.draw(im)
     C.dot(im, x0, y, 16, C.WHITE)
     C.text(d, (x0, y + 60), '1961年', 64, anchor='ma')
-    C.text(d, (x0, y + 140), '22km の案を見送る', 44, C.SOFT, anchor='ma')
+    C.text(d, (x0, y + 140), '複線化の工事が始まる', 44, C.SOFT, anchor='ma')
     C.dot(im, x0 + (x1 - x0) * g, y, 16, C.SHIN)
     C.text(d, (x0 + (x1 - x0) * g, y + 60), f'{1961 + 21 * g:.0f}年', 64, C.SHIN, anchor='ma')
     C.bignum(d, 960, 360, f'{21 * g:.0f}年後', 250, stroke=0)
@@ -91,13 +91,13 @@ def daishimizu(t, s):
 def three(t, s):
     """3 本のトンネルを山の模式図に並べる。新しいほど低く、長い。"""
     im = C.blank()
-    ts = [L[11] + 0.2, v.at('新清水トンネルが約600') - 0.6, v.at('大清水トンネルが約525') - 0.6]
+    ts = [L[11] + 0.2, v.at('新清水トンネルが約618') - 0.6, v.at('大清水トンネルが約525') - 0.6]
     if t < L[12]:
         ts = [L[11] + 0.2, L[11] + 0.9, L[11] + 1.6]
     gs = [C.seg(t, L[11] + 0.2 + 0.6 * i, L[11] + 1.4 + 0.6 * i) for i in range(3)]
     seg, Y = S.mountain(im, box=(160, 190, 1500, 800), show=(1, 1, 1), grow=gs, labels=False, zr=(380, 1100))
     d = C.draw(im)
-    hs = [v.at('清水トンネルが約665') - 0.2, v.at('新清水トンネルが約600') - 0.2, v.at('大清水トンネルが約525') - 0.2]
+    hs = [v.at('清水トンネルが約676') - 0.2, v.at('新清水トンネルが約618') - 0.2, v.at('大清水トンネルが約525') - 0.2]
     for i, ((name, year, km, z, col), sg) in enumerate(zip(S.TUNNELS, seg)):
         y = 250 + 190 * i
         a = C.ramp(t, L[11] + 0.4 + 0.6 * i)
@@ -138,4 +138,4 @@ if __name__ == '__main__':
     C.chapter(3, '国鉄が見送った、22キロのトンネルとは？', [
         (0, plans, f'{SUG}  |  {C.CREDIT_MAP}'), (L[8], later, f'{SUG}  |  1982年の開業: 土木学会関東支部'),
         (L[9], daishimizu, f'長さ 22,221 m: 土木学会関東支部  |  当時世界最長: Wikipedia「清水トンネル」  |  {C.CREDIT_MAP}'),
-        (L[11], three, f'{C.CREDIT_JSCE}'), (L[14], era, C.CREDIT_MAP)], v, progress)
+        (L[11], three, f'{SUG}  |  大清水トンネル: 土木学会関東支部  |  新清水トンネルの標高は計算'), (L[14], era, C.CREDIT_MAP)], v, progress)

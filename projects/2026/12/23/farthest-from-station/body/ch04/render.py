@@ -29,7 +29,7 @@ L_KADE = np.array([KOHAGURA, (127.692, 26.211), (127.697, 26.222), (127.705, 26.
 L_ITO = np.array([KOKUBA, (127.712, 26.185), (127.735, 26.165), (127.722, 26.152), (127.690, 26.135), ITOMAN])
 t_1914, t_3 = v.at('1914年に開業'), v.at('那覇から、与那原')
 t_44, t_45, t_post = v.at('ところが、1944年'), v.at('1945年3月'), v.at('戦後、沖縄県営')
-t_03, t_58, t_q = v.at('沖縄に再び鉄道'), v.at('鉄道の無い時代'), v.at('では、沖縄市の駅')
+t_03, t_58, t_q = v.at('沖縄に再び鉄道'), v.at('鉄道の無い時代'), v.at('では、いまの沖縄市')
 t_end, t_19, t_17, t_13 = v.at('県営鉄道の終点'), v.at('ゆいレールは、2019年'), v.at('いまのゆいレール'), v.at('それでも、沖縄市')
 
 
@@ -82,7 +82,7 @@ def kenei(t, s):
     if t_44 <= t < t_45 + 1.5:
         x, y = OKI.pt(NAHA)
         r = 34 + 10 * math.sin((t - t_44) * 6)
-        d.ellipse((x - r, y - r, x + r, y + r), outline=C.rgba(C.FAR, C.ramp(t, v.at('那覇駅が焼け'))), width=8)
+        d.ellipse((x - r, y - r, x + r, y + r), outline=C.rgba(C.FAR, C.ramp(t, v.at('那覇駅が大きな'))), width=8)
     C.shade(im, (40, 150, 820, 900), 0.86)
     d = C.draw(im)
     label(d, (90, 180), '沖縄県営鉄道', 64, C.GONE)
@@ -105,7 +105,7 @@ def kenei(t, s):
     elif t < t_45:
         big(d, (80, 270), '1944年10月', 110)
         label(d, (90, 450), '空襲で', 60, a=C.ramp(t, v.at('空襲で')))
-        big(d, (80, 540), '那覇駅が焼失', 96, C.FAR, C.ramp(t, v.at('那覇駅が焼け')))
+        big(d, (80, 540), '那覇駅に大きな被害', 80, C.FAR, C.ramp(t, v.at('那覇駅が大きな')))
     elif t < t_post:
         big(d, (80, 270), '1945年3月', 110)
         big(d, (80, 450), '運行が止まる', 96, C.GONE, C.ramp(t, v.at('列車の運行')))
@@ -127,33 +127,31 @@ def yui(t, s):
     big(d, (80, 270), '2003年 開業', 110, a=C.ramp(t, v.at('2003年')))
     if t >= t_58 - 0.3:
         C.timeline(d, 170, 700, 560, 1945, 2003, [(1945, '運行停止'), (2003, 'ゆいレール')], (t - t_58 + 0.2) / 1.6, C.FAR, 50)
-        big(d, (80, 660), C.count((t - t_58) / 1.4, 58) + '年', 150, C.FAR, C.ramp(t, t_58))
+        big(d, (80, 635), C.count((t - t_58) / 1.4, 58) + '年', 150, C.FAR, C.ramp(t, t_58))
         label(d, (90, 860), '鉄道の無い時代', 44, a=C.ramp(t, t_58 + 0.6), anchor='lm')
     return im
 
 
 def question(t, s):
-    """沖縄市の駅は戦争で消えたのか → そうではない。嘉手納線の終点は嘉手納。"""
+    """いまの沖縄市に県営鉄道の駅はあったか → 無い。来ていたのは馬車軌道 (泡瀬)。嘉手納線の終点は嘉手納。"""
     cam = C.move(OKI, C.Cam(26.33, 127.78, 4200, 1300, 540), s / 2.5)
     im, d = omap(cam, t, yui=0.0)
     C.pin(d, *cam.pt(KADENA), '嘉手納（終点）', side='l', a=C.ramp(t, t_end), col=C.GONE, size=44, dot=12)
     C.pin(d, *cam.pt(CITY['centre']), '沖縄市', side='r', col=C.FAR, size=48, dot=12)
-    if t >= t_end + 1.5:
-        C.path(d, cam, [KADENA, CITY['centre']], C.WHITE, 5, C.ease((t - t_end - 1.5) / 1.2), dash=(8, 10))
     C.shade(im, (40, 150, 800, 900), 0.86)
     d = C.draw(im)
     if t < t_end:
-        label(d, (90, 190), '沖縄市の駅は', 60)
-        big(d, (80, 290), '戦争で', 120)
-        big(d, (80, 440), '消えた？', 120, C.FAR, C.ramp(s, 1.6, 0.2))
-        big(d, (80, 650), 'そうではない', 100, C.WHITE, C.ramp(t, v.at('実は、そうでは')))
+        label(d, (90, 190), 'いまの沖縄市に', 60)
+        big(d, (80, 290), '県営鉄道の', 112)
+        big(d, (80, 440), '駅はあった？', 104, C.FAR, C.ramp(s, 1.6, 0.2))
+        big(d, (80, 650), '無かった', 120, C.WHITE, C.ramp(t, v.at('実は、ありません')))
     else:
         label(d, (90, 190), '県営鉄道の終点は', 56)
         big(d, (80, 280), '嘉手納', 150, C.GONE)
-        label(d, (90, 520), 'いまの沖縄市には', 56, a=C.ramp(t, v.at('いまの沖縄市には')))
-        big(d, (80, 610), 'もともと', 100, a=C.ramp(t, v.at('もともと駅が')))
-        big(d, (80, 740), '駅が無かった', 100, C.FAR, C.ramp(t, v.at('もともと駅が') + 0.5))
-    label(d, (840, 860), '県営鉄道の線は模式図', 40, C.SOFT)
+        label(d, (90, 520), 'いまの沖縄市に来たのは', 56, a=C.ramp(t, v.at('いまの沖縄市まで')))
+        big(d, (80, 610), '馬が引く', 100, a=C.ramp(t, v.at('馬が車両')))
+        big(d, (80, 740), '馬車軌道', 130, C.FAR, C.ramp(t, v.at('馬車軌道でした')))
+    label(d, (840, 790), '県営鉄道の線は模式図', 40, C.SOFT)
     return im
 
 

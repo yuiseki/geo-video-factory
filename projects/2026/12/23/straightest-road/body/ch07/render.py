@@ -127,7 +127,7 @@ def weak(t, s):
     C.text(d, (140, 320), 'まっすぐすぎる道の弱点', 76, C.WHITE, 'black', 'ls')
     C.text(d, (x1, 730), '破線: 長い直線', 44, C.SOFT, anchor='rs')
     C.text(d, (140, 800), '付け替えで、長い直線をわざと避けた', 60, C.WHITE, 'black', 'ls', C.ramp(t, t_avoid + 0.6))
-    C.text(d, (140, 890), '運転する人の退屈と疲れを防ぐ', 60, C.WHITE, 'black', 'ls', C.ramp(t, t_tired))
+    C.text(d, (140, 890), '運転する人の退屈と疲れを防ぐため、とされる', 60, C.WHITE, 'black', 'ls', C.ramp(t, t_tired))
     C.text(d, (x1, 320), '模式図', 40, C.SOFT, anchor='rs')
     return im
 

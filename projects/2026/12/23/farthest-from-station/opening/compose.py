@@ -194,7 +194,7 @@ def s10(t, s):
     if cam.k < 2000:
         C.path(d, cam, LINE, C.FAR, 9)
         C.pin(d, *cam.pt(MT), '', col=C.FAR, dot=12)
-    label(d, (90, 180), '南鳥島にいる人', 68)
+    label(d, (90, 180), '南鳥島に数えられた人', 68)
     big(d, (80, 270), '9人', 330, C.FAR, C.ramp(s, 1.0, 0.2))
     label(d, (90, 720), '2020年 国勢調査', 52, a=C.ramp(s, 2.0))
     return im

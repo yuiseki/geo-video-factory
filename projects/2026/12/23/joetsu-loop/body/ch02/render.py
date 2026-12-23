@@ -55,8 +55,8 @@ def longer(t, s):
         y = 300 + 220 * i
         g = C.seg(s, 0.1 + 0.5 * i, 1.0 + 0.5 * i)
         C.text(d, (200, y - 36), name, 50, anchor='lm')
-        C.bar(d, 200, y, 95 * km * g, 90, col)
-        C.text(d, (200 + 95 * km * g + 26, y + 45), f'{km * g:.1f}km', 110, col, 'black', 'lm')
+        C.bar(d, 200, y, 88 * km * g, 90, col)
+        C.text(d, (200 + 88 * km * g + 26, y + 45), f'{km * g:.1f}km', 110, col, 'black', 'lm')
     d.line((200, 240, 200, 640), fill=C.WHITE, width=4)
     C.bignum(d, 960, 780, 'およそ1.4倍', 150, a=C.ramp(t, v.at('およそ1.4倍') - 0.3), stroke=0)
     return im
@@ -85,7 +85,7 @@ def summit(t, s):
     d = C.draw(im)
     a = C.ramp(t, v.at('58メートル低く') - 0.3)
     x = 960
-    y0, y1 = Y(665), Y(600)
+    y0, y1 = Y(676), Y(618)
     d.line((x, y0, x, y1), fill=C.rgba(C.WHITE, a), width=8)
     C.bignum(d, 520, 400, '58m 低い', 150, a=a, anchor='mm')
     b = C.ramp(t, L[7] + 0.2)
@@ -166,5 +166,5 @@ if __name__ == '__main__':
     C.chapter(2, '新潟へ向かう列車は、どこを通る？', [
         (0, single, f'{SUG}  |  {C.CREDIT_MAP}'), (L[2], newline, f'{C.CREDIT_NIIGATA}  |  {C.CREDIT_MAP}'),
         (L[4], longer, f'長さ: {C.CREDIT_NIIGATA}'), (L[5], lower, C.CREDIT_CALC),
-        (L[6], summit, f'58 m: {SUG}  |  最高点: 土木学会関東支部'), (L[8], below, f'{C.CREDIT_NIIGATA}  |  {C.CREDIT_MAP}'),
+        (L[6], summit, f'58 m: {SUG}  |  清水トンネルは同じ資料の図、新清水トンネルは計算'), (L[8], below, f'{C.CREDIT_NIIGATA}  |  {C.CREDIT_MAP}'),
         (L[10], stairs, f'標高差 70.7 m、486 段、「日本一のモグラ駅」: {C.CREDIT_NIIGATA}'), (L[12], split, C.CREDIT_MAP)], v)

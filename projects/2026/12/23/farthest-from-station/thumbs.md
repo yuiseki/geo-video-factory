@@ -1,5 +1,7 @@
 # サムネイルの候補 (Packaging、6 案)
 
+2026-12-23 に、本編に合わせて v5 の型で 3 枚を作り直した。公開に使うのは projects/_release/2026-12/2026-12-26-farthest-from-station/thumbnails/v5/ と titles.md で、下の 6 案は古い記録。
+
 6 案とも `packaging/thumbs.py` で実データ (`tmp/.cache/farthest-from-station/mesh_station_dist.parquet`、`station.2026-07-31.parquet`、`prefectures.parquet`、`municipalities.parquet`) から 1280×720 で描画し、`thumbnails/candidates/` に保存した。縮小一覧 `thumbnails/candidates/_small.png` でスマホ一覧サイズでの視認性も確認済み。
 
 ## 守ること

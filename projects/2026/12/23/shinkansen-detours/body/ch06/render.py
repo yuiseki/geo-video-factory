@@ -125,7 +125,7 @@ def niigata(t, s):
         q = v.at('長さ22キロ')
         C.number(d, (80, 600), C.count((t - q) / 0.9, 22), 'km', 230, C.WHITE, C.ramp(t, q))
         C.text(d, (80, 700), '1982年に開通', 56, C.WHITE, 'black', 'lm', C.ramp(t, t_world + 0.5), 5)
-        C.text(d, (80, 790), '当時、世界でいちばん長いトンネル', 46, C.WHITE, 'black', 'lm', C.ramp(t, v.at('世界でいちばん長い')), 5)
+        C.text(d, (80, 790), '当時、世界最長の山岳鉄道トンネル', 46, C.WHITE, 'black', 'lm', C.ramp(t, v.at('世界でいちばん長い')), 5)
         C.text(d, (80, 880), '白い線: 上毛高原〜越後湯沢の線路', 38, C.SOFT, 'sans', 'lm', 1, 5)
     return im
 
