@@ -51,7 +51,7 @@
 - three-dates (18/christmas-timezone、第 1 章): 東京、パゴパゴ、キリティマティ島の時計と日付の札。0 は日付を伏せる。4 は 19:00〜20:00 の帯で 3 色がそろう。公開は 12 月 25 日 18:00 なので「今夜」は 2026 年 12 月 25 日。概要欄に日付を書く。時刻は IANA Time Zone Database 2026f。
 - hours-49 (同、第 2 章): 横軸を日本時間にした帯。キリティマティ島 24 日 19:00 から、パゴパゴなどの 26 日 20:00 まで。5 は日本の 25 日の終わりから右へ「？時間」で、答えの 20 を出さない。418 地点の暮らしの暦で数えた、と概要欄に書く。
 
-## railways.py (5 本)。パスは projects/_ideas/ から
+## railways.py (5 本)。パスは projects/2026/12/23/ から
 
 書き出す順: hokuriku-detour (最初に必ず仕上げる。12 月 23 日に使う)、loop-line、sekigahara、route12、ogasawara。
 
@@ -89,7 +89,7 @@
 
 ## shinkansen.py (12 月 22 日の夜に足した 5 本)
 
-題と台詞は stories.txt の末尾の 5 つ。題は「なぜ」か、答えが数になる問い。railways.py の部品を import して使い、新しいファイル shinkansen.py に書く (railways.py は変えない)。render.py は、この 5 本だけ shinkansen.py を読む。下絵は projects/_ideas/shinkansen-detours/trial/out の s_ で始まる PNG、線と駅は tmp/.cache/route-terrain/ の shinkansen_tracks.json と shinkansen_detours.json。書き出す順は、kanmon、longest-gap、shortest-gap、tokaido-gap、tokyo-nagoya。
+題と台詞は stories.txt の末尾の 5 つ。題は「なぜ」か、答えが数になる問い。railways.py の部品を import して使い、新しいファイル shinkansen.py に書く (railways.py は変えない)。render.py は、この 5 本だけ shinkansen.py を読む。下絵は projects/2026/12/23/shinkansen-detours/trial/out の s_ で始まる PNG、線と駅は tmp/.cache/route-terrain/ の shinkansen_tracks.json と shinkansen_detours.json。書き出す順は、kanmon、longest-gap、shortest-gap、tokaido-gap、tokyo-nagoya。
 
 - 台詞 0 の画は 5 本で互いに変える。5 本は問いがつながっている (前の回の最後の問いに、次の回が答える)。
 - 駅の間の長さは OpenStreetMap の線から測った値で、時刻表の営業キロとは違うことを、概要欄に書く。

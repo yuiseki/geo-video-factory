@@ -325,7 +325,7 @@ def base_file(name):
 
 
 def dem(z):
-    sys.path.insert(0, str(REPO / "projects/_ideas/shinkansen-detours/trial"))
+    sys.path.insert(0, str(REPO / "projects/2026/12/23/shinkansen-detours/trial"))
     import terrain
 
     def offline(url):

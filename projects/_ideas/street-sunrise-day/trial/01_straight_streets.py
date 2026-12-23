@@ -4,7 +4,7 @@
   straightest-road の中間データ (OSM 日本 2026-08-31 から作った、まっすぐな区間と、隣り合う区間の対)
     REPO/tmp/.cache/straightest-road/segments.parquet
     REPO/tmp/.cache/straightest-road/pairs_g400_a1.5_o30.parquet
-  (作り方は projects/_ideas/straightest-road/trial/01_extract_segments.py と 02_chain_straight.py)
+  (作り方は projects/2026/12/23/straightest-road/trial/01_extract_segments.py と 02_chain_straight.py)
   国勢調査 2020 の 500 m マスの人口 (estat-census-mesh-500m-2020 の T001101)
 
 方法:
