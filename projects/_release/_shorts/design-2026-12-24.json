@@ -23,25 +23,25 @@
   },
   {
     "order": 2,
-    "slug": "roads-to-the-moon/reach-moon",
-    "title": "もしも日本の道を全部つないだら、月まで届く？",
+    "slug": "joetsu-loop/snow-tunnel",
+    "title": "小説『雪国』の長いトンネルの手前で、線路はなぜ1周する？",
     "time": "11:00",
     "at": "2026-12-24T11:00",
     "features": {
       "batch": "20261222-25-questions",
-      "theme": "道",
-      "form": "もしも",
-      "source": "公開済みの長編",
+      "theme": "在来線",
+      "form": "なぜ",
+      "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "はい・いいえ",
-      "number_in_title": false,
+      "answer": "理由",
+      "number_in_title": true,
       "principles": [
-        "もしも"
+        "なぜ"
       ],
-      "terrain": "なし"
+      "terrain": "緑と茶"
     },
-    "related_long": "2026-12-18-roads-to-the-moon"
+    "related_long": null
   },
   {
     "order": 3,

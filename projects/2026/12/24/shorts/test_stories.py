@@ -1,11 +1,13 @@
-from voices import stories
+from voices import every, later, stories
 
 
 def test_stories():
-    assert len(stories) == 27
-    times = [rows[0][2] for _, rows in stories.values()]
-    assert len(set(times)) == 27
-    for title, rows in stories.values():
+    from judge import HELD
+
+    assert len(stories) == 29 and HELD == ["reach-moon"]
+    times = [t for _, rows in every.values() if (t := rows[0][2]) != "未定"]
+    assert len(set(times)) == len(times) == len(every) - 1
+    for title, rows in every.values():
         assert title.endswith("？") and len(title) <= 40
         assert len(rows) == 6 and all(len(r) == 3 for r in rows), title
         assert all(r[1].count("|") == 1 for r in rows), title
@@ -28,12 +30,15 @@ def test_judge():
 
 
 def test_schedule():
-    from plan import DAYS, LONG_AT, NIGHT, TRIAL, items
+    from plan import DAYS, LONG_AT, NEXT, NIGHT, TRIAL, items
     from judge import TAGS
 
     count = {}
     for day in DAYS:
         rows = items(day)
+        if day == TRIAL:
+            assert len(rows) == 8 and {r["time"] for r in rows} == {"未定"}
+            continue
         at = [r["at"] for r in rows]
         assert at == sorted(set(at))
         assert LONG_AT.get(day) not in [r["time"] for r in rows]
@@ -42,9 +47,9 @@ def test_schedule():
             tag = TAGS.get(r["slug"].split("/")[1])
             if tag and tag[3] and tag[3].startswith(day[:10]):
                 assert r["time"] > LONG_AT[day], r["title"]
-    assert sum(count.values()) == len(stories) + 8
+    assert sum(count.values()) == len(every) - 1
     assert count.pop(22) == 1 and max(count.values()) <= 10
-    assert [len(items(d)) for d in (NIGHT, TRIAL)] == [2, 8]
+    assert [len(items(d)) for d in (NIGHT, "2026-12-24", "2026-12-25", NEXT)] == [2, 9, 8, len(later)]
 
 
 def test_over_goal():
@@ -98,8 +103,11 @@ def test_capped():
               e=dict(format="long", published_at="2026-12-22T09:30:00+09:00"))
     assert capped(v) == {"b", "c"}
     marks = {"hokuriku-detour": "外れ", "loop-line": "保留", "sekigahara": "保留", "route12": "外れ", "ogasawara": "外れ"}
-    assert question1(marks) == "保留"
-    assert "東海道という題材" in question1(marks, ["loop-line", "sekigahara"])
+    marks |= {"snow-tunnel": "保留", "turn-north": "外れ"}
+    stopped = ["loop-line", "sekigahara"]  # 作り直した 2 本を、代わりに読む
+    assert question1(marks) == question1(marks, stopped) == "保留"
+    assert "東海道という題材" in question1(marks | {"snow-tunnel": "外れ"}, stopped)
+    assert "限らない" in question1(marks | {"snow-tunnel": "当たり"}, stopped)
 
 
 def test_terrain():
@@ -108,12 +116,14 @@ def test_terrain():
     from judge import TAGS, TERRAIN
     import railways as r
     import shinkansen as s
+    import again as g
     from voices import stories as all_
 
     fn = {"kanmon": s.kanmon, "longest-gap": s.longest, "shortest-gap": s.shortest, "tokaido-gap": s.tokaido,
           "tokyo-nagoya": s.tokyo_nagoya, "hokuriku-detour": r.hokuriku, "loop-line": r.loop_line,
           "sekigahara": r.sekigahara, "route12": r.route12, "ogasawara": r.ogasawara, "total-594": r.total,
-          "tokyo-no-station": r.no_station, "new-line": r.new_line, "straightest": r.straightest, "okinawa-city": r.okinawa}
+          "tokyo-no-station": r.no_station, "new-line": r.new_line, "straightest": r.straightest, "okinawa-city": r.okinawa,
+          "snow-tunnel": g.snow_tunnel, "turn-north": g.turn_north}
     import inspect
 
     for k, f in fn.items():

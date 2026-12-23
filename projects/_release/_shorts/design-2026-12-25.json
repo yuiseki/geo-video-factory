@@ -23,6 +23,29 @@
   },
   {
     "order": 2,
+    "slug": "shinkansen-detours/turn-north",
+    "title": "名古屋から京都へ向かう新幹線は、なぜ北へ大きく曲がる？",
+    "time": "11:00",
+    "at": "2026-12-25T11:00",
+    "features": {
+      "batch": "20261222-25-questions",
+      "theme": "新幹線",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 3,
     "slug": "shinkansen-detours/shortest-gap",
     "title": "東京と上野は4キロもないのに、なぜ両方に新幹線の駅がある？",
     "time": "12:00",
@@ -45,7 +68,7 @@
     "related_long": null
   },
   {
-    "order": 3,
+    "order": 4,
     "slug": "farthest-from-station/ogasawara",
     "title": "日本でいちばん駅から遠い町は、駅まで何キロ？",
     "time": "13:00",
@@ -67,7 +90,7 @@
     "related_long": null
   },
   {
-    "order": 4,
+    "order": 5,
     "slug": "shinkansen-detours/tokaido-gap",
     "title": "米原と京都の間には、なぜ68キロも新幹線の駅がない？",
     "time": "14:00",
@@ -90,7 +113,7 @@
     "related_long": null
   },
   {
-    "order": 5,
+    "order": 6,
     "slug": "shinkansen-detours/tokyo-nagoya",
     "title": "東京から名古屋まで、新幹線はまっすぐより何キロ長く走る？",
     "time": "16:00",
@@ -113,7 +136,7 @@
     "related_long": null
   },
   {
-    "order": 6,
+    "order": 7,
     "slug": "christmas-timezone/three-dates",
     "title": "今夜7時、地球に日付はいくつある？",
     "time": "18:00",
@@ -135,7 +158,7 @@
     "related_long": "2026-12-25-christmas-timezone"
   },
   {
-    "order": 7,
+    "order": 8,
     "slug": "christmas-timezone/hours-49",
     "title": "地球のクリスマスは、なぜ24時間で終わらない？",
     "time": "20:00",

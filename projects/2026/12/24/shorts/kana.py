@@ -3,7 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import os
 import requests
-from voices import stories
+from voices import every as stories
 
 API = os.getenv("VOICEVOX_URL", "http://localhost:50021")
 

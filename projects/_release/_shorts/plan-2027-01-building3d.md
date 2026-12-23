@@ -1,6 +1,6 @@
-# 2026年12月26日 Shorts 公開順案
+# 2027年1月 建物の3Dの比較 Shorts 8本 (公開日は未定)
 
-[全48場面](preview-2026-12-26.jpg) ・ [観測表](check-2026-12-26.xlsx)
+[全48場面](preview-2027-01-building3d.jpg) ・ [観測表](check-2027-01-building3d.xlsx)
 
 時刻は日本時間。公開は手動。タイトルをクリックすると動画が開きます。
 
@@ -8,16 +8,18 @@
 
 |順|予定|冒頭5秒の建物3D|5秒以降の建物3D|タイトル|テキスト|
 |---|---|---|---|---|---|
-|1|10:00|○|○|[冬至のスカイツリーの影、朝から午後へどう動く？](skytree-shadow/shadow-day/video.mp4)|[題](skytree-shadow/shadow-day/title.md)・[概要](skytree-shadow/shadow-day/description.txt)|
-|2|11:00|—|—|[渋谷の宮益坂、江戸時代はなんと呼ばれていた？](mt-fuji-disappear/miyamasu-name/video.mp4)|[題](mt-fuji-disappear/miyamasu-name/title.md)・[概要](mt-fuji-disappear/miyamasu-name/description.txt)|
-|3|12:00|—|○|[渋谷駅の東も西も上り坂。ビルを沈めたら何が見える？](shibuya-complex-valley/valley-reveal/video.mp4)|[題](shibuya-complex-valley/valley-reveal/title.md)・[概要](shibuya-complex-valley/valley-reveal/description.txt)|
-|4|13:00|○|—|[今の東京23区と江戸の町人地、混んでいたのはどっち？](tokyo-flat-or-tall/edo-density/video.mp4)|[題](tokyo-flat-or-tall/edo-density/title.md)・[概要](tokyo-flat-or-tall/edo-density/description.txt)|
-|5|14:00|○|—|[渋谷駅の地下に、雨水をためる場所があるのはなぜ？](shibuya-complex-valley/rain-store/video.mp4)|[題](shibuya-complex-valley/rain-store/title.md)・[概要](shibuya-complex-valley/rain-store/description.txt)|
-|6|15:00|—|○|[高層ビルが並ぶ東京23区、平均すると何階建て？](tokyo-flat-or-tall/low-tokyo/video.mp4)|[題](tokyo-flat-or-tall/low-tokyo/title.md)・[概要](tokyo-flat-or-tall/low-tokyo/description.txt)|
-|7|16:00|—|—|[高さ828mのビルの影が、634mのスカイツリーより短い？](skytree-shadow/burj-shadow/video.mp4)|[題](skytree-shadow/burj-shadow/title.md)・[概要](skytree-shadow/burj-shadow/description.txt)|
-|8|17:00|○|○|[目黒の坂の上、ビルのすき間に富士山は見える？](mt-fuji-disappear/meguro-frame/video.mp4)|[題](mt-fuji-disappear/meguro-frame/title.md)・[概要](mt-fuji-disappear/meguro-frame/description.txt)|
+|1|未定|○|○|[冬至のスカイツリーの影、朝から午後へどう動く？](skytree-shadow/shadow-day/video.mp4)|[題](skytree-shadow/shadow-day/title.md)・[概要](skytree-shadow/shadow-day/description.txt)|
+|2|未定|—|—|[渋谷の宮益坂、江戸時代はなんと呼ばれていた？](mt-fuji-disappear/miyamasu-name/video.mp4)|[題](mt-fuji-disappear/miyamasu-name/title.md)・[概要](mt-fuji-disappear/miyamasu-name/description.txt)|
+|3|未定|—|○|[渋谷駅の東も西も上り坂。ビルを沈めたら何が見える？](shibuya-complex-valley/valley-reveal/video.mp4)|[題](shibuya-complex-valley/valley-reveal/title.md)・[概要](shibuya-complex-valley/valley-reveal/description.txt)|
+|4|未定|○|—|[今の東京23区と江戸の町人地、混んでいたのはどっち？](tokyo-flat-or-tall/edo-density/video.mp4)|[題](tokyo-flat-or-tall/edo-density/title.md)・[概要](tokyo-flat-or-tall/edo-density/description.txt)|
+|5|未定|○|—|[渋谷駅の地下に、雨水をためる場所があるのはなぜ？](shibuya-complex-valley/rain-store/video.mp4)|[題](shibuya-complex-valley/rain-store/title.md)・[概要](shibuya-complex-valley/rain-store/description.txt)|
+|6|未定|—|○|[高層ビルが並ぶ東京23区、平均すると何階建て？](tokyo-flat-or-tall/low-tokyo/video.mp4)|[題](tokyo-flat-or-tall/low-tokyo/title.md)・[概要](tokyo-flat-or-tall/low-tokyo/description.txt)|
+|7|未定|—|—|[高さ828mのビルの影が、634mのスカイツリーより短い？](skytree-shadow/burj-shadow/video.mp4)|[題](skytree-shadow/burj-shadow/title.md)・[概要](skytree-shadow/burj-shadow/description.txt)|
+|8|未定|○|○|[目黒の坂の上、ビルのすき間に富士山は見える？](mt-fuji-disappear/meguro-frame/video.mp4)|[題](mt-fuji-disappear/meguro-frame/title.md)・[概要](mt-fuji-disappear/meguro-frame/description.txt)|
 
-この 8 本は、12 月 23 日の予定から、順番と割付を変えずに日ごと移しました。動画は変えていません。
+この 8 本は、12 月 23 日の予定から 26 日へ、さらに 1 月へ、順番と割付を変えずにまとめて移しました。公開する日は未定です。動画は変えていません。
+
+延期の理由は 2 つです。本当に 5 秒の差があっても見つけられる確率が約 22% と低いことと、題材が 12 月の線路の回より弱い範囲にあることです。出すときは、8 本を 1 日にまとめ、10:00 から 1 時間おきに出します。
 
 ## 仮説の分け方
 

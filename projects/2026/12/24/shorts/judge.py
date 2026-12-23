@@ -1,4 +1,7 @@
-"""12月22〜25日の追加 27 本の札と、公開 48 時間後の判定。目安は公開前に固定し、成績を見て変えない。"""
+"""12月22〜26日の追加の Shorts の札と、公開 48 時間後の判定。目安は公開前に固定し、成績を見て変えない。
+
+12月26日の 8 本 (LATER) は、22〜25 日の比べに混ぜず、題材の 3 つの札ごとに数字を並べるだけにする。
+"""
 
 import json
 import re
@@ -6,7 +9,7 @@ import sys
 from datetime import datetime, timedelta
 from statistics import median
 from pathlib import Path
-from voices import stories
+from voices import later, stories
 
 # 札: 題材、問いの形、素材、関連動画にする長編
 XMAS = "クリスマス"
@@ -44,11 +47,19 @@ TAGS = {
     "shortest-gap": (SHINKANSEN, "なぜ", DRAWN, None),
     "tokaido-gap": (SHINKANSEN, "なぜ", DRAWN, None),
     "tokyo-nagoya": (SHINKANSEN, "数量", DRAWN, None),
+    "snow-tunnel": (LOCAL, "なぜ", DRAWN, None),
+    "turn-north": (SHINKANSEN, "なぜ", DRAWN, None),
 }
+# 12月26日の 8 本。題材の 3 つの札だけを変え、問いは「なぜ」にそろえる
+ROADS, TRAINS, BORDERS = "昔の道と線路", "今の新幹線と鉄道", "境目と街の成り立ち"
+LATER = {}
+HELD = [s.split("/")[1] for s, (_, rows) in stories.items() if rows[0][2] == "未定"]  # 出すのをやめた回
 # 問い 1 に使う 5 本。後から足した作品は入れない (当たりを引く機会が増えて、目安が甘くなるため)。
 QUESTION1 = ("hokuriku-detour", "loop-line", "sekigahara", "route12", "ogasawara")
 # 全再生 1 回あたりの平均視聴秒。14 以上は当たり、10 未満は外れ。
 HIT, MISS, MIN_VIEWS = 14.0, 10.0, 100
+# 11 本目以降で配信が止まった 2 本 -> 題と画を作り直して、もう一度出す回。問い 1 は、代わりにこちらを読む
+REDO = {"loop-line": "snow-tunnel", "sekigahara": "turn-north"}
 GOAL = 10_000
 START = "2026-12-22T22:00"  # この計画の最初の公開
 
@@ -61,7 +72,8 @@ def quantity(title):
 
 # 地形の下絵の配色。ここに無い回は、地形を使わない
 TERRAIN = dict.fromkeys(("sekigahara", "loop-line", "straightest", "hokuriku-detour"), "灰色") | dict.fromkeys(
-    ("new-line", "okinawa-city", "kanmon", "longest-gap", "route12", "shortest-gap", "tokaido-gap", "tokyo-nagoya"),
+    ("new-line", "okinawa-city", "kanmon", "longest-gap", "route12", "shortest-gap", "tokaido-gap", "tokyo-nagoya",
+     "snow-tunnel", "turn-north"),
     "緑と茶")
 
 # 題材の似た 2 本の組。左が数量の問い、右が「なぜ」か「もしも」
@@ -129,7 +141,7 @@ def mark(sec):
 
 def question1(marks, stopped=()):
     """当たった型は、東海道の外でも当たるか。"""
-    m = [marks[k] for k in QUESTION1 if k not in stopped]
+    m = [marks[REDO.get(k, k) if k in stopped else k] for k in QUESTION1]
     if "当たり" in m:
         return "型は東海道に限らない、と読む"
     if m and all(x == "外れ" for x in m):
@@ -148,6 +160,20 @@ def capped(videos):
             if count[day] > 10:
                 out.add(i)
     return out
+
+
+def by_theme(videos, rows, out):
+    """12月26日の回を題材の札ごとに並べる。48 時間後の再生数、継続した割合、全再生 1 回あたりの秒。結論は出さない。"""
+    got = {}
+    for s, (title, _) in later.items():
+        hit = [i for i, v in videos.items() if v["title"] == title]
+        v = {}
+        if len(hit) == 1 and hit[0] not in out:
+            v = ((rows.get(hit[0], {}).get("windows", {}).get("48") or {}).get("values")) or {}
+        sec = per_view(v)
+        got.setdefault(LATER[s.split("/")[1]][0], []).append(
+            dict(題=title, 再生=v.get("views"), 継続=v.get("stayed_rate"), 秒=sec and round(sec, 1)))
+    return got
 
 
 def over_goal(data):
@@ -192,12 +218,15 @@ def main(root):
         if set(hit) & out:
             stopped.append(k)
     print("1 日の 11 本目以降なので比べに入れない:", stopped)
+    print("出すのをやめた回:", HELD)
     print("問い 1:", question1(marks, stopped))
     print("公開した日ごとの、1 万回を超えた本数:", over_goal(data))
     print("ふだんの 1 本を数えた本数:", len(past))
+    names = {s.split("/")[1]: principles(t, TAGS[s.split("/")[1]][0]) for s, (t, _) in stories.items()
+             if s.split("/")[1] not in stopped + HELD}
     tags = {s.split("/")[1]: quantity(t) for s, (t, _) in stories.items()}
     groups = {}
-    for k in TAGS:
+    for k in names:
         q = tags[k]
         two = principles(next(t for s, (t, _) in stories.items() if s.endswith("/" + k)), TAGS[k][0])
         for g in (*("原則: " + p for p in two), "題材: " + TAGS[k][0], "答え: " + q["answer"],
@@ -208,8 +237,6 @@ def main(root):
                   "題に数が入る" if q["number_in_title"] else None):
             if g:
                 groups.setdefault(g, []).append(k)
-    names = {s.split("/")[1]: principles(t, TAGS[s.split("/")[1]][0]) for s, (t, _) in stories.items()
-             if s.split("/")[1] not in stopped}
     for name, word in hypotheses(names, times).items():
         print("仮説", name, word)
     for p in ("なぜ", "もしも", "数量の問い", "新幹線"):
@@ -218,6 +245,8 @@ def main(root):
     print("6 組の比べ:", pairs(times))
     for g, ks in sorted(groups.items()):
         print(f"{g} ({len(ks)} 本)", summary([marks[k] for k in ks], [times[k] for k in ks]))
+    for theme, got in by_theme(data.videos, rows, out).items():
+        print("12月26日", theme, got)
 
 
 if __name__ == "__main__":

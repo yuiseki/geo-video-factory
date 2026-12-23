@@ -48,7 +48,7 @@ def lowland(names=("shinkansen-ueno", "shinkansen-omiya", "shinkansen-alps", "sh
 
             def grid(self, *box):
                 g, lon, lat = self.d.grid(*box)
-                if name == "shinkansen-biwa":  # 湖の中の 1 点と同じ高さで、つながる平らな所
+                if name in ("shinkansen-biwa", "again-seki"):  # 湖の中の 1 点と同じ高さで、つながる平らな所
                     from scipy.ndimage import binary_opening, label
 
                     y, x = np.abs(lat - 35.25).argmin(), np.abs(lon - 136.08).argmin()

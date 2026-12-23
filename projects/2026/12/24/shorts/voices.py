@@ -7,13 +7,24 @@ import numpy as np
 import requests
 from io import BytesIO
 
-stories = {}
-for section in Path("stories.txt").read_text().strip().split("\n\n"):
-    header, *rows = section.splitlines()
-    slug, title = header.split(" ", 1)
-    stories[slug] = (title, [r.split(' ') for r in rows])
+
+
+def load(name):
+    """作品 -> (題, [台詞, 字幕, 日時] の 6 行)。日時は 1 行目だけ。"""
+    out = {}
+    for section in Path(name).read_text().strip().split("\n\n"):
+        header, *rows = section.splitlines()
+        slug, title = header.split(" ", 1)
+        out[slug] = (title, [r.split(" ") for r in rows])
+    return out
+
+
+stories = load("stories.txt")  # 12月22日の深夜〜25日
+later = load("stories-26.txt") if Path("stories-26.txt").exists() else {}  # 12月26日。集計は別
+every = stories | later
+
 if __name__ == "__main__":
-    for slug, (_, rows) in stories.items():
+    for slug, (_, rows) in every.items():
         if len(sys.argv) > 1 and slug not in sys.argv[1:]:
             continue
         p = Path("out") / slug

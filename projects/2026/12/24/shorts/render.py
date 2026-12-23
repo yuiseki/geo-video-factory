@@ -7,7 +7,7 @@ import subprocess
 import sys
 from PIL import Image, ImageDraw
 from design import BG, ICE, MINT, WHITE, label
-from voices import stories
+from voices import every as stories
 
 base = Path("../../../../_release/_shorts")
 FPS = 30
@@ -19,11 +19,14 @@ def name(slug):
     return slug.split("/")[1]
 
 
+AGAIN = ("snow-tunnel", "turn-north")
 SHINKANSEN = ("kanmon", "longest-gap", "shortest-gap", "tokaido-gap", "tokyo-nagoya")
 
 
 def module(slug):
-    if name(slug) in SHINKANSEN:
+    if name(slug) in AGAIN:
+        import again as m
+    elif name(slug) in SHINKANSEN:
         import shinkansen as m
     elif slug.split("/")[0] in ("white-christmas-odds", "santa-delivers-japan", "christmas-timezone"):
         import christmas as m
