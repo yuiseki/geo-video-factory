@@ -1,0 +1,77 @@
+あなたの県でいちばん多い神社は、何の神様でしょうか。日本一多い神社は、稲荷でしょうか、八幡でしょうか。文化庁と神社本庁の資料では、答えが食い違っています。
+OpenStreetMapに載っている神社のうち、名前の付いた2万9277社を、名前に含まれる言葉で稲荷、八幡、天神などの系統に分け、都道府県ごとにいちばん割合の高い系統を地図に塗りました。食い違いの訳は、社の広さで分けて数え直して調べました。
+
+■ チャプター
+0:00 あなたの県でいちばん多い神社は、何の神様？
+0:29 全国8万の神社を、地図データで数える
+2:50 稲荷か八幡か、2つの資料が食い違う訳
+5:15 なぜお稲荷さんは街角にいるのか
+7:42 西日本と北陸を青く塗る神様
+9:56 九州北部と大阪だけ、色が変わる
+11:39 東海と富山に広がる紫の帯
+13:24 長野県より、隣の県で割合が高い神様
+15:10 埼玉と東京、川を渡ると神社が変わる
+17:08 宗像の神様がいちばん多い県はどこか
+19:10 三重県と和歌山県に神社が少ない理由
+
+チャンネル登録と高評価をお願いします。あなたの地元の神社は何系が多いか、次に調べてほしい地理の異変があれば、ぜひコメントで教えてください。
+
+■ 数えた結果
+・1位の系統: 八幡17県、稲荷15都道府県、天神6府県、神明3県、諏訪3県、鹿島・香取、三島・大山祇、御嶽が各1県
+・宗教年鑑の本文: 稲荷 約3万2000社、八幡 約2万5000社。神社本庁の調査を社名で分類した集計: 八幡7817社、稲荷2970社
+・地図データの全社: 稲荷2675社、八幡2463社。30平方メートル未満では稲荷485社、八幡110社。150平方メートル以上では八幡636社、稲荷301社
+・氷川神社は170社のうち161社が埼玉県と東京都
+・宗像の神様をまつる神社は三重県296社、福岡県141社。八王子信仰の社を除いた集計では広島県240社、福岡県124社
+
+■ 計算について
+・数えたのは、OpenStreetMapに名前の載った神社だけです。載っている神社の数は宗教年鑑の49.3%で、県ごとの差も大きいので、件数でなく割合で比べました。
+・系統は名前だけで決めたので、村の名前の神社などは入りません。
+・1位の差が小さい県があります。鳥取県の稲荷は280社のうち10社（2位は6社）、宮崎県の八幡は165社のうち8社（2位は6社）です。地図への書き足しで順位が替わることがあります。
+・1位は小さな祠まで数えた値です。輪郭が100平方メートル以上の社に絞ると、北海道、秋田県、埼玉県、神奈川県など20道府県で1位が替わります（同じ数で並ぶ県を含む）。
+・広さは地図に描かれた輪郭の面積で、建物の場合も境内の場合もあります。測量した値ではありません。
+
+■ 出典
+・神社の位置と名前、河川：© OpenStreetMap contributors（2026年8月31日時点を加工）。データは Open Database License (ODbL) で提供されています https://www.openstreetmap.org/copyright
+・地形：地理院タイル（陰影起伏図）（国土地理院）を加工して作成 https://maps.gsi.go.jp/development/ichiran.html
+・都道府県の境界：「令和2年国勢調査 小地域（町丁・字等別）境界データ」（政府統計の総合窓口(e-Stat) https://www.e-stat.go.jp/ ）と「アドレス・ベース・レジストリ」（デジタル庁 https://www.digital.go.jp/policies/base_registry_address ）を加工して作成
+・文化庁『宗教年鑑 令和7年版』 https://www.bunka.go.jp/tokei_hakusho_shuppan/hakusho_nenjihokokusho/shukyo_nenkan/index.html
+・日本フランチャイズチェーン協会「コンビニエンスストア統計調査月報」2026年10月度 https://www.jfa-fc.or.jp/particle/320.html
+・矢田浩「宗像神を祭る社の全国分布とその解析」『むなかた電子博物館紀要』第7号（2016、神社本庁 平成7年調査の集計） https://munahaku.jp/kiyou/kiyou07
+・国土交通省 関東地方整備局「荒川流域で祀られている水の神様」 https://www.ktr.mlit.go.jp/ktr_content/content/000670419.pdf
+・橘敏夫「三河における文政おかげ参りの類型化」『愛知大学綜合郷土研究所紀要』65（2020） https://aichiu.repo.nii.ac.jp/records/10265
+・中井陽一「文政十三年おかげ参りに関する考察」『史泉』105（関西大学、2007） https://kansai-u.repo.nii.ac.jp/records/5351
+・芳賀直哉「南方熊楠と神社合祀（上）」（静岡大学） https://shizuoka.repo.nii.ac.jp/records/3189
+・南方熊楠「神社合祀に関する意見」（青空文庫） https://www.aozora.gr.jp/cards/000093/files/525_47860.html
+・公式サイト：伏見稲荷大社 https://inari.jp/about/ 、宇佐神宮 http://www.usajinguu.com/lineage/ 、石清水八幡宮 https://www.iwashimizu.or.jp/about/ 、北野天満宮 https://kitanotenmangu.or.jp/about/ 、諏訪大社 https://suwataisha.or.jp/ 、武蔵一宮氷川神社 https://musashiichinomiya-hikawa.or.jp/about/ 、豊川稲荷 https://www.toyokawainari.jp/about/
+・観光庁 多言語解説文「由比若宮（元八幡）」 https://www.mlit.go.jp/tagengo-db/R2-01218.html
+・日本橋三越本店「三囲神社」 https://www.mistore.jp/store/nihombashi/feature/history/list09.html
+・銀座公式「朝日稲荷」 https://www.ginza.jp/?p=15283
+
+
+■ 写真と絵（Wikimedia Commons。切り抜き、縮小、明るさの調整をしています）
+番号の写真のページは、https://commons.wikimedia.org/?curid= の後ろに番号を付けたURLです。
+・20181110 Fushimi Inari Torii 12 / Balon Greyjoy / CC0（本編とサムネイル） 番号107789488
+・Kitsune Statue at Fushimi Inari (2615371311) / syvwlch / CC BY 2.0 https://commons.wikimedia.org/?curid=76120115
+・Kannō Inari-jinja (Nishi-Asakusa, Taito) 01 / Higa4 / CC0 番号162401862
+・Shusse Inari-jinja (Kanda-Sudachō, Chiyoda) 01 / Higa4 / CC0 番号162401160
+・Shrine in Ginza - Tokyo, Japan - DSC08638 / Daderot / CC0 番号74863722
+・Usa shrine , 宇佐神宮 - panoramio (45) / z tanuki / CC BY 3.0 https://commons.wikimedia.org/?curid=56569561
+・石清水八幡宮楼門（八幡市） / C2revenge / CC0（本編とサムネイル） 番号143869574
+・鶴岡八幡宮 - panoramio (1) / baggio4ever / CC BY 3.0 https://commons.wikimedia.org/?curid=54190519
+・太宰府天満宮 - panoramio / Yoshio Kohara / CC BY 3.0 https://commons.wikimedia.org/?curid=52502541
+・Kitano-tenmangu Kyoto Japan41s3s4592 / 663highland / CC BY 2.5 https://commons.wikimedia.org/?curid=15271752
+・伊勢参宮略図 安政2（NDL-DC 1302527） / 歌川広重、国立国会図書館 / パブリックドメイン 番号109697695
+・白山比咩神社 外拝殿 / Saigen Jiro / パブリックドメイン 番号92648672
+・大山祇神社 境内 / Junichi Nishimura / CC BY 2.0 https://commons.wikimedia.org/?curid=124715958
+・Hikawa Shrine, Omiya - Jan 2, 2025 / Nori Norisa / CC BY 2.0 https://commons.wikimedia.org/?curid=157445749
+・Minakata-to-Koaze（『南方随筆』1943年の口絵、国立国会図書館） / 撮影者不詳 / パブリックドメイン 番号47140753
+・ライセンス：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ 、CC BY 2.5 https://creativecommons.org/licenses/by/2.5/ 、CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ 、CC0 https://creativecommons.org/publicdomain/zero/1.0/
+・イラスト：いらすとや https://www.irasutoya.com/
+
+■ サムネイル
+・地図の神社の数、境界、地形は、上の出典と同じです。
+・空中写真と衛星画像：地理院タイル（全国最新写真（シームレス））（国土地理院）を加工して作成。標高：地理院タイル（標高タイル（基盤地図情報数値標高モデル））（国土地理院）を加工して作成（URLは地形と同じ）
+・データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）
+・Images on 世界衛星モザイク画像 obtained from site https://lpdaac.usgs.gov/data_access maintained by the NASA Land Processes Distributed Active Archive Center (LP DAAC), USGS/Earth Resources Observation and Science (EROS) Center, Sioux Falls, South Dakota, (Year). Source of image data product.
+
+声：VOICEVOX:四国めたん
