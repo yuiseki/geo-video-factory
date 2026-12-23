@@ -41,7 +41,8 @@ OFFICIAL_KM = {1: 21.3, 2: 23.1, 3: 21.4, 4: 20.9, 5: 20.8, 6: 20.8, 7: 21.3, 8:
 CR_TERRAIN = "地形：国土地理院 標高タイル (DEM5A、DEM10B) を加工"
 CR_ROAD = "コースの線：© OpenStreetMap contributors (ODbL) から組み直し"
 CR_RECORD = "記録：箱根駅伝公式サイト (関東学生陸上競技連盟、読売新聞社) を集計"
-CR_PHOTO = "地形の画：地理院タイル (シームレス空中写真、標高タイル)"
+# 3D の背景 (flyover/) が映る間の出典。標高タイルも含むので、CR_TERRAIN は並べない
+CR_PHOTO = "空中写真と地形：地理院タイル (シームレス空中写真、標高タイル) を加工  |  衛星画像：NASA Blue Marble (NASA GIBS 経由)"
 CR_ILLUST = "イラスト：いらすとや"
 
 NOTO = "/usr/share/fonts/opentype/noto/"

@@ -132,5 +132,15 @@ def wind(im, t, cx, y0, y1, amount, sheltered):
 _k5, _z5 = C.leg5()
 down = C.Relief(_k5, _z5, (110, 300, 1810, 850), 960, [(0, 16.2, C.DOWN), (16.2, 20.8, C.UP)], flip=True)
 
+_ch = C.Chapter(HERE)
+PACE = (_ch.at(9) - 0.1, _ch.at(10) - 0.1)      # 3 区と 5 区の区間記録の速さを棒で見せる間
+
+
+def credit(t):
+    if PACE[0] <= t < PACE[1]:
+        return [C.CR_RECORD]
+    return ["エネルギーの式：Minetti et al. 2002, J Appl Physiol 93:1039", "風よけの実験：Pugh 1971, J Physiol 213:255", C.CR_TERRAIN, C.CR_ROAD, C.CR_ILLUST]
+
+
 if __name__ == "__main__":
-    C.run(HERE, frame, ["エネルギーの式：Minetti et al. 2002, J Appl Physiol 93:1039", "風よけの実験：Pugh 1971, J Physiol 213:255", C.CR_TERRAIN, C.CR_ROAD, C.CR_ILLUST])
+    C.run(HERE, frame, credit)

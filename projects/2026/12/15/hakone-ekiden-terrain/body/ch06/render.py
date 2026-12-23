@@ -154,5 +154,15 @@ def frame(im, t, ch):
     return im
 
 
+_ch = C.Chapter(HERE)
+PLATE = (_ch.at(2) - 0.1, _ch.at(3, "イチキロ") - 0.1)      # 3D の画の間
+
+
+def credit(t):
+    if PLATE[0] <= t < PLATE[1]:
+        return [C.CR_PHOTO, C.CR_ROAD, C.CR_RECORD]
+    return [C.CR_TERRAIN, C.CR_ROAD, C.CR_RECORD, "換算の式：Minetti et al. 2002", C.CR_ILLUST]
+
+
 if __name__ == "__main__":
-    C.run(HERE, frame, [C.CR_PHOTO, C.CR_TERRAIN, C.CR_ROAD, C.CR_RECORD, "換算の式：Minetti et al. 2002", C.CR_ILLUST])
+    C.run(HERE, frame, credit)

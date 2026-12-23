@@ -22,6 +22,8 @@ def get(u):
 def main():
     IMG.mkdir(parents=True, exist_ok=True)
     for c in json.loads((HERE / "credits.json").read_text(encoding="utf-8")):
+        if "file" not in c:      # 地図のデータは出典の記録だけ
+            continue
         p = IMG / c["file"]
         if p.exists():
             continue

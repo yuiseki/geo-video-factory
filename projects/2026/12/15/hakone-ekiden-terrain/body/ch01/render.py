@@ -102,4 +102,4 @@ def frame(im, t, ch):
 
 
 if __name__ == "__main__":
-    C.run(HERE, frame, [C.CR_TERRAIN, C.CR_ROAD, "区間距離：箱根駅伝公式サイト"])
+    C.run(HERE, frame, [C.CR_TERRAIN, C.CR_ROAD, "区間距離：箱根駅伝公式サイト", C.CR_ILLUST])

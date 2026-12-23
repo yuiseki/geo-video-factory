@@ -97,5 +97,41 @@
   "artist": "Quercus acuta",
   "license": "CC0",
   "credit": "写真：Quercus acuta / Wikimedia Commons (CC0)"
+ },
+ {
+  "kind": "map",
+  "source": "https://maps.gsi.go.jp/development/ichiran.html#seamlessphoto",
+  "title": "地理院タイル 全国最新写真 (シームレス)",
+  "artist": "国土地理院",
+  "license": "国土地理院コンテンツ利用規約 (出典と加工の明記)",
+  "used": "flyover の 3D の画 (冒頭、第3章、第6章)",
+  "credit": "空中写真：国土地理院 (地理院タイル「全国最新写真(シームレス)」) を加工"
+ },
+ {
+  "kind": "map",
+  "source": "https://maps.gsi.go.jp/development/ichiran.html#dem",
+  "title": "地理院タイル 標高タイル (DEM5A、DEM10B)",
+  "artist": "国土地理院",
+  "license": "国土地理院コンテンツ利用規約 (出典と加工の明記)",
+  "used": "flyover の 3D の地形と、全編の断面",
+  "credit": "標高：国土地理院 (地理院タイル「標高タイル」) を加工"
+ },
+ {
+  "kind": "map",
+  "source": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/",
+  "title": "Blue Marble (Shaded Relief and Bathymetry)",
+  "artist": "NASA Earth Observatory / NASA GIBS",
+  "license": "NASA の画像 (著作権の主張なし、出典の表記を求める)",
+  "used": "flyover の 3D の画の、空中写真の下に敷く下地 (冒頭、第3章、第6章)",
+  "credit": "衛星画像：NASA Blue Marble (海底地形つき、NASA GIBS 経由)"
+ },
+ {
+  "kind": "map",
+  "source": "https://www.openstreetmap.org/copyright",
+  "title": "コースの道の線",
+  "artist": "OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "used": "コースの線と断面の距離",
+  "credit": "コースの線：© OpenStreetMap contributors (ODbL) から組み直し"
  }
 ]
