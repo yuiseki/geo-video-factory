@@ -9,7 +9,7 @@ from PIL import Image
 
 @unittest.skipUnless(
     all((dec30.v5.CACHE / n).exists() for n in ("joya_gsi_mesh.npz", "joya_jp_hi.json"))
-    and dec30.v5.PHOTO.exists() and dec30.TOWER.exists(),
+    and dec30.v5.PHOTO.exists(),
     "計算済みデータと写真が必要",
 )
 class Dec30(unittest.TestCase):

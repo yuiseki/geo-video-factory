@@ -11,7 +11,6 @@ import v5_dec30 as v5
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 SLUG = "2026-12-30-joya-no-kane"
-TOWER = v5.EPISODE / "body/assets/bell_tokyo.jpg"
 
 
 def land(view):
@@ -44,16 +43,46 @@ def archive():
     return im
 
 
+def night_temple():
+    """夜の街なかに立つ寺の模式図。特定の寺や街を写した物ではない。2 倍で描いて縮める。"""
+    k = 2
+    ramp = np.linspace(0, 1, 720 * k)[:, None, None] ** 1.4
+    top, low = np.array([20, 24, 34]), np.array([92, 74, 92])
+    sky = np.broadcast_to(top + (low - top) * ramp, (720 * k, 1280 * k, 3))
+    im = Image.fromarray(sky.astype("uint8"))
+    d = ImageDraw.Draw(im)
+
+    def poly(points, fill):
+        d.polygon([(x * k, y * k) for x, y in points], fill=fill)
+
+    def rect(x0, y0, x1, y1, fill):
+        d.rectangle((x0 * k, y0 * k, x1 * k, y1 * k), fill=fill)
+
+    for x0, y0, x1 in ((470, 560, 560), (565, 520, 640), (645, 575, 740), (1225, 500, 1310)):
+        rect(x0, y0, x1, 720, "#4a4a5e")
+        for x in range(x0 + 14, x1 - 20, 30):
+            for y in range(y0 + 16, 690, 42):
+                rect(x, y, x + 15, y + 20, "#f3e3cf" if (x * 7 + y) % 3 else "#6a6a7c")
+    cx, wood = 1000, "#5b3428"
+    rect(cx - 162, 525, cx + 162, 690, "#fff0df")
+    for i in range(-3, 4):
+        rect(cx + i * 50 - 8, 525, cx + i * 50 + 8, 690, wood)
+    rect(cx - 162, 525, cx + 162, 545, wood)
+    rect(cx - 195, 670, cx + 195, 702, "#b9b4b0")
+    eave = [(cx - 250 + 145 * u, 525 - 165 * u**1.8) for u in np.linspace(0, 1, 40)]
+    roof = eave + [(2 * cx - x, y) for x, y in reversed(eave)]
+    poly(roof + [(cx + 238, 549), (cx - 238, 549)], "#8fa3ad")
+    for i in range(-9, 10):
+        tile = ((cx + i * 11, 364), (cx + i * 16, 435), (cx + i * 25.5, 537))
+        d.line([(x * k, y * k) for x, y in tile], fill="#70848f", width=4 * k)
+    poly([(cx - 120, 342), (cx + 120, 342), (cx + 106, 370), (cx - 106, 370)], "#c9d5da")
+    rect(0, 700, 1280, 720, "#20232b")
+    return im.resize(v51.SIZE, v51.LANCZOS)
+
+
 def observation():
-    """住宅のすぐ横に鐘楼がある東京の寺。昼の写真を夜の画面に合わせて暗くする。"""
-    with Image.open(TOWER) as source:
-        photo = source.convert("RGB").resize((1040, 780), v51.LANCZOS)
-    photo = ImageEnhance.Brightness(photo).enhance(0.78)
-    left = np.clip(np.arange(1040) / 230, 0, 1) * 255
-    mask = Image.fromarray(np.broadcast_to(left, (780, 1040)).astype("uint8"))
-    im = Image.new("RGB", v51.SIZE, v51.DARK)
-    im.paste(photo, (490, 0), mask)
-    return v51.observe(im, "寺は近い", "鐘は遠い？")
+    """街なかに寺はあるのに、鐘は遠いのか。"""
+    return v51.observe(night_temple(), "寺は近い", "鐘は遠い？")
 
 
 def mystery():
