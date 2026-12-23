@@ -1,4 +1,4 @@
-"""2 章: 何万人もが暮らす市では、どこが遠い？ 駅の無い 489 市町村、人口の順位 (沖縄市、うるま市、鹿屋市)、平均の距離 (鹿屋市 22.6 km)。
+"""2 章: 何万人もが暮らす市では、どこが遠い？ 駅の無い 487 市町村、人口の順位 (沖縄市、うるま市、鹿屋市)、平均の距離 (鹿屋市 22.6 km)。
 
   python3 body/ch02/render.py            body/ch02/candidates/ch02.mp4 を書き出す
   python3 body/ch02/render.py --stills   場面ごとの静止画の一覧
@@ -39,7 +39,7 @@ def none_map(cam, n=None, a=1.0, col=C.SOFT):
 
 
 def count(t, s):
-    """1,741 の市町村のうち、489 に駅が無い。北から順に塗り、数が上がって止まる。"""
+    """1,741 の市町村のうち、487 に駅が無い。北から順に塗り、数が上がって止まる。"""
     t2, t3 = T[1], T[2]
     u = C.clamp((t - t2 - 0.3) / 2.2)
     im = none_map(JP, int(len(ORDER) * C.ease(u)) if t > t2 else 0)
@@ -50,11 +50,11 @@ def count(t, s):
         label(d, (90, 450), '北方領土の村を除く', 56, C.SOFT)
         a = C.ramp(t, t2)
         label(d, (90, 550), '駅が1つも無い市町村', 56, a=a)
-        big(d, (80, 590), C.count(u, 489), 190, C.SOFT, a)
+        big(d, (80, 590), C.count(u, 487), 190, C.SOFT, a)
     else:
         a = C.ramp(t, t3)
         label(d, (90, 240), '駅の無い市町村に住む人', 56, a=a)
-        big(d, (80, 330), C.count((t - t3 - 0.3) / 1.4, 630) + '万人', 190, a=a)
+        big(d, (80, 330), C.count((t - t3 - 0.3) / 1.4, 626) + '万人', 190, a=a)
     d.rectangle((90, 838, 130, 878), fill=C.rgba(C.SOFT))
     label(d, (150, 858), '駅の無い市町村', 56, anchor='lm')
     return im
@@ -73,18 +73,18 @@ def mountain(t, s):
 
 
 def not_only(t, s):
-    """489 のうち 64 は市。"""
+    """487 のうち 63 は市。"""
     cam = C.move(KII, JP, s / 1.6)
     im = none_map(cam)
     C.shade(im, (60, 150, 800, 900), 0.85)
     d = C.draw(im)
-    label(d, (90, 190), '駅の無い 489 市町村のうち', 56)
-    u = (t - v.at('489のうち')) / 1.4
-    big(d, (80, 280), C.count(u, 64), 260, C.WHITE, C.ramp(t, v.at('489のうち')))
-    big(d, (420, 400), 'は市', 110, a=C.ramp(t, v.at('64は、市') + 0.5))
-    C.hbar(d, 90, 640, 660, 56, 64 / 489 * C.ease(u), C.WHITE)
+    label(d, (90, 190), '駅の無い 487 市町村のうち', 56)
+    u = (t - v.at('487のうち')) / 1.4
+    big(d, (80, 280), C.count(u, 63), 260, C.WHITE, C.ramp(t, v.at('487のうち')))
+    big(d, (420, 400), 'は市', 110, a=C.ramp(t, v.at('63は、市') + 0.5))
+    C.hbar(d, 90, 640, 660, 56, 63 / 487 * C.ease(u), C.WHITE)
     label(d, (90, 740), '0', 56, C.SOFT)
-    label(d, (750, 740), '489', 56, C.SOFT, anchor='ra')
+    label(d, (750, 740), '487', 56, C.SOFT, anchor='ra')
     return im
 
 

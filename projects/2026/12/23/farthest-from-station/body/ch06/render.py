@@ -1,4 +1,4 @@
-"""6 章: あなたの県では、何%が駅から遠い？ 距離の帯 (1 km 未満 49.7 %、5 km 以上 6.7 %)、47 都道府県の順位。
+"""6 章: あなたの県では、何%が駅から遠い？ 距離の帯 (1 km 未満 49.8 %、5 km 以上 6.7 %)、47 都道府県の順位。
 
   python3 body/ch06/render.py            body/ch06/candidates/ch06.mp4 を書き出す
   python3 body/ch06/render.py --stills   場面ごとの静止画の一覧
@@ -78,17 +78,17 @@ def bands(t, s):
     d.rectangle((x0, y, x0 + wbar, y + 70), outline=C.rgba(C.SOFT), width=2)
     if t < t_2:
         label(d, (90, 190), '駅から 1 km 未満', 60)
-        big(d, (80, 290), C.count((t - t_1 - 0.3) / 1.2, 49.7, '{:.1f}') + '%', 220)
+        big(d, (80, 290), C.count((t - t_1 - 0.3) / 1.2, 49.8, '{:.1f}') + '%', 220)
     elif t < t_5:
         label(d, (90, 190), '駅から 2 km 未満', 60)
         big(d, (80, 290), C.count((t - t_2 - 0.2) / 1.0, 77) + '%', 220)
     elif t < t_10:
-        label(d, (90, 190), '駅から 5 km 以上', 60, C.FAR_SOFT)
-        big(d, (80, 280), C.count((t - v.at('全国で848万人') + 0.3) / 1.0, 848) + '万人', 170, C.FAR_SOFT)
+        label(d, (90, 190), '駅から 5 km 以上  およそ', 60, C.FAR_SOFT)
+        big(d, (80, 280), C.count((t - v.at('全国でおよそ840万人') + 0.3) / 1.0, 840) + '万人', 170, C.FAR_SOFT)
         big(d, (80, 490), '6.7%', 120, C.FAR_SOFT, C.ramp(t, v.at('6.7パーセント')))
     else:
         label(d, (90, 190), '駅から 10 km 以上', 60, C.FAR)
-        big(d, (80, 280), C.count((t - t_10 - 0.2) / 1.2, 360) + '万人', 190, C.FAR)
+        big(d, (80, 280), C.count((t - t_10 - 0.2) / 1.2, 358) + '万人', 190, C.FAR)
     return im
 
 

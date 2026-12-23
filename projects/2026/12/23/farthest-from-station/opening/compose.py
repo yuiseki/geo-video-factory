@@ -4,7 +4,7 @@
   python3 opening/compose.py --stills   場面ごとの静止画の一覧を opening/candidates/stills/ に描く
 
 Shorts の文法で作る: 上に題の問いを出し続け、字幕は大きく 1 行。画は「地図に線が伸びる」「大きな数字」「2 つを比べる」の 3 種だけ。
-3 つの輪: (1) 東京都なのに 1,785 km → 半分は 1 km 以内、360 万人は 10 km 以上。(2) 島はどこ → 南鳥島、上海と同じ → 9 人。
+3 つの輪: (1) 東京都なのに 1,785 km → 半分は 1 km 以内、358 万人は 10 km 以上。(2) 島はどこ → 南鳥島、上海と同じ → 9 人。
 (3) 大勢が暮らす町では → 14 万人で駅 0 → 消えた鉄道と来なかった鉄道、あなたの県。終わりは 1 章と同じ太平洋の地図。
 """
 import sys
@@ -86,17 +86,18 @@ def s2(t, s):
 
 
 def s3(t, s):
-    """1 万か所の駅が、東から順に灯る。"""
+    """8,789 か所の駅が、東から順に灯る。"""
     u = C.clamp(s / 1.9)
     n = int(len(ST_ORDER) * C.ease(u))
+    places = int(J['station_places'] * C.ease(u))  # 乗り換え駅は 1 つにまとめて数える
     im = C.base(JP)
     st = Z['st'][ST_ORDER[:n]]
     im = C.specks(im, JP, st[:, 0], st[:, 1], C.RAIL, 1)
     d = C.draw(im)
     label(d, (90, 180), '全国の駅', 64)
-    big(d, (80, 260), f'{n:,}', 200, C.RAIL)
-    label(d, (90, 520), 'すべての駅から', 56, a=C.ramp(s, 2.0))
-    label(d, (90, 600), '直線距離を計算', 56, a=C.ramp(s, 2.0))
+    big(d, (80, 260), f'{places:,}', 200, C.RAIL)
+    label(d, (90, 545), 'すべての駅から', 56, a=C.ramp(s, 2.0))
+    label(d, (90, 625), '直線距離を計算', 56, a=C.ramp(s, 2.0))
     return im
 
 
@@ -118,7 +119,7 @@ def s4(t, s):
 
 
 def s5(t, s):
-    """それでも 360 万人は 10 km 以上: 列島に引き、遠いマスが朱で残る。"""
+    """それでも 358 万人は 10 km 以上: 列島に引き、遠いマスが朱で残る。"""
     cam = C.move(KANTO, JP, s / 1.3)
     im = C.base(cam)
     im = C.mesh_dots(im, cam, ~FAR10, C.MUTED, 0.45)
@@ -126,7 +127,7 @@ def s5(t, s):
     d = C.draw(im)
     u = (s - 0.7) / 1.5
     label(d, (90, 180), '駅まで 10 km 以上', 64, C.FAR)
-    big(d, (80, 270), C.count(u, 360) + '万人', 190, C.FAR, C.ramp(s, 0.7, 0.2))
+    big(d, (80, 270), C.count(u, 358) + '万人', 190, C.FAR, C.ramp(s, 0.7, 0.2))
     return im
 
 

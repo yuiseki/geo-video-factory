@@ -19,6 +19,7 @@ Usage:
     python projects/2026/12/23/farthest-from-station/trial/make_maps.py
 """
 from pathlib import Path
+import csv
 import duckdb
 import numpy as np
 import pyarrow as pa
@@ -105,6 +106,12 @@ def compute_and_cache(con):
     sname = [s[0] for s in st]
     slat = np.array([s[1] for s in st], dtype=np.float64)
     slon = np.array([s[2] for s in st], dtype=np.float64)
+    # 駅データ.jp の無料版に入っていない駅 (trial/missing_stations.py が国土数値情報 N02 から拾った物)
+    with open(Path(__file__).with_name('missing_stations.csv'), encoding='utf-8') as f:
+        extra = list(csv.DictReader(f))
+    sname += [r['name'] for r in extra]
+    slat = np.append(slat, [float(r['lat']) for r in extra])
+    slon = np.append(slon, [float(r['lon']) for r in extra])
 
     tree = cKDTree(xyz(slat, slon))
     chord, idx = tree.query(xyz(lat, lon))
@@ -121,7 +128,7 @@ def compute_and_cache(con):
         "nearest_station": nearest,
     })
     pq.write_table(table, cache_path)
-    print(f"Saved cache: {cache_path} ({len(code):,} populated 1km meshes, {len(st):,} stations)")
+    print(f"Saved cache: {cache_path} ({len(code):,} populated 1km meshes, {len(sname):,} stations)")
     return {
         "pref": pref, "code": code, "lat": lat, "lon": lon,
         "pop": pop, "dist_km": dist_km, "slat": slat, "slon": slon,

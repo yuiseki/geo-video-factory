@@ -4,6 +4,7 @@
   tmp/.cache/farthest-from-station/mesh_station_dist.parquet (trial/make_maps.py が作る)
   $HF_DATA/jp-admin-2026-09/data/municipalities.parquet、prefectures.parquet
   $HF_DATA/ekidata-jp/data/parquet/2026-10-05/station.2026-07-31.parquet
+  trial/missing_stations.csv (無料版に入っていない駅。trial/missing_stations.py が国土数値情報 N02 から拾う)
   $HF_DATA/osm-japan-src-2026-08/data/parquet/planet_osm_line.parquet
   tmp/.cache/coastline-walk/coast.geojsonseq (OpenStreetMap の海岸線。沖縄県の形から海の上の区域を除くのに使う)
 書く物:
@@ -22,6 +23,7 @@ from pathlib import Path
 
 import duckdb
 import numpy as np
+import pandas as pd
 import pyarrow.parquet as pq
 import shapely
 
@@ -62,8 +64,12 @@ def main():
     # 市町村 (区は市にまとめる)。形の無い北方領土の 5 村は、数に入れない
     t = pq.read_table(HF / 'jp-admin-2026-09/data/municipalities.parquet', columns=['pref', 'city', 'population', 'geometry']).to_pandas()
     t['g'] = shapely.from_wkb(t.geometry.to_list())
-    st = pq.read_table(HF / 'ekidata-jp/data/parquet/2026-10-05/station.2026-07-31.parquet', columns=['station_name', 'lon', 'lat', 'e_status']).to_pandas()
+    st = pq.read_table(HF / 'ekidata-jp/data/parquet/2026-10-05/station.2026-07-31.parquet', columns=['station_g_cd', 'station_name', 'lon', 'lat', 'e_status']).to_pandas()
     st = st[st.e_status == 0]
+    # 無料版に入っていない駅を足す。駅の数は、乗り換え駅を 1 つにまとめて数える (無料版は路線ごとに 1 行)
+    extra = pd.read_csv(Path(__file__).with_name('missing_stations.csv'))
+    out['station_places'] = int(st.station_g_cd.nunique() + len(extra))
+    st = pd.concat([st, extra.rename(columns={'name': 'station_name'})[['station_name', 'lon', 'lat']]], ignore_index=True)
     sxy = st[['lon', 'lat']].to_numpy(float)
     out['stations'] = len(st)
     i, _ = shapely.STRtree(shapely.points(sxy)).query(t.g.to_numpy(), predicate='contains')
@@ -194,7 +200,7 @@ def main():
                         st=sxy.astype('f4'), land_id=np.array(pid, 'i2'), fine_id=np.array(fid, 'i2'), none_pop=np.array(npop, 'i4'), old_name=np.array(oname), **z)
     out['muni_names'] = names
     (CACHE / 'body.json').write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
-    for k in ('people', 'stations', 'bands', 'median_km', 'over10', 'over5', 'munis_all', 'munis_none_all', 'munis', 'munis_none', 'none_people', 'none_cities', 'cities_all', 'mesh_outside_shapes', 'ogasawara', 'yardstick', 'station_xy'):
+    for k in ('people', 'stations', 'station_places', 'bands', 'median_km', 'over10', 'over5', 'munis_all', 'munis_none_all', 'munis', 'munis_none', 'none_people', 'none_cities', 'cities_all', 'mesh_outside_shapes', 'ogasawara', 'yardstick', 'station_xy'):
         print(k, out[k])
     print([(r['pref'], r['city'], r['pop_admin'], r['pop_mesh'], round(r['mean_km'] or 0, 1)) for r in out['none_top']])
     print([(r['city'], r['pop_mesh'], round(r['mean_km'], 1), r['stations']) for r in out['far_cities']])

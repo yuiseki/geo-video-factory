@@ -41,7 +41,7 @@ RAIL = (92, 206, 178)
 GONE = (196, 160, 236)
 LAND, SEA, EDGE = (62, 60, 70), (27, 26, 34), (96, 92, 104)
 
-CREDIT_EKI = '駅: 駅データ.jp（2026年7月31日版）'
+CREDIT_EKI = '駅: 駅データ.jp（2026年7月31日版）、国土数値情報（鉄道）'
 CREDIT_POP = '人口: 令和2年国勢調査 1 km メッシュ'
 CREDIT_LAND = '地図: 国土数値情報（行政区域）を加工'
 CREDIT_OSM = '線路: © OpenStreetMap contributors'
