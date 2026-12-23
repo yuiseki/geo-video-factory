@@ -1,0 +1,79 @@
+"""地理異変探索室 v5.1。v5 の 3 案の型のまま、見出しを大きくし、読めない小さい字をなくす。
+
+字が決まりより小さくなる見出しは、縮めずに ValueError で止める。言葉を短くすること。
+"""
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from thumbnail_v5 import INK, LANCZOS, RED, ROOT, SANS, SERIF, SIZE, fade, save_set, stamp
+
+__all__ = ["INK", "RED", "GLOW", "ROOT", "SIZE", "fit", "paper", "observe", "ask", "label", "save_set"]
+
+GLOW = "#ff6452"
+DARK = "#191918"
+MIN_HEADLINE = 150  # 1280 幅での px。一覧の幅 168 px に縮めて約 20 px
+MIN_LABEL = 72
+
+
+def fit(s, width, size, font=SANS):
+    """幅に収まる最大の字の大きさ。MIN_HEADLINE を下回るなら止める。"""
+    size = min(size, int(size * width / ImageFont.truetype(font, size).getlength(s)))
+    if size < MIN_HEADLINE:
+        raise ValueError(f"見出し「{s}」は {size}px になる。{MIN_HEADLINE}px 以上になるよう短くする")
+    return size
+
+
+def paper(first, second, figure):
+    """A 調査記録。右の列 first (墨) と左の列 second (朱) を縦書きにする。各 4 文字まで。"""
+    if max(len(first), len(second)) > 4:
+        raise ValueError("縦書きは 1 列 4 文字まで")
+    noise = np.random.default_rng(20).normal(0, 4, (720, 1280, 1))
+    im = Image.fromarray((noise + [239, 231, 211]).astype("uint8"))
+    d = ImageDraw.Draw(im)
+    for x, s, col in ((345, first, INK), (125, second, RED)):
+        size = 160 if s is first else 168
+        f = ImageFont.truetype(SERIF, size)
+        for i, c in enumerate(s):
+            d.text((x, 28 + i * size), c, col, f, anchor="mt")
+    im.paste(figure.convert("RGB").resize((800, 668), LANCZOS), (454, 26))
+    d.rectangle((454, 26, 1253, 693), outline=INK, width=3)
+    stamp(im, centre=(1175, 104), size=120, color=(181, 37, 26))
+    return im
+
+
+def observe(im, *lines, font=SERIF):
+    """B 異変観測。左に 2 行まで。最後の行が朱。主役は画の右側 (x 900 以上) に置く。"""
+    if not 1 <= len(lines) <= 2:
+        raise ValueError("見出しは 2 行まで")
+    im = fade(im.convert("RGB").resize(SIZE, LANCZOS))
+    d = ImageDraw.Draw(im)
+    y = 40
+    for i, s in enumerate(lines):
+        last = i == len(lines) - 1
+        size = fit(s, 860, 250 if last else 200, font)
+        d.text((38, y), s, GLOW if last else "white", ImageFont.truetype(font, size), anchor="lt",
+               stroke_width=10, stroke_fill=DARK)
+        y += size + 40
+    stamp(im, centre=(105, 630), size=125, color=(243, 63, 47))
+    return im
+
+
+def ask(im, *words):
+    """C 地理ミステリー。上に横 1 行。words は (文, 色)。主役は画の下側 (y 290 以上) に置く。"""
+    im = fade(im.convert("RGB").resize(SIZE, LANCZOS), False)
+    f = ImageFont.truetype(SANS, fit("".join(s for s, _ in words), 1210, 210))
+    x = (1280 - sum(f.getlength(s) for s, _ in words)) / 2
+    d = ImageDraw.Draw(im)
+    for s, col in words:
+        d.text((x, 122), s, col, f, anchor="lm")
+        x += f.getlength(s)
+    stamp(im, centre=(95, 630), size=125)
+    return im
+
+
+def label(im, x, y, s, size=80):
+    """地図の地名。1 枚に 2 つまで。"""
+    if size < MIN_LABEL:
+        raise ValueError(f"地名は {MIN_LABEL}px 以上にする")
+    ImageDraw.Draw(im).text((x, y), s, "white", ImageFont.truetype(SANS, size), anchor="mm",
+                            stroke_width=7, stroke_fill=INK)
