@@ -2,7 +2,7 @@
 # (pillow と numpy の版がずれると、文字や図形の画素が変わりうる)。
 numpy==1.26.4
 pillow==11.3.0
-pyarrow==20.0.0
+pyarrow==23.0.1
 pandas==2.2.3
 shapely==2.1.1
 pyproj==3.7.1
