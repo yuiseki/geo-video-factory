@@ -17,3 +17,28 @@
 - 公開済みの 12-12 の東海道と箱根の回は、3 本の道を色分けした俯瞰だった。今回は線を 1 本にし、断面、棒、坂の角度を主役にして型を変えた。12-31 (都道府県の塗り分け) と 01-01 (日の出の線) とも主図が重ならない。
 - 素材: 地理院タイル (シームレス空中写真、標高タイル)、いらすとや (E と F の走者)。
 - 色検査: `python3 scripts/check_color_schema.py <candidates>` で 6 枚とも PASS (2026-12-22)。
+
+## 公開用 v5 の 3 案 (2026-12-23)
+
+上の 6 案は残し、公開枠の `thumbnails/v5/` に 3 枚と `preview.png` を作った。題との組み合わせと比べ方は `projects/_release/2027-01/2027-01-02-hakone-ekiden-terrain/titles.md`。
+
+- A `1-archive.jpg`「五区だけが なぜ壁に」
+  - 狙い: 新しい冒頭の一声 (往路の登りが 5 区に集まる) を、数字を出さずに断面の形で見せる。
+  - 回収: 冒頭、第 1 章。
+  - 画: `packaging/thumbs.py` の `profile_art`。縦を約 80 倍に強調し、図の見出しに「高さを強調」と書いた。
+- B `2-observation.jpg`「同じ山の 登りと下り 何が違う？」
+  - 狙い: 同じ道を逆に走るだけなのに、という引っかかりを作る。
+  - 回収: 冒頭の 3 番目の語り、第 6 章。
+  - 画: `flyover/assets/climb.mp4` の 35 秒。矢印は登りが朱、下りが青で、本編と同じ色。矢印は向きを示す印で、道の位置ではない。左の端は暗幕の下で画を折り返して埋めた。
+- C `3-mystery.jpg`「5区は 平地の何km分？」
+  - 狙い: 走る人が自分の感覚で答えを予想できる。
+  - 回収: 第 5 章。
+  - 画: `flyover/assets/wall.mp4` の 11.5 秒。右下の空中写真の継ぎ目は切り抜きから外した。
+- 旧 B の「勝負を変える？」は、5 区で差がつくという答えに近いので使わなかった。いらすとやの絵も使っていない。
+- 素材の出典: 国土地理院 (シームレス空中写真、標高タイル)、NASA Blue Marble、OpenStreetMap (コースの線)。どれも `materials/credits.json` にあり、足す物は無い。
+- 作り直し: `flyover/assets/` の `climb.mp4` と `wall.mp4`、`tmp/.cache/hakone-ekiden-terrain/profile.parquet` が要る。リポジトリの直下で次を実行する。
+
+```sh
+systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% -- python3 scripts/v5_jan02.py
+systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% -- python3 -m unittest discover -s scripts -p 'test_v5_jan02.py'
+```
