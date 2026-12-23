@@ -1,4 +1,5 @@
 """12月30日の v5.1 の 3 枚を描き直して検査する。"""
+import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,14 +9,11 @@ import v51_dec30 as dec30
 from PIL import Image
 
 
-TRIAL = dec30.v51.ROOT / "projects/2026/12/15/joya-no-kane/trial/09_export_render_cache.py"
-
-
 class Circle(unittest.TestCase):
     def test_the_circle_is_as_wide_as_its_radius_on_the_ground(self):
         rim = dec30.circle(dec30.RADIUS)
         width = np.ptp(rim[:, 0])
-        # カメラから 2,900 m 先の 616 m。幅 36 mm、焦点 50 mm のレンズで 1280 px に写す。
+        # カメラから 2,520 m 先の 536 m。幅 36 mm、焦点 50 mm のレンズで 1280 px に写す。
         self.assertAlmostEqual(width, 2 * dec30.RADIUS / dec30.CAMERA[2] * 50 / 36 * 1280, delta=4)
         self.assertTrue(0.27 < width / 1280 < 0.33)
 
@@ -26,9 +24,6 @@ class Circle(unittest.TestCase):
         self.assertLess(x.max() + half, 1270)
         self.assertLess(y.max() + half, 625)
         self.assertGreater(x.min() - half, 840)
-
-    def test_the_radius_is_the_one_the_story_computed(self):
-        self.assertIn(str(dec30.RADIUS), TRIAL.read_text(encoding="utf-8"))
 
 
 @unittest.skipUnless(
@@ -48,6 +43,13 @@ class Dec30(unittest.TestCase):
 
         self.assertLess(near(35.681, 139.70), 0.5)  # 新宿と渋谷のあいだ
         self.assertGreater(near(36.08, 140.11), 0.6)  # つくば
+
+    def test_the_radius_and_the_map_use_the_computed_reach(self):
+        reach = json.loads((dec30.v5.CACHE / "joya_stats.json").read_text(encoding="utf-8"))["reach_m"]
+        self.assertEqual(dec30.RADIUS, round(reach["out95"][3]))
+        # 届くマスのうち寺から最も遠いのは、田舎で 90 dB の距離まで。古い計算の地図ではない。
+        mesh = dec30.v5.data("joya_gsi_mesh.npz")
+        self.assertAlmostEqual(mesh["dist"][mesh["ok_out"]].max(), reach["out90"][0], delta=5)
 
     def test_the_centre_is_a_temple_among_dense_buildings(self):
         temples = dec30.v5.data("joya_gsi_temples.npz")
