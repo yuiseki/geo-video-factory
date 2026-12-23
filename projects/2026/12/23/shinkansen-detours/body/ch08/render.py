@@ -13,7 +13,8 @@ import common as C  # noqa: E402
 from common import H, W  # noqa: E402,F401
 
 v = C.chapter_voice(8)
-t_594 = v.at('全国の8つの路線を合わせて')
+t_why = v.at('大きな山脈や海峡')
+t_594 = v.at('遠回りは、全国の8つ')
 t_hoku = v.at('いちばん遠回りなのは')
 t_seki = v.at('雪の関ケ原は、特別では')
 t_linear = v.at('建設が進むリニア')
@@ -39,11 +40,12 @@ def answer(t, s):
     C.runners(a, cam, s, None, 0.14)
     im = C.pil(a)
     d = C.draw(im)
-    C.text(d, (90, 185), C.QUESTION[0], 60, C.WHITE, 'black', 'lm', 1, 6)
-    C.text(d, (90, 265), C.QUESTION[1], 60, C.WHITE, 'black', 'lm', 1, 6)
+    C.text(d, (90, 185), ''.join(C.QUESTION), 72, C.WHITE, 'black', 'lm', 1, 6)
+    C.text(d, (90, 310), '大きな山脈や海峡を', 84, C.PEAK, 'black', 'lm', C.ramp(t, t_why), 6)
+    C.text(d, (90, 415), 'よけて通るから', 84, C.PEAK, 'black', 'lm', C.ramp(t, t_why), 6)
     q = t_594 + 1.0
-    C.number(d, (90, 670), '+' + C.count((t - q) / 1.0, 594), 'km', 260, C.EXTRA, C.ramp(t, q), label='8つの路線の合計', lsize=60)
-    C.text(d, (96, 775), '線路の 5 分の 1', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('線路の5分の1')), 6)
+    C.number(d, (90, 765), '+' + C.count((t - q) / 1.0, 594), 'km', 260, C.EXTRA, C.ramp(t, q), label='8つの路線の合計', lsize=60)
+    C.text(d, (96, 862), '線路の 5 分の 1', 80, C.WHITE, 'black', 'lm', C.ramp(t, v.at('線路の5分の1')), 6)
     return im
 
 

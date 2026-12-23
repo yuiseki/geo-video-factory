@@ -27,7 +27,6 @@ t_same = v.at('公表の29.2キロ')
 t_where = v.at('では、30.7キロの道は')
 t_toka = v.at('場所は、北海道')
 t_field = v.at('畑の中を')
-t_cmp = v.at('計算では')
 t_swap = v.at('日本一は、入れ替わる')
 t_odd = v.at('ところが、空から')
 t_ruler = v.at('さらに、物差し')
@@ -167,7 +166,7 @@ def field(t, s):
 
 
 def compare(t, s):
-    """2 本を同じ縮尺で縦に並べる。差は 1.36 km。札「日本一」が行き来する。"""
+    """2 本を同じ縮尺で縦に並べる。札「日本一」が行き来する。"""
     im = Image.new('RGB', (W, H), C.BG)
     k = 520 / 30.74  # 1 km あたりの画素
     y1 = 880
@@ -178,14 +177,8 @@ def compare(t, s):
     for x, n, val, col in ((560, '国道12号', 29.38, C.R12), (1100, '十勝の道', 30.74, C.RIVAL)):
         C.text(d, (x - 40, y1 - 40), n, 56, C.WHITE, 'black', 'rs')
         C.num(d, x - 40, y1 - 110, f'{val * g:.1f}', 'km', 160, col, anchor='r', stroke=0)
-    a = C.ramp(t, v.at('1キロあまり') - 0.3)
-    ya, yb = y1 - 29.38 * k, y1 - 30.74 * k
-    d.line((1150, ya, 1400, ya), fill=C.rgba(C.WHITE, a), width=5)
-    d.line((1150, yb, 1400, yb), fill=C.rgba(C.WHITE, a), width=5)
-    C.num(d, 1350, ya + 190, '+1.36', 'km', 150, C.WHITE, a, stroke=0)
-    C.text(d, (1350, ya + 250), '同じ縮尺で並べた図', 56, C.WHITE, a=a)
-    if t >= t_swap:
-        u = 0.5 - 0.5 * math.cos((t - t_swap) * 3.4)
+    if s > 0.6:
+        u = 0.5 - 0.5 * math.cos((s - 0.6) * 3.4)
         x = C.lerp(560, 1100, u)
         C.plate(d, x, 240, '日本一？', 72, C.WHITE, 'd', gap=10, kind='black')
     return im
@@ -270,5 +263,5 @@ if __name__ == '__main__':
     C.run(HERE, 'opening', None, [
         (0, found, f'{CALC}  |  {C.CREDIT_GSI}'), (t_q, question, f'{CALC}  |  {C.CREDIT_GSI}'), (t_all, all_roads, MAP),
         (t_r12, measure, f'{CALC}  |  {C.CREDIT_GSI}'), (t_where, where, MAP), (t_field, field, f'{C.CREDIT_PHOTO}  |  {CALC}'),
-        (t_cmp, compare, CALC), (t_odd, odd, f'{C.CREDIT_PHOTO}  |  {C.CREDIT_OSM}'), (t_ruler, ruler, '物差しの帯と順位の入れ替わりの模式図'),
+        (t_swap, compare, CALC), (t_odd, odd, f'{C.CREDIT_PHOTO}  |  {C.CREDIT_OSM}'), (t_ruler, ruler, '物差しの帯と順位の入れ替わりの模式図'),
         (t_why, why, f'{CALC}  |  {C.CREDIT_GSI}  |  {C.CREDIT_COAST}'), (t_end, promise, MAP)], v, big=True)

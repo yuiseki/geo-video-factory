@@ -19,13 +19,12 @@ from common import W, H  # noqa: E402,F401
 
 v = C.Voice(HERE / 'out')
 t_515 = v.at('ところが、新幹線')
-t_q = v.at('新幹線は、まっすぐより')
+t_q = v.at('新幹線は、なぜ')
 t_113 = v.at('東京と新大阪の差')
 t_mishima = v.at('東京から三島')
 t_all = v.at('では、全国')
-t_849 = v.at('地図の線から')
 t_594 = v.at('8つの路線の遠回り')
-t_hachi = v.at('東京から、青森県')
+t_alps = v.at('ある路線は')
 t_194 = v.at('まっすぐの1.94倍')
 t_where = v.at('その区間は')
 t_seki = v.at('そして、雪で有名')
@@ -138,7 +137,7 @@ def japan_lines(a, cam, f=1.0, col=C.TRACK, w=8):
 
 def nation(t, s):
     """全国の 8 路線が伸びる。"""
-    cam = C.drift(JAPAN, s / (t_849 - t_all), 0.03)
+    cam = C.drift(JAPAN, s / (t_594 - t_all), 0.03)
     a = C.shot('japan', cam, 0.95)
     f = C.ease(s / 2.6)
     japan_lines(a, cam, f)
@@ -147,40 +146,12 @@ def nation(t, s):
     im = C.pil(a)
     d = C.draw(im)
     C.number(d, (110, 600), C.count(C.clamp(s / 1.6), 8), '路線', 300, C.TRACK, label='全国の新幹線', lsize=64)
-    C.text(d, (116, 700), '線路 2,956 km', 80, C.WHITE, 'black', 'lm', C.ramp(s, 1.7), 6)
-    return im
-
-
-@C.lru_cache(1)
-def chords():
-    """駅のすべての組の、まっすぐの線 (経度, 緯度)。短い順。"""
-    out = []
-    for (n, a_, b_), p in C.pairs().items():
-        out.append((p['straight_km'], np.array([C.station(n, a_), C.station(n, b_)])))
-    return [c for _, c in sorted(out, key=lambda x: x[0])]
-
-
-def measure(t, s):
-    """駅と駅のあいだに、まっすぐの線を 849 本引く。"""
-    cam = C.drift(C.drift(JAPAN, 1, 0.03), s / (t_594 - t_849), 0.03)
-    a = C.shot('japan', cam, 0.8)
-    japan_lines(a, cam)
-    u = C.clamp((s - 0.4) / 2.6)
-    n = int(round(849 * C.ease(u)))
-    b = a.copy()
-    for c in chords()[:n]:
-        C.line(b, C.xy(cam, c), C.WHITE, 2, halo=False)
-    a = (a * 0.45 + b * 0.55).astype('u1')
-    im = C.pil(a)
-    d = C.draw(im)
-    C.number(d, (110, 600), str(n), '組', 300, C.WHITE, label='駅と駅のあいだ', lsize=64)
-    C.text(d, (116, 700), '線路 ÷ まっすぐ を計算', 72, C.WHITE, 'black', 'lm', C.ramp(s, 2.6), 6)
     return im
 
 
 def total(t, s):
     """線路と、端から端までのまっすぐの線の間を塗る。合計 594 km。"""
-    cam = C.drift(C.drift(JAPAN, 1, 0.06), s / (t_hachi - t_594), 0.03)
+    cam = C.drift(C.drift(JAPAN, 1, 0.03), s / (t_alps - t_594), 0.03)
     a = C.shot('japan', cam, 0.8)
     g = C.ease((s - 0.2) / 1.6)
     for n in C.ENDS:
@@ -192,27 +163,28 @@ def total(t, s):
     d = C.draw(im)
     u = C.clamp((s - 0.9) / 1.5)
     C.number(d, (100, 580), '+' + C.count(u, 594), 'km', 280, C.EXTRA, C.ramp(s, 0.9, 0.25), label='8 路線の遠回りの合計', lsize=60)
-    C.text(d, (110, 690), '線路 2,956 km の', 80, C.WHITE, 'black', 'lm', C.ramp(s, 2.7), 6)
-    C.text(d, (110, 800), '5 分の 1', 80, C.WHITE, 'black', 'lm', C.ramp(s, 2.7), 6)
+    C.text(d, (110, 710), '線路の 5 分の 1', 80, C.WHITE, 'black', 'lm', C.ramp(s, 1.9), 6)
     return im
 
 
-def hachinohe(t, s):
-    """594 km は、東京から八戸までの線路と同じ長さ。"""
-    cam = C.move(C.drift(JAPAN, 1, 0.09), C.drift(C.fit(138.2, 35.2, 142.6, 41.2, (900, 225, 1880, 900)), s / (t_194 - t_hachi), 0.06), C.ease(s / 1.4))
-    a = C.shot('japan', cam, 0.9)
-    japan_lines(a, cam, 1, C.DIM, 6)
-    seg = C.xy(cam, C.between('東北', '東京', '八戸'))
-    head = C.line(a, seg, C.EXTRA, 14, max(C.ease((s - 0.4) / 2.2), 0.02))
-    if s > 2.6:  # 伸びきったあとも、光が線路の上を走り続ける
-        head = C.cut(seg, 0, ((s - 2.6) * 0.55) % 1)[-1]
-    C.dot(a, *head, 13, C.WHITE)
+ALPS = C.fit(136.75, 36.0, 138.45, 37.3, (820, 235, 1880, 895))
+
+
+def alps(t, s):
+    """理由の予告。線路が山脈をよけて海沿いへ回る。路線と駅の名前は出さない。"""
+    cam = C.drift(ALPS, s / (t_194 - t_alps), 0.06)
+    a = C.shot('hokuriku', cam, 0.95)
+    C.above(a, 'hokuriku', cam, 2000, C.PEAK, 0.75 * C.ramp(s, 0.7, 0.6))
+    p, e = C.xy(cam, C.between('北陸', '長野', '富山')), C.xy(cam, C.chord('北陸', '長野', '富山'))
+    C.line(a, e, C.WHITE, 8, 1, C.DASH)
+    head = C.line(a, p, C.TRACK, 14, max(C.ease((s - 0.5) / 2.6), 0.02))
+    C.dot(a, *head, 14, C.WHITE)
     im = C.pil(a)
+    C.shade(im, (0, 230, 800, 900), 0.55)
     d = C.draw(im)
-    C.place(d, cam, C.station('東北', '東京'), '東京', 'l', size=56, r=14)
-    C.place(d, cam, C.station('東北', '八戸'), '八戸', 'r', C.ramp(s, 2.2), 56, r=14)
-    C.number(d, (100, 610), C.count(C.clamp((s - 0.4) / 1.8), 594), 'km', 280, C.EXTRA, label='東京 〜 八戸の線路', lsize=60)
-    C.text(d, (110, 700), '遠回りの合計と同じ長さ', 80, C.WHITE, 'black', 'lm', C.ramp(s, 2.4), 6)
+    C.text(d, (100, 440), '北アルプスを', 110, C.PEAK, 'black', 'lm', C.ramp(t, v.at('北アルプスを')), 8)
+    q = C.ramp(t, v.at('海まで') - 0.1)
+    C.text(d, (100, 610), 'よけて、海へ', 110, C.WHITE, 'black', 'lm', q, 8)
     return im
 
 
@@ -315,5 +287,5 @@ N = f'{C.CALC}  |  {C.OSM}  |  {C.GSI}'
 if __name__ == '__main__':
     C.run(HERE, 'opening', None, [
         (0, tokyo_osaka, N), (t_q, question, N), (t_113, diff, C.CALC), (t_mishima, mishima, N), (t_all, nation, M),
-        (t_849, measure, N), (t_594, total, N), (t_hachi, hachinohe, N), (t_194, double, C.CALC), (t_where, where, M),
+        (t_594, total, N), (t_alps, alps, M), (t_194, double, C.CALC), (t_where, where, M),
         (t_seki, sekigahara, f'{M}  |  雪は模式図'), (t_end, promise, M)], v, big=True)

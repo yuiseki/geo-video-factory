@@ -31,7 +31,7 @@ CACHE = ROOT / 'tmp/.cache/shinkansen-detours'
 ROUTE = ROOT / 'tmp/.cache/route-terrain'
 W, H, FPS = 1920, 1080, 30
 
-QUESTION = ('新幹線は、まっすぐ結んだ線より', 'どれだけ遠回りしているのか？')  # 画面に題の問いを出すときは、必ずここから読む
+QUESTION = ('新幹線はなぜ', 'まっすぐ走らないのか？')  # 画面に題の問いを出すときは、必ずここから読む
 
 BG = (22, 22, 29)
 PANEL = (30, 29, 36)

@@ -120,7 +120,7 @@ def straightest():
     (C,) = load("straightest-road", "common")
 
     # 十勝の畑と、測った直線の1つ。道の名前と順位は出さない。
-    lat, lon = C.chord_pts("tok30", 21)[9]
+    lat, lon = C.chord_pts("tok30", 21)[14]  # 時期の違う写真の継ぎ目が入らない所
     cam = C.cam(lat, lon, C._layers()["tokachi14"]["k"] * 1.8, 646, 540)
     im = ImageEnhance.Brightness(C.shot("tokachi14", cam)).enhance(1.4)
     C.chord(im, cam, "tok30", LINE, W + 6, halo=6)
