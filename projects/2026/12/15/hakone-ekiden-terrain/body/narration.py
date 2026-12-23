@@ -18,6 +18,8 @@ import urllib.request
 import wave
 from pathlib import Path
 
+from PIL import ImageFont
+
 HERE = Path(__file__).resolve().parent
 VOICE = HERE / "out/voice"
 URL = "http://127.0.0.1:50021"
@@ -79,6 +81,56 @@ def synth(s):
     return wav, json.loads(meta.read_text(encoding="utf-8"))
 
 
+SUB, SUB_W = 80, 1830      # 字幕の字の大きさと、1 行の幅の上限 (px)。common.py の finish() もこの大きさで描く
+BREAK = "はがをにでともへ"
+# 規則では不自然な所で切れる行の、字幕の切れ目
+CUTS = [("順位が動く余地の", "いちばん"), ("ただし、毎回", "5区が"), ("地元の青年団が", "たいまつで"), ("雪の悪路を、", "走者は")]
+
+
+def text_width(s):
+    return ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", SUB, index=0).getlength(s)
+
+
+def chunks(s):
+    """字幕を 1 行に収まる長さに分ける。文の終わり、読点、助詞のあとの順に切り、数と引用の頭では切らない。"""
+    if "。" in s[:-1].rstrip("」"):
+        i = s.index("。") + 1
+        return chunks(s[:i]) + chunks(s[i:])
+    for a, b in CUTS:
+        if a + b in s:
+            i = s.index(a + b) + len(a)
+            return chunks(s[:i]) + chunks(s[i:])
+    if text_width(s) <= SUB_W:
+        return [s]
+    best = None
+    for i in range(1, len(s)):
+        c, nx = s[i - 1], s[i]
+        if nx in "、。」ーっゃゅょァィゥェォッャュョ" or c == "「" or (c.isascii() and nx.isascii()):
+            continue
+        cost = 0 if c in "、。" else 1 if c in BREAK and not "ぁ" <= nx <= "ん" else 6
+        w0, w1 = text_width(s[:i]), text_width(s[i:])
+        k = (cost == 6 or min(i, len(s) - i) < 5, -(-w0 // SUB_W) + -(-w1 // SUB_W), cost, abs(w0 - w1))
+        best = min(best, (k, i)) if best else (k, i)
+    return chunks(s[:best[1]]) + chunks(s[best[1]:])
+
+
+def cues(s, start, dur, ph):
+    """[[1 行の字幕, 始まり, 終わり]]。切れ目の秒は、そこまでの読みの長さを声の句の始まりに当てて決める。"""
+    rows, at, ts = chunks(s), 0, [start - 0.05]
+    for r in rows[:-1]:
+        at += len(r)
+        q = json.loads(post("audio_query", {"text": spoken(s[:at]), "speaker": SPEAKER}))
+        n, seen, best = sum(len(k) for k, _ in phrases(q)), 0, None
+        for k, dt in ph:
+            best = min(best, (abs(seen - n), dt)) if best else (abs(seen - n), dt)
+            seen += len(k)
+        assert best[0] <= 2, (s[:at], best)
+        ts.append(start + best[1] - 0.06)
+    ts.append(start + dur + 0.25)
+    assert all(b - a > 0.8 for a, b in zip(ts, ts[1:])), (rows, ts)
+    return [[r, round(a, 3), round(b, 3)] for r, a, b in zip(rows, ts, ts[1:])]
+
+
 def build(lines, folder):
     """lines (字幕の文字列) を 1 本の声にして folder/audio/ に置く。"""
     out = Path(folder) / "audio"
@@ -91,7 +143,8 @@ def build(lines, folder):
             assert (w.getframerate(), w.getsampwidth(), w.getnchannels()) == (RATE, 2, 1)
             pcm = w.readframes(w.getnframes())
         dur = len(pcm) / 2 / RATE
-        rows.append({"text": s, "start": round(t, 3), "dur": round(dur, 3), "phrases": m["phrases"], "kana": m["kana"]})
+        rows.append({"text": s, "start": round(t, 3), "dur": round(dur, 3), "phrases": m["phrases"], "kana": m["kana"],
+                     "cues": cues(s, t, dur, m["phrases"])})
         gap = TAIL if i == len(lines) - 1 else GAP
         data += [pcm, silence(gap)]
         t += dur + gap

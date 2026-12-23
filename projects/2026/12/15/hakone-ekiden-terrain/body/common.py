@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -94,9 +95,16 @@ def mix(c0, c1, u):
     return tuple(int(round(lerp(a, b, u))) for a, b in zip(c0, c1))
 
 
-def text(im, xy, s, size, fill=INK, kind="bold", anchor="la", alpha=1.0, stroke=0, stroke_fill=WHITE):
+SUB, MIN = 80, 56      # 字幕と、図の中の字の下限 (geo-video-art-direction の原則 F)。これより小さいのは出典の帯だけ
+LOG = None             # --check のときだけ、描いた字の枠をためる
+
+
+def text(im, xy, s, size, fill=INK, kind="bold", anchor="la", alpha=1.0, stroke=0, stroke_fill=WHITE, small=False):
+    assert small or size >= MIN, f"{size} px is too small: {s}"
     if alpha <= 0.01 or not s:
         return
+    if LOG is not None and alpha > 0.3 and s.strip() and not small:
+        LOG.append((font(kind, size).getbbox(s, anchor=anchor), xy, s))
     d = ImageDraw.Draw(im, "RGBA")
     a = int(255 * clamp(alpha))
     d.text(xy, s, font=font(kind, size), fill=(*fill, a), anchor=anchor, stroke_width=stroke,
@@ -112,6 +120,12 @@ def runs(im, xy, parts, anchor="l", alpha=1.0, stroke=0, stroke_fill=WHITE):
         text(im, (x, y), s, z, c, k, "ls", alpha, stroke, stroke_fill)
         x += width(s, z, k)
     return total
+
+
+def num(im, xy, s, size=160, fill=INK, anchor="l", alpha=1.0, stroke=0, stroke_fill=WHITE):
+    """大事な数。数字を size、単位を 0.55 倍で並べる。y はベースライン。"""
+    parts = [(q, size if q[0] in "0123456789.+-〜" else max(MIN, int(size * 0.55)), fill, "black") for q in re.findall(r"[0-9.+\-〜]+|[^0-9.+\-〜]+", s)]
+    return runs(im, xy, parts, anchor, alpha, stroke, stroke_fill)
 
 
 def rect(im, box, fill, alpha=1.0, radius=0, outline=None, w=0):
@@ -211,7 +225,7 @@ def photo(im, name, u, alpha=1.0, crop=None, zoom=0.06):
     im.paste(q if alpha > 0.999 else Image.blend(im, q, alpha), (0, 0))
 
 
-def caption(im, x, y, s, size=34, alpha=1.0, anchor="l", fill=DARK, color=WHITE):
+def caption(im, x, y, s, size=56, alpha=1.0, anchor="l", fill=DARK, color=WHITE):
     """写真や地形の上に置く、短い説明の札。"""
     w = width(s, size) + 44
     x0 = {"l": x, "m": x - w / 2, "r": x - w}[anchor]
@@ -219,16 +233,26 @@ def caption(im, x, y, s, size=34, alpha=1.0, anchor="l", fill=DARK, color=WHITE)
     text(im, (x0 + 22, y + (size + 26) / 2), s, size, color, "bold", "lm", alpha)
 
 
+def card(im, label, number, alpha=1.0, color=INK, y=140):
+    """3D の画の右上の札: 56 px の説明と、160 px の数。"""
+    if alpha <= 0.01:
+        return
+    parts = re.findall(r"[0-9.+\-〜]+|[^0-9.+\-〜]+", number)
+    w = max(width(label, 56), sum(width(q, 160 if q[0] in "0123456789.+-〜" else 88, "black") for q in parts)) + 60
+    rect(im, (W - 60 - w, y, W - 60, y + 262), PANEL, 0.93 * alpha, 10)
+    text(im, (W - 60 - w / 2, y + 48), label, 56, INK, "bold", "mm", alpha)
+    num(im, (W - 60 - w / 2, y + 226), number, 160, color, "m", alpha)
+
+
 def header(im, title, alpha=1.0):
-    """章の問いを左上に 1 行。右上にシリーズ名。"""
-    text(im, (64, 78), title, 54, INK, "serif", "lm", alpha)
-    text(im, (W - 64, 78), SERIES, 30, MUTED, "serifb", "rm", alpha)
+    """章の問いを左上に 1 行。"""
+    text(im, (64, 74), title, 60, INK, "serif", "lm", alpha)
     line(im, [(64, 128), (W - 64, 128)], RULE, 3, alpha)
 
 
 def progress(im, i, n, unit="区間", alpha=1.0):
-    """羅列の現在地 (i/n) を右上の隅に出す。"""
-    runs(im, (W - 64, 204), [(str(i), 60, INK, "black"), (f" / {n} {unit}", 34, MUTED, "bold")], "r", alpha)
+    """羅列の現在地 (i/n) を、章の問いの右に出す。"""
+    runs(im, (W - 64, 98), [(str(i), 72, INK, "black"), (f" / {n} {unit}", 56, MUTED, "bold")], "r", alpha)
 
 
 _canvas: dict = {}
@@ -238,15 +262,6 @@ def canvas():
     if "bg" not in _canvas:
         _canvas["bg"] = Image.new("RGB", (W, H), BG)
     return _canvas["bg"].copy()
-
-
-def wrap(s, size, max_w):
-    if width(s, size) <= max_w:
-        return [s]
-    ok = [i for i in range(1, len(s)) if width(s[:i], size) <= max_w and width(s[i:], size) <= max_w]
-    cuts = [i for i in ok if s[i - 1] in "、。"] or [i for i in ok if s[i - 1] in "はがをにでと" and s[i] not in "、。"] or ok
-    i = min(cuts, key=lambda k: abs(width(s[:k], size) - width(s[k:], size)))
-    return [s[:i], s[i:]]
 
 
 def credit_rows(credit, max_w=W - 48):
@@ -271,23 +286,26 @@ def credit_rows(credit, max_w=W - 48):
     return z, rows + [cur]
 
 
+def sub_top(credit):
+    """字幕の板の上端。帯が 2 行以上のときは、その分だけ上がる。画の字はこれより上に置く。"""
+    n = len(credit_rows(credit)[1])
+    return H - (36 if n == 1 else 23 * n + 10) - 8 - 104
+
+
 def finish(im, t, ch, credit):
-    """字幕と、いつも最下部の出典の帯。帯が 2 行以上のときは、字幕をその分だけ上げる。"""
+    """1 行の字幕と、いつも最下部の出典の帯。"""
     z, notes = credit_rows(credit)
     band = 36 if len(notes) == 1 else 23 * len(notes) + 10
+    y0 = sub_top(credit)
     for l in ch.lines:
-        if l["start"] - 0.05 <= t < l["start"] + l["dur"] + 0.25:
-            rows = wrap(l["text"], 42, W - 220)
-            tw = max(width(r, 42) for r in rows)
-            y1 = 1066 - band
-            y0 = y1 - 54 * len(rows) - 18
-            rect(im, (W / 2 - tw / 2 - 30, y0, W / 2 + tw / 2 + 30, y1), DARK, 0.92, 10)
-            for k, r in enumerate(rows):
-                text(im, (W / 2, y0 + 9 + 54 * k + 27), r, 42, WHITE, "bold", "mm")
-            break
+        for s, a, b in l["cues"]:
+            if a <= t < b:
+                w = width(s, SUB)
+                rect(im, (W / 2 - w / 2 - 26, y0, W / 2 + w / 2 + 26, y0 + 104), DARK, 0.92, 10)
+                text(im, (W / 2, y0 + 52), s, SUB, WHITE, "bold", "mm", small=True)
     rect(im, (0, H - band, W, H), DARK)
     for k, s in enumerate(notes):
-        text(im, (W / 2, H - band / 2 + 23 * (k - (len(notes) - 1) / 2)), s, z, (214, 215, 220), "bold", "mm")
+        text(im, (W / 2, H - band / 2 + 23 * (k - (len(notes) - 1) / 2)), s, z, (214, 215, 220), "bold", "mm", small=True)
 
 
 class Chapter:
@@ -425,15 +443,16 @@ def spread():
             "each": {n: {s: gap(n, s) for s in range(1, 11)} for n in range(93, 103)}}
 
 
-def bars(im, items, base=830, height=520, vmax=190.0, w=122, x0=130, step=169):
-    """縦の棒。items = [(列の位置、小数でもよい), 区間, 秒, 色, 伸び 0..1, 数字の濃さ]。"""
+def bars(im, items, base=835, height=420, vmax=190.0, w=126, x0=127, step=169, labels=(5,)):
+    """縦の棒。items = [(列の位置、小数でもよい), 区間, 秒, 色, 伸び 0..1, 数字の濃さ]。秒の字を付けるのは labels の区間だけ。"""
     for col, sec, v, c, g, a in items:
         x = x0 + col * step
         y = base - height * v / vmax * g
         rect(im, (x, y, x + w, base), c)
-        text(im, (x + w / 2, base + 32), f"{sec}区", 40, c if c in (UP, DOWN) else INK, "black", "mm")
-        text(im, (x + w / 2, y - 28), mmss(v), 34, c if c in (UP, DOWN) else INK, "black", "mm", a)
-    line(im, [(x0 - 30, base), (x0 + 9 * step + w + 30, base)], INK, 4)
+        text(im, (x + w / 2, base + 38), f"{sec}区", 56, c if c in (UP, DOWN) else INK, "black", "mm")
+        if sec in labels:
+            text(im, (x + w / 2 if col > 0.5 else x - 17, y - 40), mmss(v), 56, c if c in (UP, DOWN) else INK, "black", "mm" if col > 0.5 else "lm", a)
+    line(im, [(x0 - 27, base), (x0 + 9 * step + w + 27, base)], INK, 4)
 
 
 def leg_color(n):
@@ -457,7 +476,31 @@ def tower(im, cx, base, h, color=INK, alpha=1.0):
 
 def mmss(sec):
     sec = int(round(sec))
-    return f"{sec // 60}分{sec % 60:02d}秒" if sec >= 60 else f"{sec}秒"
+    return f"{sec // 60}分{sec % 60}秒" if sec >= 60 else f"{sec}秒"
+
+
+def check(name, frame, credit, ch, step=0.5):
+    """字の枠どうしの重なり、画面の端、字幕の板への入り込みを数える。"""
+    global LOG
+    bad = {}
+    for i in range(int(ch.total / step)):
+        t, LOG = i * step, []
+        frame(canvas(), t, ch)
+        top = sub_top(credit(t) if callable(credit) else credit)
+        log = [((b[0] + x, b[1] + y, b[2] + x, b[3] + y), s) for b, (x, y), s in LOG]
+        for k, (b, s) in enumerate(log):
+            if b[0] < 40 or b[2] > W - 40 or b[1] < 20:
+                bad.setdefault(("edge", re.sub(r"[\d.]+", "#", s), ""), (t, b))
+            if b[3] > top - 4:
+                bad.setdefault(("subtitle", re.sub(r"[\d.]+", "#", s), ""), (t, b, top))
+            for c, u in log[k + 1:]:
+                if min(b[2], c[2]) - max(b[0], c[0]) > 3 and min(b[3], c[3]) - max(b[1], c[1]) > 3 and s != u:
+                    bad.setdefault(("overlap", re.sub(r"[\d.]+", "#", s), re.sub(r"[\d.]+", "#", u)), (t, b, c))
+    LOG = None
+    for (k, s, u), v in bad.items():
+        print(f"{name} {v[0]:5.1f}s {k}: {s} / {u}", [tuple(map(int, q)) if isinstance(q, tuple) else q for q in v[1:]])
+    print(f"{name}: {len(bad)} problems")
+    return 1 if bad else 0
 
 
 def run(folder, frame, credit, out_name=None):
@@ -465,6 +508,8 @@ def run(folder, frame, credit, out_name=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--stills", default="")
     ap.add_argument("--each-line", action="store_true", help="各行の終わりの直前を 1 枚ずつ、縮小の一覧にする")
+    ap.add_argument("--check", action="store_true", help="0.5 秒ごとに描き、字の重なり、画面の端、字幕の板への入り込みを探す")
+    ap.add_argument("--phone", action="store_true", help="--each-line の一覧を、幅 390 px の実寸で並べる")
     a = ap.parse_args()
     folder = Path(folder)
     ch = Chapter(folder)
@@ -478,15 +523,17 @@ def run(folder, frame, credit, out_name=None):
         finish(im, t, ch, credit(t) if callable(credit) else credit)
         return im
 
+    if a.check:
+        sys.exit(check(folder.name, frame, credit, ch))
     if a.stills or a.each_line:
-        ts = [float(x) for x in a.stills.split(",") if x] or [ch.end(i) - 0.15 for i in range(len(ch.lines))]
+        ts = [float(x) for x in a.stills.split(",") if x] or [c[2] - 0.3 for l in ch.lines for c in l["cues"]]
         (out / "stills").mkdir(exist_ok=True)
         ims = [full(t) for t in ts]
         if a.each_line:
-            n = 4
-            sheet = Image.new("RGB", (n * 640, -(-len(ims) // n) * 360))
+            n, (sw, sh) = 4, (390, 219) if a.phone else (640, 360)
+            sheet = Image.new("RGB", (n * sw, -(-len(ims) // n) * sh))
             for i, q in enumerate(ims):
-                sheet.paste(q.resize((640, 360), Image.LANCZOS), (i % n * 640, i // n * 360))
+                sheet.paste(q.resize((sw, sh), Image.LANCZOS), (i % n * sw, i // n * sh))
             sheet.save(out / "stills/sheet.jpg", quality=90)
         else:
             for t, q in zip(ts, ims):
