@@ -25,11 +25,11 @@ def build(ch):
         c.circle(x, y, 205, WHITE, ramp(t, t1), 6)
         c.tag(x, y - 256, "鹿児島県", 64, WHITE, WHITE, ramp(t, t1))
         c.heading("寺が極端に少ない県", 90, 40, 84)
-        c.text(94, 170, "1km以内に寺がある人", 64, SILVER, alpha=ramp(t, t2 - 0.4))
-        c.number(86, 450, "48.4", "%", 240, WHITE, ramp(t, t2), unit_size=90)
+        c.text(94, 170, "1km以内に寺がある人", 64, SILVER)
+        c.quiz(t, t2, 86, 450, "48.4", "%", 240, unit_size=90)
         c.text(726, 400, "全国46位", 64, SILVER, "bold", "ls", ramp(t, t2))
-        c.text(94, 520, "いちばん近い寺まで（中央値）", 60, SILVER, alpha=ramp(t, t3 - 0.4))
-        c.number(86, 760, "1,038", "m", 200, WHITE, ramp(t, t3))
+        c.text(94, 520, "いちばん近い寺まで（中央値）", 60, SILVER)
+        c.quiz(t, t3, 86, 760, "1,038", "m", 200)
         c.text(94, 810, "全国の中央値は 494m", 68, SILVER, alpha=ramp(t, ch.at(2, "全国の中央値")))
         c.legend(LEGEND_DIST, 1430, 600, DIST_TITLE)
 
@@ -49,6 +49,8 @@ def build(ch):
     def haibutsu(c, t):
         c.photo("haibutsu_burn", t, ch.cut(5), ch.cut(7) - ch.cut(5), zoom=(1.0, 1.08), dark=0.36)
         t1, t2, t3, t4 = ch.at(5, "1868年"), ch.at(5, "明治2年"), ch.at(5, "廃仏毀釈"), ch.at(6)
+        if t < t3:
+            c.text(94, 60, "鹿児島県歴史・美術センター黎明館の研究報告", 72, WHITE, stroke=5)
         c.heading("廃仏毀釈", 90, 36, 120, ramp(t, t3))
         c.text(620, 110, "（はいぶつきしゃく）", 60, SILVER, "bold", "lm", ramp(t, t3), 4)
         c.text(94, 200, "寺や仏像を壊し、仏教を退けた動き", 68, WHITE, alpha=ramp(t, t3 + 0.3), stroke=5)
@@ -66,6 +68,8 @@ def build(ch):
         c.bg(bg)
         c.heading("江戸時代の薩摩藩", 80, 40, 92)
         c.illust("job_obousan", 440, 820, 470)
+        if t < ch.at(7, "一向宗"):
+            c.text(1270, 380, "何を禁じた？", 136, MUTED, "serif", "mm", 1, 6)
         c.text(1270, 380, "浄土真宗を禁止", 136, WHITE, "serif", "mm", ramp(t, ch.at(7, "浄土真宗")), 6)
         c.text(1270, 560, "当時の呼び名は、一向宗", 80, SILVER, "bold", "mm", ramp(t, ch.at(7, "一向宗")))
 
@@ -76,14 +80,14 @@ def build(ch):
         n = 1066 * grow(t, t1 - 0.3, 2.0)
         c.dots(grid, 8, None, TEMPLE)
         c.dots(grid, 8, n, mix(BG, RED, 0.75))
-        c.text(94, 40, "失われた寺", 68, SILVER, alpha=ramp(t, t1 - 0.3))
-        c.number(86, 290, f"{int(n):,}", "寺", 190, RED_HI, ramp(t, t1 - 0.3))
-        c.text(94, 330, "僧侶をやめた人", 68, SILVER, alpha=ramp(t, t2))
-        c.number(86, 570, "2,964", "人", 190, WHITE, ramp(t, t2))
+        c.text(94, 40, "失われた寺", 68, SILVER)
+        c.quiz(t, t1 - 0.3, 86, 290, f"{int(n):,}", "寺", 190, RED_HI)
+        c.text(94, 330, "僧侶をやめた人", 68, SILVER)
+        c.quiz(t, t2, 86, 570, "2,964", "人", 190)
         if now:
             c.dots(grid, 8, 478 * grow(t, t3 - 0.4, 1.4), TEMPLE)
-            c.text(94, 610, "いまの寺（令和6年度）", 68, SILVER, alpha=ramp(t, t3 - 0.3))
-            c.number(86, 860, "478", "か寺", 190, TEMPLE, ramp(t, t3 - 0.2))
+            c.text(94, 610, "いまの寺（令和6年度）", 68, SILVER)
+            c.quiz(t, t3 - 0.2, 86, 860, "478", "か寺", 190, TEMPLE)
         c.text(1010, 80, "青: ある寺", 60, TEMPLE, "bold", "lm")
         c.text(1840, 80, "赤: 失われた寺", 60, RED_HI, "bold", "rm")
         c.note("点1つが寺1つ。並びに意味はない", 1010, 800)
@@ -95,7 +99,7 @@ def build(ch):
             y = 270 + i * 280
             c.text(400, y + 80, n, 92, WHITE, "serif", "rm")
             c.hbar(450, y, 860, 160, v / 1.5, col, grow(t, tt))
-            c.number(1350, y + 165, str(v), "%", 230, WHITE, ramp(t, tt))
+            c.quiz(t, tt, 1350, y + 165, str(v), "%", 230)
 
     def twist(c, t):
         c.bg(kyushu)

@@ -1,4 +1,5 @@
 """寺がひしめく、いちばん多い所。"""
+import math
 import sys
 from pathlib import Path
 
@@ -36,12 +37,17 @@ def build(ch):
         t0 = ch.at(1, "京都市")
         t1, t2 = ch.at(2, "106"), ch.at(3, "108回")
         n = int(106 * grow(t, t1 - 0.8, 2.2))
-        c.circle(CX, 465, R, TEMPLE, ramp(t, t0), 6)
+        v = 1 - ease((t - ch.cut(1)) / (t0 - ch.cut(1)))      # 円を動かして探し、三条大橋の東で止める
+        c.circle(CX + 330 * v * math.cos(9 * v), 465 + 260 * v * math.sin(9 * v), R, TEMPLE, 1, 6)
         c.dots(inside, 8, n, WHITE)
         if t > t2:
             for k in (0, 17, 38, 61, 84, 99):
                 c.ripple(float(inside.x[k]), float(inside.y[k]), t + k * 0.31, 110, BELL, 2, 2.4, 0.8 * ramp(t, t2), 3)
         c.shade("l", 1050, 0.95)
+        if t < t0:
+            c.heading("半径1kmの円を動かし、", 90, 250, 84)
+            c.heading("寺がいちばん多い", 90, 390, 100)
+            c.heading("場所を探す", 90, 530, 100)
         c.heading("京都市", 90, 40, 88, ramp(t, t0))
         c.heading("三条大橋の東側", 90, 150, 88, ramp(t, ch.at(1, "三条大橋")))
         c.text(94, 290, "半径1kmの中にある寺", 64, SILVER, alpha=ramp(t, t1 - 0.8))
@@ -62,7 +68,7 @@ def build(ch):
                      ("京都府", 12.1, ch.at(4), TEMPLE), ("全国", 4.2, ch.at(4, "全国平均"), SILVER))],
                 y=150, pitch=134, name_x=480, bar=(510, 1230), full=30)
         if t5 - 0.1 < t < t6:
-            c.text(960, 240, "京都と並んで多いのは、東京の都心", 100, WHITE, "serif", "mm", ramp(t, t5), 6)
+            c.text(960, 868, "京都と並んで多いのは、東京の都心", 84, WHITE, "serif", "mm", ramp(t, t5), 6)
         c.text(960, 868, "港区には、江戸時代からの寺町が残る", 72, WHITE, "bold", "mm", ramp(t, ch.at(6, "芝や高輪")) * (t < ch.at(7) - 0.1))
 
     def bell_photo(c, t):
@@ -80,9 +86,8 @@ def build(ch):
         c.text(790, by + 50, "身長1.7mの人", 56, SILVER, "bold", "mm")
         for i, (lab, v, u, pre) in enumerate((("完成", "1636", "年", ""), ("高さ", "3.3", "m", "約"), ("口径", "2.8", "m", "約"), ("重さ", "70", "トン", "約"))):
             y = 270 + i * 195
-            a = ramp(t, ts[i])
-            c.text(1050, y, lab, 72, SILVER, "bold", "ls", a)
-            c.number(1250, y, v, u, 180, WHITE, a, pre=pre)
+            c.text(1050, y, lab, 72, SILVER, "bold", "ls")
+            c.quiz(t, ts[i], 1250, y, v, u, 180, pre=pre)
 
     def monks(c, t):
         c.photo("chionin_monks", t, ch.cut(10), ch.cut(11) - ch.cut(10), focus=(0.5, 0.86), zoom=(1.0, 1.08), dark=0.92)

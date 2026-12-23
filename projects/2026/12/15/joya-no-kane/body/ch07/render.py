@@ -34,10 +34,12 @@ def build(ch):
         c.shade("l", 1000, 0.95)
         t1, t2, t3 = ch.at(1, "87か寺"), ch.at(2, "27.8"), ch.at(2, "1754")
         c.heading("最も寺から遠い県は", 90, 60, 68)
+        if t < ch.at(0, "沖縄県"):
+            c.heading("？", 720, 30, 104, color=MUTED)
         c.heading("沖縄県", 720, 30, 104, ramp(t, ch.at(0, "沖縄県")))
         for lab, v, u, tt, y in (("県内の寺の数", "87", "か寺", t1, 190), ("1km以内に寺がある人", "27.8", "%", t2, 440), ("いちばん近い寺まで（中央値）", "1,754", "m", t3, 684)):
-            c.text(94, y, lab, 56, SILVER, alpha=ramp(t, tt - 0.2))
-            c.number(88, y + 194, v, u, 160, WHITE, ramp(t, tt))
+            c.text(94, y, lab, 56, SILVER)
+            c.quiz(t, tt, 88, y + 194, v, u, 160)
         c.text(520, 384, "全国の約0.1%", 60, SILVER, "bold", "ls", ramp(t, ch.at(1, "0.1")))
         c.legend(LEGEND_DIST, 1430, 600, DIST_TITLE)
 
@@ -106,10 +108,10 @@ def build(ch):
         c.heading("岩手県滝沢市", 90, 40, 104)
         c.text(94, 190, "盛岡市のベッドタウン", 64, SILVER)
         t1, t2 = ch.at(10, "4万4000人"), ch.at(10, "78.5")
-        c.text(94, 310, "寺から2km以上離れて暮らす人", 60, SILVER, alpha=ramp(t, ch.at(10, "寺から2キロ")))
-        c.number(86, 570, "4.4万", "人", 220, WHITE, ramp(t, t1))
-        c.text(94, 630, "市民に占める割合", 60, SILVER, alpha=ramp(t, t2))
-        c.number(86, 870, "78.5", "%", 200, WHITE, ramp(t, t2))
+        c.text(94, 310, "寺から2km以上離れて暮らす人", 60, SILVER)
+        c.quiz(t, t1, 86, 570, "4.4万", "人", 220)
+        c.text(94, 630, "市民に占める割合", 60, SILVER)
+        c.quiz(t, t2, 86, 870, "78.5", "%", 200)
         c.legend(LEGEND_DIST, 1430, 30, DIST_TITLE)
 
     def why(c, t):
@@ -140,15 +142,17 @@ def build(ch):
             c.heading("本土4島に限ると", 90, 90, 84)
             c.text(94, 260, "寺から最も遠いのは", 72, SILVER)
             a = ramp(t, tt[3])
+            if t < tt[3]:
+                c.text(90, 380, "？", 116, MUTED, "serif", "la", 1, 5)
             c.text(90, 380, "北海道 新得町", 116, WHITE, "serif", "la", a, 5)
-            c.number(86, 760, "31", "km", 280, WHITE, ramp(t, ch.at(14, "およそ31")), pre="約")
+            c.quiz(t, ch.at(14, "およそ31"), 86, 760, "31", "km", 280, pre="約")
             return
         c.heading("寺から最も遠い、人の住む所", 90, 36, 64)
         c.step(sum(t > x for x in tt[:3]), 3)
         for i, (name, km, *_) in enumerate(FAR):
-            y, a = 150 + i * 252, ramp(t, tt[i])
-            c.text(94, y, name, 68, SILVER, alpha=a)
-            c.number(86, y + 228, km, "km", 190, WHITE, a, pre="約")
+            y = 150 + i * 252
+            c.text(94, y, name if t >= tt[i] else f"{i + 1}番目に遠い所", 68, SILVER)
+            c.quiz(t, tt[i], 86, y + 228, km, "km", 190, pre="約")
 
     return [(0, okinawa_pref, f"{CREDIT_MAP}  |  {BUNKA}"), (ch.cut(3), ranking, CREDIT_MAP),
             (ch.cut(6), koto_ku, f"{photo_credit('toyosu')}  |  {CREDIT_MAP}"), (ch.cut(8), bay_, CREDIT_MAP), (ch.cut(10), takizawa, CREDIT_MAP),

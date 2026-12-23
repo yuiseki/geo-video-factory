@@ -71,7 +71,7 @@ def build(ch):
         u, w = grow(t, tt, 1.4), grow(t, ts, 1.0)
         c.waffle(90, 160, 68, round(mid * u), col, round(mid * u + (hi - mid) * w))
         c.text(850, 215, "家の中で聞こえる日本人" if ins else "屋外で聞こえる日本人", 84, WHITE, "bold", "lm")
-        c.number(836, 560, f"{mid:.1f}", "%", 320, col, ramp(t, tt), unit_size=130)
+        c.quiz(t, tt, 836, 560, f"{mid:.1f}", "%", 320, col, unit_size=130)
         c.number(846, 800, f"{lo:.1f}〜{hi:.1f}", "%", 160, WHITE, ramp(t, ts), pre="幅")
         c.note("日本人を100人とした図。薄い色は、幅の上の端まで", 90, 880)
 
@@ -88,16 +88,33 @@ def build(ch):
         u = grow(t, t1, 1.6)
         for y, lab, lo, hi in ((236, "鐘85dB", 20, 54), (352, "鐘90dB", 31, 71), (468, "鐘95dB", 47, 85)):  # trial/08_sensitivity.py
             mid = (lo + hi) / 2
+            if t < t1:
+                c.rect(x0, y, x0 + w, y + 104, CARD, 1, 14)
+                c.text(x0 + w / 2, y + 52, f"{lab}  ？", 68, SILVER, "black", "mm")
             a, b = mid - (mid - lo) * u, mid + (hi - mid) * u
             c.rect(x0 + w * a / 100, y, x0 + w * b / 100, y + 104, BELL, ramp(t, t1), 14)
             c.text(x0 + w * mid / 100, y + 52, lab, 68, PANEL, "black", "mm", ramp(t, t1 + 0.5))
+        if t < ch.at(6, "2割台"):
+            c.text(960, 750, "？割台〜？割台", 170, MUTED, "black", "mm", 1, 5)
         c.text(960, 750, "2割台〜8割台", 170, WHITE, "black", "mm", ramp(t, ch.at(6, "2割台")), 5)
         c.note("街を分ける人口密度の区切りを、半分から2倍まで変えた計算", 960, 880, anchor="mm")
 
     def robust(c, t):
         c.bg(bg)
-        c.text(960, 300, "仮定を変えても、ほとんど動かない", 96, SILVER, "bold", "mm")
-        c.text(960, 550, "東京都の順位", 230, WHITE, "serif", "mm", ramp(t, ch.at(7, "東京都の順位")), 6)
+        c.heading("仮定を変えると、動く物と動かない物", 80, 36, 84)
+        c.rect(70, 200, 930, 830, PANEL, 1, 18, LINE, 3)
+        c.text(500, 300, "大きく動く", 76, SILVER, "bold", "mm")
+        c.text(500, 480, "全国の割合", 120, WHITE, "serif", "mm")
+        c.hbar(140, 600, 720, 90, 0.85, BELL)
+        c.rect(140, 600, 140 + 720 * 0.2, 690, CARD, 1, 6)
+        c.text(500, 760, "2割台〜8割台", 84, BELL, "black", "mm")
+        t1 = ch.at(7, "東京都の順位")
+        c.rect(990, 200, 1850, 830, PANEL, 1, 18, WHITE, 5)
+        c.text(1420, 300, "ほとんど動かない", 76, SILVER, "bold", "mm")
+        if t < t1:
+            c.text(1420, 570, "？", 340, MUTED, "black", "mm")
+        c.text(1420, 520, "東京都の", 120, WHITE, "serif", "mm", ramp(t, t1))
+        c.text(1420, 680, "順位", 170, WHITE, "serif", "mm", ramp(t, t1))
 
     def tokyo(c, t):
         t1, t2, t3, t4 = ch.at(8, "夜の騒音"), ch.at(8, "19.4"), ch.at(9), ch.at(9, "全国46位")
@@ -147,19 +164,21 @@ def build(ch):
             c.heading("窓を閉めた家の中で聞こえる人", 80, 36, 84)
             for i, k in enumerate(("13", "46")):
                 y, v, tt = 190 + i * 250, P[k]["in90"], ch.at(17, names[k])
-                c.text(420, y + 90, names[k], 84, WHITE, "bold", "rm", ramp(t, tt))
-                c.hbar(460, y + 15, 760, 150, v / 0.2, cols[k], grow(t, tt), track=t > tt)
-                c.number(1260, y + 170, f"{v * 100:.1f}", "%", 230, WHITE, ramp(t, tt))
+                c.text(420, y + 90, names[k], 84, WHITE, "bold", "rm")
+                c.hbar(460, y + 15, 760, 150, v / 0.2, cols[k], grow(t, tt))
+                c.quiz(t, tt, 1260, y + 170, f"{v * 100:.1f}", "%", 230)
             c.tag(960, 765, "この順番は、仮定しだいで入れ替わる", 80, WHITE, RED_HI, ramp(t, ch.at(18)))
             return
         c.heading("東京都と鹿児島県を、くらべる", 80, 36, 76)
-        xs, ts = (590, 1230), (ch.at(15), ch.at(15, "屋外で"))
+        xs, ts = (590, 1230), (0, ch.at(15, "屋外で"))
         c.text(xs[0], 165, "1km以内に寺がある", 64, SILVER, "bold", "mm")
-        c.text(1500, 165, "屋外で鐘が聞こえる", 64, SILVER, "bold", "mm", ramp(t, ts[1]))
+        c.text(1500, 165, "屋外で鐘が聞こえる", 64, SILVER, "bold", "mm")
+        if t < ts[1]:
+            c.text(1500, 480, "？", 340, MUTED, "black", "mm")
         yy = lambda v: 790 - 470 * v  # noqa: E731
         for k in ("13", "46"):
             v0, v1, u = P[k]["w1000"], P[k]["out90"], grow(t, ts[1], 1.2)
-            a0, a1 = 1 if k == "13" else ramp(t, ts[0]), ramp(t, ts[1] + 0.3)
+            a0, a1 = 1, ramp(t, ts[1] + 0.3)
             if u > 0:
                 c.line([(xs[0], yy(v0)), (xs[0] + (xs[1] - xs[0]) * u, yy(v0 + (v1 - v0) * u))], cols[k], 12)
             c.circle(xs[0], yy(v0), 20, cols[k], a0)

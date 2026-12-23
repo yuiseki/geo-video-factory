@@ -30,16 +30,15 @@ def build(ch):
 
     def fee(c, t):
         c.bg(bg)
-        t0, t1, t2 = ch.at(1, "石町時の鐘"), ch.at(1, "音が届く"), ch.at(1, "集められ")
+        t0, t1, t2 = ch.cut(1) + 0.1, ch.at(1, "音が届く"), ch.at(1, "集められ")
         n = int(410 * grow(t, t1, 2.4))
         for i, (x, y) in enumerate(TOWNS):
-            c.rect(x - 11, y - 11, x + 11, y + 11, BELL if i < n else CARD, 1)
+            c.rect(x - 11, y - 11, x + 11, y + 11, BELL if i < n else (62, 62, 74), 1)
         c.bell(CX, CY + 62, 118, INDOOR)
         c.heading("石町時の鐘", 90, 50, 120, ramp(t, t0))
         c.text(94, 220, "こくちょう ときのかね", 60, SILVER, alpha=ramp(t, t0))
-        if t > t1:
-            c.text(94, 350, "鐘の音が届いた町", 72, WHITE, alpha=ramp(t, t1))
-            c.number(86, 660, str(n), "町", 260, BELL)
+        c.text(94, 350, "鐘の音が届いた町", 72, WHITE)
+        c.quiz(t, t1, 86, 660, str(n), "町", 260, BELL)
         c.text(94, 740, "この町から、鐘の維持費を集めた", 56, WHITE, alpha=ramp(t, t2))
         c.note("四角1つが、町1つ。並びは模式", CX, 850, anchor="mm")
 

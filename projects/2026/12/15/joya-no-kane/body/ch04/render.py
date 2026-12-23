@@ -109,6 +109,8 @@ def build(ch):
         c.illust("radio_happy_man", 640, 850, 240, ramp(t, t3))
         c.heading("除夜の鐘が全国に広まったのは", 90, 40, 64)
         c.text(90, 130, "昭和に入ってから", 110, INDOOR, "serif", "la", ramp(t, t1), 6)
+        if t < t1:
+            c.text(90, 130, "いつから？", 110, MUTED, "serif", "la", 1, 6)
         c.text(94, 310, "きっかけは、NHKのラジオ放送", 64, WHITE, alpha=ramp(t, t2), stroke=4)
         c.text(94, 410, "宗教学者 島田裕巳さんの説", 56, SILVER, alpha=ramp(t, ch.at(11)), stroke=4)
 

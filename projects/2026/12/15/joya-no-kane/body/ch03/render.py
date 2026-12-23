@@ -33,8 +33,7 @@ def build(ch):
             c.text(960, 180, "日本の寺は、どこに、いくつある？", 108, WHITE, "serif", "mm", 1, 6)
             return
         c.text(960, 110, "日本の寺（仏教系寺院）の数", 80, WHITE, "serif", "mm", 1, 5)
-        if t > t1 - 0.6:
-            c.number(960, 430, f"{int(76484 * grow(t, t1 - 0.6, 1.8)):,}", "か寺", 300, WHITE, 1, "m", 100)
+        c.quiz(t, t1 - 0.6, 960, 430, f"{int(76484 * grow(t, t1 - 0.6, 1.8)):,}", "か寺", 300, anchor="m", unit_size=100)
         c.text(960, 545, "文化庁 宗教統計調査 令和6年度", 56, SILVER, "bold", "mm")
         a = ramp(t, t2)
         if a:
@@ -102,8 +101,8 @@ def build(ch):
             for i, (n, v, col, tt) in enumerate((("文化庁の統計", 76484, GRAY, 0), ("地理院の地図記号", 66285, TEMPLE, 0),
                                                  ("OpenStreetMap", 29882, WHITE, ch.at(6, "全国で")))):
                 y = 150 + i * 245
-                c.text(90, y, n, 60, SILVER, alpha=1 if i < 2 else ramp(t, tt))
-                c.hbar(90, y + 88, 1740, 120, v / 76484, col, 1 if i < 2 else grow(t, tt), track=t > tt)
+                c.text(90, y, n, 60, SILVER)
+                c.hbar(90, y + 88, 1740, 120, v / 76484, col, 1 if i < 2 else grow(t, tt))
                 c.text(120, y + 148, f"{v:,}", 100, PANEL, "black", "lm", 1 if i < 2 else ramp(t, tt + 0.3))
             c.number(850, 862, "39.1", "%", 170, WHITE, ramp(t, ch.at(6, "39.1")))
             return
@@ -111,9 +110,9 @@ def build(ch):
         for i, (k, v, w) in enumerate((("05", 98, "秋田県"), ("45", 11, "宮崎県"), ("44", 12, "大分県"))):
             tt = ch.at(7, w)
             y = 180 + i * 210
-            c.text(370, y + 75, w, 84, WHITE, "bold", "rm", ramp(t, tt))
-            c.hbar(410, y + 10, 1010, 130, v / 100, WHITE, grow(t, tt), track=t > tt)
-            c.number(1450, y + 140, str(v), "%", 180, WHITE, ramp(t, tt + 0.3))
+            c.text(370, y + 75, w, 84, WHITE, "bold", "rm")
+            c.hbar(410, y + 10, 1010, 130, v / 100, WHITE, grow(t, tt))
+            c.quiz(t, tt + 0.3, 1450, y + 140, str(v), "%", 180)
         c.note("文化庁の統計を100%とした割合", 960, 860, anchor="mm")
 
     def tower(c, t):
@@ -122,9 +121,9 @@ def build(ch):
         t1, t2 = ch.at(8, "718"), ch.at(8, "1パーセント")
         for i in range(100):
             x, y = 1190 + (i % 10) * 68, 200 + (i // 10) * 68
-            c.bell(x, y + 48, 52, INDOOR if i == 0 and t > t2 else CARD)
-        c.text(94, 180, "全国で登録された鐘楼など", 64, SILVER, alpha=ramp(t, t1))
-        c.number(84, 520, "718", "か所", 300, WHITE, ramp(t, t1))
+            c.bell(x, y + 48, 52, INDOOR if i == 0 and t > t2 else (74, 74, 88))
+        c.text(94, 180, "全国で登録された鐘楼など", 64, SILVER)
+        c.quiz(t, t1, 84, 520, "718", "か所", 300)
         c.text(94, 610, "寺100に1つほど", 100, INDOOR, "serif", alpha=ramp(t, t2))
         c.text(94, 790, "全国の比較には使えない", 72, WHITE, alpha=ramp(t, ch.at(8, "全国比較")))
 
@@ -134,9 +133,9 @@ def build(ch):
         rows = (("全国", "86.7", 0, SILVER), ("大阪府", "66", ch.at(9, "大阪"), TEMPLE), ("京都府", "74", ch.at(9, "京都"), TEMPLE), ("沖縄県", "52", ch.at(9, "沖縄"), TEMPLE))
         for i, (n, v, tt, col) in enumerate(rows):
             y = 150 + i * 168
-            c.text(370, y + 75, n, 80, WHITE, "bold", "rm", 1 if not i else ramp(t, tt))
-            c.hbar(410, y + 20, 910, 110, float(v) / 100, col, 1 if not i else grow(t, tt), track=t > tt)
-            c.number(1350, y + 134, v, "%", 160, WHITE, 1 if not i else ramp(t, tt + 0.3))
+            c.text(370, y + 75, n, 80, WHITE, "bold", "rm")
+            c.hbar(410, y + 20, 910, 110, float(v) / 100, col, 1 if not i else grow(t, tt))
+            c.quiz(t, tt + 0.3 if i else -9, 1350, y + 134, v, "%", 160)
         c.note("文化庁の統計を100%とした割合", 960, 868, anchor="mm")
 
     def overlay(c, t):

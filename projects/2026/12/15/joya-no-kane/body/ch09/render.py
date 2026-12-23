@@ -22,6 +22,12 @@ def build(ch):
 
     def war(c, t):
         c.bg(bg)
+        if t < ch.cut(1):
+            c.photo("chionin_monks", t, 0, ch.cut(1), focus=(0.5, 0.86), zoom=(1.0, 1.05), dark=0.8)
+            c.shade("b", 520, 0.9)
+            c.text(90, 640, "全国で鳴る鐘は、", 110, WHITE, "serif", "la", 1, 6)
+            c.text(90, 780, "いつ造られた？", 110, WHITE, "serif", "la", 1, 6)
+            return
         gone = 10 * grow(t, ch.at(2, "供出"), 3.0)
         for i in range(12):
             c.bell(130 + i * 151, 890, 110, mix(SILVER, (104, 26, 32), clamp(gone - (11 - i))))
@@ -30,6 +36,10 @@ def build(ch):
         for x, a1, a2, tt, col in ((360, "1941年8月30日", "金属類回収令が出る", ch.at(1, "1941年"), WHITE), (1000, "9月1日", "実施", ch.at(1, "9月1日"), WHITE),
                                    (1570, "1942年以降", "全国の寺が鐘を供出", ch.at(2, "翌1942年"), RED_HI)):
             a = ramp(t, tt)
+            if t < tt:
+                c.circle(x, 370, 22, LINE)
+                c.text(x, 280, "1941年" if "1942" not in a1 and "9月" not in a1 else "9月" if "9月" in a1 else "1942年", 80, MUTED, "black", "mm", 1, 5)
+                c.text(x, 455, "？", 64, MUTED, "bold", "mm", 1, 5)
             c.circle(x, 370, 22, col, a)
             c.text(x, 280, a1, 80, col, "black", "mm", a, 5)
             c.text(x, 455, a2, 64, WHITE, "bold", "mm", a, 5)
@@ -52,11 +62,11 @@ def build(ch):
                 col = INDOOR if i < 15 else CARD
             c.bell(x, y, 56, col)
         if not late:
-            c.text(910, 230, "戦時中に鐘を供出した寺", 76, SILVER, "bold", "lm", ramp(t, t1))
-            c.number(900, 600, "9", "割", 360, RED_HI, ramp(t, t1), pre="約")
+            c.text(910, 230, "戦時中に鐘を供出した寺", 76, SILVER, "bold", "lm")
+            c.quiz(t, t1, 900, 600, "9", "割", 360, RED_HI, pre="約")
         elif t < t3 - 0.1:
             c.text(910, 230, "戦前から残っている鐘", 76, SILVER, "bold", "lm", ramp(t, t2))
-            c.number(900, 600, "15", "%", 360, INDOOR, ramp(t, ch.at(3, "15パーセント")), pre="約")
+            c.quiz(t, ch.at(3, "15パーセント"), 900, 600, "15", "%", 360, INDOOR, pre="約")
         else:
             c.text(910, 230, "ほかの宗派でも近いとすれば", 68, SILVER, "bold", "lm", ramp(t, t3))
             a, b = ramp(t, ch.at(4, "大みそか")), ramp(t, ch.at(4, "戦後に"))
@@ -133,7 +143,7 @@ def build(ch):
         c.text(960, 620, "調べてほしい、あなたの街の異変も", 80, WHITE, "bold", "mm", a)
         c.text(960, 735, "コメント欄で教えてください", 80, WHITE, "bold", "mm", a)
 
-    return [(0, war, SRC), (ch.cut(2), war, KAMAKURA), (ch.cut(3), survive, HONGAN),
+    return [(0, war, photo_credit("chionin_monks")), (ch.cut(1), war, SRC), (ch.cut(2), war, KAMAKURA), (ch.cut(3), survive, HONGAN),
             (ch.cut(5), koku, f"{CHUO}  |  {photo_credit('nihonbashi_snow')}"), (ch.cut(7), answer, CREDIT_MAP), (ch.cut(8), push, CREDIT_MAP),
             (ch.cut(10), subscribe, photo_credit("zojoji_newyear")), (ch.cut(11), ask, photo_credit("joya_mitsutera"))]
 

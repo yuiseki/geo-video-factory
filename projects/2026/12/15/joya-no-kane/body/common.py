@@ -317,13 +317,30 @@ class Canvas:
         self.text(x0 + wp, y, value, size, color, "black", "ls", alpha, 5)
         self.text(x0 + wp + wn + 12, y, unit, us, SILVER, "bold", "ls", alpha, 4)
 
+    def quiz(self, t, tt, x, y, value, unit, size=170, color=WHITE, **kw):
+        """答えの数。言う秒 tt までは「？」を置き、答えを見せずに場所だけ示す。"""
+        if t < tt:
+            kw.pop("pre", None)
+            self.number(x, y, "？", unit, size, MUTED, **kw)
+        else:
+            self.number(x, y, value, unit, size, color, ramp(t, tt), **kw)
+
     def ranks(self, t, rows, y=160, pitch=150, name_x=460, bar=(490, 1330), full=1.0, rank_x=105):
-        """順位の棒。rows は (順位の字, 名前, 値, 数の字, 単位, 出る秒, 色)。いま言っている行の数だけを 160 px にする。"""
+        """順位の棒。rows は (順位の字, 名前, 値, 数の字, 単位, 出る秒, 色)。いま言っている行の数だけを 160 px にする。
+
+        まだ言っていない行は、名前と数を伏せて「？」で場所だけ示す。
+        """
         cur = max((r[5] for r in rows if t >= r[5]), default=None)
         x0, w = bar[0], bar[1] - bar[0]
         for i, (rk, name, v, num, unit, tt, col) in enumerate(rows):
             m, a = y + i * pitch + pitch / 2, ramp(t, tt)
             on = tt == cur
+            if t < tt:
+                self.text(rank_x, m, rk, 60, MUTED, "black", "mm", 1 if rk else 0)
+                self.text(name_x, m, "？", 64, MUTED, "bold", "rm")
+                self.rect(x0, m - 42, x0 + w, m + 42, CARD, 1, 6)
+                self.text(bar[1] + 40, m, "？", 84, MUTED, "black", "lm")
+                continue
             if rk:
                 self.text(rank_x, m, rk, 60, WHITE if on else SILVER, "black", "mm", a)
             self.text(name_x, m, name, 64, WHITE, "bold", "rm", a)
