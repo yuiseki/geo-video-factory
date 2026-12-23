@@ -23,10 +23,14 @@ def build(ch):
     def war(c, t):
         c.bg(bg)
         if t < ch.cut(1):
-            c.photo("chionin_monks", t, 0, ch.cut(1), focus=(0.5, 0.86), zoom=(1.0, 1.05), dark=0.8)
-            c.shade("b", 520, 0.9)
-            c.text(90, 640, "全国で鳴る鐘は、", 110, WHITE, "serif", "la", 1, 6)
-            c.text(90, 780, "いつ造られた？", 110, WHITE, "serif", "la", 1, 6)
+            # 写真の鐘は年代が付いて回るので、年代を持たない図で問う
+            c.text(960, 130, "全国で鳴る鐘は、", 110, WHITE, "serif", "mm", 1, 6)
+            c.text(960, 280, "いつ造られた？", 150, WHITE, "serif", "mm", 1, 6)
+            for i in range(5):
+                x = 240 + i * 360
+                c.ripple(x, 640, t + i * 0.5, 230, BELL, 2, 3.0, 0.6, 4)
+                c.bell(x, 880, 440, INDOOR)
+                c.text(x, 700, "？", 130, PANEL, "black", "mm")
             return
         gone = 10 * grow(t, ch.at(2, "供出"), 3.0)
         for i in range(12):
@@ -143,7 +147,7 @@ def build(ch):
         c.text(960, 620, "調べてほしい、あなたの街の異変も", 80, WHITE, "bold", "mm", a)
         c.text(960, 735, "コメント欄で教えてください", 80, WHITE, "bold", "mm", a)
 
-    return [(0, war, photo_credit("chionin_monks")), (ch.cut(1), war, SRC), (ch.cut(2), war, KAMAKURA), (ch.cut(3), survive, HONGAN),
+    return [(0, war, "鐘の図は模式"), (ch.cut(1), war, SRC), (ch.cut(2), war, KAMAKURA), (ch.cut(3), survive, HONGAN),
             (ch.cut(5), koku, f"{CHUO}  |  {photo_credit('nihonbashi_snow')}"), (ch.cut(7), answer, CREDIT_MAP), (ch.cut(8), push, CREDIT_MAP),
             (ch.cut(10), subscribe, photo_credit("zojoji_newyear")), (ch.cut(11), ask, photo_credit("joya_mitsutera"))]
 

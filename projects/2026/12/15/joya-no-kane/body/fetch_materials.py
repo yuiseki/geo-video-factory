@@ -35,7 +35,7 @@ PHOTOS = {
     "zojoji_newyear": ("New Year 2009 at Zojoji 18.jpg", "第9章 チャンネル登録の呼びかけ"),
     "joya_kumagaya": ("Shōgan-ji temple, Kumagaya - Dec 31, 2023.jpg", "第4章 大みそかの寺"),
     "joya_mitsutera": ("New Year's Eve Bell at Mitsutera Mido-Suji.jpg", "第9章 視聴者への問いかけ"),
-    "chionin_monks": ("Rinkacho, Higashiyama Ward, Kyoto, Kyoto Prefecture 605-0062, Japan - panoramio (2).jpg", "第5章と第9章 知恩院の除夜の鐘"),
+    "chionin_monks": ("Rinkacho, Higashiyama Ward, Kyoto, Kyoto Prefecture 605-0062, Japan - panoramio (2).jpg", "第5章 知恩院の除夜の鐘"),
     "chionin_1890": ("Grote klok in de Chion-in tempel in Kyoto, Japan, RP-F-2003-147-88.jpg", "第5章 知恩院の大鐘"),
     "haibutsu_burn": ("Haibutsu kishaku in the Meiji.jpg", "第6章 廃仏毀釈"),
     "haibutsu_bell": ("Nagane Tanaka Haibutsu Kishaku.jpg", "第6章 廃仏毀釈"),
