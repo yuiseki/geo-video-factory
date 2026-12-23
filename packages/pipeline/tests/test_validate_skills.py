@@ -48,6 +48,16 @@ class ValidateSkillsTests(unittest.TestCase):
             )
             self.assertEqual(validate_skills.validate_skills(skills_root), [])
 
+    def test_skips_only_the_intentionally_empty_skill(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            skills_root = Path(tmp)
+            for name in ("geo-video-growth", "geo-video-growth-dopa"):
+                (skills_root / name).mkdir()
+                (skills_root / name / "SKILL.md").write_text("empty\n", encoding="utf-8")
+            errors = validate_skills.validate_skills(skills_root)
+            self.assertTrue(errors)
+            self.assertTrue(all(e.startswith("geo-video-growth-dopa:") for e in errors), errors)
+
 
 if __name__ == "__main__":
     unittest.main()
