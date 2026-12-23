@@ -2,15 +2,27 @@
 VOICEVOX:四国めたん（ノーマル）
 
 【データ・資料】
-- OpenStreetMap contributors（日本抽出 2026-08-31、ODbL: 神社、河川）
-- 地図・地形: 国土地理院（地理院タイル 陰影起伏図）、都道府県行政界データ（jp-admin-2026-09）を加工
-- 文化庁『宗教年鑑 令和7年版』
-- 日本フランチャイズチェーン協会 コンビニエンスストア統計調査月報（2026年10月度）
-- 矢田浩（2015）『宗像大社神宝館研究紀要』vol.07（神社本庁 平成7年調査の社名と祭神の集計）
-- 国土交通省関東地方整備局「荒川流域で祀られている水の神様」
-- 伏見稲荷大社、石清水八幡宮、北野天満宮、諏訪大社、武蔵一宮氷川神社の各公式サイト
-- 橘敏夫「三河における文政おかげ参りの類型化」（愛知大学）、中陽「文政十三年おかげ参りに関する考察」（関西大学）
-- 芳賀直哉「南方熊楠と神社合祀（上）」（静岡大学）、南方熊楠「神社合祀に関する意見」（青空文庫）
+- 神社の位置と名前、河川: © OpenStreetMap contributors（2026年8月31日時点を加工）。データは Open Database License (ODbL) で提供されています https://www.openstreetmap.org/copyright
+- 地形: 地理院タイル（陰影起伏図）（国土地理院）を加工して作成 https://maps.gsi.go.jp/development/ichiran.html
+- 都道府県の境界: 「令和2年国勢調査 小地域（町丁・字等別）境界データ」（政府統計の総合窓口(e-Stat) https://www.e-stat.go.jp/ ）と「アドレス・ベース・レジストリ」（デジタル庁 https://www.digital.go.jp/policies/base_registry_address ）を加工して作成
+- 『宗教年鑑 令和7年版』（文化庁） https://www.bunka.go.jp/tokei_hakusho_shuppan/hakusho_nenjihokokusho/shukyo_nenkan/index.html
+- 「コンビニエンスストア統計調査月報」（2026年10月度、日本フランチャイズチェーン協会） https://www.jfa-fc.or.jp/particle/320.html
+- 矢田浩「宗像神を祭る社の全国分布とその解析」『むなかた電子博物館紀要』第 7 号（2016）（神社本庁 平成7年調査の社名と祭神の集計） https://munahaku.jp/wp-content/themes/munahaku/img/kiyou/vol07/pdf/09_kiyo2015.pdf
+- 「荒川流域で祀られている水の神様」（国土交通省 関東地方整備局） https://www.ktr.mlit.go.jp/ktr_content/content/000670419.pdf
+- 橘敏夫「三河における文政おかげ参りの類型化」『愛知大学綜合郷土研究所紀要』65（2020） https://aichiu.repo.nii.ac.jp/records/10265
+- 中井陽一「文政十三年おかげ参りに関する考察」『史泉』105（関西大学、2007） https://kansai-u.repo.nii.ac.jp/records/5351
+- 芳賀直哉「南方熊楠と神社合祀（上）」（静岡大学） https://shizuoka.repo.nii.ac.jp/records/3189
+- 南方熊楠「神社合祀に関する意見」（青空文庫） https://www.aozora.gr.jp/cards/000093/files/525_47860.html
+- 伏見稲荷大社 https://inari.jp/about/
+- 宇佐神宮 http://www.usajinguu.com/lineage/
+- 石清水八幡宮 https://www.iwashimizu.or.jp/about/
+- 「由比若宮」（観光庁 多言語解説文データベース） https://www.mlit.go.jp/tagengo-db/R2-01218.html
+- 北野天満宮 https://kitanotenmangu.or.jp/about/
+- 諏訪大社 https://suwataisha.or.jp/
+- 武蔵一宮氷川神社 https://musashiichinomiya-hikawa.or.jp/about/
+- 豊川稲荷 https://www.toyokawainari.jp/about/
+- 日本橋三越本店「三囲神社」 https://www.mistore.jp/store/nihombashi/feature/history/list09.html
+- GINZA OFFICIAL（朝日稲荷神社） https://www.ginza.jp/?p=15283
 
 【写真・絵】（Wikimedia Commons。切り抜き、縮小、明るさの調整をしています）
 - 20181110 Fushimi Inari Torii 12 / Balon Greyjoy / CC0（3 章） https://commons.wikimedia.org/wiki/File:20181110_Fushimi_Inari_Torii_12.jpg
@@ -27,7 +39,14 @@ VOICEVOX:四国めたん（ノーマル）
 - 白山比咩神社 外拝殿 / Saigen Jiro / Public domain（9 章） https://commons.wikimedia.org/wiki/File:%E7%99%BD%E5%B1%B1%E6%AF%94%E5%92%A9%E7%A5%9E%E7%A4%BE_%E5%A4%96%E6%8B%9D%E6%AE%BF.JPG
 - 大山祇神社 境内 / Junichi Nishimura / CC BY 2.0（9 章） https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%B1%B1%E7%A5%87%E7%A5%9E%E7%A4%BE_%E5%A2%83%E5%86%85.jpg
 - Hikawa Shrine, Omiya - Jan 2, 2025 / Nori Norisa / CC BY 2.0（1、8 章） https://commons.wikimedia.org/wiki/File:Hikawa_Shrine%2C_Omiya_-_Jan_2%2C_2025.jpg
-- Minakata-to-Koaze / 撮影者不詳 (国立国会図書館デジタルコレクション) / Public domain（10 章） https://commons.wikimedia.org/wiki/File:Minakata-to-Koaze.jpg
+- Minakata-to-Koaze / 撮影者不詳 (『南方随筆』1943 年の口絵、国立国会図書館デジタルコレクション) / Public domain（10 章） https://commons.wikimedia.org/wiki/File:Minakata-to-Koaze.jpg
+
+ライセンスの全文:
+- CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+- CC BY 2.5 https://creativecommons.org/licenses/by/2.5/
+- CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+- CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 
 【イラスト】
 - いらすとや: 菅原道真の似顔絵イラスト、鎧兜を着た武士のイラスト、初詣のイラスト
+  https://www.irasutoya.com/

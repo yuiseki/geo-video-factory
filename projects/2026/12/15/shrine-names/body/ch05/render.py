@@ -99,7 +99,7 @@ def few(t):
 C.run(ch, [
     (0, kyushu, f"{C.OSM}  |  {C.GSI}"),
     (ch.at(3) - 0.2, michizane, "イラスト: いらすとや"),
-    (ch.at(4) - 0.2, exile, f"北野天満宮 公式サイト  |  {C.GSI}"),
+    (ch.at(4) - 0.2, exile, f"{C.NENKAN} 本文  |  北野天満宮 公式サイト  |  {C.GSI}"),
     (ch.at(4, "天暦元年") - 0.2, kitano, "北野天満宮 公式サイト  |  写真: 663highland / Wikimedia Commons (CC BY 2.5)、切り抜き"),
     (ch.at(5) - 0.2, dazaifu, "写真: Yoshio Kohara / Wikimedia Commons (CC BY 3.0)、切り抜き"),
     (ch.at(5, "そして") - 0.2, places, f"{C.OSM}  |  {C.GSI}"),

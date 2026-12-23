@@ -157,7 +157,7 @@ C.run(ch, [
     (ch.at(2) - 0.2, dots, f"{C.OSM}。面積は、建物または境内の輪郭から計算"),
     (ch.at(3) - 0.2, maps, f"{C.OSM}  |  {C.GSI}"),
     (ch.at(7) - 0.2, origin, f"{INARI_WEB}  |  写真: Balon Greyjoy / Wikimedia Commons (CC0)"),
-    (ch.at(10) - 0.2, rooftop, f"{INARI_WEB}  |  写真: Daderot / Wikimedia Commons (CC0)"),
+    (ch.at(10) - 0.2, rooftop, f"{C.NENKAN} 本文、日本橋三越本店「三囲神社」  |  写真: Daderot / Wikimedia Commons (CC0)"),
     (ch.at(11) - 0.2, temples, f"{INARI_WEB}  |  {C.GSI}"),
     (ch.at(12) - 0.2, fox, f"{INARI_WEB}  |  写真: syvwlch / Wikimedia Commons (CC BY 2.0)、切り抜き"),
 ])

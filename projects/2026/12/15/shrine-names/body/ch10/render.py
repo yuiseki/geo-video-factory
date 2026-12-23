@@ -52,10 +52,10 @@ def merger(t):
         C.text(d, (x + 140, 816), name, 44, C.SOFT, "serif", "ma", a)
     a = C.ramp(t, ch.at(6))
     C.panel(d, (1370, 260, 1850, 640), C.LINE, a)
-    C.text(d, (1610, 300), "1906 年の勅令", 44, C.SOFT, "serif", "ma", a)
+    C.text(d, (1610, 300), "南方熊楠の意見書より", 40, C.SOFT, "serif", "ma", a)
     b = C.ramp(t, ch.at(6, "一町村に"))
-    C.text(d, (1610, 450), "一町村に", 76, kind="serif", anchor="mm", a=b)
-    C.text(d, (1610, 556), "一社", 100, kind="serif", anchor="mm", a=b)
+    C.text(d, (1610, 450), "「一町村に一社を", 52, kind="serif", anchor="mm", a=b)
+    C.text(d, (1610, 540), "標準とせり」", 52, kind="serif", anchor="mm", a=b)
     return im
 
 
@@ -96,7 +96,7 @@ def minakata(t):
     im = C.photo("minakata", (t - t0) / 6, focus=(0.55, 0.3))
     C.shade(im, "b", 0.55, 0.92)
     d = ImageDraw.Draw(im, "RGBA")
-    C.caption(d, "南方熊楠と小畔四郎 (大正 4 年)")
+    C.caption(d, "南方熊楠と小畔四郎 (大正 9 年、1920 年)")
     C.text(d, (72, 850), "合祀に反対した博物学者、南方熊楠", 76, kind="serif", anchor="ls", a=C.ramp(t, t0 + 0.4), stroke=6)
     return im
 
@@ -154,7 +154,7 @@ C.run(ch, [
     (0, few, f"{C.NENKAN} p.36  |  {C.GSI}"),
     (ch.at(4) - 0.2, merger, f"{C.NENKAN} 本文、芳賀直哉「南方熊楠と神社合祀 (上)」(静岡大学)、南方熊楠「神社合祀に関する意見」"),
     (ch.at(8) - 0.2, region, f"南方熊楠「神社合祀に関する意見」  |  {C.GSI}"),
-    (ch.at(9) - 0.2, minakata, "写真: 国立国会図書館デジタルコレクション / Wikimedia Commons (パブリックドメイン)、切り抜き"),
+    (ch.at(9) - 0.2, minakata, "写真: 『南方随筆』(1943 年) 口絵、国立国会図書館デジタルコレクション / Wikimedia Commons (パブリックドメイン)、切り抜き"),
     (ch.at(9, "三重県") - 0.2, reduce, f"南方熊楠「神社合祀に関する意見」(青空文庫)  |  {C.NENKAN} p.36"),
     (ch.at(11) - 0.2, cities, f"{C.OSM}  |  {C.GSI}"),
     (ch.at(14) - 0.2, hatsumode, "写真: Higa4 / Wikimedia Commons (CC0)  |  イラスト: いらすとや"),

@@ -2,7 +2,8 @@
 VOICEVOX:四国めたん（ノーマル）
 
 【使用データ・出典】
-- OpenStreetMap contributors（日本抽出 2026-08-31、ODbL: 神社 39,703社・名称あり 29,277社）
-- 文化庁『宗教年鑑 令和7年版』（系統別記述）
-- 神社本庁『全国神社祭祀祭礼総合調査（平成7年）』社名系統分類（岡田莊司ほか編『現代・神社の信仰分布』2007／矢田浩 2015 表8 参照）
-- 地図・地形: 国土地理院（地理院タイル 陰影起伏図）、都道府県行政界データ（jp-admin-2026-09）を加工
+- 神社の位置と名前（39,703社、名称あり 29,277社）: © OpenStreetMap contributors（2026年8月31日時点を加工）。データは Open Database License (ODbL) で提供されています https://www.openstreetmap.org/copyright
+- 『宗教年鑑 令和7年版』（文化庁） https://www.bunka.go.jp/tokei_hakusho_shuppan/hakusho_nenjihokokusho/shukyo_nenkan/index.html
+- 神社本庁『全国神社祭祀祭礼総合調査（平成7年）』社名系統分類（岡田莊司ほか編『現代・神社の信仰分布』2007）。数は 矢田浩「宗像神を祭る社の全国分布とその解析」『むなかた電子博物館紀要』第 7 号（2016） 表8 から https://munahaku.jp/wp-content/themes/munahaku/img/kiyou/vol07/pdf/09_kiyo2015.pdf
+- 地形: 地理院タイル（陰影起伏図）（国土地理院）を加工して作成 https://maps.gsi.go.jp/development/ichiran.html
+- 都道府県の境界: 「令和2年国勢調査 小地域（町丁・字等別）境界データ」（政府統計の総合窓口(e-Stat) https://www.e-stat.go.jp/ ）と「アドレス・ベース・レジストリ」（デジタル庁 https://www.digital.go.jp/policies/base_registry_address ）を加工して作成

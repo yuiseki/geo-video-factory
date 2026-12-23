@@ -41,7 +41,8 @@ def spread(t):
     im = m_three.copy()
     C.shade(im, "l", 0.42)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "伊勢の大神が、各地に飛び移るという信仰")
+    C.title(d, "「伊勢の大神が各地に飛び移るという信仰」")
+    C.text(d, (72, 300), "文化庁『宗教年鑑 令和7年版』より", 34, C.SOFT, stroke=5)
     C.text(d, (72, 210), "戦国時代の末ごろから", 56, kind="serif", a=C.ramp(t, ch.at(3, "戦国")), stroke=6)
     p = chubu.xy(*ISE)
     for k, code in enumerate(THREE):
@@ -69,12 +70,12 @@ def okage(t):
     C.title(d, "おかげ参り" if t < ch.at(6) else "文政 13 年 (1830 年) のおかげ参り")
     C.caption(d, "歌川広重「伊勢参宮略図」安政 2 年 (1855 年)")
     a = C.ramp(t, ch.at(6, "東海道"))
-    C.text(d, (72, 720), "東海道の品川宿を通った人", 40, C.SOFT, a=a, stroke=5)
+    C.text(d, (72, 720), "東海道の大津宿を通る人 (役所の書付)", 40, C.SOFT, a=a, stroke=5)
     C.number(d, (72, 880), "1 日 約 7 万", "人", 100, a=a, stroke=6)
     b = C.ramp(t, ch.at(7))
     C.text(d, (1000, 720), "参加者", 40, C.SOFT, a=b, stroke=5)
     C.number(d, (1000, 880), "約 500 万", "人？", 100, a=b, stroke=6)
-    C.text(d, (1160, 720), "誇張の可能性がある", 40, C.WHITE, a=C.ramp(t, ch.at(7, "研究者")), stroke=5)
+    C.text(d, (1160, 720), "疑問を示す研究者もいる", 40, C.WHITE, a=C.ramp(t, ch.at(7, "研究者")), stroke=5)
     return im
 
 
@@ -94,6 +95,6 @@ C.run(ch, [
     (ch.at(2) - 0.2, names, f"{C.OSM}  |  {C.GSI}"),
     (ch.at(3) - 0.2, spread, f"{C.NENKAN} 本文  |  {C.OSM}  |  {C.GSI}"),
     (ch.at(4) - 0.2, counts, f"{C.YATA}  |  {C.NENKAN} 本文"),
-    (ch.at(5) - 0.2, okage, "橘敏夫「三河における文政おかげ参りの類型化」、中陽「文政十三年おかげ参りに関する考察」  |  絵: 歌川広重、国立国会図書館 (パブリックドメイン)"),
+    (ch.at(5) - 0.2, okage, "橘敏夫「三河における文政おかげ参りの類型化」、中井陽一「文政十三年おかげ参りに関する考察」  |  絵: 歌川広重、国立国会図書館 (パブリックドメイン)"),
     (ch.at(8) - 0.2, close, f"{C.OSM}  |  {C.GSI}"),
 ])

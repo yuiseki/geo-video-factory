@@ -100,7 +100,10 @@ def bands(t):
     if t >= ch.at(8):
         C.text(d, (128, 230 + 170 + 118), "地図データでは 14 社", 36, C.WHITE, a=C.ramp(t, ch.at(8)), stroke=5)
     if t >= ch.at(9):
-        C.text(d, (72, 790), "古代は、川の区切りで宗教圏が違った", 44, C.WHITE, "serif", a=C.ramp(t, ch.at(9, "古代")), stroke=6)
+        a9 = C.ramp(t, ch.at(9, "古代"))
+        C.text(d, (72, 724), "「古代は各河川の区切りによって", 44, C.WHITE, "serif", a=a9, stroke=6)
+        C.text(d, (94, 782), "宗教圏が異なり」", 44, C.WHITE, "serif", a=a9, stroke=6)
+        C.text(d, (94, 844), "国土交通省 関東地方整備局の資料より", 32, C.SOFT, a=a9, stroke=5)
     return im
 
 

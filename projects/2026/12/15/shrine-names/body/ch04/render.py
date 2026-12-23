@@ -122,8 +122,8 @@ C.run(ch, [
     (ch.at(2) - 0.2, ratio, f"{C.OSM}  |  {C.GSI}"),
     (ch.at(3) - 0.2, deity, C.YATA),
     (ch.at(6) - 0.2, rank, C.YATA),
-    (ch.at(8) - 0.2, usa, "写真: z tanuki / Wikimedia Commons (CC BY 3.0)、切り抜き"),
+    (ch.at(8) - 0.2, usa, "宇佐神宮 公式サイト  |  写真: z tanuki / Wikimedia Commons (CC BY 3.0)、切り抜き"),
     (ch.at(9, "平安時代") - 0.2, route, f"石清水八幡宮 公式サイト  |  {C.GSI}"),
-    (ch.at(10) - 0.2, east, f"{C.GSI}  |  写真: baggio4ever / Wikimedia Commons (CC BY 3.0)、切り抜き  |  イラスト: いらすとや"),
+    (ch.at(10) - 0.2, east, f"石清水八幡宮 公式サイト、観光庁 多言語解説文「由比若宮(元八幡)」  |  {C.GSI}  |  写真: baggio4ever / Wikimedia Commons (CC BY 3.0)、切り抜き  |  イラスト: いらすとや"),
     (ch.at(11) - 0.2, close, f"{C.OSM}  |  {C.GSI}"),
 ])
