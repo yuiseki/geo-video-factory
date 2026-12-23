@@ -12,16 +12,17 @@ KYU, ALL = [43, 44, 41, 40, 42], [43, 44, 41, 40, 42, 27]
 west = C.Map(lon0=125.0, lat1=37.0, k=150)
 m_all, m_kyu, m_ten, m_few, m_plain = west.paint(col), west.paint(col, KYU), west.paint(col, ALL), west.paint(col, [44, 41]), west.paint()
 DAZ, KIT, OSA = (33.5215, 130.5349), (35.0313, 135.7351), (34.6961, 135.5126)
-TAGS = [(43, "熊本県", "16.0%", (190, 90)), (44, "大分県", "14.9%", (190, -60)), (41, "佐賀県", "14.2%", (-150, -230)), (40, "福岡県", "9.8%", (40, -190)), (42, "長崎県", "9.6%", (-150, 110))]
+TAGS = [(43, "熊本県", "16.0", (300, 130)), (44, "大分県", "14.9", (270, 40)), (41, "佐賀県", "14.2", (-280, -130)), (40, "福岡県", "9.8", (-60, -220)), (42, "長崎県", "9.6", (-260, 70))]
 
 
 def kyushu(t):
     im = C.steps(t, [(0, m_all), (ch.at(0, "九州"), m_kyu), (ch.at(2), m_ten)])
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "天神がいちばん多い府県")
+    C.title(d, "天神がいちばん多い府県", size=72)
     for code, name, v, off in TAGS:
-        C.tag(d, west.center(code), *off, name, v, C.TENJIN, C.ramp(t, ch.at(1, name)), 36)
-    C.tag(d, west.center(27), 110, 170, "大阪府", "7.6%", C.TENJIN, C.ramp(t, ch.at(2, "大阪府")), 36)
+        C.tag(d, west.center(code), *off, name, "", C.TENJIN, C.ramp(t, ch.at(1, name)), 60)
+    C.tag(d, west.center(27), 190, 150, "大阪府", "", C.TENJIN, C.ramp(t, ch.at(2, "大阪府")), 60)
+    C.feature(d, [(ch.at(1, name), name, v, C.TENJIN) for _, name, v, _ in TAGS] + [(ch.at(2, "大阪府"), "大阪府", "7.6", C.TENJIN)], t, x=1330, y=590)
     return im
 
 
@@ -29,19 +30,19 @@ def michizane(t):
     im = C.plain().copy()
     C.sticker(im, "nigaoe_sugawarano_michizane", 640, 480, 900)
     d = ImageDraw.Draw(im, "RGBA")
-    C.text(d, (900, 260), "学問の神様", 60, C.SOFT, "serif", a=C.ramp(t, ch.at(3, "学問")))
-    C.text(d, (900, 350), "菅原道真", 150, C.WHITE, "serif", a=C.ramp(t, ch.at(3, "菅原")))
+    C.text(d, (880, 230), "学問の神様", 100, C.SOFT, "serif", a=C.ramp(t, ch.at(3, "学問")))
+    C.text(d, (880, 390), "菅原道真", 210, C.WHITE, "serif", a=C.ramp(t, ch.at(3, "菅原")))
     return im
 
 
 def exile(t):
     im = m_plain.copy()
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "道真の左遷と、北野天満宮の始まり")
+    C.title(d, "道真の左遷", size=72)
     p, q = west.xy(*KIT), west.xy(*DAZ)
     C.arrow(d, p, q, C.ease((t - ch.at(4)) / 2.0), C.WHITE, bend=0.2)
-    C.tag(d, q, -60, -200, "大宰府", "道真が亡くなる", C.WHITE, C.ramp(t, ch.at(4, "その地")), 38)
-    C.tag(d, p, 0, 0, "京都", "", C.WHITE, 1, 34)
+    C.tag(d, q, -200, -230, "大宰府", "道真が亡くなる", C.WHITE, C.ramp(t, ch.at(4, "大宰府")), 64)
+    C.tag(d, p, 0, 0, "京都", "", C.WHITE, 1, 64)
     return im
 
 
@@ -51,8 +52,8 @@ def kitano(t):
     C.shade(im, "l", 0.55)
     d = ImageDraw.Draw(im, "RGBA")
     C.caption(d, "北野天満宮 (京都市)")
-    C.number(d, (72, 420), "947", "年", 210)
-    C.text(d, (72, 480), "北野天満宮の始まり", 60, kind="serif", stroke=6)
+    C.number(d, (72, 420), "947", "年", 260)
+    C.text(d, (72, 500), "北野天満宮の始まり", 96, kind="serif", stroke=6)
     return im
 
 
@@ -67,10 +68,10 @@ def dazaifu(t):
 def places(t):
     im = m_ten.copy()
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "天神が多い場所と、道真のゆかりの地")
-    C.tag(d, west.xy(*DAZ), -120, -190, "太宰府天満宮", "", C.WHITE, 1, 38)
-    C.tag(d, west.xy(*KIT), 60, -150, "北野天満宮", "", C.WHITE, 1, 38)
-    C.tag(d, west.xy(*OSA), 130, 160, "大阪天満宮", "", C.WHITE, C.ramp(t, ch.at(5, "大阪天満宮")), 38)
+    C.title(d, "道真のゆかりの地", size=72)
+    C.tag(d, west.xy(*DAZ), -200, -210, "太宰府天満宮", "", C.WHITE, 1, 64)
+    C.tag(d, west.xy(*KIT), 100, -170, "北野天満宮", "", C.WHITE, 1, 64)
+    C.tag(d, west.xy(*OSA), 230, 200, "大阪天満宮", "", C.WHITE, C.ramp(t, ch.at(5, "大阪天満宮")), 64)
     return im
 
 
@@ -79,20 +80,19 @@ def counts(t):
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "天神の社の数は、資料で 3 倍違う")
     C.bars(d, [("北野天満宮", 12000, C.TENJIN, C.WHITE, ch.at(7)), ("宗教年鑑", 10500, C.TENJIN, C.WHITE, ch.at(7, "文化庁")),
-               ("神社本庁の社名調査", 3953, C.TENJIN, C.WHITE, ch.at(7, "いっぽう"))], 60, 210, 760, 12000, t, bar_h=130, pitch=190, label_w=560, size=50,
-           fmt=lambda v: ("約 " if v > 9000 else "") + f"{v:,.0f}")
+               ("神社本庁の社名調査", 3953, C.TENJIN, C.WHITE, ch.at(7, "いっぽう"))], 60, 160, 500, 12000, t, bar_h=150, pitch=205, label_w=570, size=60,
+           pre=lambda v: "約" if v > 9000 else "")
     a = C.ramp(t, ch.at(8, "こちらも"))
-    C.text(d, (W / 2, 830), "小さな社や、合祀された社を、どこまで含めるか", 58, kind="serif", anchor="mm", a=a)
+    C.text(d, (W / 2, 830), "小さな社や、合祀された社を、どこまで含めるか", 76, kind="serif", anchor="mm", a=a)
     return im
 
 
 def few(t):
     im = m_few.copy()
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "割合に幅がある県")
-    C.text(d, (72, 150), "地図データで、名前が付いた社の数", 36, C.SOFT)
-    C.tag(d, west.center(44), 260, -60, "大分県", "141 社", C.TENJIN, 1, 44)
-    C.tag(d, west.center(41), -210, -150, "佐賀県", "134 社", C.TENJIN, 1, 44)
+    C.title(d, "地図に名前が載っている社が少ない県", size=72)
+    C.tag(d, west.center(44), 560, 140, "大分県", "141社", C.TENJIN, 1, 72, 170)
+    C.tag(d, west.center(41), -270, -220, "佐賀県", "134社", C.TENJIN, 1, 72, 170)
     return im
 
 

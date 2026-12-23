@@ -26,6 +26,9 @@ CACHE = REPO / "tmp" / ".cache" / "shrine-names"
 DATA = PROJ / "research" / "data"
 W, H, FPS = 1920, 1080, 30
 CREDIT_H = 36
+SUB, MIN, BIG = 80, 56, 160      # 字幕、図の中の文字の下限、大事な数の下限 (geo-video-art-direction の原則 F)。小さいのは出典の帯だけ
+SAFE = 922                       # 図の文字を置いてよい下端。この下は字幕と出典の帯
+LOG: list | None = None          # --check のときだけ、置いた文字と札の枠をためる
 SERIES = "地理異変探索室"          # 画面に出すシリーズ名。動画の題はどの章にも焼き込まない
 
 # --- 色 (scripts/check_video_colors.py で検査する)。系統の色は冒頭の opening/compose.py と同じ値 -----------------
@@ -97,9 +100,12 @@ def rgba(c: tuple, a: float) -> tuple:
 
 
 def text(d: ImageDraw.ImageDraw, xy: tuple, s: str, size: int, fill: tuple = WHITE, kind: str = "sans", anchor: str = "la",
-         a: float = 1.0, stroke: int = 0) -> None:
-    if a > 0.01:
+         a: float = 1.0, stroke: int = 0, small: bool = False, log: bool = True) -> None:
+    assert small or size >= MIN, (s, size)
+    if a > 0.01 and s:
         d.text(xy, s, font=font(kind, size), fill=rgba(fill, a), anchor=anchor, stroke_width=stroke, stroke_fill=rgba(BG, a))
+        if LOG is not None and log and a > 0.5:
+            LOG.append((d.textbbox(xy, s, font=font(kind, size), anchor=anchor), s))
 
 
 def panel(d: ImageDraw.ImageDraw, box: tuple, edge: tuple | None = None, a: float = 1.0, fill: tuple = PANEL, opacity: float = 0.93) -> None:
@@ -107,62 +113,79 @@ def panel(d: ImageDraw.ImageDraw, box: tuple, edge: tuple | None = None, a: floa
         d.rounded_rectangle(box, radius=14, fill=rgba(fill, opacity * a), outline=rgba(edge, a) if edge else None, width=3)
 
 
-def title(d: ImageDraw.ImageDraw, s: str, a: float = 1.0, size: int = 60, xy: tuple = (72, 56)) -> None:
+def title(d: ImageDraw.ImageDraw, s: str, a: float = 1.0, size: int = 60, xy: tuple = (72, 44)) -> None:
     """場面の問いか見出し。左上に 1 行。"""
     text(d, xy, s, size, kind="serif", a=a, stroke=6)
 
 
-def number(d: ImageDraw.ImageDraw, xy: tuple, s: str, unit: str, size: int, fill: tuple = WHITE, a: float = 1.0, anchor: str = "ls",
-           stroke: int = 0) -> float:
-    """大きな数字と小さな単位を基線でそろえて置く。幅を返す。"""
-    us = max(28, int(size * 0.42))
+def number(d: ImageDraw.ImageDraw, xy: tuple, s: str, unit: str, size: int = BIG, fill: tuple = WHITE, a: float = 1.0, anchor: str = "ls",
+           stroke: int = 4, pre: str = "") -> float:
+    """大きな数字と小さな単位を基線でそろえて置く。pre は数の前の「約」など。幅を返す。"""
+    us = max(MIN, int(size * 0.42))
+    wp = length(pre, us) + 10 if pre else 0
     wn, wu = length(s, size, "black"), length(unit, us) + (8 if unit else 0)
-    x = xy[0] - (wn + wu if anchor == "rs" else (wn + wu) / 2 if anchor == "ms" else 0)
-    text(d, (x, xy[1]), s, size, fill, "black", "ls", a, stroke)
-    text(d, (x + wn + 8, xy[1]), unit, us, fill, "sans", "ls", a, stroke)
-    return wn + wu
+    w = wp + wn + wu
+    x = xy[0] - (w if anchor == "rs" else w / 2 if anchor == "ms" else 0)
+    text(d, (x, xy[1]), pre, us, fill, "sans", "ls", a, stroke)
+    text(d, (x + wp, xy[1]), s, size, fill, "black", "ls", a, stroke)
+    text(d, (x + wp + wn + 8, xy[1]), unit, us, fill, "sans", "ls", a, stroke)
+    return w
+
+
+def feature(d: ImageDraw.ImageDraw, items: list[tuple], t: float, x: int = 72, y: int = 180, unit: str = "%", size: int = 180) -> None:
+    """順に読み上げる数を、同じ場所に 1 つずつ大きく出す。items = [(秒, 名前, 数, 文字の色)]。いま読んでいる 1 つだけを見せる。"""
+    now = [i for i in items if t >= i[0]]
+    if now:
+        t0, name, v, ink = now[-1]
+        a = ramp(t, t0, 0.25)
+        text(d, (x, y), name, 76, WHITE, "serif", a=a, stroke=6)
+        number(d, (x, y + 250), v, unit, size, ink, a, stroke=7)
 
 
 def counter(d: ImageDraw.ImageDraw, k: int, n: int, a: float = 1.0) -> None:
     """並べて見せるときの n/N。右上に置く。"""
-    text(d, (W - 64, 64), f"{k}/{n}", 48, SOFT, "black", "ra", a, 5)
+    text(d, (W - 64, 40), f"{k}/{n}", 64, SOFT, "black", "ra", a, 5)
 
 
-def bars(d: ImageDraw.ImageDraw, rows: list[tuple], x: int, y: int, w: int, vmax: float, t: float, bar_h: int = 76, pitch: int = 124,
-         label_w: int = 220, size: int = 44, unit: str = "社", fmt=lambda v: f"{v:,.0f}") -> None:
+def bars(d: ImageDraw.ImageDraw, rows: list[tuple], x: int, y: int, w: int, vmax: float, t: float, bar_h: int = 120, pitch: int = 180,
+         label_w: int = 220, size: int = 64, unit: str = "社", fmt=lambda v: f"{v:,.0f}", num: int = BIG, pre=lambda v: "") -> None:
     """横棒。rows = [(名前, 値, 塗り, 文字の色, 現れる秒)]。値に合わせて伸ばし、先端に数字を置く。"""
     for k, (name, v, fill, ink, t0) in enumerate(rows):
         a, u = ramp(t, t0, 0.3), ease((t - t0) / 0.9)
         if a <= 0.01:
             continue
         yy = y + k * pitch
-        text(d, (x + label_w - 24, yy + bar_h / 2), name, size, ink, "serif", "rm", a, 4)
+        text(d, (x + label_w - 28, yy + bar_h / 2), name, size, ink, "serif", "rm", a, 4)
         x1 = x + label_w + max(4.0, w * v / vmax * u)
         d.rectangle((x + label_w, yy, x1, yy + bar_h), fill=rgba(fill, a))
-        number(d, (x1 + 18, yy + bar_h / 2 + size * 0.42), fmt(v * u) if u < 1 else fmt(v), unit, int(size * 1.2), WHITE, a, stroke=4)
+        number(d, (x1 + 24, yy + bar_h / 2 + num * 0.365), fmt(v * u) if u < 1 else fmt(v), unit, num, WHITE, a, stroke=4, pre=pre(v))
 
 
-def legend(d: ImageDraw.ImageDraw, keys: list[str], x: int, y: int, a: float = 1.0, pitch: int = 58, focus: str | None = None) -> None:
+def legend(d: ImageDraw.ImageDraw, keys: list[str], x: int, y: int, a: float = 1.0, pitch: int = 76, focus: str | None = None) -> None:
     for k, key in enumerate(keys):
         aa = a * (1.0 if focus in (None, key) else 0.4)
-        d.rounded_rectangle((x, y + k * pitch, x + 40, y + k * pitch + 40), 6, fill=rgba(FILL[key], aa))
-        text(d, (x + 56, y + k * pitch + 20), SHORT.get(key, key), 34, WHITE, "sans", "lm", aa, 4)
+        d.rounded_rectangle((x, y + k * pitch, x + 54, y + k * pitch + 54), 8, fill=rgba(FILL[key], aa))
+        text(d, (x + 74, y + k * pitch + 27), SHORT.get(key, key), MIN, WHITE, "sans", "lm", aa, 4)
 
 
-def tag(d: ImageDraw.ImageDraw, p: tuple, dx: float, dy: float, name: str, value: str, ink: tuple, a: float = 1.0, size: int = 32) -> None:
+def tag(d: ImageDraw.ImageDraw, p: tuple, dx: float, dy: float, name: str, value: str, ink: tuple, a: float = 1.0, size: int = MIN,
+        vsize: int | None = None) -> None:
     """地図の 1 点から線を引いて、名前と数字の札を置く。(dx, dy) は札の中心までのずれ。"""
     if a <= 0.01:
         return
-    w = max(length(name, size), length(value, int(size * 1.25), "black") if value else 0) + 36
-    h = size + 26 + (int(size * 1.25) + 6 if value else 0)
+    vs = vsize or int(size * 1.25)
+    w = max(length(name, size), length(value, vs, "black") if value else 0) + 36
+    h = size + 26 + (vs + 6 if value else 0)
     cx, cy = p[0] + dx, p[1] + dy
     if dx or dy:
-        d.line((p, (cx, cy)), fill=rgba(ink, a), width=3)
-        d.ellipse((p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7), fill=rgba(WHITE, a), outline=rgba(ink, a), width=3)
+        d.line((p, (cx, cy)), fill=rgba(ink, a), width=4)
+        d.ellipse((p[0] - 9, p[1] - 9, p[0] + 9, p[1] + 9), fill=rgba(WHITE, a), outline=rgba(ink, a), width=3)
     panel(d, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), ink, a)
-    text(d, (cx, cy - h / 2 + 10 + size / 2), name, size, WHITE, "sans", "mm", a)
+    if LOG is not None and a > 0.5:
+        LOG.append(((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), f"[{name} {value}]"))
+    text(d, (cx, cy - h / 2 + 10 + size / 2), name, size, WHITE, "sans", "mm", a, log=False)
     if value:
-        text(d, (cx, cy + h / 2 - 12 - size * 0.62), value, int(size * 1.25), ink, "black", "mm", a)
+        text(d, (cx, cy + h / 2 - 12 - vs * 0.5), value, vs, ink, "black", "mm", a, log=False)
 
 
 def arrow(d: ImageDraw.ImageDraw, p: tuple, q: tuple, u: float, color: tuple = WHITE, width: int = 7, bend: float = 0.18) -> None:
@@ -232,12 +255,12 @@ def shade(im: Image.Image, side: str = "l", reach: float = 0.5, strength: float 
     im.paste(BG, (0, 0, im.width, im.height), _shade(im.width, im.height, side, reach, strength))
 
 
-def caption(d: ImageDraw.ImageDraw, s: str, a: float = 1.0, x: int = W - 48, y: int = 40, anchor: str = "ra") -> None:
+def caption(d: ImageDraw.ImageDraw, s: str, a: float = 1.0, x: int = W - 48, y: int = 36, anchor: str = "ra") -> None:
     """写真に写っている物の名前。"""
-    w = length(s, 30) + 32
+    w = length(s, MIN) + 40
     x0 = x - w if anchor == "ra" else x
-    d.rounded_rectangle((x0, y, x0 + w, y + 50), 8, fill=rgba(BG, 0.82 * a))
-    text(d, (x0 + 16, y + 25), s, 30, WHITE, "sans", "lm", a)
+    d.rounded_rectangle((x0, y, x0 + w, y + 78), 8, fill=rgba(BG, 0.82 * a))
+    text(d, (x0 + 20, y + 39), s, MIN, WHITE, "sans", "lm", a)
 
 
 # --- 地図 ------------------------------------------------------------------------------------------------------
@@ -374,6 +397,38 @@ def steps(t: float, states: list[tuple[float, Image.Image]], dur: float = 0.6) -
 
 
 # --- 章 --------------------------------------------------------------------------------------------------------
+def mark(ln: dict, i: int) -> float:
+    """行の i 文字目を言い始める秒 (行の頭から)。"""
+    return max((m for m in ln["marks"] if m[0] <= i), key=lambda m: m[0])[1]
+
+
+def chunks(s: str, mw: float = W - 90) -> list[str]:
+    """語りを、SUB の大きさで 1 行に収まる長さに分ける。
+
+    句点では必ず切り、あとは読点、助詞のあと、かなから漢字などへ変わる所の順に選ぶ。語の途中では切らない。短すぎる行も避ける。
+    """
+    if s.count("。") > 1:
+        return [c for part in re.findall(r"[^。]+。[」』]?", s) for c in chunks(part, mw)]
+    kana = lambda c: "ぁ" <= c <= "ん"                                     # noqa: E731
+    best: list[tuple | None] = [(0.0, [])] + [None] * len(s)
+    for j in range(1, len(s) + 1):
+        c, nx = s[j - 1], s[j: j + 1]
+        cost = (0 if not nx or c == "、" else None if not kana(c) and c not in "」』" or kana(nx) or nx in "、。」』ー・" or c in "おご" or s[j - 2: j] in ("その", "この") else
+                12 if c in "はがをにでともの" else 20)
+        if cost is None:
+            continue
+        for i in range(j):
+            if best[i] is None or length(s[i:j], SUB) > mw:
+                continue
+            hang = 15 if cost and "、" in s[i:j] else 0                    # 読点の後ろに次の句の頭だけをぶら下げない
+            v = best[i][0] + cost + hang + 6 + (0 if j - i >= 9 else 5 if j - i >= 6 else 15)
+            if best[j] is None or v < best[j][0]:
+                best[j] = (v, [*best[i][1], s[i:j]])
+    if best[-1] is None:
+        raise ValueError(f"1 行に収まる切れ目が無い: {s}")
+    return best[-1][1]
+
+
 class Chapter:
     def __init__(self, num: int):
         self.num, self.dir = num, HERE / f"ch{num:02d}"
@@ -381,10 +436,14 @@ class Chapter:
         self.total, self.lines = meta["total"], meta["lines"]
         self.caps = []
         for ln in self.lines:
-            cs = ln["captions"]
-            for k, (i, s) in enumerate(cs):
-                end = ln["start"] + (cs[k + 1][1] if k + 1 < len(cs) else ln["dur"] + 0.25)
-                self.caps.append((ln["start"] + (s if k else -0.05), end, ln["text"][i: cs[k + 1][0] if k + 1 < len(cs) else None]))
+            i, t0 = 0, ln["start"] - 0.05
+            cs = chunks(ln["text"])
+            for k, c in enumerate(cs):
+                i += len(c)
+                t1 = ln["start"] + (ln["dur"] + 0.25 if k == len(cs) - 1 else mark(ln, i))
+                assert t1 - t0 > 0.8, f"字幕が 0.8 秒より短い: {cs}"
+                self.caps.append((t0, t1, c))
+                t0 = t1
 
     def at(self, line: int, words: str | None = None) -> float:
         """line 行目 (0 始まり) が始まる秒。words を渡すと、その語句を言い始める秒。語句が台本から消えていたら落とす。"""
@@ -394,27 +453,16 @@ class Chapter:
         i = ln["text"].find(words)
         if i < 0:
             raise KeyError(f"ch{self.num:02d} の {line} 行目に「{words}」がありません: {ln['text']}")
-        return ln["start"] + max((m for m in ln["marks"] if m[0] <= i), key=lambda m: m[0])[1]
+        return ln["start"] + mark(ln, i)
 
 
-def _wrap(s: str, size: int, w: float) -> list[str]:
-    if length(s, size) <= w:
-        return [s]
-    cuts = [i for i in range(4, len(s) - 3) if not re.match(r"[、。」』ぁ-んァ-ヶー0-9.]", s[i]) or s[i - 1] == "、"]
-    best = min(cuts or range(1, len(s)), key=lambda i: abs(length(s[:i], size) - length(s[i:], size)) - (260 if s[i - 1] == "、" else 0))
-    return [s[:best], s[best:]]
-
-
-def _subtitle(d: ImageDraw.ImageDraw, ch: Chapter, t: float) -> None:
-    for t0, t1, s in ch.caps:
+def _subtitle(d: ImageDraw.ImageDraw, caps: list[tuple], t: float) -> None:
+    """caps = [(始まり, 終わり, 1 行の字幕)]。いつも 1 行で、同じ高さに出す。冒頭 (opening/) も使う。"""
+    for t0, t1, s in caps:
         if t0 <= t < t1:
-            rows = _wrap(s, 42, W - 200)
-            w = max(length(r, 42) for r in rows)
-            y1 = H - CREDIT_H - 14
-            y0 = y1 - 54 * len(rows) - 16
-            d.rounded_rectangle((W / 2 - w / 2 - 28, y0, W / 2 + w / 2 + 28, y1), 12, fill=rgba(BG, 0.88))
-            for k, r in enumerate(rows):
-                text(d, (W / 2, y0 + 8 + 27 + 54 * k), r, 42, anchor="mm")
+            w = length(s, SUB)
+            d.rounded_rectangle((W / 2 - w / 2 - 26, 930, W / 2 + w / 2 + 26, 1036), 12, fill=rgba(BG, 0.88))
+            text(d, (W / 2, 982), s, SUB, anchor="mm", log=False)
             return
 
 
@@ -423,18 +471,49 @@ def _credit(d: ImageDraw.ImageDraw, s: str) -> None:
     size = 20
     while length(s, size) > W - 40 and size > 14:
         size -= 1
-    text(d, (W / 2, H - CREDIT_H / 2), s, size, SOFT, anchor="mm")
+    text(d, (W / 2, H - CREDIT_H / 2), s, size, SOFT, anchor="mm", small=True, log=False)
+
+
+def check(frame, total: float, step: float = 0.5) -> int:
+    """全編を step 秒おきに描き、文字のはみ出しと、文字や札の重なりを数える。"""
+    global LOG
+    seen: dict[tuple, float] = {}
+    for k in range(int(total / step)):
+        LOG, t = [], k * step + 0.45 * step
+        frame(t)
+        for n, (b, s) in enumerate(LOG):
+            if b[0] < 24 or b[1] < 8 or b[2] > W - 24 or b[3] > SAFE:
+                seen.setdefault(("はみ出し", s, tuple(round(v) for v in b)), t)
+            for b2, s2 in LOG[:n]:
+                if min(b[2], b2[2]) - max(b[0], b2[0]) > 2 and min(b[3], b2[3]) - max(b[1], b2[1]) > 2:
+                    seen.setdefault(("重なり", s2, s), t)
+    LOG = None
+    for key, t in seen.items():
+        print(f"{t:6.1f} s", *key)
+    return len(seen)
+
+
+def sheet(frame, total: float, path: Path, step: float) -> None:
+    """step 秒おきの静止画を、スマートフォンの幅 (390 px) に縮めて 4 列に並べる。"""
+    ts = np.arange(step * 0.8, total, step)
+    im = Image.new("RGB", (4 * 396, -(-len(ts) // 4) * 226), (90, 90, 90))
+    for k, t in enumerate(ts):
+        im.paste(frame(float(t)).resize((390, 219), Image.LANCZOS), (k % 4 * 396, k // 4 * 226))
+    im.save(path, quality=93)
 
 
 def run(ch: Chapter, scenes: list[tuple]) -> None:
     """場面を並べて chNN/candidates/chNN.mp4 (音声付き) を書く。scenes = [(始まりの秒, 描く関数(t) -> RGB 画像, 出典)]。
 
     --stills 秒,秒,...  その時刻の静止画だけを candidates/stills/ に書く
-    --sheet             各場面の終わり際を 1 枚に並べた一覧だけを書く
+    --sheet             --step 秒おきの静止画を幅 390 px に縮めて並べた一覧だけを書く
+    --check             書き出さずに、文字のはみ出しと重なりを調べる
     """
     ap = argparse.ArgumentParser()
     ap.add_argument("--stills")
     ap.add_argument("--sheet", action="store_true")
+    ap.add_argument("--step", type=float, default=4.0)
+    ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     scenes = [(0.0, *scenes[0][1:])] + scenes[1:]
     starts = [s[0] for s in scenes]
@@ -444,10 +523,12 @@ def run(ch: Chapter, scenes: list[tuple]) -> None:
         k = max(i for i, s in enumerate(starts) if t >= s)
         im = scenes[k][1](t).convert("RGB")
         if k and t < starts[k] + 0.3:
+            n = len(LOG or [])
             im = Image.blend(scenes[k - 1][1](starts[k]).convert("RGB"), im, ramp(t, starts[k], 0.3))
+            del (LOG or [])[n:]                                            # 溶けて消える前の場面の文字は、重なりに数えない
         d = ImageDraw.Draw(im, "RGBA")
         _credit(d, scenes[k][2])
-        _subtitle(d, ch, t)
+        _subtitle(d, ch.caps, t)
         return im
 
     out = ch.dir / "candidates"
@@ -458,11 +539,10 @@ def run(ch: Chapter, scenes: list[tuple]) -> None:
             frame(float(s)).save(out / "stills" / f"{float(s):06.1f}.jpg", quality=90)
         return
     if args.sheet:
-        ts = [e - 0.4 for e in [*starts[1:], ch.total]]
-        sheet = Image.new("RGB", (3 * 640, -(-len(ts) // 3) * 360))
-        for k, t in enumerate(ts):
-            sheet.paste(frame(t).resize((640, 360), Image.LANCZOS), (k % 3 * 640, k // 3 * 360))
-        sheet.save(out / "sheet.jpg", quality=88)
+        sheet(frame, ch.total, out / "sheet.jpg", args.step)
+        return
+    if args.check:
+        print(f"ch{ch.num:02d}: {check(frame, ch.total)} 件")
         return
     exe = shutil.which("ffmpeg")
     if not exe:

@@ -8,7 +8,7 @@
 プロジェクトのフォルダで、たとえば 3 章なら次の順に行う。
 
 1. 語りを直すなら `script.md` を直し、`python3 body/narration.py 3 --kana` で読みを確かめ、`python3 body/narration.py 3` で合成する (直した行だけ合成し直す)。
-2. 絵を直すなら `body/ch03/render.py` を直す。`python3 body/ch03/render.py --sheet` で場面の一覧、`--stills 12,40` で静止画を `candidates/` に書く。
+2. 絵を直すなら `body/ch03/render.py` を直す。`python3 body/ch03/render.py --sheet` で場面の一覧、`--stills 12,40` で静止画を `candidates/` に書く。`--check` は、文字のはみ出しと重なりを全編で調べる。一覧はスマートフォンの幅 (390 px) に縮めてあるので、拡大せずに読めるかを見る。
 3. `body/build_all.sh 3` で 3 章だけを描き、つなぎ直す。出力は `body/candidates/full.mp4`。
 
 場面の時刻は、台本の語句から引いている。語句が台本から消えていると `KeyError` で止まるので、`render.py` の語句を直す。
@@ -31,3 +31,8 @@
 ```bash
 scripts/remote_render.sh projects/2026/12/15/shrine-names --cache shrine-names -- projects/2026/12/15/shrine-names/body/build_all.sh 3
 ```
+
+## 字の大きさ
+
+`common.py` の `SUB` (字幕 80 px)、`MIN` (図の中の字の下限 56 px)、`BIG` (大事な数 160 px 以上) が下限で、`text()` は `MIN` より小さい字を受け付けない (出典の帯だけ `small=True`)。
+字幕は `chunks()` が 1 行に収まる長さに分け、語りの時刻に合わせて出す。

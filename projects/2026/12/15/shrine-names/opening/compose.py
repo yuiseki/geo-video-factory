@@ -33,7 +33,6 @@ from common import FPS, H, W, Image, ImageDraw  # noqa: E402
 TIMING = json.loads((HERE / "voice" / "timing.json").read_text(encoding="utf-8"))
 LINES = {ln["key"]: ln for ln in TIMING["lines"]}
 TOTAL = TIMING["total"]
-SUB = 52            # 字幕の字の大きさ
 HEAD_TRIM = 0.08    # narration.py が行の頭の無音を削るぶん、アクセント句の時刻を前へ寄せる
 
 
@@ -70,30 +69,32 @@ m_all = jp.paint(colors)
 m_tenjin, m_west, m_kanto = jp.paint(colors, TENJIN_KYUSHU), jp.paint(colors, HACHIMAN_WEST), jp.paint(colors, INARI_KANTO)
 m_hachiman, m_both = jp.paint(colors, HACHIMAN), jp.paint(colors, HACHIMAN + INARI)
 
-CITIES = [("札幌", 43.06, 141.35, -200, -40), ("仙台", 38.27, 140.87, 200, 0), ("新潟", 37.90, 139.02, -190, -110), ("東京", 35.68, 139.77, 150, 190),
-          ("名古屋", 35.18, 136.91, 60, 230), ("京都", 35.01, 135.77, -110, 230), ("広島", 34.39, 132.46, -120, -170), ("福岡", 33.59, 130.40, -200, 110)]
+CITIES = [("札幌", 43.06, 141.35, -230, -20), ("仙台", 38.27, 140.87, 230, 0), ("新潟", 37.90, 139.02, -220, -130), ("東京", 35.68, 139.77, 130, 190),
+          ("名古屋", 35.18, 136.91, 80, 210), ("京都", 35.01, 135.77, -90, 210), ("広島", 34.39, 132.46, -110, -170), ("福岡", 33.59, 130.40, -180, 80)]
 
 
 def plate(d: ImageDraw.ImageDraw, p: tuple, cx: float, cy: float, region: str, kei: str, ink: tuple, a: float) -> None:
     """地図の 1 点から線を引いて、地域の名前と系統の大きな札を置く。"""
     if a <= 0.01:
         return
-    w, h = max(C.length(region, 48), C.length(kei, 84, "serif")) + 56, 190
+    w, h = max(C.length(region, 60), C.length(kei, 100, "serif")) + 56, 216
     d.line((p, (cx, cy)), fill=C.rgba(C.WHITE, a), width=4)
     d.ellipse((p[0] - 9, p[1] - 9, p[0] + 9, p[1] + 9), fill=C.rgba(C.WHITE, a))
+    if C.LOG is not None and a > 0.5:
+        C.LOG.append(((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), f"[{region}]"))
     C.panel(d, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), ink, a, opacity=0.96)
-    C.text(d, (cx, cy - 52), region, 48, C.WHITE, "sans", "mm", a)
-    C.text(d, (cx, cy + 36), kei, 84, ink, "serif", "mm", a)
+    C.text(d, (cx, cy - 60), region, 60, C.WHITE, "sans", "mm", a, log=False)
+    C.text(d, (cx, cy + 38), kei, 100, ink, "serif", "mm", a, log=False)
 
 
 def counts(d: ImageDraw.ImageDraw) -> None:
     """系統ごとの、1 位になった都道府県の数。色の凡例を兼ねる。"""
-    C.text(d, (72, 282), "この系統が 1 位の都道府県の数", 44, C.SOFT, stroke=4)
+    C.text(d, (72, 272), "1 位になった都道府県の数", 56, C.SOFT, stroke=4)
     for k, key in enumerate(KEYS):
         y = 352 + k * 70
         d.rounded_rectangle((72, y, 124, y + 52), 8, fill=C.FILL[key])
-        C.text(d, (144, y + 26), C.SHORT.get(key, key), 50, C.WHITE, "sans", "lm", stroke=5)
-        C.text(d, (560, y + 26), str(N_TOP[key]), 64, C.TEXT[key], "black", "rm", stroke=5)
+        C.text(d, (144, y + 26), C.SHORT.get(key, key), 56, C.WHITE, "sans", "lm", stroke=5)
+        C.text(d, (600, y + 26), str(N_TOP[key]), 72, C.TEXT[key], "black", "rm", stroke=5)
 
 
 def ask(t: float) -> Image.Image:
@@ -104,8 +105,8 @@ def ask(t: float) -> Image.Image:
     C.text(d, (72, 44), "あなたの県で", 84, kind="serif", stroke=7)
     C.text(d, (72, 152), "いちばん多い神社は？", 84, kind="serif", stroke=7)
     counts(d)
-    plate(d, jp.center(43), 780, 540, "九州の北", "天神", C.TENJIN, C.ramp(t, t1) * (1 - C.ramp(t, t2)))
-    plate(d, jp.center(39), 1190, 826, "西日本", "八幡", C.HACHIMAN_T, C.ramp(t, t2) * (1 - C.ramp(t, t3)))
+    plate(d, jp.center(43), 820, 500, "九州の北", "天神", C.TENJIN, C.ramp(t, t1) * (1 - C.ramp(t, t2)))
+    plate(d, jp.center(39), 1230, 806, "西日本", "八幡", C.HACHIMAN_T, C.ramp(t, t2) * (1 - C.ramp(t, t3)))
     plate(d, jp.center(11), 1660, 440, "関東", "稲荷", C.INARI_T, C.ramp(t, t3))
     return im
 
@@ -121,7 +122,7 @@ def count(t: float) -> Image.Image:
         C.text(d, (72, y), key, 100, ink, "serif", "ls", a, 7)
         wn = C.length(str(N_TOP[key]), 200, "black")
         C.text(d, (300, y), str(N_TOP[key]), 200, ink, "black", "ls", a, 8)
-        C.text(d, (300 + wn + 16, y), unit, 60, ink, "sans", "ls", a, 7)
+        C.text(d, (300 + wn + 16, y), unit, 72, ink, "sans", "ls", a, 7)
     return im
 
 
@@ -133,12 +134,12 @@ def clash(t: float) -> Image.Image:
     C.text(d, (72, 136), "稲荷？", 100, C.INARI_T, "serif", a=C.ramp(t, at("contradiction", "イナリカ")), stroke=8)
     C.text(d, (420, 136), "八幡？", 100, C.HACHIMAN_T, "serif", a=C.ramp(t, at("contradiction", "ハチマンカ")), stroke=8)
     for y, who, kei, ink, t0 in ((310, "文化庁『宗教年鑑』", "稲荷が最も多い", C.INARI_T, at("contradiction", "ブンカ")),
-                                 (560, "神社本庁の調査 (社名で分類)", "八幡が 1 位", C.HACHIMAN_T, at("contradiction", "ジンジャホンチョオ"))):
+                                 (560, "神社本庁の社名の集計", "八幡が 1 位", C.HACHIMAN_T, at("contradiction", "ジンジャホンチョオ"))):
         a = C.ramp(t, t0)
-        C.panel(d, (72, y, 800, y + 220), ink, a, opacity=0.96)
-        C.text(d, (104, y + 28), who, 48, C.WHITE, a=a)
-        C.text(d, (104, y + 100), kei, 84, ink, "serif", a=a)
-    C.text(d, (72, 806), "答えが食い違う", 76, kind="serif", a=C.ramp(t, at("contradiction", "コタエ")), stroke=7)
+        C.panel(d, (72, y, 830, y + 230), ink, a, opacity=0.96)
+        C.text(d, (104, y + 24), who, 60, C.WHITE, a=a)
+        C.text(d, (104, y + 100), kei, 96, ink, "serif", a=a)
+    C.text(d, (72, 812), "答えが食い違う", 84, kind="serif", a=C.ramp(t, at("contradiction", "コタエ")), stroke=7)
     return im
 
 
@@ -148,12 +149,11 @@ def promise(t: float) -> Image.Image:
     C.shade(im, "l", 0.42)
     d = ImageDraw.Draw(im, "RGBA")
     C.text(d, (72, 44), "神社の名前を地図で数える", 72, kind="serif", stroke=7)
-    wn = C.length(f"{NAMED:,}", 150, "black")
-    C.text(d, (72, 320), f"{NAMED:,}", 150, C.WHITE, "black", "ls", stroke=8)
-    C.text(d, (72 + wn + 14, 320), "社", 72, C.WHITE, "sans", "ls", stroke=7)
-    C.text(d, (72, 352), "OpenStreetMap で名前の付いた神社", 44, C.SOFT, stroke=4)
+    C.number(d, (72, 350), f"{NAMED:,}", "社", 180, stroke=8)
+    C.text(d, (72, 390), "OpenStreetMap で", 60, C.SOFT, stroke=4)
+    C.text(d, (72, 470), "名前の付いた神社", 60, C.SOFT, stroke=4)
     for k, (name, lat, lon, dx, dy) in enumerate(CITIES):
-        C.tag(d, jp.xy(lat, lon), dx, dy, name, "？", C.WHITE, C.ramp(t, t0 + 0.5 + 0.22 * k, 0.3), 40)
+        C.tag(d, jp.xy(lat, lon), dx, dy, name, "？", C.WHITE, C.ramp(t, t0 + 0.5 + 0.22 * k, 0.3))
     return im
 
 
@@ -167,15 +167,23 @@ SCENES = [
 STARTS = [s[0] for s in SCENES]
 
 
+# 字幕の切れ目。(行, 1 行の字幕, その字幕を言い始めるアクセント句のカナ)。1 行目は行の頭から出す。
+CUTS = {
+    "your_pref": [("あなたの県でいちばん多い神社は、", None), ("何の神様でしょうか。", "ナンノ")],
+    "regions": [("九州の北は天神、", None), ("西日本は八幡が多く、", "ニシニホン"), ("関東はほとんど稲荷です。", "カントオ")],
+    "count": [("1位の数は、八幡が17県、", None), ("稲荷が15都道府県。", "イナリ")],
+    "contradiction": [("では、日本でいちばん多い神社は、", None), ("稲荷か、八幡か。", "イナリカ"), ("文化庁と神社本庁の資料で、", "ブンカ"), ("答えが食い違っています。", "コタエ")],
+    "promise": [("およそ3万社の名前を地図で数えて、", None), ("確かめます。", "タシカメ")],
+}
+
+
 def captions() -> list[tuple[float, float, str]]:
-    """字幕。1 行の語りを句点で分け、2 つ目からはその文を言い始める秒に出す。"""
-    cuts = {"contradiction": ["ブンカ"]}
+    """字幕。読点と句点で 1 行ずつに分け、その語を言い始める秒に出す。"""
     out = []
     for key, ln in LINES.items():
-        parts = [p + "。" for p in ln["text"].split("。") if p]
-        ts = [ln["start"] - 0.05, *[at(key, k) for k in cuts.get(key, [])], ln["start"] + ln["dur"] + 0.25]
-        assert len(ts) == len(parts) + 1, (key, parts)
-        out += [(ts[i], ts[i + 1], p) for i, p in enumerate(parts)]
+        assert "".join(s for s, _ in CUTS[key]) == ln["text"], key
+        ts = [ln["start"] - 0.05, *[at(key, k) for _, k in CUTS[key][1:]], ln["start"] + ln["dur"] + 0.25]
+        out += [(ts[i], ts[i + 1], s) for i, (s, _) in enumerate(CUTS[key])]
     return out
 
 
@@ -186,22 +194,20 @@ def frame(t: float) -> Image.Image:
     k = max(i for i, s in enumerate(STARTS) if t >= s)
     im = SCENES[k][1](t).convert("RGB")
     if k and t < STARTS[k] + 0.3:
+        n = len(C.LOG or [])
         im = Image.blend(SCENES[k - 1][1](STARTS[k]).convert("RGB"), im, C.ramp(t, STARTS[k], 0.3))
+        del (C.LOG or [])[n:]
     d = ImageDraw.Draw(im, "RGBA")
     C._credit(d, SCENES[k][2])
-    for t0, t1, s in CAPS:
-        if t0 <= t < t1:
-            w, y1 = C.length(s, SUB), H - C.CREDIT_H - 14
-            assert w <= W - 160, s
-            d.rounded_rectangle((W / 2 - w / 2 - 30, y1 - 84, W / 2 + w / 2 + 30, y1), 12, fill=C.rgba(C.BG, 0.9))
-            C.text(d, (W / 2, y1 - 42), s, SUB, anchor="mm")
-            break
+    C._subtitle(d, CAPS, t)
     return im
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stills", help="秒,秒,... の静止画だけを candidates/stills/ に書く")
+    ap.add_argument("--sheet", action="store_true", help="2 秒おきの静止画を幅 390 px に縮めて並べる")
+    ap.add_argument("--check", action="store_true", help="文字のはみ出しと重なりを調べる")
     args = ap.parse_args()
     out = HERE / "candidates"
     out.mkdir(exist_ok=True)
@@ -209,6 +215,12 @@ def main() -> None:
         (out / "stills").mkdir(exist_ok=True)
         for s in args.stills.split(","):
             frame(float(s)).save(out / "stills" / f"{float(s):05.1f}.jpg", quality=90)
+        return
+    if args.sheet:
+        C.sheet(frame, TOTAL, out / "sheet.jpg", 2.0)
+        return
+    if args.check:
+        print("opening:", C.check(frame, TOTAL), "件")
         return
     exe = shutil.which("ffmpeg")
     if not exe:

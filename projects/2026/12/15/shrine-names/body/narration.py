@@ -3,7 +3,7 @@
 ../script.md の章の「語り:」を読み、章ごとに次の 2 つを書く。章どうしは何も共有しない。
 
     body/chNN/voice/voice.wav    48 kHz ステレオ、-14 LUFS (BGM と効果音なし)
-    body/chNN/voice/lines.json   行ごとの文、カナ、開始と長さ、字幕の区切り、語句の時刻
+    body/chNN/voice/lines.json   行ごとの文、カナ、開始と長さ、語句の時刻 (字幕の区切りは描画の common.py が決める)
 
 1 行ごとの合成は body/out/voice/ にキャッシュするので、語りを 1 行直して章を指定し直すと、その行だけ合成する。
 VOICEVOX のユーザー辞書を使うので、合成は辞書の入ったエンジンのある機械で行う。描画には lines.json と voice.wav だけが要る。
@@ -32,7 +32,6 @@ CACHE = HERE / "out" / "voice"
 URL = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 SPEAKER, SPEED, RATE = 2, 1.0, 48000
 LEAD, GAP, TAIL = 0.6, 0.42, 1.0     # 章の頭、行間、章の終わりの無音 (秒)
-SUB_MAX = 40                          # 字幕 1 枚の目安の字数
 
 # 字幕の表記 → VOICEVOX に渡す表記。上から順に置き換える (数字を漢数字にする前に当てる)。
 RESPELL: list[tuple[str, str]] = [          # 左は正規表現
@@ -154,26 +153,6 @@ def marks(text: str, q: dict) -> list[list]:
     return out
 
 
-def captions(text: str) -> list[int]:
-    """字幕を切る位置。句点では必ず、長い文は読点で、SUB_MAX 字に近づくように切る。"""
-    cuts, start = [0], 0
-    for m in re.finditer(r"[^。]+。?", text):
-        base = m.start()
-        if base != start:
-            cuts.append(base)
-            start = base
-        while len(text[start:m.end()]) > SUB_MAX:
-            rest = text[start:m.end()]
-            stops = [k + 1 for k, c in enumerate(rest[:-1]) if c in "、" and 8 <= k + 1 <= len(rest) - 6]
-            if not stops:
-                break
-            n = -(-len(rest) // SUB_MAX)
-            k = min(stops, key=lambda v: abs(v - len(rest) / n))
-            start += k
-            cuts.append(start)
-    return cuts
-
-
 def synth(text: str) -> tuple[Path, dict]:
     sp = spoken(text)
     key = hashlib.sha1(f"v3:{SPEAKER}:{SPEED}:{RATE}:{text}:{sp}".encode()).hexdigest()[:16]
@@ -204,12 +183,8 @@ def build(num: int, lines: list[str]) -> float:
             assert (w.getframerate(), w.getsampwidth(), w.getnchannels()) == (RATE, 2, 1)
             data = w.readframes(w.getnframes())
         dur = len(data) / 2 / RATE
-        ms = meta["marks"]
-
-        def at(i: int) -> float:
-            return max((m for m in ms if m[0] <= i), key=lambda m: m[0])[1]
         rows.append({"text": text, "kana": meta["kana"], "start": round(t, 3), "dur": round(dur, 3),
-                     "captions": [[i, at(i)] for i in captions(text)], "marks": ms})
+                     "marks": meta["marks"]})
         gap = int((TAIL if k == len(lines) - 1 else GAP) * RATE)
         pcm += [data, b"\0\0" * gap]
         t += dur + gap / RATE

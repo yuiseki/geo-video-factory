@@ -37,7 +37,7 @@ def _rivers():
 
 
 L_RIV = _rivers()
-RIVERS = [("荒川", 36.03, 139.44), ("利根川", 35.895, 140.10), ("元荒川", 36.06, 139.575), ("綾瀬川", 35.90, 139.755), ("中川", 35.985, 139.835), ("江戸川", 35.93, 139.885)]
+RIVERS = [("荒川", 36.03, 139.44), ("利根川", 35.895, 140.10), ("元荒川", 36.06, 139.575), ("綾瀬川", 35.90, 139.755), ("中川", 35.985, 139.835), ("江戸川", 35.86, 139.905)]
 
 
 def zoom(t):
@@ -50,7 +50,7 @@ def zoom(t):
         x0, y0 = min(max(cx - W * k / 2, 0), W - W * k), min(max(cy - H * k / 2, 0), H - H * k)
         im = m_jp2.resize((W, H), Image.BILINEAR, (x0, y0, x0 + W * k, y0 + H * k))
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "埼玉と東京の神社")
+    C.title(d, "埼玉と東京の神社", size=72)
     return im
 
 
@@ -66,23 +66,24 @@ def base(t, rivers=1.0, layers=(), ground=None):
 def labels(d, a=1.0):
     for n, la, lo in RIVERS:
         x, y = near.xy(la, lo)
-        C.text(d, (x, y), n, 32, C.RIVER, "sans", "mm", a, 5)
+        C.text(d, (x, y), n, 56, C.RIVER, "sans", "mm", a, 5)
 
 
 def hikawa(t):
     im = base(t, 0, [(L_WIDE, C.ramp(t, ch.at(1, "氷川"), 0.8))], m_k)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "埼玉と東京に集まる氷川神社")
+    C.title(d, "埼玉と東京に集まる氷川神社", size=72)
     if t < ch.at(3):
         a = C.ramp(t, ch.at(2))
-        C.text(d, (72, 240), "地図データ", 40, C.SOFT, a=a)
-        C.number(d, (72, 420), "161", "/ 170 社", 150, C.HIKAWA, a, stroke=6)
-        C.number(d, (72, 610), "95", "%", 150, C.HIKAWA, C.ramp(t, ch.at(2, "95")), stroke=6)
+        C.text(d, (72, 230), "地図データ", 64, C.SOFT, a=a)
+        C.number(d, (72, 500), "161", "/ 170 社", 180, C.HIKAWA, a, stroke=6)
+        C.number(d, (72, 760), "95", "%", 240, C.HIKAWA, C.ramp(t, ch.at(2, "95")), stroke=6)
     else:
         a = C.ramp(t, ch.at(3))
-        C.text(d, (72, 240), "国土交通省 関東地方整備局の資料", 40, C.SOFT, a=a, stroke=5)
-        C.number(d, (72, 420), "221", "/ 229 社", 150, C.HIKAWA, C.ramp(t, ch.at(3, "合わせて")), stroke=6)
-        C.number(d, (72, 610), "97", "%", 150, C.HIKAWA, C.ramp(t, ch.at(3, "97")), stroke=6)
+        C.text(d, (72, 180), "国土交通省", 64, C.SOFT, a=a, stroke=5)
+        C.text(d, (72, 264), "関東地方整備局の資料", 64, C.SOFT, a=a, stroke=5)
+        C.number(d, (72, 520), "221", "/ 229 社", 180, C.HIKAWA, C.ramp(t, ch.at(3, "合わせて")), stroke=6)
+        C.number(d, (72, 780), "97", "%", 240, C.HIKAWA, C.ramp(t, ch.at(3, "97")), stroke=6)
     return im
 
 
@@ -91,19 +92,21 @@ def bands(t):
     im = base(t, C.ramp(t, ch.at(4), 0.8), [(L_HIK, a5), (L_KAT, a6), (L_HIS, a7)])
     d = ImageDraw.Draw(im, "RGBA")
     labels(d, C.ramp(t, ch.at(4), 0.8))
-    C.title(d, "川を境に、神社の系統が変わる")
-    for k, (n, note, c, a) in enumerate((("氷川神社", "荒川の流域", C.HIKAWA, a5), ("久伊豆神社", "元荒川と利根川のあいだ", C.HISAIZU, a7), ("香取神社", "利根川の流域", C.KATORI, a6))):
-        y = 230 + k * 170
-        d.ellipse((72, y + 12, 108, y + 48), fill=C.rgba(c, a))
-        C.text(d, (128, y), n, 54, c, "serif", a=a, stroke=5)
-        C.text(d, (128, y + 74), note, 36, C.SOFT, a=a, stroke=5)
-    if t >= ch.at(8):
-        C.text(d, (128, 230 + 170 + 118), "地図データでは 14 社", 36, C.WHITE, a=C.ramp(t, ch.at(8)), stroke=5)
+    C.title(d, "川を境に、神社の系統が変わる", size=72)
+    for k, (n, note, c, a) in enumerate((("氷川神社", "荒川の流域", C.HIKAWA, a5), ("久伊豆神社", "元荒川と利根川の間", C.HISAIZU, a7), ("香取神社", "利根川の流域", C.KATORI, a6))):
+        y = 160 + k * 164
+        d.ellipse((72, y + 14, 120, y + 62), fill=C.rgba(c, a))
+        C.text(d, (140, y), n, 72, c, "serif", a=a, stroke=5)
+        C.text(d, (140, y + 86), note, 56, C.SOFT, a=a, stroke=5)
+    if ch.at(8) <= t < ch.at(9):
+        a8 = C.ramp(t, ch.at(8, "14社"))
+        C.text(d, (72, 676), "地図にある久伊豆神社", 60, C.WHITE, a=a8, stroke=5)
+        C.number(d, (72, 890), "14", "社", 170, C.HISAIZU, a8, stroke=7)
     if t >= ch.at(9):
         a9 = C.ramp(t, ch.at(9, "古代"))
-        C.text(d, (72, 724), "「古代は各河川の区切りによって", 44, C.WHITE, "serif", a=a9, stroke=6)
-        C.text(d, (94, 782), "宗教圏が異なり」", 44, C.WHITE, "serif", a=a9, stroke=6)
-        C.text(d, (94, 844), "国土交通省 関東地方整備局の資料より", 32, C.SOFT, a=a9, stroke=5)
+        C.text(d, (72, 676), "「古代は各河川の区切りによって", 64, C.WHITE, "serif", a=a9, stroke=6)
+        C.text(d, (104, 760), "宗教圏が異なり」", 64, C.WHITE, "serif", a=a9, stroke=6)
+        C.text(d, (104, 846), "国土交通省の資料より", 56, C.SOFT, a=a9, stroke=5)
     return im
 
 
@@ -113,8 +116,8 @@ def omiya(t):
     C.shade(im, "b", 0.7, 0.92)
     d = ImageDraw.Draw(im, "RGBA")
     C.caption(d, "武蔵一宮 氷川神社 (さいたま市大宮区)")
-    C.number(d, (72, 760), "1868", "年", 170, stroke=6)
-    C.text(d, (72, 860), "武蔵国の鎮守、勅祭の社に", 60, kind="serif", anchor="ls", a=C.ramp(t, ch.at(10, "武蔵国")), stroke=6)
+    C.number(d, (72, 760), "1868", "年", 220, stroke=6)
+    C.text(d, (72, 880), "武蔵国の鎮守、勅祭の社に", 90, kind="serif", anchor="ls", a=C.ramp(t, ch.at(10, "武蔵国")), stroke=6)
     return im
 
 
@@ -122,9 +125,9 @@ def close(t):
     im = base(t, 1, [(L_HIK, 1), (L_KAT, 1), (L_HIS, 1)])
     d = ImageDraw.Draw(im, "RGBA")
     labels(d)
-    C.text(d, (72, 330), "いつも渡る川が、", 66, kind="serif", stroke=6)
-    C.text(d, (72, 430), "信仰の境界線", 92, kind="serif", a=C.ramp(t, ch.at(11, "古代")), stroke=6)
-    C.text(d, (72, 560), "だったのかもしれない", 54, kind="serif", a=C.ramp(t, ch.at(11, "古代")), stroke=6)
+    C.text(d, (72, 250), "いつも渡る川が、", 84, kind="serif", stroke=6)
+    C.text(d, (72, 380), "信仰の境界線", 108, kind="serif", a=C.ramp(t, ch.at(11, "古代")), stroke=6)
+    C.text(d, (72, 540), "だったのかもしれない", 64, kind="serif", a=C.ramp(t, ch.at(11, "古代")), stroke=6)
     return im
 
 

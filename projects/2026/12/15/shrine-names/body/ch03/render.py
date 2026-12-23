@@ -25,8 +25,8 @@ def corner(t):
     im = C.photo("inari_street1", t / ch.at(1), focus=(0.5, 0.45))
     C.shade(im, "t", 0.4)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "なぜ、お稲荷さんは街角にいる？")
-    C.caption(d, "感応稲荷神社 (東京都台東区西浅草)", x=48, y=850, anchor="la")
+    C.title(d, "なぜ、お稲荷さんは街角にいる？", size=88)
+    C.caption(d, "感応稲荷神社 (東京都台東区西浅草)", x=48, y=832, anchor="la")
     return im
 
 
@@ -34,14 +34,15 @@ def squares(t):
     im = C.plain().copy()
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "神社の広さの中央値")
-    C.text(d, (72, 150), "正方形の大きさは、実際の面積の比", 34, C.SOFT)
-    x = 110.0
+    C.text(d, (1848, 150), "正方形は、実際の面積の比", 56, C.SOFT, anchor="ra")
+    x = 72.0
     for key, v, fill, ink in (("住吉", 315, C.MUTED, C.WHITE), ("春日", 203, C.MUTED, C.WHITE), ("八幡", 153, C.HACHIMAN, C.HACHIMAN_T), ("稲荷", 50, C.INARI, C.INARI_T)):
-        side, a = 25.5 * v ** 0.5, C.ramp(t, ch.at(1, "稲荷の" if key == "稲荷" else key))
-        d.rectangle((x, 760 - side, x + side, 760), fill=C.rgba(fill, a))
-        C.number(d, (x + side / 2, 760 - side - 20), str(v), "㎡", 76, ink, a, "ms")
-        C.text(d, (x + side / 2, 780), key, 52, ink, "serif", "ma", a)
-        x += side + 130
+        side, a = 25 * v ** 0.5, C.ramp(t, ch.at(1, "稲荷の" if key == "稲荷" else key))
+        w = max(side, 370)
+        d.rectangle((x + w / 2 - side / 2, 780 - side, x + w / 2 + side / 2, 780), fill=C.rgba(fill, a))
+        C.number(d, (x + w / 2, 780 - side - 22), str(v), "㎡", 160, ink, a, "ms")
+        C.text(d, (x + w / 2, 800), key, 80, ink, "serif", "ma", a)
+        x += w + 70
     return im
 
 
@@ -50,76 +51,86 @@ def dots(t):
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "広さがわかる稲荷 1,299 社")
     lit = int(485 * C.ease((t - ch.at(2, "37")) / 1.4))
-    for i in range(1299):
-        r, c = i % 20, i // 20
-        x, y = 72 + c * 27.4, 170 + r * 31
-        d.rectangle((x, y, x + 21, y + 24), fill=C.INARI if i < lit else (92, 52, 58))
-    a = C.ramp(t, ch.at(2, "485"))
-    C.text(d, (72, 880), "30㎡ 未満が 485 社、37%", 62, C.INARI_T, "serif", "ls", a)
+    for i in range(1299):                             # 1 マスが 1 社
+        r, c = i % 26, i // 26
+        x, y = 72 + c * 21.6, 160 + r * 28.4
+        d.rectangle((x, y, x + 16, y + 22), fill=C.INARI if i < lit else (92, 52, 58))
+    a, b = C.ramp(t, ch.at(2, "37")), C.ramp(t, ch.at(2, "485"))
+    C.text(d, (1210, 180), "30㎡ 未満", 84, C.WHITE, "serif", a=C.ramp(t, ch.at(2, "37")))
+    C.number(d, (1210, 520), "37", "%", 240, C.INARI_T, a)
+    C.number(d, (1210, 800), "485", "社", 200, C.INARI_T, b)
     return im
 
 
-TAGS_ALL = [(13, "東京都", "24.0%", (190, 60)), (6, "山形県", "18.2%", (-170, 10)), (14, "神奈川県", "17.7%", (110, 170)), (5, "秋田県", "17.3%", (-160, -110))]
-TAGS_BIG = [(5, "秋田県", "神明", C.SHINMEI_T, (-160, -60), "秋田"), (1, "北海道", "八幡", C.HACHIMAN_T, (-170, -40), "北海道"),
-            (14, "神奈川県", "八幡", C.HACHIMAN_T, (120, 170), "北海道"), (11, "埼玉県", "氷川", C.HIKAWA, (-210, -110), "埼玉")]
+TAGS_ALL = [(13, "東京都", "24.0", (230, 70)), (6, "山形県", "18.2", (-210, 20)), (14, "神奈川県", "17.7", (170, 200)), (5, "秋田県", "17.3", (-190, -110))]
+TAGS_BIG = [(5, "秋田県", "神明", C.SHINMEI_T, (-200, -20), "秋田"), (1, "北海道", "八幡", C.HACHIMAN_T, (-230, 20), "北海道"),
+            (14, "神奈川県", "八幡", C.HACHIMAN_T, (150, 220), "北海道"), (11, "埼玉県", "氷川", C.HIKAWA, (-250, 20), "埼玉")]
 
 
 def maps(t):
     t4, t5, t6 = ch.at(4), ch.at(5), ch.at(6)
     im = C.steps(t, [(0, m_all), (t4 + 0.4, m_inari), (t5, m_big), (ch.at(5, "秋田"), m_changed), (t6, m_tokyo)])
-    C.shade(im, "l", 0.4)
+    C.shade(im, "l", 0.45)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "都道府県ごとに、いちばん多い系統")
-    b = C.ramp(t, t5)
-    C.text(d, (72, 160), "小さな祠まで数える", 50, C.WHITE, "serif", a=1 - b, stroke=5)
-    C.text(d, (72, 160), "100㎡ 以上の社だけ数える", 50, C.WHITE, "serif", a=b, stroke=5)
-    C.legend(d, KEYS[:-1], 72, 300)
-    d.rounded_rectangle((72, 706, 112, 746), 6, fill=C.rgba(C.HIKAWA, b))
-    C.text(d, (128, 726), "氷川", 34, anchor="lm", a=b, stroke=4)
-    d.rounded_rectangle((72, 764, 112, 804), 6, fill=C.rgba(OTHER, b))
-    C.text(d, (128, 784), "ほかの系統か、同数", 34, anchor="lm", a=b, stroke=4)
+    b, t0, t1 = C.ramp(t, t5), ch.at(4, "東京"), ch.at(5, "秋田")
+    C.title(d, "小さな祠まで数えた 1 位", a=1 - b, size=72)
+    C.title(d, "100㎡ 以上の社だけの 1 位", a=b, size=72)
+    # 色の見出しは、数や県の名前を読み上げていないあいだだけ出す
+    C.legend(d, KEYS[:-1], 72, 190, a=1 - C.ramp(t, t0))
+    k = b * (1 - C.ramp(t, t1))
+    C.legend(d, KEYS, 72, 170, a=k)
+    d.rounded_rectangle((72, 778, 126, 832), 8, fill=C.rgba(OTHER, k))
+    C.text(d, (146, 805), "ほかの系統か、同数", 56, anchor="lm", a=k, stroke=4)
     if t < t5:
+        C.feature(d, [(ch.at(4, n[:2]), n, v, C.INARI_T) for _, n, v, _ in TAGS_ALL], t, y=300)
         for code, name, v, off in TAGS_ALL:
-            C.tag(d, jp.center(code), *off, name, v, C.INARI_T, C.ramp(t, ch.at(4, name[:2])))
+            C.tag(d, jp.center(code), *off, name, "", C.INARI_T, C.ramp(t, ch.at(4, name[:2])))
     elif t < t6:
         for code, name, v, ink, off, w in TAGS_BIG:
-            C.tag(d, jp.center(code), *off, name, v, ink, C.ramp(t, ch.at(5, w)))
+            C.tag(d, jp.center(code), *off, name, v, ink, C.ramp(t, ch.at(5, w)), vsize=80)
+        C.text(d, (72, 330), "稲荷から、", 84, C.INARI_T, "serif", a=C.ramp(t, t1), stroke=6)
+        C.text(d, (72, 450), "ほかの系統へ", 84, kind="serif", a=C.ramp(t, t1), stroke=6)
     else:
-        C.tag(d, jp.center(13), 260, -70, "東京都  稲荷", "275 社中 56 社", C.INARI_T, C.ramp(t, t6))
+        a = C.ramp(t, ch.at(6, "275社"))
+        C.tag(d, jp.center(13), 240, 170, "東京都", "稲荷", C.INARI_T, C.ramp(t, t6), vsize=80)
+        C.text(d, (72, 290), "東京都の稲荷", 76, kind="serif", a=C.ramp(t, t6), stroke=6)
+        C.number(d, (72, 540), "56", "社", 200, C.INARI_T, a, stroke=7)
+        C.text(d, (72, 590), "系統がわかる 275 社のうち", 60, C.SOFT, a=a, stroke=5)
+        C.text(d, (72, 740), "それでも 1 位", 92, C.INARI_T, "serif", a=C.ramp(t, ch.at(6, "1位")), stroke=6)
     return im
 
 
 def origin(t):
     u = (t - ch.at(7)) / (ch.at(10) - ch.at(7))
     im = C.photo("inari_torii", u, focus=(0.62, 0.5), z1=1.12)
-    C.shade(im, "l", 0.62, 0.92)
+    C.shade(im, "l", 0.7, 0.95)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "お稲荷さんに託された願い")
-    C.caption(d, "伏見稲荷大社の鳥居 (京都市)")
+    C.title(d, "お稲荷さんに託された願い", a=1, size=72)
+    C.caption(d, "伏見稲荷大社 (京都市)", y=832)
     a = C.ramp(t, ch.at(8, "五穀豊穣"))
-    C.text(d, (72, 250), "はじめ", 38, C.SOFT, a=a)
-    C.text(d, (72, 300), "五穀豊穣", 92, kind="serif", a=a, stroke=6)
+    C.text(d, (72, 180), "はじめ", 60, C.SOFT, a=a, stroke=5)
+    C.text(d, (72, 256), "五穀豊穣", 120, kind="serif", a=a, stroke=6)
     b = C.ramp(t, ch.at(9))
-    C.text(d, (72, 470), "町や商業が栄えると", 38, C.SOFT, a=b)
+    C.text(d, (72, 440), "町や商業が栄えると", 60, C.SOFT, a=b, stroke=5)
     for k, w in enumerate(("商売繁盛", "家内安全", "病気平癒")):
-        C.text(d, (72, 520 + k * 112), w, 80, kind="serif", a=C.ramp(t, ch.at(9, w)), stroke=6)
+        C.text(d, (72, 520 + k * 128), w, 104, kind="serif", a=C.ramp(t, ch.at(9, w)), stroke=6)
     return im
 
 
 def rooftop(t):
     u = (t - ch.at(10)) / (ch.at(11) - ch.at(10))
     im = C.photo("inari_ginza", u, focus=(0.42, 0.5), z1=1.35)
-    C.shade(im, "t", 0.4)
+    C.shade(im, "t", 0.5)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "勧請: 神様を、別の場所へお迎えする")
-    C.caption(d, "ビルの屋上にある社 (東京・銀座)", x=48, y=850, anchor="la")
+    C.title(d, "勧請: 神様を、別の場所へお迎えする", size=80)
+    C.caption(d, "ビルの屋上にある社 (東京・銀座)", x=48, y=832, anchor="la")
     x = 72
     for w in ("村の鎮守", "武家屋敷", "町家の庭", "ビルの屋上"):
         key = {"ビルの屋上": "現代では"}.get(w, w)
-        a, ww = C.ramp(t, ch.at(10, key)), C.length(w, 50, "serif") + 56
-        C.panel(d, (x, 160, x + ww, 246), C.INARI_T, a)
-        C.text(d, (x + ww / 2, 203), w, 50, kind="serif", anchor="mm", a=a)
-        x += ww + 26
+        a, ww = C.ramp(t, ch.at(10, key)), C.length(w, 80, "serif") + 60
+        C.panel(d, (x, 180, x + ww, 306), C.INARI_T, a)
+        C.text(d, (x + ww / 2, 243), w, 80, kind="serif", anchor="mm", a=a)
+        x += ww + 24
     return im
 
 
@@ -127,11 +138,11 @@ def temples(t):
     im = m_kinki.copy()
     C.shade(im, "l", 0.4)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "お寺とも結びついた稲荷")
+    C.title(d, "お寺とも結びついた稲荷", size=72)
     f, to, ty = kinki.xy(34.967, 135.773), kinki.xy(34.980, 135.748), kinki.xy(34.825, 137.392)
-    C.tag(d, f, 190, -150, "伏見稲荷大社", "神社", C.INARI_T, C.ramp(t, ch.at(11)), 40)
-    C.tag(d, to, -210, -120, "東寺", "お寺", C.WHITE, C.ramp(t, ch.at(11, "東寺")), 40)
-    C.tag(d, ty, 150, -190, "豊川稲荷", "お寺", C.WHITE, C.ramp(t, ch.at(11, "愛知県")), 40)
+    C.tag(d, f, 210, -160, "伏見稲荷大社", "神社", C.INARI_T, C.ramp(t, ch.at(11)), 64)
+    C.tag(d, to, -260, -110, "東寺", "お寺", C.WHITE, C.ramp(t, ch.at(11, "東寺")), 64)
+    C.tag(d, ty, 270, -150, "豊川稲荷", "お寺", C.WHITE, C.ramp(t, ch.at(11, "愛知県")), 64)
     return im
 
 
@@ -140,13 +151,13 @@ def fox(t):
     im = C.plain().copy()
     im.paste(C.photo("inari_fox", u, (860, H), focus=(0.5, 0.3)), (W - 860, 0))
     d = ImageDraw.Draw(im, "RGBA")
-    C.caption(d, "伏見稲荷大社のキツネの像 (京都市)")
+    C.caption(d, "伏見稲荷大社 (京都市)")
     a = C.ramp(t, ch.at(12, "お使い"))
-    C.text(d, (72, 270), "キツネは、", 92, kind="serif")
-    C.text(d, (72, 400), "神様のお使い", 124, C.INARI_T, "serif", a=a)
+    C.text(d, (72, 180), "キツネは、", 110, kind="serif")
+    C.text(d, (72, 330), "神様のお使い", 150, C.INARI_T, "serif", a=a)
     b = C.ramp(t, ch.at(12, "暮らしの"))
-    C.text(d, (72, 640), "暮らしのすぐ隣に", 68, kind="serif", a=b)
-    C.text(d, (72, 730), "置ける神様", 68, kind="serif", a=b)
+    C.text(d, (72, 620), "暮らしのすぐ隣に", 100, kind="serif", a=b)
+    C.text(d, (72, 750), "置ける神様", 100, kind="serif", a=b)
     return im
 
 

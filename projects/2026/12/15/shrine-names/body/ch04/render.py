@@ -22,21 +22,22 @@ def overview(t):
     im = C.steps(t, [(0, m_all), (ch.at(1), m_blue)])
     C.shade(im, "l", 0.4)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "都道府県ごとに、いちばん多い系統")
-    C.legend(d, KEYS, 72, 200, focus="八幡" if t >= ch.at(1) else None)
+    C.title(d, "都道府県ごとに、いちばん多い系統", size=72)
+    C.legend(d, KEYS, 72, 180, pitch=88, focus="八幡" if t >= ch.at(1) else None)
     return im
 
 
-TAGS = [(35, "山口県", "24.4%", (-170, -110)), (17, "石川県", "23.7%", (-60, -170)), (36, "徳島県", "17.0%", (120, 120)), (18, "福井県", "14.6%", (-230, -130))]
+TAGS = [(35, "山口県", "24.4", (-20, -190)), (17, "石川県", "23.7", (120, -170)), (36, "徳島県", "17.0", (200, 160)), (18, "福井県", "14.6", (-190, -130))]
 
 
 def ratio(t):
     im = m_west.copy()
     C.shade(im, "l", 0.36)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "八幡の割合が高い県")
+    C.title(d, "八幡の割合が高い県", size=72)
     for code, name, v, off in TAGS:
-        C.tag(d, west.center(code), *off, name, v, C.HACHIMAN_T, C.ramp(t, ch.at(2, name)), 38)
+        C.tag(d, west.center(code), *off, name, "", C.HACHIMAN_T, C.ramp(t, ch.at(2, name)), 60)
+    C.feature(d, [(ch.at(2, name), name, v, C.HACHIMAN_T) for _, name, v, _ in TAGS], t, y=170)
     return im
 
 
@@ -45,9 +46,9 @@ def deity(t):
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "八幡を、名前で数えるか、祭神で数えるか")
     C.bars(d, [("社名が八幡", 7817, C.HACHIMAN, C.HACHIMAN_T, ch.at(3)), ("八幡神をまつる", 13488, C.HACHIMAN, C.HACHIMAN_T, ch.at(4, "八幡神"))],
-           72, 250, 960, 13488, t, bar_h=150, pitch=230, label_w=410, size=50)
+           72, 170, 570, 13488, t, bar_h=160, pitch=250, label_w=500, size=64, num=180)
     a = C.ramp(t, ch.at(5, "1.7倍"))
-    C.text(d, (W / 2, 800), "およそ 1.7 倍", 110, C.WHITE, "black", "mm", a)
+    C.number(d, (W / 2, 850), "1.7", "倍", 200, C.WHITE, a, "ms", pre="およそ")
     return im
 
 
@@ -56,14 +57,14 @@ def rank(t):
     d = ImageDraw.Draw(im, "RGBA")
     C.title(d, "まつられている神様で数えた順位")
     C.bars(d, [("1位 八幡神", 13488, C.HACHIMAN, C.HACHIMAN_T, ch.at(6, "1位が")), ("2位 アマテラス", 11315, C.SHINMEI, C.SHINMEI_T, ch.at(6, "2位が")),
-               ("3位 スサノオ", 9211, C.MUTED, C.WHITE, ch.at(6, "3位に"))], 72, 200, 980, 13488, t, bar_h=110, pitch=150, label_w=420, size=48)
-    x = 492
+               ("3位 スサノオ", 9211, C.MUTED, C.WHITE, ch.at(6, "3位に"))], 72, 160, 540, 13488, t, bar_h=124, pitch=176, label_w=510, size=64)
+    x = 640
     for w in ("八坂", "須賀", "八雲", "津島", "祇園"):
         a = C.ramp(t, ch.at(7, w))
-        C.panel(d, (x, 690, x + 190, 790), C.MUTED, a)
-        C.text(d, (x + 95, 740), w, 58, kind="serif", anchor="mm", a=a)
-        x += 212
-    C.text(d, (470, 740), "スサノオの社の名前", 38, C.SOFT, anchor="rm", a=C.ramp(t, ch.at(7)))
+        C.panel(d, (x, 740, x + 214, 876), C.MUTED, a)
+        C.text(d, (x + 107, 808), w, 88, kind="serif", anchor="mm", a=a)
+        x += 236
+    C.text(d, (610, 808), "スサノオの社の名前", 56, C.SOFT, anchor="rm", a=C.ramp(t, ch.at(7)))
     return im
 
 
@@ -71,8 +72,8 @@ def usa(t):
     im = C.photo("usa", (t - ch.at(8)) / (ch.at(9, "平安時代") - ch.at(8)), focus=(0.5, 0.45))
     C.shade(im, "t", 0.42)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "なぜ、八幡は全国に広がったのか")
-    C.caption(d, "宇佐神宮 (大分県宇佐市)", x=48, y=850, anchor="la")
+    C.title(d, "なぜ、八幡は全国に広がったのか", size=88)
+    C.caption(d, "宇佐神宮 (大分県宇佐市)", x=48, y=832, anchor="la")
     return im
 
 
@@ -80,12 +81,13 @@ def route(t):
     im = m_plain.copy()
     C.shade(im, "l", 0.3)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "八幡神の勧請")
+    C.title(d, "八幡神の勧請", size=72)
     p, q = west.xy(*USA), west.xy(*OTOKO)
     a = C.ramp(t, ch.at(9, "京都の男山"))
     C.arrow(d, p, q, C.ease((t - ch.at(9, "京都の男山")) / 1.5), C.HACHIMAN_T, bend=0.22)
-    C.tag(d, p, -190, -120, "宇佐神宮", "大分県", C.HACHIMAN_T, 1, 40)
-    C.tag(d, q, 30, -250, "石清水八幡宮", "859 年", C.HACHIMAN_T, a, 40)
+    C.tag(d, p, -260, -130, "宇佐神宮", "大分県", C.HACHIMAN_T, 1, 64)
+    C.number(d, (72, 340), "859", "年", 200, C.WHITE, C.ramp(t, ch.at(9, "859年")), stroke=7)
+    C.tag(d, q, 60, -260, "石清水八幡宮", "京都府", C.HACHIMAN_T, a, 64)
     return im
 
 
@@ -95,14 +97,12 @@ def east(t):
     C.shade(im, "l", 0.3)
     im.paste(C.photo("tsurugaoka", C.clamp((t - t2) / 6), (760, 430), focus=(0.55, 0.5)), (72, 170), Image.new("L", (760, 430), int(255 * C.ramp(t, t2))))
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "武士の守護神として、東国へ")
+    C.title(d, "武士の守護神として、東国へ", size=72)
     p, q, r = west.xy(*USA), west.xy(*OTOKO), west.xy(*KAMA)
     C.arrow(d, p, q, 1, C.HACHIMAN_T, bend=0.22)
     C.arrow(d, q, r, C.ease((t - ch.at(10, "武士")) / 1.8), C.HACHIMAN_T, bend=0.22)
-    C.tag(d, r, 60, 170, "鶴岡八幡宮", "神奈川県鎌倉市", C.HACHIMAN_T, C.ramp(t, t2), 40)
+    C.tag(d, r, 40, 230, "鶴岡八幡宮", "鎌倉市", C.HACHIMAN_T, C.ramp(t, t2), 64)
     C.sticker(im, "bushi_yoroikabuto", 280, 452, 900, C.ramp(t, ch.at(10, "武士")))
-    if t > t2:
-        C.caption(d, "鶴岡八幡宮", C.ramp(t, t2), x=92, y=530, anchor="la")
     return im
 
 
@@ -110,7 +110,7 @@ def close(t):
     im = m_west.copy()
     C.shade(im, "l", 0.3)
     d = ImageDraw.Draw(im, "RGBA")
-    C.title(d, "西日本と北陸に残る、八幡の帯")
+    C.title(d, "西日本と北陸に残る、八幡の帯", size=72)
     p, q, r = west.xy(*USA), west.xy(*OTOKO), west.xy(*KAMA)
     C.arrow(d, p, q, C.ease((t - ch.at(11, "宇佐")) / 1.0), C.WHITE, bend=0.22)
     C.arrow(d, q, r, C.ease((t - ch.at(11, "武士")) / 1.0), C.WHITE, bend=0.22)
