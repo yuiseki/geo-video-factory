@@ -32,8 +32,11 @@ def column(d, x, y, s, size, fill):
         d.text((x - size / 2, y + i * size + 0.88 * size), c, fill, f, anchor="ls", features=["vert"])
 
 
-def paper(first, second, figure):
-    """A 調査記録。右の列 first (墨) と左の列 second (真っ赤) を縦書きにする。各 4 文字まで。"""
+def paper(first, second, figure, seal=(1175, 104)):
+    """A 調査記録。右の列 first (墨) と左の列 second (真っ赤) を縦書きにする。各 4 文字まで。
+
+    印の中心 seal は、図版の空いた所へ動かせる (日本全図なら左上の (533, 104))。
+    """
     if max(len(first), len(second)) > 4:
         raise ValueError("縦書きは 1 列 4 文字まで")
     noise = np.random.default_rng(20).normal(0, 4, (720, 1280, 1))
@@ -44,7 +47,7 @@ def paper(first, second, figure):
         column(d, x, 28, s, size, col)
     im.paste(figure.convert("RGB").resize((800, 668), LANCZOS), (454, 26))
     d.rectangle((454, 26, 1253, 693), outline=INK, width=3)
-    stamp(im, centre=(1175, 104), size=120, color=(181, 37, 26))
+    stamp(im, centre=seal, size=120, color=(181, 37, 26))
     return im
 
 
@@ -65,8 +68,8 @@ def observe(im, *lines, font=SERIF):
     return im
 
 
-def ask(im, *words):
-    """C 地理ミステリー。上に横 1 行。words は (文, 色)。主役は画の下側 (y 290 以上) に置く。"""
+def ask(im, *words, seal=(95, 630)):
+    """C 地理ミステリー。上に横 1 行。words は (文, 色)。主役は画の下側 (y 290 以上) に置く。印は seal で空いた所へ動かせる。"""
     im = fade(im.convert("RGB").resize(SIZE, LANCZOS), False)
     f = ImageFont.truetype(SANS, fit("".join(s for s, _ in words), 1210, 210))
     x = (1280 - sum(f.getlength(s) for s, _ in words)) / 2
@@ -74,7 +77,7 @@ def ask(im, *words):
     for s, col in words:
         d.text((x, 122), s, col, f, anchor="lm")
         x += f.getlength(s)
-    stamp(im, centre=(95, 630), size=125)
+    stamp(im, centre=seal, size=125)
     return im
 
 
