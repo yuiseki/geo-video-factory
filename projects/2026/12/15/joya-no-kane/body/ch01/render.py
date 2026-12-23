@@ -120,11 +120,12 @@ def build(ch):
     def dark(c, t):
         c.bg(kanto)
         c.shade("l", 760, 0.92)
-        c.heading("東京の中心に、", 90, 130, 84)
+        c.heading("東京の街に、", 90, 130, 84)
         c.heading("鐘の届かない場所", 90, 240, 84, ramp(t, ch.at(8, "鐘の届かない")), RED_HI)
         x, y = vk.p(35.69, 139.72)
-        t1 = ch.at(8, "東京の中心")
+        t1 = ch.at(8, "東京の街")
         c.circle(x, y, 200 * max(0.01, pop(t, t1)), RED, 1, 7)
+        c.tag(x, y - 248, "東京23区のあたり", 36, alpha=ramp(t, t1 + 0.3))
         c.legend(LEGEND_SOUND, 90, 560)
         c.note("計算の条件は、このあと説明する。", 90, 780)
 
