@@ -1,0 +1,70 @@
+東京では、寺が歩いて行ける所にあるのに、除夜の鐘が届きにくいのはなぜでしょうか。除夜の鐘は、日本人の何割に聞こえるのでしょうか。
+国土地理院の地図にある全国6万6285の寺の位置と、国勢調査の1億2614万人の居住地を重ね、鐘の音がどこまで届くかを計算しました。音を測った結果ではありません。
+
+■ チャプター
+0:00 東京は寺が近いのに、鐘が届きにくい
+0:26 江戸の町と、鐘の聞こえる範囲
+1:55 鐘の音はどこまで届くのか
+4:33 日本に寺はいくつあるのか
+6:32 いちばん近い寺までの距離で測る
+8:42 鐘が重なり合う街、京都と港区
+10:43 寺が消えた県、鹿児島
+12:36 寺から遠い街、沖縄と埋立地
+14:58 街の音と建物を加えると、順位はどうなる？
+18:41 いま鳴る鐘の歴史と、あなたの街
+
+チャンネル登録と高評価をいただけるとうれしいです。あなたの家で除夜の鐘は聞こえますか。調べてほしい街の異変も、コメント欄で教えてください。
+
+■ 計算の結果
+・1km以内に寺がある人は日本人の83.4%。東京都は93.0%で全国6位
+・すべての寺が鐘を撞くなら、聞こえる人は屋外で49.4〜70.2%、窓を閉めた家の中で25.3〜52.7%
+・4分の1の寺だけが撞くなら、屋外で28.9〜47.1%、家の中で8.5〜23.0%
+・屋外で聞こえる人の割合（鐘の音80dB、すべての寺が撞く場合）は、東京都20.0%で全国46位、鹿児島県49.6%、1位の山梨県88.2%
+
+■ 計算について
+・割合は、音の広がりの計算による推定です。
+・鐘の音の大きさ（5m先で約80dB）は、テレビ番組で紹介された目安です。元の番組は確かめられていません。計算では80〜86dBの幅をとりました。
+・夜の騒音と、建物が音を遮る強さも仮定です。人口密度で街を4つに分けて決めました。
+・仮定を変えると割合は大きく動きます。街の分け方も変えると、屋外で聞こえる人は80dBで32〜72%、86dBで53〜88%です。
+・寺の地図記号のすべてに鐘があるとは限らず、大みそかに撞かない寺もあります。
+
+■ 出典（データ）
+・寺の位置：国土地理院最適化ベクトルタイル（地理院地図Vector の寺院記号、国土地理院）を加工して作成 https://github.com/gsi-cyberjapan/optimal_bvmap
+・人口：「令和2年国勢調査 地域メッシュ統計（250mメッシュ）」（総務省統計局）、境界：「令和2年国勢調査 小地域（町丁・字等別）境界データ」、寺の数：「宗教統計調査」（文化庁、令和6年度）を加工して作成。出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）
+・境界：「アドレス・ベース・レジストリ」（デジタル庁）を加工して作成 https://www.digital.go.jp/policies/base_registry_address
+・寺の数の比較：© OpenStreetMap contributors（2026年8月31日時点を加工）。データは Open Database License (ODbL) で提供されています https://www.openstreetmap.org/copyright
+
+■ 出典（資料）
+・東京都中央区「銅鐘 石町時の鐘」 https://www.city.chuo.lg.jp/a0052/bunkakankou/rekishi/tokyobunkazai/dosyokokutyotokinokane.html
+・加来治郎（小林理学研究所）「音響の基礎：音の発生と伝搬」（総務省の公開資料） https://www.soumu.go.jp/main_content/000674398.pdf
+・Precious.jp「なぜ除夜の鐘は「うるさい」と言われるようになったのか？」（鐘の音の大きさは、この記事が伝えるテレビ番組の計測） https://precious.jp/articles/-/58333
+・アラスカ大学フェアバンクス校「Jets in the Living Room? Blame Inversions」 https://www.gi.alaska.edu/alaska-science-forum/jets-living-room-blame-inversions
+・環境省「騒音に係る環境基準について」 https://www.env.go.jp/kijun/oto1-1.html
+・浄土宗総本山 知恩院「除夜の鐘」（「後の論難や災いを避けるための霊巌上人の配慮とされています」は引用） https://www.chion-in.or.jp/special/joya
+・島田裕巳「NHKが大復活させた「大晦日のしきたり」の正体」（プレジデントオンライン、2019年12月31日） https://president.jp/articles/-/30959
+・小水流一樹「鹿児島における廃仏毀釈の思想的原動力」（鹿児島県歴史・美術センター黎明館 調査研究報告） https://www.pref.kagoshima.jp/ab23/reimeikan/siroyu/documents/6757_20220518103741-1.pdf
+・鹿児島県労働委員会コラム「廃仏毀釈について」（名越護『鹿児島藩の廃仏毀釈』を引く） https://www.pref.kagoshima.jp/ea01/sangyo-rodo/rodo/rodoiinkai/koramu/documents/9591_20200623110225-1.pdf
+・日本経済新聞「昼間に響く「除夜の鐘」 参拝者減や「騒音」苦情で」（2018年12月27日） https://www.nikkei.com/article/DGXMZO39397220W8A221C1CC0000/
+・弁護士ドットコム「近所からの苦情で「除夜の鐘」を自粛する寺も…「伝統文化」と「人権」が衝突」（2017年12月31日） https://www.bengo4.com/c_23/n_7152/
+・琉球新報「減りゆく除夜の鐘 沖縄県内 人手不足や騒音で」（2018年12月30日） https://ryukyushimpo.jp/news/entry-855833.html
+・東京都中央区 平和祈念バーチャルミュージアム「1941年8月30日 金属回収令公布」 https://www.city.chuo.lg.jp/virtualmuseum/sensokiroku/history/1941_0830.html
+・大三輪龍哉「浄光明寺所蔵の戦時下金属類回収（金属供出）関係史料について」（鎌倉市の公開資料。「梵鐘が最大の標的であったことは間違いないだろう」は引用） https://www.city.kamakura.kanagawa.jp/rekibun/documents/03-05_omiwa.pdf
+・浄土真宗本願寺派『宗報』2021年3月号「「宗門寺院と戦争・平和問題」調査報告（その5）」 https://j-soken.jp/files/shuho/shuho_2103_19-23.pdf
+
+■ 写真と絵（Wikimedia Commons。本編では切り抜き、縮小、明るさの調整をした）
+・日本橋雪中（東都名所） / 歌川広重 / パブリックドメイン https://commons.wikimedia.org/?curid=160185329
+・安養寺の鐘楼（東京都武蔵野市） / Asanagi / CC0 https://commons.wikimedia.org/?curid=181197667
+・Shōgan-ji temple, Kumagaya - Dec 31, 2023 / Nori Norisa / CC BY 2.0 https://commons.wikimedia.org/?curid=143665597
+・Grote klok in de Chion-in tempel in Kyoto（知恩院の大鐘、撮影者不詳） / Rijksmuseum / CC0 https://commons.wikimedia.org/?curid=149111813
+・Rinkacho, Higashiyama Ward, Kyoto - panoramio (2)（知恩院の除夜の鐘） / Fumihiko Ueno / CC BY 3.0 https://commons.wikimedia.org/?curid=53779803
+・廃仏毀釈の絵（1907年） / 田中長嶺 / パブリックドメイン https://commons.wikimedia.org/?curid=5973365
+・『開化乃入口』の挿絵（明治6〜7年刊） / 横河秋濤（著者） / CC0 https://commons.wikimedia.org/?curid=180774851
+・Toyosu mansions / VisionFarSee / CC0 https://commons.wikimedia.org/?curid=184983421
+・Toyosu IMG 5517 / Fukumoto / CC BY 4.0 https://commons.wikimedia.org/?curid=142365304
+・New Year 2009 at Zojoji 18 / Syced / CC0 https://commons.wikimedia.org/?curid=151885856
+・New Year's Eve Bell at Mitsutera Mido-Suji / Mr.ちゅらさん / CC0 https://commons.wikimedia.org/?curid=151533756
+・サムネイルの写真：上の Fumihiko Ueno の写真（CC BY 3.0）に、切り抜き、縮小、明るさと鮮やかさと色合いの調整、上の端を白くぼかす処理、文字と印の追加をした
+・ライセンス：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ 、CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ 、CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ 、CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+イラスト：いらすとや https://www.irasutoya.com/
+声：VOICEVOX:四国めたん
