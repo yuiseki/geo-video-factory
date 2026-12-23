@@ -15,8 +15,8 @@ xy=np.c_[pos[:,0]*91.3,pos[:,1]*111.2]
 road=np.zeros(n,bool);road[u[f==0]]=1;road[v[f==0]]=1
 extra=[]
 ferryend=np.unique(np.r_[u[f==1],v[f==1]]);deg=np.bincount(np.r_[u,v],minlength=n)
-fe=ferryend[(deg[ferryend]==1)]
-ri=np.where(road)[0];T=cKDTree(xy[ri]);d,j=T.query(xy[fe])
+fe=ferryend[~road[ferryend]]
+ri=np.where(road)[0];T=cKDTree(xy[ri]);d,j=T.query(xy[fe]);d[(deg[fe]>1)&(d>.7)]=9   # 船どうしが交わる点は、岸から 0.7 km 以内だけ港とみなす
 extra+=[(a,ri[k],x) for a,k,x in zip(fe,j,d) if 0<x<5]
 def comps(ex):
     a=np.r_[u,[e[0] for e in ex]].astype(int);b=np.r_[v,[e[1] for e in ex]].astype(int)
