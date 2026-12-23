@@ -28,40 +28,23 @@ east.lut_land = np.clip(east.lut_land + lift, 0, 255).astype('u1')
 japan = C.SunMap(36.2, 136.6, 41, 1330, 560, people=True)
 
 
-def subtitle(d, voice, t):
-    """冒頭の字幕。スマートフォンで読めるように、本編 (42 px) より大きい 48 px にする。"""
-    f = C.font(48)
-    for l in voice.lines:
-        if l['start'] - 0.05 <= t <= l['start'] + l['dur'] + 0.2:
-            rows = C._wrap(l['text'], f, W - 160)
-            w = max(f.getlength(r) for r in rows)
-            y0 = 1034 - 60 * len(rows) - 14
-            d.rounded_rectangle((W / 2 - w / 2 - 26, y0, W / 2 + w / 2 + 26, 1034), 10, fill=C.rgba(C.BG, 0.86))
-            for i, r in enumerate(rows):
-                C.text(d, (W / 2, y0 + 37 + 60 * i), r, 48, anchor='mm')
-            return
-
-
-C.subtitle = subtitle
-
-
 def nosappu(t, s):
     """最初の 1 コマから、納沙布岬の印と、海を渡ってくる日の出の線がある。線は岬より先に、もっと西の陸へ近づく。"""
     m = C.lerp(394, 405.6, C.clamp(t / t_race))
     im = east.frame(m)
-    C.shade(im, (0, 90, 740, 800), 0.75)
+    C.shade(im, (0, 40, 800, 860), 0.75)
     d = C.draw(im)
     x, y = east.xy(43.3853, 145.8167)
-    C.pin(d, float(x), float(y), '本土のいちばん東', '納沙布岬', 'd', 1, C.WHITE, 48, 13)  # 札は海の側に置き、根室半島を隠さない
+    C.pin(d, float(x), float(y), '本土のいちばん東', '納沙布岬', 'd', 1, C.WHITE, 56, 13)  # 札は海の側に置き、根室半島を隠さない
     lx, ly = east.line(m, np.array([39.4]))[0]
     d.line((lx + 6, ly, lx + 60, ly), fill=C.BG, width=5)
-    C.text(d, (lx + 72, ly), '日の出の線', 54, C.BG, anchor='lm')
+    C.text(d, (lx + 72, ly), '日の出の線', 60, C.BG, anchor='lm')
     a = C.ramp(t, v.at('日本でいちばん早い'))
     for i, (s_, c) in enumerate((('日本でいちばん早い', C.WHITE), ('初日の出は', C.WHITE), ('納沙布岬に来ない', C.SUN_SOFT))):
-        C.text(d, (80, 140 + 92 * i), s_, 70, c, 'serif', a=a, stroke=5)
+        C.text(d, (80, 90 + 105 * i), s_, 80, c, 'serif', a=a, stroke=5)
     a = C.ramp(t, 3.9)
-    C.text(d, (80, 510), 'もっと西の海岸が', 70, kind='serif', a=a, stroke=5)
-    C.text(d, (80, 600), '3分早い', 150, C.SUN_SOFT, 'black', a=a, stroke=5)
+    C.text(d, (80, 480), 'もっと西の海岸が', 80, kind='serif', a=a, stroke=5)
+    C.text(d, (80, 580), '3分早い', 200, C.SUN_SOFT, 'black', a=a, stroke=5)
     return im
 
 
@@ -76,17 +59,17 @@ def race(t, s):
     d = C.draw(im)
     d.rectangle((w - 3, 0, w + 3, H), fill=C.WHITE)
     for x, n in ((w / 2, 'もっと西の海岸'), (w * 1.5, '納沙布岬')):
-        C.text(d, (x, 225), n, 76, kind='serif', anchor='mm')
-    C.panel(d, (w - 190, 300, w + 190, 430), fill=C.BG, op=1, line=C.WHITE)
-    C.text(d, (w, 365), C.hm(m), 96, kind='black', anchor='mm')
+        C.text(d, (x, 285), n, 84, kind='serif', anchor='mm')
+    C.panel(d, (w - 260, 40, w + 260, 225), fill=C.BG, op=1, line=C.WHITE)
+    C.text(d, (w, 130), C.hm(m), 170, kind='black', anchor='mm')
     if m >= WEST:
-        C.text(d, (w / 2, 400), '3分早い' if m >= NOSAPPU else '日の出', 104, C.WHITE, 'black', 'mm', C.ramp(m, WEST, 0.25), stroke=5)
+        C.text(d, (w / 2, 415), '3分早い' if m >= NOSAPPU else '日の出', 160, C.WHITE, 'black', 'mm', C.ramp(m, WEST, 0.25), stroke=5)
     if m >= NOSAPPU:
-        C.text(d, (w * 1.5, 400), '日の出', 104, C.WHITE, 'black', 'mm', C.ramp(m, NOSAPPU, 0.12), stroke=5)
+        C.text(d, (w * 1.5, 415), '日の出', 130, C.WHITE, 'black', 'mm', C.ramp(m, NOSAPPU, 0.12), stroke=5)
     a = C.ramp(t, t_ihen, 0.2)
     if a > 0.01:
-        C.panel(d, (w - 480, 790, w + 480, 930), a, C.BG, C.SUN, op=0.94)
-        C.text(d, (w, 858), '元日の日本に起きる異変', 80, kind='serif', anchor='mm', a=a)
+        C.panel(d, (w - 520, 755, w + 520, 905), a, C.BG, C.SUN, op=0.94)
+        C.text(d, (w, 828), '元日の日本に起きる異変', 88, kind='serif', anchor='mm', a=a)
     return im
 
 
@@ -97,9 +80,9 @@ def ask(t, s):
     C.shade(im, (0, 120, 900, 800), 0.85)
     d = C.draw(im)
     n = C.QUESTION.index('初日の出')
-    C.text(d, (80, 190), C.QUESTION[:n], 96, kind='serif', stroke=5)
-    C.text(d, (80, 320), C.QUESTION[n:], 96, kind='serif', stroke=5)
-    C.text(d, (80, 520), C.hm(m), 170, kind='black', stroke=5)
+    C.text(d, (80, 140), C.QUESTION[:n], 96, kind='serif', stroke=5)
+    C.text(d, (80, 270), C.QUESTION[n:], 96, kind='serif', stroke=5)
+    C.text(d, (80, 480), C.hm(m), 230, kind='black', stroke=5)
     return im
 
 

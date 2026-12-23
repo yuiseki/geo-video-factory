@@ -21,7 +21,7 @@ t_hist = v.at('1896年')
 t_now = v.at('いま南鳥島に')
 t_three = v.at('これで、3つの')
 t_rest = v.at('では、残りの')
-mp = C.SunMap(31.0, 144.8, 60, 960, 490)
+mp = C.SunMap(31.0, 144.8, 56, 960, 470)
 jp = C.SunMap(36.2, 136.6, 41, 1180, 560, people=True)
 
 
@@ -36,28 +36,29 @@ def rewind(t, s):
     for p, n, r, tt, side in ((TOKYO, '東京', '6:50', v.at('東京から南へ'), 'l'), (AOGA, '青ヶ島', '6:42', v.at('伊豆諸島の青ヶ島'), 'l'), (CHICHI, '父島', '6:20', v.at('小笠原諸島の父島'), 'l')):
         x, y = mp.xy(*p)
         lit = t >= {'東京': tt, '青ヶ島': v.at('6時42分'), '父島': v.at('6時20分')}[n]
-        C.pin(d, float(x), float(y), n, r if lit else '', side, C.ramp(t, tt), C.SUN if lit else C.WHITE, 40)
+        C.pin(d, float(x), float(y), n, r if lit else '', side, C.ramp(t, tt), C.SUN if lit else C.WHITE)
     x, y = (float(q) for q in mp.xy(*MINAMI))
     a = C.ramp(t, v.at('小さな島があります'))
     r = 46 + 60 * (1 - a)
     d.ellipse((x - r, y - r, x + r, y + r), outline=C.rgba(C.WHITE, a), width=6)
-    C.text(d, (x, y - 84), '？', 84, kind='black', anchor='mm', a=a, stroke=6)
-    C.text(d, (90, 190), C.hm(m), 170, kind='black', stroke=6)
+    C.text(d, (x, y - 84), '？', 110, kind='black', anchor='mm', a=a, stroke=6)
+    C.text(d, (80, 150), C.hm(m), 170, kind='black', stroke=6)
     a = C.ramp(t, v.at('南東にある島ほど'))
-    C.text(d, (96, 400), '南東の島ほど早い', 54, C.SUN, 'serif', a=a * (1 - C.ramp(t, v.at('伊豆諸島'))), stroke=6)
+    C.text(d, (84, 400), '南東の島ほど早い', 80, C.SUN, 'serif', a=a * (1 - C.ramp(t, v.at('伊豆諸島') - 0.45)), stroke=6)
     return im
 
 
 def answer(t, s):
     """答え。名前を言うまで写真だけを見せて待つ。"""
     im = C.photo('minami', s / (t_dist - t_ans), z=0.08, fx=0.6)
-    C.shade(im, (0, 0, 1100, 560), 0.62 * C.ramp(t, v.at('、南鳥島です') - 0.3))
+    C.shade(im, (0, 0, 1240, 900), 0.66 * C.ramp(t, v.at('、南鳥島です') - 0.3))
     d = C.draw(im)
     a = C.ramp(t, v.at('、南鳥島です'), 0.15)
-    C.text(d, (100, 170), '南鳥島', 190, kind='serif', a=a, stroke=6)
-    C.bigtime(d, 96, 400, 327, 260, a=C.ramp(t, v.at('5時27分'), 0.15), anchor='la', stroke=7)
+    C.text(d, (100, 130), '南鳥島', 150, kind='serif', a=a, stroke=6)
+    C.bigtime(d, 92, 290, 327, 250, a=C.ramp(t, v.at('5時27分'), 0.15), anchor='la', stroke=7)
     a = C.ramp(t, v.at('犬吠埼より、1時間19分'))
-    C.text(d, (100, 730), '犬吠埼より 1時間19分 早い', 66, kind='serif', a=a, stroke=6)
+    C.text(d, (100, 585), '犬吠埼より', 80, kind='serif', a=a, stroke=6)
+    C.text(d, (94, 675), '1時間19分早い', 160, kind='black', a=a, stroke=6)
     return im
 
 
@@ -68,9 +69,9 @@ def dist(t, s):
     x1, y1 = (float(q) for q in mp.xy(*MINAMI))
     u = C.ease((s - 0.4) / 2.6)
     d.line((x0, y0, C.lerp(x0, x1, u), C.lerp(y0, y1, u)), fill=C.WHITE, width=7)
-    C.pin(d, x0, y0, '東京', '', 'l', 1, C.WHITE, 44)
-    C.pin(d, x1, y1, '南鳥島', '日本のいちばん東', 'l', C.ramp(t, v.at('日本のいちばん東の島')), C.SUN, 44)
-    C.text(d, ((x0 + x1) / 2 + 40, (y0 + y1) / 2 - 90), f'約 {int(1860 * u):,} km', 90, kind='black', a=C.ramp(s, 0.4), stroke=7)
+    C.pin(d, x0, y0, '東京', '', 'l', 1, C.WHITE)
+    C.pin(d, x1, y1, '南鳥島', '日本のいちばん東', 'u', C.ramp(t, v.at('日本のいちばん東の島')), C.SUN)
+    C.text(d, (1880, 170), f'約 {int(1860 * u):,} km', 165, anchor='ra', kind='black', a=C.ramp(s, 0.4), stroke=7)
     return im
 
 
@@ -78,8 +79,8 @@ def shape(t, s):
     im = C.photo('minami', 0.5 + s / 20, z=0.08, fx=0.6)
     C.shade(im, (0, 0, 1000, 420), 0.6)
     d = C.draw(im)
-    C.text(d, (100, 170), 'いちばん高い所でも', 66, kind='serif', a=C.ramp(t, v.at('いちばん高い所でも')), stroke=5)
-    C.text(d, (100, 255), '標高 9 m', 130, kind='black', a=C.ramp(t, v.at('標高は9')), stroke=6)
+    C.text(d, (100, 150), 'いちばん高い所でも', 84, kind='serif', a=C.ramp(t, v.at('いちばん高い所でも')), stroke=5)
+    C.text(d, (96, 250), '標高 9 m', 190, kind='black', a=C.ramp(t, v.at('標高は9')), stroke=6)
     return im
 
 
@@ -94,7 +95,7 @@ def hist(t, s):
     im = C.backdrop().copy()
     d = C.draw(im)
     out = C.ramp(t, v.at('全員が引き揚げ'), 1.2)
-    C.text(d, (110, 190), '1933年' if t >= v.at('しかし1933年') else '1896年', 120, kind='black')
+    C.text(d, (110, 150), '1933年' if t >= v.at('しかし1933年') else '1896年', 170, kind='black')
     n = 46
     for i in range(n):
         a = C.ramp(t, t_hist + 0.4 + i * 0.05, 0.2)
@@ -102,19 +103,19 @@ def hist(t, s):
         y = 470 + (i // 16) * 130
         person(d, x + 900 * out * (0.6 + i % 5 / 8), y, 1.1, a * (1 - out))
     a = C.ramp(t, v.at('46人が')) * (1 - C.ramp(t, v.at('しかし1933年')))
-    C.text(d, (1810, 250), '46人', 130, C.WHITE, 'black', 'rm', a)
-    C.text(d, (1810, 250), '全員が引き揚げ', 80, C.WHITE, 'serif', 'rm', C.ramp(t, v.at('全員が引き揚げ')))
+    C.text(d, (1810, 250), '46人', 190, C.WHITE, 'black', 'rm', a)
+    C.text(d, (1810, 250), '全員が引き揚げ', 88, C.WHITE, 'serif', 'rm', C.ramp(t, v.at('全員が引き揚げ')))
     return im
 
 
 def now(t, s):
     im = C.backdrop().copy()
     d = C.draw(im)
-    C.text(d, (110, 210), 'いま南鳥島にいる人', 68, kind='serif')
+    C.text(d, (110, 200), 'いま南鳥島にいる人', 84, kind='serif')
     for i in range(25):
         person(d, 190 + (i % 13) * 128, 510 + (i // 13) * 170, 1.45, C.ramp(t, t_now + 0.3 + i * 0.12, 0.2), C.SUN if t >= v.at('日本でいちばん早い初日の出は、およそ') else C.WHITE)
-    C.text(d, (1810, 245), '約25人', 140, C.WHITE, 'black', 'rm', C.ramp(t, v.at('およそ25人です')))
-    C.text(d, (110, 800), '一般の人は上陸できない', 68, kind='serif', a=C.ramp(t, v.at('一般の人は')))
+    C.text(d, (1810, 245), '約25人', 180, C.WHITE, 'black', 'rm', C.ramp(t, v.at('およそ25人です')))
+    C.text(d, (110, 775), '一般の人は上陸できない', 84, kind='serif', a=C.ramp(t, v.at('一般の人は')))
     return im
 
 
@@ -127,10 +128,10 @@ def rest(t, s):
     im = jp.frame(C.lerp(388, 409, C.clamp(s / (v.total - t_rest))))
     C.shade(im, (0, 130, 820, 800), 0.75)
     d = C.draw(im)
-    C.text(d, (90, 260), '1億2600万人は', 84, kind='serif')
-    C.text(d, (90, 370), 'いつ迎える？', 104, C.SUN, 'serif', a=C.ramp(t, v.at('いつ初日の出')))
-    C.text(d, (90, 580), 'あなたの街は', 72, kind='serif', a=C.ramp(t, v.at('あなたの街の')))
-    C.text(d, (90, 670), '何番目？', 72, kind='serif', a=C.ramp(t, v.at('あなたの街の')))
+    C.text(d, (84, 145), '1億2600万人は', 160, kind='black', stroke=6)
+    C.text(d, (90, 355), 'いつ迎える？', 120, C.SUN, 'serif', a=C.ramp(t, v.at('いつ初日の出')))
+    C.text(d, (90, 590), 'あなたの街は', 88, kind='serif', a=C.ramp(t, v.at('あなたの街の')))
+    C.text(d, (90, 700), '何番目？', 88, kind='serif', a=C.ramp(t, v.at('あなたの街の')))
     return im
 
 

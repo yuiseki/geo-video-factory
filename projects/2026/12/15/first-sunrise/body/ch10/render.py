@@ -31,10 +31,10 @@ def law(t, s):
     im = mp.frame(C.lerp(400, 424, C.clamp(s / (t_your - t_law))))
     C.shade(im, (0, 130, 760, 860), 0.8)
     d = C.draw(im)
-    C.text(d, (100, 240), '東にあるだけでは', 68, kind='serif', a=C.ramp(t, t_law))
-    C.text(d, (100, 330), '決まらない', 68, kind='serif', a=C.ramp(t, v.at('決まりません')))
-    C.text(d, (100, 490), '南ほど早い', 100, C.SUN, 'serif', a=C.ramp(t, v.at('南にあるほど早く')))
-    C.text(d, (100, 620), '高いほど早い', 100, C.SUN, 'serif', a=C.ramp(t, v.at('高いほど早い')))
+    C.text(d, (100, 190), '東にあるだけでは', 84, kind='serif', a=C.ramp(t, t_law))
+    C.text(d, (100, 300), '決まらない', 84, kind='serif', a=C.ramp(t, v.at('決まりません')))
+    C.text(d, (100, 480), '南ほど早い', 120, C.SUN, 'serif', a=C.ramp(t, v.at('南にあるほど早く')))
+    C.text(d, (100, 640), '高いほど早い', 120, C.SUN, 'serif', a=C.ramp(t, v.at('高いほど早い')))
     return im
 
 
@@ -42,11 +42,11 @@ def your(t, s):
     im = C.photo('hatsuhi2', s / 14)
     C.shade(im, (0, 120, 1500, 800), 0.68)
     d = C.draw(im)
-    C.text(d, (100, 220), 'あなたの街の時刻は', 72, kind='serif', stroke=5)
+    C.text(d, (100, 180), 'あなたの街の時刻は', 88, kind='serif', stroke=5)
     a = C.ramp(t, v.at('国立天文台のホーム'))
-    C.text(d, (100, 340), '国立天文台', 90, kind='serif', a=a, stroke=5)
-    C.text(d, (100, 460), '「各地のこよみ」', 90, C.WHITE, 'serif', a=C.ramp(t, v.at('各地のこよみ')), stroke=5)
-    C.text(d, (100, 660), '東に山や建物があれば遅くなる', 64, kind='serif', a=C.ramp(t, v.at('東に山や建物')), stroke=5)
+    C.text(d, (100, 320), '国立天文台', 110, kind='serif', a=a, stroke=5)
+    C.text(d, (100, 460), '「各地のこよみ」', 110, C.WHITE, 'serif', a=C.ramp(t, v.at('各地のこよみ')), stroke=5)
+    C.text(d, (100, 690), '東に山や建物があれば遅くなる', 88, kind='serif', a=C.ramp(t, v.at('東に山や建物')), stroke=5)
     return im
 
 
@@ -54,11 +54,11 @@ def ask(t, s):
     im = C.photo('hatsuhi2', 1)
     im.paste(C.BG, (0, 0), Image.new('L', (W, H), 150))
     d = C.draw(im)
-    for y, h, b, k in ((230, 'チャンネル登録と高評価', 'お願いします', v.at('チャンネル登録')), (450, 'あなたの街の時刻と異変', 'コメントで教えてください', v.at('あなたの街の初日の出の時刻と')), (670, '次に調べてほしい地理の謎', 'コメント欄で待っています', v.at('次に調べて'))):
+    for y, h, b, k in ((140, 'チャンネル登録と高評価', 'お願いします', v.at('チャンネル登録')), (395, 'あなたの街の時刻と異変', 'コメントで教えてください', v.at('あなたの街の初日の出の時刻と')), (650, '次に調べてほしい地理の謎', 'コメント欄で待っています', v.at('次に調べて'))):
         a = C.ramp(t, k)
-        C.panel(d, (260, y, 1660, y + 180), a, op=0.9)
-        C.text(d, (310, y + 58), h, 62, kind='serif', anchor='lm', a=a)
-        C.text(d, (310, y + 132), b, 46, C.SOFT, anchor='lm', a=a)
+        C.panel(d, (260, y, 1660, y + 235), a, op=0.9)
+        C.text(d, (320, y + 75), h, 92, kind='serif', anchor='lm', a=a)
+        C.text(d, (320, y + 175), b, 64, C.SOFT, anchor='lm', a=a)
     return im
 
 

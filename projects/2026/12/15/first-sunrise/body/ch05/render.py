@@ -29,9 +29,9 @@ def yona(t, s):
     im = C.photo('yonaguni', s / 8)
     C.shade(im, (0, 120, 1000, 800), 0.72)
     d = C.draw(im)
-    C.text(d, (100, 230), '与那国島', 100, kind='serif', stroke=5)
-    C.bigtime(d, 92, 370, 452, 230, a=C.ramp(t, v.at('7時32分')), anchor='la', stroke=6)
-    C.text(d, (100, 680), '遅いのは太陽のせいだけ？', 62, kind='serif', a=C.ramp(t, v.at('太陽のせいだけ')), stroke=5)
+    C.text(d, (100, 170), '与那国島', 120, kind='serif', stroke=5)
+    C.bigtime(d, 92, 330, 452, 250, a=C.ramp(t, v.at('7時32分')), anchor='la', stroke=6)
+    C.text(d, (100, 700), '遅いのは太陽のせいだけ？', 84, kind='serif', a=C.ramp(t, v.at('太陽のせいだけ')), stroke=5)
     return im
 
 
@@ -40,9 +40,9 @@ def meridian(d, lon, col, label, a, y=880):
         return
     x = float(mp.xy(30, lon)[0])
     d.line((x, 120, x, C.lerp(120, y, a)), fill=C.rgba(col, a), width=10)
-    w = C.font(46).getlength(label) + 40
-    d.rounded_rectangle((x - w / 2, 130, x + w / 2, 200), 10, fill=C.rgba(C.BG, a), outline=C.rgba(col, a), width=4)
-    C.text(d, (x, 165), label, 46, col, anchor='mm', a=a)
+    w = C.font(56).getlength(label) + 40
+    d.rounded_rectangle((x - w / 2, 118, x + w / 2, 194), 10, fill=C.rgba(C.BG, a), outline=C.rgba(col, a), width=4)
+    C.text(d, (x, 155), label, 56, col, anchor='mm', a=a)
 
 
 def one(t, s):
@@ -50,10 +50,10 @@ def one(t, s):
     d = C.draw(im)
     meridian(d, 135, C.CLOCK, '東経135度', C.ramp(t, v.at('東経135度'), 0.8))
     x, y = (float(q) for q in mp.xy(34.65, 135.0))
-    C.pin(d, x, y, '兵庫県明石市', '', 'd', C.ramp(t, v.at('兵庫県明石市')), C.CLOCK, 42)
-    C.analog(d, 420, 420, 190, 540, '日本中が同じ時計', a=C.ramp(t, v.at('日本中が、同じ1つ')))
+    C.pin(d, x, y, '兵庫県明石市', '', 'd', C.ramp(t, v.at('兵庫県明石市')), C.CLOCK)
+    C.analog(d, 400, 350, 180, 540, '日本中が同じ時計', a=C.ramp(t, v.at('日本中が、同じ1つ')))
     a = C.ramp(t, v.at('1886年、明治'))
-    C.text(d, (110, 760), '1886年', 110, kind='black', a=a, stroke=5)
+    C.text(d, (110, 670), '1886年', 180, kind='black', a=a, stroke=5)
     return im
 
 
@@ -63,8 +63,9 @@ def second(t, s):
     meridian(d, 135, C.CLOCK, '東経135度', 1)
     meridian(d, 120, T2, '東経120度', C.ramp(t, v.at('東経120度'), 0.8))
     a = C.ramp(t, v.at('1896年の元日'))
-    C.text(d, (640, 300), '1896年 元日', 90, kind='black', a=a, stroke=6)
-    C.text(d, (640, 420), '西部標準時', 90, kind='serif', a=C.ramp(t, v.at('西部標準時です')), stroke=6)
+    C.text(d, (572, 240), '1896年', 170, kind='black', a=a, stroke=6)
+    C.text(d, (580, 440), '元日', 110, kind='serif', a=a, stroke=6)
+    C.text(d, (580, 620), '西部標準時', 110, kind='serif', a=C.ramp(t, v.at('西部標準時です')), stroke=6)
     return im
 
 
@@ -76,10 +77,10 @@ def area(t, s):
     meridian(d, 120, T2, '東経120度', 1)
     for n, la, lo, k, sd in (('台湾', 23.8, 121.0, '台湾と、', 'l'), ('宮古列島', 24.8, 125.3, '宮古列島', 'r'), ('八重山列島', 24.4, 124.1, '八重山列島', 'd')):
         x, y = (float(q) for q in mp.xy(la, lo))
-        C.pin(d, x, y, n, '', sd, C.ramp(t, v.at(k)), T2, 40)
+        C.pin(d, x, y, n, '', sd, C.ramp(t, v.at(k)), T2, dx=90)
     x, y = (float(q) for q in mp.xy(*YONA))
-    C.pin(d, x, y, '与那国島', '', 'u', C.ramp(t, v.at('与那国島も')), C.SUN, 44, 13)
-    C.text(d, (640, 300), '西部標準時の範囲', 72, kind='serif', stroke=6)
+    C.pin(d, x, y, '与那国島', '', 'u', C.ramp(t, v.at('与那国島も')), C.SUN, dx=-75)
+    C.text(d, (556, 300), '西部標準時の範囲', 80, kind='serif', stroke=6)
     return im
 
 
@@ -87,12 +88,12 @@ def two(t, s):
     im = C.backdrop().copy()
     d = C.draw(im)
     u = C.lerp(-20, 0, C.ease(s / 1.8))
-    C.analog(d, 540, 480, 250, 420 + u, '東京の時計')
-    C.analog(d, 1380, 480, 250, 360 + u, '与那国島の時計', T2)
+    C.analog(d, 470, 350, 200, 420 + u, '東京の時計')
+    C.analog(d, 1450, 350, 200, 360 + u, '与那国島の時計', T2)
     a = C.ramp(t, v.at('7時を指す'))
-    C.text(d, (540, 870), '7時', 90, C.CLOCK, 'black', 'mm', a)
-    C.text(d, (1380, 870), '6時', 90, T2, 'black', 'mm', C.ramp(t, v.at('6時でした')))
-    C.text(d, (960, 480), '1時間', 80, kind='serif', anchor='mm', a=C.ramp(t, v.at('6時でした')))
+    C.text(d, (470, 775), '7時', 190, C.CLOCK, 'black', 'mm', a)
+    C.text(d, (1450, 775), '6時', 190, T2, 'black', 'mm', C.ramp(t, v.at('6時でした')))
+    C.text(d, (960, 350), '1時間', 165, kind='black', anchor='mm', a=C.ramp(t, v.at('6時でした')))
     return im
 
 
@@ -103,10 +104,10 @@ def what_if(t, s):
     u = C.ease((t - v.at('続いていたら')) / 1.6)
     m = 452 - 60 * u
     C.analog(d, 400, 430, 220, m, '', C.CLOCK if u < 0.5 else T2)
-    C.text(d, (700, 260), '与那国島', 72, kind='serif', stroke=5)
-    C.bigtime(d, 692, 350, m, 210, anchor='la', stroke=6)
+    C.text(d, (700, 180), '与那国島', 100, kind='serif', stroke=5)
+    C.bigtime(d, 692, 320, m, 230, anchor='la', stroke=6)
     a = C.ramp(t, v.at('東京の6時50分'))
-    C.text(d, (700, 760), '東京 6:50 より早い', 80, kind='serif', a=a, stroke=6)
+    C.text(d, (560, 755), '東京 6:50 より早い', 100, kind='serif', a=a, stroke=6)
     return im
 
 
@@ -115,13 +116,14 @@ def end(t, s):
     im = C.backdrop().copy()
     d = C.draw(im)
     x = lambda y: C.lerp(200, 1720, (y - 1886) / 60)
-    for y0, y1, y, c, n in ((1886, 1946, 420, C.CLOCK, '東経135度の標準時'), (1896, 1937.75, 640, T2, '西部標準時')):
+    for y0, y1, y, c, n in ((1886, 1946, 450, C.CLOCK, '東経135度の標準時'), (1896, 1937.75, 655, T2, '西部標準時')):
         u = C.ease(s / 1.6)
         d.rounded_rectangle((x(y0), y, x(y0) + (x(y1) - x(y0)) * u, y + 76), 10, fill=C.rgba(c))
-        C.text(d, (x(y0), y - 40), n, 48, c, anchor='lm')
-    C.text(d, (x(1896), 760), '1896年', 54, kind='black', anchor='mm')
-    C.text(d, (x(1937.75), 760), '1937年', 54, kind='black', anchor='mm', a=C.ramp(t, v.at('1937年')))
-    C.text(d, (960, 240), '2つの時計があった 41年あまり', 80, kind='serif', anchor='mm', a=C.ramp(t, v.at('41年あまり')))
+        C.text(d, (x(y0), y - 46), n, 60, c, anchor='lm')
+    C.text(d, (x(1896), 790), '1896年', 80, kind='black', anchor='mm')
+    C.text(d, (x(1937.75), 790), '1937年', 80, kind='black', anchor='mm', a=C.ramp(t, v.at('1937年')))
+    C.text(d, (110, 250), '2つの時計があった', 84, kind='serif', anchor='lm', a=C.ramp(t, v.at('日本に2つの')))
+    C.text(d, (1820, 245), '41年あまり', 180, kind='black', anchor='rm', a=C.ramp(t, v.at('41年あまり')))
     return im
 
 

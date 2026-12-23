@@ -48,9 +48,11 @@ def globe(sun, lit=0.72):
     return im
 
 
-def dots(d, a):
-    d.ellipse((114, 846, 140, 872), fill=C.rgba(C.WHITE, a))
-    C.text(d, (160, 859), 'キリバスの島々', 44, C.SOFT, anchor='lm', a=a)
+def dots(d, a, key=True):
+    """島の白い点。key は凡例を出すか。"""
+    if key:
+        d.ellipse((114, 846, 140, 872), fill=C.rgba(C.WHITE, a))
+        C.text(d, (160, 859), 'キリバスの島々', 60, C.SOFT, anchor='lm', a=a)
     for n, p in KIRI.items():
         x, y, _ = wide.xy(*p)
         d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=C.rgba(C.WHITE, a))
@@ -63,7 +65,7 @@ def intro(t, s):
     dots(d, a)
     C.text(d, (110, 330), '世界でいちばん早い', 84, kind='serif')
     C.text(d, (110, 440), '初日の出は？', 104, C.SUN, 'serif')
-    C.text(d, (110, 640), 'キリバス', 100, kind='serif', a=C.ramp(t, v.at('、キリバスです')))
+    C.text(d, (110, 620), 'キリバス', 120, kind='serif', a=C.ramp(t, v.at('、キリバスです')))
     return im
 
 
@@ -73,12 +75,12 @@ def two(t, s):
     dots(d, 1)
     dateline(d, 0, C.ramp(t, v.at('日付変更線で')))
     a = C.ramp(t, v.at('日付が1日ずれて'))
-    C.text(d, (110, 270), '日付変更線が', 70, C.CLOCK, 'serif', a=C.ramp(t, v.at('日付変更線で')))
-    C.text(d, (110, 370), '国を2つに分けていた', 70, kind='serif', a=C.ramp(t, v.at('2つに分かれて')))
-    for x, n, q in ((110, '国の西', '1月1日'), (490, '国の東', '12月31日')):
-        C.panel(d, (x, 560, x + 350, 800), a, line=C.CLOCK)
-        C.text(d, (x + 175, 625), n, 54, kind='serif', anchor='mm', a=a)
-        C.text(d, (x + 175, 720), q, 64, C.CLOCK, 'black', 'mm', a)
+    C.text(d, (70, 200), '日付変更線が', 84, C.CLOCK, 'serif', a=C.ramp(t, v.at('日付変更線で')))
+    C.text(d, (70, 315), '国を2つに分けていた', 80, kind='serif', a=C.ramp(t, v.at('2つに分かれて')))
+    for x, w, n, q in ((60, 320, '国の西', '1月1日'), (400, 480, '国の東', '12月31日')):
+        C.panel(d, (x, 510, x + w, 780), a, line=C.CLOCK)
+        C.text(d, (x + w / 2, 580), n, 68, kind='serif', anchor='mm', a=a)
+        C.text(d, (x + w / 2, 695), q, 88, C.CLOCK, 'black', 'mm', a)
     return im
 
 
@@ -87,9 +89,9 @@ def days(t, s):
     im = C.backdrop().copy()
     d = C.draw(im)
     wk = '月火水木金土日'
-    C.text(d, (110, 190), '連絡を取り合える日は', 76, kind='serif')
+    C.text(d, (110, 180), '連絡を取り合える日は', 84, kind='serif')
     a = C.ramp(t, v.at('1週間に4日'))
-    C.text(d, (1810, 230), '週に4日', 130, C.CLOCK, 'black', 'rm', a)
+    C.text(d, (1815, 235), '週に4日', 175, C.CLOCK, 'black', 'rm', a)
     for r, (n, off) in enumerate((('国の西', 0), ('国の東', -1))):
         y = 400 + r * 190
         C.text(d, (330, y + 70), n, 60, kind='serif', anchor='rm')
@@ -101,24 +103,25 @@ def days(t, s):
             col = C.mix((92, 88, 100), C.CLOCK, a) if ok else ((92, 88, 100) if work else (44, 41, 50))
             d.rounded_rectangle((x, y, x + 182, y + 140), 12, fill=col)
             C.text(d, (x + 91, y + 70), w, 72, C.BG if ok and a > 0.5 else C.WHITE if work else C.MUTED, 'black', 'mm')
-    C.text(d, (390, 830), '明るい札は平日、暗い札は土曜と日曜', 44, C.SOFT)
+    C.text(d, (390, 800), '明るい札は平日、暗い札は土曜と日曜', 60, C.SOFT)
     return im
 
 
 def move(t, s):
     im = globe(night)
     d = C.draw(im)
-    dots(d, 1)
+    dots(d, 1, False)
     dateline(d, C.ease((t - v.at('日付変更線を東へ')) / 1.8))
-    C.text(d, (110, 270), '1995年 元日', 104, kind='black')
-    C.text(d, (110, 420), '日付変更線を東へ', 80, C.CLOCK, 'serif', a=C.ramp(t, v.at('日付変更線を東へ')))
+    C.text(d, (104, 140), '1995年', 170, kind='black')
+    C.text(d, (712, 205), '元日', 100, kind='serif')
+    C.text(d, (110, 380), '日付変更線を東へ', 88, C.CLOCK, 'serif', a=C.ramp(t, v.at('日付変更線を東へ')))
     a = C.ramp(t, v.at('12月30日の次の日'))
-    C.text(d, (110, 610), '国の東側では', 60, kind='serif', a=a)
-    C.text(d, (110, 700), '12月30日', 72, kind='black', a=a)
+    C.text(d, (110, 530), '国の東側では', 68, kind='serif', a=a)
+    C.text(d, (110, 620), '12月30日', 88, kind='black', a=a)
     b = C.ramp(t, v.at('1月1日になり'))
-    d.line((470, 752, 560, 752), fill=C.rgba(C.CLOCK, b), width=10)
-    d.polygon([(584, 752), (554, 730), (554, 774)], fill=C.rgba(C.CLOCK, b))
-    C.text(d, (620, 700), '1月1日', 72, C.CLOCK, 'black', a=b)
+    d.line((116, 775, 196, 775), fill=C.rgba(C.CLOCK, b), width=10)
+    d.polygon([(226, 775), (190, 748), (190, 802)], fill=C.rgba(C.CLOCK, b))
+    C.text(d, (260, 718), '1月1日', 100, C.CLOCK, 'black', a=b)
     return im
 
 
@@ -126,9 +129,9 @@ def first(t, s):
     im = C.photo('kiritimati', s / 9)
     C.shade(im, (0, 120, W, 640), 0.66)
     d = C.draw(im)
-    C.text(d, (110, 220), 'キリバス', 100, kind='serif', stroke=5)
-    C.text(d, (110, 370), '世界でいちばん早い元日', 80, C.CLOCK, 'serif', a=C.ramp(t, v.at('世界でいちばん早く元日')), stroke=5)
-    C.text(d, (110, 500), '初日の出も世界一？', 80, C.WHITE, 'serif', a=C.ramp(t, v.at('初日の出も')), stroke=5)
+    C.text(d, (110, 180), 'キリバス', 120, kind='serif', stroke=5)
+    C.text(d, (110, 360), '世界でいちばん早い元日', 96, C.CLOCK, 'serif', a=C.ramp(t, v.at('世界でいちばん早く元日')), stroke=5)
+    C.text(d, (110, 500), '初日の出も世界一？', 96, C.WHITE, 'serif', a=C.ramp(t, v.at('初日の出も')), stroke=5)
     return im
 
 
@@ -136,9 +139,10 @@ def navy(t, s):
     im = globe(C.subsolar(C.lerp(20, 50, C.ease(s / 8))), 0.42)
     d = C.draw(im)
     dots(d, 1)
-    C.text(d, (110, 330), 'いちばん早い初日の出は', 70, kind='serif')
+    C.text(d, (110, 200), 'いちばん早い', 88, kind='serif')
+    C.text(d, (110, 315), '初日の出は', 88, kind='serif')
     C.text(d, (110, 440), 'キリバスではない', 96, C.SUN, 'serif', a=C.ramp(t, v.at('キリバスではありません')))
-    C.text(d, (110, 620), '人が定住する場所のうち', 52, C.SOFT, 'serif', a=C.ramp(t, v.at('人が定住する')))
+    C.text(d, (110, 620), '人が定住する場所のうち', 68, C.SOFT, 'serif', a=C.ramp(t, v.at('人が定住する')))
     return im
 
 
@@ -149,16 +153,17 @@ def pitt(t, s):
     im = globe(C.subsolar(m), 0.42)
     d = C.draw(im)
     x, y, _ = wide.xy(*PITT)
-    C.pin(d, x, y, 'ピット島', '1:05', 'd', C.ramp(t, v.at('ピット島。')), C.SUN, 42, 13)
+    C.pin(d, x, y, 'ピット島', '1:05', 'l', C.ramp(t, v.at('ピット島。')), C.SUN)
     x, y, _ = wide.xy(*KIRI['ライン諸島'])
-    C.pin(d, x, y, 'クリスマス島', '1:30' if m >= 89.5 else '', 'u', C.ramp(t, k), C.SUN if m >= 89.5 else C.WHITE, 42, 13)
-    C.text(d, (110, 210), '日本時間 元日', 56, C.SOFT, 'serif')
-    C.text(d, (104, 280), C.hm(m), 190, kind='black')
-    C.text(d, (110, 560), 'ピット島が先', 90, C.SUN, 'serif', a=C.ramp(t, v.at('ピット島。')))
+    C.pin(d, x, y, 'クリスマス島', '1:30' if m >= 89.5 else '', 'u', C.ramp(t, k), C.SUN if m >= 89.5 else C.WHITE)
+    C.text(d, (110, 150), '日本時間 元日', 68, C.SOFT, 'serif')
+    C.text(d, (104, 235), C.hm(m), 210, kind='black')
+    C.text(d, (110, 510), 'ピット島が先', 110, C.SUN, 'serif', a=C.ramp(t, v.at('ピット島。')))
     a = C.ramp(t, v.at('ここでも斜めに'))
-    C.text(d, (110, 690), '斜めの線は南へ先に届く', 66, kind='serif', a=a)
-    a = C.ramp(t, v.at('犬吠埼が納沙布岬に'))
-    C.text(d, (110, 790), '犬吠埼が勝った理由と同じ', 66, kind='serif', a=a)
+    b = C.ramp(t, v.at('犬吠埼が納沙布岬に'))
+    for k, (p, q) in enumerate((('斜めの線は', '犬吠埼が勝った'), ('南へ先に届く', '理由と同じ'))):
+        C.text(d, (110, 680 + 108 * k), p, 84, kind='serif', a=a * (1 - b))
+        C.text(d, (110, 680 + 108 * k), q, 84, kind='serif', a=b)
     return im
 
 
@@ -166,8 +171,8 @@ def last(t, s):
     im = C.sea(C.lerp(-1.4, 0.9, C.ease(s / 6)), sx=0.72, r=150, hz=0.66)
     d = C.draw(im)
     C.analog(d, 430, 400, 210, C.lerp(60, 0, C.ease(s / 2)) + 360)
-    C.text(d, (430, 710), '時計は動かせる', 66, kind='serif', anchor='mm', stroke=5)
-    C.text(d, (W * 0.72, 260), '太陽は動かせない', 66, kind='serif', anchor='mm', a=C.ramp(t, v.at('太陽は動かせません')), stroke=5)
+    C.text(d, (430, 730), '時計は動かせる', 92, kind='serif', anchor='mm', stroke=5)
+    C.text(d, (W * 0.72, 260), '太陽は動かせない', 92, kind='serif', anchor='mm', a=C.ramp(t, v.at('太陽は動かせません')), stroke=5)
     return im
 
 
