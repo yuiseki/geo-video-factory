@@ -44,3 +44,35 @@
 - 狙い: 初詣直前の静謐な雰囲気で、視聴者に「自分の地元の神社は何系だろう？」と問いかける。
 - 画面構成: 右に主要 5 系統が淡く光る日本列島。左に明朝体で `あなたの地元の` / `神社は何系？`、`初詣の前に見る全国マップ`。
 - 合うタイトル: T4、T5。
+
+---
+
+## v5 の 3 案 (公開用、2026-12-23)
+
+置き場は `projects/_release/2026-12/2026-12-31-shrine-names/thumbnails/v5/` (画像は Git 管理外)。上の 6 案は変えていない。題との組み合わせは同じ公開枠の `titles.md`。
+
+- A 調査記録 `1-archive.jpg`「日本一多い神社は？」
+  - 狙い: 稲荷と八幡の写真を同じ大きさで並べ、どちらだろうと考えてもらう。
+  - 回収箇所: 冒頭の後半 (2 つの資料の食い違い) と 2 章。
+  - 素材: `inari_torii` (Balon Greyjoy、CC0) と `iwashimizu` (C2revenge、CC0)。切り抜きと縮小だけ。
+- B 異変観測 `2-observation.jpg`「あなたの県は何の神様？」
+  - 狙い: 塗り分けた 47 都道府県から、自分の県を探してもらう。最初の一声と同じ問い。
+  - 回収箇所: 冒頭と 3〜7 章、9 章。
+  - 素材: `research/data/pref_top_lineage.csv` の 1 位の系統を、本編の `body/common.py` の地図と色で描いた。沖縄島は枠に入れた。
+- C 地理ミステリー `3-mystery.jpg`「県境で神様が変わる？」
+  - 狙い: 隣り合う県で色が変わる所を大きく見せる。福井、岐阜、長野、群馬は 1 位の系統がすべて違う (テストで確かめている)。
+  - 回収箇所: 冒頭 (関東の稲荷)、4 章 (福井の八幡)、6 章 (岐阜の神明)、7 章 (長野の諏訪)。
+  - 素材: 空中写真は東西の回 (`east-west-lines`) のレンダーを使い、写真の明暗に系統の色を重ねた。
+
+どの画にも、色と神様の対応、社数、割合、順位は書いていない。1 位は OpenStreetMap で名前の付いた神社の中での 1 位で、小さな祠も含む。
+
+作り直し方 (リポジトリの直下で):
+
+```sh
+systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% -- python3 scripts/v5_dec31.py
+systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% -- python3 -m unittest discover -s scripts -p 'test_v5_dec31.py'
+```
+
+要る物: `tmp/.cache/shrine-names/` の `photos/`、`gsi/`、`prefectures_japan.geojson` (`fetch_assets.py` と `prepare_data.py` が作る) と、`projects/2026/12/15/east-west-lines/packaging/out/chubu/frames/00000.jpg` (同じ場所の `thumbs.py` の説明にあるレンダー)。
+
+概要欄に足す出典: 「空中写真：国土地理院 (地理院タイル「全国最新写真(シームレス)」) を加工」「標高：国土地理院 (地理院タイル「標高タイル」) を加工」。ほかの素材は `body/credits.txt` にある。
