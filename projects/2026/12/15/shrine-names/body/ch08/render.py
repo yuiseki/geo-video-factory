@@ -77,7 +77,7 @@ def hikawa(t):
         C.title(d, "埼玉と東京の神社", size=72)
         C.text(d, (72, 230), "この地域だけに", 104, kind="serif", stroke=7)
         C.text(d, (72, 370), "集まる神様は？", 104, kind="serif", stroke=7)
-        C.tag(d, kanto.xy(35.99, 139.58), 0, 0, "埼玉県", "", C.WHITE, 1, 84)
+        C.tag(d, kanto.xy(35.99, 139.72), 0, 0, "埼玉県", "", C.WHITE, 1, 84)
         C.tag(d, kanto.center(13), 160, 0, "東京都", "", C.WHITE, 1, 84)
         return im
     C.title(d, "埼玉と東京に集まる氷川神社", size=72)
