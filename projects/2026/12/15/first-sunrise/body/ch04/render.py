@@ -165,4 +165,4 @@ def yona(t, s):
 L = f'{C.CREDIT_CALC}  |  {C.CREDIT_POP}  |  {C.CREDIT_COAST}'
 LN = f'{C.CREDIT_NAO}  |  {L}'
 C.chapter(4, '日本人の半分が迎えるのは、何時何分？', [
-    (0, japan, L), (t_kanto, minute, L), (t_tokyo, tokyo, f'{C.CREDIT_CALC}  |  人口: 令和2年国勢調査'), (t_seven, seven, L), (t_city, cities, LN), (t_naha, naha, LN), (t_yona, yona, LN)], v)
+    (0, japan, L), (t_kanto, minute, L), (t_tokyo, tokyo, f'{C.CREDIT_CALC}  |  人口: 令和2年国勢調査（総務省統計局）'), (t_seven, seven, L), (t_city, cities, LN), (t_naha, naha, LN), (t_yona, yona, LN)], v)

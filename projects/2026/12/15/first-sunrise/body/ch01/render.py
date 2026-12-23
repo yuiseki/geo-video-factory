@@ -147,5 +147,5 @@ L = f'{C.CREDIT_NAO}  |  {C.CREDIT_CALC}  |  {C.CREDIT_COAST}'
 P = f'{C.CREDIT_NAO}  |  {C.photo_credit("inubo")}'
 C.chapter(1, '本土の平地で、いちばん早いのは？', [
     (0, answers, C.CREDIT_NAO), (t_map, guess, C.CREDIT_COAST), (t_nosa, nosa, f'{C.CREDIT_NAO}  |  海と太陽は模式図'),
-    (t_inub, inub, P), (t_race, race, L), (t_why, tilt, f'{C.CREDIT_CALC}  |  {C.CREDIT_EARTH}'), (t_sap, sapporo, L),
+    (t_inub, inub, P), (t_race, race, L), (t_why, tilt, f'出典: 国立天文台 暦Wiki「日の出入りの早い場所・遅い場所」  |  {C.CREDIT_CALC}  |  {C.CREDIT_EARTH}'), (t_sap, sapporo, L),
     (t_sum, natsu, L), (t_win, win, P)], v, lambda t: (1, 3, '答え'))

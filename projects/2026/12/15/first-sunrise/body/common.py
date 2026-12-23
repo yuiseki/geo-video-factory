@@ -42,10 +42,10 @@ LAND_N, SEA_N = (66, 63, 74), (27, 26, 34)
 LAND_D, SEA_D = (240, 214, 204), (150, 168, 172)
 
 CREDIT_NAO = '時刻: 国立天文台暦計算室（標高 0 m）'
-CREDIT_CALC = '日の出の線: 国立天文台の定義による計算'
-CREDIT_COAST = '海岸線: 国土数値情報（国土交通省）を加工'
-CREDIT_POP = '人口: 令和2年国勢調査 1 km メッシュ'
-CREDIT_EARTH = '地球画像: NASA Blue Marble'
+CREDIT_CALC = '日の出の線: 国立天文台の定義を使い、この動画が計算'
+CREDIT_COAST = '海岸線: 国土数値情報（行政区域データ、国土交通省）を加工'
+CREDIT_POP = '人口: 令和2年国勢調査 1 km メッシュ（総務省統計局）を加工'
+CREDIT_EARTH = '地球画像: NASA Earth Observatory「Blue Marble: Next Generation」を加工'
 
 
 # ---- 文字 -------------------------------------------------------------
@@ -258,7 +258,7 @@ class Globe:
         s, c = math.sin(self.la0), math.cos(self.la0)
         la = np.arcsin(np.clip(-yy * c + z * s, -1, 1))
         lo = self.lo0 + np.arctan2(xx, z * c + yy * s)
-        tex = np.asarray(Image.open(CACHE / 'earth_bluemarble_4096.jpg').convert('RGB'), 'f4')
+        tex = np.asarray(Image.open(CACHE / 'earth_bmng_200408_4096.jpg').convert('RGB'), 'f4')
         th, tw = tex.shape[:2]
         col = tex[np.clip(((0.5 - la / math.pi) * th).astype(int), 0, th - 1), ((lo / (2 * math.pi) + 0.5) % 1 * tw).astype(int) % tw]
         gray = col.mean(2, keepdims=True)
@@ -345,9 +345,7 @@ def photo(name, u, w=W, h=H, z=0.05, fx=0.5, fy=0.5):
 @lru_cache(None)
 def photo_credit(name):
     c = json.loads((BODY / 'credits.json').read_text(encoding='utf-8'))[name]
-    who = {'Chief Master Sergeant Don Sutherland, U.S. Air Force': 'Don Sutherland, U.S. Air Force'}.get(c['author'], c['author'])
-    who = 'NASA' if 'NASA' in who else who.split(' from ')[0]
-    return f'写真: {who} / Wikimedia Commons（{c["license"].replace("Public domain", "パブリックドメイン")}）'
+    return f'写真: {c["band"]}'
 
 
 @lru_cache(None)

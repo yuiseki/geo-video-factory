@@ -171,9 +171,9 @@ def last(t, s):
     return im
 
 
-G = '地球画像: NASA Blue Marble'
+G = C.CREDIT_EARTH
 DL = '日付変更線: van Gent「A History of the International Date Line」をもとにした概形'
 US = '出典: 米国海軍天文台「First Sunrise of the New Year」'
 C.chapter(9, '世界でいちばん早い初日の出は？', [
     (0, intro, G), (t_two, two, f'{DL}  |  {G}'), (t_days, days, DL.replace('をもとにした概形', '')), (t_move, move, f'{DL}  |  {G}'), (t_first, first, C.photo_credit('kiritimati')),
-    (t_navy, navy, f'{US}  |  {G}'), (t_pitt, pitt, f'{US}  |  日の出の線: 国立天文台の定義による計算  |  {G}'), (t_last, last, '海と太陽は模式図')], v)
+    (t_navy, navy, f'{US}  |  {G}'), (t_pitt, pitt, f'{US}  |  {C.CREDIT_CALC}  |  {G}'), (t_last, last, '海と太陽は模式図')], v)

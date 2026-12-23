@@ -5,33 +5,49 @@
   "license": "CC BY 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Chiba_Inubosaki_xl.jpg",
   "use": "ch01 犬吠埼灯台",
+  "band": "犬吠埼灯台（© Keisuke_U / FIND/47、クリエイティブ・コモンズ・ライセンス【表示4.0 国際】）を改変して作成",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "changes": "縮小、切り抜き、ゆっくりした寄り、一部を暗くする、文字と図を重ねる",
   "date": "2023-05-03 13:30:45",
-  "description": "千葉県 犬吠埼灯台"
+  "description": "千葉県 犬吠埼灯台",
+  "origin": "https://search.find47.jp/ja/i/o0BXv"
  },
  "hatsuhi": {
   "title": "2018 nen Gantan Hatsuhinode 20180101 2.jpg",
-  "author": "観光・CP課",
+  "author": "掛川市 観光・CP課",
   "license": "CC BY 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:2018_nen_Gantan_Hatsuhinode_20180101_2.jpg",
-  "use": "ch08 元日に初日の出を待つ人",
+  "use": "ch06 ch08 初日の出 (掛川市の国安海岸)",
+  "band": "掛川市 観光・CP課「初日の出スポットの写真」（出典: 掛川市ウェブサイト、CC BY 4.0）を加工して作成",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "changes": "縮小、切り抜き、ゆっくりした寄り、一部を暗くする、文字と図を重ねる",
   "date": "2018-01-01",
-  "description": "観光・CP課『2018年元旦初日の出』2018年元旦。〔原文ママ〕"
+  "description": "観光・CP課『2018年元旦初日の出』2018年元旦。〔原文ママ〕",
+  "origin": "https://www.city.kakegawa.shizuoka.jp/opendata/dataset/11580.html",
+  "date_note": "題は 2018 年元旦、EXIF は 2019-01-01 07:18。撮影年を言い切らない"
  },
  "hatsuhi2": {
   "title": "2017 nen Gantan Hatsuhinode 20170101.jpg",
-  "author": "観光・CP課",
+  "author": "掛川市 観光・CP課",
   "license": "CC BY 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:2017_nen_Gantan_Hatsuhinode_20170101.jpg",
-  "use": "ch10 初日の出",
+  "use": "ch08 ch10 初日の出 (掛川市の国安海岸)",
+  "band": "掛川市 観光・CP課「初日の出スポットの写真」（出典: 掛川市ウェブサイト、CC BY 4.0）を加工して作成",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "changes": "縮小、切り抜き、ゆっくりした寄り、一部を暗くする、文字と図を重ねる",
   "date": "2017-01-01",
-  "description": "観光・CP課『2017年元旦初日の出』2017年元旦。"
+  "description": "観光・CP課『2017年元旦初日の出』2017年元旦。",
+  "origin": "https://www.city.kakegawa.shizuoka.jp/opendata/dataset/11580.html"
  },
  "fuji": {
   "title": "Mt. Fuji sunrise Sep 2 502am.jpg",
   "author": "Photos of Japan",
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Mt._Fuji_sunrise_Sep_2_502am.jpg",
-  "use": "ch02 富士山からの日の出",
+  "use": "ch02 富士山頂からの日の出",
+  "band": "Photos of Japan / Wikimedia Commons（CC0）",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "changes": "縮小、切り抜き、ゆっくりした寄り、一部を暗くする、文字と図を重ねる",
   "date": "2023-09-02 05:02:22",
   "description": "Sunrise seen from Mt. Fuji summit."
  },
@@ -41,6 +57,9 @@
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Aerial-View-Minamitori-Island-1987.jpg",
   "use": "ch03 南鳥島の空撮 (1987 年)",
+  "band": "Don Sutherland, U.S. Air Force / Wikimedia Commons（パブリックドメイン）",
+  "license_url": "",
+  "changes": "縮小、切り抜き、ゆっくりした寄り、一部を暗くする、文字と図を重ねる",
   "date": "18 June 1987",
   "description": "Aerial view of Minamitori Island (Minami-Torishima), Japan. There is a runway which supported the US Coast Guard station located there prior to 1993. Minamitori Island is the easternmost island of the"
  },
@@ -50,6 +69,9 @@
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Yonaguni_Island_ISS039.jpg",
   "use": "ch05 与那国島 (国際宇宙ステーションから)",
+  "band": "NASA / Wikimedia Commons（パブリックドメイン）",
+  "license_url": "",
+  "changes": "縮小、切り抜き、ゆっくりした寄り、一部を暗くする、文字と図を重ねる",
   "date": "2014-04-16",
   "description": "Yonaguni Island, the westernmost island in Japan, located in Okinawa Prefecture."
  },
@@ -59,7 +81,11 @@
   "license": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Kiritimati_or_Christmas_Island_(14376735445).jpg",
   "use": "ch09 キリバスのクリスマス島",
+  "band": "Calvin Smith「Kiritimati or Christmas Island」（CC BY 2.0）を加工して作成",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "changes": "縮小、切り抜き、ゆっくりした寄り、一部を暗くする、文字と図を重ねる",
   "date": "2014-06-03 19:38",
-  "description": "Kiritimati or Christmas Island"
+  "description": "Kiritimati or Christmas Island",
+  "origin": "https://www.flickr.com/photos/calvinsmith/14376735445/"
  }
 }

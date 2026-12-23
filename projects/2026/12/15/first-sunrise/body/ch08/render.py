@@ -1,4 +1,4 @@
-"""習慣: 史料が見つからなかったこと、1885 年の新聞、2027 年の特急「犬吠初日の出」。
+"""習慣: 始まりの史料は見つからないこと、1803 年の江戸の本の引用、1885 年の新聞、2027 年の特急「犬吠初日の出」。
 
   python3 body/ch08/render.py            body/ch08/candidates/ch08.mp4 を書き出す
   python3 body/ch08/render.py --stills   場面ごとの静止画の一覧 (candidates/stills/ch08.jpg)
@@ -15,7 +15,9 @@ from common import H, W  # noqa: E402,F401
 
 v = C.chapter_voice(8)
 t_no = v.at('初日の出を拝む習慣')
-t_rail = v.at('はっきり分かるのは')
+t_edo = v.at('ただ、江戸時代には')
+t_quote = v.at('「深川洲崎にて')
+t_rail = v.at('明治になると')
 t_trains = v.at('鉄道会社は')
 t_jr = v.at('2027年の元日に')
 t_wait = v.at('犬吠埼の初日の出まで')
@@ -36,7 +38,21 @@ def unknown(t, s):
     im.paste(C.BG, (0, 0), Image.new('L', (W, H), 165))
     d = C.draw(im)
     C.text(d, (W / 2, 380), '初日の出を拝む習慣の始まり', 78, kind='serif', anchor='mm')
-    C.text(d, (W / 2, 560), '史料にたどり着けず', 130, C.WHITE, 'serif', 'mm', C.ramp(t, v.at('はっきり示す史料')))
+    C.text(d, (W / 2, 560), 'はっきり示す史料は見つからず', 104, C.WHITE, 'serif', 'mm', C.ramp(t, v.at('はっきり示す史料')))
+    return im
+
+
+def edo(t, s):
+    """1803 年の本の引用。原文は枠と「」で地の文と分け、本の名を添える。海は模式図。"""
+    im = C.sea(C.lerp(-6.4, -2.0, C.ease(s / (t_rail - t_edo))), sx=0.80, r=110, hz=0.70)
+    d = C.draw(im)
+    C.text(d, (110, 170), '江戸の人も初日の出を待っていた', 72, kind='serif', stroke=5, a=C.ramp(t, t_edo))
+    C.text(d, (110, 280), '1803年『増補江戸年中行事』', 60, C.CLOCK, 'serif', stroke=5, a=C.ramp(t, v.at('1803年')))
+    a = C.ramp(t, t_quote)
+    C.panel(d, (110, 390, 1810, 640), a, line=C.SOFT, op=0.9)
+    C.text(d, (160, 460), '「深川洲崎にて日の出を拝する人、', 76, kind='serif', anchor='lm', a=a)
+    C.text(d, (236, 565), '明七ツ時頃より群集す。」', 76, kind='serif', anchor='lm', a=a)
+    C.text(d, (110, 700), '深川洲崎 = いまの東京都江東区', 54, kind='serif', stroke=5, a=C.ramp(t, v.at('いまの東京都江東区')))
     return im
 
 
@@ -104,8 +120,9 @@ def wait(t, s):
     return im
 
 
+EDO = '引用: 『増補江戸年中行事』享和3年版（三田村鳶魚『江戸年中行事』春陽堂、1927年、173頁。国立国会図書館デジタルコレクション）'
 JR = '出典: JR東日本「お正月の風物詩『初詣』誕生と鉄道会社のかかわり」'
 JT = '出典: JR東日本「【2027】特急『犬吠初日の出』で行く！」'
 C.chapter(8, '初日の出を見る習慣は、いつから？', [
-    (0, why, C.photo_credit('hatsuhi')), (t_no, unknown, C.photo_credit('hatsuhi')), (t_rail, rail, f'{JR}  |  駅の間隔は実際の距離の比'), (t_trains, trains, f'{JR}  |  {C.photo_credit("hatsuhi2")}'),
+    (0, why, C.photo_credit('hatsuhi')), (t_no, unknown, C.photo_credit('hatsuhi')), (t_edo, edo, f'{EDO}  |  海は模式図'), (t_rail, rail, f'{JR}（平山昇『鉄道が変えた社寺参詣』から）  |  駅の間隔は実際の距離の比'), (t_trains, trains, f'{JR}  |  {C.photo_credit("hatsuhi2")}'),
     (t_jr, jr, f'{JT}  |  駅と駅を直線で結んだ図  |  {C.CREDIT_COAST}'), (t_wait, wait, f'{JT}  |  {C.CREDIT_NAO}  |  海は模式図')], v)

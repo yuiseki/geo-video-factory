@@ -125,7 +125,7 @@ def end(t, s):
     return im
 
 
-ARC = '出典: 国立公文書館ニュース Vol.10、国立天文台 暦Wiki「標準時」'
+ARC = '出典: 国立公文書館ニュース Vol.10、国立天文台 暦Wiki「標準時」、e-Gov 法令検索'
 C.chapter(5, '日本の時計は、2つあった？', [
     (0, yona, f'{C.CREDIT_NAO}  |  {C.photo_credit("yonaguni")}'), (t_one, one, f'{ARC}  |  {C.CREDIT_COAST}'), (t_but, second, f'{ARC}  |  {C.CREDIT_COAST}'),
     (t_area, area, f'{ARC}  |  {C.CREDIT_COAST}'), (t_two, two, ARC), (t_if, what_if, f'{C.CREDIT_NAO}  |  海と太陽は模式図'), (t_end, end, ARC)], v)

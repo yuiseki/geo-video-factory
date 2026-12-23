@@ -106,7 +106,7 @@ def climb(t, s):
 
 
 def tower(t, s):
-    """東京スカイツリーの足元から展望回廊へ。上がるにつれて時刻が早くなる。"""
+    """東京スカイツリーの足元から天望回廊へ。上がるにつれて時刻が早くなる。"""
     im = C.backdrop().copy()
     d = C.draw(im)
     u = C.ease((t - v.at('高さ450メートル')) / 3.0)
@@ -159,5 +159,5 @@ PH = C.photo_credit('fuji')
 NAO = '時刻: 国立天文台暦計算室'
 C.chapter(2, '高い所に登れば、もっと早い？', [
     (0, dip, '地球の丸みと高さは誇張した模式図'), (t_fuji, fuji, PH), (t_zero, climb, f'{NAO}と、同じ定義による計算'),
-    (t_sky, tower, f'{NAO}（標高 0 m と 450 m）  |  塔の形は模式図'), (t_but, but, f'{NAO}  |  {PH}'), (t_win, win, f'{NAO}（標高 3776 m）  |  {PH}')],
+    (t_sky, tower, f'{NAO}（標高 0 m と 450 m）  |  高さ: 東京スカイツリー公式サイト  |  塔の形は模式図'), (t_but, but, f'{NAO}  |  {PH}'), (t_win, win, f'{NAO}（標高 3776 m）  |  {PH}')],
     v, lambda t: (2, 3, '答え'))

@@ -70,7 +70,7 @@ def dist(t, s):
     d.line((x0, y0, C.lerp(x0, x1, u), C.lerp(y0, y1, u)), fill=C.WHITE, width=7)
     C.pin(d, x0, y0, '東京', '', 'l', 1, C.WHITE, 44)
     C.pin(d, x1, y1, '南鳥島', '日本のいちばん東', 'l', C.ramp(t, v.at('日本のいちばん東の島')), C.SUN, 44)
-    C.text(d, ((x0 + x1) / 2 + 40, (y0 + y1) / 2 - 90), f'約 {int(1950 * u):,} km', 90, kind='black', a=C.ramp(s, 0.4), stroke=7)
+    C.text(d, ((x0 + x1) / 2 + 40, (y0 + y1) / 2 - 90), f'約 {int(1860 * u):,} km', 90, kind='black', a=C.ramp(s, 0.4), stroke=7)
     return im
 
 
@@ -136,7 +136,7 @@ def rest(t, s):
 
 PH = C.photo_credit('minami') + '、1987年'
 MAP = f'{C.CREDIT_NAO}  |  {C.CREDIT_CALC}  |  {C.CREDIT_COAST}'
-GOV = '出典: 国土交通省「南鳥島の概要」、気象庁南鳥島気象観測所'
+GOV = '出典: 国土交通省「南鳥島の概要」、気象庁 南鳥島気象観測所「南鳥島の位置」「よくある質問」'
 C.chapter(3, '離島まで入れると、どこまで早くなる？', [
     (0, rewind, MAP), (t_ans, answer, f'{C.CREDIT_NAO}  |  {PH}'), (t_dist, dist, f'{GOV}  |  {C.CREDIT_COAST}'), (t_shape, shape, f'{GOV}  |  {PH}'),
     (t_hist, hist, GOV), (t_now, now, GOV), (t_three, three, '時刻: 国立天文台暦計算室（富士山頂は標高 3776 m、ほかは 0 m）'),

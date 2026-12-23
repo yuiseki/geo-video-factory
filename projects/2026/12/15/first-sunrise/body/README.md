@@ -42,7 +42,8 @@ ffmpeg -v error -i $P/body/ch04/candidates/ch04.mp4 -f null -   # 何も出な�
 ## 概要欄に書くもの
 
 - 音声: VOICEVOX:四国めたん
-- 写真: `body/credits.json` の作者、ライセンス、URL (画面の下の帯にも、作者とライセンスを出している)
-- 地球画像: NASA Blue Marble
+- 写真: `body/credits.json` の作者、ライセンスとその URL、元のページ (origin)、加工 (changes)。画面の下の帯は band の文
+- 引用と参考資料: `script.md` の各章の「出典」。8 章の江戸の本は原文の引用なので、書名、年、頁、国立国会図書館デジタルコレクションの URL を書く
+- 地球画像: NASA Earth Observatory「Blue Marble: Next Generation」(2004 年 8 月、`body/fetch_photos.py` が取る)
 - 時刻: 国立天文台暦計算室。地図の線と人口の集計は、同じ定義による自前の計算
-- 人口: 令和 2 年国勢調査 1 km メッシュ。海岸線: 国土数値情報 (国土交通省) を加工
+- 人口: 令和 2 年国勢調査 1 km メッシュ。海岸線: 国土数値情報 (行政区域データ、国土交通省、2021 年 1 月 1 日時点) を加工
