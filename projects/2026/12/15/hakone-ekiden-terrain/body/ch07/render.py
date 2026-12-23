@@ -12,10 +12,10 @@ S = C.spread()
 TITLE = "5区は、いまより長かった"
 
 
-def bands(im, u, alpha=1.0, y=330):
-    """u = 0 がいまの 20.8 km、1 が 2006 年から 2016 年の 23.4 km。"""
+def bands(im, u, alpha=1.0, y=270):
+    """年ごとの 5 区の距離。測り直しで第 91 回 (2015 年) から 23.2 km。u は昔の帯の伸び。"""
     k = 56
-    for yy, lab, v, c in ((y, "2006〜2016年", 23.4, C.INK), (y + 150, "いま", 20.8, C.UP)):
+    for yy, lab, v, c in ((y, "2006〜2014年", 23.4, C.INK), (y + 130, "2015〜2016年", 23.2, C.INK), (y + 260, "いま", 20.8, C.UP)):
         w = v * k * (u if v > 21 else 1)
         C.rect(im, (380, yy, 380 + w, yy + 100), c, alpha, 4)
         C.text(im, (350, yy + 50), lab, 42, C.INK, "black", "rm", alpha)
@@ -80,7 +80,7 @@ def frame(im, t, ch):
             C.text(im, (1480, 540), "大きい差", 54, C.INK, "black", "la", C.ramp(t, L[3] + 6.0))
         return im
     if t < L[5] - 0.1:
-        C.text(im, (110, 220), "「山の神」と呼ばれた3人", 72, C.INK, "black", "la", C.ramp(t, L[4]))
+        C.text(im, (110, 220), "「山の神」と呼ばれた選手のうち、3人", 72, C.INK, "black", "la", C.ramp(t, L[4]))
         for i, (n, k) in enumerate((("今井 正人", "イマイ"), ("柏原 竜二", "カシワ"), ("神野 大地", "カミ"))):
             a = C.ramp(t, ch.at(4, k) - 0.05)
             x = 110 + i * 580
@@ -99,7 +99,7 @@ def frame(im, t, ch):
             thermometer(im, 1130, 4.6, "5区のいちばん高い所", "標高差から計算した推定", C.MUTED, C.ease((t - L[7] - 0.8) / 1.2))
         return im
     if t < L[11] - 0.1:
-        C.text(im, (110, 230), "5区を短くした理由とされるもの", 66, C.INK, "black", "la", C.ramp(t, L[9] - 0.1))
+        C.text(im, (110, 230), "5区を短くした理由 (関東学生陸上競技連盟の発表)", 66, C.INK, "black", "la", C.ramp(t, L[9] - 0.1))
         for i, (s, sub, t0) in enumerate((("低体温症や低血糖症", "5区で起きる例が多い", ch.at(9, "テエタイ")), ("総合成績への影響", "5区だけで左右されすぎる", L[10]))):
             a = C.ramp(t, t0 - 0.1)
             y = 370 + i * 250
@@ -125,4 +125,4 @@ def frame(im, t, ch):
 
 
 if __name__ == "__main__":
-    C.run(HERE, frame, [C.CR_RECORD, "距離短縮の経緯：川崎勇二「箱根駅伝の戦術に関する一考察」", "気温：気象庁 小田原 (2011〜2026年)", "写真：Batholith (PD)", C.CR_ILLUST])
+    C.run(HERE, frame, [C.CR_RECORD, "距離と変更の理由：関東学生陸上競技連盟の発表 (2014年、2016年)", "気温：気象庁の観測値 (小田原、2011〜2026年) を加工", "写真：Batholith (PD)", C.CR_ILLUST])

@@ -29,7 +29,8 @@ def frame(im, t, ch):
         if t < L[2] - 0.1:
             card(im, 110, 230, 560, 230, "1919年", C.ramp(t, L[1]))
             C.text(im, (110, 540), "金栗四三たち3人が、", 72, C.INK, "black", "la", C.ramp(t, ch.at(1, "カナ")))
-            C.text(im, (110, 640), "汽車の中で長距離走の話", 72, C.INK, "black", "la", C.ramp(t, ch.at(1, "キシャ")))
+            C.text(im, (110, 640), "汽車の中で", 72, C.INK, "black", "la", C.ramp(t, ch.at(1, "キシャ")))
+            C.text(im, (110, 740), "長距離走を語り合う", 72, C.INK, "black", "la", C.ramp(t, ch.at(1, "チョオキョリ")))
             a = C.ramp(t, ch.at(1, "キシャ"))
             train(im, 1010, 330, a, t)
             return im
@@ -73,7 +74,7 @@ def frame(im, t, ch):
         C.text(im, (ox - 40, oy), "東京", 66, C.INK, "black", "rm")
         C.dashed(im, (ox, oy), (1360, 330), C.INK, 9, u=C.ease((t - ch.at(5, "トオキョオ")) / 1.0), alpha=a * (1 - 0.65 * no))
         C.text(im, (1400, 330), "日光", 100, C.INK, "black", "lm", a * (1 - 0.6 * no))
-        C.text(im, (1400, 420), "はじめの案", 44, C.MUTED, "bold", "lm", a * (1 - 0.6 * no))
+        C.text(im, (1400, 420), "はじめに出たとされる案", 44, C.MUTED, "bold", "lm", a * (1 - 0.6 * no))
         C.text(im, (820, 340), "遠すぎる", 66, C.INK, "black", "mm", C.win(t, L[6] + 0.8, L[7]))
         b = C.ramp(t, ch.at(6, "コ"))
         C.line(im, [(ox, oy), (C.lerp(ox, 1360, b), C.lerp(oy, 760, b))], C.UP, 12, b)
@@ -140,5 +141,23 @@ def night(im, t, ch, L):
     return im
 
 
+_ch = C.Chapter(HERE)
+CUT = [_ch.at(i) - 0.1 for i in (1, 4, 5, 8, 9, 11)]
+
+
+def credit(t):
+    """場面ごとの出典。"""
+    n = sum(t >= c for c in CUT)
+    okao = "岡尾惠市「陸上競技のルーツをさぐる22」(筑波大学陸上競技部OB・OG会のサイト)"
+    site = "箱根駅伝公式サイト「箱根駅伝とは」"
+    return [["絵はがき：From The New York Public Library / Wikimedia Commons (PD)"],
+            ["創設の話：" + okao, site, C.CR_ILLUST],
+            ["異説：Wikipedia「東京箱根間往復大学駅伝競走」"],
+            ["コースの案：" + okao],
+            ["絵はがき：作者不明 / Wikimedia Commons (PD)", "第1回大会：" + site],
+            ["第1回大会の様子：" + site, C.CR_ILLUST],
+            ["歌川広重「東海道五十三次之内 箱根 湖水図」：メトロポリタン美術館 (CC0)"]][n]
+
+
 if __name__ == "__main__":
-    C.run(HERE, frame, ["由来：筑波大学陸上部OB会 (岡尾恵一)", "第1回の様子：箱根駅伝公式サイト", "絵はがき：NYPL ほか / Wikimedia Commons (PD)", "歌川広重：The Met (CC0)", C.CR_ILLUST])
+    C.run(HERE, frame, credit)

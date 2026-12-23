@@ -43,6 +43,12 @@ CR_ROAD = "コースの線：© OpenStreetMap contributors (ODbL) から組み�
 CR_RECORD = "記録：箱根駅伝公式サイト (関東学生陸上競技連盟、読売新聞社) を集計"
 # 3D の背景 (flyover/) が映る間の出典。標高タイルも含むので、CR_TERRAIN は並べない
 CR_PHOTO = "空中写真と地形：地理院タイル (シームレス空中写真、標高タイル) を加工  |  衛星画像：NASA Blue Marble (NASA GIBS 経由)"
+# シームレス空中写真のズーム 13 以下は衛星画像。地理院のタイル一覧の備考が、次の文の明示を求める (wall、climb、down のすべて)
+CR_LANDSAT = "データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）"
+# ズーム 8 以下 (wall の地平線の近く) は、さらに次の文も要る。原文のまま。「(Year)」も地理院の書き方のまま
+CR_MODIS = ("Images on 世界衛星モザイク画像 obtained from site https://lpdaac.usgs.gov/data_access maintained by the NASA Land Processes "
+            "Distributed Active Archive Center (LP DAAC), USGS/Earth Resources Observation and Science (EROS) Center, Sioux Falls, "
+            "South Dakota, (Year). Source of image data product.")
 CR_ILLUST = "イラスト：いらすとや"
 
 NOTO = "/usr/share/fonts/opentype/noto/"
@@ -243,24 +249,45 @@ def wrap(s, size, max_w):
     return [s[:i], s[i:]]
 
 
+def credit_rows(credit, max_w=W - 48):
+    """出典の帯の字の大きさと行。1 行で 15 px 以上に収まれば 1 行、収まらなければ 17 px で折り返す。"""
+    s, z = "  |  ".join(credit), 20
+    while width(s, z) > max_w and z > 14:
+        z -= 1
+    if z >= 15:
+        return z, [s]
+    z, rows, cur = 17, [], ""
+    for item in credit:
+        if cur and width(cur + "  |  " + item, z) <= max_w:
+            cur += "  |  " + item
+            continue
+        if cur:
+            rows.append(cur)
+        cur = item
+        while width(cur, z) > max_w:      # 1 行に入らない英文は、語の切れ目で折る
+            n = max(i for i, c in enumerate(cur) if c == " " and width(cur[:i], z) <= max_w)
+            rows.append(cur[:n])
+            cur = cur[n + 1:]
+    return z, rows + [cur]
+
+
 def finish(im, t, ch, credit):
-    """字幕と、いつも最下部の出典の帯。"""
+    """字幕と、いつも最下部の出典の帯。帯が 2 行以上のときは、字幕をその分だけ上げる。"""
+    z, notes = credit_rows(credit)
+    band = 36 if len(notes) == 1 else 23 * len(notes) + 10
     for l in ch.lines:
         if l["start"] - 0.05 <= t < l["start"] + l["dur"] + 0.25:
             rows = wrap(l["text"], 42, W - 220)
             tw = max(width(r, 42) for r in rows)
-            y1 = 1030
+            y1 = 1066 - band
             y0 = y1 - 54 * len(rows) - 18
             rect(im, (W / 2 - tw / 2 - 30, y0, W / 2 + tw / 2 + 30, y1), DARK, 0.92, 10)
             for k, r in enumerate(rows):
                 text(im, (W / 2, y0 + 9 + 54 * k + 27), r, 42, WHITE, "bold", "mm")
             break
-    rect(im, (0, H - 36, W, H), DARK)
-    s = "  |  ".join(credit)
-    z = 20
-    while width(s, z) > W - 48 and z > 13:
-        z -= 1
-    text(im, (W / 2, H - 18), s, z, (214, 215, 220), "bold", "mm")
+    rect(im, (0, H - band, W, H), DARK)
+    for k, s in enumerate(notes):
+        text(im, (W / 2, H - band / 2 + 23 * (k - (len(notes) - 1) / 2)), s, z, (214, 215, 220), "bold", "mm")
 
 
 class Chapter:

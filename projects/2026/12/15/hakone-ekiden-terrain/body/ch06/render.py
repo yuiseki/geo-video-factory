@@ -135,9 +135,9 @@ def frame(im, t, ch):
         x0 = 110 + 1700 * (17.8 / 20.8)
         C.rect(im, (x0, 560, 1810, 850), None, a, 6, C.INK, 7)
         C.text(im, ((x0 + 1810) / 2, 515), "残り3km", 56, C.INK, "black", "mm", a)
-        C.text(im, (1790, 220), "足への負担が大きく、", 60, C.INK, "black", "ra", a)
-        C.text(im, (1790, 300), "残り3kmが苦しい", 76, C.DOWN, "black", "ra", C.ramp(t, ch.at(12, "ノコリ")))
-        C.text(im, (1790, 400), "公式のコース紹介から", 34, C.MUTED, "bold", "ra", a)
+        C.text(im, (1790, 160), "「足への負担も大きく、下りで飛ばしすぎると", 56, C.INK, "black", "ra", a)
+        C.text(im, (1790, 240), "残り3kmが苦しく、ペース配分がカギとなる」", 56, C.DOWN, "black", "ra", C.ramp(t, ch.at(12, "ノコリ")))
+        C.text(im, (1790, 330), "引用：箱根駅伝公式サイト「コース紹介」6区", 36, C.MUTED, "bold", "ra", a)
         return im
     now = C.spread()["now"]
     C.rect(im, (C.W - 330, 160, C.W - 64, 240), C.INK, 1, 6)
@@ -156,11 +156,14 @@ def frame(im, t, ch):
 
 _ch = C.Chapter(HERE)
 PLATE = (_ch.at(2) - 0.1, _ch.at(3, "イチキロ") - 0.1)      # 3D の画の間
+QUOTE = (_ch.at(12) - 0.1, _ch.at(13) - 0.1)      # 公式のコース紹介を引用する間
 
 
 def credit(t):
     if PLATE[0] <= t < PLATE[1]:
-        return [C.CR_PHOTO, C.CR_ROAD, C.CR_RECORD]
+        return [C.CR_PHOTO, C.CR_LANDSAT, C.CR_ROAD, C.CR_RECORD]
+    if QUOTE[0] <= t < QUOTE[1]:
+        return [C.CR_TERRAIN, C.CR_ROAD, "引用：箱根駅伝公式サイト「コース紹介」"]
     return [C.CR_TERRAIN, C.CR_ROAD, C.CR_RECORD, "換算の式：Minetti et al. 2002", C.CR_ILLUST]
 
 

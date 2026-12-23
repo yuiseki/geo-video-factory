@@ -88,7 +88,7 @@ T2 = C.Chapter(HERE).at(1)
 def credit(t):
     """3D の画の間はその出典、あとは断面と記録の出典。"""
     if t < T2 - 0.1:
-        return [C.CR_PHOTO, C.CR_ROAD]
+        return [C.CR_PHOTO, C.CR_ROAD, C.CR_LANDSAT, C.CR_MODIS]
     return [C.CR_TERRAIN, C.CR_ROAD, C.CR_RECORD]
 
 

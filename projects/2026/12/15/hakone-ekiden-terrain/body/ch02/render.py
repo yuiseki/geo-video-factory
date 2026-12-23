@@ -72,7 +72,7 @@ def frame(im, t, ch):
             u = C.ramp(t, s, 0.7)
             slope_row(im, 330 + i * 162, *row, u, i == 3, C.ease((t - s) / 0.9))
         a = C.win(t, L[5], L[6])
-        C.caption(im, 600, 560, "公式のコース紹介「ラスト3kmには上り下りの繰り返し」", 36, a)
+        C.caption(im, 600, 560, "公式のコース紹介「ラスト3kmには上り下りの繰り返しが待ち受け」", 34, a)
         return im
     a = C.ramp(t, L[11] - 0.1)
     C.text(im, (110, 230), "5区の急な坂", 60, C.INK, "black", "la", a)
@@ -97,4 +97,4 @@ def steep_segments():
 steep = C.Relief(k5, z5, (110, 260, 1810, 850), 960, steep_segments())
 
 if __name__ == "__main__":
-    C.run(HERE, frame, lambda t: ["写真：Quercus acuta / Wikimedia Commons (CC0)", C.CR_TERRAIN, C.CR_ROAD, C.CR_ILLUST])
+    C.run(HERE, frame, lambda t: ["写真：Quercus acuta / Wikimedia Commons (CC0)", "引用：箱根駅伝公式サイト「コース紹介」", C.CR_TERRAIN, C.CR_ROAD, C.CR_ILLUST])

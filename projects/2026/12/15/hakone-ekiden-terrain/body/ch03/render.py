@@ -85,7 +85,7 @@ T8 = C.Chapter(HERE).at(8)
 def credit(t):
     """3D の画の間はその出典、あとは断面と写真の出典。"""
     if t < T8 - 0.1:
-        return [C.CR_PHOTO, C.CR_ROAD, C.CR_ILLUST]
+        return [C.CR_PHOTO, C.CR_LANDSAT, C.CR_ROAD, C.CR_ILLUST]
     return [C.CR_TERRAIN, C.CR_ROAD, C.CR_ILLUST, "写真：Batholith / Wikimedia Commons (PD)"]
 
 

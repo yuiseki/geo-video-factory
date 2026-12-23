@@ -70,6 +70,8 @@ def frame(im, t, ch):
             C.line(im, [(BOX[0], 838), (BOX[0] + (BOX[2] - BOX[0]) * p, 838)], C.INK, 6)
             r = C.picture("runner.png", h=230)
             C.stamp_picture(im, r, BOX[0] + (BOX[2] - BOX[0] - r.width) * p, 610)
+            C.runs(im, (110, 290), [("箱根駅伝", 90, C.INK, "black"), ("  正式名称：東京箱根間往復大学駅伝競走", 48, C.INK, "bold")])
+            C.text(im, (110, 330), "この動画は、大会の主催者とは関係のない解説です", 40, C.MUTED, "bold", "la")
             C.text(im, (110, 880), "東京・大手町", 46, C.INK, "black", "lm")
             C.text(im, (1810, 880), "芦ノ湖", 46, C.INK, "black", "rm")
         return im

@@ -51,7 +51,11 @@
   "title": "芦ノ湖と箱根山",
   "artist": "Batholith",
   "license": "Public domain",
-  "credit": "写真：Batholith / Wikimedia Commons (PD)"
+  "credit": "写真：Batholith / Wikimedia Commons (PD)",
+  "date": "2010-12-04",
+  "used": "第3章、第9章",
+  "modified": "切り抜きとゆっくりした拡大、文字を重ねた",
+  "checked": "2026-12-23: 本人の撮影 (Own work)、PD-self"
  },
  {
   "file": "Hakone_Volcano_2012.jpg",
@@ -60,16 +64,25 @@
   "title": "芦ノ湖と箱根山 (2012 年)",
   "artist": "Batholith",
   "license": "Public domain",
-  "credit": "写真：Batholith / Wikimedia Commons (PD)"
+  "credit": "写真：Batholith / Wikimedia Commons (PD)",
+  "date": "2012-11-10",
+  "used": "第7章",
+  "modified": "切り抜きとゆっくりした拡大、イラストと文字を重ねた",
+  "checked": "2026-12-23: 本人の撮影 (Own work)、PD-self"
  },
  {
   "file": "Old_Hakone_Road_NYPL.jpg",
   "original": "Old Hakone Road, Hakone (NYPL Hades-2360092-4043891).tiff",
   "source": "https://commons.wikimedia.org/wiki/File:Old_Hakone_Road,_Hakone_(NYPL_Hades-2360092-4043891).tiff",
   "title": "箱根旧街道の絵はがき",
-  "artist": "Scan by NYPL",
+  "artist": "作者不明 / The New York Public Library",
   "license": "Public domain",
-  "credit": "絵はがき：NYPL / Wikimedia Commons (PD)"
+  "credit": "絵はがき：From The New York Public Library / Wikimedia Commons (PD)",
+  "date": "不明 (右から左の漢字の題と手彩色から戦前と推定)",
+  "used": "第8章",
+  "modified": "台紙と色見本を切り落とし、文字を重ねた",
+  "institution_url": "https://digitalcollections.nypl.org/items/c2630359-a037-1508-e040-e00a180613de",
+  "checked": "2026-12-23: NYPL の Rights Statement は米国で PD と考えるとし、他国の法は判断していない (2020-02-27 の保存版で確認、いまのページは機械の取得を拒む)。日本では 1957 年より前の写真として保護期間満了と読んだ。Commons の PD-old-70 は作者不明なので根拠にしない"
  },
  {
   "file": "Old_Hakone_postcard.jpg",
@@ -78,7 +91,11 @@
   "title": "元箱根の絵はがき",
   "artist": "作者不明",
   "license": "Public domain",
-  "credit": "絵はがき：Wikimedia Commons (PD)"
+  "credit": "絵はがき：作者不明 / Wikimedia Commons (PD)",
+  "date": "第一次世界大戦より前 (Commons の記載)",
+  "used": "第8章",
+  "modified": "切り抜きとゆっくりした拡大、文字を重ねた",
+  "checked": "2026-12-23: PD-Japan-oldphoto (1957 年より前の写真)"
  },
  {
   "file": "Hakone_Kosui_MET_DP122184.jpg",
@@ -87,7 +104,12 @@
   "title": "歌川広重『東海道五十三次之内 箱根 湖水図』",
   "artist": "歌川広重 / メトロポリタン美術館",
   "license": "CC0",
-  "credit": "歌川広重「箱根 湖水図」(メトロポリタン美術館、CC0)"
+  "credit": "歌川広重「東海道五十三次之内 箱根 湖水図」：メトロポリタン美術館 (CC0)",
+  "date": "1833〜34 年ごろ",
+  "used": "第8章",
+  "modified": "切り抜きとゆっくりした拡大、文字を重ねた",
+  "institution_url": "https://www.metmuseum.org/art/collection/search/36932",
+  "checked": "2026-12-23: 美術館の API で isPublicDomain = true、Rogers Fund, 1918、JP481"
  },
  {
   "file": "gontazaka.jpg",
@@ -96,7 +118,11 @@
   "title": "権太坂上交差点 (2017 年)",
   "artist": "Quercus acuta",
   "license": "CC0",
-  "credit": "写真：Quercus acuta / Wikimedia Commons (CC0)"
+  "credit": "写真：Quercus acuta / Wikimedia Commons (CC0)",
+  "date": "2017-08-06",
+  "used": "第2章",
+  "modified": "切り抜きとゆっくりした拡大、文字を重ねた",
+  "checked": "2026-12-23: 本人の撮影 (Own work)、CC0"
  },
  {
   "kind": "map",
@@ -104,8 +130,11 @@
   "title": "地理院タイル 全国最新写真 (シームレス)",
   "artist": "国土地理院",
   "license": "国土地理院コンテンツ利用規約 (出典と加工の明記)",
-  "used": "flyover の 3D の画 (冒頭、第3章、第6章)",
-  "credit": "空中写真：国土地理院 (地理院タイル「全国最新写真(シームレス)」) を加工"
+  "used": "flyover の 3D の画 (冒頭 wall、第3章 climb、第6章 down) と v5 サムネイル (2 は climb、3 は wall)",
+  "credit": "空中写真：国土地理院 (地理院タイル「全国最新写真(シームレス)」) を加工",
+  "data_source": "データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）",
+  "data_source_z2_8": "Images on 世界衛星モザイク画像 obtained from site https://lpdaac.usgs.gov/data_access maintained by the NASA Land Processes Distributed Active Archive Center (LP DAAC), USGS/Earth Resources Observation and Science (EROS) Center, Sioux Falls, South Dakota, (Year). Source of image data product.",
+  "zooms": "wall は 8〜14、climb と down は 11〜16 (2026-12-23 にレンダラーの通信を記録して確認)。ズーム 13 以下は Landsat 8、8 以下は世界衛星モザイク画像の表記が要る"
  },
  {
   "kind": "map",
