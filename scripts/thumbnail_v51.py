@@ -9,8 +9,10 @@ from thumbnail_v5 import INK, LANCZOS, ROOT, SANS, SERIF, SIZE, fade, save_set, 
 
 __all__ = ["INK", "RED", "YELLOW", "ROOT", "SIZE", "fit", "paper", "observe", "ask", "label", "save_set"]
 
-RED = "#e60000"  # 明るい背景の強調
-YELLOW = "#ffe600"  # 暗い背景の強調
+# お嬢様の絶対の決まり (2026-12-23)。強調の字は純色だけ。近い色に「調整」しない。
+RED = "#ff0000"  # 明るい背景の強調。255,0,0
+YELLOW = "#ffff00"  # 暗い背景の強調。255,255,0
+HEADLINE_COLOURS = (INK, "white", RED, YELLOW)
 DARK = "#191918"
 MIN_HEADLINE = 150  # 1280 幅での px。一覧の幅 168 px に縮めて約 20 px
 MIN_LABEL = 72
@@ -70,6 +72,9 @@ def observe(im, *lines, font=SERIF):
 
 def ask(im, *words, seal=(95, 630)):
     """C 地理ミステリー。上に横 1 行。words は (文, 色)。主役は画の下側 (y 290 以上) に置く。印は seal で空いた所へ動かせる。"""
+    for _, col in words:
+        if col not in HEADLINE_COLOURS:
+            raise ValueError(f"見出しの色 {col} は使えない。使えるのは {HEADLINE_COLOURS} だけ")
     im = fade(im.convert("RGB").resize(SIZE, LANCZOS), False)
     f = ImageFont.truetype(SANS, fit("".join(s for s, _ in words), 1210, 210))
     x = (1280 - sum(f.getlength(s) for s, _ in words)) / 2

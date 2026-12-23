@@ -13,4 +13,4 @@ description: 地理異変探索室のYouTubeサムネイルをv5.1で企画・�
 4. Packaging では題とサムネイルを各6案以上作り、全案を描いて制作側に残す。公開用 v5.1 の依頼では3案と縮小見本を作る。既存の候補、旧版、本編を保つ。
 5. 共通の Python 描画部品を使い、再生成用コード・テスト・素材の出典を残す。画像と縮小見本を開いて検品し、お嬢様に3案を並べて提示する。
 
-構図の補足は geo-video-art-direction、公開物の照合は [publishing.md](../geo-video-production/references/publishing.md) を参照。見出しは2行までで150px以上、読めない小さい字は置かない。既に作った v5 は、頼まれない限り作り直さない。従来の HTML・Playwright 用テンプレートは旧作の再現用。
+構図の補足は geo-video-art-direction、公開物の照合は [publishing.md](../geo-video-production/references/publishing.md) を参照。見出しは2行までで150px以上、読めない小さい字は置かない。見出しの強調の色は `#FF0000` と `#FFFF00` だけで、近い色に変えない (絶対の決まり)。既に作った v5 は、頼まれない限り作り直さない。従来の HTML・Playwright 用テンプレートは旧作の再現用。

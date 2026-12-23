@@ -31,13 +31,19 @@ class ThumbnailV51(unittest.TestCase):
         right = im.crop((980, 0, 1280, 720))
         self.assertIsNone(ImageChops.difference(right, BLUE.crop((980, 0, 1280, 720))).getbbox())
 
+    def test_headline_colours_are_absolute(self):
+        self.assertEqual((v51.RED, v51.YELLOW), ("#ff0000", "#ffff00"))
+        for near in ("#e60000", "#ffe600", "#b52219", "#facc15"):
+            with self.assertRaisesRegex(ValueError, "見出しの色"):
+                v51.ask(BLUE, ("駅ゼロ？", near))
+
     def test_emphasis_is_vivid(self):
         def has(im, colour):
             return any(c == ImageColor.getrgb(colour) for _, c in im.getcolors(1 << 24))
 
-        self.assertTrue(has(v51.observe(BLUE, "線路が", "1周？"), "#ffe600"))
-        self.assertTrue(has(v51.paper("新幹線は", "なぜ回る", BLUE), "#e60000"))
-        self.assertTrue(has(v51.ask(BLUE, ("駅ゼロ？", v51.RED)), "#e60000"))
+        self.assertTrue(has(v51.observe(BLUE, "線路が", "1周？"), "#ffff00"))
+        self.assertTrue(has(v51.paper("新幹線は", "なぜ回る", BLUE), "#ff0000"))
+        self.assertTrue(has(v51.ask(BLUE, ("駅ゼロ？", v51.RED)), "#ff0000"))
 
     def test_vertical_glyphs_sit_in_the_middle_of_their_cell(self):
         for c in "一ー周":
