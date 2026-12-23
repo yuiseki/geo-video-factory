@@ -32,6 +32,12 @@ class Jan02(unittest.TestCase):
                         small = im.resize(tile.size, Image.Resampling.LANCZOS)
                         self.assertIsNone(ImageChops.difference(tile, small).getbbox())
 
+    def test_mystery_seal_sits_on_a_light_ground(self):
+        # 印 (中心 (95, 630)、幅 125) のすぐ外側が、緑の山のままだと読めない。
+        im = jan02.mystery().convert("L")
+        for xy in ((95, 548), (180, 630), (15, 630)):
+            self.assertGreater(im.getpixel(xy), 170, xy)
+
 
 if __name__ == "__main__":
     unittest.main()

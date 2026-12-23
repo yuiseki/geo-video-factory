@@ -2,7 +2,7 @@
 
 import thumbnail_v51 as v51
 import v5_jan02 as v5
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 SLUG = v5.SLUG
 ROUTE, DOWN = "#f0321f", "#57c3e6"  # 登りは朱、下りは青
@@ -43,6 +43,10 @@ def mystery():
     # 遠くの山の青緑を、近くで見た山の緑に寄せる。
     r, g, b = im.split()
     im = Image.merge("RGB", (r.point(lambda v: min(255, v * 1.12)), g, b.point(lambda v: v * 0.8)))
+    # 印が緑の山に沈まないように、左下の隅だけ、上の見出しの下地と同じ白へぼかす。
+    corner = Image.new("L", im.size, 0)
+    ImageDraw.Draw(corner).ellipse((-90, 500, 265, 800), fill=235)
+    im.paste("#fbfaf4", (0, 0), corner.filter(ImageFilter.GaussianBlur(38)))
     d = ImageDraw.Draw(im)
     line = place(WALL, *view)
     for width, colour in ((32, "white"), (22, ROUTE)):
@@ -51,7 +55,7 @@ def mystery():
             r = width / 2
             d.ellipse((x - r, y - r, x + r, y + r), fill=colour)
     im = v51.ask(im, ("平地なら", v51.INK), ("何km？", v51.RED))
-    v51.label(im, 860, 540, "5区", 120)
+    v51.label(im, 975, 520, "箱根5区", 130)
     return im
 
 
