@@ -12,6 +12,7 @@ import argparse
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 from functools import lru_cache
@@ -25,6 +26,9 @@ REPO = next(p for p in HERE.parents if (p / "AGENTS.md").exists())
 CACHE = REPO / "tmp" / ".cache" / "joya-no-kane"
 ASSETS = HERE / "assets"
 W, H, FPS = 1920, 1080, 30
+# 字幕と、図の中の文字の下限 (geo-video-art-direction の原則 F)。これより小さくてよいのは出典の帯だけ
+SUB, MIN = 80, 56
+FLOOR = 918                     # 図はここより上に収める。下は字幕の板と出典の帯
 
 # 題の文字列を画面に出すときは、必ずこの 1 つを読む (題を差し替えたらここだけ直す)
 TITLE = "除夜の鐘は、日本人の何割に聞こえる？"
@@ -248,7 +252,8 @@ class Canvas:
     def wipe(self, a, b, x): self.add(_wipe, a, b, int(x))
     def blend(self, a, b, u): self.add(_blend, a, b, round(clamp(u), 3))
 
-    def text(self, x, y, s, size, color=WHITE, kind="bold", anchor="la", alpha=1.0, stroke=0):
+    def text(self, x, y, s, size, color=WHITE, kind="bold", anchor="la", alpha=1.0, stroke=0, small=False):
+        assert small or size >= MIN, f"{size} px は小さい: {s}"
         self.add(_text, round(x, 1), round(y, 1), s, int(size), color, kind, anchor, round(clamp(alpha), 3), stroke)
 
     def rect(self, x0, y0, x1, y1, color=CARD, alpha=1.0, radius=0, outline=None, width=2):
@@ -281,33 +286,48 @@ class Canvas:
         vy = min(max(0, src.height * fy - vh / 2), src.height - vh)
         self.add(_photo, src, box, (round(vx, 2), round(vy, 2), round(vw, 2)), dark)
 
-    def tag(self, x, y, s, size=30, color=WHITE, outline=LINE, alpha=1.0, anchor="m", kind="bold"):
+    def tag(self, x, y, s, size=MIN, color=WHITE, outline=LINE, alpha=1.0, anchor="m", kind="bold"):
         """地図や写真の上の札。x, y は札の中心 (anchor='l' なら左端の中央)。"""
-        w = tw(s, size, kind) + 36
+        w = tw(s, size, kind) + 44
         x0 = x - w / 2 if anchor == "m" else x if anchor == "l" else x - w
         self.rect(x0, y - size * 0.82, x0 + w, y + size * 0.82, PANEL, alpha * 0.92, 10, outline, 2)
         self.text(x0 + w / 2, y, s, size, color, kind, "mm", alpha)
 
-    def note(self, s, x=60, y=896, alpha=1.0, anchor="ls", size=24):
-        self.text(x, y, s, size, MUTED, alpha=alpha, anchor=anchor, stroke=3)
+    def note(self, s, x=80, y=880, alpha=1.0, anchor="lm", size=MIN):
+        """図を読むのに要る注記。"""
+        self.text(x, y, s, size, SILVER, alpha=alpha, anchor=anchor, stroke=4)
 
-    def heading(self, s, x=80, y=64, size=60, alpha=1.0, color=WHITE):
+    def heading(self, s, x=80, y=36, size=68, alpha=1.0, color=WHITE):
         self.text(x, y, s, size, color, "serif", "la", alpha, 5)
 
-    def step(self, n, total, label=""):
+    def step(self, n, total):
         """羅列の進み具合 (n/total) を右上に出し続ける。"""
-        s = f"{n}/{total}"
-        self.text(W - 70, 60, s, 54, WHITE, "black", "ra", 1.0, 4)
-        if label:
-            self.text(W - 70 - tw(s, 54, "black") - 18, 78, label, 30, SILVER, "bold", "ra", 1.0, 4)
+        self.text(W - 70, 40, f"{n}/{total}", 72, WHITE, "black", "ra", 1.0, 4)
 
-    def number(self, x, y, value, unit, size=150, color=WHITE, alpha=1.0, anchor="l", unit_size=None):
-        """大きな数と、小さな単位。y は文字の下の線。"""
-        us = unit_size or int(size * 0.4)
-        wn, wu = tw(value, size, "black"), tw(unit, us)
-        x0 = x if anchor == "l" else x - (wn + 14 + wu) / 2 if anchor == "m" else x - (wn + 14 + wu)
-        self.text(x0, y, value, size, color, "black", "ls", alpha, 5)
-        self.text(x0 + wn + 14, y, unit, us, SILVER, "bold", "ls", alpha, 4)
+    def number(self, x, y, value, unit, size=170, color=WHITE, alpha=1.0, anchor="l", unit_size=None, pre=""):
+        """大きな数と、小さな単位。y は文字の下の線。pre は数の前に付ける小さな字 (約、など)。"""
+        us = unit_size or max(MIN, int(size * 0.42))
+        wp, wn, wu = (tw(pre, us) + 10 if pre else 0), tw(value, size, "black"), tw(unit, us)
+        w = wp + wn + 12 + wu
+        x0 = x if anchor == "l" else x - w / 2 if anchor == "m" else x - w
+        if pre:
+            self.text(x0, y, pre, us, SILVER, "bold", "ls", alpha, 4)
+        self.text(x0 + wp, y, value, size, color, "black", "ls", alpha, 5)
+        self.text(x0 + wp + wn + 12, y, unit, us, SILVER, "bold", "ls", alpha, 4)
+
+    def ranks(self, t, rows, y=160, pitch=150, name_x=460, bar=(490, 1330), full=1.0, rank_x=105):
+        """順位の棒。rows は (順位の字, 名前, 値, 数の字, 単位, 出る秒, 色)。いま言っている行の数だけを 160 px にする。"""
+        cur = max((r[5] for r in rows if t >= r[5]), default=None)
+        x0, w = bar[0], bar[1] - bar[0]
+        for i, (rk, name, v, num, unit, tt, col) in enumerate(rows):
+            m, a = y + i * pitch + pitch / 2, ramp(t, tt)
+            on = tt == cur
+            if rk:
+                self.text(rank_x, m, rk, 60, WHITE if on else SILVER, "black", "mm", a)
+            self.text(name_x, m, name, 64, WHITE, "bold", "rm", a)
+            self.hbar(x0, m - 42, w, 84, v / full, col, grow(t, tt), track=t > tt)
+            k = 160 if on else 84
+            self.number(bar[1] + 30, m + k * 0.37, num, unit, k, WHITE, a, unit_size=64 if on else MIN)
 
     def ripple(self, x, y, t, max_r, color=BELL, rings=3, period=2.6, alpha=0.8, width=4):
         """鐘の音の広がり。"""
@@ -351,19 +371,23 @@ class Canvas:
         self.circle(cx, cy - r * 0.52, r * 0.44, color, alpha)
         self.rect(cx - r * 0.62, cy + r * 0.02, cx + r * 0.62, cy + r, color, alpha, max(2, int(r * 0.5)))
 
-    def legend(self, items, x, y, size=26, alpha=1.0):
-        w = max(tw(s, size) for _, s in items) + 90
-        self.rect(x, y, x + w, y + 22 + len(items) * (size + 16), PANEL, 0.9 * alpha, 10, LINE, 1)
+    def legend(self, items, x, y, title="", alpha=1.0, size=MIN):
+        """凡例。x, y は左上。"""
+        w = max([tw(s, size) + 78 for _, s in items] + [tw(title, size)]) + 44
+        self.rect(x, y, x + w, y + 24 + (len(items) + bool(title)) * 72, PANEL, 0.92 * alpha, 10, LINE, 2)
+        if title:
+            self.text(x + 22, y + 48, title, size, SILVER, "bold", "lm", alpha)
         for i, (c, s) in enumerate(items):
-            yy = y + 20 + i * (size + 16)
-            self.rect(x + 20, yy, x + 20 + size, yy + size, c, alpha)
-            self.text(x + 34 + size, yy + size / 2, s, size, WHITE, "bold", "lm", alpha)
+            m = y + 48 + (i + bool(title)) * 72
+            self.rect(x + 22, m - 28, x + 78, m + 28, c, alpha)
+            self.text(x + 100, m, s, size, WHITE, "bold", "lm", alpha)
 
 
 BELL_SHAPE = [(-0.31, 0.0), (-0.30, 0.10), (-0.275, 0.30), (-0.262, 0.55), (-0.235, 0.75), (-0.17, 0.86), (0, 0.90),
               (0.17, 0.86), (0.235, 0.75), (0.262, 0.55), (0.275, 0.30), (0.30, 0.10), (0.31, 0.0)]
 LEGEND_SOUND = ((INDOOR, "家の中でも聞こえる"), (BELL, "屋外なら聞こえる"), (SILENT, "聞こえない"))
-LEGEND_DIST = ((mix(BG, TEMPLE, 1.0), "寺まで500m以内"), (mix(BG, TEMPLE, 0.55), "寺まで1km以内"), (SILENT_LO, "寺まで1kmより遠い"))
+DIST_TITLE = "寺まで"
+LEGEND_DIST = ((mix(BG, TEMPLE, 1.0), "500m以内"), (mix(BG, TEMPLE, 0.55), "1km以内"), (SILENT_LO, "1kmより遠い"))
 
 
 class Points:
@@ -537,7 +561,7 @@ class Chapter:
         self.total, self.lines, self.voice = float(meta["total"]), meta["lines"], self.dir / "voice.wav"
 
     def at(self, i: int, word: str | None = None) -> float:
-        """i 行目 (0 始まり) の頭の秒。word を渡すと、字幕の中のその言葉が読まれるころの秒 (文字の位置の比で見積もる)。
+        """i 行目 (0 始まり) の頭の秒。word を渡すと、字幕の中のその言葉が読まれるころの秒 (その前の文字の読みの長さで見積もる)。
 
         言葉が行に無ければ止まる。語りを直したのに画が黙ってずれるのを防ぐため。
         """
@@ -547,47 +571,85 @@ class Chapter:
         k = l["text"].find(word)
         if k < 0:
             raise KeyError(f"ch{self.num:02d} line {i}: {word!r} is not in {l['text']!r}")
-        return l["start"] + l["dur"] * k / len(l["text"])
+        return said_at(l, k)
 
     def cut(self, i: int) -> float:
         """i 行目に合わせて場面を切り替える秒 (声の 0.2 秒前)。"""
         return 0.0 if i == 0 else self.lines[i]["start"] - 0.2
 
 
-def fit(s: str) -> tuple[int, list[str]]:
-    """字幕の大きさと行。長い行だけ、少し小さくして 2 行に収める。"""
-    for size in (42, 40, 38, 36, 34):
-        try:
-            return size, wrap(s, size, W - 160)
-        except ValueError:
-            continue
-    raise ValueError(f"subtitle too long for two rows: {s}")
+# 字幕。長い語りは読点で分け、80 px のまま 1 行ずつ、声に合わせて出す (farthest-from-station の body/common.py と同じ考え方)
+BREAK = "はがをにでともへ"
 
 
-def wrap(s: str, size: int, max_w: float) -> list[str]:
-    if tw(s, size) <= max_w:
+def chunks(s: str, width, mw: float) -> list[str]:
+    """1 行に収まる長さに分ける。句読点で切り、足りなければ助詞のあとで切る。数の途中では切らない。"""
+    if "。" in s[:-1]:                      # 文の終わりでは必ず分ける
+        i = s.index("。") + 1
+        return chunks(s[:i], width, mw) + chunks(s[i:], width, mw)
+    if width(s) <= mw:
         return [s]
-    cuts = [i + 1 for i, c in enumerate(s[:-1]) if c in "、。"]
-    ok = [i for i in cuts if tw(s[:i], size) <= max_w and tw(s[i:], size) <= max_w]
-    if not ok:      # 句読点で割れないときは、助詞のあとで割る。数字と単位、片仮名の語の中では割らない
-        ok = [i for i in range(1, len(s)) if tw(s[:i], size) <= max_w and tw(s[i:], size) <= max_w
-              and s[i - 1] in "はがをにでとも" and not ("ぁ" <= s[i] <= "ん") and s[i] not in "、。"]
-    if not ok:
-        raise ValueError(f"subtitle too long for two rows: {s}")
-    i = min(ok, key=lambda k: abs(tw(s[:k], size) - tw(s[k:], size)))
-    return [s[:i], s[i:]]
+    best = None
+    for i in range(1, len(s)):
+        c, nx = s[i - 1], s[i]
+        if nx in "、。」』ーっゃゅょァィゥェォッャュョ" or c in "「『" or (c.isdigit() and nx.isdigit()) or \
+                (s[max(0, i - 2):i] == "人に" and nx.isdigit()):        # 「5人に1人」も切らない
+            continue
+        run = all("ァ" <= x <= "ヿ" for x in (c, nx)) or all("一" <= x <= "鿿" for x in (c, nx))    # 片仮名の語、漢字の語の中
+        hira = "ぁ" <= nx <= "ん"
+        cost = 0 if c in "、。" else 9 if run else 1 if c in BREAK and not hira else \
+            2 if c in "はがを" and nx not in BREAK else 3 if c == "の" and not hira else 4 if "ぁ" <= c <= "ん" and not hira else 9
+        w0, w1 = width(s[:i]), width(s[i:])
+        rows = math.ceil(w0 / mw) + math.ceil(w1 / mw)
+        k = ((cost > 3) + (cost > 4), min(i, len(s) - i) < 6, rows, cost, abs(w0 - w1))
+        if w0 <= mw or w1 <= mw or rows > 2:
+            best = min(best, (k, i)) if best else (k, i)
+    i = best[1]
+    return chunks(s[:i], width, mw) + chunks(s[i:], width, mw)
 
 
-def subtitles(c: Canvas, t: float, ch: Chapter) -> None:
-    for i, l in enumerate(ch.lines):
-        end = ch.lines[i + 1]["start"] - 0.1 if i + 1 < len(ch.lines) else l["start"] + l["dur"] + 0.4
-        if l["start"] - 0.05 <= t < end:
-            size, rows = fit(l["text"])
-            w = max(tw(r, size) for r in rows)
-            y0 = 1034 - 54 * len(rows) - 14
-            c.rect(W / 2 - w / 2 - 28, y0, W / 2 + w / 2 + 28, 1034, PANEL, 0.88, 12)
-            for k, r in enumerate(rows):
-                c.text(W / 2, y0 + 7 + 54 * k + 27, r, size, WHITE, "bold", "mm", 1.0, 3)
+def spoken_len(s: str) -> float:
+    """声の長さの目安。数字は読むと長く、漢字は仮名のおよそ 2 倍。"""
+    return sum(3.0 if c.isdigit() else 1.6 if c in "、。" else 1.0 if "ぁ" <= c <= "ヿ" else 0.2 if c in "「」・." else 1.9 for c in s)
+
+
+def said_at(l: dict, k: int) -> float:
+    """行 l の k 文字目を言い始める秒。読みの長さで見積もり、VOICEVOX のアクセント句の頭に合わせる。
+
+    直前が句読点なら、声が間を置いたあとの句の頭だけから選ぶ。
+    """
+    if k == 0:
+        return l["start"]
+    head = l["text"][:k]
+    g = l["dur"] * spoken_len(head) / spoken_len(l["text"])
+    seps = re.findall(r"[/、？]", l["kana"].rstrip("？"))
+    assert len(seps) == len(l["phrases"]) - 1, l["text"]
+    ps = [p[1] for p, sep in zip(l["phrases"][1:], seps) if sep != "/" or head[-1] not in "、。"] or [p[1] for p in l["phrases"]]
+    near = min(ps, key=lambda u: abs(u - g))
+    return l["start"] + (near if abs(near - g) < 1.2 else g)
+
+
+def cues(lines: list[dict]) -> list[tuple[float, float, str]]:
+    """[(始まり, 終わり, 1 行の字幕)]。lines は text、start、dur、kana、phrases を持つ。"""
+    out = []
+    for l in lines:
+        cs = chunks(l["text"], lambda s: tw(s, SUB), W - 90)
+        k, ts = 0, [l["start"] - 0.05]
+        for c in cs[:-1]:
+            k += len(c)
+            ts.append(said_at(l, k) - 0.06)
+        ts.append(l["start"] + l["dur"] + 0.2)
+        assert all(b - a > 0.8 for a, b in zip(ts, ts[1:])), f"字幕が 0.8 秒より短い: {cs} {ts}"
+        out += list(zip(ts, ts[1:], cs))
+    return out
+
+
+def subtitles(c: Canvas, t: float, rows: list[tuple[float, float, str]]) -> None:
+    for a, b, s in rows:
+        if a <= t < b:
+            w = tw(s, SUB)
+            c.rect(W / 2 - w / 2 - 26, 928, W / 2 + w / 2 + 26, 1036, PANEL, 0.88, 10)
+            c.text(W / 2, 982, s, SUB, WHITE, "bold", "mm", 1.0, 3)
             return
 
 
@@ -596,7 +658,7 @@ def credit_bar(c: Canvas, s: str) -> None:
     size = 20
     while size > 14 and tw(s, size) > W - 40:
         size -= 1
-    c.text(W / 2, H - 18, s, size, SILVER, "bold", "mm")
+    c.text(W / 2, H - 18, s, size, SILVER, "bold", "mm", small=True)
 
 
 class Renderer:
@@ -641,31 +703,64 @@ def scene_at(scenes, t: float):
     return cur
 
 
+def check(ops, total: float, name: str) -> int:
+    """0.5 秒ごとに、文字どうしの重なり、画面の端へのはみ出し、字幕の場所への入り込みを探す。"""
+    bad = {}
+    for i in range(int(total * 2)):
+        t, seen = i / 2, []
+        for fn, *a in ops(t)[:-2]:          # 最後の 2 つは出典の帯
+            if fn in (_bg, _wipe, _blend):
+                seen = []               # 背景で隠れた字は数えない
+            if fn is not _text or a[7] < 0.3 or not a[2].strip():
+                continue
+            x, y, s, size, _, kind, anchor = a[:7]
+            l, tp, rt, bt = font(kind, size).getbbox(s, anchor=anchor)
+            seen.append((x + l, y + tp, x + rt, y + bt, s, size))
+        for k, (x0, y0, x1, y1, s, size) in enumerate(seen):
+            sub = size == SUB and 928 < y0
+            if x0 < 20 or x1 > W - 20 or y0 < 8:
+                bad.setdefault(("端", s), t)
+            if not sub and y1 > FLOOR:
+                bad.setdefault(("字幕の場所", s), t)
+            for u0, v0, u1, v1, z, _ in seen[k + 1:]:
+                if min(x1, u1) - max(x0, u0) > 4 and min(y1, v1) - max(y0, v0) > 4 and z != s:
+                    bad.setdefault(("重なり", s, z), t)
+    for k, t in bad.items():
+        print(f"{name} {t:6.1f} 秒 {k}")
+    print(f"{name}: {len(bad)} 件", flush=True)
+    return 1 if bad else 0
+
+
 def run(num: int, build) -> None:
     """章の render.py の入口。build(ch) は scenes [(始まりの秒, fn(c, t), 出典の帯), ...] を返す。
 
     python3 body/chNN/render.py            candidates/chNN.mp4 を書く
     python3 body/chNN/render.py --stills   場面ごとに 1 枚ずつ candidates/stills.jpg に並べる
+    python3 body/chNN/render.py --check    文字の重なり、はみ出し、字幕の場所への入り込みを探す
     python3 body/chNN/render.py --at 12.5  その秒の 1 枚を candidates/at.jpg に書く
     """
     ap = argparse.ArgumentParser()
     ap.add_argument("--stills", action="store_true")
     ap.add_argument("--at", type=float)
+    ap.add_argument("--check", action="store_true", help="文字の重なりと、はみ出しを探す")
     a = ap.parse_args()
     ch = Chapter(num)
     scenes = build(ch)
     assert [s[0] for s in scenes] == sorted(s[0] for s in scenes) and scenes[0][0] == 0, "scenes out of order"
     dst = HERE / f"ch{num:02d}" / "candidates"
     dst.mkdir(parents=True, exist_ok=True)
+    rows = cues(ch.lines)
 
     def ops(t: float) -> list[tuple]:
         c = Canvas()
         _, fn, credit = scene_at(scenes, t)
         fn(c, t)
-        subtitles(c, t, ch)
+        subtitles(c, t, rows)
         credit_bar(c, credit)
         return c.ops
 
+    if a.check:
+        raise SystemExit(check(ops, ch.total, f"ch{num:02d}"))
     r = Renderer()
     if a.at is not None:
         r.draw(ops(a.at)).save(dst / "at.jpg", quality=92)
@@ -681,7 +776,7 @@ def run(num: int, build) -> None:
         print(f"ch{num:02d}: {len(ts)} stills", flush=True)
         return
     mp4 = dst / f"ch{num:02d}.mp4"
-    part = mp4.with_suffix(".part.mp4")
+    part = ch.dir / f"ch{num:02d}.part.mp4"     # candidates/ には、できあがってから移す
     ff = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
     p = subprocess.Popen(
         [ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",

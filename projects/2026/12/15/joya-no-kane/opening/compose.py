@@ -5,7 +5,7 @@
 音声 (narration.py が書く out/audio_master.wav) と合わせて candidates/opening.mp4 を書く。
 
 2026-12-23 の検品で作り直した: 最初の画が東京都の寺と鐘の届く範囲の地図、最初の一声に数を 1 つ、
-調べ方は 1 文、問いは 1 つ。画面の字は 44 px 以上 (出典の帯だけ本編と同じ 20 px)。
+調べ方は 1 文、問いは 1 つ。字幕は 80 px、画面の字は 56 px 以上 (出典の帯だけ本編と同じ 20 px)。
 
 Usage:
     python3 projects/2026/12/15/joya-no-kane/opening/compose.py --stills 2.0
@@ -20,6 +20,7 @@ import math
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -27,6 +28,9 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent
+sys.path.insert(0, str(PROJ / "body"))
+from common import SUB, cues  # noqa: E402  字幕の分け方と大きさは本編と同じ
+
 REPO = next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").exists())
 CACHE = REPO / "tmp" / ".cache" / "joya-no-kane"
 OUT_DIR = HERE / "candidates"
@@ -518,7 +522,6 @@ def zoom_pan(im: Image.Image, z: float, cx_norm: float = 0.5, cy_norm: float = 0
 
 
 TEMPLE_BLUE = ICE_BLUE           # 寺の位置 (本編の common.TEMPLE と同じ色)
-SUB_SIZE = 50                    # 字幕
 
 
 def load_pref_rings(path: Path, pref_code: str) -> list[np.ndarray]:
@@ -589,18 +592,6 @@ def add_top_scrim(im: Image.Image, height: int, max_alpha: float = 0.90, solid: 
     return Image.fromarray(np.clip(out, 0.0, 255.0).astype(np.uint8))
 
 
-def wrap_subtitle(s: str, size: int, max_w: float) -> list[str]:
-    f = get_font("sans_b", size)
-    if f.getlength(s) <= max_w:
-        return [s]
-    cuts = [i + 1 for i, c in enumerate(s[:-1]) if c == "、"]
-    ok = [i for i in cuts if f.getlength(s[:i]) <= max_w and f.getlength(s[i:]) <= max_w]
-    if not ok:
-        raise ValueError(f"subtitle too long for two rows: {s}")
-    i = min(ok, key=lambda k: abs(f.getlength(s[:k]) - f.getlength(s[k:])))
-    return [s[:i], s[i:]]
-
-
 def draw_person(d: ImageDraw.ImageDraw, cx: float, top: float, h: float, color, alpha: float) -> None:
     c = col_a(color, alpha)
     r = h * 0.19
@@ -616,6 +607,7 @@ class JoyaOpening:
         self.cuts = self.meta["cuts"]
         self.lines = self.meta["lines"]
         self.L = {l["key"]: l for l in self.lines}
+        self.cues = cues(self.lines)
 
         mesh = np.load(CACHE / "joya_gsi_mesh.npz")
         self.m_pref, self.m_pop = mesh["pref"], mesh["pop"]
@@ -660,7 +652,7 @@ class JoyaOpening:
         im = overlay_outline(im, self.v_tokyo, self.tokyo_rings, self.other_rings, WHITE, 4)
         lx, ly = self.v_tokyo.xy(35.835, 139.06)     # 都の西の、人の住むマスが無い山の上に名前を置く
         draw_text(ImageDraw.Draw(im, "RGBA"), (float(lx), float(ly)), "東京都", 56, kind="serif_b", fill=WHITE, anchor="mm", stroke=6)
-        self.tokyo_base = add_left_scrim(im, width=800, max_alpha=0.94, solid_width=620)
+        self.tokyo_base = add_left_scrim(im, width=900, max_alpha=0.95, solid_width=720)
 
         # カット 2: 全国
         self.v_jp = MapView(W, H, lon_min=113.4, lon_span=37.6, lat_max=46.65, lat0=36.5)
@@ -684,11 +676,11 @@ class JoyaOpening:
         self.split_base.paste(halves[0], (0, 0))
         self.split_base.paste(halves[1], (960, 0))
 
-    # 凡例。字は 44 px
-    def draw_legend(self, d: ImageDraw.ImageDraw, x: float, y: float, alpha: float = 1.0, size: int = 44) -> None:
-        rows = [((MESH_INDOOR, MESH_OUTDOOR), "計算で鐘が届く所"), ((MESH_SILENT_HI,), "計算で鐘が届かない所"), (None, "寺")]
+    # 凡例
+    def draw_legend(self, d: ImageDraw.ImageDraw, x: float, y: float, alpha: float = 1.0, size: int = 58) -> None:
+        rows = [((MESH_INDOOR, MESH_OUTDOOR), "鐘が届く（計算）"), ((MESH_SILENT_HI,), "届かない（計算）"), (None, "寺")]
         for k, (cols, label) in enumerate(rows):
-            cy = y + k * (size + 22) + size / 2
+            cy = y + k * (size + 14) + size / 2
             if cols is None:
                 d.ellipse([x + 28, cy - 12, x + 52, cy + 12], fill=col_a(PANEL_DARK, alpha))
                 d.ellipse([x + 31, cy - 9, x + 49, cy + 9], fill=col_a(DATA_BLUE, alpha))
@@ -711,20 +703,20 @@ class JoyaOpening:
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
 
-        draw_text(d, (56, 34), "東京都の寺と", 62, kind="serif_b", fill=WHITE, stroke=5)
-        draw_text(d, (56, 110), "除夜の鐘が届く範囲", 62, kind="serif_b", fill=WHITE, stroke=5)
-        self.draw_legend(d, 60, 206)
+        draw_text(d, (56, 20), "東京都の寺と", 72, kind="serif_b", fill=WHITE, stroke=5)
+        draw_text(d, (56, 108), "除夜の鐘が届く範囲", 72, kind="serif_b", fill=WHITE, stroke=5)
+        self.draw_legend(d, 60, 222)
 
         na = ramp(t, t_num - 0.25, 0.3)
         if na > 0.01:
-            d.line([(56, 412), (640, 412)], fill=col_a(SILVER, 0.6 * na), width=2)
-            draw_text(d, (56, 426), "東京都で鐘が届く人は", 52, kind="sans_b", fill=WHITE, alpha=na, stroke=4)
+            d.line([(56, 452), (700, 452)], fill=col_a(SILVER, 0.6 * na), width=2)
+            draw_text(d, (56, 462), "東京都で鐘が届く人は", 64, kind="sans_b", fill=WHITE, alpha=na, stroke=4)
             k = pop(t, t_num - 0.1)
-            draw_text(d, (50, 486), "5人に1人", int(132 * k), kind="serif_b", fill=LANTERN_GLOW, alpha=na, stroke=8)
+            draw_text(d, (48, 528), "5人に1人", int(164 * k), kind="serif_b", fill=LANTERN_GLOW, alpha=na, stroke=8)
             for i in range(5):
                 pa = ramp(t, t_num + 0.15 + 0.07 * i, 0.2)
-                draw_person(d, 100 + i * 112, 666, 84, MESH_OUTDOOR if i == 0 else MESH_SILENT_HI, pa)
-            draw_text(d, (56, 776), "屋外、計算の値 19.4%", 46, kind="sans_b", fill=SILVER, alpha=ramp(t, t_num + 0.5, 0.3), stroke=4)
+                draw_person(d, 110 + i * 132, 748, 84, MESH_OUTDOOR if i == 0 else MESH_SILENT_HI, pa)
+            draw_text(d, (56, 842), "屋外の計算で 19.4%", 60, kind="sans_b", fill=SILVER, alpha=ramp(t, t_num + 0.5, 0.3), stroke=4)
         im.alpha_composite(ov)
         return im
 
@@ -743,10 +735,10 @@ class JoyaOpening:
         im = base.convert("RGBA")
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
-        draw_text(d, (56, 250), "この動画は、全国の寺", 60, kind="serif_b", fill=WHITE, stroke=5)
+        draw_text(d, (56, 250), "この動画は、全国の寺", 72, kind="serif_b", fill=WHITE, stroke=5)
         draw_text(d, (50, 330), f"{self.n_temples:,}", 170, kind="serif_b", fill=LANTERN_GLOW, stroke=8)
-        draw_text(d, (56, 540), "か所で、鐘の音の", 60, kind="serif_b", fill=WHITE, stroke=5)
-        draw_text(d, (56, 620), "広がりを計算した", 60, kind="serif_b", fill=WHITE, stroke=5)
+        draw_text(d, (56, 540), "か所で、鐘の音の", 72, kind="serif_b", fill=WHITE, stroke=5)
+        draw_text(d, (56, 640), "広がりを計算した", 72, kind="serif_b", fill=WHITE, stroke=5)
         im.alpha_composite(ov)
         return im
 
@@ -759,10 +751,10 @@ class JoyaOpening:
         d.line([(960, 0), (960, H - 36)], fill=WHITE + (235,), width=4)
         draw_text(d, (56, 36), "京都", 110, kind="serif_b", fill=WHITE, stroke=7)
         draw_text(d, (1016, 36), "東京", 110, kind="serif_b", fill=WHITE, stroke=7)
-        draw_pill_label(d, 960, 222, "同じ縮尺、同じ計算", 46, fill=WHITE, outline=SILVER, pad_x=26, pad_y=14)
+        draw_pill_label(d, 960, 262, "同じ縮尺、同じ計算", 60, fill=WHITE, outline=SILVER, pad_x=26, pad_y=14)
         ta = ramp(t, t_tokyo - 0.1, 0.35)
-        draw_text(d, (1250, 64), "鐘の届かない", 54, kind="sans_b", fill=WHITE, alpha=ta, stroke=5)
-        draw_text(d, (1250, 126), "紫色が広い", 54, kind="sans_b", fill=WHITE, alpha=ta, stroke=5)
+        draw_text(d, (1280, 30), "鐘の届かない", 68, kind="sans_b", fill=WHITE, alpha=ta, stroke=5)
+        draw_text(d, (1280, 116), "紫色が広い", 68, kind="sans_b", fill=WHITE, alpha=ta, stroke=5)
         im.alpha_composite(ov)
         return im
 
@@ -777,15 +769,15 @@ class JoyaOpening:
 
         ia = ramp(t, t_ihen - 0.15, 0.25)
         if ia > 0.01:
-            d.rectangle([56, 60, 646, 150], fill=col_a(CRIMSON_DARK, 0.96 * ia), outline=col_a(RED_BRIGHT, ia), width=4)
-            draw_text(d, (351, 103), "大みそかの東京の異変", 54, kind="serif_b", fill=WHITE, anchor="mm", alpha=ia)
+            d.rectangle([48, 50, 730, 160], fill=col_a(CRIMSON_DARK, 0.96 * ia), outline=col_a(RED_BRIGHT, ia), width=4)
+            draw_text(d, (389, 103), "大みそかの東京の異変", 64, kind="serif_b", fill=WHITE, anchor="mm", alpha=ia)
         qa = ramp(t, t_q - 0.1, 0.3)
-        draw_text(d, (56, 214), "東京で、除夜の鐘が", 62, kind="serif_b", fill=WHITE, alpha=qa, stroke=5)
-        draw_text(d, (56, 296), "届かないのは", 62, kind="serif_b", fill=WHITE, alpha=qa, stroke=5)
+        draw_text(d, (56, 214), "東京で、除夜の鐘が", 74, kind="serif_b", fill=WHITE, alpha=qa, stroke=5)
+        draw_text(d, (56, 310), "届きにくいのは", 74, kind="serif_b", fill=WHITE, alpha=qa, stroke=5)
         za = ramp(t, t_naze - 0.1, 0.25)
-        draw_text(d, (46, 380), "なぜ？", int(200 * pop(t, t_naze - 0.1)), kind="serif_b", fill=LANTERN_GLOW, alpha=za, stroke=9)
+        draw_text(d, (46, 410), "なぜ？", int(200 * pop(t, t_naze - 0.1)), kind="serif_b", fill=LANTERN_GLOW, alpha=za, stroke=9)
         sa = ramp(t, t_naze + 0.55, 0.3)
-        draw_text(d, (56, 700), "地理異変探索室", 64, kind="serif_b", fill=SILVER, alpha=sa, stroke=5)
+        draw_text(d, (56, 760), "地理異変探索室", 80, kind="serif_b", fill=SILVER, alpha=sa, stroke=5)
         im.alpha_composite(ov)
         return im
 
@@ -814,18 +806,12 @@ class JoyaOpening:
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
 
-        # 字幕。長い行は読点で 2 行に割る
-        for k, l in enumerate(self.lines):
-            end = self.lines[k + 1]["start"] - 0.1 if k + 1 < len(self.lines) else l["start"] + l["dur"] + 0.4
-            if l["start"] - 0.05 <= t < end:
-                rows = wrap_subtitle(l["text"], SUB_SIZE, W - 160)
-                f = get_font("sans_b", SUB_SIZE)
-                tw = max(f.getlength(r) for r in rows)
-                step = SUB_SIZE + 14
-                y0 = 1034 - step * len(rows) - 14
-                d.rounded_rectangle([W / 2 - tw / 2 - 30, y0, W / 2 + tw / 2 + 30, 1034], radius=12, fill=PANEL_DARK + (230,))
-                for j, r in enumerate(rows):
-                    draw_text(d, (W / 2, y0 + 7 + step * j + step / 2), r, SUB_SIZE, kind="sans_b", fill=WHITE, anchor="mm", stroke=3)
+        # 字幕。読点で分け、1 行ずつ声に合わせて出す
+        for t_a, t_b, row in self.cues:
+            if t_a <= t < t_b:
+                w = get_font("sans_b", SUB).getlength(row)
+                d.rounded_rectangle([W / 2 - w / 2 - 26, 928, W / 2 + w / 2 + 26, 1036], radius=10, fill=PANEL_DARK + (230,))
+                draw_text(d, (W / 2, 982), row, SUB, kind="sans_b", fill=WHITE, anchor="mm", stroke=3)
                 break
 
         # 出典の帯 (本編の common.credit_bar と同じ高さと字の大きさ)。VOICEVOX は概要欄 (credits.txt) に書く

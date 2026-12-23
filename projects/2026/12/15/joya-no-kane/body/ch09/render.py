@@ -24,102 +24,118 @@ def build(ch):
         c.bg(bg)
         gone = 10 * grow(t, ch.at(2, "供出"), 3.0)
         for i in range(12):
-            c.bell(190 + i * 140, 880, 92, mix(SILVER, (104, 26, 32), clamp(gone - (11 - i))))
-        c.heading("鐘が、金属として集められた", 90, 64, 72)
-        c.line([(240, 480), (1680, 480)], SILVER, 6)
-        for x, a1, a2, tt in ((380, "1941年8月30日", "金属類回収令が出る", ch.at(1, "1941年")), (960, "9月1日", "実施", ch.at(1, "9月1日")),
-                              (1540, "1942年", "これ以降、全国で寺の鐘を供出", ch.at(2, "翌1942年"))):
+            c.bell(130 + i * 151, 890, 110, mix(SILVER, (104, 26, 32), clamp(gone - (11 - i))))
+        c.heading("鐘が、金属として集められた", 80, 36, 88)
+        c.line([(80, 370), (1840, 370)], SILVER, 6)
+        for x, a1, a2, tt, col in ((360, "1941年8月30日", "金属類回収令が出る", ch.at(1, "1941年"), WHITE), (1000, "9月1日", "実施", ch.at(1, "9月1日"), WHITE),
+                                   (1570, "1942年以降", "全国の寺が鐘を供出", ch.at(2, "翌1942年"), RED_HI)):
             a = ramp(t, tt)
-            c.circle(x, 480, 18, WHITE, a)
-            c.text(x, 405, a1, 52, WHITE, "black", "mm", a, 5)
-            c.text(x, 555, a2, 44, WHITE, "bold", "mm", a, 5)
-        c.text(960, 690, "「梵鐘が最大の標的であったことは間違いないだろう」", 60, WHITE, "serif", "mm", ramp(t, ch.at(2, "梵鐘が")), 6)
+            c.circle(x, 370, 22, col, a)
+            c.text(x, 280, a1, 80, col, "black", "mm", a, 5)
+            c.text(x, 455, a2, 64, WHITE, "bold", "mm", a, 5)
+        a = ramp(t, ch.at(2, "「梵鐘が"))
+        c.text(960, 580, "「梵鐘が最大の標的であったことは", 92, WHITE, "serif", "mm", a, 6)
+        c.text(960, 700, "間違いないだろう」", 92, WHITE, "serif", "mm", a, 6)
 
     def survive(c, t):
         c.bg(bg)
-        c.heading("鐘のあった寺を100とすると", 90, 56, 62)
+        c.heading("鐘のあった寺を100とすると", 80, 36, 80)
         t1, t2, t3 = ch.at(3, "9割"), ch.at(3, "戦前から"), ch.at(4)
         n1 = 90 * grow(t, t1, 1.4)
         late = t > t2 - 0.1
         for i in range(100):
-            x, y = 140 + (i % 10) * 80, 240 + (i // 10) * 66
+            x, y = 120 + (i % 10) * 76, 220 + (i // 10) * 66
             col = SILVER
             if not late and i < n1:
                 col = (104, 26, 32)
             if late:
                 col = INDOOR if i < 15 else CARD
-            c.bell(x, y, 54, col)
+            c.bell(x, y, 56, col)
         if not late:
-            c.text(1040, 270, "戦時中に鐘を供出した寺", 44, SILVER, alpha=ramp(t, t1))
-            c.number(1030, 536, "約9", "割", 220, RED_HI, ramp(t, t1))
+            c.text(910, 230, "戦時中に鐘を供出した寺", 76, SILVER, "bold", "lm", ramp(t, t1))
+            c.number(900, 600, "9", "割", 360, RED_HI, ramp(t, t1), pre="約")
+        elif t < t3 - 0.1:
+            c.text(910, 230, "戦前から残っている鐘", 76, SILVER, "bold", "lm", ramp(t, t2))
+            c.number(900, 600, "15", "%", 360, INDOOR, ramp(t, ch.at(3, "15パーセント")), pre="約")
         else:
-            c.text(1040, 230, "戦前から残っている鐘", 44, SILVER, alpha=ramp(t, t2))
-            c.number(1030, 480, "約15", "%", 200, INDOOR, ramp(t, t2))
-            c.text(1040, 580, "ほかの宗派でも近いとすれば", 36, SILVER, alpha=ramp(t, t3))
-            c.text(1040, 640, "いま鳴る鐘の多くは、", 56, WHITE, "serif", alpha=ramp(t, ch.at(4, "大みそか")))
-            c.text(1040, 716, "戦後に造られた鐘", 72, WHITE, "serif", alpha=ramp(t, ch.at(4, "戦後に")))
-        c.note("浄土真宗本願寺派の寺の調査。", 90)
+            c.text(910, 230, "ほかの宗派でも近いとすれば", 68, SILVER, "bold", "lm", ramp(t, t3))
+            a, b = ramp(t, ch.at(4, "大みそか")), ramp(t, ch.at(4, "戦後に"))
+            c.text(906, 370, "いま鳴る鐘の多くは、", 92, WHITE, "serif", "lm", a)
+            c.text(906, 540, "戦後に造られた鐘", 112, INDOOR, "serif", "lm", b)
+        c.note("浄土真宗本願寺派の寺の調査", 90, 880)
 
     def koku(c, t):
-        c.photo("nihonbashi_snow", t, ch.cut(5), ch.cut(6) - ch.cut(5), focus=(0.5, 0.5), zoom=(1.05, 1.12), dark=0.55)
-        c.ripple(1420, 560, t, 700, BELL, 4, 3.6, 0.8, 5)
-        c.bell(1420, 790, 470, INDOOR)
-        c.heading("江戸の石町時の鐘は、", 90, 220, 76)
-        c.heading("いまも除夜の鐘", 90, 340, 104, ramp(t, ch.at(5, "除夜の鐘")))
-        c.text(94, 510, "日本橋の公園に残り、大みそかに撞かれている", 38, WHITE, alpha=ramp(t, ch.at(5, "日本橋")), stroke=5)
+        c.photo("nihonbashi_snow", t, ch.cut(5), ch.cut(7) - ch.cut(5), focus=(0.5, 0.5), zoom=(1.05, 1.14), dark=0.5)
+        c.ripple(1500, 560, t, 700, BELL, 4, 3.6, 0.8, 5)
+        c.bell(1500, 800, 560, INDOOR)
+        t6 = ch.cut(6)
+        c.shade("l", 1250, 0.8)
+        c.heading("江戸の石町時の鐘", 90, 50, 100)
+        if t < t6:
+            c.text(94, 250, "日本橋の公園に残り、", 76, WHITE, alpha=ramp(t, ch.at(5, "いまも日本橋")), stroke=5)
+            c.text(90, 390, "いまも", 130, WHITE, "serif", "la", ramp(t, ch.at(5, "除夜の鐘")), 6)
+            c.text(90, 560, "除夜の鐘", 200, INDOOR, "serif", "la", ramp(t, ch.at(5, "除夜の鐘")), 6)
+            return
+        c.number(84, 440, "1711", "年", 250, WHITE, ramp(t, ch.at(6, "1711")), unit_size=100)
+        c.text(94, 480, "造り直された年", 72, SILVER, alpha=ramp(t, ch.at(6, "造り直された")), stroke=5)
+        a = ramp(t, ch.at(6, "高さ"))
+        c.text(94, 640, "高さ", 72, SILVER, alpha=a, stroke=5)
+        c.number(250, 860, "1.7", "m", 220, WHITE, a, pre="約")
 
     def answer(c, t):
         c.bg(japan)
-        c.shade("l", 1050, 0.95)
-        t1, t2, t3 = ch.at(6), ch.at(6, "寺の少なさ"), ch.at(6, "街の音")
-        c.text(94, 130, "鐘が聞こえない異変の正体", 48, SILVER, alpha=ramp(t, t1))
+        c.shade("l", 1200, 0.95)
+        t1, t2, t3 = ch.at(7), ch.at(7, "寺の少なさ"), ch.at(7, "街の音")
+        c.text(94, 50, "鐘が届きにくい異変の正体", 72, SILVER, alpha=ramp(t, t1))
         a = ramp(t, t2)
-        c.text(90, 260, "寺の少なさ", 80, MUTED, "serif", "la", a, 5)
-        c.line([(84, 312), (90 + tw("寺の少なさ", 80, "serif"), 312)], RED_HI, 8, ramp(t, t2 + 0.6))
-        c.text(90, 430, "街の音と建物", 130, WHITE, "serif", "la", ramp(t, t3), 6)
-        c.text(94, 610, "が、鐘を遠ざけていた", 60, WHITE, "serif", "la", ramp(t, ch.at(6, "鐘を遠ざけ")), 5)
-        c.legend(LEGEND_SOUND, 1480, 690, 24)
+        c.text(90, 170, "寺の少なさ", 104, MUTED, "serif", "la", a, 5)
+        c.line([(84, 238), (90 + tw("寺の少なさ", 104, "serif"), 238)], RED_HI, 10, ramp(t, t2 + 0.6))
+        c.text(84, 330, "街の音と建物", 160, WHITE, "serif", "la", ramp(t, t3), 6)
+        c.text(94, 540, "が、鐘を遠ざけていた", 80, WHITE, "serif", "la", ramp(t, ch.at(7, "鐘を遠ざけ")), 5)
+        c.legend(LEGEND_SOUND, 90, 675)
 
     def push(c, t):
-        t1 = ch.at(8)
+        t1 = ch.at(9)
         if t < t1 - 0.2:
             c.bg(plain)
             c.dots(pts, 3, len(pts.x), TEMPLE)
         else:
             c.blend(plain, kanto, ramp(t, t1 - 0.2, 1.4))
-        c.shade("l", 960, 0.95)
-        c.heading("東京にも、", 90, 120, 76)
-        c.heading("寺は残っている", 90, 230, 76)
+        c.shade("l", 1130, 0.95)
+        c.heading("東京にも、", 90, 40, 96)
+        c.heading("寺は残っている", 90, 170, 96)
         if t < t1:
-            c.text(94, 350, "青い点の 1 つずつが、寺", 38, TEMPLE)
-        a = ramp(t, ch.at(8, "410"))
-        c.text(94, 440, "江戸のころ、鐘の音が届いていた町", 36, SILVER, alpha=a)
-        c.number(88, 606, "410", "町", 140, BELL, a)
-        c.text(94, 690, "その音を、騒音とビルが押し戻した", 40, WHITE, alpha=ramp(t, ch.at(8, "静かに")))
+            c.text(94, 340, "青い点1つが、寺1つ", 68, TEMPLE)
+        a = ramp(t, ch.at(9, "江戸のころ"))
+        c.text(94, 340, "江戸のころ、鐘の音が届いた町", 64, SILVER, alpha=a * (t >= t1))
+        c.number(84, 660, "410", "町", 260, BELL, a)
+        b = ramp(t, ch.at(9, "静かに"))
+        c.text(94, 720, "その音を、騒音とビルが", 76, WHITE, alpha=b)
+        c.text(94, 815, "押し戻した", 76, WHITE, alpha=b)
         if t > t1:
-            c.legend(LEGEND_SOUND, 1480, 60, 24)
+            c.legend(LEGEND_SOUND, 1230, 30)
 
     def subscribe(c, t):
-        c.photo("zojoji_newyear", t, ch.cut(9), ch.cut(10) - ch.cut(9), zoom=(1.0, 1.05), dark=0.42)
-        c.text(960, 250, SERIES, 110, WHITE, "serif", "mm", 1, 6)
-        c.text(960, 370, "地図とデータに潜む異変を探すチャンネル", 46, SILVER, "bold", "mm", 1, 5)
-        for x, s, w in ((620, "チャンネル登録", "チャンネル登録"), (1300, "高評価", "高評価")):
-            a = ramp(t, ch.at(9, w))
-            c.rect(x - 270, 540, x + 270, 700, WHITE, a, 24)
-            c.text(x, 620, s, 60, PANEL, "black", "mm", a)
+        c.photo("zojoji_newyear", t, ch.cut(10), ch.cut(11) - ch.cut(10), zoom=(1.0, 1.05), dark=0.42)
+        c.text(960, 220, SERIES, 170, WHITE, "serif", "mm", 1, 6)
+        c.text(960, 390, "地図とデータに潜む異変を探すチャンネル", 80, SILVER, "bold", "mm", 1, 5)
+        for x, s in ((560, "チャンネル登録"), (1360, "高評価")):
+            a = ramp(t, ch.at(10, s))
+            c.rect(x - 350, 530, x + 350, 750, WHITE, a, 24)
+            c.text(x, 640, s, 88, PANEL, "black", "mm", a)
 
     def ask(c, t):
-        c.photo("joya_mitsutera", t, ch.cut(10), ch.total - ch.cut(10), focus=(0.45, 0.4), zoom=(1.15, 1.22), dark=0.45)
-        c.text(960, 270, "あなたの家で、", 84, WHITE, "serif", "mm", 1, 6)
-        c.text(960, 400, "除夜の鐘は聞こえますか？", 116, WHITE, "serif", "mm", 1, 7)
-        a = ramp(t, ch.at(10, "調べてほしい"))
-        c.rect(360, 570, 1560, 760, PANEL, a * 0.94, 24, WHITE, 3)
-        c.text(960, 630, "調べてほしい、あなたの街の異変も", 48, WHITE, "bold", "mm", a)
-        c.text(960, 705, "コメント欄で教えてください", 48, WHITE, "bold", "mm", a)
+        c.photo("joya_mitsutera", t, ch.cut(11), ch.total - ch.cut(11), focus=(0.45, 0.4), zoom=(1.15, 1.22), dark=0.45)
+        c.text(960, 180, "あなたの家で、", 110, WHITE, "serif", "mm", 1, 6)
+        c.text(960, 360, "除夜の鐘は聞こえますか？", 144, WHITE, "serif", "mm", 1, 7)
+        a = ramp(t, ch.at(11, "調べてほしい"))
+        c.rect(230, 530, 1690, 820, PANEL, a * 0.94, 24, WHITE, 3)
+        c.text(960, 620, "調べてほしい、あなたの街の異変も", 80, WHITE, "bold", "mm", a)
+        c.text(960, 735, "コメント欄で教えてください", 80, WHITE, "bold", "mm", a)
 
     return [(0, war, SRC), (ch.cut(2), war, KAMAKURA), (ch.cut(3), survive, HONGAN),
-            (ch.cut(5), koku, f"{CHUO}  |  {photo_credit('nihonbashi_snow')}"), (ch.cut(6), answer, CREDIT_MAP), (ch.cut(7), push, CREDIT_MAP),
-            (ch.cut(9), subscribe, photo_credit("zojoji_newyear")), (ch.cut(10), ask, photo_credit("joya_mitsutera"))]
+            (ch.cut(5), koku, f"{CHUO}  |  {photo_credit('nihonbashi_snow')}"), (ch.cut(7), answer, CREDIT_MAP), (ch.cut(8), push, CREDIT_MAP),
+            (ch.cut(10), subscribe, photo_credit("zojoji_newyear")), (ch.cut(11), ask, photo_credit("joya_mitsutera"))]
 
 
 if __name__ == "__main__":

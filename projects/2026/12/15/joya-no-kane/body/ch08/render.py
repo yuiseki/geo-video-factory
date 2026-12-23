@@ -7,9 +7,9 @@ from common import *  # noqa: E402,F403
 
 MODEL = "この動画の計算（寺の位置、人口、夜の騒音、建物の仮定から）"
 NIKKEI = "日本経済新聞「昼間に響く「除夜の鐘」 参拝者減や「騒音」苦情で」（2018年12月27日）"
-CASES = (("東京都小金井市 千手院", "2014年から、除夜の鐘を中止", "工事で鐘を移したあと、近隣から苦情"),
-         ("静岡県牧之原市 大澤寺", "2014年から、昼間に鐘を撞く", "いったんやめて、昼に再開。多い年は300人近くが集まる"),
-         ("沖縄県那覇市", "2018年に、中止や時間短縮", "人手不足による中止、小さな鐘への切り替えも"))
+CASES = (("東京都小金井市 千手院", "2014年から、除夜の鐘を中止", "工事で鐘を移したあと、", "近隣から苦情"),
+         ("静岡県牧之原市 大澤寺", "2014年から、昼間に撞く", "いったんやめて、昼に再開。", "多い年は、300人近くが集まる"),
+         ("沖縄県那覇市", "2018年に、中止や短縮", "人手不足による中止や、", "小さな鐘への切り替えも"))
 
 
 def build(ch):
@@ -30,165 +30,171 @@ def build(ch):
 
     def sealed(c, t):
         c.bg(bg)
-        c.rect(420, 200, 1500, 760, PANEL, 1, 22, WHITE, 4)
-        c.text(960, 330, "除夜の鐘が聞こえる人の割合", 50, SILVER, "bold", "mm")
-        c.text(700, 560, "東京都は 全国", 72, WHITE, "serif", "mm")
-        c.rect(1010, 460, 1260, 660, SILVER, 1, 12)
-        c.text(1135, 560, "？", 150, PANEL, "black", "mm")
-        c.text(1350, 560, "位", 72, WHITE, "serif", "mm")
+        c.rect(260, 150, 1660, 820, PANEL, 1, 22, WHITE, 4)
+        c.text(960, 270, "除夜の鐘が聞こえる人の割合", 84, SILVER, "bold", "mm")
+        c.text(700, 560, "東京都は 全国", 110, WHITE, "serif", "mm")
+        c.rect(1110, 430, 1390, 690, SILVER, 1, 14)
+        c.text(1250, 560, "？", 220, PANEL, "black", "mm")
+        c.text(1480, 560, "位", 110, WHITE, "serif", "mm")
 
     def model(c, t):
         c.bg(bg)
-        c.heading("計算し直す条件", 90, 64, 66)
-        for x, s, sub, tt in ((400, "人口密度", "街を4つに分ける", ch.at(1, "人口密度")), (960, "夜の騒音", "街ごとに変える", ch.at(1, "夜の騒音")),
-                              (1520, "建物の遮音", "街ごとに変える", ch.at(1, "建物の遮音"))):
-            a = ramp(t, tt)
-            c.text(x, 640, s, 60, WHITE, "serif", "mm", a)
-            c.text(x, 715, sub, 34, SILVER, "bold", "mm", a)
+        c.heading("計算し直す条件", 80, 40, 88)
+        a = [ch.at(1, w) for w in ("人口密度", "夜の騒音", "建物の遮音")]
+        for x, s, sub, tt in ((330, "人口密度", "街を4つに分ける", a[0]), (960, "夜の騒音", "街ごとに変える", a[1]), (1590, "建物の遮音", "街ごとに変える", a[2])):
+            c.text(x, 700, s, 104, WHITE, "serif", "mm", ramp(t, tt))
+            c.text(x, 820, sub, 68, SILVER, "bold", "mm", ramp(t, tt))
         for k in range(16):
-            c.person(400 + (k % 4 - 1.5) * 74, 340 + (k // 4 - 1.5) * 74, 30, SILVER, ramp(t, ch.at(1, "人口密度")))
-        c.illust("meiwaku_bike_souon_night", 960, 500, 240, ramp(t, ch.at(1, "夜の騒音")))
-        c.illust("window_nijumado_snow", 1520, 500, 240, ramp(t, ch.at(1, "建物の遮音")))
+            c.person(330 + (k % 4 - 1.5) * 88, 390 + (k // 4 - 1.5) * 88, 36, SILVER, ramp(t, a[0]))
+        c.illust("meiwaku_bike_souon_night", 960, 530, 270, ramp(t, a[1]))
+        c.illust("window_nijumado_snow", 1590, 530, 270, ramp(t, a[2]))
 
     def hear(c, t):
+        """屋外と家の中を 1 つずつ。数を 2 つ並べると字が小さくなるので、分けて出す。"""
         c.bg(bg)
         q = t >= ch.at(4) - 0.2
-        c.heading("鐘を撞く寺が 4分の1 だけなら" if q else "すべての寺が鐘を撞くなら", 90, 60, 66)
-        L = 5 if q else 2
-        t1 = ch.at(5, "屋外") if q else ch.at(2, "屋外")
-        t2 = ch.at(5, "家の中") if q else ch.at(3)
+        t5 = ch.at(5, "真ん中の値")
+        if q and t < t5 - 0.1:
+            u = ramp(t, ch.at(5, "4分の1"))
+            c.heading("鐘を撞く寺が、4分の1だけなら" if t >= ch.at(5) - 0.2 else "鐘つき堂のない寺も、撞かない寺もある", 80, 40, 88)
+            for i in range(4):
+                c.bell(300 + i * 440, 790, 480, mix(INDOOR, CARD, u if i else 0))
+            return
+        ins = t >= (ch.at(5, "家の中") if q else ch.at(3)) - 0.2
+        c.heading("4分の1の寺だけが撞くなら" if q else "すべての寺が鐘を撞くなら", 80, 36, 80)
+        J_ = [[J[f"{k}{v}"] * 100 for v in (90, 85, 95)] for k in ("out", "in")]
         # 4 分の 1 の寺だけが撞く場合は trial/03_distance.py の値 (trial/out/gsi_summary.json)
-        full = [[J[f"{k}{v}"] * 100 for v in (90, 85, 95)] for k in ("out", "in")]
-        o, n = ((27.4, 16.5, 41.7), (8.2, 3.3, 18.8)) if q else full
-        for x, lab, (mid, lo, hi), col, tt, ts in ((230, "屋外で聞こえる", o, BELL, t1, t1 + 1.6 if q else ch.at(2, "33.4")),
-                                                   (1080, "家の中で聞こえる", n, INDOOR, t2, t2 + 1.6 if q else ch.at(3, "11.2"))):
-            u, w = grow(t, tt, 1.4), grow(t, ts, 1.0)
-            c.waffle(x, 170, 44, round(mid * u), col, round(mid * u + (hi - mid) * w))
-            c.text(x + 470, 230, lab, 40, SILVER, alpha=ramp(t, tt), stroke=0)
-            c.text(x + 470, 300, f"{mid:.1f}%", 100, WHITE, "black", "la", ramp(t, tt))
-            c.text(x + 470, 440, "鐘の音の幅を入れると", 32, SILVER, alpha=ramp(t, ts))
-            c.text(x + 470, 485, f"{lo:.1f}〜{hi:.1f}%", 52, WHITE, "black", "la", ramp(t, ts))
-        if q:
-            c.text(960, 740, "鐘つき堂のない寺、大みそかに撞かない寺もある", 48, WHITE, "bold", "mm", ramp(t, ch.at(4)))
-        c.text(960, 820, "日本人を100人とすると。鐘の音は、濃い色が 90dB、薄い色が 95dB の場合。幅は 85〜95dB（鐘から5m）。", 30, MUTED, "bold", "mm")
+        mid, lo, hi = (((27.4, 16.5, 41.7), (8.2, 3.3, 18.8)) if q else J_)[ins]
+        col = INDOOR if ins else BELL
+        tt = (ch.at(5, "家の中だと") if ins else ch.at(5, "屋外で")) if q else (ch.at(3, "真ん中") if ins else ch.at(2, "真ん中"))
+        ts = tt + 1.2 if q else (ch.at(3, "11.2") if ins else ch.at(2, "33.4"))
+        u, w = grow(t, tt, 1.4), grow(t, ts, 1.0)
+        c.waffle(90, 160, 68, round(mid * u), col, round(mid * u + (hi - mid) * w))
+        c.text(850, 215, "家の中で聞こえる日本人" if ins else "屋外で聞こえる日本人", 84, WHITE, "bold", "lm")
+        c.number(836, 560, f"{mid:.1f}", "%", 320, col, ramp(t, tt), unit_size=130)
+        c.number(846, 800, f"{lo:.1f}〜{hi:.1f}", "%", 160, WHITE, ramp(t, ts), pre="幅")
+        c.note("日本人を100人とした図。薄い色は、幅の上の端まで", 90, 880)
 
     def sens(c, t):
         c.bg(bg)
-        c.heading("仮定を変えると、全国の割合はどれだけ動く？", 90, 60, 60)
-        x0, w = 260, 1400
-        c.text(x0, 200, "屋外で除夜の鐘が聞こえる日本人の割合", 38, SILVER)
+        c.heading("仮定を変えると、全国の割合は？", 80, 36, 80)
+        x0, w = 230, 1460
+        c.text(90, 180, "屋外で除夜の鐘が聞こえる日本人", 60, SILVER, "bold", "lm")
         for k in range(0, 101, 20):
             x = x0 + w * k / 100
-            c.line([(x, 270), (x, 645)], CARD, 3)
-            c.text(x, 680, f"{k}%", 34, MUTED, "bold", "mm")
+            c.line([(x, 230), (x, 580)], CARD, 3)
+            c.text(x, 620, f"{k}%", 56, SILVER, "bold", "mm")
         t1 = ch.at(6, "屋外で")
         u = grow(t, t1, 1.6)
-        for y, lab, lo, hi in ((290, "鐘の音 85dB", 20, 54), (410, "鐘の音 90dB", 31, 71), (530, "鐘の音 95dB", 47, 85)):  # trial/08_sensitivity.py
+        for y, lab, lo, hi in ((236, "鐘85dB", 20, 54), (352, "鐘90dB", 31, 71), (468, "鐘95dB", 47, 85)):  # trial/08_sensitivity.py
             mid = (lo + hi) / 2
             a, b = mid - (mid - lo) * u, mid + (hi - mid) * u
-            c.rect(x0 + w * a / 100, y, x0 + w * b / 100, y + 96, BELL, ramp(t, t1), 14)
-            c.text(x0 + w * mid / 100, y + 48, lab, 40, PANEL, "black", "mm", ramp(t, t1 + 0.5))
-        c.text(960, 790, "2割台から8割台まで動く。1つの数字には言い切れない", 48, WHITE, "bold", "mm", ramp(t, ch.at(6, "1つの数字")))
-        c.note("街を分ける人口密度の区切りを、半分から2倍まで変えた計算。すべての寺が撞く場合。", 90)
+            c.rect(x0 + w * a / 100, y, x0 + w * b / 100, y + 104, BELL, ramp(t, t1), 14)
+            c.text(x0 + w * mid / 100, y + 52, lab, 68, PANEL, "black", "mm", ramp(t, t1 + 0.5))
+        c.text(960, 750, "2割台〜8割台", 170, WHITE, "black", "mm", ramp(t, ch.at(6, "2割台")), 5)
+        c.note("街を分ける人口密度の区切りを、半分から2倍まで変えた計算", 960, 880, anchor="mm")
 
     def robust(c, t):
         c.bg(bg)
-        c.text(960, 350, "仮定を変えても、ほとんど動かないもの", 56, SILVER, "bold", "mm")
-        c.text(960, 530, "東京都の順位", 150, WHITE, "serif", "mm", ramp(t, ch.at(7, "東京都の順位")), 6)
+        c.text(960, 300, "仮定を変えても、ほとんど動かない", 96, SILVER, "bold", "mm")
+        c.text(960, 550, "東京都の順位", 230, WHITE, "serif", "mm", ramp(t, ch.at(7, "東京都の順位")), 6)
 
     def tokyo(c, t):
         t1, t2, t3, t4 = ch.at(8, "夜の騒音"), ch.at(8, "19.4"), ch.at(9), ch.at(9, "全国46位")
         c.wipe(near, loud, W * ease((t - t1) / 2.2))
-        c.shade("l", 860, 0.95)
+        c.shade("l", 1100, 0.95)
+        c.heading("東京都", 90, 36, 120)
         after = t > t1 + 0.6
-        c.heading("東京都", 90, 60, 100)
-        c.text(94, 215, "1km以内に寺がある人", 36, SILVER)
-        c.number(88, 354, "93.0", "%", 110, TEMPLE)
-        c.text(470, 340, "全国6位", 56, WHITE, "black", "ls")
-        c.text(94, 434, "屋外で除夜の鐘が聞こえる人", 36, SILVER, alpha=ramp(t, t2 - 0.4))
-        if t > t2 - 0.4:
-            v = 93 + (P["13"]["out90"] * 100 - 93) * grow(t, t2 - 0.4, 1.4)
-            c.number(88, 610, f"{v:.1f}", "%", 160, BELL)
-        c.text(94, 636, f"東京23区に限ると {tokyo23['out90'] * 100:.1f}%", 38, WHITE, alpha=ramp(t, t3))
-        a = ramp(t, t4)
-        c.rect(90, 694, 640, 834, RED, a, 14)
-        c.text(365, 764, "全国46位", 100, WHITE, "black", "mm", a)
-        c.text(94, 846, "仮定を変えても 45〜47位", 40, WHITE, alpha=ramp(t, ch.at(10, "45位")), stroke=4)
-        c.legend(LEGEND_SOUND if after else LEGEND_DIST, 1480, 60, 24)
+        out_ = f"{P['13']['out90'] * 100:.1f}"
+        if t < t2 - 0.4:
+            c.text(94, 230, "1km以内に寺がある人", 72, SILVER)
+            c.number(84, 560, "93.0", "%", 280, TEMPLE, unit_size=110)
+            c.text(90, 700, "全国6位", 160, WHITE, "black", "lm", ramp(t, ch.at(8, "全国6位")))
+        elif t < t3 - 0.2:
+            v = 93 + (P["13"]["out90"] * 100 - 93) * grow(t, t2 - 0.4, 1.2)
+            c.text(94, 230, "屋外で鐘が聞こえる人", 72, SILVER)
+            c.number(84, 560, f"{v:.1f}", "%", 280, BELL, unit_size=110)
+            c.text(90, 700, "5人に1人", 160, WHITE, "black", "lm", ramp(t, ch.at(8, "およそ5人")))
+        else:
+            c.text(94, 215, f"屋外で聞こえる人 {out_}%", 72, WHITE, "bold")
+            c.text(94, 318, "東京23区だけなら", 64, SILVER)
+            c.number(86, 556, f"{tokyo23['out90'] * 100:.1f}", "%", 190, BELL, ramp(t, ch.at(9, "17.6")))
+            a = ramp(t, t4)
+            c.rect(80, 592, 830, 784, RED, a, 16)
+            c.text(455, 688, "全国46位", 164, WHITE, "black", "mm", a)
+            c.text(94, 850, "仮定を変えても 45〜47位", 72, WHITE, "bold", "lm", ramp(t, ch.at(10, "45位")), 4)
+        c.legend(LEGEND_SOUND if after else LEGEND_DIST, 1230 if after else 1430, 30, "" if after else DIST_TITLE)
+
+    def order(c, t, head, rows):
+        c.bg(bg)
+        c.heading(head, 80, 36, 72)
+        c.ranks(t, [(f"{rk}位", P[k]["name"], P[k]["out90"], f"{P[k]['out90'] * 100:.1f}", "%", tt, WHITE if k == "13" else BELL) for rk, k, tt in rows], y=140, pitch=152)
 
     def bottom(c, t):
-        c.bg(bg)
-        c.heading("屋外で除夜の鐘が聞こえる人の割合（下位）", 90, 56, 60)
-        for i, (k, rk, w) in enumerate((("11", 42, "埼玉"), ("12", 43, "千葉"), ("27", 44, "大阪"), ("14", 45, "神奈川"), ("13", 46, ""))):
-            tt = ch.at(11, w) if w else 0
-            row(c, t, 180 + i * 134, rk, k, tt, WHITE if k == "13" else BELL)
+        order(c, t, "屋外で除夜の鐘が聞こえる人（下位）", [(rk, k, ch.at(11, w) if w else 0) for k, rk, w in
+              (("11", 42, "埼玉"), ("12", 43, "千葉"), ("27", 44, "大阪"), ("14", 45, "神奈川"), ("13", 46, ""))])
 
     def top(c, t):
-        c.bg(bg)
-        c.heading("屋外で除夜の鐘が聞こえる人の割合（上位）", 90, 56, 60)
-        for i, (k, w, j) in enumerate((("19", "1位", 12), ("16", "2位", 12), ("32", "3位", 12), ("18", "福井", 13), ("41", "佐賀", 13))):
-            row(c, t, 180 + i * 134, i + 1, k, ch.at(j, w), BELL)
-
-    def row(c, t, y, rk, k, tt, col):
-        a = ramp(t, tt)
-        v = P[k]["out90"]
-        c.text(150, y + 46, f"{rk}位", 46, SILVER, "black", "mm", a)
-        c.text(460, y + 46, P[k]["name"], 54, WHITE, "bold", "rm", a)
-        c.hbar(500, y, 1080, 92, v, col, grow(t, tt), track=t > tt)
-        c.text(1610, y + 46, f"{v * 100:.1f}%", 60, WHITE, "black", "lm", a)
+        order(c, t, "屋外で除夜の鐘が聞こえる人（上位）", [(i + 1, k, ch.at(j, w)) for i, (k, w, j) in
+              enumerate((("19", "1位", 12), ("16", "2位", 12), ("32", "3位", 12), ("18", "福井", 13), ("41", "佐賀", 13)))])
 
     def flip(c, t):
         c.bg(bg)
-        c.heading("東京都と鹿児島県を、くらべる", 90, 56, 62)
         inn = t >= ch.at(17) - 0.2
-        xs = (380, 940, 1500)
-        ts = (ch.at(15), ch.at(15, "屋外で"), ch.at(17, "東京都が"))
-        for x, s, tt in zip(xs, ("1km以内に寺がある", "屋外で鐘が聞こえる", "家の中で鐘が聞こえる"), ts):
-            c.text(x, 190, s, 40, SILVER, "bold", "mm", 1 if tt == ts[0] else ramp(t, tt))
-        y0, y1 = 810, 300
-        yy = lambda v: y0 - (y0 - y1) * v  # noqa: E731
-        V = {k: [P[k][x] for x in ("w1000", "out90", "in90")] for k in ("13", "46")}
-        for k, col, vals in (("13", SILVER, V["13"]), ("46", BELL, V["46"])):
-            for i in range(3):
-                a = ramp(t, ts[i] + (0.2 if k == "13" else 0))
-                up = (vals[i] > V["46" if k == "13" else "13"][i])
-                if i:
-                    u = grow(t, ts[i], 1.2)
-                    if u > 0:
-                        c.line([(xs[i - 1], yy(vals[i - 1])), (xs[i - 1] + (xs[i] - xs[i - 1]) * u, yy(vals[i - 1] + (vals[i] - vals[i - 1]) * u))], col, 10)
-                c.circle(xs[i], yy(vals[i]), 17, col, a)
-                lab = f"{'東京都' if k == '13' else '鹿児島県'} {vals[i] * 100:.1f}%"
-                if i == 2:
-                    c.text(xs[i] + 34, yy(vals[i]) + (-28 if up else 28), lab, 40, col, "black", "lm", a, 6)
-                else:
-                    c.text(xs[i], yy(vals[i]) + (-46 if up else 48), lab, 44, col, "black", "mm", a, 6)
-        if not inn:
-            c.tag(940, yy(V["46"][1]) - 118, "鹿児島県が、東京都を追い抜く", 40, WHITE, RED, ramp(t, ch.at(15, "追い抜く")))
-        else:
-            c.tag(1660, yy(V["13"][2]) - 124, "順番は、仮定しだい", 40, WHITE, LINE, ramp(t, ch.at(18)))
-        c.note("音の計算は、鐘の音が、鐘から5mで 90dB の場合。", 90)
+        names = {"13": "東京都", "46": "鹿児島県"}
+        cols = {"13": SILVER, "46": BELL}
+        if inn:
+            c.heading("窓を閉めた家の中で聞こえる人", 80, 36, 84)
+            for i, k in enumerate(("13", "46")):
+                y, v, tt = 190 + i * 250, P[k]["in90"], ch.at(17, names[k])
+                c.text(420, y + 90, names[k], 84, WHITE, "bold", "rm", ramp(t, tt))
+                c.hbar(460, y + 15, 760, 150, v / 0.2, cols[k], grow(t, tt), track=t > tt)
+                c.number(1260, y + 170, f"{v * 100:.1f}", "%", 230, WHITE, ramp(t, tt))
+            c.tag(960, 765, "この順番は、仮定しだいで入れ替わる", 80, WHITE, RED_HI, ramp(t, ch.at(18)))
+            return
+        c.heading("東京都と鹿児島県を、くらべる", 80, 36, 76)
+        xs, ts = (590, 1230), (ch.at(15), ch.at(15, "屋外で"))
+        c.text(xs[0], 165, "1km以内に寺がある", 64, SILVER, "bold", "mm")
+        c.text(1500, 165, "屋外で鐘が聞こえる", 64, SILVER, "bold", "mm", ramp(t, ts[1]))
+        yy = lambda v: 790 - 470 * v  # noqa: E731
+        for k in ("13", "46"):
+            v0, v1, u = P[k]["w1000"], P[k]["out90"], grow(t, ts[1], 1.2)
+            a0, a1 = 1 if k == "13" else ramp(t, ts[0]), ramp(t, ts[1] + 0.3)
+            if u > 0:
+                c.line([(xs[0], yy(v0)), (xs[0] + (xs[1] - xs[0]) * u, yy(v0 + (v1 - v0) * u))], cols[k], 12)
+            c.circle(xs[0], yy(v0), 20, cols[k], a0)
+            c.circle(xs[1], yy(v1), 20, cols[k], a1)
+            c.text(540, yy(v0) - 84, names[k], 72, cols[k], "bold", "rm", a0)
+            c.number(540, yy(v0) + 62, f"{v0 * 100:.1f}", "%", 130, WHITE, a0, "r", 64)
+            if k == "46":
+                c.text(1290, yy(v1) - 146, names[k], 72, cols[k], "bold", "lm", a1)
+                c.number(1280, yy(v1) + 50, f"{v1 * 100:.1f}", "%", 190, WHITE, a1)
+            else:
+                c.text(1290, yy(v1) + 10, names[k], 72, cols[k], "bold", "lm", a1)
+                c.number(1530, yy(v1) + 55, f"{v1 * 100:.1f}", "%", 110, WHITE, a1, unit_size=56)
+        c.tag(960, 852, "鹿児島県が、東京都を追い抜く", 76, WHITE, RED_HI, ramp(t, ch.at(15, "追い抜く")))
 
     def cases(c, t):
-        ts = (ch.at(20, "東京都小金井市"), ch.at(21), ch.at(22, "沖縄県"))
-        n = sum(t > x for x in ts)
+        ts = (ch.cut(20), ch.cut(21), ch.cut(22))
+        n = sum(t >= x for x in ts)
         c.bg(bg)
-        c.heading("鐘そのものを止める動き", 90, 60, 66)
-        if n:
-            c.step(n, 3)
-        else:
-            c.illust("joyanokane_obousan", 960, 820, 520)
+        c.heading("鐘そのものを止める動き", 80, 40, 84)
+        if not n:
+            c.illust("joyanokane_obousan", 960, 840, 520)
             return
-        for i, (who, what, whyy) in enumerate(CASES):
-            y, a = 180 + i * 226, ramp(t, ts[i])
-            c.rect(120, y, 1800, y + 200, PANEL, a, 16, WHITE if i == n - 1 else LINE, 3)
-            c.text(170, y + 16, who, 38, SILVER, alpha=a)
-            c.text(170, y + 62, what, 54, WHITE, "black", alpha=a)
-            c.text(170, y + 138, whyy, 34, SILVER, alpha=a)
-            c.bell(1680, y + 166, 130, SILVER if i else CARD, a)
-            if i == 0:
-                c.line([(1625, y + 40), (1735, y + 170)], RED_HI, 10, a)
+        c.step(n, 3)
+        who, what, why1, why2 = CASES[n - 1]
+        t0 = ts[n - 1]
+        c.rect(80, 180, 1840, 890, PANEL, 1, 18, LINE, 3)
+        c.text(140, 270, who, 76, SILVER, "bold", "lm")
+        c.text(130, 430, what, 108, WHITE, "black", "lm", ramp(t, t0 + 1.0))
+        c.text(140, 620, why1, 76, WHITE, "bold", "lm", ramp(t, t0 + 1.8))
+        c.text(140, 740, why2, 76, WHITE, "bold", "lm", ramp(t, t0 + 2.4))
+        c.bell(1660, 850, 290, SILVER if n > 1 else CARD)
+        if n == 1:
+            c.line([(1530, 580), (1790, 850)], RED_HI, 16)
 
-    return [(0, sealed, MODEL), (ch.cut(1), model, f"{MODEL}  |  {CREDIT_IRA}"), (ch.cut(2), hear, MODEL), (ch.cut(6), sens, MODEL),
+    return [(0, sealed, MODEL), (ch.cut(1), model, f"{MODEL}  |  {CREDIT_IRA}"), (ch.cut(2), hear, MODEL + "  |  真ん中は、鐘の音が鐘から5mで90dBの場合。幅は85〜95dB"), (ch.cut(6), sens, MODEL),
             (ch.cut(7), robust, MODEL), (ch.cut(8), tokyo, CREDIT_MAP), (ch.cut(11), bottom, MODEL), (ch.cut(12), top, MODEL),
             (ch.cut(14), flip, MODEL), (ch.cut(19), cases, CREDIT_IRA),
             (ch.cut(20), cases, f"{NIKKEI}  |  弁護士ドットコム「近所からの苦情で「除夜の鐘」を自粛する寺も…」（2017年12月31日）"),
