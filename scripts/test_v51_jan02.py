@@ -3,6 +3,7 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest import mock
 
 import v51_jan02 as jan02
 from PIL import Image, ImageChops
@@ -31,6 +32,11 @@ class Jan02(unittest.TestCase):
                         tile = sheet.crop((384 * i, 0, 384 * (i + 1), 216))
                         small = im.resize(tile.size, Image.Resampling.LANCZOS)
                         self.assertIsNone(ImageChops.difference(tile, small).getbbox())
+
+    def test_archive_headline_is_a_whole_question(self):
+        with mock.patch.object(jan02.v51, "paper") as paper:
+            jan02.archive()
+        self.assertEqual(paper.call_args.args[:2], ("箱根駅伝", "なぜ壁？"))
 
     def test_mystery_seal_sits_on_a_light_ground(self):
         # 印 (中心 (95, 630)、幅 125) のすぐ外側が、緑の山のままだと読めない。

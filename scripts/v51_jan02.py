@@ -25,7 +25,7 @@ def archive():
     art = v5.module(v5.EPISODE / "packaging/thumbs.py").profile_art(
         800, 668, "#dcebe3", "#3d6b58", ROUTE
     )
-    return v51.paper("箱根駅伝", "なぜ壁が", art, seal=(533, 104))
+    return v51.paper("箱根駅伝", "なぜ壁？", art, seal=(533, 104))
 
 
 def observation():
