@@ -5,11 +5,12 @@
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from thumbnail_v5 import INK, LANCZOS, RED, ROOT, SANS, SERIF, SIZE, fade, save_set, stamp
+from thumbnail_v5 import INK, LANCZOS, ROOT, SANS, SERIF, SIZE, fade, save_set, stamp
 
-__all__ = ["INK", "RED", "GLOW", "ROOT", "SIZE", "fit", "paper", "observe", "ask", "label", "save_set"]
+__all__ = ["INK", "RED", "YELLOW", "ROOT", "SIZE", "fit", "paper", "observe", "ask", "label", "save_set"]
 
-GLOW = "#ff6452"
+RED = "#e60000"  # 明るい背景の強調
+YELLOW = "#ffe600"  # 暗い背景の強調
 DARK = "#191918"
 MIN_HEADLINE = 150  # 1280 幅での px。一覧の幅 168 px に縮めて約 20 px
 MIN_LABEL = 72
@@ -24,7 +25,7 @@ def fit(s, width, size, font=SANS):
 
 
 def paper(first, second, figure):
-    """A 調査記録。右の列 first (墨) と左の列 second (朱) を縦書きにする。各 4 文字まで。"""
+    """A 調査記録。右の列 first (墨) と左の列 second (真っ赤) を縦書きにする。各 4 文字まで。"""
     if max(len(first), len(second)) > 4:
         raise ValueError("縦書きは 1 列 4 文字まで")
     noise = np.random.default_rng(20).normal(0, 4, (720, 1280, 1))
@@ -42,7 +43,7 @@ def paper(first, second, figure):
 
 
 def observe(im, *lines, font=SERIF):
-    """B 異変観測。左に 2 行まで。最後の行が朱。主役は画の右側 (x 900 以上) に置く。"""
+    """B 異変観測。左に 2 行まで。最後の行が真っ黄色。主役は画の右側 (x 900 以上) に置く。"""
     if not 1 <= len(lines) <= 2:
         raise ValueError("見出しは 2 行まで")
     im = fade(im.convert("RGB").resize(SIZE, LANCZOS))
@@ -51,7 +52,7 @@ def observe(im, *lines, font=SERIF):
     for i, s in enumerate(lines):
         last = i == len(lines) - 1
         size = fit(s, 860, 250 if last else 200, font)
-        d.text((38, y), s, GLOW if last else "white", ImageFont.truetype(font, size), anchor="lt",
+        d.text((38, y), s, YELLOW if last else "white", ImageFont.truetype(font, size), anchor="lt",
                stroke_width=10, stroke_fill=DARK)
         y += size + 40
     stamp(im, centre=(105, 630), size=125, color=(243, 63, 47))
