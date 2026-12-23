@@ -17,7 +17,7 @@ v = C.chapter_voice(7)
 T, J, Z = v.T, C.J(), C.Z()
 JP = C.Cam(37.9, 137.3, 47, 1250, 540)
 KYU = C.Cam(31.47, 130.86, 1050, 1250, 540)
-PAC = C.Cam(30.3, 138.0, 62, 1100, 500)
+PAC = C.Cam(30.3, 138.0, 62, 990, 430)
 MT = (J['farthest'][0]['lon'], J['farthest'][0]['lat'])
 ONJUKU, SHIMODA = tuple(J['station_xy']['御宿']), tuple(J['station_xy']['伊豆急下田'])
 CHICHI = (142.19375, 27.0958)
@@ -54,7 +54,7 @@ def cars(t, s):
         big(d, (W / 2, 420), '1つ目は', 90, anchor='mm')
         big(d, (W / 2, 620), '車', 300, C.WHITE, C.ramp(s, 0.5, 0.2), 'mm')
         return im
-    label(d, (110, 170), '1世帯あたりの自家用乗用車（2025年3月末）', 48)
+    label(d, (110, 170), '1世帯あたりの自家用乗用車（2025年3月末）', 56)
     items = [('東京都', 0.405, C.WHITE, 1.0, (t - t_tokyo - 0.3) / 1.0), ('福井県', 1.670, C.FAR, C.ramp(t, t_fukui), (t - t_fukui - 0.6) / 1.2),
              ('全国の平均', 1.009, C.SOFT, C.ramp(t, t_avg), (t - t_avg - 0.3) / 1.0)]
     C.rows(d, items, y=270, h=96, gap=56, vmax=2.0, unit='台', fmt='{:.3f}', name_w=420)
@@ -62,8 +62,8 @@ def cars(t, s):
     if t < t_1996:
         big(d, (110, 770), '福井県は東京都の 4.1 倍', 84, C.FAR, a)
     else:
-        label(d, (110, 760), '全国で、1世帯に1台に届いた年', 48)
-        big(d, (1000, 730), '1996年', 120, a=C.ramp(t, v.at('1996年')))
+        label(d, (110, 760), '全国で、1世帯に1台に届いた年', 56)
+        big(d, (1000, 700), '1996年', 160, a=C.ramp(t, v.at('1996年')))
     return im
 
 
@@ -75,19 +75,19 @@ def bus(t, s):
         big(d, (W / 2, 420), '2つ目は', 90, anchor='mm')
         big(d, (W / 2, 620), 'バス', 300, C.WHITE, C.ramp(s, 0.5, 0.2), 'mm')
         return im
-    label(d, (110, 170), '北海道 白糠線がバスに替わったとき（1983年、模式図）', 46)
-    x0, x1 = 240, 1480
+    label(d, (110, 170), '北海道 白糠線がバスに替わったとき（1983年、模式図）', 56)
+    x0, x1 = 300, 1480
     tb = v.at('29か所のバス停')
     for y, n, cnt, col, t0, r in ((360, '鉄道', 7, C.GONE, v.at('7つの駅'), 20), (620, 'バス', 29, C.WHITE, tb, 13)):
         a = C.ramp(t, t0 - 0.3)
         d.line((x0, y, x1, y), fill=C.rgba(col, a), width=6)
-        label(d, (110, y), n, 52, a=a, anchor='lm')
+        label(d, (110, y), n, 56, a=a, anchor='lm')
         k = int(cnt * C.ease((t - t0) / 1.4))
         for i in range(k):
             x = x0 + (x1 - x0) * i / (cnt - 1)
             d.ellipse((x - r, y - r, x + r, y + r), fill=C.rgba(col))
         big(d, (x1 + 60, y), f'{k}', 120, col, a, 'lm')
-        label(d, (x1 + 60 + (80 if cnt == 7 else 150), y + 10), '駅' if cnt == 7 else 'か所', 48, a=a, anchor='lm')
+        label(d, (x1 + 60 + (80 if cnt == 7 else 150), y + 10), '駅' if cnt == 7 else 'か所', 56, a=a, anchor='lm')
     if t >= t_trip:
         big(d, (240, 730), '1日 3往復', 100, C.GONE, C.ramp(t, t_trip))
         big(d, (900, 730), '→  4往復', 100, C.WHITE, C.ramp(t, v.at('4往復に')))
@@ -100,29 +100,29 @@ def summary(t, s):
     d = C.draw(im)
     if t >= t_a1:
         C.path(d, PAC, C.arc(ONJUKU, MT), C.FAR, 8, C.ease((t - t_a1) / 1.6))
-        C.pin(d, *PAC.pt(MT), '南鳥島', side='l', a=C.ramp(t, t_a1 + 1.4), col=C.FAR, size=44, dot=12)
+        C.pin(d, *PAC.pt(MT), '南鳥島', side='l', a=C.ramp(t, t_a1 + 1.4), col=C.FAR, size=56, dot=12)
     if t >= t_a2:
         C.path(d, PAC, C.arc(SHIMODA, CHICHI), C.FAR_SOFT, 6, C.ease((t - t_a2) / 1.0))
-        C.pin(d, *PAC.pt(CHICHI), '小笠原村', side='r', a=C.ramp(t, t_a2 + 0.8), col=C.FAR, size=44, dot=12)
+        C.pin(d, *PAC.pt(CHICHI), '小笠原村', side='r', a=C.ramp(t, t_a2 + 0.8), col=C.FAR, size=56, dot=12)
     if t >= t_a3:
         x, y = PAC.pt(KANOYA['centre'])
         r = 22 + 30 * (1 - C.ramp(t, t_a3, 0.6))
         d.ellipse((x - r, y - r, x + r, y + r), outline=C.rgba(C.FAR), width=6)
-        C.pin(d, x, y, '鹿屋市', side='d', a=C.ramp(t, t_a3 + 0.4), col=C.FAR, size=44, dot=12)
-    C.shade(im, (40, 520, 1000, 915), 0.9)
+        C.pin(d, x, y, '鹿屋市', side='u', a=C.ramp(t, t_a3 + 0.4), col=C.FAR, size=56, dot=12)
+    C.shade(im, (40, 415, 1060, 922), 0.92)
     d = C.draw(im)
-    label(d, (80, 150), '日本でいちばん駅から遠い', 52)
+    label(d, (80, 150), '日本でいちばん駅から遠い', 56)
     if t < t_a1:
         big(d, (80, 240), '答えは 3つ', 130, a=C.ramp(s, 0.4, 0.3))
         for i in range(3):
-            label(d, (90, 596 + i * 124), f'{i + 1}', 60, C.MUTED, C.ramp(s, 0.8 + 0.4 * i), 'lm')
+            label(d, (90, 500 + i * 162), f'{i + 1}', 84, C.MUTED, C.ramp(s, 0.8 + 0.4 * i), 'lm')
     rows = [(t_a1, '人がいる場所', '南鳥島', '1,785 km'), (t_a2, '住民が暮らす町', '小笠原村', '約900 km'), (t_a3, '人口10万人を超える市', '鹿屋市', '平均22.6 km')]
     for i, (tt, a_, b_, c_) in enumerate(rows):
         a = C.ramp(t, tt)
-        y = 536 + i * 124
-        label(d, (80, y), a_, 38, C.SOFT, a)
-        big(d, (80, y + 46), b_, 60, a=a)
-        big(d, (960, y + 46), c_, 60, C.FAR, a, 'ra')
+        y = 422 + i * 164
+        label(d, (80, y), a_, 56, C.SOFT, a)
+        big(d, (80, y + 58), b_, 80, a=a)
+        big(d, (1030, y + 58), c_, 80, C.FAR, a, 'ra')
     return im
 
 
@@ -134,7 +134,7 @@ def home(t, s):
     label(d, (90, 190), 'あなたの家から', 60)
     label(d, (90, 270), 'いちばん近い駅まで', 60)
     big(d, (80, 370), '何 km？', 190, C.FAR, C.ramp(t, v.at('何キロ')))
-    C.legend(d, 100, 720, [(C.WHITE, '駅から 1 km 未満', 'dot'), (C.FAR, '10 km 以上', 'dot')], 40)
+    C.legend(d, 100, 720, [(C.WHITE, '駅から 1 km 未満', 'dot'), (C.FAR, '10 km 以上', 'dot')], 56)
     return im
 
 
@@ -151,7 +151,7 @@ def outro(t, s):
         big(d, (80, 400), '高評価', 100, a=C.ramp(t, v.at('高評価')))
         label(d, (90, 570), 'よろしくお願いします', 56, a=C.ramp(t, v.at('よろしく')))
     else:
-        label(d, (90, 230), '調べてほしい地理のアイデアは', 50)
+        label(d, (90, 230), '調べてほしい地理のアイデアは', 56)
         big(d, (80, 330), 'コメント欄へ', 120, C.FAR, C.ramp(t, v.at('ぜひコメント欄')))
     return im
 

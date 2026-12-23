@@ -23,6 +23,8 @@ $P/body/join.sh                                # つなぎ直す
 - 語り: `script.md` の「- 「...」」の行。画の中の時刻は、語りの一部の言葉 (`v.at('...')`) か行の番号 (`v.T[i]`) に合わせてある。`v.at` の言葉を消すと、描画は黙ってずれずに止まる。行を足したり抜いたりしたら、`v.T[i]` を使っている章 (6 章、7 章、冒頭) の番号を見直す。
 - 読み間違い: `body/narration.py` の RESPELL (表記の置き換え) と KANA (読みの置き換え)。全行の読みは `body/out/kana_all.txt` に出る。合成のあとに必ず全行を読む。
 - 色、字幕、出典の帯、地図の部品: `body/common.py`。変えたら冒頭と全部の章を描き直す。
+- 文字の大きさ: 字幕は 80 px の 1 行。長い文は `common.py` の `chunks` が句読点で分け、`quiet` が声の切れ目に合わせる。図の中の文字は 56 px より小さいと止まる。
+- 描き出す前に `python3 body/chNN/render.py --check` で、文字の重なり、はみ出し、字幕の裏に入った文字が 0 件かを確かめる。字幕の分け方のテストは `cd body && python3 -m unittest test_common`。
 - 動画の題を画面に出す所: `body/common.py` の QUESTION だけ (冒頭が使う)。
 
 ## 色の意味

@@ -65,7 +65,7 @@ def had(t, s):
     """鹿屋市には、かつて駅があった。"""
     cam = C.move(WIDE, OSUMI, s / 2.2)
     im, d = osumi_map(cam, 0)
-    C.pin(d, *cam.pt(KANOYA_ST), '鹿屋', side='d', a=C.ramp(s, 1.6), col=C.GONE, size=46, dot=12)
+    C.pin(d, *cam.pt(KANOYA_ST), '鹿屋', side='d', a=C.ramp(s, 1.6), col=C.GONE, size=56, dot=12)
     label(d, (90, 190), '鹿屋市には', 64)
     big(d, (80, 290), 'かつて', 120)
     big(d, (80, 440), '駅があった', 120, C.GONE, C.ramp(s, 1.4, 0.2))
@@ -77,11 +77,11 @@ def line(t, s):
     u = C.ease((t - v.at('志布志から鹿屋')) / 4.6)
     im, d = osumi_map(OSUMI, u)
     for p, n, sd, k in ((SHIBUSHI, '志布志', 'r', '志布志から鹿屋'), (KANOYA_ST, '鹿屋', 'd', '鹿屋を通って'), (KOKUBU, '国分', 'r', '国分まで')):
-        C.pin(d, *OSUMI.pt(p), n, side=sd, a=C.ramp(t, v.at(k)), col=C.GONE, size=46, dot=12)
+        C.pin(d, *OSUMI.pt(p), n, side=sd, a=C.ramp(t, v.at(k)), col=C.GONE, size=56, dot=12)
     C.shade(im, (40, 150, 760, 620), 0.8)
     d = C.draw(im)
     label(d, (90, 190), '国鉄 大隅線', 64)
-    big(d, (80, 290), f'{98.3 * u:.1f} km', 150, C.GONE)
+    big(d, (80, 290), f'{98.3 * u:.1f} km', 160, C.GONE)
     label(d, (90, 500), '志布志 〜 国分', 56)
     return im
 
@@ -118,11 +118,11 @@ def density(t, s):
     """線引きは輸送密度 4,000 人。白糠線は 94 人。棒は 0 から。"""
     im = C.backdrop().copy()
     d = C.draw(im)
-    label(d, (110, 170), '輸送密度（1日1キロあたりの利用者）', 50)
-    x0, x1, y0 = 320, 1500, 840
-    px = lambda val: y0 - 420 * val / 4000
+    label(d, (110, 170), '輸送密度（1日1キロあたりの利用者）', 56)
+    x0, x1, y0 = 320, 1500, 800
+    px = lambda val: y0 - 400 * val / 4000
     d.line((x0, y0, x1, y0), fill=C.rgba(C.SOFT), width=4)
-    label(d, (x0 - 30, y0), '0', 44, C.SOFT, anchor='rm')
+    label(d, (x0 - 30, y0), '0', 56, C.SOFT, anchor='rm')
     u = C.ease(s / 1.4)
     yl = px(4000)
     d.line((x0, yl, x0 + (x1 - x0) * u, yl), fill=C.rgba(C.WHITE), width=8)
@@ -131,9 +131,9 @@ def density(t, s):
     if t > ts:
         q = C.ease((t - v.at('輸送密度が、わずか')) / 1.2)
         d.rectangle((560, px(94 * q) - 4, 860, y0), fill=C.rgba(C.GONE))
-        label(d, (710, y0 + 50), '白糠線（北海道）', 50, anchor='mm')
-        big(d, (900, y0 - 30), f'{94 * q:.0f}人', 150, C.GONE, C.ramp(t, v.at('輸送密度が、わずか')), 'ls')
-        label(d, (1260, 600), '1983年 廃止', 50, C.SOFT, C.ramp(t, ts))
+        label(d, (710, y0 + 50), '白糠線（北海道）', 56, anchor='mm')
+        big(d, (900, y0 - 30), f'{94 * q:.0f}人', 160, C.GONE, C.ramp(t, v.at('輸送密度が、わずか')), 'ls')
+        label(d, (1260, 600), '1983年 廃止', 56, C.SOFT, C.ramp(t, ts))
     return im
 
 
@@ -141,7 +141,7 @@ def cost(t, s):
     """100 円を稼ぐのに 3,000 円以上。同じ物差しの 2 本の棒。"""
     im = C.backdrop().copy()
     d = C.draw(im)
-    label(d, (110, 170), '白糠線の収入と経費（1982年度）', 50)
+    label(d, (110, 170), '白糠線の収入と経費（1982年度）', 56)
     C.rows(d, [('収入', 100, C.WHITE, 1, s / 0.8), ('経費', 3000, C.GONE, C.ramp(s, 1.0), (s - 1.0) / 1.6)], y=330, h=120, gap=110, vmax=3200, unit='円', name_w=260, size=64)
     label(d, (1500, 720), '以上', 56, C.GONE, C.ramp(s, 2.6))
     return im
@@ -157,12 +157,12 @@ def lines83(t, s):
     for i in range(n):
         x, y = 880 + (i % 12) * 80, 250 + (i // 12) * 84
         d.rounded_rectangle((x, y, x + 60, y + 60), 8, fill=C.rgba(C.GONE if i < m else C.RAIL))
-    label(d, (110, 190), '国鉄から切り離された路線', 50)
+    label(d, (110, 190), '国鉄やJRから離れた路線', 56)
     big(d, (100, 280), f'{n}', 230)
     a = C.ramp(t, t2)
-    label(d, (110, 600), 'バスに替わった路線', 50, C.GONE, a)
+    label(d, (110, 600), 'バスに替わった路線', 56, C.GONE, a)
     big(d, (100, 670), f'{m}', 170, C.GONE, a)
-    label(d, (880, 846), f'鉄道で残った路線 {83 - 45}', 50, C.RAIL, C.ramp(t, t2 + 2.0))
+    label(d, (880, 832), f'鉄道で残った路線 {83 - 45}', 56, C.RAIL, C.ramp(t, t2 + 2.0))
     return im
 
 
@@ -175,7 +175,7 @@ def not_only(t, s):
     label(d, (90, 190), '鉄道が消えた理由は', 60)
     big(d, (80, 290), '国鉄の赤字', 110)
     big(d, (80, 430), 'だけではない', 110, C.GONE, C.ramp(s, 2.0, 0.2))
-    C.legend(d, 100, 800, [(C.GONE, '廃線として地図に残る線', 'line')], 40)
+    C.legend(d, 100, 800, [(C.GONE, '廃線として地図に残る線', 'line')], 56)
     return im
 
 
@@ -192,7 +192,7 @@ def sunen(t, s):
     for c in ('御前崎市', '牧之原市'):
         C.shape(d, cam, C.city(c)['rings'], line=C.FAR, w=5)
         x, y = cam.pt(C.city(c)['centre'])
-        label(d, (x, y), c, 46, anchor='mm', a=C.ramp(t, v.at(c)))
+        label(d, (x, y), c, 56, anchor='mm', a=C.ramp(t, v.at(c)))
     g = C.ease((t - v.at('1970年に全線')) / 2.0) if t > t2 else 0
     C.path(d, cam, SUN, C.GONE, 8, C.ease((t - v.at('静岡鉄道の')) / 2.6))
     if g > 0:
@@ -201,10 +201,10 @@ def sunen(t, s):
     C.shade(im, (40, 150, 800, 900), 0.84)
     d = C.draw(im)
     label(d, (90, 190), '静岡鉄道', 60)
-    big(d, (80, 280), '駿遠線', 150, C.GONE)
+    big(d, (80, 280), '駿遠線', 160, C.GONE)
     if t > t2:
-        C.timeline(d, 170, 660, 650, 1948, 1970, [(1948, '全通'), (1970, '全線廃止')], (t - t2 - 0.3) / 3.2, size=48)
-    label(d, (90, 830), '線は主な駅を結んだ模式図', 40, C.SOFT)
+        C.timeline(d, 170, 660, 650, 1948, 1970, [(1948, '全通'), (1970, '全線廃止')], (t - t2 - 0.3) / 3.2, size=56)
+    label(d, (90, 830), '線は主な駅を結んだ模式図', 56, C.SOFT)
     return im
 
 
@@ -221,24 +221,24 @@ def towada(t, s):
     g = C.ease((t - v.at('2012年に廃止')) / 1.8)
     for i, r in enumerate(TOW):
         C.path(d, cam, r, C.GONE, 8, dash=(16, 12) if (i + 1) / len(TOW) <= g else None)
-    C.pin(d, *cam.pt(TOWADASHI), '十和田市駅', side='d', a=C.ramp(s, 1.2), col=C.GONE, size=42, dot=11)
-    C.pin(d, *cam.pt(MISAWA), '三沢駅', side='d', a=C.ramp(s, 1.6), col=C.RAIL, size=42, dot=11)
+    C.pin(d, *cam.pt(TOWADASHI), '十和田市駅', side='d', a=C.ramp(s, 1.2), col=C.GONE, size=56, dot=11)
+    C.pin(d, *cam.pt(MISAWA), '三沢駅', side='d', a=C.ramp(s, 1.6), col=C.RAIL, size=56, dot=11)
     if t > t2:
         x, y = cam.pt(SHICHINOHE)
         r = 26 + 8 * math.sin((t - t2) * 5)
         d.ellipse((x - r, y - r, x + r, y + r), outline=C.rgba(C.RAIL), width=6)
-        C.pin(d, x, y, '七戸十和田駅', '2010年12月 開業', 'r', C.ramp(t, t2), C.RAIL, 42, 12)
-    C.shade(im, (40, 150, 800, 900), 0.84)
+        C.pin(d, x, y, '七戸十和田駅', '2010年12月 開業', 'r', C.ramp(t, t2), C.RAIL, 56, 12)
+    C.shade(im, (40, 150, 900, 900), 0.84)
     d = C.draw(im)
     label(d, (90, 190), '青森県 十和田市', 56)
     big(d, (80, 270), '十和田', 110, C.GONE)
     big(d, (80, 400), '観光電鉄', 110, C.GONE)
     big(d, (80, 560), '2012年 廃止', 84, a=C.ramp(t, v.at('2012年に廃止')))
     if t > t3:
-        label(d, (90, 700), '新幹線の駅ができても', 52, a=C.ramp(t, t3))
-        label(d, (90, 780), '近くの鉄道が残るとは限らない', 52, C.GONE, C.ramp(t, v.at('近くの鉄道が残る')))
+        label(d, (90, 700), '新幹線の駅ができても', 56, a=C.ramp(t, t3))
+        label(d, (90, 780), '近くの鉄道が残るとは限らない', 56, C.GONE, C.ramp(t, v.at('近くの鉄道が残る')))
     elif t > t2:
-        label(d, (90, 700), '新幹線の駅の開業から', 52, a=C.ramp(t, t2))
+        label(d, (90, 700), '新幹線の駅の開業から', 56, a=C.ramp(t, t2))
         big(d, (80, 770), '1年4か月後', 80, C.GONE, C.ramp(t, v.at('1年あまり')))
     return im
 

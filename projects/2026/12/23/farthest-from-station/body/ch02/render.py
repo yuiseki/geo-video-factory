@@ -44,19 +44,19 @@ def count(t, s):
     u = C.clamp((t - t2 - 0.3) / 2.2)
     im = none_map(JP, int(len(ORDER) * C.ease(u)) if t > t2 else 0)
     d = C.draw(im)
-    label(d, (90, 170), '日本の市町村', 56)
-    big(d, (80, 240), C.count(s / 1.6, 1741), 150)
-    label(d, (90, 420), '北方領土の村を除く', 40, C.SOFT)
-    a = C.ramp(t, t2)
-    label(d, (90, 500), '駅が1つも無い市町村', 56, a=a)
-    big(d, (80, 570), C.count(u, 489), 190, C.SOFT, a)
-    if t > t3:
-        C.shade(im, (60, 150, 800, 820), 1.0 * C.ramp(t, t3))
-        d = C.draw(im)
-        label(d, (90, 240), '駅の無い市町村に住む人', 56)
-        big(d, (80, 330), C.count((t - t3 - 0.3) / 1.4, 630) + '万人', 190)
+    if t <= t3:
+        label(d, (90, 170), '日本の市町村', 56)
+        big(d, (80, 220), C.count(s / 1.6, 1741), 160)
+        label(d, (90, 450), '北方領土の村を除く', 56, C.SOFT)
+        a = C.ramp(t, t2)
+        label(d, (90, 550), '駅が1つも無い市町村', 56, a=a)
+        big(d, (80, 590), C.count(u, 489), 190, C.SOFT, a)
+    else:
+        a = C.ramp(t, t3)
+        label(d, (90, 240), '駅の無い市町村に住む人', 56, a=a)
+        big(d, (80, 330), C.count((t - t3 - 0.3) / 1.4, 630) + '万人', 190, a=a)
     d.rectangle((90, 838, 130, 878), fill=C.rgba(C.SOFT))
-    label(d, (150, 858), '駅の無い市町村', 40, anchor='lm')
+    label(d, (150, 858), '駅の無い市町村', 56, anchor='lm')
     return im
 
 
@@ -78,13 +78,13 @@ def not_only(t, s):
     im = none_map(cam)
     C.shade(im, (60, 150, 800, 900), 0.85)
     d = C.draw(im)
-    label(d, (90, 190), '駅の無い 489 市町村のうち', 50)
+    label(d, (90, 190), '駅の無い 489 市町村のうち', 56)
     u = (t - v.at('489のうち')) / 1.4
     big(d, (80, 280), C.count(u, 64), 260, C.WHITE, C.ramp(t, v.at('489のうち')))
     big(d, (420, 400), 'は市', 110, a=C.ramp(t, v.at('64は、市') + 0.5))
     C.hbar(d, 90, 640, 660, 56, 64 / 489 * C.ease(u), C.WHITE)
-    label(d, (90, 740), '0', 40, C.SOFT)
-    label(d, (750, 740), '489', 40, C.SOFT, anchor='ra')
+    label(d, (90, 740), '0', 56, C.SOFT)
+    label(d, (750, 740), '489', 56, C.SOFT, anchor='ra')
     return im
 
 
@@ -106,7 +106,7 @@ def ranking(t, s):
             C.shape(d, cam, c['rings'], line=C.FAR, w=6)
     C.shade(im, (40, 150, 900, 900), 0.9)
     d = C.draw(im)
-    label(d, (80, 170), '駅の無い市  人口の順位', 50)
+    label(d, (80, 170), '駅の無い市  人口の順位', 56)
     for i, (n, c, rank) in enumerate(POP):
         y = 280 + (rank - 1) * 200
         on = t >= tk[i]
@@ -114,9 +114,9 @@ def ranking(t, s):
         if on:
             u = (t - tk[i]) / 1.2
             label(d, (220, y + 40), n, 64, anchor='lm')
-            big(d, (560, y + 40), f'{c["pop_admin"] * C.ease(u) / 1e4:.1f}万人', 72, anchor='lm')
+            big(d, (560, y + 40), f'{c["pop_admin"] * C.ease(u) / 1e4:.1f}万人', 80, anchor='lm')
             C.hbar(d, 80, y + 100, 780, 44, c['pop_admin'] / 150000 * C.ease(u), C.WHITE)
-    label(d, (80, 860), '人口: 2020年 国勢調査', 40, C.SOFT)
+    label(d, (80, 826), '人口: 2020年 国勢調査', 56, C.SOFT)
     return im
 
 
@@ -127,7 +127,7 @@ def distance(t, s):
     """住民から駅までの平均の直線距離。棒は 0 から。最後にハーフマラソンと比べる。"""
     im = C.backdrop().copy()
     d = C.draw(im)
-    label(d, (110, 170), '住民から最寄り駅までの直線距離（人口で平均、計算）', 46)
+    label(d, (110, 170), '住民から最寄り駅までの直線距離（人口で平均、計算）', 56)
     items = [(n, val, C.FAR, C.ramp(t, v.at(k)), (t - v.at(k)) / 1.1) for n, val, k in DIST]
     th = v.at('ハーフマラソン')
     items.append(('ハーフマラソン', 21.1, C.WHITE, C.ramp(t, th), (t - th) / 1.1))
@@ -149,14 +149,14 @@ def answer(t, s):
     u = C.ease((s - 2.0) / 1.6)
     C.path(d, cam, [KANOYA['centre'], KANOYA['nearest_xy']], C.FAR, 8, u)
     if s > 3.4:
-        C.pin(d, *cam.pt(KANOYA['nearest_xy']), '志布志駅', side='r', a=C.ramp(s, 3.4), col=C.RAIL, size=42, dot=11)
+        C.pin(d, *cam.pt(KANOYA['nearest_xy']), '志布志駅', side='r', a=C.ramp(s, 3.4), col=C.RAIL, size=56, dot=11)
     C.shade(im, (40, 150, 800, 900), 0.82)
     d = C.draw(im)
-    label(d, (80, 180), '人口10万人を超える市で', 50)
-    label(d, (80, 250), '駅からいちばん遠い', 50)
+    label(d, (80, 180), '人口10万人を超える市で', 56)
+    label(d, (80, 250), '駅からいちばん遠い', 56)
     big(d, (70, 340), '鹿屋市', 190, C.FAR)
-    label(d, (80, 600), '鹿児島県', 56)
-    big(d, (70, 690), '平均 22.6 km', 96, C.FAR)
+    label(d, (80, 600), '鹿児島県  平均', 56)
+    big(d, (70, 665), '22.6 km', 160, C.FAR)
     return im
 
 
@@ -169,12 +169,12 @@ def notes(t, s):
     C.shade(im, (40, 150, 1100, 900), 0.88)
     d = C.draw(im)
     label(d, (80, 190), '数え方', 60, C.SOFT)
-    label(d, (80, 320), '人口', 52, C.SOFT)
+    label(d, (80, 320), '人口', 56, C.SOFT)
     big(d, (80, 390), '2020年 国勢調査', 84)
     a = C.ramp(t, v.at('駅には、路面'))
-    label(d, (80, 560), '駅', 52, C.SOFT, a)
-    big(d, (80, 630), '路面電車、モノレールの', 72, a=a)
-    big(d, (80, 730), '停留場も含む', 72, a=a)
+    label(d, (80, 560), '駅', 56, C.SOFT, a)
+    big(d, (80, 630), '路面電車、モノレールの', 80, a=a)
+    big(d, (80, 740), '停留場も含む', 80, a=a)
     return im
 
 
@@ -198,9 +198,9 @@ def promise(t, s):
     im = C.base(JP, pref={k: c for k, c in PREF.items() if k <= n})
     d = C.draw(im)
     label(d, (90, 190), 'あなたの県の順位は', 60)
-    big(d, (80, 290), '後半で', 150, C.FAR)
+    big(d, (80, 290), '後半で', 160, C.FAR)
     label(d, (90, 520), '47都道府県を並べます', 56, a=C.ramp(s, 1.5))
-    label(d, (90, 820), '色が濃い県ほど、駅から遠い人が多い', 40, C.SOFT, C.ramp(s, 2.0))
+    label(d, (90, 820), '色が濃い県ほど、駅から遠い人が多い', 56, C.SOFT, C.ramp(s, 2.0))
     return im
 
 

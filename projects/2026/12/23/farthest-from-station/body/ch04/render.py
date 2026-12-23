@@ -63,8 +63,8 @@ def intro(t, s):
     cam = C.move(ISLAND, OKI, (s - 2.0) / 3.0)
     im, d = omap(cam, 0)
     x, y = cam.pt(CITY['centre'])
-    C.pin(d, x, y, '沖縄市', side='r', col=C.FAR, size=48, dot=12)
-    label(d, (90, 190), '駅の無い市で 人口が日本一', 50)
+    C.pin(d, x, y, '沖縄市', side='r', col=C.FAR, size=56, dot=12)
+    label(d, (90, 190), '駅の無い市で 人口が日本一', 56)
     big(d, (80, 270), '沖縄市', 170, C.FAR)
     big(d, (80, 500), '14.3万人', 110, a=C.ramp(s, 1.0))
     a = C.ramp(t, v.at('沖縄にも、かつて'))
@@ -78,7 +78,7 @@ def kenei(t, s):
     im, d = omap(OKI, t)
     pins = [(NAHA, '那覇', 'l', t_1914), (YONABARU, '与那原', 'r', v.at('与那原、嘉手納') if t >= t_3 else t_1914 + 1.4), (KADENA, '嘉手納', 'l', v.at('嘉手納、糸満') + 0.9), (ITOMAN, '糸満', 'l', v.at('糸満へ') + 0.9)]
     for p, n, sd, tt in pins:
-        C.pin(d, *OKI.pt(p), n, side=sd, a=C.ramp(t, tt), col=C.GONE, size=44, dot=11)
+        C.pin(d, *OKI.pt(p), n, side=sd, a=C.ramp(t, tt), col=C.GONE, size=56, dot=11)
     if t_44 <= t < t_45 + 1.5:
         x, y = OKI.pt(NAHA)
         r = 34 + 10 * math.sin((t - t_44) * 6)
@@ -90,17 +90,17 @@ def kenei(t, s):
         big(d, (80, 270), '1914年 開業', 110)
         if t < t_3:
             a = C.ramp(t, v.at('線路の幅は'))
-            label(d, (90, 450), '線路の幅', 50, a=a)
+            label(d, (90, 425), '線路の幅（mm）', 56, a=a)
             for k, (n, mm, col) in enumerate((('県営鉄道', 762, C.GONE), ('JRの在来線', 1067, C.RAIL), ('新幹線', 1435, C.RAIL))):
                 aa = a if k == 0 else C.ramp(t, v.at('県民からは') + 0.4 * k)
                 y = 520 + k * 84
-                label(d, (90, y + 28), n, 40, a=aa, anchor='lm')
-                C.hbar(d, 330, y, 300, 56, mm / 1435 * C.ease((t - v.at('線路の幅は') - 0.2 * k) / 1.0), col, aa)
-                label(d, (650, y + 28), f'{mm:,} mm', 44, col, aa, 'lm')
+                label(d, (90, y + 28), n, 56, a=aa, anchor='lm')
+                C.hbar(d, 420, y, 210, 56, mm / 1435 * C.ease((t - v.at('線路の幅は') - 0.2 * k) / 1.0), col, aa)
+                label(d, (650, y + 28), f'{mm:,}', 56, col, aa, 'lm')
             label(d, (90, 800), '通称 ケービン', 56, a=C.ramp(t, v.at('ケービンと')))
         else:
             n = 1 + (t >= v.at('嘉手納、糸満')) + (t >= v.at('糸満へ'))
-            label(d, (90, 470), '那覇から延びた路線', 50)
+            label(d, (90, 470), '那覇から延びた路線', 56)
             big(d, (80, 540), f'{n} / 3', 200, C.GONE)
     elif t < t_45:
         big(d, (80, 270), '1944年10月', 110)
@@ -113,31 +113,31 @@ def kenei(t, s):
         big(d, (80, 270), '戦後', 130)
         label(d, (90, 470), '県営鉄道は', 60)
         big(d, (80, 560), '復旧しなかった', 92, C.GONE, C.ramp(t, v.at('復旧することは')))
-    label(d, (840, 860), '県営鉄道の線は模式図', 40, C.SOFT)
+    label(d, (1270, 800), '県営鉄道の線は模式図', 56, C.SOFT)
     return im
 
 
 def yui(t, s):
     """2003 年、ゆいレール。鉄道の無い 58 年。"""
     im, d = omap(OKI, t, yui=C.ramp(s, 0.6, 1.2))
-    C.pin(d, *OKI.pt(tuple(J['station_xy']['那覇空港'])), '那覇空港', side='l', a=C.ramp(s, 1.5), col=C.RAIL, size=44, dot=11)
-    C.shade(im, (40, 150, 820, 900), 0.86)
+    C.pin(d, *OKI.pt(tuple(J['station_xy']['那覇空港'])), '那覇空港', side='l', a=C.ramp(s, 1.5), col=C.RAIL, size=56, dot=11)
+    C.shade(im, (40, 150, 776, 900), 0.86)
     d = C.draw(im)
     label(d, (90, 180), 'ゆいレール', 64, C.RAIL)
     big(d, (80, 270), '2003年 開業', 110, a=C.ramp(t, v.at('2003年')))
     if t >= t_58 - 0.3:
-        C.timeline(d, 170, 700, 560, 1945, 2003, [(1945, '運行停止'), (2003, 'ゆいレール')], (t - t_58 + 0.2) / 1.6, C.FAR, 50)
-        big(d, (80, 635), C.count((t - t_58) / 1.4, 58) + '年', 150, C.FAR, C.ramp(t, t_58))
-        label(d, (90, 860), '鉄道の無い時代', 44, a=C.ramp(t, t_58 + 0.6), anchor='lm')
+        C.timeline(d, 190, 630, 560, 1945, 2003, [(1945, '運行停止'), (2003, 'ゆいレール')], (t - t_58 + 0.2) / 1.6, C.FAR, 56)
+        big(d, (80, 635), C.count((t - t_58) / 1.4, 58) + '年', 160, C.FAR, C.ramp(t, t_58))
+        label(d, (90, 860), '鉄道の無い時代', 56, a=C.ramp(t, t_58 + 0.6), anchor='lm')
     return im
 
 
 def question(t, s):
     """いまの沖縄市に県営鉄道の駅はあったか → 無い。来ていたのは馬車軌道 (泡瀬)。嘉手納線の終点は嘉手納。"""
-    cam = C.move(OKI, C.Cam(26.33, 127.78, 4200, 1300, 540), s / 2.5)
+    cam = C.move(OKI, C.Cam(26.33, 127.78, 4200, 1350, 540), s / 2.5)
     im, d = omap(cam, t, yui=0.0)
-    C.pin(d, *cam.pt(KADENA), '嘉手納（終点）', side='l', a=C.ramp(t, t_end), col=C.GONE, size=44, dot=12)
-    C.pin(d, *cam.pt(CITY['centre']), '沖縄市', side='r', col=C.FAR, size=48, dot=12)
+    C.pin(d, *cam.pt(KADENA), '嘉手納（終点）', side='l', a=C.ramp(t, t_end), col=C.GONE, size=56, dot=12)
+    C.pin(d, *cam.pt(CITY['centre']), '沖縄市', side='r', col=C.FAR, size=56, dot=12)
     C.shade(im, (40, 150, 800, 900), 0.86)
     d = C.draw(im)
     if t < t_end:
@@ -147,22 +147,22 @@ def question(t, s):
         big(d, (80, 650), '無かった', 120, C.WHITE, C.ramp(t, v.at('実は、ありません')))
     else:
         label(d, (90, 190), '県営鉄道の終点は', 56)
-        big(d, (80, 280), '嘉手納', 150, C.GONE)
+        big(d, (80, 280), '嘉手納', 160, C.GONE)
         label(d, (90, 520), 'いまの沖縄市に来たのは', 56, a=C.ramp(t, v.at('いまの沖縄市まで')))
         big(d, (80, 610), '馬が引く', 100, a=C.ramp(t, v.at('馬が車両')))
         big(d, (80, 740), '馬車軌道', 130, C.FAR, C.ramp(t, v.at('馬車軌道でした')))
-    label(d, (840, 790), '県営鉄道の線は模式図', 40, C.SOFT)
+    label(d, (840, 790), '県営鉄道の線は模式図', 56, C.SOFT)
     return im
 
 
 def today(t, s):
     """2019 年にてだこ浦西まで。いま 17 km、19 駅。沖縄市の中心からは、まだ 13 km。"""
     im, d = omap(OKI, 1e6, yui=1.0)
-    C.pin(d, *OKI.pt(TEDAKO), 'てだこ浦西駅', side='l', a=C.ramp(s, 1.2), col=C.RAIL, size=44, dot=12)
+    C.pin(d, *OKI.pt(TEDAKO), 'てだこ浦西駅', side='l', a=C.ramp(s, 1.2), col=C.RAIL, size=56, dot=12)
     u = C.ease((t - t_13 - 0.8) / 1.8)
     if t >= t_13:
         C.path(d, OKI, [TEDAKO, TOP], C.FAR, 9, u)
-        C.pin(d, *OKI.pt(TOP), '沖縄市の中心', side='r', a=1, col=C.FAR, size=44, dot=12)
+        C.pin(d, *OKI.pt(TOP), '沖縄市の中心', side='r', a=1, col=C.FAR, size=56, dot=12)
     C.shade(im, (40, 150, 800, 900), 0.86)
     d = C.draw(im)
     label(d, (90, 180), 'ゆいレール', 64, C.RAIL)
@@ -170,11 +170,11 @@ def today(t, s):
         big(d, (80, 270), '2019年', 130)
         label(d, (90, 460), 'てだこ浦西駅まで延伸', 56, a=C.ramp(s, 1.2))
     elif t < t_13:
-        big(d, (80, 270), C.count((t - t_17) / 1.0, 17) + ' km', 150, C.RAIL)
-        big(d, (80, 500), C.count((t - v.at('19の駅')) / 0.8, 19) + '駅', 150, C.RAIL, C.ramp(t, v.at('19の駅')))
+        big(d, (80, 270), C.count((t - t_17) / 1.0, 17) + ' km', 160, C.RAIL)
+        big(d, (80, 500), C.count((t - v.at('19の駅')) / 0.8, 19) + '駅', 160, C.RAIL, C.ramp(t, v.at('19の駅')))
     else:
         label(d, (90, 290), '沖縄市の中心から', 56)
-        label(d, (90, 370), 'いちばん近い駅まで（直線）', 46)
+        label(d, (90, 370), 'いちばん近い駅まで（直線）', 56)
         big(d, (80, 450), C.count(u, 13) + ' km', 220, C.FAR)
     return im
 

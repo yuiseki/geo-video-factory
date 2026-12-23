@@ -60,7 +60,7 @@ def far_line(im, cam, f, name=None, a=1.0):
     C.path(d, cam, LINE, C.FAR, 9, f)
     C.pin(d, *cam.pt(ONJUKU), '', col=C.RAIL, dot=11)
     if f >= 0.999:
-        C.pin(d, *cam.pt(MT), name or '', side='l', col=C.FAR, size=52, dot=14, a=a)
+        C.pin(d, *cam.pt(MT), name or '', side='l', col=C.FAR, size=56, dot=14, a=a)
     return d
 
 
@@ -69,7 +69,7 @@ def s1(t, s):
     u = s / 2.3
     im = ocean(PAC)
     d = far_line(im, PAC, C.ease(u))
-    C.pin(d, *PAC.pt(TOKYO), '東京', side='l', col=C.WHITE, size=46, dot=9)
+    C.pin(d, *PAC.pt(TOKYO), '東京', side='l', col=C.WHITE, size=56, dot=9)
     label(d, (90, 520), 'いちばん近い駅まで', 60)
     big(d, (80, 600), C.count(u, KM) + ' km', 200, C.FAR)
     return im
@@ -136,7 +136,7 @@ def s6(t, s):
     cam = C.move(JP, EAST, s / 1.6)
     im = ocean(cam)
     d = far_line(im, cam, C.ease((s - 0.9) / (d6 - 1.2)))
-    big(d, (90, 520), '1,785 km', 150, C.FAR)
+    big(d, (90, 520), '1,785 km', 160, C.FAR)
     big(d, (90, 710), 'の島は、どこ？', 100, a=C.ramp(s, 0.5))
     return im
 
@@ -161,7 +161,7 @@ def s8(t, s):
     p = LINE[::-1][min(len(LINE) - 1, int(u * (len(LINE) - 1)))]
     x, y = EAST.pt(p)
     d.ellipse((x - 20, y - 20, x + 20, y + 20), fill=C.rgba(C.WHITE))
-    C.pin(d, *EAST.pt(ONJUKU), '御宿駅', '千葉県', 'u', C.ramp(s, 1.5, 0.25), C.RAIL, 52, 14)
+    C.pin(d, *EAST.pt(ONJUKU), '御宿駅', '千葉県', 'd', C.ramp(s, 1.5, 0.25), C.RAIL, 56, 14)
     mx, my = EAST.pt(LINE[len(LINE) // 2])
     big(d, (mx, my + 90), '1,785 km', 110, C.FAR, anchor='mm')
     return im
@@ -175,14 +175,14 @@ def s9(t, s):
     u = C.ease((s - 0.7) / 1.4)
     C.path(d, cam, LINE_SH, C.WHITE, 9, u)
     C.pin(d, *cam.pt(TOKYO), '', col=C.WHITE, dot=9)
-    C.pin(d, *cam.pt(SHANGHAI), '上海', '', 'd', C.ramp(s, 2.0, 0.2), C.WHITE, 52, 12)
+    C.pin(d, *cam.pt(SHANGHAI), '上海', '', 'r', C.ramp(s, 2.0, 0.2), C.WHITE, 56, 12)
     C.shade(im, (40, 600, 1330, 890), 0.85 * C.ramp(s, 0.4))
     d = C.draw(im)
     for y, n, val, col, t0 in ((630, '南鳥島 → 御宿駅', KM, C.FAR, 0.4), (760, '東京 → 上海', KM_SH, C.WHITE, 0.9)):
         q = C.ease((s - t0) / 1.2)
-        label(d, (70, y + 50), n, 52, a=C.ramp(s, t0), anchor='lm')
-        C.hbar(d, 520, y + 16, 440, 68, val / 2000 * q, col, C.ramp(s, t0))
-        big(d, (990, y + 50), f'{val * q:,.0f} km', 76, col, C.ramp(s, t0), 'lm')
+        label(d, (70, y + 50), n, 56, a=C.ramp(s, t0), anchor='lm')
+        C.hbar(d, 570, y + 16, 390, 68, val / 2000 * q, col, C.ramp(s, t0))
+        big(d, (990, y + 50), f'{val * q:,.0f} km', 80, col, C.ramp(s, t0), 'lm')
     return im
 
 
@@ -196,7 +196,7 @@ def s10(t, s):
         C.pin(d, *cam.pt(MT), '', col=C.FAR, dot=12)
     label(d, (90, 180), '南鳥島に数えられた人', 68)
     big(d, (80, 270), '9人', 330, C.FAR, C.ramp(s, 1.0, 0.2))
-    label(d, (90, 720), '2020年 国勢調査', 52, a=C.ramp(s, 2.0))
+    label(d, (90, 720), '2020年 国勢調査', 56, a=C.ramp(s, 2.0))
     return im
 
 

@@ -24,7 +24,7 @@ LINE = C.arc(ONJUKU, MT)
 PAC = C.Cam(30.3, 138.0, 62, 960, 520)       # 冒頭の終わりと同じ地図
 EAST = C.Cam(29.75, 146.5, 64, 1150, 520)
 ISLE = C.Cam(MT[1] - 0.001, MT[0] - 0.004, 26000, 1250, 540)
-OGA = C.Cam(31.3, 140.6, 80, 1250, 510)
+OGA = C.Cam(31.3, 140.6, 80, 1250, 450)
 JP = C.Cam(37.9, 137.3, 47, 1180, 540)
 
 
@@ -36,7 +36,7 @@ def far_line(im, cam, name='南鳥島'):
     d = C.draw(im)
     C.path(d, cam, LINE, C.FAR, 8)
     C.pin(d, *cam.pt(ONJUKU), '', col=C.RAIL, dot=10)
-    C.pin(d, *cam.pt(MT), name, side='l', col=C.FAR, size=46, dot=12)
+    C.pin(d, *cam.pt(MT), name, side='l', col=C.FAR, size=56, dot=12)
     return d
 
 
@@ -44,7 +44,7 @@ def staff(t, s):
     """冒頭と同じ太平洋の地図から、南鳥島の形まで寄る。"""
     cam = C.move(PAC, ISLE, (s - 0.6) / 2.6)
     im = sea(cam) if cam.k < 400 else C.base(cam, land=C.mix(C.LAND, C.FAR, 0.4))
-    d = far_line(im, cam, '南鳥島' if cam.k < 2000 else '') if cam.k < 2000 else C.draw(im)
+    d = far_line(im, cam, '') if cam.k < 2000 else C.draw(im)
     a = C.ramp(t, v.at('気象庁などの職員'))
     label(d, (90, 190), '南鳥島にいるのは', 60, a=a)
     big(d, (80, 280), '気象庁などの', 100, a=a)
@@ -60,15 +60,15 @@ def supply(t, s):
     cam = C.move(ISLE, EAST, s / 1.4)
     im = sea(cam)
     d = C.draw(im)
-    C.pin(d, *cam.pt(MT), '南鳥島', side='l', col=C.FAR, size=46, dot=12)
+    C.pin(d, *cam.pt(MT), '南鳥島', side='l', col=C.FAR, size=56, dot=12)
     u = ((s - 1.0) / 2.6) % 1.0 if s > 1.0 else 0
     C.path(d, cam, LINE, C.WHITE, 5, 1, dash=(10, 14))
     x, y = cam.pt(LINE[int(u * (len(LINE) - 1))])
     d.polygon([(x + 22, y + 4), (x - 16, y - 12), (x - 16, y + 18)], fill=C.rgba(C.WHITE))
     label(d, (90, 190), '食料と物資は', 60)
-    big(d, (80, 280), '週に1度', 150, C.WHITE, C.ramp(t, v.at('週に1度')))
+    big(d, (80, 280), '週に1度', 160, C.WHITE, C.ramp(t, v.at('週に1度')))
     label(d, (90, 500), '自衛隊の航空機', 60, a=C.ramp(t, v.at('自衛隊の')))
-    label(d, (90, 820), '航空機の線は模式図', 40, C.SOFT)
+    label(d, (90, 820), '航空機の線は模式図', 56, C.SOFT)
     return im
 
 
@@ -88,27 +88,27 @@ def ogasawara(t, s):
     im = sea(OGA)
     d = C.draw(im)
     tc, th = v.at('父島から、いちばん'), v.at('母島からは')
-    C.pin(d, *OGA.pt(SHIMODA), '伊豆急下田駅', side='l', a=C.ramp(t, v.at('伊豆急下田駅')), col=C.RAIL, size=44, dot=11)
+    C.pin(d, *OGA.pt(SHIMODA), '伊豆急下田駅', side='l', a=C.ramp(t, v.at('伊豆急下田駅')), col=C.RAIL, size=56, dot=11)
     uc = C.ease((t - tc - 1.2) / 2.2)
     uh = C.ease((t - th - 0.2) / 1.6)
     if t > tc:
         C.path(d, OGA, C.arc(SHIMODA, CHICHI), C.FAR, 8, uc)
     if t > th:
         C.path(d, OGA, C.arc(SHIMODA, HAHA), C.FAR_SOFT, 6, uh)
-    C.pin(d, *OGA.pt(CHICHI), '父島', side='r', col=C.FAR, size=46, dot=11, sub=f'{round(KM_C * uc, -1):,.0f} km' if t > tc + 1.2 else '')
-    C.pin(d, *OGA.pt(HAHA), '母島', side='l', a=C.ramp(t, th - 0.2), col=C.FAR, size=46, dot=11, sub=f'{round(KM_H * uh, -1):,.0f} km' if t > th else '')
-    label(d, (90, 190), '住民が暮らす、いちばん遠い町', 50)
-    big(d, (80, 280), '小笠原村', 150, C.FAR, C.ramp(t, v.at('小笠原村です') - 0.2, 0.2))
+    C.pin(d, *OGA.pt(CHICHI), '父島', side='r', col=C.FAR, size=56, dot=11, sub=f'{round(KM_C * uc, -1):,.0f} km' if t > tc + 1.2 else '')
+    C.pin(d, *OGA.pt(HAHA), '母島', side='l', a=C.ramp(t, th - 0.2), col=C.FAR, size=56, dot=11, sub=f'{round(KM_H * uh, -1):,.0f} km' if t > th else '')
+    label(d, (90, 190), '住民が暮らす町では', 56)
+    big(d, (80, 280), '小笠原村', 160, C.FAR, C.ramp(t, v.at('小笠原村です') - 0.2, 0.2))
     label(d, (90, 500), '東京都', 60, a=C.ramp(t, v.at('同じ東京都')))
     a = C.ramp(t, tc + 1.0)
-    label(d, (90, 640), '最寄りの駅まで（計算）', 46, a=a)
+    label(d, (90, 640), '最寄りの駅まで（計算）', 56, a=a)
     tp = v.at('父島と母島には')
     if t < tp:
         big(d, (80, 710), f'約 {900 if t < th + 0.6 else 950} km', 120, C.FAR, a)
     else:
         C.shade(im, (60, 600, 800, 900), 1.0)
         d = C.draw(im)
-        label(d, (90, 640), '父島と母島に暮らす人', 46)
+        label(d, (90, 640), '父島と母島に暮らす人', 56)
         big(d, (80, 710), '約' + C.count((t - tp - 0.8) / 1.2, 2600) + '人', 120)
     return im
 
@@ -122,15 +122,15 @@ def ship(t, s):
     C.path(d, OGA, route, C.WHITE, 6, 1 if s > 3.5 else u, dash=(14, 10))
     x, y = OGA.pt(route[int(u * (len(route) - 1))])
     d.ellipse((x - 14, y - 14, x + 14, y + 14), fill=C.rgba(C.WHITE))
-    C.pin(d, *OGA.pt(TAKESHIBA), '東京・竹芝', side='l', col=C.WHITE, size=44, dot=10)
-    C.pin(d, *OGA.pt(CHICHI), '父島', side='r', col=C.FAR, size=46, dot=11)
+    C.pin(d, *OGA.pt(TAKESHIBA), '東京・竹芝', side='r', col=C.WHITE, size=56, dot=10)
+    C.pin(d, *OGA.pt(CHICHI), '父島', side='r', col=C.FAR, size=56, dot=11)
     label(d, (90, 190), '父島へ行く手段は', 60)
     big(d, (80, 280), '船だけ', 130)
     big(d, (80, 450), f'{24 * (1 if s > 3.5 else u):.0f}時間', 190, C.WHITE)
     a = C.ramp(t, v.at('船が出るのは'))
-    label(d, (90, 720), '船が出るのは', 50, a=a)
+    label(d, (90, 720), '船が出るのは', 56, a=a)
     big(d, (80, 780), 'ほぼ週に1便', 84, a=C.ramp(t, v.at('ほぼ1週間')))
-    label(d, (700, 860), '船の線は模式図', 40, C.SOFT)
+    label(d, (760, 780), '船の線は模式図', 56, C.SOFT)
     return im
 
 
@@ -151,7 +151,7 @@ def straight(t, s):
     big(d, (W / 2, 250), 'すべて直線距離', 130, C.FAR, anchor='mm')
     aa = C.ramp(t, v.at('道のりでは'))
     label(d, (W / 2, 400), '道のりではありません', 72, C.SOFT, aa, 'mm')
-    label(d, (W / 2, 840), '模式図', 40, C.SOFT, anchor='mm')
+    label(d, (W / 2, 840), '模式図', 56, C.SOFT, anchor='mm')
     return im
 
 

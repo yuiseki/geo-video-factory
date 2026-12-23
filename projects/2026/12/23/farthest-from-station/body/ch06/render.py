@@ -40,16 +40,16 @@ def whole(t, s):
     im = C.mesh_dots(im, cam, None, col, 0.95, pop=u < 1)
     d = C.draw(im)
     if t < t_calc:
-        label(d, (90, 190), '人が住む 1 km 四方のマス', 52, a=C.ramp(t, t_cnt - 0.3))
-        big(d, (80, 280), C.count((t - t_cnt - 0.4) / 2.0, 177859), 150, a=C.ramp(t, t_cnt))
+        label(d, (90, 190), '人が住む 1 km 四方のマス', 56, a=C.ramp(t, t_cnt - 0.3))
+        big(d, (80, 280), C.count((t - t_cnt - 0.4) / 2.0, 177859), 160, a=C.ramp(t, t_cnt))
         label(d, (90, 480), 'およそ17万8000', 56, a=C.ramp(t, v.at('およそ17万')))
     else:
-        label(d, (90, 190), 'いちばん近い駅までの', 52)
-        label(d, (90, 260), '直線距離（計算）', 52)
+        label(d, (90, 190), 'いちばん近い駅までの', 56)
+        label(d, (90, 260), '直線距離（計算）', 56)
         for i, (c, n) in enumerate(zip(BCOL, BNAME)):
             a = C.ramp(t, t_calc + 0.6 + 0.25 * i)
             d.rectangle((90, 370 + i * 80, 140, 420 + i * 80), fill=C.rgba(c, a))
-            label(d, (165, 395 + i * 80), n, 52, a=a, anchor='lm')
+            label(d, (165, 395 + i * 80), n, 56, a=a, anchor='lm')
     return im
 
 
@@ -68,7 +68,7 @@ def bands(t, s):
     d = C.draw(im)
     # 100 % の横棒 (軸は 0 から)
     x0, wbar, y = 90, 760, 720
-    label(d, (x0, y - 60), '日本の人口 100 %', 40, C.SOFT)
+    label(d, (x0, y - 80), '日本の人口 100 %', 56, C.SOFT)
     x = x0
     for i, sh in enumerate(SHARE):
         t0 = [t_1, t_2, t_5 - 0.6, t_5, t_10][i]
@@ -97,53 +97,74 @@ def compare(t, s):
     n = int(48 * C.clamp(s / 2.6))
     im = C.base(JP, pref={k: c for k, c in PREF.items() if k <= n})
     d = C.draw(im)
-    label(d, (90, 190), '駅から 5 km 以上に住む人の割合', 48)
+    label(d, (90, 190), '駅から 5 km 以上に住む人の割合', 56)
     big(d, (80, 280), '47都道府県', 120)
     big(d, (80, 430), 'でくらべる', 120, C.FAR, C.ramp(s, 1.4))
-    label(d, (90, 820), '色が濃い県ほど、割合が高い', 40, C.SOFT)
+    label(d, (90, 820), '色が濃い県ほど、割合が高い', 56, C.SOFT)
     return im
 
 
-def shown(t):
-    """いま表に出ている順位の集まりと、強く見せる順位。"""
-    on, hot = set(), None
-    for tt, rs in ((v.at('東京都、次が'), [47]), (v.at('次が大阪府'), [46]), (v.at('神奈川県、埼玉県'), [45]), (v.at('埼玉県、愛知県'), [44]), (v.at('愛知県が続き'), [43]), (t_3rd, [3]), (t_2nd, [2]), (t_1st, [1])):
-        if t >= tt:
-            on.update(rs); hot = rs[0]
-    if t >= t_high:
-        k = int(39 * C.clamp((t - t_high) / (t_3rd - t_high - 0.5)))
-        on.update(range(42, 42 - k, -1))
-        if t < t_3rd:
-            hot = None
-    if t >= t_iba:
-        hot = 6
-    if t >= t_fuk:
-        hot = 38
-    if t >= t_you:
-        hot = 1 + int(46.99 * C.clamp((t - t_you - 0.3) / (v.total - t_you - 1.6)))
-    return on, hot
+def rank_rows(d, items, title, t):
+    """順位の行を大きく並べる。items: [(順位, 出る秒)]。5 行までは 1 列、それより多ければ 2 列。棒は 0 から。"""
+    label(d, (70, 140), title, 60, C.SOFT)
+    two = len(items) > 5
+    wid = 880 if two else 1700
+    now = [r for r, tt in items if t >= tt]
+    last = max(((tt, r) for r, tt in items if t >= tt), default=(0, None))[1]
+    for k, (r, tt) in enumerate(items):
+        x, y = 70 + (k // 5) * 920, 236 + (k % 5) * 134
+        if r not in now:
+            d.rounded_rectangle((x, y + 8, x + wid, y + 116), 10, fill=C.rgba(C.PANEL, 0.6))
+            C.text(d, (x + 142, y + 62), f'{r}位', 60, C.MUTED, anchor='rm')
+            continue
+        p, h = RANK[r - 1], r == (HOT(t) or last)
+        d.rounded_rectangle((x, y + 8, x + wid, y + 116), 10, fill=C.rgba(C.PANEL), outline=C.rgba(C.WHITE) if h else None, width=5)
+        C.text(d, (x + 142, y + 62), f'{r}位', 60, C.SOFT, anchor='rm')
+        C.text(d, (x + 160, y + 62), p['name'], 64, anchor='lm')
+        full = wid - 420 - 285
+        d.rectangle((x + 420, y + 36, x + 420 + max(4, full * p['share5'] / 0.55), y + 88), fill=C.rgba(C.FAR))
+        C.text(d, (x + wid - 16, y + 62), f'{p["share5"] * 100:.1f}%', 80, C.FAR if h else C.WHITE, 'black', 'rm')
 
 
-def board(t, s):
-    """47 都道府県の表。3 列に並べ、棒は 0 から。"""
+def HOT(t):
+    return 6 if t >= t_iba else None
+
+
+def lowest(t, s):
+    """割合の低い 5 都府県。語りの順に出る。"""
+    im = C.backdrop().copy()
+    items = [(47, v.at('東京都、次が')), (46, v.at('次が大阪府')), (45, v.at('神奈川県、埼玉県')), (44, v.at('埼玉県、愛知県')), (43, v.at('愛知県が続き'))]
+    rank_rows(C.draw(im), items, '駅から 5 km 以上に住む人の割合が低い', t)
+    return im
+
+
+def highest(t, s):
+    """割合の高い 10 県。10 位から 4 位までを続けて出し、3 位からは語りに合わせる。"""
+    im = C.backdrop().copy()
+    at = {3: t_3rd, 2: t_2nd, 1: t_1st}
+    items = [(r, at.get(r, t_high + 0.4 + 0.4 * (10 - r))) for r in range(1, 11)]
+    rank_rows(C.draw(im), items, '駅から 5 km 以上に住む人の割合が高い', t)
+    return im
+
+
+KYUSHU = {'福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県'}
+
+
+def tiles(t, s):
+    """47 都道府県の札を、1 位から順に全部並べる。地の色は割合 (前の地図と同じ色)。はじめは九州の 7 県だけを明るくし、最後に全部を明るくする。"""
     im = C.backdrop().copy()
     d = C.draw(im)
-    on, hot = shown(t)
-    label(d, (70, 132), '駅から 5 km 以上に住む人の割合（計算）', 36, C.SOFT, anchor='lm')
+    allon = C.ramp(t, t_you - 0.4, 0.5)
     for r, p in enumerate(RANK, 1):
-        c, row = (r - 1) // 16, (r - 1) % 16
-        x, y = 70 + c * 620, 164 + row * 48
-        if r not in on:
-            d.rounded_rectangle((x, y + 4, x + 590, y + 42), 6, fill=C.rgba(C.PANEL, 0.6))
-            C.text(d, (x + 56, y + 23), f'{r}', 36, C.MUTED, anchor='rm')
-            continue
-        h = r == hot
-        if h:
-            d.rounded_rectangle((x - 8, y, x + 598, y + 46), 8, fill=C.rgba(C.PANEL), outline=C.rgba(C.WHITE), width=4)
-        C.text(d, (x + 56, y + 23), f'{r}', 36, C.SOFT, anchor='rm')
-        C.text(d, (x + 72, y + 23), p['name'], 36, anchor='lm')
-        d.rectangle((x + 232, y + 10, x + 232 + max(3, 230 * p['share5'] / 0.55), y + 36), fill=C.rgba(C.FAR))
-        C.text(d, (x + 590, y + 23), f'{p["share5"] * 100:.1f}%', 36, C.FAR if h else C.WHITE, 'black', 'rm')
+        x, y = 36 + ((r - 1) % 8) * 232, 126 + ((r - 1) // 8) * 132
+        on = 1.0 if p['name'] in KYUSHU else max(0.0, allon)
+        col = C.mix(C.PANEL, PREF[p['code']], on)
+        hot = p['name'] == '福岡県' and t < t_you
+        d.rounded_rectangle((x, y, x + 222, y + 126), 8, fill=C.rgba(col), outline=C.rgba(C.WHITE) if hot else None, width=6)
+        fg = C.mix(C.MUTED, C.WHITE, on)
+        C.text(d, (x + 111, y + 34), p['name'] if p['name'] == '北海道' else p['name'][:-1], 56, fg, anchor='mm')
+        C.text(d, (x + 111, y + 91), f'{r}位', 56, fg, 'black', 'mm')
+    label(d, (36 + 7 * 232 + 111, 126 + 5 * 132 + 63), '割合の順', 56, C.SOFT, anchor='mm')
     return im
 
 
@@ -157,18 +178,14 @@ def half(t, s):
     im = C.stations(C.rails(im, cam), cam)
     d = C.draw(im)
     label(d, (90, 190), '沖縄県', 64)
-    big(d, (80, 290), '2人に1人', 150, C.FAR, C.ramp(t, v.at('2人に1人')))
+    big(d, (80, 290), '2人に1人', 160, C.FAR, C.ramp(t, v.at('2人に1人')))
     label(d, (90, 520), '駅から 5 km 以上', 56, a=C.ramp(t, v.at('駅から5キロ以上')))
-    C.legend(d, 100, 760, [(C.FAR, '駅から 5 km 以上のマス', 'dot'), (C.WHITE, '5 km 未満のマス', 'dot'), (C.RAIL, 'ゆいレール', 'line')], 40)
+    C.legend(d, 100, 690, [(C.FAR, '駅から 5 km 以上のマス', 'dot'), (C.WHITE, '5 km 未満のマス', 'dot'), (C.RAIL, 'ゆいレール', 'line')], 56)
     return im
 
 
-def progress(t):
-    if t_low <= t and not (t_half <= t < t_iba):
-        return len(shown(t)[0]), 47, '都道府県'
-
-
 SRC = f'{C.CREDIT_EKI}  |  {C.CREDIT_POP}  |  {C.CREDIT_LAND}  |  {C.CREDIT_CALC}'
+NUM = f'{C.CREDIT_EKI}  |  {C.CREDIT_POP}  |  {C.CREDIT_CALC}'
 C.chapter(6, 'あなたの県では、何%が駅から遠い？', [
-    (0, whole, SRC), (t_1, bands, SRC), (t_cmp, compare, SRC), (t_low, board, f'{C.CREDIT_EKI}  |  {C.CREDIT_POP}  |  {C.CREDIT_CALC}'),
-    (t_half, half, f'{SRC}  |  {C.CREDIT_OSM}'), (t_iba, board, f'{C.CREDIT_EKI}  |  {C.CREDIT_POP}  |  {C.CREDIT_CALC}')], v, progress)
+    (0, whole, SRC), (t_1, bands, SRC), (t_cmp, compare, SRC), (t_low, lowest, NUM), (t_high, highest, NUM),
+    (t_half, half, f'{SRC}  |  {C.CREDIT_OSM}'), (t_iba, highest, NUM), (t_fuk, tiles, NUM)], v)
