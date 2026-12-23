@@ -13,7 +13,7 @@ import thumbnail_v51 as v51
 import v5_dec31 as v5
 from PIL import Image, ImageDraw
 
-SLUG = "2026-12-31-shrine-names"
+SLUG = "2027-01-01-shrine-names"
 HILL = v5.CACHE / "gsi/gsi_chubu_hill_z8.png"
 Z, X0, Y0, NX, NY = 8, 223, 98, 6, 5  # 東経 133.6〜142.0 度、北緯 33.1〜38.8 度
 GIFU, NAGANO = 21, 20
@@ -113,4 +113,4 @@ def render(root):
 
 
 if __name__ == "__main__":
-    render(v51.ROOT / "projects/_release/2026-12")
+    render(v51.ROOT / "projects/_release/2027-01")

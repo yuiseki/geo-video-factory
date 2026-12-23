@@ -146,10 +146,10 @@ def border():
 
 def render(root):
     save_set(
-        root / "2026-12-31-shrine-names/thumbnails/v5",
+        root / "2027-01-01-shrine-names/thumbnails/v5",
         (archive(), observation(), border()),
     )
 
 
 if __name__ == "__main__":
-    render(ROOT / "projects/_release/2026-12")
+    render(ROOT / "projects/_release/2027-01")

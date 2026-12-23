@@ -31,7 +31,7 @@ class TestRelease(unittest.TestCase):
         with TemporaryDirectory(dir=Path.home() / ".cache") as folder:
             root = Path(folder)
             v5.render(root)
-            out = root / "2026-12-31-shrine-names/thumbnails/v5"
+            out = root / "2027-01-01-shrine-names/thumbnails/v5"
             images = sorted(out.glob("*.jpg"))
             self.assertEqual(
                 [p.stem for p in images],

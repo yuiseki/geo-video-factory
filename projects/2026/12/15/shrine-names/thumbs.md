@@ -49,7 +49,7 @@
 
 ## v5 の 3 案 (公開用、2026-12-23)
 
-置き場は `projects/_release/2026-12/2026-12-31-shrine-names/thumbnails/v5/` (画像は Git 管理外)。上の 6 案は変えていない。題との組み合わせは同じ公開枠の `titles.md`。
+置き場は `projects/_release/2027-01/2027-01-01-shrine-names/thumbnails/v5/` (画像は Git 管理外)。上の 6 案は変えていない。題との組み合わせは同じ公開枠の `titles.md`。
 
 - A 調査記録 `1-archive.jpg`「日本一多い神社は？」
   - 狙い: 稲荷と八幡の写真を同じ大きさで並べ、どちらだろうと考えてもらう。
@@ -81,7 +81,7 @@ systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400
 
 ## v5.1 の 3 案 (公開用、2026-12-23)
 
-スキルの v5.1 に合わせた作り直し。置き場は `projects/_release/2026-12/2026-12-31-shrine-names/thumbnails/v5.1/` (画像は Git 管理外)。上の v5 の 3 案も `thumbnails/v5/` に残してある。
+スキルの v5.1 に合わせた作り直し。置き場は `projects/_release/2027-01/2027-01-01-shrine-names/thumbnails/v5.1/` (画像は Git 管理外)。上の v5 の 3 案も `thumbnails/v5/` に残してある。
 
 - A 調査記録 `1-archive.jpg`「多い神社どっち？」
   - 狙いと素材は v5 と同じ (稲荷と八幡の写真、どちらも CC0)。縦書きは 1 列 4 文字までなので、「日本一多い」を「多い神社」に縮めた。「日本一」は題が受け持つ。

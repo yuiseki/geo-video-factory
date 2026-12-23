@@ -1,5 +1,5 @@
 # なぜお稲荷さんはこんなに身近なのか？ 日本でいちばん多い神社を数えると
-- 段階: Release (公開枠 2026-12-31 への配置まで完了、公開はお嬢様の判断待ち)
+- 段階: Release (公開枠 2027-01-01 への配置まで完了 (2026-12-23 に 2026-12-31 から移した)、公開はお嬢様の判断待ち)
 - 判断: Go
 - 理由: 予想を裏切る発見が 2 つ、実データと公的資料で確かめられた。1 つ目は「稲荷か八幡か」の 1 位が、小さな祠まで数えるかどうかで入れ替わること。2 つ目は、割合の 1 位で日本が塗り分けられ、埼玉では氷川、久伊豆、香取が川で分かれること。
 - 確かめた成果物:
@@ -8,7 +8,7 @@
   - 台本 `script.md` (数字を再集計と突き合わせて訂正済み)、`prepare_data.py`、`fetch_assets.py`、`assets.json`、`body/credits.txt` (概要欄用)。
   - idea.md、research/、titles.md (7 案)、thumbs.md (6 案)、packaging/thumbs.py。
 - Release の段の判断 (2026-12-23): そろった。公開担当のエージェントには渡していない。
-  - 公開枠 `projects/_release/2026-12/2026-12-31-shrine-names/`: `video.mp4` (通し動画と sha256 が一致、全編の復号でエラー 0、-14.5 LUFS、True Peak -2.0 dBTP)、`description.txt`、`titles.md`、`ab-result.md` (空)、`thumbnails/v5/` の 3 枚。
+  - 公開枠 `projects/_release/2027-01/2027-01-01-shrine-names/`: `video.mp4` (通し動画と sha256 が一致、全編の復号でエラー 0、-14.5 LUFS、True Peak -2.0 dBTP)、`description.txt`、`titles.md`、`ab-result.md` (空)、`thumbnails/v5/` の 3 枚。
 - お嬢様の判断待ち:
   - 諏訪大社の商標と申請。https://suwataisha.or.jp/trademark_right/ (2026-12-23 に読んだ) の該当の文:
     - 「上記の名称等商標登録しております」

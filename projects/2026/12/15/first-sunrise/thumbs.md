@@ -38,7 +38,7 @@
 
 ## v5 の 3 案 (公開枠用、2026-12-23)
 
-`scripts/v5_jan01.py` が `projects/_release/2027-01/2027-01-01-first-sunrise/thumbnails/v5/` に 3 枚と `preview.png` を書く。上の 6 案は変えていない。
+`scripts/v5_jan01.py` が `projects/_release/2026-12/2026-12-31-first-sunrise/thumbnails/v5/` に 3 枚と `preview.png` を書く。上の 6 案は変えていない。
 
 作り直しと検査 (リポジトリの直下で):
 
@@ -56,7 +56,7 @@ $L python3 scripts/v5_jan01.py
 
 ## v5.1 の 3 案 (公開枠用、2026-12-23)
 
-`scripts/v51_jan01.py` が `projects/_release/2027-01/2027-01-01-first-sunrise/thumbnails/v5.1/` に 3 枚と `preview.png` を書く。v5 の 3 枚とスクリプトは変えていない (v5.1 は `v5_jan01.py` の計算を読む)。
+`scripts/v51_jan01.py` が `projects/_release/2026-12/2026-12-31-first-sunrise/thumbnails/v5.1/` に 3 枚と `preview.png` を書く。v5 の 3 枚とスクリプトは変えていない (v5.1 は `v5_jan01.py` の計算を読む)。
 
 ```bash
 L="systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% --"
