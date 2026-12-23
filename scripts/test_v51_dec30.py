@@ -3,8 +3,28 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import numpy as np
 import v51_dec30 as dec30
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
+
+
+def ink(size, draw):
+    """描いた記号を墨の枠で切り、40 px 四方の 0〜1 の濃さにする。"""
+    im = Image.new("L", (size, size))
+    draw(ImageDraw.Draw(im))
+    return np.asarray(im.crop(im.getbbox()).resize((40, 40)), float) / 255
+
+
+class MapSymbol(unittest.TestCase):
+    def test_the_symbol_is_the_left_facing_manji(self):
+        mark = ink(300, lambda d: dec30.manji(d, 150, 150, 200, 255))
+        font = ImageFont.truetype(dec30.v5.SANS, 200)
+        for char, same in (("\u534d", True), ("\u5350", False)):
+            glyph = ink(300, lambda d: d.text((150, 150), char, 255, font, anchor="mm"))
+            mirrored = np.abs(mark - glyph[:, ::-1]).mean()
+            self.assertEqual(np.abs(mark - glyph).mean() < mirrored, same, char)
+        self.assertGreater(mark[2, 10], 0.9)  # 上の腕は左へ
+        self.assertLess(mark[2, 28], 0.1)
 
 
 @unittest.skipUnless(
@@ -23,6 +43,19 @@ class Dec30(unittest.TestCase):
 
         self.assertLess(near(35.681, 139.70), 0.5)  # 新宿と渋谷のあいだ
         self.assertGreater(near(36.08, 140.11), 0.6)  # つくば
+
+    def test_symbols_stand_on_real_temples_and_clear_the_headline(self):
+        picked = dec30.thin(dec30.TOKYO, dec30.MARK, dec30.CELL)
+        data = dec30.v5.data("joya_gsi_temples.npz")
+        real = set(zip(data["lon"].tolist(), data["lat"].tolist()))
+        self.assertGreater(len(picked), 10)
+        self.assertTrue(all((lon, lat) in real for lon, lat in picked.tolist()))
+        x, y = (a / dec30.v5.SCALE for a in dec30.TOKYO.xy(picked[:, 0], picked[:, 1]))
+        half = dec30.MARK / 2
+        for x0, y0, x1, y1 in dec30.KEEP_CLEAR:
+            self.assertFalse(((x + half > x0) & (x - half < x1) & (y + half > y0) & (y - half < y1)).any())
+        gap = np.maximum(np.abs(x[:, None] - x), np.abs(y[:, None] - y)) + np.eye(len(x)) * 9999
+        self.assertGreater(gap.min(), dec30.MARK)
 
     def test_render(self):
         with TemporaryDirectory(dir=Path.home() / ".cache") as folder:

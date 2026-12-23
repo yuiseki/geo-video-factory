@@ -11,6 +11,8 @@ import v5_dec30 as v5
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 SLUG = "2026-12-30-joya-no-kane"
+# 見出しの 2 行、印、右下の再生時間 (左, 上, 右, 下)
+KEEP_CLEAR = ((0, 0, 845, 250), (0, 250, 905, 460), (0, 550, 185, 720), (1080, 625, 1280, 720))
 
 
 def land(view):
@@ -43,46 +45,73 @@ def archive():
     return im
 
 
-def night_temple():
-    """夜の街なかに立つ寺の模式図。特定の寺や街を写した物ではない。2 倍で描いて縮める。"""
-    k = 2
-    ramp = np.linspace(0, 1, 720 * k)[:, None, None] ** 1.4
-    top, low = np.array([20, 24, 34]), np.array([92, 74, 92])
-    sky = np.broadcast_to(top + (low - top) * ramp, (720 * k, 1280 * k, 3))
-    im = Image.fromarray(sky.astype("uint8"))
-    d = ImageDraw.Draw(im)
+def manji(d, x, y, size, fill, weight=0.17, grow=0):
+    """寺の地図記号の卍 (U+534D)。中心 (x, y)、1 辺 size。傾けず、上の腕は左へ、右の腕は上へ曲がる。
 
-    def poly(points, fill):
-        d.polygon([(x * k, y * k) for x, y in points], fill=fill)
+    weight は線の太さ (1 辺に対する比)。grow は縁取りのために線を太らせる画素数。
+    """
+    h, w = size / 2, size * weight / 2
+    for x0, y0, x1, y1 in (
+        (-w, -h, w, h),  # 縦の棒
+        (-h, -w, h, w),  # 横の棒
+        (-h, -h, w, -h + 2 * w),  # 上の腕は左へ
+        (h - 2 * w, -h, h, w),  # 右の腕は上へ
+        (-w, h - 2 * w, h, h),  # 下の腕は右へ
+        (-h, -w, -h + 2 * w, h),  # 左の腕は下へ
+    ):
+        d.rectangle([round(v) for v in (x + x0 - grow, y + y0 - grow, x + x1 + grow, y + y1 + grow)], fill=fill)
 
-    def rect(x0, y0, x1, y1, fill):
-        d.rectangle((x0 * k, y0 * k, x1 * k, y1 * k), fill=fill)
 
-    for x0, y0, x1 in ((470, 560, 560), (565, 520, 640), (645, 575, 740), (1225, 500, 1310)):
-        rect(x0, y0, x1, 720, "#4a4a5e")
-        for x in range(x0 + 14, x1 - 20, 30):
-            for y in range(y0 + 16, 690, 42):
-                rect(x, y, x + 15, y + 20, "#f3e3cf" if (x * 7 + y) % 3 else "#6a6a7c")
-    cx, wood = 1000, "#5b3428"
-    rect(cx - 162, 525, cx + 162, 690, "#fff0df")
-    for i in range(-3, 4):
-        rect(cx + i * 50 - 8, 525, cx + i * 50 + 8, 690, wood)
-    rect(cx - 162, 525, cx + 162, 545, wood)
-    rect(cx - 195, 670, cx + 195, 702, "#b9b4b0")
-    eave = [(cx - 250 + 145 * u, 525 - 165 * u**1.8) for u in np.linspace(0, 1, 40)]
-    roof = eave + [(2 * cx - x, y) for x, y in reversed(eave)]
-    poly(roof + [(cx + 238, 549), (cx - 238, 549)], "#8fa3ad")
-    for i in range(-9, 10):
-        tile = ((cx + i * 11, 364), (cx + i * 16, 435), (cx + i * 25.5, 537))
-        d.line([(x * k, y * k) for x, y in tile], fill="#70848f", width=4 * k)
-    poly([(cx - 120, 342), (cx + 120, 342), (cx + 106, 370), (cx - 106, 370)], "#c9d5da")
-    rect(0, 700, 1280, 720, "#20232b")
-    return im.resize(v51.SIZE, v51.LANCZOS)
+def thin(view, size, cell, pad=22):
+    """記号を置く寺を選び、(経度, 緯度) の配列で返す。
+
+    画面を 1 辺 cell の格子に切り、ますの中心に最も近い寺を 1 つだけ残す。記号が隣の記号、見出し、
+    印、右下の再生時間、画面の端に掛かる寺は選ばない。格子の原点は 1/6 ますずつずらして試し、
+    最も多く置ける所にする。寺の位置は動かさない。
+    """
+    t = v5.data("joya_gsi_temples.npz")
+    x, y = (a / v5.SCALE for a in view.xy(t["lon"], t["lat"]))
+    h = size / 2 + pad
+    free = (x > 330) & (x < 1280 - h) & (y > h) & (y < 720 - h)
+    for x0, y0, x1, y1 in KEEP_CLEAR:
+        free &= ~((x > x0 - h) & (x < x1 + h) & (y > y0 - h) & (y < y1 + h))
+    lon, lat, x, y = t["lon"][free], t["lat"][free], x[free], y[free]
+
+    def pick(ox, oy):
+        col, row = np.floor((x - ox) / cell), np.floor((y - oy) / cell)
+        off = np.hypot(x - ox - (col + 0.5) * cell, y - oy - (row + 0.5) * cell)
+        used, kept = set(), []
+        for i in np.argsort(off, kind="stable"):
+            near = any(max(abs(x[i] - x[j]), abs(y[i] - y[j])) < size + pad for j in kept)
+            if (col[i], row[i]) not in used and not near:
+                used.add((col[i], row[i]))
+                kept.append(i)
+        return kept
+
+    steps = np.arange(6) * cell / 6
+    kept = max((pick(ox, oy) for ox in steps for oy in steps), key=len)
+    return np.c_[lon[kept], lat[kept]]
+
+
+# B の地図の中心と横幅 (度)、記号の 1 辺と格子の 1 辺 (px)
+TOKYO = v5.View(v51.SIZE, 139.53, 35.66, 0.80)
+MARK, CELL = 86, 108
 
 
 def observation():
-    """街なかに寺はあるのに、鐘は遠いのか。"""
-    return v51.observe(night_temple(), "寺は近い", "鐘は遠い？")
+    """東京とその周りの地図に、寺の地図記号を実在の寺の位置に置く。"""
+    ground = Image.new("RGB", TOKYO.size, "#2b4a3d")
+    v5.fill(ground, TOKYO.reach() > 0, "#4d7461")  # 人の住むマス。川、大きな公園、空港は暗く残る
+    night = Image.new("RGB", TOKYO.size, "#17608f")
+    night.paste(ground, (0, 0), land(TOKYO))
+    im = v51.observe(TOKYO.shrink(night), "寺は近い", "鐘は遠い？")
+    d = ImageDraw.Draw(im)
+    temples = thin(TOKYO, MARK, CELL)
+    for x, y in zip(*TOKYO.xy(temples[:, 0], temples[:, 1])):
+        x, y = float(x) / v5.SCALE, float(y) / v5.SCALE
+        manji(d, x, y, MARK, v51.DARK, grow=7)
+        manji(d, x, y, MARK, "#fff3dd")
+    return im
 
 
 def mystery():
