@@ -113,7 +113,8 @@ def test_capped():
 def test_terrain():
     """地形の下絵を呼ぶ回と、配色の札が合う。"""
     import re
-    from judge import TAGS, TERRAIN
+    from judge import LATER, TAGS, TERRAIN
+    import history as h
     import railways as r
     import shinkansen as s
     import again as g
@@ -123,7 +124,9 @@ def test_terrain():
           "tokyo-nagoya": s.tokyo_nagoya, "hokuriku-detour": r.hokuriku, "loop-line": r.loop_line,
           "sekigahara": r.sekigahara, "route12": r.route12, "ogasawara": r.ogasawara, "total-594": r.total,
           "tokyo-no-station": r.no_station, "new-line": r.new_line, "straightest": r.straightest, "okinawa-city": r.okinawa,
-          "snow-tunnel": g.snow_tunnel, "turn-north": g.turn_north}
+          "snow-tunnel": g.snow_tunnel, "turn-north": g.turn_north,
+          "sagami-bridge": h.sagami, "left-fuji": h.left_fuji, "hamana-lake": h.hamana, "pond-line": h.pond_line,
+          "akabane-two": h.akabane, "airport-station": h.airport, "border-stone": h.border, "sapporo-grid": h.sapporo}
     import inspect
 
     for k, f in fn.items():
@@ -131,10 +134,12 @@ def test_terrain():
         used = {n for n in re.findall(r'shot\("([^"]+)"', src) if isinstance(r.SPEC[n][5], int)}
         if k in ("ogasawara", "tokyo-no-station"):  # 左上の小さな枠の沖縄だけなので、地形なしと数える
             used -= {"okinawa"}
+        if k == "border-stone":  # 海岸線で切り抜くためだけに使い、画には出さない
+            used -= {"h-kokura"}
         assert bool(used) == (k in TERRAIN), (k, used)
         if TERRAIN.get(k) == "緑と茶":
             assert used <= set(r.TINTED), (k, used)
-    assert set(TERRAIN) <= set(TAGS) and len(all_) == len(TAGS)
+    assert set(TERRAIN) <= set(TAGS | LATER) and len(all_) == len(TAGS)
 
 
 def test_quantity():

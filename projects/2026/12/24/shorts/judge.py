@@ -52,7 +52,16 @@ TAGS = {
 }
 # 12月26日の 8 本。題材の 3 つの札だけを変え、問いは「なぜ」にそろえる
 ROADS, TRAINS, BORDERS = "昔の道と線路", "今の新幹線と鉄道", "境目と街の成り立ち"
-LATER = {}
+LATER = {
+    "sagami-bridge": (ROADS, "なぜ", DRAWN, None),
+    "left-fuji": (ROADS, "なぜ", DRAWN, None),
+    "hamana-lake": (ROADS, "なぜ", DRAWN, None),
+    "pond-line": (TRAINS, "なぜ", DRAWN, None),
+    "akabane-two": (TRAINS, "なぜ", DRAWN, None),
+    "airport-station": (TRAINS, "なぜ", DRAWN, None),
+    "border-stone": (BORDERS, "なぜ", DRAWN, None),
+    "sapporo-grid": (BORDERS, "なぜ", DRAWN, None),
+}
 HELD = [s.split("/")[1] for s, (_, rows) in stories.items() if rows[0][2] == "未定"]  # 出すのをやめた回
 # 問い 1 に使う 5 本。後から足した作品は入れない (当たりを引く機会が増えて、目安が甘くなるため)。
 QUESTION1 = ("hokuriku-detour", "loop-line", "sekigahara", "route12", "ogasawara")
@@ -73,7 +82,8 @@ def quantity(title):
 # 地形の下絵の配色。ここに無い回は、地形を使わない
 TERRAIN = dict.fromkeys(("sekigahara", "loop-line", "straightest", "hokuriku-detour"), "灰色") | dict.fromkeys(
     ("new-line", "okinawa-city", "kanmon", "longest-gap", "route12", "shortest-gap", "tokaido-gap", "tokyo-nagoya",
-     "snow-tunnel", "turn-north"),
+     "snow-tunnel", "turn-north",
+     "sagami-bridge", "left-fuji", "hamana-lake", "pond-line", "akabane-two", "airport-station"),
     "緑と茶")
 
 # 題材の似た 2 本の組。左が数量の問い、右が「なぜ」か「もしも」
@@ -84,7 +94,7 @@ PAIRS = (("longest-gap", "tokaido-gap"), ("tokyo-nagoya", "kanmon"), ("tokyo-no-
 def principles(title, theme):
     """題の 4 つの原則のうち、当てはまるもの。1 つの作品に 2 つ以上付くことがある。"""
     return [n for n, hit in (("なぜ", "なぜ" in title), ("もしも", title.startswith("もしも")),
-                             ("数量の問い", quantity(title)["answer"] == "数"), ("新幹線", theme == SHINKANSEN)) if hit]
+                             ("数量の問い", quantity(title)["answer"] == "数"), ("新幹線", theme == SHINKANSEN or "新幹線" in title)) if hit]
 
 
 def pairs(times):

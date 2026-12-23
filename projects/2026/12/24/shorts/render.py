@@ -24,7 +24,9 @@ SHINKANSEN = ("kanmon", "longest-gap", "shortest-gap", "tokaido-gap", "tokyo-nag
 
 
 def module(slug):
-    if name(slug) in AGAIN:
+    if slug.split("/")[0] in ("old-roads", "rails", "borders"):
+        import history as m
+    elif name(slug) in AGAIN:
         import again as m
     elif name(slug) in SHINKANSEN:
         import shinkansen as m
