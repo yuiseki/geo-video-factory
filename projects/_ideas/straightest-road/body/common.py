@@ -1,0 +1,536 @@
+"""冒頭と全章が使う部品。色、文字、字幕、出典の帯、地図の下絵とカメラ、線を描くペン、書き出し。
+
+章の間で状態は共有しない。章は `chapter(章の番号, 問い, 場面の一覧, 声)` を呼ぶだけで、自分の mp4 を作れる。
+下絵とデータは body/prepare.py が tmp/.cache/straightest-road-render/ に作る。描画は Pillow と numpy だけを使う。
+
+色の意味 (1 色 1 意味):
+  R12    水色  国道12号
+  RIVAL  朱    30.7 km に見えた道 (東3線と国道273号) と、その食い違い
+  FINE   青緑  東5線 (細い物差しで 1 位になる道)
+  HOKKAI 藤色  北海道にある 10 km 以上の直線
+  WHITE  白    文字、物差しの帯、北海道の外の直線、ほかの道
+"""
+import argparse
+import json
+import math
+import os
+import subprocess
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+BODY = Path(__file__).resolve().parent
+PROJ = BODY.parent
+ROOT = next(p for p in BODY.parents if (p / 'AGENTS.md').exists())
+CACHE = ROOT / 'tmp/.cache/straightest-road-render'
+W, H, FPS = 1920, 1080, 30
+
+QUESTION = ('日本でいちばんまっすぐな道は、', '本当に国道12号の29.2kmなのか？')  # 画面に題の問いを出すときは、必ずここから読む
+
+BG = (22, 22, 29)
+PANEL = (30, 29, 36)
+WHITE = (247, 245, 242)
+SOFT = (200, 196, 198)
+MUTED = (140, 136, 144)
+R12 = (104, 200, 240)
+RIVAL = (240, 96, 74)
+FINE = (92, 214, 172)
+HOKKAI = (190, 160, 245)
+
+CREDIT_OSM = '道路と線路の形: © OpenStreetMap contributors'
+CREDIT_GSI = '地形: 国土地理院 地理院タイル（標高）'
+CREDIT_PHOTO = '空中写真: 国土地理院'
+CREDIT_COAST = '海岸線: 国土数値情報（国土交通省）を加工'
+CREDIT_CALC = '長さ: OpenStreetMap の線から測った値（現地の測量ではない）'
+MAPC = f'{CREDIT_OSM}  |  {CREDIT_GSI}  |  {CREDIT_COAST}'
+
+merc = lambda lat: np.degrees(np.arcsinh(np.tan(np.radians(lat))))
+
+
+@lru_cache(None)
+def DATA():
+    return json.loads((CACHE / 'data.json').read_text(encoding='utf-8'))
+
+
+# ---- 文字 -------------------------------------------------------------
+_F = {'sans': 'NotoSansCJK-Bold.ttc', 'black': 'NotoSansCJK-Black.ttc', 'serif': 'NotoSerifCJK-Black.ttc', 'reg': 'NotoSansCJK-Regular.ttc'}
+
+
+@lru_cache(None)
+def font(size, kind='sans'):
+    for d in ('/usr/share/fonts/opentype/noto', '/usr/share/fonts/noto-cjk', str(Path.home() / 'Library/Fonts'), '/Library/Fonts'):
+        try:
+            return ImageFont.truetype(f'{d}/{_F[kind]}', int(size), index=0)
+        except OSError:
+            continue
+    raise FileNotFoundError(f'{_F[kind]} が見つからない (別の書体には落とさない)')
+
+
+def clamp(u):
+    return 0.0 if u <= 0 else 1.0 if u >= 1 else float(u)
+
+
+def ease(u):
+    u = clamp(u)
+    return u * u * (3 - 2 * u)
+
+
+def ramp(t, t0, dur=0.35):
+    return ease((t - t0) / dur)
+
+
+def lerp(a, b, u):
+    return a + (b - a) * u
+
+
+def mix(a, b, u):
+    return tuple(int(round(lerp(x, y, clamp(u)))) for x, y in zip(a, b))
+
+
+def rgba(c, a=1.0):
+    return tuple(c[:3]) + (int(255 * clamp(a)),)
+
+
+def text(d, xy, s, size, fill=WHITE, kind='sans', anchor='la', a=1.0, stroke=0, sc=BG):
+    if a > 0.01:
+        d.text(xy, s, font=font(size, kind), fill=rgba(fill, a), anchor=anchor, stroke_width=stroke, stroke_fill=rgba(sc, a) if stroke else None)
+
+
+def panel(d, box, a=1.0, fill=PANEL, line=None, r=14, w=3, op=0.92):
+    if a > 0.01:
+        d.rounded_rectangle(box, r, fill=rgba(fill, op * a), outline=rgba(line, a) if line else None, width=w)
+
+
+def draw(im):
+    return ImageDraw.Draw(im, 'RGBA')
+
+
+# ---- 地図: 下絵とカメラ -----------------------------------------------
+@lru_cache(None)
+def _layers():
+    return json.loads((CACHE / 'layers.json').read_text(encoding='utf-8'))
+
+
+@lru_cache(40)
+def _mip(name, m):
+    if m == 0:
+        return Image.open(CACHE / _layers()[name]['file']).convert('RGB')
+    return _mip(name, m - 1).reduce(2)
+
+
+def cam(lat, lon, k, cx=W / 2, cy=H / 2):
+    """カメラ: (lat, lon) を画面の (cx, cy) に置き、経度 1 度を k px に描く。"""
+    return (float(lat), float(lon), float(k), float(cx), float(cy))
+
+
+def fit(west, south, east, north, box=(80, 150, W - 80, 960)):
+    """範囲が box に収まるカメラ。"""
+    k = min((box[2] - box[0]) / (east - west), (box[3] - box[1]) / float(merc(north) - merc(south)))
+    lat = float(np.degrees(np.arctan(np.sinh(np.radians((merc(north) + merc(south)) / 2)))))
+    return cam(lat, (west + east) / 2, k, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+
+
+def fit_line(a, b, box, pad=0.0):
+    return fit(min(a[1], b[1]) - pad, min(a[0], b[0]) - pad, max(a[1], b[1]) + pad, max(a[0], b[0]) + pad, box)
+
+
+def move(c0, c1, u):
+    """2 つのカメラの間。寄り引きは倍率を等比で変える。"""
+    u = ease(u)
+    k = c0[2] * (c1[2] / c0[2]) ** u
+    r = 0.0 if abs(c1[2] - c0[2]) < 1e-9 else (k - c0[2]) / (c1[2] - c0[2])  # 画面の上で、目標がまっすぐ近づくように
+    r = u if abs(c1[2] / c0[2] - 1) < 0.02 else r
+    return (lerp(c0[0], c1[0], r), lerp(c0[1], c1[1], r), k, lerp(c0[3], c1[3], u), lerp(c0[4], c1[4], u))
+
+
+def zoom(c, f):
+    return (c[0], c[1], c[2] * f, c[3], c[4])
+
+
+def xy(c, lat, lon):
+    return c[3] + (np.asarray(lon, 'f8') - c[1]) * c[2], c[4] - (merc(np.asarray(lat, 'f8')) - merc(c[0])) * c[2]
+
+
+def pt(c, p):
+    x, y = xy(c, p[0], p[1])
+    return float(x), float(y)
+
+
+def shot(name, c, dim=1.0):
+    """下絵 name を、カメラ c で切り出す。"""
+    L = _layers()[name]
+    a = L['k'] / c[2]
+    m = max(0, min(4, int(math.floor(math.log2(max(a, 1e-9) / 1.3))) if a > 1.3 else 0))
+    im, s = _mip(name, m), 2 ** m
+    x0 = (c[1] - c[3] / c[2] - L['west']) * L['k']
+    y0 = (L['north'] - (float(merc(c[0])) + c[4] / c[2])) * L['k']
+    out = im.transform((W, H), Image.AFFINE, (a / s, 0, x0 / s, 0, a / s, y0 / s), Image.BICUBIC, fillcolor=BG)
+    if dim < 1:
+        out = Image.blend(Image.new('RGB', (W, H), BG), out, dim)
+    return out
+
+
+def over(im, name, c, q=1.0):
+    """下絵 name を、その絵がある範囲にだけ、濃さ q で重ねる (広い下絵から細かい下絵へ寄るとき)。"""
+    if q <= 0.003:
+        return im
+    L = _layers()[name]
+    x0 = c[3] + (L['west'] - c[1]) * c[2]
+    y0 = c[4] - (L['north'] - float(merc(c[0]))) * c[2]
+    m = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(m).rectangle((x0 + 2, y0 + 2, x0 + L['w'] / L['k'] * c[2] - 2, y0 + L['h'] / L['k'] * c[2] - 2), fill=int(255 * clamp(q)))
+    im.paste(shot(name, c), (0, 0), m)
+    return im
+
+
+def band(im, c, name, half_m, a=0.3, col=WHITE):
+    """弦の両側 half_m メートルの帯。画面に入る所だけを描く。"""
+    pts = [pt(c, q) for q in chord_pts(name, 600)]
+    on = [q for q in pts if -300 < q[0] < W + 300 and -300 < q[1] < H + 300]
+    if len(on) < 2 or a <= 0.01:
+        return im
+    p, q = on[0], on[-1]
+    w = half_m / (111320 * math.cos(math.radians(c[0])) / c[2])
+    n = (q[1] - p[1], p[0] - q[0])
+    k = w / math.hypot(*n)
+    return Pen().poly([(p[0] + n[0] * k, p[1] + n[1] * k), (q[0] + n[0] * k, q[1] + n[1] * k), (q[0] - n[0] * k, q[1] - n[1] * k), (p[0] - n[0] * k, p[1] - n[1] * k)]).put(im, col, a)
+
+
+def chord_pts(name, n=2):
+    c = DATA()['chords'][name]
+    return [(lerp(c['a'][0], c['b'][0], i / (n - 1)), lerp(c['a'][1], c['b'][1], i / (n - 1))) for i in range(n)]
+
+
+# ---- 線: 2 倍の大きさの型に描いて縮め、縁をなめらかにする ---------------
+class Pen:
+    def __init__(self):
+        self.m = Image.new('L', (W * 2, H * 2), 0)
+        self.d = ImageDraw.Draw(self.m)
+
+    def line(self, pts, w, v=255):
+        p = [(x * 2, y * 2) for x, y in pts]
+        if len(p) > 1:
+            self.d.line(p, fill=v, width=max(1, int(round(w * 2))), joint='curve')
+            for x, y in (p[0], p[-1]):
+                self.d.ellipse((x - w, y - w, x + w, y + w), fill=v)
+        return self
+
+    def dash(self, a, b, w, on=22, off=16):
+        n = math.hypot(b[0] - a[0], b[1] - a[1])
+        for i in range(int(n // (on + off)) + 1):
+            u0, u1 = i * (on + off) / max(n, 1e-6), min(1, (i * (on + off) + on) / max(n, 1e-6))
+            if u0 < 1:
+                self.line([(lerp(a[0], b[0], u0), lerp(a[1], b[1], u0)), (lerp(a[0], b[0], u1), lerp(a[1], b[1], u1))], w)
+        return self
+
+    def dot(self, x, y, r, v=255):
+        self.d.ellipse((x * 2 - r * 2, y * 2 - r * 2, x * 2 + r * 2, y * 2 + r * 2), fill=v)
+        return self
+
+    def ring(self, x, y, r, w):
+        self.d.ellipse((x * 2 - r * 2, y * 2 - r * 2, x * 2 + r * 2, y * 2 + r * 2), outline=255, width=int(w * 2))
+        return self
+
+    def poly(self, pts, v=255):
+        self.d.polygon([(x * 2, y * 2) for x, y in pts], fill=v)
+        return self
+
+    def put(self, im, col, a=1.0):
+        m = self.m.reduce(2)
+        if a < 0.995:
+            m = m.point(lambda v: int(v * clamp(a)))
+        im.paste(tuple(col), (0, 0), m)
+        return im
+
+
+def cut(pts, f):
+    """折れ線の、始めから f (0..1) までの部分。"""
+    pts = [tuple(map(float, p)) for p in pts]
+    if f >= 1:
+        return pts
+    d = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])]
+    t, out = sum(d) * clamp(f), [pts[0]]
+    for (a, b), n in zip(zip(pts, pts[1:]), d):
+        if t <= n:
+            u = t / n if n else 0
+            out.append((lerp(a[0], b[0], u), lerp(a[1], b[1], u)))
+            return out
+        out.append(b)
+        t -= n
+    return out
+
+
+def stroke(im, pts, col, w, a=1.0, halo=4):
+    """縁取りつきの線。pts は画面の点。"""
+    if len(pts) < 2 or a <= 0.01:
+        return im
+    if halo:
+        Pen().line(pts, w + halo).put(im, BG, a * 0.9)
+    return Pen().line(pts, w).put(im, col, a)
+
+
+def road(im, c, name, col, w, km=1e9, a=1.0, halo=4):
+    """測った道を、手元の OSM の区間から描く。弦に沿って km まで。"""
+    hp, cp = Pen(), Pen()
+    ch = DATA()['chords'][name]
+    az = math.atan2((ch['b'][1] - ch['a'][1]) * math.cos(math.radians(ch['a'][0])), ch['b'][0] - ch['a'][0])
+    for lo1, la1, lo2, la2, al, off in DATA()['segs'][name]:
+        if al > km:
+            break
+        t = math.atan2((lo2 - lo1) * math.cos(math.radians(la1)), la2 - la1) - az
+        if abs(math.sin(t)) > 0.2:  # 弦を横切るだけの道は描かない
+            continue
+        p, q = pt(c, (la1, lo1)), pt(c, (la2, lo2))
+        hp.line([p, q], w + halo)
+        cp.line([p, q], w)
+    if halo:
+        hp.put(im, BG, a * 0.9)
+    return cp.put(im, col, a)
+
+
+def chord(im, c, name, col, w, f=1.0, a=1.0, halo=4):
+    """弦 (始点と終点を結ぶ線) を、始点から f まで。先端の画面の点を返す。"""
+    p = cut([pt(c, q) for q in chord_pts(name, 24)], f)
+    stroke(im, p, col, w, a, halo)
+    return p[-1]
+
+
+def marker(im, x, y, col, r=13, a=1.0):
+    Pen().dot(x, y, r + 4).put(im, BG, a)
+    Pen().dot(x, y, r).put(im, col, a)
+
+
+def plate(d, x, y, s, size=40, col=WHITE, side='r', a=1.0, kind='sans', gap=22):
+    """暗い札にのせた名前。side: 点から見た札の側 (r, l, u, d)。"""
+    if a <= 0.01:
+        return
+    w, h = font(size, kind).getlength(s) + 28, size + 20
+    x0 = x + gap if side == 'r' else x - gap - w if side == 'l' else x - w / 2
+    y0 = y - h / 2 if side in 'rl' else y - gap - h if side == 'u' else y + gap
+    d.rounded_rectangle((x0, y0, x0 + w, y0 + h), 9, fill=rgba(BG, 0.86 * a))
+    text(d, (x0 + 14, y0 + h / 2 - 1), s, size, col, kind, 'lm', a)
+
+
+def shade(im, box, a=0.7, blur=150):
+    """写真や地図の一部を暗くして、上に置く文字を読ませる。"""
+    m = Image.new('L', (W // 4, H // 4), 0)
+    ImageDraw.Draw(m).rectangle([v / 4 for v in box], fill=int(255 * a))
+    im.paste(BG, (0, 0), m.filter(ImageFilter.GaussianBlur(blur / 4)).resize((W, H), Image.BILINEAR))
+
+
+def count(u, v, nd=1):
+    """数え上げ。u が 1 で v に止まる。"""
+    return f'{v * ease(u):.{nd}f}'
+
+
+def num(d, x, y, s, unit, size=170, col=WHITE, a=1.0, anchor='l', stroke=8):
+    """大きな数字と、小さめの単位。"""
+    if a <= 0.01:
+        return
+    f, g = font(size, 'black'), font(size * 0.46, 'black')
+    w = f.getlength(s) + 10 + g.getlength(unit)
+    x0 = x if anchor == 'l' else x - w if anchor == 'r' else x - w / 2
+    text(d, (x0, y), s, size, col, 'black', 'ls', a, stroke)
+    text(d, (x0 + f.getlength(s) + 10, y), unit, size * 0.46, col, 'black', 'ls', a, stroke)
+
+
+def bars(d, rows, u, x0=120, y0=300, wmax=1500, vmax=None, h=96, gap=150, unit='km', nd=1, a=1.0):
+    """横の棒。軸は 0 から。rows: [(名前, 値, 色, 現れる u)]。"""
+    vmax = vmax or max(r[1] for r in rows)
+    for i, (n, v, col, t0) in enumerate(rows):
+        g = ease((u - t0) / 0.25)
+        if g <= 0:
+            continue
+        y = y0 + i * gap
+        text(d, (x0, y - 14), n, 40, SOFT, anchor='ls', a=a * min(1, g * 3))
+        d.rounded_rectangle((x0, y, x0 + max(8, wmax * v / vmax * g), y + h), 8, fill=rgba(col, a))
+        text(d, (x0 + max(8, wmax * v / vmax * g) + 20, y + h / 2), f'{v * g:.{nd}f} {unit}', 64, col, 'black', 'lm', a)
+    d.line((x0 - 6, y0 - 60, x0 - 6, y0 + (len(rows) - 1) * gap + h + 20), fill=rgba(SOFT, a), width=4)
+
+
+# ---- 声と字幕 ---------------------------------------------------------
+def profile(im, box, vals, col, f=1.0, vmax=None, w=7):
+    """標高の断面。box=(x0, y0, x1, y1) の下端が 0 m。f は左から描き進める割合。先端の (x, y, 値) を返す。"""
+    x0, y0, x1, y1 = box
+    vmax = vmax or max(vals)
+    pts = [(x0 + (x1 - x0) * i / (len(vals) - 1), y1 - (y1 - y0) * q / vmax) for i, q in enumerate(vals)]
+    n = max(2, int(round(len(pts) * clamp(f))))
+    Pen().poly(pts[:n] + [(pts[n - 1][0], y1), (x0, y1)]).put(im, col, 0.28)
+    Pen().line(pts[:n], w).put(im, col)
+    Pen().line([(x0, y1), (x1, y1)], 4).put(im, SOFT)
+    return pts[n - 1][0], pts[n - 1][1], vals[n - 1]
+
+
+class Voice:
+    def __init__(self, folder):
+        self.dir = Path(folder)
+        m = json.loads((self.dir / 'lines.json').read_text(encoding='utf-8'))
+        self.total, self.lines = m['total'], m['lines']
+
+    def at(self, snippet, lead=0.12):
+        """語りの中で snippet を言い始める秒。文字の位置から見積もる。見つからなければ止まる (黙ってずれない)。"""
+        for l in self.lines:
+            i = l['text'].find(snippet)
+            if i >= 0:
+                return l['start'] + max(0.0, l['dur'] * i / len(l['text']) - (lead if i else 0.1))
+        raise KeyError(f'台本に「{snippet}」が無い: {self.dir}')
+
+    def end(self, snippet):
+        l = next(l for l in self.lines if snippet in l['text'])
+        return l['start'] + l['dur']
+
+
+def _wrap(s, f, mw):
+    if f.getlength(s) <= mw:
+        return [s]
+    ok = lambda i: f.getlength(s[:i]) <= mw and f.getlength(s[i:]) <= mw
+    cut = [i + 1 for i, c in enumerate(s[:-1]) if c in '、。' and ok(i + 1)] or [i + 1 for i, c in enumerate(s[:-1]) if c in 'はがをにでと' and ok(i + 1)] or [i for i in range(1, len(s)) if ok(i)]
+    i = min(cut, key=lambda k: abs(f.getlength(s[:k]) - f.getlength(s[k:])))
+    return [s[:i], s[i:]]
+
+
+def _chunks(s, f, mw):
+    """1 行に収まらない字幕を、読点で区切る。"""
+    if f.getlength(s) <= mw:
+        return [s]
+    parts, cur = [], ''
+    for seg in [x for x in s.replace('、', '、\0').replace('。', '。\0').split('\0') if x]:
+        if cur and f.getlength(cur + seg) > mw:
+            parts.append(cur)
+            cur = seg
+        else:
+            cur += seg
+    return parts + [cur]
+
+
+def subtitle_big(d, v, t):
+    """冒頭の字幕。大きく、縁取りつきで、いつも 1 行。長い文は読点で切って順に出す。"""
+    f = font(64, 'black')
+    for l in v.lines:
+        if l['start'] - 0.05 <= t <= l['start'] + l['dur'] + 0.2:
+            parts = _chunks(l['text'], f, W - 120)
+            n, at = len(l['text']), l['start']
+            for p in parts:
+                e = at + l['dur'] * len(p) / n
+                if t <= e or p is parts[-1]:
+                    text(d, (W / 2, 968), p, 64, WHITE, 'black', 'mm', 1, 9)
+                    return
+                at = e
+
+
+def title(d):
+    """題の問い。冒頭の 1 分のあいだ、上に出したまま動かさない。"""
+    d.rectangle((0, 0, W, 214), fill=rgba(BG, 0.9))
+    for i, q in enumerate(QUESTION):
+        text(d, (W / 2, 58 + 98 * i), q, 78, WHITE, 'serif', 'mm')
+
+
+def subtitle(d, v, t):
+    f = font(42)
+    for l in v.lines:
+        if l['start'] - 0.05 <= t <= l['start'] + l['dur'] + 0.2:
+            rows = _wrap(l['text'], f, W - 220)
+            w = max(f.getlength(r) for r in rows)
+            y1 = 1034
+            y0 = y1 - 54 * len(rows) - 14
+            d.rounded_rectangle((W / 2 - w / 2 - 26, y0, W / 2 + w / 2 + 26, y1), 10, fill=rgba(BG, 0.86))
+            for i, r in enumerate(rows):
+                text(d, (W / 2, y0 + 7 + 54 * i + 27), r, 42, anchor='mm')
+            return
+
+
+def credit_bar(d, s):
+    """出典の帯。字幕があっても、いつも画面のいちばん下。"""
+    d.rectangle((0, H - 36, W, H), fill=rgba(BG))
+    n = 20
+    while font(n, 'reg').getlength(s) > W - 40:
+        n -= 1
+    text(d, (W / 2, H - 18), s, n, SOFT, 'reg', 'mm')
+
+
+def heading(d, q, light=False):
+    """章の問い。左上に出したまま動かさない。"""
+    w = font(40, 'serif').getlength(q)
+    d.rectangle((0, 34, w + 92, 104), fill=rgba(BG, 0.88))
+    d.rectangle((0, 34, 14, 104), fill=rgba(R12))
+    text(d, (46, 69), q, 40, kind='serif', anchor='lm')
+
+
+def counter(d, n, of, label):
+    """羅列の進み具合 (n/全部)。右上に出し続ける。"""
+    s = f'{label} {n}/{of}'
+    w = font(36).getlength(s)
+    d.rectangle((W - w - 60, 34, W, 104), fill=rgba(BG, 0.88))
+    text(d, (W - 30, 69), s, 36, anchor='rm')
+
+
+# ---- 書き出し ---------------------------------------------------------
+def encode(frame, total, wav, out):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # 途中のファイルは candidates/ に置かない。remote_render.sh を並列に流すと、途中の写しが行き来して壊れる
+    tmp = Path(wav).parent / f'{out.stem}.part.mp4'
+    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-i', str(wav), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', os.environ.get('X264_PRESET', 'medium'), '-crf', '18',
+                          '-threads', os.environ.get('X264_THREADS', '4'), '-pix_fmt', 'yuv420p', '-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000', '-ac', '2',
+                          '-movflags', '+faststart', str(tmp)], stdin=subprocess.PIPE)
+    for i in range(round(total * FPS)):
+        p.stdin.write(frame(i / FPS).convert('RGB').tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise RuntimeError('ffmpeg が失敗した')
+    tmp.replace(out)
+    print('wrote', out.relative_to(ROOT), f'{total:.1f} s')
+
+
+def run(folder, name, question, scenes, voice, progress=None, big=False):
+    """scenes: [(始まりの秒, 描く関数 (t, 場面の中の秒) -> 画像, 出典の文字列)]。始まりの順。場面の境目は 0.3 秒で溶かす。
+    question: 左上に出し続ける章の問い (None なら出さない)。progress(t) -> (n, 全部, 名前) か None。"""
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--stills', nargs='*', type=float, help='秒を並べる。並べなければ場面ごとに 1 枚')
+    args = ap.parse_args()
+    starts = [s[0] for s in scenes]
+    assert starts == sorted(starts), f'場面の順が時刻と合わない: {starts}'
+    starts[0] = 0.0
+    X = 0.3
+
+    def frame(t):
+        i = max(k for k, s in enumerate(starts) if s <= t + 1e-6)
+        im = scenes[i][1](t, t - starts[i]).convert('RGB')
+        if i and t - starts[i] < X:
+            im = Image.blend(scenes[i - 1][1](t, t - starts[i - 1]).convert('RGB'), im, ease((t - starts[i]) / X))
+        d = draw(im)
+        if big:
+            title(d)
+        elif question:
+            heading(d, question)
+        if progress and (p := progress(t)):
+            counter(d, *p)
+        (subtitle_big if big else subtitle)(d, voice, t)
+        credit_bar(d, scenes[i][2])
+        return im
+
+    out = Path(folder) / 'candidates'
+    if args.stills is not None:
+        ends = starts[1:] + [voice.total]
+        ts = args.stills or [a + (b - a) * 0.8 for a, b in zip(starts, ends)]
+        (out / 'stills').mkdir(parents=True, exist_ok=True)
+        cols = 3
+        sheet = Image.new('RGB', (640 * cols, 360 * math.ceil(len(ts) / cols)), BG)
+        for k, t in enumerate(ts):
+            sheet.paste(frame(t).resize((640, 360), Image.LANCZOS), (640 * (k % cols), 360 * (k // cols)))
+        sheet.save(out / f'stills/{name}.jpg', quality=88)
+        print('wrote', (out / f'stills/{name}.jpg').relative_to(ROOT), len(ts))
+        return
+    encode(frame, voice.total, voice.dir / 'voice.wav', out / f'{name}.mp4')
+
+
+def chapter(n, question, scenes, voice, progress=None):
+    run(BODY / f'ch{n:02d}', f'ch{n:02d}', question, scenes, voice, progress)
+
+
+def chapter_voice(n):
+    return Voice(BODY / f'out/ch{n:02d}')
+
+
