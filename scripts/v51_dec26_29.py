@@ -166,4 +166,4 @@ def render(root, which=tuple(SLUGS)):
 
 
 if __name__ == "__main__":
-    render(v51.ROOT / "projects/_release/2026-12", sys.argv[1:] or tuple(SLUGS))
+    render(v51.ROOT / "projects/_release", sys.argv[1:] or tuple(SLUGS))

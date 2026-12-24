@@ -25,7 +25,7 @@
 
 ここが最新。上の「確かめた成果物」「未解決の課題」のうち、長さ、題とサムネイル、出典の行は古い。
 
-- 公開物: projects/_release/2026-12/2026-12-28-straightest-road/ に video.mp4、description.txt、titles.md (3 案)、thumbnails/v5.1/ (3 枚と preview.png)、ab-result.md (空)
+- 公開物: projects/_release/2027-01/2027-01-13-straightest-road/ に video.mp4、description.txt、titles.md (3 案)、thumbnails/v5.1/ (3 枚と preview.png)、ab-result.md (空)
 - video.mp4: 636.4 秒 (10 分 36 秒)、1920x1080、30 fps、-14.5 LUFS、ピーク -2.0 dBTP、最後まで復号できる。scripts/place_release.py で置き、章の時刻は各部分の実際の長さから作った
 - 推す組み合わせ: 題 1 と 1-archive.jpg。サムネイルは scripts/v5_dec26_29.py で描き直せる
 - 出典の確認 (research/source-check.md) で直した所: 5 章の囚人を「樺戸と空知の集治監」へ、「29キロの直線は」を「直線の大部分は」へ、7 章の「退屈と疲れを防ぐため」に「とされています」
@@ -38,3 +38,4 @@
 - 2026-12-23 Production: 冒頭 1 分と 7 章の通し (10 分 39 秒、声入り) を body/candidates/full.mp4 に書き出した
 - 2026-12-23 Release: 日付のフォルダへ移し、出典を確かめて直し、v5 のサムネイルと題を 3 案ずつ作り、公開枠に置いた
 - 2026-12-23 企画の在庫と視聴者モデルの担当のレビューを受けて直した: 冒頭の「計算では、国道12号より1キロあまり長い道です。」を外した。サムネイル A の空中写真を、継ぎ目の無い範囲へずらした
+- 2026-12-24 Release: 公開日を 12-28 から 2027-01-13 へ移した (お嬢様の決定。長編の間隔を空けて、表示回数が戻るかを見る)。公開の前に、冒頭 30〜42 秒の空中写真の、色の違う写真の継ぎ目を直す
