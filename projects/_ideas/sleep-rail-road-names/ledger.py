@@ -13,6 +13,7 @@ REPO = Path(__file__).resolve().parents[3]
 RAW = Path(os.environ.get('LEDGER_RAW', REPO / 'tmp/_research/imozuru/sleep-rail-road-names'))
 LOCKS, BOOK = ROOT / 'locks', ROOT / 'ledger'
 SIMILAR = 0.55
+ORDERED = ('伊能忠敬', '新幹線の広がり', '旅する人', '広がったモノ', 'ラジオの広がり', 'サブカルの広がり', '通信の広がり')
 
 
 def norm(s):
@@ -55,7 +56,8 @@ def closed():
 
 
 def entries():
-    return [json.loads(l) for p in sorted(BOOK.glob('*.jsonl')) for l in p.read_text().splitlines()]
+    es = [json.loads(l) for p in sorted(BOOK.glob('*.jsonl')) for l in p.read_text().splitlines()]
+    return [e for e in es if not e.get('dropped')]
 
 
 def grams(s):
@@ -116,6 +118,9 @@ def cmd_add(a):
         err.append('題材の錠を持っていません。先に subject で取ってください')
     if not isinstance(e['quotes'], list) or any(len(q) > 160 or len(norm(q)) < 8 for q in e['quotes']):
         err.append('quotes は 8 文字以上 160 文字以下の引用の並びにしてください')
+    grp = {s: g for s, g, *_ in topics()}.get(a.topic)
+    if grp in ORDERED and not (e.get('when') and e.get('place')):
+        err.append('この組は続き物です。when (例 1800-06 か 1964) と place (県と町) を書いてください')
     if e['kind'] not in ('一次', '二次'):
         err.append('kind は 一次 か 二次')
     if not 90 <= len(e['text']) <= 260:
@@ -132,6 +137,9 @@ def cmd_add(a):
         logs = ''.join(p.read_text() for p in (base / 'fetch-log.jsonl', base.parent / 'fetch-log.jsonl') if p.exists())
         if e['url'] not in logs:
             err.append('url が fetch-log.jsonl にありません')
+    miss = sorted(digits(e['q'] + e['text']) - digits(' '.join(map(str, e['quotes']))))
+    if miss and not e.get('number_note'):
+        err.append(f'引用に無い数字 {miss}: その数字を含む引用を quotes に足す。漢数字や引き算で出した数なら、number_note に出し方を書く')
     if err:
         print('REJECT', *err, sep='\n- '); return 2
     with open(LOCKS / '.add', 'w') as lk:
@@ -141,9 +149,8 @@ def cmd_add(a):
             print(f'DUPLICATE {i} と似ています ({s:.2f}): {o}'); return 4
         f = BOOK / f'{a.topic}.jsonl'
         n = len(f.read_text().splitlines()) + 1 if f.exists() else 1
-        miss = sorted(digits(e['q'] + e['text']) - digits(' '.join(e['quotes'])))
         row = {'id': f'{a.topic}-{n:02d}', **{k: e[k] for k in ('subject', 'q', 'text', 'url')}, 'source': src.name,
-               'quotes': e['quotes'], 'kind': e['kind'], 'numbers_not_in_quotes': miss, 'by': a.agent, 'at': now()}
+               'quotes': e['quotes'], 'kind': e['kind'], 'when': e.get('when', ''), 'place': e.get('place', ''), 'numbers_not_in_quotes': miss, 'number_note': e.get('number_note', ''), 'by': a.agent, 'at': now()}
         with f.open('a') as w:
             w.write(json.dumps(row, ensure_ascii=False) + '\n')
     print('ADDED', row['id'], f'引用に無い数字: {miss}' if miss else ''); return 0
@@ -157,9 +164,39 @@ def cmd_done(a):
     p.unlink(); print('DONE', a.topic); return 0
 
 
+def cmd_reopen(a):
+    """閉じたテーマを開き直す。"""
+    d = LOCKS / f'done-{a.topic}'
+    if not d.exists() or not take(LOCKS / f'topic-{a.topic}.lock', a.agent):
+        print('REJECT 閉じていないか、ほかの人が作業中です'); return 2
+    d.unlink(missing_ok=True); print('OK', a.topic); return 0
+
+
+def cmd_drop(a):
+    """登録した雑学を取り下げる。行は残して dropped に理由を書く (番号がずれない)。"""
+    topic = a.id.rsplit('-', 1)[0]
+    if owner(LOCKS / f'topic-{topic}.lock') != a.agent:
+        print('REJECT このテーマの錠を持っていません。reopen で取ってください'); return 2
+    with open(LOCKS / '.add', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        f = BOOK / f'{topic}.jsonl'
+        rows = [json.loads(l) for l in f.read_text().splitlines()]
+        hit = [e for e in rows if e['id'] == a.id]
+        for e in hit:
+            e['dropped'] = a.reason
+        new = f.with_suffix('.new')
+        new.write_text(''.join(json.dumps(e, ensure_ascii=False) + '\n' for e in rows)); os.replace(new, f)
+    print('DROPPED' if hit else 'REJECT その id はありません', a.id); return 0 if hit else 2
+
+
 def cmd_status(a):
     es = entries(); held = sorted(LOCKS.glob('topic-*.lock'))
     print(f"雑学 {len(es)} 個、うち数字が引用にそろう物 {sum(not e['numbers_not_in_quotes'] for e in es)} 個。一次 {sum(e['kind'] == '一次' for e in es)} 個")
+    g = {s: grp for s, grp, *_ in topics()}
+    n = {}
+    for e in es:
+        k = g.get(e['id'].rsplit('-', 1)[0], '?'); n[k] = n.get(k, 0) + 1
+    print('分野ごと', n)
     print(f"テーマ {len(topics())}、済み {len(list(LOCKS.glob('done-*')))}、作業中 {len(held)}")
     for p in held:
         print(' ', p.stem[6:], owner(p))
@@ -168,7 +205,7 @@ def cmd_status(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); s = ap.add_subparsers(dest='c', required=True)
-    for c, args in {'next': ['agent'], 'subject': ['agent', 'name'], 'search': ['word'], 'add': ['agent', 'topic'], 'done': ['agent', 'topic', 'note'], 'status': []}.items():
+    for c, args in {'next': ['agent'], 'subject': ['agent', 'name'], 'search': ['word'], 'add': ['agent', 'topic'], 'done': ['agent', 'topic', 'note'], 'reopen': ['agent', 'topic'], 'drop': ['agent', 'id', 'reason'], 'status': []}.items():
         q = s.add_parser(c)
         for x in args:
             q.add_argument(x)

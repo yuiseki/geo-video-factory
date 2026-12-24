@@ -40,8 +40,23 @@ def test_add_checks_quote_lock_and_duplicates(run):
     assert 'REJECT' in run('add', 'b', 't0', **e)
     assert '引用が原文にありません' in run('add', 'a', 't0', **{**e, 'quotes': ['この駅は9999年に開業した']})
     assert 'fetch-log' in run('add', 'a', 't0', **{**e, 'url': 'https://e.jp/zzz'})
+    odd = {**e, 'q': '海辺の橋は長いか', 'text': e['text'] + '99年'}
+    assert '引用に無い数字' in run('add', 'a', 't0', **odd)
     row = json.loads((run.root / 'ledger/t0.jsonl').read_text())
     assert row['numbers_not_in_quotes'] == []
+
+def test_reopen_and_drop(run):
+    run('next', 'a'); run('subject', 'a', '題0'); e = fact(run, 't0'); run('add', 'a', 't0', **e)
+    run('done', 'a', 't0', 'x'); assert 'REJECT' in run('drop', 'a', 't0-01', '誤り')
+    assert 'OK' in run('reopen', 'a', 't0') and 'REJECT' in run('reopen', 'b', 't0')
+    assert 'DROPPED' in run('drop', 'a', 't0-01', '誤り') and '雑学 0 個' in run('status')
+    assert 'ADDED t0-02' in run('add', 'a', 't0', **e)
+
+def test_journeys_need_when_and_place(run):
+    (run.root / 'topics.tsv').write_text('h\nt0\t伊能忠敬\tT\th\n')
+    run('next', 'a'); run('subject', 'a', '題0'); e = fact(run, 't0')
+    assert 'when' in run('add', 'a', 't0', **e)
+    assert 'ADDED' in run('add', 'a', 't0', **{**e, 'when': '1800', 'place': '北海道函館市'})
 
 def test_parallel_adds_lose_nothing(run):
     ts = [f't{i}' for i in range(5)]
