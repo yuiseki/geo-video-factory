@@ -61,7 +61,7 @@
 - loop-line: 0 は湯檜曽の輪の地図に線が伸びる。1 は坂が苦手という図。2 は坂の模式図 (58‰ と 20‰)。3 は輪を 1 周する線と 43 m。4 は水上〜越後中里の全体の地図に輪が 2 つ。5 は 1967 年の線を「？」で (答えの新清水トンネルの名は出さない)。高さはトンネルの中が補間なので目安。
 - route12: 0 は北海道の地図に国道12号。1 は光珠内〜滝川の直線 (始点 43.29895,141.85054、終点 43.55732,141.92659)。2 は 30.7 km の道 (上士幌町〜士幌町〜音更町)。3 は橋のたもとで約 50 m ずれる図か空中写真 (tmp/.cache/straightest-road/gsi_photo/higashi3sen_crank_z17.png、43.1652,143.2798)。4 は全国の 10 km 以上の直線 197 本と、北海道の 190 本。5 は北海道を暗くして「？」。測った結果は tmp/.cache/straightest-road/ の CSV と、straightest-road/research/findings.md。「まっすぐ」は、2 点を結ぶ最短の線の両側 20 m の帯に道が収まる、の意味。OpenStreetMap の線で測り、公表値は 29.2 km。
 - ogasawara: 0 は日本の鉄道の駅か、駅からの距離の地図。1 は地図が太平洋へ引いて小笠原村。2 と 3 は伊豆急下田駅から父島 (約 898 km) と母島 (約 945 km) へ直線が伸びる。4 は 100 人の絵か点のうち半分が光る (1 km 未満 49.7%)。5 は市の名前を出さない「？」。データは tmp/.cache/farthest-from-station/mesh_station_dist.parquet と farthest-from-station/trial/make_maps.py。直線距離、令和 2 年国勢調査の 1 km メッシュ、駅データ.jp の営業中の駅 (2026-07-31 版、路面電車とモノレールを含む)。小笠原村には、ほかに南鳥島と硫黄島があり、もっと遠いが、住民のいる父島と母島で測った、と概要欄に書く。
-- 概要欄の出典: 線路と道路の形は © OpenStreetMap contributors https://www.openstreetmap.org/copyright 、地形と空中写真は国土地理院 地理院タイル、県の形は国土数値情報 (行政区域)。長さは「OpenStreetMap の線から測った値」と書く。
+- 概要欄の出典: 線路と道路の形は © OpenStreetMap contributors https://www.openstreetmap.org/copyright 、地形と空中写真は国土地理院 地理院タイル、県の形は総務省統計局「令和2年国勢調査」境界データ (e-Stat)。長さは「OpenStreetMap の線から測った値」と書く。
 
 ## railways.py の続き (5 本)。上の 5 本を仕上げてから
 

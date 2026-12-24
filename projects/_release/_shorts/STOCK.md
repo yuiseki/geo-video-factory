@@ -1,17 +1,17 @@
 # ショート動画のストックの台帳
 
-2026-12-24 09:47 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-23 20:15 の記録による。
+2026-12-24 10:28 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-24 10:04 の記録による。
 
 |段階|本数|
 |---|---|
 |完成、公開日なし (いつでも出せる)|285|
 |完成、1 月の建物 3D の比較用|8|
-|完成、公開日あり|25|
+|完成、公開日あり|24|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
 |問い、数字は確認済み (次に作れる)|13|
 |問い、計算し直しが要る|34|
 
-ほかに、公開済み 43 本、出さないと決めた 1 本。
+ほかに、公開済み 44 本、出さないと決めた 1 本。
 
 ## 完成、公開日なし (285 本)
 
@@ -305,13 +305,12 @@
 |[700人以上が住むのに、なぜ子どもが1人もいない1キロ四方がある？](youngest-town/no-children-1km/video.mp4)|なぜ|[題](youngest-town/no-children-1km/title.md)・[概要](youngest-town/no-children-1km/description.txt)|仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。|
 |[日本でいちばん若い1キロ四方に住む人は、平均何歳？](youngest-town/youngest-1km/video.mp4)|数量|[題](youngest-town/youngest-1km/title.md)・[概要](youngest-town/youngest-1km/description.txt)|仮説 F|
 
-## 完成、公開日あり (25 本)
+## 完成、公開日あり (24 本)
 
 計画書で日時が決まっている動画です。
 
 |予定|タイトル|型|テキスト|覚え|
 |---|---|---|---|---|
-|12-24 10:00|[東京のクリスマスには、なぜ雪が積もらない？](white-christmas-odds/tokyo-1918/video.mp4)|なぜ|[題](white-christmas-odds/tokyo-1918/title.md)・[概要](white-christmas-odds/tokyo-1918/description.txt)||
 |12-24 11:00|[小説『雪国』の長いトンネルの手前で、線路はなぜ1周する？](joetsu-loop/snow-tunnel/video.mp4)|なぜ|[題](joetsu-loop/snow-tunnel/title.md)・[概要](joetsu-loop/snow-tunnel/description.txt)||
 |12-24 12:00|[人口14万人の沖縄市には、なぜ駅が1つもない？](farthest-from-station/okinawa-city/video.mp4)|なぜ|[題](farthest-from-station/okinawa-city/title.md)・[概要](farthest-from-station/okinawa-city/description.txt)||
 |12-24 13:00|[新潟へ向かう上越線は、なぜ山の中を1周しない？](joetsu-loop/new-line/video.mp4)|なぜ|[題](joetsu-loop/new-line/title.md)・[概要](joetsu-loop/new-line/description.txt)||

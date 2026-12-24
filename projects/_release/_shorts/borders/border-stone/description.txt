@@ -4,7 +4,7 @@
 
 出典・素材
 国境石　北九州市、戸畑区、八幡東区のサイト
-市と区の形　国土数値情報（行政区域）を加工
+市と区の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
 国境石の位置　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
 声　VOICEVOX:雀松朱司
 #地理 #Shorts

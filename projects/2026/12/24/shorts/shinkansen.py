@@ -118,7 +118,7 @@ META = {
     "tokaido-gap": dict(
         sub="東海道新幹線 ｜ 米原〜京都",
         head="なぜ駅がない？",
-        credits=[C_RELIEF, C_RELIEF, f"{C_RELIEF} ／ 市の形：国土数値情報", C_SKETCH, C_CALC, C_SKETCH],
+        credits=[C_RELIEF, C_RELIEF, f"{C_RELIEF} ／ 市の形：国勢調査の境界データ", C_SKETCH, C_CALC, C_SKETCH],
         description=f"""東海道新幹線の米原〜京都は、約68kmのあいだ駅がありません。滋賀県栗東市で、新しい駅（仮称・南びわ湖駅）の工事が2006年5月に始まりましたが、2007年10月に中止が決まりました。
 
 1964年の開業の時からこの区間に駅が無かった理由は、これとは別にあります。{LENGTH}地図の駅の印は、およその位置です。

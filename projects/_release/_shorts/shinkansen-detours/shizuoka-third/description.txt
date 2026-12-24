@@ -6,6 +6,6 @@
 「のぞみ」が止まらない理由と乗車人員　鐵坊主『鉄道会社vs地方自治体』（KAWADE夢新書）、PRESIDENT Online（2024年2月12日）
 線路の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
 標高　国土地理院 地理院タイル（標高タイル）を加工
-県の形　国土数値情報（行政区域）を加工
+県の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
 声　VOICEVOX:雀松朱司
 #地理 #Shorts
