@@ -6,7 +6,7 @@ be read every few minutes. The latest state takes, value by value:
 
 - cumulative counts: the larger of the two latest values (each source lags in its own way, and a
   count does not go down except for small corrections);
-- rates and averages (ctr, stayed_rate, avg_view_s): Studio only, since the public page has none;
+- rates and averages (ctr, stayed_rate, completion_rate, avg_view_s): Studio only, since the public page has none;
 - channel subscribers: the newer of the two sources (the count can go down when people leave);
 - everything else on the channel (watch_hours_12m): Studio.
 
@@ -21,7 +21,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 
-RATE_FIELDS = frozenset({"ctr", "stayed_rate", "avg_view_s"})
+RATE_FIELDS = frozenset({"ctr", "stayed_rate", "completion_rate", "avg_view_s"})
 
 
 @dataclass

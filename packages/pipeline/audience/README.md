@@ -346,9 +346,9 @@ p(\theta_j) & \text{どちらにも無い (事前分布)}
   - 値はどれも公開からの累積である。
   - 1 回に書くのは、その時刻に実際に読んだ動画だけである。前の値を写さない。
   - 長編の値: `views`、`watch_hours`、`impressions`、`ctr`、`avg_view_s`、`likes`、`comments`、`subs_gained`、`from_shorts`。
-  - Shorts の値: `shown_in_feed`、`engaged_views`、`views`、`stayed_rate`、`avg_view_s`、`likes`、`comments`、`subs_gained`。
+  - Shorts の値: `shown_in_feed`、`engaged_views`、`views`、`stayed_rate`、`avg_view_s`、`completion_rate` (最後まで見た割合。記録だけで、モデルはまだ使わない)、`likes`、`comments`、`subs_gained`。
   - Studio に出なかった値は書かない。0 と書くと、0 件の観測として数えてしまう。
-  - `ctr` と `stayed_rate` は 0〜1 の割合で書く (5.2% は 0.052)。
+  - `ctr`、`stayed_rate`、`completion_rate` は 0〜1 の割合で書く (5.2% は 0.052)。
 - `candidates.json`: 企画の候補。項目は `slug`、`format`、`tags`。
 
 - 任意の features.json は動画 ID をキーとする辞書。例は {"video-id":{"arm":"人","history_hook":true,"terrain_opening":false}}。未判定はキーを省く。公開前に決めた実験群と観測後の分類を混同しない。タグと独立に集計し、抽選には使わない。既存の収集処理はこれらの属性を自動判定しない。
@@ -370,7 +370,7 @@ p(\theta_j) & \text{どちらにも無い (事前分布)}
 
 ## 15. 毎日の流れ
 
-1. Studio 観測担当は観測手順書に従い、各動画の公開後1・6・24・48時間を優先して `snapshots/` に記録する。
+1. Studio 観測担当は観測手順書に従い、各動画の公開後1・6・24・48時間と、Shorts の公開後3時間を優先して `snapshots/` に記録する。
    - 公開ページの速報は、`python3 -m audience.public` が `public/` に 5 分おきに足す (母艦の abeat の `geo-video-badm-public`)。
    - 長編は、必須の時点のほかに毎日 1 回読む。いま読む動画は `python3 -m audience.observe --data <置き場>` が出す。
 2. 新しく公開した動画を `videos.json` に、新しい企画を `candidates.json` に足す。

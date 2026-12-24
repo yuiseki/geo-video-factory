@@ -108,19 +108,19 @@ def book(day, rows):
     b = wb.create_sheet("観測")
     a.append(["順", "予定 JST", "札", "実際の公開日時", "動画ID", "タイトル・再生"])
     b.append(["順", "札", "経過h", "観測予定 JST", "実際の観測日時", "再生数", "フィード表示", "EV", "視聴選択率",
-              "平均秒 (EV)", "高評価", "登録獲得", "コメント", "全再生1回の秒", "時刻判定"])
+              "平均秒 (EV)", "高評価", "登録獲得", "コメント", "全再生1回の秒", "時刻判定", "最後まで見た割合"])
     tag = lambda r: r["cell"] or ALL[r["slug"].split("/")[1]][0]  # noqa: E731
     for i, r in enumerate(rows, 1):
         a.append([i, r["at"], tag(r), None, None, r["title"]])
         a[f"F{i + 1}"].hyperlink = r["slug"] + "/video.mp4"
-    for h in (1, 6, 24, 48):
+    for h in (1, 3, 6, 24, 48):
         for i, r in enumerate(rows, 1):
             n, ref = b.max_row + 1, f"公開順!D{i + 1}"
             b.append([i, tag(r), h, f'=IF(ISNUMBER({ref}),{ref}+C{n}/24,"")', *[None] * 9,
                       f'=IF(AND(F{n}>0,ISNUMBER(H{n}),ISNUMBER(J{n})),J{n}*H{n}/F{n},"")',
-                      f'=IF(COUNT(D{n}:E{n})=2,IF(ABS(D{n}-E{n})*1440<=15.0001,"採用","時間外"),"")'])
+                      f'=IF(COUNT(D{n}:E{n})=2,IF(ABS(D{n}-E{n})*1440<={30 if h == 3 else 15}.0001,"採用","時間外"),"")'])
     for sheet, widths, dt, edit in [(a, [6, 21, 16, 21, 19, 84], "BD", "DE"),
-                                    (b, [6, 14, 10, 21, 21, 13, 17, 12, 15, 14, 10, 12, 12, 16, 13], "DE", "EFGHIJKLM")]:
+                                    (b, [6, 14, 10, 21, 21, 13, 17, 12, 15, 14, 10, 12, 12, 16, 13, 18], "DE", "EFGHIJKLMP")]:
         sheet.freeze_panes = "C2"
         for n, v in enumerate(widths, 1):
             sheet.column_dimensions[get_column_letter(n)].width = v
@@ -131,8 +131,8 @@ def book(day, rows):
                 c.fill = PatternFill("solid", fgColor="145748" if c.row == 1 else "D8F7F0" if col in edit else "F4F4F5")
                 if col in dt:
                     c.number_format = "yyyy/mm/dd hh:mm"
-                if sheet == b and col in "IN":
-                    c.number_format = "0.00%" if col == "I" else "0.0"
+                if sheet == b and col in "INP":
+                    c.number_format = "0.00%" if col in "IP" else "0.0"
     return wb
 
 
@@ -142,7 +142,7 @@ def filled(path):
     head = [c.value for c in a[1]]
     cols = [head.index(k) for k in ("実際の公開日時", "動画ID")]
     return any(r[c].value for r in a.iter_rows(min_row=2) for c in cols) or any(
-        c.value for r in b.iter_rows(min_row=2, min_col=5, max_col=13) for c in r)
+        c.value for r in b.iter_rows(min_row=2, min_col=5, max_col=16) for c in r if c.column not in (14, 15))
 
 
 def preview(day, rows):

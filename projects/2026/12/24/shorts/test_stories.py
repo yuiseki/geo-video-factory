@@ -190,3 +190,21 @@ def test_quantity():
     assert quantity("もしも日本の道を全部つないだら、月まで届く？")["answer"] == "はい・いいえ"
     assert summary(["当たり"] * 2, [2.0, 3.0])["倍率の中央値"] == "保留"
     assert summary(["当たり"] * 3, [1.0, 3.0, 2.0])["倍率の中央値"] == 2.0
+
+
+def test_check_sheet(tmp_path):
+    from openpyxl import load_workbook
+
+    import plan
+
+    day = "2026-12-25"
+    plan.book(day, plan.items(day)).save(p := tmp_path / "a.xlsx")
+    assert not plan.filled(p)
+    wb = load_workbook(p)
+    b = wb["観測"]
+    head = [c.value for c in b[1]]
+    assert sorted({r[2].value for r in b.iter_rows(min_row=2)}) == [1, 3, 6, 24, 48]
+    assert all(("<=30.0001" if r[2].value == 3 else "<=15.0001") in r[14].value for r in b.iter_rows(min_row=2))
+    b.cell(2, head.index("最後まで見た割合") + 1).value = 0.49
+    wb.save(p)
+    assert plan.filled(p)

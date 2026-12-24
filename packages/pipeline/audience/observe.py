@@ -3,7 +3,9 @@
 Studio collection costs about 27 seconds per video, so reading every video at
 every point does not scale. Instead each video is read at points anchored to
 its own publish time. Mandatory points (1, 6, 24, 48 hours) are what BADM
-aggregates directly; the rest are stored for a future time-series model.
+aggregates directly. Three hours is mandatory for Shorts, to test whether the early
+stayed rate and viewing time tell which Shorts keep being recommended. The rest are
+stored for a future time-series model.
 
 A snapshot holds only the videos read at its ``taken_at``. Nothing is carried
 forward into the file: BADM puts partial reads together when it loads them
@@ -27,7 +29,7 @@ POINTS: tuple[tuple[float, int, bool], ...] = (
     (0.25, 5, False),
     (0.5, 5, False),
     (1, 15, True),
-    (3, 15, False),
+    (3, 30, False),  # mandatory for Shorts; wide enough to read between hourly uploads
     (6, 15, True),
     (12, 15, False),
     (24, 15, True),
@@ -39,6 +41,7 @@ POINTS: tuple[tuple[float, int, bool], ...] = (
 )
 
 
+SHORT_MANDATORY_HOURS = 3
 LONG_DAILY = timedelta(hours=24)
 
 
@@ -80,7 +83,8 @@ def due_videos(videos: list[dict], observed: dict[str, list[datetime]],
             # due for their 15-minute point forever.
             if any(t >= target - tol for t in seen):
                 continue
-            point = Due(video["id"], hours, mandatory, target + tol)
+            must = mandatory or (hours == SHORT_MANDATORY_HOURS and video.get("format") == "short")
+            point = Due(video["id"], hours, must, target + tol)
             break
         last = max(seen, default=None)
         if point is None and video.get("format") == "long" and (last is None or now - last >= LONG_DAILY):

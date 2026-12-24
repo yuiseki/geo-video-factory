@@ -31,11 +31,19 @@ class DueVideoTests(unittest.TestCase):
         self.assertEqual(observe.due_videos(videos, seen, T0), [])
 
     def test_mandatory_points_come_before_optional_ones(self) -> None:
-        videos = [video("opt", T0 - timedelta(hours=3)), video("must", T0 - timedelta(hours=6))]
-        seen = {"opt": [T0 - timedelta(hours=1, minutes=50)], "must": [T0 - timedelta(hours=2, minutes=50)]}
+        videos = [video("opt", T0 - timedelta(hours=12)), video("must", T0 - timedelta(hours=6))]
+        seen = {"opt": [T0 - timedelta(hours=5, minutes=50)], "must": [T0 - timedelta(hours=2, minutes=50)]}
         due = observe.due_videos(videos, seen, T0)
         self.assertEqual([(d.video_id, d.point_hours, d.mandatory) for d in due],
-                         [("must", 6, True), ("opt", 3, False)])
+                         [("must", 6, True), ("opt", 12, False)])
+
+    def test_three_hours_is_mandatory_for_shorts_only(self) -> None:
+        videos = [video("S", T0 - timedelta(hours=3, minutes=25)), video("L", T0 - timedelta(hours=3), "long"),
+                  video("early", T0 - timedelta(hours=2, minutes=25))]
+        seen = {v["id"]: [datetime.fromisoformat(v["published_at"]) + timedelta(hours=1)] for v in videos}
+        due = observe.due_videos(videos, seen, T0)
+        self.assertEqual([(d.video_id, d.point_hours, d.mandatory) for d in due], [("S", 3, True), ("L", 3, False)])
+        self.assertEqual(due[0].deadline, T0 + timedelta(minutes=5))  # 30 minutes around the point
 
     def test_a_long_video_is_due_once_a_day_after_its_last_point(self) -> None:
         videos = [video("L", T0 - timedelta(days=40), "long"), video("S", T0 - timedelta(days=40)),
@@ -72,6 +80,20 @@ class PublicScheduleTests(unittest.TestCase):
                                              "taken_at": (T0 + timedelta(minutes=minute)).isoformat(),
                                              "videos": {vid: {"views": 1} for vid in ids}})
             self.assertEqual(public.last_seen(root), {"A": T0 + timedelta(minutes=5), "B": T0})
+
+
+class CompletionRateTests(unittest.TestCase):
+    def test_a_percentage_written_as_a_whole_number_is_rejected(self) -> None:
+        from audience.store import _read_snapshots
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "a.json"
+            for value, ok in ((0.49, True), (49, False), (-0.1, False)):
+                path.write_text(json.dumps({"taken_at": T0.isoformat(), "videos": {"S": {"completion_rate": value}}}))
+                if ok:
+                    self.assertEqual(_read_snapshots(Path(tmp))[0].videos["S"]["completion_rate"], 0.49)
+                else:
+                    with self.assertRaisesRegex(ValueError, "completion_rate"):
+                        _read_snapshots(Path(tmp))
 
 
 class LatestStateTests(unittest.TestCase):
