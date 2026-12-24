@@ -24,21 +24,22 @@
   },
   {
     "order": 2,
-    "slug": "old-roads/hamana-lake",
-    "title": "東海道の浜名湖は、なぜ歩いて通れなくなった？",
+    "slug": "shinkansen-detours/tokaido-gap",
+    "title": "米原と京都の間には、なぜ68キロも新幹線の駅がない？",
     "time": "11:00",
     "at": "2026-12-26T11:00",
     "features": {
-      "batch": "20261226-themes",
-      "theme": "昔の道と線路",
+      "batch": "20261222-25-questions",
+      "theme": "新幹線",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": false,
+      "number_in_title": true,
       "principles": [
-        "なぜ"
+        "なぜ",
+        "新幹線"
       ],
       "terrain": "緑と茶"
     },
@@ -161,21 +162,21 @@
   },
   {
     "order": 8,
-    "slug": "shinkansen-detours/tokaido-gap",
-    "title": "米原と京都の間には、なぜ68キロも新幹線の駅がない？",
+    "slug": "shinkansen-detours/tokyo-nagoya",
+    "title": "東京から名古屋まで、新幹線はまっすぐより何キロ長く走る？",
     "time": "17:00",
     "at": "2026-12-26T17:00",
     "features": {
       "batch": "20261222-25-questions",
       "theme": "新幹線",
-      "form": "なぜ",
+      "form": "数量",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": true,
+      "answer": "数",
+      "number_in_title": false,
       "principles": [
-        "なぜ",
+        "数量の問い",
         "新幹線"
       ],
       "terrain": "緑と茶"

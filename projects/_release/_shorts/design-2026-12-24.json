@@ -92,14 +92,13 @@
   },
   {
     "order": 5,
-    "slug": "vanished-monorails/himeji-station-in-building",
-    "title": "姫路のモノレールは、なぜビルの中に駅があった？",
+    "slug": "old-roads/hamana-lake",
+    "title": "東海道の浜名湖は、なぜ歩いて通れなくなった？",
     "time": "14:00",
     "at": "2026-12-24T14:00",
     "features": {
-      "batch": "20261224-probes",
-      "probe": "造ったのに使われなくなった鉄道が強い",
-      "theme": "消えた鉄道",
+      "batch": "20261226-themes",
+      "theme": "昔の道と線路",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -109,7 +108,7 @@
       "principles": [
         "なぜ"
       ],
-      "terrain": "なし"
+      "terrain": "緑と茶"
     },
     "related_long": null
   },
@@ -138,14 +137,13 @@
   },
   {
     "order": 7,
-    "slug": "emptiest-peninsula/sadamisaki-boso",
-    "title": "100年前、四国の佐田岬半島は、なぜ房総半島より混んでいた？",
+    "slug": "rails/akabane-two",
+    "title": "都心と赤羽を結ぶ線路は、なぜ崖の下と台地の上の2本ある？",
     "time": "16:00",
     "at": "2026-12-24T16:00",
     "features": {
-      "batch": "20261224-probes",
-      "probe": "街や地域の大きさの逆転が強い",
-      "theme": "街の大きさの逆転",
+      "batch": "20261226-themes",
+      "theme": "今の新幹線と鉄道",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -155,7 +153,7 @@
       "principles": [
         "なぜ"
       ],
-      "terrain": "なし"
+      "terrain": "緑と茶"
     },
     "related_long": null
   },
