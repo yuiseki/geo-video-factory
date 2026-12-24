@@ -37,7 +37,7 @@ WORKS = {
         sub="東京都中央区 ｜ 銀座",
         head="なぜそろっている？",
         lines=[
-            ("銀座の大通りのビルは、なぜ、同じ高さで、そろっているのでしょうか？", "銀座の大通り|高さがそろう", SKETCH),
+            ("銀座の大通りのビルは、なぜ、同じ高さで、そろっているのでしょうか？", "銀座の大通り|高さがそろう", OSM),
             ("銀座の大通りの建物は、56メートルまでと、決められているからです。", "銀座の大通りは|56mまで", C_GINZA),
             ("屋上の看板を足しても、10メートル上の、66メートルまでです。", "屋上の看板も|66mまで", C_GINZA),
             ("細い道では、もっと低く、幅4メートルの道なら、18メートルまで。", "細い道はもっと低い|幅4mなら18m", C_GINZA),
@@ -50,6 +50,7 @@ WORKS = {
         description=f"""銀座の地区計画では、建物の高さの上限が、前の道の幅で決まります。指定容積率800％の区域では、幅20メートル以上の道に面する所で56メートル、幅4メートル以上6メートル未満の道では18メートルです。屋上の広告塔などを入れても、上限に10メートルを足した高さまでです。昭和通りの側には、これより高い建物もあります。
 
 出典・素材
+最初の地図　{S_OSM}
 {S_GINZA}
 GINZA SIX　東京都 都市計画資料 https://www.toshiseibi.metro.tokyo.lg.jp/bosai/pdf/kushi_data_32.pdf
 {S_PL}""",
@@ -186,23 +187,38 @@ def building_cliff(j, u):
     return a
 
 
+@lru_cache(1)
+def opening():
+    """最初の場面の地図。openings_data.py が作る。"""
+    return json.loads((HERE / "out/data/opening-ginza.json").read_text())
+
+
 def ginza_56m(j, u):
     a = blank()
-    if j in (0, 1):
+    if j == 0:
+        cam = drift(fit(139.7604, 35.6671, 139.7694, 35.6752, (10, 230, 970, 1040)), u, 0.05)
+        a = blank()
+        d = opening()
+        q = seg(u, 0.02, 0.4)
+        rings_on(a, cam, [np.array(g) for g in d["other"]], LAND, 1)
+        rings_on(a, cam, [np.array(g) for g in d["front"]], mix(GREY, MINT, 0.35 + 0.65 * q), 1, BG, 2)
+        for g in d["street"]:
+            line(a, xy(cam, np.array(g)), WHITE, 12, halo=False)
+        long = xy(cam, np.array([(139.7612, 35.6677), (139.7686, 35.6746)]))
+        dot(a, *(long[0] + (long[1] - long[0]) * ((u * 1.6) % 1)), 18, CORAL)
+        put(a, 60, 120, "銀座の大通り", 130, WHITE, 1, "l")
+        ask(a, 830, 880, 300, WHITE, 1, u)
+        return a
+    if j == 1:
         ground_line(a)
         for i in range(5):
             tower(a, 110 + 190 * i, 930, 172, 560, u, (GREY, HIGH)[i % 2])
         for i, x in enumerate((130, 420, 700)):
             person(a, (x + u * 160) % 960, 1000, 0.55, WHITE)
-        if j == 0:
-            line(a, [(20, 365), (20 + 940 * max(seg(u, 0.1, 0.5), 0.01), 365)], MINT, 16)
-            put(a, 310, 180, "銀座", 220, WHITE)
-            ask(a, 740, 185, 300, WHITE, seg(u, 0.3, 0.45), u)
-        else:
-            q = seg(u, 0.05, 0.4)
-            line(a, [(20, 365), (960, 365)], CORAL, 18)
-            dim(a, 490, 930 - 560 * max(q, 0.05), 930)
-            number(a, u, 56, "mまで", 190, 300, CORAL, end=0.4, unit_size=130)
+        q = seg(u, 0.05, 0.4)
+        line(a, [(20, 365), (960, 365)], CORAL, 18)
+        dim(a, 490, 930 - 560 * max(q, 0.05), 930)
+        number(a, u, 56, "mまで", 190, 300, CORAL, end=0.4, unit_size=130)
         return a
     if j == 2:
         ground_line(a)

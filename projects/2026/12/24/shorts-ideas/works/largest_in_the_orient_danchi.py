@@ -48,7 +48,7 @@ WORKS = {
         sub="東京都板橋区 ｜ 1万170戸",
         head="なぜ日本一に？",
         lines=[
-            ("東京の高島平団地は、なぜ、日本一の大きさになったのでしょうか？", "高島平団地は|なぜ日本一に？", "模式図"),
+            ("東京の高島平団地は、なぜ、日本一の大きさになったのでしょうか？", "高島平団地は|なぜ日本一に？", OSM),
             ("計画の途中で、5階建てを、14階建てに変えたからです。", "5階建てから|14階建てへ", C_ITA + " ／ 模式図"),
             ("はじめの計画は、4890戸。日本一には、足りません。", "はじめは4890戸|日本一ではない", C_ITA + " ／ UR都市機構"),
             ("それが3年足らずで、1万170戸の計画に、ふくらみました。", "3年足らずで|1万170戸に", C_ITA),
@@ -62,6 +62,7 @@ WORKS = {
 はじめの計画のままなら、草加松原団地（5,926戸）、武里団地（6,119戸）、花見川団地（7,081戸）より少ない戸数です。土地は1963年に、日本住宅公団が水田を買い取りました。戸建てや道まで含めて造った街（ニュータウン）は、団地の順位に入れていません。
 
 出典・素材
+最初の地図　{S_OSM}
 {S_ITA}
 {S_UR}""",
     ),
@@ -186,14 +187,26 @@ def called_toyo_ichi(j, u):
     return a
 
 
+@lru_cache(1)
+def opening():
+    """最初の場面の地図。openings_data.py が作る。"""
+    return json.loads((HERE / "out/data/opening-takashima.json").read_text())
+
+
 def takashimadaira(j, u):
     if j == 0:
+        cam = drift(fit(139.6533, 35.7815, 139.6668, 35.7905, (10, 330, 970, 1000)), u, 0.05)
         a = blank()
-        box(a, 0, 940, 1080, 1080, LAND)
-        for i in range(3):
-            slab(a, 170 + 320 * i, 940, 290, 14, GREY, HIGH, u + 0.3 * i, 40)
-        put(a, 490, 130, "高島平団地", 170, WHITE)
-        put(a, 490, 300, "なぜ日本一？", 130, MINT, seg(u, 0.2, 0.35))
+        d = opening()
+        rings_on(a, cam, [np.array(g) for g in d["other"]], LAND, 1)
+        for g in d["road"]:
+            line(a, xy(cam, np.array(g)), GREY, 6, halo=False)
+        n = len(d["danchi"])
+        for i, g in enumerate(sorted(d["danchi"], key=lambda g: g[0][0])):
+            rings_on(a, cam, [np.array(g)], mix(MINT, WHITE, 0.8 * (abs(i / n - (u * 1.5) % 1.1) < 0.05)), 1, BG, 2)
+        put(a, 60, 120, "高島平団地", 150, WHITE, 1, "l")
+        put(a, 60, 270, "なぜ日本一？", 110, MINT, 1, "l")
+        note(a, "緑は高島平2・3丁目の大きな建物", 940, 1035, "r")
         return a
     if j == 1:
         a = blank()

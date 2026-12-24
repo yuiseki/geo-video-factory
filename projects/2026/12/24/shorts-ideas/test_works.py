@@ -25,3 +25,11 @@ def test_scenes_exist():
     for s, (m, _) in WORKS.items():
         assert callable(getattr(m, s.split("/")[1].replace("-", "_"), None)), s
         assert (Path(__file__).resolve().parents[4] / "_ideas" / s.split("/")[0]).is_dir(), s
+
+
+def test_descriptions_have_no_unfilled_names():
+    import re
+
+    base = Path(__file__).resolve().parents[4] / "_release/_shorts"
+    bad = [str(p.relative_to(base)) for p in base.glob("*/*/description.txt") if re.search(r"\{[A-Za-z_]+\}", p.read_text())]
+    assert not bad

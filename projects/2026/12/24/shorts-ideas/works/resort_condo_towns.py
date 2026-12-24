@@ -94,7 +94,7 @@ def yuzawa_atami(j, u):
         cam = drift(fit(137.4, 34.5, 140.9, 37.6, (30, 60, 960, 1010)), u, 0.05)
         a = land(cam, {"新潟県": mix(ICE, BG, 0.45), "静岡県": mix(CORAL, BG, 0.45)})
         for p, name, c, dy, t0 in ((YUZAWA, "湯沢町", ICE, -90, 0.03), (ATAMI, "熱海市", CORAL, 95, 0.15)):
-            q = seg(u, t0, t0 + 0.12)
+            q = 1
             x, y = xy(cam, p)
             dot(a, x, y, 26 * q + 0.1, c)
             ring(a, x, y, 26 + 44 * ((u * 2) % 1), WHITE, 5)

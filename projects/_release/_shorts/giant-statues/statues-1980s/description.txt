@@ -4,6 +4,8 @@
 
 出典・素材
 像の一覧　各寺院と自治体の公式サイトなどから地理動画工場が集計
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
 先行の研究　津川康雄「宗教的ランドマークとその要件」立命館地理学10号（1998年） https://www.ritsumei.ac.jp/lt/area/assets/file/research/geo/letter/10/10-1998-tsugawa.pdf
 声　VOICEVOX:雀松朱司
 #地理 #Shorts

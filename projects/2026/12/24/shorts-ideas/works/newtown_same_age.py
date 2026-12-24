@@ -2,6 +2,8 @@
 
 from kit import *
 
+relief("tama", 139.1, 35.45, 139.75, 35.9, high=900)
+
 C_DAN = "国土交通省「全国の住宅団地リスト」と国勢調査から計算"
 C_NT = "国土交通省「全国のニュータウンリスト」"
 S_DAN = "団地　国土交通省「全国の住宅団地リスト」https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_mn5_000016.html\n年齢　令和7年国勢調査など 小地域集計（総務省統計局、e-Stat）を加工"
@@ -13,7 +15,7 @@ WORKS = {
         sub="全国の団地 ｜ 国勢調査で測る",
         head="なぜいっせいに？",
         lines=[
-            ("ニュータウンは、なぜ、街ごと、いっせいに年をとるのでしょうか？", "ニュータウンは|なぜ一斉に年をとる", "模式図"),
+            ("ニュータウンは、なぜ、街ごと、いっせいに年をとるのでしょうか？", "ニュータウンは|なぜ一斉に年をとる", f"{C_DAN} ／ {C_GSI}"),
             ("同じころに、同じくらいの年の人たちが、引っ越して来るからです。", "同じころに|同じ年ごろが入居", "福津市の計画など ／ 模式図"),
             ("7割の団地で、目立つのは、入居の時20歳から40歳ごろの人です。", "7割の団地では|入居時20〜40歳ごろ", C_DAN + "（1,049団地）"),
             ("65歳以上がいちばん速く増えるのは、街ができて30年をすぎたころです。", "30年をすぎると|高齢化が速い", C_DAN + "（貸家5%以下の団地）"),
@@ -28,6 +30,8 @@ WORKS = {
 
 出典・素材
 {S_DAN}
+最初の地図　東京都の団地のうち、4回の国勢調査の値がそろう48か所から、画面に入るもの。65歳以上の割合は2010年から2025年。町と丁目の形は総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+標高　{S_GSI}
 年齢が近いこと　福津市 https://www.city.fukutsu.lg.jp/material/files/group/18/2-senryaku_zinkou.pdf""",
     ),
     "young-newtown": dict(
@@ -90,16 +94,26 @@ def townrow(a, y, u, s=1.0, n=5, x0=110, step=190, roof=CORAL, hair=0.0):
         dot(a, px, y + 95 * s + b - 0.85 * 124 * s, 0.85 * 25 * s, mix(BROWN, WHITE, hair), 0)
 
 
+@lru_cache(1)
+def opening():
+    """最初の場面の地図。openings_data.py が作る。"""
+    return json.loads((HERE / "out/data/opening-danchi.json").read_text())
+
+
 def aging_together(j, u):
     if j == 0:
-        a = blank()
-        q = seg(u, 0.05, 0.6)
-        townrow(a, 640, u, 1.0, hair=q)
-        townrow(a, 890, u, 1.0, hair=q)
-        put(a, 60, 135, f"{30 + 45 * q:.0f}歳", 220, WHITE, 1, "l")
-        put(a, 60, 320, "いっせいに", 104, WHITE, 1, "l")
-        ask(a, 830, 370, 280, CORAL, seg(u, 0.5, 0.62), u)
-        note(a)
+        cam = drift(fit(139.33, 35.60, 139.56, 35.745, (10, 330, 970, 960)), u, 0.05)
+        a = ground("tama", cam)
+        f = min(3 * seg(u, 0.08, 0.75), 2.999)
+        for d in opening()["danchi"]:
+            k = int(f)
+            v = d["rate"][k] + (d["rate"][k + 1] - d["rate"][k]) * (f - k)
+            c = mix(MINT, CORAL, min(max((v - 20) / 20, 0), 1))
+            rings_on(a, cam, [np.array(g) for g in d["shape"]], c, 0.6)
+            dot(a, *xy(cam, np.vstack([np.array(g) for g in d["shape"]]).mean(0)), 34, c)
+        put(a, 60, 110, "東京の団地", 120, WHITE, 1, "l")
+        put(a, 60, 260, f"{2010 + 5 * f:.0f}年", 150, WHITE, 1, "l")
+        put(a, 60, 975, "赤いほど65歳以上が多い", 66, WHITE, 1, "l")
         return a
     if j == 1:
         a = blank()

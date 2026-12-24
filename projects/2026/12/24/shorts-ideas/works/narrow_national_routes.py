@@ -4,6 +4,8 @@ import csv
 
 from kit import *
 
+relief("shikoku-439", 131.9, 32.4, 135.2, 34.7, high=1900)
+
 C_STAT = "国土交通省「道路統計年報2025」（2024年3月末）"
 C_CALC = "国土交通省「道路統計年報2025」から計算"
 S_STAT = "国道の長さと幅　国土交通省 道路統計年報2025 https://www.mlit.go.jp/road/ir/ir-data/tokei-nen/2025/nenpo02.html"
@@ -37,7 +39,7 @@ WORKS = {
         sub="全国の国道 ｜ 国道の決め方",
         head="なぜ狭い国道が？",
         lines=[
-            ("国道なのに、なぜ、車がすれ違えないほど、狭い道があるのでしょうか？", "国道なのに|なぜこんなに狭い", SKETCH),
+            ("国道なのに、なぜ、車がすれ違えないほど、狭い道があるのでしょうか？", "国道なのに|なぜこんなに狭い", f"{OSM} ／ {C_GSI}"),
             ("国道を決める法律の条件に、道の幅が、入っていないからです。", "国道の条件に|道の幅は無い", "道路法 第5条"),
             ("街と街をつなぐ役目で、先に国道に決めて、広げるのは後でした。", "先に国道に決め|広げるのは後", "道路法 第5条 ／ 国会の会議録"),
             ("だから、減っていた狭い国道が、国道を増やした年に、また増えました。", "国道を増やすと|狭い国道も増えた", C_CALC),
@@ -55,6 +57,7 @@ WORKS = {
 国道の決め方　道路法 第5条 https://laws.e-gov.go.jp/law/327AC1000000180
 国道を増やした時の説明　1992年5月14日と1993年2月23日 参議院 建設委員会 会議録
 路線の形　{S_OSM}
+標高　{S_GSI}
 {S_PREF}""",
     ),
 }
@@ -172,21 +175,18 @@ def narrow_km(j, u):
 
 def why_narrow(j, u):
     if j == 0:
-        a = blank()
-        q = seg(u, 0.05, 0.4)
-        # 手前へ続く細い道
-        for x, s in ((90, 2.6), (240, 1.7), (770, 1.8), (910, 2.5)):
-            tree(a, x, 900 if s > 2 else 760, s)
-        t = np.linspace(0, 1, 40)
-        w = 8 + 190 * t**1.6
-        cx = 490 + 60 * np.sin(4 * t) * (1 - t)
-        y = 540 + 540 * t
-        poly(a, np.vstack([np.stack([cx - w, y], 1), np.stack([cx + w, y], 1)[::-1]]), GREY)
-        front(a, 490, 860 + 40 * q, 1.35 + 0.15 * q, CORAL)
-        front(a, 508, 640 + 20 * q, 0.42 + 0.12 * q, ICE)
-        shield(a, 190, 330, 1.0, "425")
-        put(a, 490, 110, "すれ違えない国道", 112, WHITE)
-        ask(a, 640, 370, 280, WHITE, 1, u)
+        cam = drift(fit(132.45, 33.05, 134.65, 34.25, (20, 250, 960, 960)), u, 0.05)
+        a = ground("shikoku-439", cam)
+        for w, c in ((26, BG), (14, CORAL)):
+            for g in route("439"):
+                line(a, xy(cam, g), c, w, halo=False)
+        p = np.vstack(route("439"))
+        p = p[np.argsort(-p[:, 0])]
+        dot(a, *xy(cam, p[int(u * (len(p) - 1))]), 20, WHITE)
+        shield(a, 175, 215, 1.0, "439")
+        put(a, 330, 120, "すれ違えない", 100, WHITE, 1, "l")
+        put(a, 330, 245, "国道がある", 100, WHITE, 1, "l")
+        ask(a, 830, 830, 300, WHITE, 1, u)
         return a
     if j == 1:
         a = blank()

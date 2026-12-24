@@ -7,6 +7,7 @@
 国道の決め方　道路法 第5条 https://laws.e-gov.go.jp/law/327AC1000000180
 国道を増やした時の説明　1992年5月14日と1993年2月23日 参議院 建設委員会 会議録
 路線の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+標高　国土地理院 地理院タイル
 県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
 湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
 声　VOICEVOX:雀松朱司

@@ -5,6 +5,8 @@
 出典・素材
 団地　国土交通省「全国の住宅団地リスト」https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_mn5_000016.html
 年齢　令和7年国勢調査など 小地域集計（総務省統計局、e-Stat）を加工
+最初の地図　東京都の団地のうち、4回の国勢調査の値がそろう48か所から、画面に入るもの。65歳以上の割合は2010年から2025年。町と丁目の形は総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+標高　国土地理院 地理院タイル
 年齢が近いこと　福津市 https://www.city.fukutsu.lg.jp/material/files/group/18/2-senryaku_zinkou.pdf
 声　VOICEVOX:雀松朱司
 #地理 #Shorts
