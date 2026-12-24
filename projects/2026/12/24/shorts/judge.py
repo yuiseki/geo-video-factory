@@ -1,6 +1,7 @@
-"""12月22〜26日の追加の Shorts の札と、公開 48 時間後の判定。目安は公開前に固定し、成績を見て変えない。
+"""Shorts の札と、公開 48 時間後の判定。目安は公開前に固定し、成績を見て変えない。
 
-12月26日の 8 本 (LATER) は、22〜25 日の比べに混ぜず、題材の 3 つの札ごとに数字を並べるだけにする。
+4 つの原則の比べに入れるのは TAGS の回だけ。LATER の 8 本と、企画の在庫から出す回 (予定の表に題材のある回) は、
+題材ごとに数字を並べるだけにする。公開の日時は projects/_release/_shorts/schedule.tsv から読む。
 """
 
 import json
@@ -9,7 +10,7 @@ import sys
 from datetime import datetime, timedelta
 from statistics import median
 from pathlib import Path
-from voices import later, stories
+from voices import ideas, later, schedule, stories
 
 # 札: 題材、問いの形、素材、関連動画にする長編
 XMAS = "クリスマス"
@@ -50,7 +51,7 @@ TAGS = {
     "snow-tunnel": (LOCAL, "なぜ", DRAWN, None),
     "turn-north": (SHINKANSEN, "なぜ", DRAWN, None),
 }
-# 12月26日の 8 本。題材の 3 つの札だけを変え、問いは「なぜ」にそろえる
+# 昔の道、鉄道、街の成り立ちの 8 本。問いは「なぜ」にそろえた
 ROADS, TRAINS, BORDERS = "昔の道と線路", "今の新幹線と鉄道", "境目と街の成り立ち"
 LATER = {
     "sagami-bridge": (ROADS, "なぜ", DRAWN, None),
@@ -62,7 +63,7 @@ LATER = {
     "border-stone": (BORDERS, "なぜ", DRAWN, None),
     "sapporo-grid": (BORDERS, "なぜ", DRAWN, None),
 }
-HELD = [s.split("/")[1] for s, (_, rows) in stories.items() if rows[0][2] == "未定"]  # 出すのをやめた回
+HELD = [s.split("/")[1] for s in stories if s not in schedule]  # 出すのをやめた回と、公開日が決まっていない回
 # 問い 1 に使う 5 本。後から足した作品は入れない (当たりを引く機会が増えて、目安が甘くなるため)。
 QUESTION1 = ("hokuriku-detour", "loop-line", "sekigahara", "route12", "ogasawara")
 # 全再生 1 回あたりの平均視聴秒。14 以上は当たり、10 未満は外れ。
@@ -95,6 +96,12 @@ def principles(title, theme):
     """題の 4 つの原則のうち、当てはまるもの。1 つの作品に 2 つ以上付くことがある。"""
     return [n for n, hit in (("なぜ", "なぜ" in title), ("もしも", title.startswith("もしも")),
                              ("数量の問い", quantity(title)["answer"] == "数"), ("新幹線", theme == SHINKANSEN or "新幹線" in title)) if hit]
+
+
+def compared():
+    """予定のある回のうち、4 つの原則の比べに入る本数。11 本目以降で配信が止まった 2 本は入れない。"""
+    got = [principles(t, TAGS[k][0]) for s, (t, _) in stories.items() if (k := s.split("/")[1]) not in [*HELD, *REDO]]
+    return {"比べる回": len(got)} | {f"「{p}」": sum(p in g for g in got) for p in ("なぜ", "もしも", "数量の問い", "新幹線")}
 
 
 def pairs(times):
@@ -173,15 +180,17 @@ def capped(videos):
 
 
 def by_theme(videos, rows, out):
-    """12月26日の回を題材の札ごとに並べる。48 時間後の再生数、継続した割合、全再生 1 回あたりの秒。結論は出さない。"""
+    """比べに入れない回を、題材ごとに並べる。48 時間後の再生数、継続した割合、全再生 1 回あたりの秒。結論は出さない。"""
     got = {}
-    for s, (title, _) in later.items():
+    shown = {s: (t, LATER[s.split("/")[1]][0]) for s, (t, _) in later.items() if s in schedule}
+    shown |= {s: (r["題"], r["題材"]) for s, r in ideas.items()}
+    for s, (title, theme) in shown.items():
         hit = [i for i, v in videos.items() if v["title"] == title]
         v = {}
         if len(hit) == 1 and hit[0] not in out:
             v = ((rows.get(hit[0], {}).get("windows", {}).get("48") or {}).get("values")) or {}
         sec = per_view(v)
-        got.setdefault(LATER[s.split("/")[1]][0], []).append(
+        got.setdefault(theme, []).append(
             dict(題=title, 再生=v.get("views"), 継続=v.get("stayed_rate"), 秒=sec and round(sec, 1)))
     return got
 
@@ -228,7 +237,7 @@ def main(root):
         if set(hit) & out:
             stopped.append(k)
     print("1 日の 11 本目以降なので比べに入れない:", stopped)
-    print("出すのをやめた回:", HELD)
+    print("出すのをやめた回と、公開日が決まっていない回:", HELD)
     print("問い 1:", question1(marks, stopped))
     print("公開した日ごとの、1 万回を超えた本数:", over_goal(data))
     print("ふだんの 1 本を数えた本数:", len(past))
@@ -256,7 +265,7 @@ def main(root):
     for g, ks in sorted(groups.items()):
         print(f"{g} ({len(ks)} 本)", summary([marks[k] for k in ks], [times[k] for k in ks]))
     for theme, got in by_theme(data.videos, rows, out).items():
-        print("12月26日", theme, got)
+        print("題材", theme, got)
 
 
 if __name__ == "__main__":

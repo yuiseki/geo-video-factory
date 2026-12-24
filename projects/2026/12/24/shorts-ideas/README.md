@@ -1,6 +1,6 @@
 # 企画の在庫から作る Shorts
 
-`projects/_ideas/` の調査済みの企画から、1 本 30 秒の Shorts を作る。公開日は決めずに在庫へ入れる。台本と場面は企画ごとに `works/<企画>.py`、部品は `kit.py`、書き出しと検査は `engine.py`、書き方は [BRIEF.md](BRIEF.md)。
+`projects/_ideas/` の調査済みの企画から、1 本 30 秒の Shorts を作る。作った時は公開日を決めずに在庫へ入れる。公開日は projects/_release/_shorts/schedule.tsv に書く (手順は [../shorts/README.md](../shorts/README.md) の「予定を変える手順」)。台本と場面は企画ごとに `works/<企画>.py`、部品は `kit.py`、書き出しと検査は `engine.py`、書き方は [BRIEF.md](BRIEF.md)。
 
 ## 再生成
 

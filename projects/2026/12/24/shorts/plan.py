@@ -1,4 +1,6 @@
-"""12月22日の深夜から26日までの公開順、札の JSON、観測表、全場面の一覧を作る。引数で日を限定できる。
+"""予定の表 (projects/_release/_shorts/schedule.tsv) から、日ごとの計画書、札の JSON、観測表、全場面の一覧を作る。
+
+計画書は手で直さない。順番は schedule.tsv を、説明は notes-*.md を直して、これを流す。引数で日を限定できる。
 
 建物の 3D の比較 8 本 (../../23/shorts) は、日を決めずに 1 月へ移した。順番と割付は変えていない。
 """
@@ -13,13 +15,14 @@ from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 from PIL import Image
 from judge import LATER, TAGS, TERRAIN, principles, quantity
-from voices import every
+from voices import ideas, schedule
 
 base = Path("../../../../_release/_shorts")
 NIGHT, NEXT, TRIAL = "2026-12-22-midnight", "2026-12-26", "2027-01-building3d"
 DAYS = (NIGHT, "2026-12-23", "2026-12-24", "2026-12-25", NEXT, TRIAL)
-HAND = {"2026-12-24"}  # 計画書を手で書き換えた日。stories.txt は元の順番のままなので、作り直さない
-ALL = TAGS | LATER
+DRAWN = "新しく描いた"
+FORMS = (("なぜ", "なぜ"), ("もしも", "もしも"), ("", "数量"))
+ALL = TAGS | LATER | {s.split("/")[1]: (r["題材"], next(f for w, f in FORMS if w in r["題"]), DRAWN, None) for s, r in ideas.items()}
 LONG_AT = {"2026-12-23": "19:00", "2026-12-24": "19:00", "2026-12-25": "17:00"}
 
 
@@ -37,13 +40,10 @@ def items(day):
             slug, title = head.split(" ", 1)
             out.append(dict(slug=slug, title=title, at=None, time="未定", cell=first.split(" ")[-1]))
         return out
-    for slug, (title, rows) in every.items():
-        if rows[0][2] == "未定":
-            continue
-        d, t = rows[0][2].split("T")
-        at = datetime(2026, 12, int(d), int(t))
+    for slug, r in schedule.items():
+        at = datetime.fromisoformat(r["予定"])
         if plan_of(at) == day:
-            out.append(dict(slug=slug, title=title, at=at, cell=None))
+            out.append(dict(slug=slug, title=r["題"], at=at, cell=None))
     for r in out:
         r["time"] = f"{r['at']:%H:%M}"
     return sorted(out, key=lambda r: r["at"])
@@ -88,12 +88,15 @@ def record(i, r):
     if r["cell"]:
         a, b = (c == "1" for c in r["cell"])
         return out | dict(features=dict(batch="20261223", cell=r["cell"], opening_building3d=a, body_building3d=b))
-    theme, form, source, related = ALL[r["slug"].split("/")[1]]
+    k = r["slug"].split("/")[1]
+    theme, form, source, related = ALL[k]
+    probe = ideas.get(r["slug"], {}).get("仮説")
     return out | dict(
-        features=dict(batch="20261226-themes" if r["slug"].split("/")[1] in LATER else "20261222-25-questions", theme=theme, form=form, source=source,
+        features=dict(batch="20261224-probes" if probe else "20261226-themes" if k in LATER else "20261222-25-questions",
+                      **(dict(probe=probe) if probe else {}), theme=theme, form=form, source=source,
                       opening_building3d=False, body_building3d=False, **quantity(r["title"]),
                       principles=principles(r["title"], theme),
-                      terrain=TERRAIN.get(r["slug"].split("/")[1], "なし")),
+                      terrain=TERRAIN.get(k, "なし")),
         related_long=related,
     )
 
@@ -157,9 +160,6 @@ def preview(day, rows):
 
 
 def build(day):
-    if day in HAND:
-        print(day, "は計画書を手で書き換えたので、作り直さない", flush=True)
-        return
     rows = items(day)
     for r in rows:
         assert all((base / r["slug"] / f).exists() for f in ("video.mp4", "title.md", "description.txt")), r["slug"]

@@ -17,7 +17,8 @@
       "principles": [
         "なぜ",
         "新幹線"
-      ]
+      ],
+      "terrain": "灰色"
     },
     "related_long": null
   },
@@ -38,7 +39,8 @@
       "number_in_title": true,
       "principles": [
         "なぜ"
-      ]
+      ],
+      "terrain": "灰色"
     },
     "related_long": null
   }

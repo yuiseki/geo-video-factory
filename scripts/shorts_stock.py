@@ -1,6 +1,6 @@
 """ショート動画のストックの台帳 (projects/_release/_shorts/STOCK.md) を作り直す。
 
-完成した動画は _shorts/<本編>/<作品>/title.md から、公開の予定は design-*.json から、公開済みかどうかは
+完成した動画は _shorts/<本編>/<作品>/title.md から、公開の予定は design-*.json (schedule.tsv から projects/2026/12/24/shorts/plan.py が作る) から、公開済みかどうかは
 公開の記録 (tmp/.cache/badm/videos.json) の題から読む。手で書くのは次の 2 つだけ。
   stock-seeds.tsv  まだ動画にしていない問い (番号、題材、状態、問い、答え、動画、根拠)
   stock-notes.tsv  完成した動画の扱い (「出さない」など) と覚え

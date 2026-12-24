@@ -4,10 +4,10 @@
 
 時刻は日本時間。公開は手動。タイトルをクリックすると動画が開きます。
 
-|順|予定|題材|原則|タイトル|テキスト|
-|---|---|---|---|---|---|
-|1|22:00|新幹線|なぜ、新幹線|[東海道新幹線は、なぜ雪の多い関ケ原を通る？](shinkansen-detours/sekigahara/video.mp4)|[題](shinkansen-detours/sekigahara/title.md)・[概要](shinkansen-detours/sekigahara/description.txt)|
-|2|23日 00:00|在来線|なぜ|[上越線は、なぜ山の中をぐるりと1周する？](joetsu-loop/loop-line/video.mp4)|[題](joetsu-loop/loop-line/title.md)・[概要](joetsu-loop/loop-line/description.txt)|
+|順|予定|題材|原則|地形の配色|タイトル|テキスト|
+|---|---|---|---|---|---|---|
+|1|22:00|新幹線|なぜ、新幹線|灰色|[東海道新幹線は、なぜ雪の多い関ケ原を通る？](shinkansen-detours/sekigahara/video.mp4)|[題](shinkansen-detours/sekigahara/title.md)・[概要](shinkansen-detours/sekigahara/description.txt)|
+|2|23日 00:00|在来線|なぜ|灰色|[上越線は、なぜ山の中をぐるりと1周する？](joetsu-loop/loop-line/video.mp4)|[題](joetsu-loop/loop-line/title.md)・[概要](joetsu-loop/loop-line/description.txt)|
 
 ## 公開の手順
 
@@ -24,6 +24,6 @@
 ## 事前に決めた読み方
 
 - 主指標は、公開 48 時間後の、全再生 1 回あたりの平均視聴秒です。14 秒以上を当たり、10 秒未満を外れ、その間を中間とします。欠測と、再生 100 回未満は保留です。
-- くわしい読み方は [12 月 24 日の計画](plan-2026-12-24.md) と同じです。2 本とも、問い 1「型は、東海道の外でも当たるか」に使う 5 本に入っています。
+- くわしい読み方は [Shorts の結果の読み方](reading.md) と同じです。2 本とも、問い 1「型は、東海道の外でも当たるか」に使う 5 本に入っています。
 - 2 本が外れても、題材のせいか深夜のせいかは分けられません。
 - 緑の欄に記入します。24 時間と 48 時間の値は必ず取ります。1 時間と 6 時間は、取れなければ空欄でかまいません。

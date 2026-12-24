@@ -1,10 +1,33 @@
 [
   {
     "order": 1,
-    "slug": "old-roads/sagami-bridge",
-    "title": "江戸時代の東海道の相模川には、なぜ橋が無かった？",
+    "slug": "largest-in-the-orient-danchi/takashimadaira",
+    "title": "東京の高島平団地は、なぜ日本一の大きさになった？",
     "time": "10:00",
     "at": "2026-12-26T10:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "昭和の「日本一」の話が強い",
+      "theme": "昭和の団地",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "old-roads/hamana-lake",
+    "title": "東海道の浜名湖は、なぜ歩いて通れなくなった？",
+    "time": "11:00",
+    "at": "2026-12-26T11:00",
     "features": {
       "batch": "20261226-themes",
       "theme": "昔の道と線路",
@@ -22,37 +45,15 @@
     "related_long": null
   },
   {
-    "order": 2,
-    "slug": "rails/pond-line",
-    "title": "山陽新幹線のそばには、なぜ東海道新幹線の10倍のため池がある？",
-    "time": "11:00",
-    "at": "2026-12-26T11:00",
-    "features": {
-      "batch": "20261226-themes",
-      "theme": "今の新幹線と鉄道",
-      "form": "なぜ",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": true,
-      "principles": [
-        "なぜ",
-        "新幹線"
-      ],
-      "terrain": "緑と茶"
-    },
-    "related_long": null
-  },
-  {
     "order": 3,
-    "slug": "borders/border-stone",
-    "title": "北九州市の真ん中に、なぜ国境の石がある？",
+    "slug": "vanished-racecourses/matsue-loop",
+    "title": "島根県松江市の住宅地の道は、なぜ細長い輪になっている？",
     "time": "12:00",
     "at": "2026-12-26T12:00",
     "features": {
-      "batch": "20261226-themes",
-      "theme": "境目と街の成り立ち",
+      "batch": "20261224-probes",
+      "probe": "いまの街に残る、昔の物の形が強い",
+      "theme": "街に残る昔の形",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -68,35 +69,38 @@
   },
   {
     "order": 4,
-    "slug": "old-roads/left-fuji",
-    "title": "東海道には、なぜ富士山が左に見える場所がある？",
+    "slug": "planned-shinkansen-stations/twelve-refused",
+    "title": "国鉄が断っていた新幹線の12の駅、そのあといくつできた？",
     "time": "13:00",
     "at": "2026-12-26T13:00",
     "features": {
-      "batch": "20261226-themes",
-      "theme": "昔の道と線路",
-      "form": "なぜ",
+      "batch": "20261224-probes",
+      "probe": "新幹線は、線路の形でなく駅の話でも強い",
+      "theme": "新幹線の駅と街",
+      "form": "数量",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": false,
+      "answer": "数",
+      "number_in_title": true,
       "principles": [
-        "なぜ"
+        "数量の問い",
+        "新幹線"
       ],
-      "terrain": "緑と茶"
+      "terrain": "なし"
     },
     "related_long": null
   },
   {
     "order": 5,
-    "slug": "rails/akabane-two",
-    "title": "都心と赤羽を結ぶ線路は、なぜ崖の下と台地の上の2本ある？",
+    "slug": "vanished-ferries/seto-ferry",
+    "title": "瀬戸大橋が開いて8年、横のフェリーにはなぜトラックが8割も残った？",
     "time": "14:00",
     "at": "2026-12-26T14:00",
     "features": {
-      "batch": "20261226-themes",
-      "theme": "今の新幹線と鉄道",
+      "batch": "20261224-probes",
+      "probe": "橋や船の、交通の移り変わりの話が強い",
+      "theme": "橋とフェリー",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -106,7 +110,7 @@
       "principles": [
         "なぜ"
       ],
-      "terrain": "緑と茶"
+      "terrain": "なし"
     },
     "related_long": null
   },
@@ -134,13 +138,60 @@
   },
   {
     "order": 7,
-    "slug": "old-roads/hamana-lake",
-    "title": "東海道の浜名湖は、なぜ歩いて通れなくなった？",
+    "slug": "giant-statues/statues-1980s",
+    "title": "日本の巨大な大仏と観音は、なぜ1980年代に次々と建った？",
     "time": "16:00",
     "at": "2026-12-26T16:00",
     "features": {
-      "batch": "20261226-themes",
-      "theme": "昔の道と線路",
+      "batch": "20261224-probes",
+      "probe": "遠くから見える、大きな物の話が強い",
+      "theme": "巨大な像",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "shinkansen-detours/tokaido-gap",
+    "title": "米原と京都の間には、なぜ68キロも新幹線の駅がない？",
+    "time": "17:00",
+    "at": "2026-12-26T17:00",
+    "features": {
+      "batch": "20261222-25-questions",
+      "theme": "新幹線",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "resort-condo-towns/yuzawa-atami",
+    "title": "新潟県の湯沢町は、なぜ熱海よりリゾートマンションの部屋が多かった？",
+    "time": "18:00",
+    "at": "2026-12-26T18:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "バブルの頃にできた街の、いまの話が強い",
+      "theme": "バブルの街",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -150,30 +201,30 @@
       "principles": [
         "なぜ"
       ],
-      "terrain": "緑と茶"
+      "terrain": "なし"
     },
     "related_long": null
   },
   {
-    "order": 8,
-    "slug": "rails/airport-station",
-    "title": "東海道新幹線は静岡空港の下を通るのに、なぜ駅が無い？",
-    "time": "17:00",
-    "at": "2026-12-26T17:00",
+    "order": 10,
+    "slug": "vanished-lakes/second-largest-lake",
+    "title": "日本で2番目に大きい湖は、なぜ霞ヶ浦になった？",
+    "time": "20:00",
+    "at": "2026-12-26T20:00",
     "features": {
-      "batch": "20261226-themes",
-      "theme": "今の新幹線と鉄道",
+      "batch": "20261224-probes",
+      "probe": "日本地図から消えた、大きな湖の話が強い",
+      "theme": "消えた湖",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": false,
+      "number_in_title": true,
       "principles": [
-        "なぜ",
-        "新幹線"
+        "なぜ"
       ],
-      "terrain": "緑と茶"
+      "terrain": "なし"
     },
     "related_long": null
   }

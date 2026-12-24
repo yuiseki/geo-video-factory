@@ -1,13 +1,13 @@
-from voices import every, later, stock, stories
+import re
+from voices import every, ideas, later, schedule, stock, stories
 
 
 def test_stories():
     from judge import HELD
 
-    assert len(stories) == 29 and HELD == ["reach-moon"]
-    times = [t for _, rows in every.values() if (t := rows[0][2]) != "未定"]
-    assert len(set(times)) == len(times) == len(every) - len(stock) - 1
-    assert all(rows[0][2] == "未定" for _, rows in stock.values())
+    assert len(stories) == 29 and "reach-moon" in HELD
+    assert all(r[2] == "-" for _, rows in every.values() for r in rows)  # 日時は schedule.tsv だけに書く
+    assert not set(schedule) & set(stock)
     for title, rows in every.values():
         assert title.endswith("？") and len(title) <= 40
         assert len(rows) == 6 and all(len(r) == 3 for r in rows), title
@@ -48,9 +48,48 @@ def test_schedule():
             tag = TAGS.get(r["slug"].split("/")[1])
             if tag and tag[3] and tag[3].startswith(day[:10]):
                 assert r["time"] > LONG_AT[day], r["title"]
-    assert sum(count.values()) == len(every) - len(stock) - 1
+    assert sum(count.values()) == len(schedule)  # 予定の表の回は、どれかの計画書に 1 回ずつ載る
     assert count.pop(22) == 1 and max(count.values()) <= 10
-    assert [len(items(d)) for d in (NIGHT, "2026-12-24", "2026-12-25", NEXT)] == [2, 9, 8, len(later)]
+    assert [len(items(d)) for d in (NIGHT, "2026-12-24", "2026-12-25", NEXT)] == [2, 10, 10, 10]
+
+
+def test_ideas():
+    """企画の在庫から出す回は、題材と仮説を予定の表に書く。台本のある回の題材は judge.py の札を使う。"""
+    from judge import LATER, TAGS
+    from plan import ALL, principles
+
+    assert ideas and not {s.split("/")[1] for s in ideas} & set(TAGS | LATER)
+    for s, r in schedule.items():
+        assert bool(r["題材"]) == bool(r["仮説"]) == (s in ideas), s
+        title, theme = r["題"], ALL[s.split("/")[1]][0]
+        assert title and theme and principles(title, theme), s
+    themes = [r["題材"] for r in schedule.values() if r["題材"]]
+    assert len(set(themes)) == len(themes)  # 新しい題材は 1 本ずつ
+
+
+def test_documents():
+    """計画書、札、台帳が、予定の表と食い違っていないこと。"""
+    import json
+    from pathlib import Path
+    from judge import compared
+    from plan import DAYS, TRIAL, base, items
+
+    dated = {}
+    for day in DAYS:
+        rows = items(day)
+        got = json.loads((base / f"design-{day}.json").read_text())
+        assert [(g["slug"], g["time"]) for g in got] == [(r["slug"], r["time"]) for r in rows], day
+        text = (base / f"plan-{day}.md").read_text()
+        assert [m for m in re.findall(r"\]\(([^)]+)/video\.mp4\)", text)] == [r["slug"] for r in rows], day
+        assert text.endswith(Path(f"notes-{day[5:]}.md").read_text()) or day == TRIAL
+        dated |= {} if day == TRIAL else {r["slug"]: r for r in rows}
+    assert set(dated) == set(schedule)
+    stock_md = (base / "STOCK.md").read_text().split("\n## ")
+    ready = next(x for x in stock_md if x.startswith("完成、公開日なし"))
+    assert not [s for s in schedule if f"({s}/video.mp4)" in ready]
+    reading = (base / "reading.md").read_text()
+    for name, n in compared().items():
+        assert f"{name} {n} 本" in reading, (name, n)
 
 
 def test_over_goal():

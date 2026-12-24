@@ -23,35 +23,37 @@
   },
   {
     "order": 2,
-    "slug": "joetsu-loop/snow-tunnel",
-    "title": "小説『雪国』の長いトンネルの手前で、線路はなぜ1周する？",
+    "slug": "river-stranded-borders/kurume-nagatoishi",
+    "title": "佐賀県側にあるのに、なぜこの町は福岡県久留米市？",
     "time": "11:00",
     "at": "2026-12-24T11:00",
     "features": {
-      "batch": "20261222-25-questions",
-      "theme": "在来線",
+      "batch": "20261224-probes",
+      "probe": "強いのは乗り物ではなく、地図の上の線の形",
+      "theme": "川と県境の形",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true,
+      "number_in_title": false,
       "principles": [
         "なぜ"
       ],
-      "terrain": "緑と茶"
+      "terrain": "なし"
     },
     "related_long": null
   },
   {
     "order": 3,
-    "slug": "farthest-from-station/okinawa-city",
-    "title": "人口14万人の沖縄市には、なぜ駅が1つもない？",
+    "slug": "landlocked-nara/shiga-sea",
+    "title": "海の無い滋賀県に、なぜ4年半だけ海があった？",
     "time": "12:00",
     "at": "2026-12-24T12:00",
     "features": {
-      "batch": "20261222-25-questions",
-      "theme": "駅",
+      "batch": "20261224-probes",
+      "probe": "都道府県の昔の形が強い",
+      "theme": "県の昔の形",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -61,51 +63,51 @@
       "principles": [
         "なぜ"
       ],
-      "terrain": "緑と茶"
+      "terrain": "なし"
     },
     "related_long": null
   },
   {
     "order": 4,
-    "slug": "joetsu-loop/new-line",
-    "title": "新潟へ向かう上越線は、なぜ山の中を1周しない？",
+    "slug": "expressways-over-rivers/shutoko-over-river",
+    "title": "首都高速は、なぜ川の上を走っている？",
     "time": "13:00",
     "at": "2026-12-24T13:00",
     "features": {
-      "batch": "20261222-25-questions",
-      "theme": "在来線",
+      "batch": "20261224-probes",
+      "probe": "毎日使う物が、なぜそこにあるかの話が強い",
+      "theme": "毎日使う物",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true,
+      "number_in_title": false,
       "principles": [
         "なぜ"
       ],
-      "terrain": "緑と茶"
+      "terrain": "なし"
     },
     "related_long": null
   },
   {
     "order": 5,
-    "slug": "shinkansen-detours/total-594",
-    "title": "もしも全国の新幹線がまっすぐだったら、何キロ短くなる？",
+    "slug": "vanished-monorails/himeji-station-in-building",
+    "title": "姫路のモノレールは、なぜビルの中に駅があった？",
     "time": "14:00",
     "at": "2026-12-24T14:00",
     "features": {
-      "batch": "20261222-25-questions",
-      "theme": "新幹線",
-      "form": "もしも",
+      "batch": "20261224-probes",
+      "probe": "造ったのに使われなくなった鉄道が強い",
+      "theme": "消えた鉄道",
+      "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "数",
+      "answer": "理由",
       "number_in_title": false,
       "principles": [
-        "もしも",
-        "数量の問い",
-        "新幹線"
+        "なぜ"
       ],
       "terrain": "なし"
     },
@@ -136,29 +138,52 @@
   },
   {
     "order": 7,
-    "slug": "shinkansen-detours/longest-gap",
-    "title": "新幹線で、となりの駅までいちばん遠い区間は、何キロ？",
+    "slug": "emptiest-peninsula/sadamisaki-boso",
+    "title": "100年前、四国の佐田岬半島は、なぜ房総半島より混んでいた？",
     "time": "16:00",
     "at": "2026-12-24T16:00",
     "features": {
-      "batch": "20261222-25-questions",
-      "theme": "新幹線",
-      "form": "数量",
+      "batch": "20261224-probes",
+      "probe": "街や地域の大きさの逆転が強い",
+      "theme": "街の大きさの逆転",
+      "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "数",
-      "number_in_title": false,
+      "answer": "理由",
+      "number_in_title": true,
       "principles": [
-        "数量の問い",
-        "新幹線"
+        "なぜ"
       ],
-      "terrain": "緑と茶"
+      "terrain": "なし"
     },
     "related_long": null
   },
   {
     "order": 8,
+    "slug": "sea-level-land-bridges/sado-200m",
+    "title": "もしも海面が200m下がったら、佐渡島は本州と歩いてつながる？",
+    "time": "17:00",
+    "at": "2026-12-24T17:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "「もしも」で日本地図の形が変わる話が強い",
+      "theme": "もしもの日本地図",
+      "form": "もしも",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "はい・いいえ",
+      "number_in_title": true,
+      "principles": [
+        "もしも"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
     "slug": "santa-delivers-japan/one-night",
     "title": "もしもサンタが1人だけなら、一晩で日本の子ども全員に届けられる？",
     "time": "20:00",
@@ -180,7 +205,7 @@
     "related_long": "2026-12-24-santa-delivers-japan"
   },
   {
-    "order": 9,
+    "order": 10,
     "slug": "santa-delivers-japan/pacific-leap",
     "title": "サンタの道は、なぜ沖縄から太平洋へ飛び出す？",
     "time": "21:00",

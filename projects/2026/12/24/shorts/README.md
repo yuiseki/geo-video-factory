@@ -1,8 +1,8 @@
 # 12月22日の深夜〜26日の Shorts
 
-伸びた型「知っている物 + なぜ・どこ + 意外な事実」を東海道の外で試す作品と、クリスマスの長編 3 本の問いを試す作品。公開順と読み方は projects/_release/_shorts/ の plan-2026-12-22-midnight.md と、plan-2026-12-23.md から plan-2026-12-26.md まで。出すのをやめた回は、日時を「未定」にして残す。題はすべて「なぜ」か「もしも」の問いにする (推測の答えは「かもしれません」と話す)。公開の操作は行わない。
+伸びた型「知っている物 + なぜ・どこ + 意外な事実」を東海道の外で試す作品と、クリスマスの長編 3 本の問いを試す作品。公開の日時は projects/_release/_shorts/schedule.tsv だけに書く。日ごとの計画書は同じ場所の plan-*.md、読み方は reading.md。予定の表に無い回は、公開日が決まっていないか、出すのをやめた回 (扱いは stock-notes.tsv)。題はすべて「なぜ」か「もしも」の問いにする (推測の答えは「かもしれません」と話す)。公開の操作は行わない。
 
-題、台詞、字幕、公開の日時は stories.txt。場面は christmas.py (クリスマスの 6 本)、railways.py (線路、駅、国道12号の 10 本)、atlas.py (公開済みの長編から道路、東西の境目、日本の中心の 6 本)、shinkansen.py (新幹線の駅の間の 5 本)、again.py (12 月 22 日の深夜に配信が止まった 2 本の作り直し)、history.py (12 月 26 日の回。台本は stories-26.txt)。依頼書は BRIEF.md。
+題、台詞、字幕は stories.txt。場面は christmas.py (クリスマスの 6 本)、railways.py (線路、駅、国道12号の 10 本)、atlas.py (公開済みの長編から道路、東西の境目、日本の中心の 6 本)、shinkansen.py (新幹線の駅の間の 5 本)、again.py (12 月 22 日の深夜に配信が止まった 2 本の作り直し)、history.py (昔の道、鉄道、街の成り立ちの 8 本。台本は stories-26.txt)。依頼書は BRIEF.md。
 
 ## 再生成
 
@@ -12,12 +12,18 @@
 2. `bash synth.sh`: 音声を作る。1 本だけなら `python3 voices.py 本編/作品`。
 3. `python3 preview.py 作品...`: 場面の一覧を out/ に作る。
 4. `python3 render.py [作品]` と `python3 verify.py [作品]`: 書き出しと検査。
-5. `python3 plan.py [日]`: 12 月 22 日の深夜から 26 日までの公開順、札の JSON、観測表、全場面の一覧を作る。`2027-01-building3d` は ../../23/shorts の 8 本 (公開日は未定)。記入済みの観測表は変えない。計画書を手で書き換えた日 (`plan.py` の `HAND`、いまは 12 月 24 日) は、何も作り直さない。
-6. `python3 -m pytest test_stories.py test_plan_hand.py`: 台本の形、公開の時刻、判定を検査する。
+5. `python3 plan.py [日]`: schedule.tsv と notes-*.md から、日ごとの計画書、札の JSON、観測表、全場面の一覧を作る。計画書は手で直さない。`2027-01-building3d` は ../../23/shorts の 8 本 (公開日は未定)。記入済みの観測表は変えない。
+6. `python3 -m pytest test_stories.py`: 台本の形、公開の時刻、判定と、計画書、札、台帳、読み方が予定の表と食い違っていないことを検査する。
 7. `python3 judge.py`: 公開 48 時間後の判定。
 
 ## 公開日を決めていない在庫
 
-- `stories-stock.txt` に台詞、`stock_scenes.py` に場面を書きます。日時の欄は「未定」です。材料は `python3 prep26.py stock` で作ります。
-- 公開日が決まったら、その日の stories へ行を移し、`judge.py` に札を足して、`plan.py` で計画書を作ります。
+- `stories-stock.txt` に台詞、`stock_scenes.py` に場面を書きます。材料は `python3 prep26.py stock` で作ります。
+
+## 予定を変える手順
+
+1. projects/_release/_shorts/schedule.tsv の行を足す、消す、時刻を直す。../shorts-ideas で作った回には、題材と仮説も書く。1 日 10 本まで。
+2. その日の `notes-*.md` の説明を直す。比べる本数が変わったら reading.md も直す。
+3. `python3 plan.py [日]` を流し、リポジトリの直下で `python3 scripts/shorts_stock.py` を流す。
+4. `python3 -m pytest test_stories.py` が通ることを確かめる。
 - ショート動画全体の在庫は [台帳](../../../../_release/_shorts/STOCK.md) にあります。リポジトリの直下で `python3 scripts/shorts_stock.py` を実行すると作り直せます。
