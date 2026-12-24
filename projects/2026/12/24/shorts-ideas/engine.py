@@ -11,6 +11,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from functools import lru_cache
 import importlib
 from io import BytesIO
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -214,8 +215,17 @@ def voice(slug):
 
 
 # ---- 書き出し
+def made_from(slug):
+    """動画の元になる物の指紋。台本か部品が変わると変わる。"""
+    files = [f"works/{slug.split('/')[0].replace('-', '_')}.py", "kit.py", "engine.py"]
+    return hashlib.sha256(b"".join(Path(f).read_bytes() for f in files)).hexdigest()
+
+
 def render(slug):
     p = OUT / slug
+    stamp = made_from(slug)
+    if (BASE / slug / "video.mp4").exists() and (p / "made.txt").exists() and (p / "made.txt").read_text() == stamp:
+        return f"{slug} 書き出し済み"
     w = module(slug.split("/")[0]).WORKS[slug.split("/")[1]]
     says = json.dumps([x[0] for x in w["lines"]], ensure_ascii=False)
     assert (p / "says.json").read_text() == says, (slug, "台詞を変えたので、先に voice")
@@ -238,6 +248,7 @@ def render(slug):
     tmp.replace(target / "video.mp4")
     (target / "title.md").write_text(w["title"] + "\n")
     (target / "description.txt").write_text(w["description"].strip() + "\n声　VOICEVOX:雀松朱司\n#地理 #Shorts\n")
+    (p / "made.txt").write_text(stamp)
     return f"{slug} 書き出しと検査 OK"
 
 

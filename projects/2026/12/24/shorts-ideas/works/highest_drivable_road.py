@@ -148,7 +148,7 @@ def norikura_engine(j, u):
         put(a, 210, 500, "海の高さ", 92, WHITE)
         put(a, 800, 460, "山の上", 100, WHITE)
         put(a, 800, 640, "72%", 180, MINT, seg(u, 0.3, 0.45))
-        put(a, 800, 790, "空気の濃さ", 84, WHITE, seg(u, 0.35, 0.5))
+        put(a, 800, 790, "気圧（海面比）", 72, WHITE, seg(u, 0.35, 0.5))
         return a
     if j == 3:
         a = blank()
