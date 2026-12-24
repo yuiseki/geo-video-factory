@@ -1,0 +1,13 @@
+静岡県と山梨県の間の樽峠トンネルは4,999mです。4,900m台の道路トンネルは、ほかに箕面トンネル（大阪、4,994m）、荒島第2トンネル（福井、4,988m）、えりも黄金トンネル（北海道、4,941m）などがあります。上り線と下り線は1本に数えました。
+
+道路法では、長さ5,000m以上のトンネルなどで、危険物を積む車の通行を禁止したり制限したりできます。この決まりを避けて長さを決めたというのは、数字の並びからの推測です。道路の管理者が理由を書いた資料は見つかっていません。国の点検結果（令和元〜7年度）を集計すると、5,000m以上5,400m未満のトンネルは0本でした。
+
+出典・素材
+トンネルの長さ　国土交通省 道路メンテナンス年報の点検結果 https://www.mlit.go.jp/road/sisaku/yobohozen/yobohozen_maint_r07.html
+5000m以上のトンネルの決まり　道路法46条3項、対象の一覧 https://www.mlit.go.jp/common/001133573.pdf
+荒島第2トンネルの長さ　国土交通省 近畿地方整備局の発表（2022年9月28日）
+トンネルの位置　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

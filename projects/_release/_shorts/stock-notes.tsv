@@ -7,3 +7,216 @@ shinkansen-detours/shizuoka-third		「のぞみ」が止まらない理由は「
 shinkansen-detours/ibaraki-pass		「38年前から」と話すので、2026 年のうちに出すか、台詞を直す
 shinkansen-detours/tohoku-borders		15 回は測り方で変わる。概要欄に断りあり
 shinkansen-detours/fewest-people		人数は 2020 年国勢調査から計算した目安
+abandoned-expressways/closed-expressways		全国を網羅した公式の一覧は無いので「少なくとも」を落とさない。新しい廃止が無いかを公開の前に見る
+abandoned-expressways/meishin-curve		事故の話には触れない。古い道への立ち入りをすすめない
+arcade-shopping-streets/arcade-west		理由は研究者の説で、確定していない。2021年の一覧は個人のサイト。
+arcade-shopping-streets/longest-arcade		順位は測れた屋根の中での話。仙台の中心は測れていない。
+artificial-islands/kobe-mountain		140mは計画の数字。土の行き先を島と1対1で結ばない。
+bridged-islands/awaji-island		与島などの指定は2026年4月の一覧の値。公開の前に、新しい一覧があれば見る。
+broken-mergers-map/widest-city		仮説 G3。面積は 2000 年の国勢調査の表の値。国土地理院の公表値とは少しずれる。
+broken-mergers-map/how-many-cities		1,718 は、東京 23 区と北方領土の村を入れない市町村の数。
+capital-not-largest/maebashi-silk		仮説 H
+capital-not-largest/mie-name		仮説 H
+capital-not-largest/fukushima-vote		仮説 H。人口の順位は2025年国勢調査。
+capital-station-not-busiest/chiba-fifth		2024 年度の値。公開のときに新しい年度のデータが出ていれば、順位を見直す
+capital-station-not-busiest/capital-not-top		2024 年度の値。公開のときに新しい年度のデータが出ていれば、県の数を見直す。茨城は数え方で入れ替わる
+castle-moats-today/hikone-garbage		仮説 H3。患者は 1954 年に 0 になったが、堀を埋めた効き目かは意見が分かれる。「埋めたら病気が消えた」と言わない。
+castle-moats-today/hiroshima-tram		堀を埋めた理由には、汚水と悪臭、道路と宅地づくりもある。全部の路線が堀の跡ではない。
+castle-view/roads-from-keep		計算に木を入れていない
+castle-view/lost-mountains		規制が眺めを守った原因とは言い切らない。44% と 30% は『遠くの地形』の割合で、『山』の割合ではない
+city-centre-moved/kanazawa-top-land		仮説 E
+city-centre-moved/kumamoto-far-station		仮説 E
+city-centre-moved/niigata-station-bridge		仮説 A
+city-growth-timelapse/kyoto-empty-years		仮説 D
+city-growth-timelapse/kyoto-prewar-share		仮説 D
+coastline-walk/coast-days		国の数字は令和6年3月末。新しい版が出ていないかを見る。
+coastline-walk/nagasaki-coast		使った地図には北方四島の海岸線が入っていない。国の統計で北方領土を含めると、北海道が1位になる。概要欄に書いてある。
+company-towns/toyota-tax		法人の市民税だけの話。市の税の全部が15分の1になったのではない
+company-towns/factory-day-night		住む人が増えなかった理由は、市の資料で確かめていないので言っていない
+company-towns/why-toyota-city		5行目の答えはダイハツ町 (概要欄に書いた)
+cross-honshu-canal/lowest-pass-canal		watershed-japan の企画も石生を扱うので、続けて公開しない。
+dam-submerged-homes/tokyo-water-homes		小河内の 945 は、水道局の表では戸、広報東京都では世帯。画と概要欄に断りを入れた。
+dam-submerged-homes/kiyosato-okutama		tokyo-water-homes の次に出すと、問いがつながる。
+demoted-main-lines/lost-names		12は「少なくとも」。柳ヶ瀬線と池北線は二次資料による。肥薩線は2020年の豪雨から一部が止まっている。
+demoted-main-lines/yanai		きっぷの答えは概要欄に書いた。公開の前に、JR西日本の決まりが変わっていないか確かめる。
+densest-square-kilometre/densest-km		答えは枠の動かし方で変わる。1行目の画に「250mずつ動かして探した」と出し、4行目で言っている。37,789人は昔の測地系 (JGD2000) の升の表 (T001102)。新しい測地系 (JGD2011) の表 (T001142) では37,794人で、順位は同じ
+densest-square-kilometre/gunkanjima-rank		最盛期の人数は約5,300人と丸めて言う。原表は未確認
+densest-square-kilometre/tokyo-station-noon		2019年の推計。帯に年を出している
+department-store-towns/department-towns		2026年12月の数。公開の前に、協会の新しい一覧と閉店の報道を見直す。
+edo-coastline-population/edo-sea-people		東京の低い土地の回 (lowland-population) と続けて出さない。
+edo-coastline-population/chuo-ward-sea		銀座は 37 % だけが昔の海。銀座を海の代表として見せない。
+emptiest-peninsula/sadamisaki-boso		仮説 E1。理由は推測。1920 年の値は、国勢調査の原表 (第 33 表) の画像で、使った郡と村の数字を読み直した。
+enclaves-of-japan/wakayama-two		長編 (enclaves-of-japan) が 2027-01-06 公開の予定。答えが重なるので、出す順に注意。新宮市の飛び地の人数は少ないので出していない
+enclaves-of-japan/count-337		長編 (enclaves-of-japan) が 2027-01-06 公開の予定。政令市は1つと数えた
+enclaves-of-japan/ogaki-three		長編 (enclaves-of-japan) が 2027-01-06 公開の予定。間の町が合併に加わらなかった理由は調べていないので言っていない
+expressways-over-rivers/shutoko-over-river		仮説 F2。計画と、いま測った値は、範囲も数え方も違う。「4割が5%に減った」と言わない
+expressways-over-rivers/nakamura-river		中村川の側の暮らしへの影響もあるので、「うまくいった話」と言い切らない
+farthest-capital-by-time/miyazaki-fukuoka		所要時間は2025年3月と2026年3月の時刻の値 (福岡は終電の値)。公開の前に、鉄道会社の時刻表で取り直す。
+farthest-capital-by-time/miyazaki-shinkansen		if-all-planned-shinkansen の Shorts と続けて出さない (答えの違う計算なので)。
+farthest-from-expressway/farthest-town		道路の線は2026年8月31日の時点。その後の開通で順位が変わっていないかを、公開の前に見る
+farthest-from-expressway/half-of-people		20キロ以内 92.3％は、企画の計算の結果 (1 km メッシュ) から、この担当が足し直した数
+former-army-barracks/barracks-now		67か所のうち28か所は、根拠が資料か写真の片方だけ。確かめが進むと数が変わることがある。
+former-army-barracks/akita-lawsuit		裁判のあとに費用をどう払ったかは調べていない。
+former-prefectural-capitals/eleven-in-a-day		仮説 H2。同じ日に徳島、高松、鳥取、宮崎も県庁を失い、後で戻った。11 は、いまも県庁が無い街だけの数。
+former-prefectural-capitals/forty-five-towns		数え方で数は変わる。1871 年 11 月より前の、藩をそのまま県にした約 300 県は数えない。
+former-prison-sites/miyazaki-park		仮説 D3。塀の線は空中写真からの読み取り。塀と重なるのは公園の南側だけ。駅は約400m離れるので「となり」と言わない。
+former-prison-sites/prisons-moved		「どこも、もとは町はずれだった」とは言わない。街の中に造られた所も多い。要請の証言は戦後のもの。戦前に移った18か所の理由には使わない。
+former-rail-yards/yards-now		線路が主の数は、境目の 6 か所の分け方で 24〜30 に動く。42 か所の元の一覧は二次資料なので「この動画で選んだ」と言う
+fuji-visible-population/fuji-share		都府県の 20 は、光の曲がり方を変えると 19〜21 になる (京都府が境目)
+fuji-visible-population/ise-and-aikawa		伊勢市で見えるのは、人口の割合で 75%。町の名前を下げる言い方をしない
+fuji-visible-population/fuji-farthest		最遠の撮影の記録 322.9 km は二次資料だけなので、台詞では言っていない
+garbage-land-tokyo-bay/yumenoshima-airport		距離と広さは新聞の記事の値 (江東区史などを引く)。論文には 174 万 m2 (羽田の約 3.3 倍) もあるので、台詞は「3倍をこえる」。174 は埋立の分だけの値と見られるが未確認。当時の新聞は見ていない。
+garbage-land-tokyo-bay/tokyo-garbage-share		色分けの地図は出していない (元の図の利用の決まりが未確認)。50年は2026年11月の都の試算。
+giant-statues/statues-1980s		26 体のうち 10 体は年や高さが二次資料だけ。『日本に 26 体しか無い』とは言わない
+giant-statues/ofuna-kannon		『戦争で止まった』とする観光の紹介もある。寺の説明を採った
+grid-off-north/north-share		『街』は 1km 四方のます目で数えた。北は地図の上の真北で、方位磁針の北とは違う
+grid-off-north/asahikawa		牛朱別川の北側は田と道が多い。末広が 45 度になった理由は分かっていないので言わない
+hakodate-neck/hakodate-neck		917mは、岸壁と埋め立て地を含む、いまの陸の幅。
+hakodate-neck/hakodate-centre		人の真ん中は、2004年に合併した東の町を除いた、もとの函館市で計算した物。
+hakodate-neck/goryokaku-inland		海からの距離は、いまの海岸線で測った物。大砲の届く距離の話は、確かめた資料が無いので入れていない。
+height-cliffs/building-cliff		理由は仮説なので「かもしれません」のまま使う。
+height-cliffs/hakata-65m		博多駅のまわりの65mは2024年度のデータ。公開の前に、新しい高い建物ができていないかを見る。
+highest-drivable-road/norikura-engine		バスが通る期間は、岐阜県側が5月15日〜10月31日、長野県側が7月1日〜10月31日。夏の公開が合う。
+highest-drivable-road/fuji-by-car		富士山スカイラインは冬に閉まる。夏の自家用車の規制の期間も、公開の前に確かめて概要欄に足す。
+highest-drivable-road/ibaraki-8m		八溝山の林道は、冬は通行止めになる。
+highest-towns/highest-town		hot-spring-town-ranking も草津が主役なので、続けて出さない。
+highest-towns/besshi-town		highest-town の答え (草津) が台詞3に出るので、highest-town より後に出す。東平の読みは「とうなる」。
+highest-towns/kusatsu-winter		冬住みは、博物館の企画展を伝える記事までで、町誌や図録は読んでいない。「冬住み」の読みは確かめていないので、台詞では言わず、字だけ出す。最後の答えは約5割。
+hot-spring-town-ranking/oita-water-guests		順位の相関は0.63なので「無関係」とは言っていない
+hot-spring-town-ranking/showa-guests		1973年度と2024年度は同じ環境省の経年変化表の同じ項目 (年度延べ宿泊人員)。集め方が途中で変わったかは未確認。全国の合計だけの話。温泉地ごとの増減は言っていない。理由も言っていない
+hot-spring-town-ranking/wells-137-to-55		水面は200mから140m台までの回復で、元の20mには戻っていない。手引きは温泉地の名前を伏せている。推測で名前を出さない
+if-all-planned-shinkansen/no-station-four		和歌山県は、四国新幹線が海をどこで渡るかで変わる。概要欄に断りあり。新しい駅の開業があれば 17 を数え直す。
+if-all-planned-shinkansen/shikoku-end		naruto-bridge の前に出すとつながる。
+if-all-planned-shinkansen/naruto-bridge		自転車道が開通したら 4 行目を直す。
+if-numata-dam/numata-station-underwater		北海道沼田町の沼田ダムとは別。題に群馬県を残す。
+if-numata-dam/numata-why-not-built		北海道沼田町の沼田ダムとは別。dam-submerged-homes の tokyo-water-homes の前に出すと、問いがつながる。
+islands-now-uninhabited/gone-islands		数は二次資料の島を含む。「見つけられただけで」を外さない。
+japan-sea-side-share/niigata-first		仮説 E2。同じ問いの動画がほかのチャンネルにもある。
+japan-sea-side-share/eight-prefs-share		「日本海側の全部」とは言わない。8 県の名を画面に出す。
+kokutetsu-83-lines/eighty-three		公開の直前に、30 本の運行を確かめ直す (とくに信楽、甘木、いすみ、平成筑豊の 3 本)。
+lake-biwa-north-bridge/biwa-north-bridge		同じ問いの長編が、ほかのチャンネルで 2026-12-20 に出ている。題を「なぜ北に橋が無い」に変えない。
+lake-suwa-depth/tazawa-never-fills		支笏湖、洞爺湖、十和田湖は計算していない。「日本一」と言わない。
+landlocked-nara/shiga-sea		仮説 H1
+landlocked-nara/landlocked-count		18、15、6 は、個人のサイト「府県の変遷」の表から数えた数で、公的な資料に同じ集計は見つけていない。手元の記録で照らせたのは、北条県、入間県、熊谷県、置賜県、若松県、筑摩県が無くなった日（内務省『地方沿革略譜』1882年、former-prefectural-capitals の towns.csv）と、滋賀県と奈良県の動き。どの府県が海に面したかは、公開の前に県史などで照らす。
+largest-in-the-orient-danchi/called-toyo-ichi		香里は「こうり」と読む。台詞の読みを確かめた
+largest-in-the-orient-danchi/takashimadaira		日本一は戸数で比べた時
+largest-in-the-orient-danchi/number-one-race		1962年より前は、香里、常盤平、高根台が数え方で入れかわるので、草加松原から数えた
+lonely-towers/gunma-kencho		建物データの 164.3 m は、公表の高さ (153.8 m) より大きい。公表の高さで割ると 12.4 倍と 17.1 倍。まわりと同じ物差しにするため、データの値どうしで比べた。1.4 km 先のタワーマンションは建物データより新しく、入っていないとみられる
+longest-bus-route/train-never-came		仮説 B1。「バスのせいで中止になった」と書かない。工事が止まった年は、1980年と1982年の2通りがある。
+longest-bus-route/longest-bus-hours		2026年11月9日から2027年3月末まで谷瀬の吊り橋のあたりで迂回。6時間32分は迂回の期間中に見た時刻表の値で、画と帯に「2026年12月の時刻表」と入れてある。公開の前に、時刻と所要時間を奈良交通のページで確かめる。
+longest-bus-route/shintotsukawa-name		水害で亡くなった人がいる。固定コメントや題で、被害の大きさを面白がる言い方をしない。
+longest-road-tunnels/longest-in-tokyo		東京外環の工事中の区間が開通すると、順位が変わるかもしれない。公開の前に確かめる。
+longest-road-tunnels/just-under-5000		5000mを避けて長さを決めた、という話は仮説。長さを決めた道路会社の資料が見つかったら直す。
+longest-straight-rails/oyama		小山は「おやま」。
+longest-straight-rails/chuo		理由は推定。「考えられています」を外さない。
+longest-unfinished-road/sixty-two-years		年度が替わると何年目かが1つ増える。西広島バイパスの工事の進みと、ほかの古い事業が見つかっていないかを、公開の前に確かめる。
+longest-unfinished-road/median-twenty		年度が替わると何年目かが1つ増える。
+longest-unfinished-road/tunnel-waiting		稲荷山トンネルがまだ通れないことを、公開の直前に必ず確かめる。開通していたら出さない。
+lost-rail-cities/most-lost-year		170 は 2026 年 4 月 1 日の状態。東峰村の鉄道の廃止などで変わる。
+lowland-population/below-sea-people		台風や水害のあった直後は避ける。東京湾の埋立地の回 (edo-coastline-population) と続けて出さない。
+lowland-population/lowest-town		台風や水害のあった直後は避ける。
+malls-far-from-stations/maegata-station		仮説 F3。2003年は届出の開業予定の年。実際の開店日を言うなら、公式の資料で確かめてから
+malls-far-from-stations/mall-parking		実際の店の台数ではなく、国の指針の標準の値での計算。自治体が別の基準を決めている所もある
+meiji-big-cities/top50-left		仮説 E。順位は2025年国勢調査。岐阜48位、長崎49位は線の近く。
+meiji-big-cities/kawasaki-post-town		仮説 E
+meiji-big-cities/hagi-old-map		仮説 D
+most-crowded-islands/crowded-first		家並みの1位は、並べる島のしぼり方で変わりうる。「本当の1位は坊勢島」とは言わない。
+most-crowded-islands/gunkanjima		1960年の人口は論文の5,267人。国勢調査を5,151人とする資料もある (その場合は約37倍)。
+muroto-missing-railway/muroto-gap		仮説 B3。線路と道路の両方を走る乗り物（DMV）は動画で触れていない。2026年12月の時点で運休中。
+muroto-missing-railway/eight-missing-links		2027年4月1日に津軽線と久留里線の一部が廃止の予定。5行目は「2026年に報じられた予定」と言っているので、4月以降に出しても誤りにならない。4月以降なら、概要欄に廃止の結果を足すとよい。8組は2025年末の駅で数えた数。
+narrow-national-routes/narrow-km		3,386 km の全部を「すれ違えない」と言わない。すれ違えない幅は「少なくとも764 km」
+narrow-national-routes/why-narrow		車の少ない山の中の道が多い。面白がって走りに行くことをすすめない
+narrowest-towns/yui-kanbara		条件: 1万人以上、海と山にはさまれた街、1km2に1,000人以上が続く範囲。海と山の条件を外すと、尾道から福山へ続く街が並ぶ
+narrowest-towns/yui-92m		全国でいちばん狭い所ではない。地すべりや災害には触れていない
+narrowest-towns/kobe-belt		1km2に1,000人以上が続く範囲。大阪市の中心は、この帯と別のかたまりに分かれた
+national-routes-in-order/in-order-all		「次の国道へは、いちばん早く着く道で行く」と数えた値。最も短い道で行くと約3.7周。概要欄に書いた。
+never-open-crossings/how-many		国が新しい数を出したら直す。2021年の後に新しく40分を超えた踏切は公表されていない。
+never-open-crossings/two-tracks		割合は、国がカルテを作った踏切の中での値。全国の普通の踏切には当てはめない。
+never-open-crossings/why-remain		評価書は2026年12月の時点で案。公開の前に確定版を見る。
+newtown-same-age/aging-together		22〜42歳を「20代から40歳ごろ」と丸めて言っている
+newtown-same-age/young-newtown		貸家の割合と若さは相関。原因とは言い切っていない
+newtowns-without-rail/newtowns-promised		数は下限。市原市の国分寺台と藤沢市の湘南ライフタウンの資料が見つかれば増える。洛西の地下鉄の扱いを、公開のときに確かめる
+newtowns-without-rail/narita-42-years		つくばと多摩の開業の年は、鉄道会社の資料で 1 度確かめる
+night-train-network/night-cities		昔の時刻は個人の転記。公開の前に、元の時刻表と照合するのが望ましい。last-train-reach の Shorts と近い時期に出さない。
+night-train-network/night-shinkansen		年末年始に近いと話題に合う (2026 年末にも夜通し走る新幹線の予定)。年が明けたら 4 行目の後の動きを確かめる。
+planned-shinkansen-stations/twelve-refused		12 の駅のうち、名前が会議録で確かめられたのは 11。語りは「少なくとも」。
+planned-shinkansen-stations/one-stop		3〜4 分は、地図動画の制作側の計算。概要欄に条件あり。
+railway-amusement-parks/yatsu-square		仮説 C2。目の前には谷津干潟の水面が残る。「広い海まで」を外さない。住宅地の全体は四角くないので、「四角い住宅地」と言わず、残る「角」だけを言う。
+railway-amusement-parks/parks-by-rail		36は全国の総数ではない。駅から歩けることが数える条件に入っている。1935年の37社は、会社が届け出た仕事の名で、開いていた証明ではない。
+railway-ferries/jr-ferry		公開の前に、JR の船が宮島だけであることを確かめ直す。
+railways-never-opened/never-ran-total		長さの約3割（5本、57.6キロ）は二次資料だけ。「約200キロ」には必ず「調べられた範囲で」を付ける。
+railways-never-opened/yobuko-demolition		約10億1652万円は、無償で譲った分も入れた全体の費用。3億円と並べて「3.4倍」と言わない。
+remotest-settlement/nearest-neighbour		10人以上で、1km以内の家のまとまりを1つの集落と数えた時の答え。条件は上の小見出しと1行目の画に出している
+remotest-settlement/bikou-line		1万人は2023年度 (10,145人)。別の季節は8,981人 (どの年かは未確認)。公開の時に「2023年度」と分かるように概要欄に書いた
+resort-condo-towns/yuzawa-atami		同じ会社が同じ決まりで数えた1989、1992、1996年末の比べ。国の調査の表には湯沢町が載らない。
+resort-condo-towns/yuzawa-first		新幹線やリゾート法が建てさせたとは言わない。部屋と世帯は年がそろっていない。最初の1棟は苗場地区で、越後湯沢駅のそばではないので「越後湯沢」と言わない。
+river-stranded-borders/kurume-nagatoishi		仮説 A1。長編を作るかどうかの判定に使う 1 本。佐賀県側の福岡県は長門石だけではないので、固定コメントなどで「ここだけ」と書かない。
+river-stranded-borders/toride-ohori		渡し船の運航の日と料金は、公開の前に取手市のページで確かめる (動画では運航中とは言っていない)。
+rivers-new-mouths/tokachi-river-closed		仮説 A2。長編を作るかどうかの判定に使う 1 本。昔の本流は、いまの浦幌十勝川。
+rivers-new-mouths/tone-river-mouth		利根川の工事の目的には説がいくつもあるので、動画では理由を言っていない。
+roadless-prefecture-borders/ishikawa-gifu-winter		冬 (11月中旬〜6月上旬) の公開が合う。通り抜けの始まりの日は年で変わるので確かめる。
+roadless-prefecture-borders/longest-roadless		青崩峠トンネル (長野〜静岡) が開通すると、2本が3本になる。公開の前に確かめる。
+roadside-drive-ins/route4-drive-ins		いまの店の数と並べて「減った割合」を言わない。お酒の話は当時の調べとして言い、面白がらない
+roadside-drive-ins/no-public-rest-area		ドライブインが減った理由は、記録では決められないので触れない
+roadside-stations/no-roadside-station		仮説 F1。横浜市、大阪市、名古屋市に無い理由は、市の資料で確かめられていない。理由は推測として言う。公開の前に、国の新しい登録で3市と14市の数を確かめる
+roadside-stations/tokyo-one		公開の前に、国の新しい登録で東京都の数を確かめる
+same-name-far-stations/far-twins		数は 2025 年末の時点。公開のときに、2026 年の開業と廃止で変わっていないかを見る
+same-name-far-stations/kashiwa-hara		3 駅の読みは、公開の前に各社の駅の案内でもう一度見る。『汽車の窓から』の引用は自動の読み取りなので、国立国会図書館の画像 (コマ 187) で確かめる
+sea-level-land-bridges/sado-200m		仮説 G1。もしもの計算で、海面が下がるという予測ではない。
+sea-level-land-bridges/continent-first		もしもの計算。対馬海峡と津軽海峡のどちらが先に閉じるかは言わない。
+shinkansen-station-offset/farthest-station		1 位は駅名に入る 2 つの町のうち遠いほうで測った答え。概要欄に断りあり。
+shinkansen-station-offset/gifu-hashima		政治家の働きかけの話は画面で扱わず、概要欄に 1 文だけ。
+shinkansen-towns-growth/ninety-towns		仮説 E3。uub.jp の表の利用の決まりを、公開の前に確かめる。「新幹線に力が無い」とは言わない。
+shinkansen-towns-growth/nishigo-village		uub.jp の表の利用の決まりを、公開の前に確かめる。人が移ったとは言わない。
+slope-towns/slope-rank		2位の伊東市、3位の小樽市、4位の長崎市は、誤差の範囲で並ぶ。階段の長さは48市区での比べで、OpenStreetMapの書き込みによる。
+snow-country/sapporo-snow		最後の問いの答えは97センチ。ロシア、北欧、中国東北部の街とは比べていないので、世界一とは言わない。
+snow-country/shizuoka-snow		最後の問いの答えは7人に1人。旧井川村の標高の真ん中の値は、この作品のために地理院の標高タイルで測った。
+street-sunrise-day/heiwa-odori		2月14日の前に公開すると合う。7時12分は2027年の値なので、ほかの年に出すなら直す。並木で隠れる場所がある。車道に立って見ることを勧めない
+street-sunrise-day/shijo-dori		3月21日の前に公開すると合う。2027年の値。夕日は3月22日で、春分とほぼ合う
+surviving-tram-cities/tram-117		23 都市、約 221 km は 2025 年 8 月の数。公開のときに新しい数が出ていれば直す
+surviving-tram-cities/hiroshima-tram		根拠の資料は、広島電鉄の見方で書かれている。時速の数は 2026 年の講演資料だけ
+surviving-tram-cities/nagasaki-bus		2024 年度の人数は、公開のときに新しい年度が出ていれば直す
+takamatsu-matsuyama/takamatsu-high-court		仮説 H。裁判所の答弁は、親の点検で会議録を開き直せていない。公開の前に会議録の原文を見る。
+takamatsu-matsuyama/if-no-seto-bridge		仮説 G
+tokaido-post-town-stations/if-suzuka-line		『日本鉄道史』の引用は自動の読み取りなので、公開の前に国立国会図書館の画像 308 で確かめる。鈴鹿の長さとトンネルの計算は、2026-12-24 の事実の確認で流し直して合った
+tokyo-tower-reach/tower-reach		電波は山を回り込むので、見通せない町でもテレビは映った。『映らない』とは言わない
+tokyo-tower-reach/half-tower		横浜市の人口は、同じ 250 m メッシュの合計で 377.9 万人。減る 378 万人とほぼ同じ
+tokyo-tower-reach/shinjuku-shadow		スカイツリーを建てた理由は、新宿のビルだけではない。答えの回を作るときも、そう言わない
+toll-roads-now-free/freed-toll-roads		公開の前に、五輪大橋（長野市、2026年12月26日に無料になる予定）などで本数が動いていないかを見る。「約280本」なら変えなくてよい
+toll-roads-now-free/yakiyama-toll		「全国初」とは言わない（ほかにも例があると報じられている）。通行料金の280円は変わりうるので、台詞に入れていない
+top-city-dominance/sendai-ishinomaki		仮説 E
+top-city-dominance/sapporo-third		仮説 E。1940年の札幌と函館の人口は、札幌市の資料の検索の抜粋で見た値。公開の前に本文で確かめる。
+tv-stations-by-prefecture/one-station		局の数と普及率は、公開の前に変わっていないか確かめる
+tv-stations-by-prefecture/zero-or-180		180 件がまとまらなかった中身は、公的な資料に無い。個々の会社の話にしない
+tv-stations-by-prefecture/no-head-office		会員名簿は 2026 年 7 月 1 日のもの。茨城には民放のラジオ局がある
+unbuilt-strait-bridges/matsuyama-oita		仮説 G2。橋の線は仮の物で、計画の道すじではない。船の時間と便を、公開の前に確かめる。
+unbuilt-strait-bridges/tokyo-bay-mouth		造るべきかどうかは言わない。理由は財政だけではない。海峡の計画の続報を、公開の前に確かめる。
+unbuilt-subways/sendai-hiroshima		1985 年の人口は、二次の表から取った数。公開の前に e-Stat の国勢調査で確かめる。仙台の 160 億円は開業のころの値段
+unbuilt-subways/kawasaki-permit		横浜市営地下鉄 3 号線が川崎市内へ延びる計画が、別にある。公開のときに、開業や計画の状況を確かめる
+underground-malls/underground-2001		国の一覧は2024年3月末まで。そのあとの開業は確かめていない。広さは二次資料を含む。
+valley-place-names/dai-names		最後の問いの答えは、およそ5割。
+vanished-airports/oita-straight-river		仮説 A3。裏川の付け替えの年と工事の資料は見つかっていない。動画では、掘った年と、掘った理由を言っていない。
+vanished-ballparks/koshien-twin		「真ん中だから選んだ」という資料は無い。位置は事実として言い、選んだ理由とは言わない。阪急の狙いも言わない。屋上の印は2009年の記事なので、公開の前に確かめる。
+vanished-ballparks/korakuen-five		「どこでも都心から離れた」とは言わない。関西は 1952 年 11.8、2026 年 8.3 キロ。
+vanished-beaches/inage-beach		仮説 C3。「広い海まで」を外さない。近くには約430mの所に水路がある。いなげの浜では泳げるので「稲毛では泳げない」と言わない。
+vanished-beaches/bays-beaches		「名簿に載る28か所」を外さない。湾にあった全部の海水浴場ではない。木更津の1か所は確かめられず、画では灰色。夏の前に出すのもよい。
+vanished-ferries/ferry-count		1983〜1994年の航路の数は見つかっていない。もっと多い年が見つかれば作り直す。
+vanished-monorails/himeji-station-in-building		仮説 B2。大臣に断られた話は、姫路市の読み物だけが根拠。「伝わる」を外さない。
+vanished-monorails/monorails-lost-count		「国が助けたから残った」「短いから消えた」と、原因のようには書かない。5本はどれも8キロより長い通勤と通学の足でもある。
+vanished-racecourses/matsue-loop		仮説 D1。人が住む所。家に寄らない。「全国で唯一」と言わない。昭和4年、1周1000m、田んぼの証言、市が走路とスタンドの部分だけを買った話は、2026-12-24 に論文の原文で確かめた (論文では廃止は1937年)。
+vanished-racecourses/shinobazu-shore		仮説 D2。1884年の線が、そのままいまの岸だとは言わない。岸はその後も手が入っている。
+vanished-settlements/ten-year-forecast		10年はまだたっていない。見込みが外れたとは言っていない
+vanished-settlements/fields-after		集落の名前と場所は、画面でも台詞でも出していない
+vanished-settlements/move-together		5行目の答えは県外 (13戸)。町内は12戸
+vanished-ski-resorts/slope-forest		14年は1つの例。「何年で森に戻る」とは言わない。草のまま20年、30年と続く跡地もある。
+vanished-ski-resorts/lift-capacity		2012年までの数。雪が関係ないとは言わない。
+vanished-theme-parks/steel-to-space		仮説 C1。2万4500人は会社全体の数で、北九州だけではない。国会で議員が述べた数なので「国会で」と付けた。
+vanished-theme-parks/parks-left		2026年12月24日の時点の数。伊勢の休業中の1か所と、有田の計画は、公開の直前に見直す。61のうち14は二次資料だけ。
+wartime-removed-railways/rails-melted		島や樺太へ着いたとは言わない。
+watershed-japan/chitose-rain		線は新千歳空港の民間の滑走路の北、約2kmを通り、となりの千歳基地の滑走路の北の端を横切る。「空港の中」とは言わない。
+yamaguchi-no-big-city/shimonoseki-strait		仮説 E
+yamaguchi-no-big-city/boj-shimonoseki		仮説 D
+yamanote-stations-in-fields/shinjuku-first-year		2024 年度の数は、公開のときに新しい年度が出ていれば確かめ直す。目黒の開業日 (3 月 16 日) は、鉄道の年表で照合していない
+yamanote-stations-in-fields/ikebukuro-late		池袋に変わった理由は、豊島区の企画展の発表文だけで確かめた。図録か区史の本文を見られれば、言い方を強められる
+youngest-town/youngest-1km		仮説 F
+youngest-town/no-children-1km		仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。

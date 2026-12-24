@@ -1,0 +1,12 @@
+もしも海面が下がったら、日本の島はどうつながるのかを、海の底の地形のデータで計算しました。佐渡島と本州の間は、いちばん浅い道すじでも約230mの深さがあり、海面が200m下がっても歩いては渡れません。
+
+本州と四国は約19m、本州と九州は12〜14m（国の資料の航路の深さ）、本州と北海道は136m（公的な資料では約140m）、九州と沖縄島は780mでつながる計算です。佐渡島のほかにも、奥尻島や伊豆大島など、200mではつながらない島があります。「もしも」の計算で、海面が下がるという予測ではありません。断面の図は模式図です。
+
+出典・素材
+海の底の地形　GEBCO Bathymetric Compilation Group 2026 (2026) The GEBCO_2026 Grid. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa（1マス約460m。航海には使えません）
+関門海峡の深さ　国土交通省 関門航路事務所の記事 http://jiti.co.jp/graph/page1402/0218k
+津軽海峡の深さ　青森県史 https://kenshi-archives.pref.aomori.lg.jp/il/meta_pub/G0000004txt_ARCH1-1-1-1
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

@@ -1,0 +1,12 @@
+石川県と岐阜県を直接つなぐ車の道は、白山白川郷ホワイトロードの1本だけです。1977年に開通した全長33.3kmの有料の山道で、冬の間は雪で閉まります。通り抜けられるのは、例年6月上旬から中旬ごろから、11月10日までです。夜も閉まります。
+
+道が閉まると、石川県側と岐阜県側の間の道のりは、約32kmから約100kmに延びます。舗装の道だけをたどった、いちばん短い道のりの計算です。数えたのは、一般の車が通れる舗装の道です。県境に沿って何度も出入りする道や、行き止まりの道は除き、100m以内の近い道は1つにまとめました。地図のデータから計算した、おおよその値です。
+
+出典・素材
+道の長さと期間　白山白川郷ホワイトロード https://hs-whiteroad.jp/faq
+道の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright（2026年8月31日時点）
+県境の線　国土数値情報（行政区域、国土交通省）を加工 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2021.html
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

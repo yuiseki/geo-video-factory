@@ -1,0 +1,12 @@
+国土交通省の数字では、日本の海岸線の長さは約3万5268キロです（2024年3月末。北方領土と尖閣諸島を含む）。1日30キロずつ歩くと1176日かかります。実際には、崖や船でしか行けない島もあるので、続けて歩けるわけではありません。
+
+海岸線の長さは、地図の細かさで変わります。OpenStreetMapの線では約4万2378キロ（北方四島はほとんど入っていません）、1億1000万分の1の世界地図では約6475キロでした。動画のあらい日本地図は、形を簡単にした模式図です。
+
+出典・素材
+国土交通省「河川データブック」 https://www.mlit.go.jp/river/toukei_chousa/kasen_db/pdf/2026/7-1-1.pdf
+海岸線の計算　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+世界地図　Natural Earth https://www.naturalearthdata.com/
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

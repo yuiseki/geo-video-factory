@@ -1,0 +1,16 @@
+開かずの踏切は、いちばん混む1時間に、合わせて40分以上閉まる踏切のことです。閉まる時間と列車の数は、2021年9月末の時点の値です。
+
+2021年に国が公表した数は539か所でした。その後、2026年12月までに、踏切がなくなったり、閉まる時間が短くなったりした所が10か所あります。新しく増えた数は公表されていないので、残りはおよそ530か所とみられます。
+
+都府県ごとの数は、東京都288、大阪府81、神奈川県76、埼玉県38、兵庫県30で、合わせて95%です。地図の点の位置は、踏切の名前と町名で合わせたので、となりの踏切とずれる所があります。踏切の決まりを守って、安全に渡ってください。
+
+出典・素材
+踏切の数と遮断時間　国土交通省「踏切道安全通行カルテ」（2026年3月末の版）を集計・加工
+　関東の一覧 https://www.ktr.mlit.go.jp/ktr_content/content/000951761.pdf
+　全国の数 https://www.mlit.go.jp/road/sisaku/fumikiri/fu_03.html
+開かずの踏切の決まりと2007年の数　国土交通省 https://www.mlit.go.jp/kisha/kisha07/06/060420_.html
+線路の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

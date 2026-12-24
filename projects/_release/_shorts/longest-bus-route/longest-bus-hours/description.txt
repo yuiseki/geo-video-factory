@@ -1,0 +1,12 @@
+奈良県の大和八木駅と和歌山県の新宮駅を結ぶ、奈良交通の八木新宮線です。「日本一」は、高速道路を使わない路線を、1本の系統として数えた場合です。大和八木駅を9時15分に出る便は、新宮駅に15時47分に着きます（2026年12月に見た時刻表）。途中に3回の休憩があります。このときは、2027年3月末までの予定で、谷瀬の吊り橋のあたりを迂回していました。迂回が終わると、時間は変わるかもしれません。
+
+乗り通す人の数は、記念の乗車証を受け取った人が約5年9か月で1万人になったことからの計算です。受け取らない人は入っていません。住む人は、停留所から500メートル以内を国勢調査のメッシュで数えました。北の端は、大和八木駅から五条駅までです。
+
+出典・素材
+路線　奈良交通 https://www.narakotsu.co.jp/temporary/yagi-shingu/ ／ https://www.narakotsu.co.jp/yagishingu_10000/
+人口　総務省統計局「令和2年国勢調査」（e-Stat）を加工
+道のり　国土数値情報 バス停留所データ（国土交通省）、© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

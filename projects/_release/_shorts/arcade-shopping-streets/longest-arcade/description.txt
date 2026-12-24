@@ -1,0 +1,11 @@
+「日本一長いアーケード」は、測り方で答えが変わります。枝分かれを全部足すと高松中央商店街の約2.8km、まっすぐな1本では大阪の天神橋筋商店街の約1.7km、屋根が一度も切れない長さでは佐世保の三ヶ町と四ヶ町の約960mでした。
+
+OpenStreetMapに描かれた屋根と空中写真から測れた商店街の中での答えです。仙台の中心の商店街などは測れていません。すき間が30m以内なら続きとみなし、すき間の長さは足していません。天神橋筋は商店街としては約2.6kmとされ、ここでは屋根のある部分だけを足しました。
+
+出典・素材
+屋根の線　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+佐世保　中小企業基盤整備機構 https://machi.smrj.go.jp/machi/closeup/town/090306sasebo.html
+高松の兵庫町　https://www.hyougomachi.com/about/
+空中写真　国土地理院 地理院タイル
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

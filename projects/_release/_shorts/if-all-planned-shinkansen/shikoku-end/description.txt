@@ -1,0 +1,12 @@
+1973年に国が告示した四国新幹線の計画は、大阪市から大分市までです。徳島市、高松市、松山市の付近を通ります。終点は、四国ではなく九州にあります。
+
+松山から大分までの5時間45分は、鉄道だけで岡山と小倉を回った場合の計算値です（乗り換えを15分と仮定）。実際には、四国と九州を結ぶフェリーがあります。およそ40分は、平均210km/hで走ると仮定した計算値（41分）です。途中の線の形は、仮に置いた物です。
+
+出典・素材
+新幹線の計画　運輸省告示（国土交通省 告示・通達データベース）https://www.mlit.go.jp/notice/noticedata/sgml/1973/62035a03/62035a03.html
+駅の位置　国土数値情報（鉄道 N02-25、国土交通省）を加工
+線路の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

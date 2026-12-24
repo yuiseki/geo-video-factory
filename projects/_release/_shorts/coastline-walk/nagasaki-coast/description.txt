@@ -1,0 +1,11 @@
+海岸線の長さは、測る物差しの長さで変わります。OpenStreetMapの海岸線を100メートルの物差しで測ると、長崎県は約3675キロ、北海道は約3169キロ。1キロの物差しでは、長崎県が約1959キロ、北海道が約2551キロで、順位が入れ替わりました。
+
+使った地図には、北方四島の海岸線がほとんど入っていません。北方領土を含む国の統計では、北海道が1位です。
+
+出典・素材
+海岸線の計算　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+島の数　国土地理院「我が国の島を数えました」 https://www.gsi.go.jp/kihonjohochousa/pressrelease20230228.html
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

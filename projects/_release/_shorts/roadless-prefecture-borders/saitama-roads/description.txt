@@ -1,0 +1,12 @@
+埼玉県と東京都の県境を越える車の道を、地図のデータで数えると、およそ200本でした。陸で接する86組の都道府県の中で、いちばん多い数です。同じ埼玉県でも、山梨県へは雁坂トンネルを通る国道140号の1本、長野県へは舗装の道が0本です。
+
+長野県との間には、舗装されていない市道が1本ありますが、2026年12月の時点で通行止めです。数えたのは、一般の車が通れる舗装の道です。県境に沿って何度も出入りする道や、行き止まりの道は除き、100m以内の近い道は1つにまとめました。地図のデータから計算した、おおよその値です。
+
+出典・素材
+道の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright（2026年8月31日時点）
+県境の線　国土数値情報（行政区域、国土交通省）を加工 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2021.html
+長野県との間の市道　秩父市 https://city.chichibu.lg.jp/9446.html
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

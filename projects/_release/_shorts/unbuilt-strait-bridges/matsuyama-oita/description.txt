@@ -1,0 +1,12 @@
+もしも四国と九州の間の豊予海峡に橋があったら、松山から大分までの道のりは何kmになるのかを計算しました。橋と、橋へつながる道ができたと仮定すると、約171kmです。いまの道だけなら、瀬戸内海の橋と本州を通って516kmあります。
+
+橋の線は岬と岬を結んだ仮の線で、決まった計画の道すじではありません。いちばん早く着く道を選んで計算しました。渋滞や料金は入れていません。いまは四国の三崎と九州の佐賀関の間を、船が約70分で結んでいます。
+
+出典・素材
+道のりの計算に使った道の線　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+海の幅と深さ　土木研究所資料第3205号 https://thesis.pwri.go.jp/files/doken_shiryou_3205_00.pdf
+船の時間　国道九四フェリー https://koku94.jp/route
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

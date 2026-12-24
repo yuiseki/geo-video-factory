@@ -1,0 +1,17 @@
+東京の中央線は、東中野駅の近くから立川駅の近くまで、約24kmのまっすぐな線路が続きます。新宿と立川の間は1889年4月に開業しました。
+
+この道すじを選んだ理由の記録は見つかっていません。地理学者の青木栄一は、行き先が八王子と甲府だったこと、昔からの甲州街道に沿っても工事の難しさは同じだったことから、まっすぐな線が選ばれたと推定しています。地面の高さから計算した坂のきつさも、1kmで最大9.9mと10.6mで、ほぼ同じでした。今の地面の高さで計算した値です。
+
+まっすぐな区間は、線路の一続きが、幅40mのまっすぐな帯に入る、いちばん長い所を測ったものです。測り方で長さと順位は変わります。
+
+出典・素材
+青木栄一の論文　新地理 29-4（1982年） https://www.jstage.jst.go.jp/article/newgeo1952/29/4/29_4_1/_article/-char/ja/
+青木栄一の論文　新地理 54-1（2006年） https://www.jstage.jst.go.jp/article/newgeo1952/54/1/54_1_1/_pdf
+線路の形　国土数値情報（鉄道、国土交通省）を加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html
+甲州街道　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+土地の高さ　国土地理院 地理院タイル
+鉄道の歴史　鉄道省『日本鉄道史』上篇（1921年、国立国会図書館デジタルコレクション）
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

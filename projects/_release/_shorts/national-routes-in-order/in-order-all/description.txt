@@ -1,0 +1,12 @@
+国道1号から507号まで、459本の国道を番号順に走ると何キロになるかを計算しました。国道そのものが約6万7000km、次の国道へ向かう移動が約9万9000km、合わせて約16万kmで、地球およそ4周です。
+
+次の国道へは、高速道路やフェリーも使って、いちばん早く着く道で行くことにしました。距離がいちばん短い道で行くと、およそ3.7周です。国道の長さには、ほかの国道と重なる区間や、海の上の区間も入ります。賢い順番の値は、順番も走る向きも自由にして、計算で見つけたいちばん短いもので約7万3000km、およそ1.8周です。地図の線は、移動の始まりと終わりを直線で結んだものです。
+
+出典・素材
+国道の長さ　国土交通省「道路統計年報 2025」表26（2024年3月31日時点） https://www.mlit.go.jp/road/ir/ir-data/tokei-nen/2025/nenpo02.html
+起点と終点　一般国道の路線を指定する政令 https://laws.e-gov.go.jp/law/340CO0000000058
+国道の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

@@ -1,0 +1,13 @@
+もしも海面が下がったら、日本のどこが最初に大陸とつながるのかを、海の底の地形のデータで計算しました。北海道は約60mで、サハリンを通って大陸とつながります。九州や本州がつながるのは、約130m下がったときです。
+
+計算の値は、北海道とサハリンの間が58m、対馬と朝鮮半島の間が126mです。どちらも海の底の深さに推定の値が多いので、丸めて言いました。対馬海峡は、論文では約130mとされています。氷河期の地面の上下は、計算に入れていません。「もしも」の計算で、海面が下がるという予測ではありません。
+
+出典・素材
+海の底の地形　GEBCO Bathymetric Compilation Group 2026 (2026) The GEBCO_2026 Grid. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa（1マス約460m。航海には使えません）
+宗谷海峡の深さ　海上保安庁 https://www1.kaiho.mlit.go.jp/KAN1/soudan/kaikyo.html
+対馬海峡の深さ　Oba ほか 1991 https://doi.org/10.1029/91PA00560
+マンモスの道　北海道デジタルミュージアム https://hokkaido-digital-museum.jp/hokkaido/nature
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

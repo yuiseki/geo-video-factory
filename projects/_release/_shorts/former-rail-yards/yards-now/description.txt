@@ -1,0 +1,12 @@
+操車場は、貨車を行き先ごとに並べ替えた、広い線路の束です。国鉄の大きな操車場から42か所を選び、跡がいま何に使われているかを、同じ物差しで数えました。街が主役の所は12、線路や貨物の駅が主役の所は28、工場と倉庫が1、草木の土地が1でした。
+
+42か所は、1970年代の空中写真で、長さ1km以上、幅100m以上の構内が見えた所です。候補の選び方で、数は少し動きます。いちばん広い使い道で、1か所を1つに分けました。境目に近い所が6つあり、分け方によって、線路が主役の所は24〜30か所、街が主役の所は10〜15か所に動きます。武蔵野操車場の長さ（約4.4km）は、空中写真からの読み取りです。
+
+出典・素材
+構内の形　国土地理院 地理院タイル（空中写真）から読み取り
+いまの使い道　© OpenStreetMap contributors https://www.openstreetmap.org/copyright と空中写真から計算
+武蔵野操車場の跡　三郷市 https://www.city.misato.lg.jp/soshiki/syogaigakusyu/shogaigakushu/4/digitalmuseum/6/321.html
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

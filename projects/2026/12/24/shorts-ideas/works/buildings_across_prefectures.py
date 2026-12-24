@@ -87,7 +87,7 @@ def border_buildings(j, u):
     if j == 0:
         a = blank()
         box(a, 0, 0, 490, 1080, "#2c4a42")
-        box(a, 490, 0, 1080, 1080, "#33424f")
+        box(a, 490, 0, 1080, 1080, LAND)
         for i, (x, y, w, h) in enumerate(((455, 330, 230, 150), (540, 560, 260, 140), (470, 960, 220, 130), (160, 360, 170, 120), (170, 610, 150, 150), (850, 400, 180, 130), (830, 640, 200, 130), (840, 930, 170, 130), (150, 900, 170, 120))):
             q = seg(u, 0.03 * i, 0.03 * i + 0.1)
             roof(a, x, y, w * max(q, 0.05), h * max(q, 0.05), HIGH if i < 3 else GREY)
@@ -115,7 +115,7 @@ def border_buildings(j, u):
         k = 26  # 1 m が 26 画素
         x0, x1 = 310, 310 + 12.2 * k
         box(a, 0, 0, x0, 1080, "#2c4a42")
-        box(a, x0, 0, 1080, 1080, "#33424f")
+        box(a, x0, 0, 1080, 1080, LAND)
         line(a, [(x0, 300), (x0, 1080)], MINT, 16, halo=False)
         q = seg(u, 0.05, 0.4)
         border(a, x0 + (x1 - x0) * q, u, 300)
@@ -146,7 +146,7 @@ def border_buildings(j, u):
     if j == 4:
         a = blank()
         box(a, 0, 900, 490, 1080, "#2c4a42")
-        box(a, 490, 900, 1080, 1080, "#33424f")
+        box(a, 490, 900, 1080, 1080, LAND)
         box(a, 90, 430, 890, 900, HIGH)
         box(a, 60, 395, 920, 440, "#5d5b62")
         for x0, x1 in ((130, 455), (525, 850)):
@@ -166,7 +166,7 @@ def border_buildings(j, u):
         return a
     a = blank()
     box(a, 0, 880, 490, 1080, "#2c4a42")
-    box(a, 490, 880, 1080, 1080, "#33424f")
+    box(a, 490, 880, 1080, 1080, LAND)
     mall(a, 490, 880, 800, 330)
     border(a, 490, u, 440)
     ask(a, 490, 290, 330, WHITE, 1, u)
@@ -191,7 +191,7 @@ def takanohara(j, u):
     if j == 1:
         a = blank()
         box(a, 0, 0, 490, 1080, "#2c4a42")
-        box(a, 490, 0, 1080, 1080, "#33424f")
+        box(a, 490, 0, 1080, 1080, LAND)
         for i in range(24):  # 街が、境をまたいで広がる
             x, y = 130 + 144 * (i % 6), 480 + 160 * (i // 6)
             q = seg(u, 0.05 + 0.017 * i, 0.15 + 0.017 * i)
@@ -210,7 +210,7 @@ def takanohara(j, u):
         a = blank()
         x = 490 + 230 * math.sin(u * 9)
         box(a, 0, 0, x, 1080, "#2c4a42")
-        box(a, x, 0, 1080, 1080, "#33424f")
+        box(a, x, 0, 1080, 1080, LAND)
         for i in range(8):
             house(a, 330 + 170 * (i % 4), 680 + 200 * (i // 4), 1.1, HIGH, BROWN)
         border(a, x, u, 220)
@@ -224,7 +224,7 @@ def takanohara(j, u):
     if j == 3:
         a = blank()
         box(a, 0, 860, 490, 1080, "#2c4a42")
-        box(a, 490, 860, 1080, 1080, "#33424f")
+        box(a, 490, 860, 1080, 1080, LAND)
         q = seg(u, 0.15, 0.5)
         mall(a, 490, 860, 760, 40 + 300 * q)
         border(a, 490, u, 330)
@@ -253,7 +253,7 @@ def takanohara(j, u):
         return a
     a = blank()
     box(a, 0, 860, 490, 1080, "#2c4a42")
-    box(a, 490, 860, 1080, 1080, "#33424f")
+    box(a, 490, 860, 1080, 1080, LAND)
     k = int(u * 6) % 3
     if k == 0:
         mall(a, 490, 860, 640, 260)

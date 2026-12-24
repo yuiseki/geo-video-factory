@@ -1,0 +1,13 @@
+離島の空港を除いた57の空港で、同じ都道府県の県庁（北海道は道庁）までの道のりを測りました。いちばん遠いのは中標津空港の約394km、近いのは福岡空港と那覇空港の約5kmです。福岡と那覇の差は小さく、測り方で入れ替わります。
+
+道のりは、時間がいちばん短い経路の計算値です。中標津の市街地までの4kmは、北海道の案内の値です。最後の問いの答えは、この57の空港の中では羽田空港で、群馬県庁から道のりで約131kmです。
+
+出典・素材
+空港の一覧　国土交通省 https://www.mlit.go.jp/koku/15_bf_000310.html
+中標津空港　北海道 釧路建設管理部 https://www.kushiro.pref.hokkaido.lg.jp/kk/kkk/kuko/about.html
+道　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+県庁の位置　デジタル庁 アドレス・ベース・レジストリを加工（CC BY 4.0）
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

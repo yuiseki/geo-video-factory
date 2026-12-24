@@ -1,0 +1,12 @@
+国勢調査は、日本に住む外国の人も数えます。ただし、外国の軍隊の軍人と軍属、その家族、外国の外交使節団や領事機関の人とその家族は、調査から除く決まりです。そのため、横田基地の中には家族の住宅がありますが、250mのます目で見ると人口0の範囲になります。最後の問いの答えも「数えない」です。
+
+基地の面積は約7.14平方キロで、立川市、昭島市、福生市、武蔵村山市、羽村市、瑞穂町にまたがります。基地のまわり1kmに住む人は約12.4万人でした（2020年）。地図の形は、建物から50m以上離れた範囲で、基地の境の線ではありません。
+
+出典・素材
+国勢調査の決まり　総務省統計局 https://www.stat.go.jp/data/kokusei/2025/gaiyou.html https://www.stat.go.jp/data/kokusei/2000/guide/3-01.html
+基地の面積　東京都「東京の米軍基地 2022」 https://www.toshiseibi.metro.tokyo.lg.jp/bunyabetsu/kichitaisaku/pdf/tokyo2022/03.pdf
+建物の無い範囲　総務省統計局「令和2年国勢調査」250mメッシュ（e-Stat）と、国土地理院 最適化ベクトルタイルの建物から計算
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

@@ -1,0 +1,12 @@
+都道府県ごとに、いちばん高い山と、自家用車で行けるいちばん高い舗装の道の、高さの差を比べました。いちばん小さいのは茨城県で、標高1,022mの八溝山の道が、頂上の約8m下まで届きます。2番目は千葉県で49m、静岡県は1,398mです。
+
+高さは、道の線と標高データから測った値で、数mの誤差があります。県でいちばん高い道と、いちばん高い山は、同じ場所とは限りません。八溝山の林道は、冬の間は通行止めになります。
+
+出典・素材
+道の高さ　国土地理院 地理院タイル（標高タイル）から計測
+道の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+山の高さ　国土地理院「都道府県の最高地点」 https://www.gsi.go.jp/KOKUJYOHO/MOUNTAIN/todofuken.pdf
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

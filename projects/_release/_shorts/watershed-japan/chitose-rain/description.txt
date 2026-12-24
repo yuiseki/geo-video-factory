@@ -1,0 +1,12 @@
+北海道の新千歳空港のすぐ北を、雨の行き先を日本海と太平洋に分ける線（中央分水界）が通っています。高さは約20メートルで、この計算では、海峡の近くを除いて日本でいちばん低い所です。本州でいちばん低いのは、同じく海峡の近くを除くと、兵庫県丹波市の石生（いそう）で、約95メートルです。
+
+雨の行き先は、約125m四方の標高をもとに、地形だけで計算した物です。海の境は、津軽海峡と鹿児島湾を太平洋、大阪湾を瀬戸内海として数えています。
+
+出典・素材
+石生の高さ　兵庫県 https://www.kankyo.pref.hyogo.lg.jp/jp/environment/leg_293/leg_295/leg_778/leg_804
+滑走路　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+雨の行き先　国土地理院の標高タイルから流域を計算 https://maps.gsi.go.jp/development/ichiran.html
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts
