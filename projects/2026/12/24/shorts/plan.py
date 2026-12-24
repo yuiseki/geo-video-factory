@@ -18,6 +18,7 @@ from voices import every
 base = Path("../../../../_release/_shorts")
 NIGHT, NEXT, TRIAL = "2026-12-22-midnight", "2026-12-26", "2027-01-building3d"
 DAYS = (NIGHT, "2026-12-23", "2026-12-24", "2026-12-25", NEXT, TRIAL)
+HAND = {"2026-12-24"}  # 計画書を手で書き換えた日。stories.txt は元の順番のままなので、作り直さない
 ALL = TAGS | LATER
 LONG_AT = {"2026-12-23": "19:00", "2026-12-24": "19:00", "2026-12-25": "17:00"}
 
@@ -156,6 +157,9 @@ def preview(day, rows):
 
 
 def build(day):
+    if day in HAND:
+        print(day, "は計画書を手で書き換えたので、作り直さない", flush=True)
+        return
     rows = items(day)
     for r in rows:
         assert all((base / r["slug"] / f).exists() for f in ("video.mp4", "title.md", "description.txt")), r["slug"]

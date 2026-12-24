@@ -12,8 +12,8 @@
 2. `bash synth.sh`: 音声を作る。1 本だけなら `python3 voices.py 本編/作品`。
 3. `python3 preview.py 作品...`: 場面の一覧を out/ に作る。
 4. `python3 render.py [作品]` と `python3 verify.py [作品]`: 書き出しと検査。
-5. `python3 plan.py [日]`: 12 月 22 日の深夜から 26 日までの公開順、札の JSON、観測表、全場面の一覧を作る。`2027-01-building3d` は ../../23/shorts の 8 本 (公開日は未定)。記入済みの観測表は変えない。
-6. `python3 -m pytest test_stories.py`: 台本の形、公開の時刻、判定を検査する。
+5. `python3 plan.py [日]`: 12 月 22 日の深夜から 26 日までの公開順、札の JSON、観測表、全場面の一覧を作る。`2027-01-building3d` は ../../23/shorts の 8 本 (公開日は未定)。記入済みの観測表は変えない。計画書を手で書き換えた日 (`plan.py` の `HAND`、いまは 12 月 24 日) は、何も作り直さない。
+6. `python3 -m pytest test_stories.py test_plan_hand.py`: 台本の形、公開の時刻、判定を検査する。
 7. `python3 judge.py`: 公開 48 時間後の判定。
 
 ## 公開日を決めていない在庫
