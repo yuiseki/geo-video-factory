@@ -1,10 +1,10 @@
 # ショート動画のストックの台帳
 
-2026-12-25 21:39 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 20:03 の記録による。
+2026-12-26 05:18 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 20:03 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|214|
+|完成、公開日なし (いつでも出せる)|224|
 |完成、1 月の建物 3D の比較用|8|
 |完成、公開日あり|90|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
@@ -13,7 +13,7 @@
 
 ほかに、公開済み 63 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (214 本)
+## 完成、公開日なし (224 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -193,6 +193,16 @@
 |[昔は有料で、いまは無料の道路は、日本にいくつある？](toll-roads-now-free/freed-toll-roads/video.mp4)|数量|[題](toll-roads-now-free/freed-toll-roads/title.md)・[概要](toll-roads-now-free/freed-toll-roads/description.txt)|公開の前に、五輪大橋（長野市、2026年12月26日に無料になる予定）などで本数が動いていないかを見る。「約280本」なら変えなくてよい|
 |[札幌市は、1920年の北海道で何番目に大きい街だった？](top-city-dominance/sapporo-third/video.mp4)|数量|[題](top-city-dominance/sapporo-third/title.md)・[概要](top-city-dominance/sapporo-third/description.txt)|仮説 E。1940年の札幌と函館の人口は、札幌市の資料の検索の抜粋で見た値。公開の前に本文で確かめる。|
 |[仙台市の人口は、宮城県で2番目に多い石巻市の何倍？](top-city-dominance/sendai-ishinomaki/video.mp4)|数量|[題](top-city-dominance/sendai-ishinomaki/title.md)・[概要](top-city-dominance/sendai-ishinomaki/description.txt)|仮説 E|
+|[京都の流れ橋、大水で流れた橋板はなぜ戻せる？](trivia-january/bridge/video.mp4)|なぜ|[題](trivia-january/bridge/title.md)・[概要](trivia-january/bridge/description.txt)|京都府が紹介した2009年の災害復旧の仕組み。|
+|[赤坂見附から銀座へ、地下鉄の線路は何メートル違う？](trivia-january/ginza/video.mp4)|数量|[題](trivia-january/ginza/title.md)・[概要](trivia-january/ginza/description.txt)|同名駅でも代表点は路線ごとに異なる。地図上の概算。|
+|[桑名の踏切を一度渡ると、線路の幅は何種類？](trivia-january/kuwana/video.mp4)|数量|[題](trivia-january/kuwana/title.md)・[概要](trivia-january/kuwana/description.txt)|幅は左右のレールの内側の間隔。|
+|[京都から新大阪、新幹線と在来線は途中で何キロ離れる？](trivia-january/kyoto/video.mp4)|数量、新幹線|[題](trivia-january/kyoto/title.md)・[概要](trivia-january/kyoto/description.txt)|3.8kmは離れている地点の一例。営業キロと区別する。|
+|[大阪環状線、大阪から天王寺まで東回りと西回りで何キロ違う？](trivia-january/osaka/video.mp4)|数量|[題](trivia-january/osaka/title.md)・[概要](trivia-january/osaka/description.txt)|東西は京橋経由と西九条経由。所要時間の比較には使わない。|
+|[北海道の道路には、なぜ下向きの矢印が浮かんでいる？](trivia-january/snow/video.mp4)|なぜ|[題](trivia-january/snow/title.md)・[概要](trivia-january/snow/description.txt)|矢羽根の寸法は北海道開発局の設計上の標準。|
+|[青森の国道339号、車が通れない階段は何段ある？](trivia-january/stairs/video.mp4)|数量|[題](trivia-january/stairs/title.md)・[概要](trivia-january/stairs/description.txt)|段数を省いた模式図。冬季の通行可否には触れない。|
+|[横浜の海芝浦駅、なぜ電車を降りても改札を出られない？](trivia-january/umi/video.mp4)|なぜ|[題](trivia-january/umi/title.md)・[概要](trivia-january/umi/description.txt)|一般客が出られないのは改札の外。海芝公園には入れる。|
+|[本州から九州へ、海の下を歩くトンネルは何メートル？](trivia-january/undersea/video.mp4)|数量|[題](trivia-january/undersea/title.md)・[概要](trivia-january/undersea/description.txt)|無料は歩行者。780mは人道の長さ。|
+|[岩手の駅の温泉に、なぜ信号機がある？](trivia-january/yuda/video.mp4)|なぜ|[題](trivia-january/yuda/title.md)・[概要](trivia-january/yuda/description.txt)|点灯時刻は体験記の例。乗車案内には使わない。|
 |[津波から逃げるためのタワーは、全国にいくつある？](tsunami-vertical-evacuation/evac-towers/video.mp4)|数量|[題](tsunami-vertical-evacuation/evac-towers/title.md)・[概要](tsunami-vertical-evacuation/evac-towers/description.txt)||
 |[「稲むらの火」の本当の話で、火はなぜ津波のあとに燃えた？](tsunami-vertical-evacuation/inamura-fire/video.mp4)|なぜ|[題](tsunami-vertical-evacuation/inamura-fire/title.md)・[概要](tsunami-vertical-evacuation/inamura-fire/description.txt)||
 |[静岡県の袋井市には、なぜ江戸時代に人が造った山がある？](tsunami-vertical-evacuation/inochiyama/video.mp4)|なぜ|[題](tsunami-vertical-evacuation/inochiyama/title.md)・[概要](tsunami-vertical-evacuation/inochiyama/description.txt)||
