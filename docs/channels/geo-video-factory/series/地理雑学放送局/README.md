@@ -38,6 +38,8 @@
 ## 材料
 
 - 鉄道、道路、地名: `projects/_ideas/sleep-rail-road-names/`
+- 鉄道の回の候補 (46 話): `projects/_ideas/trivia-radio-rail/`
+- 道路の回の候補 (51 話): `projects/_ideas/trivia-radio-road/`
 - 日本の地理: `projects/_ideas/sleep-geo-trivia-100/`
 
 フォルダの名前は前の呼び方のまま残す。最初の回の候補は、鉄道と道路。Shorts で題材の手がかりがあるため。比べ方は [長編に時間を使う理由を探す](../../../../plans/long-form-choice.md) にある。
