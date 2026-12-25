@@ -1,6 +1,6 @@
 # ショート動画のストックの台帳
 
-2026-12-25 15:10 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 15:03 の記録による。
+2026-12-25 15:17 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 15:03 の記録による。
 
 |段階|本数|
 |---|---|
@@ -316,9 +316,9 @@
 |12-27 13:00|[1950年の後楽園球場は、いくつの球団のホームだった？](vanished-ballparks/korakuen-five/video.mp4)|数量|[題](vanished-ballparks/korakuen-five/title.md)・[概要](vanished-ballparks/korakuen-five/description.txt)|「どこでも都心から離れた」とは言わない。関西は 1952 年 11.8、2026 年 8.3 キロ。|
 |12-27 14:00|[姫路のモノレールは、なぜビルの中に駅があった？](vanished-monorails/himeji-station-in-building/video.mp4)|なぜ|[題](vanished-monorails/himeji-station-in-building/title.md)・[概要](vanished-monorails/himeji-station-in-building/description.txt)|仮説 B2。大臣に断られた話は、姫路市の読み物だけが根拠。「伝わる」を外さない。|
 |12-27 15:00|[神奈川県の丹沢の山から、なぜサンゴの化石が出る？](nearest-empty-land-tokyo/tanzawa-coral/video.mp4)|なぜ|[題](nearest-empty-land-tokyo/tanzawa-coral/title.md)・[概要](nearest-empty-land-tokyo/tanzawa-coral/description.txt)||
-|12-27 16:00|[沖縄へ行く国道58号は、なぜ7割が海の上？](national-routes-in-order/route58-sea/video.mp4)|なぜ|[題](national-routes-in-order/route58-sea/title.md)・[概要](national-routes-in-order/route58-sea/description.txt)||
-|12-27 17:00|[新宿に高層ビルが建つと、なぜ中野区のテレビが映りにくくなった？](tokyo-tower-reach/shinjuku-shadow/video.mp4)|なぜ|[題](tokyo-tower-reach/shinjuku-shadow/title.md)・[概要](tokyo-tower-reach/shinjuku-shadow/description.txt)|スカイツリーを建てた理由は、新宿のビルだけではない。答えの回を作るときも、そう言わない|
-|12-27 18:00|[東北新幹線は茨城県を10キロも走るのに、なぜ駅が1つも無い？](shinkansen-detours/ibaraki-pass/video.mp4)|なぜ、新幹線|[題](shinkansen-detours/ibaraki-pass/title.md)・[概要](shinkansen-detours/ibaraki-pass/description.txt)|「38年前から」と話すので、2026 年のうちに出すか、台詞を直す|
+|12-27 16:00|[東北新幹線は茨城県を10キロも走るのに、なぜ駅が1つも無い？](shinkansen-detours/ibaraki-pass/video.mp4)|なぜ、新幹線|[題](shinkansen-detours/ibaraki-pass/title.md)・[概要](shinkansen-detours/ibaraki-pass/description.txt)|「38年前から」と話すので、2026 年のうちに出すか、台詞を直す|
+|12-27 18:00|[新宿に高層ビルが建つと、なぜ中野区のテレビが映りにくくなった？](tokyo-tower-reach/shinjuku-shadow/video.mp4)|なぜ|[題](tokyo-tower-reach/shinjuku-shadow/title.md)・[概要](tokyo-tower-reach/shinjuku-shadow/description.txt)|スカイツリーを建てた理由は、新宿のビルだけではない。答えの回を作るときも、そう言わない|
+|12-27 19:00|[沖縄へ行く国道58号は、なぜ7割が海の上？](national-routes-in-order/route58-sea/video.mp4)|なぜ|[題](national-routes-in-order/route58-sea/title.md)・[概要](national-routes-in-order/route58-sea/description.txt)||
 |12-27 20:00|[琵琶湖の北の山の雨は、なぜ5キロ先の日本海へ行かない？](watershed-japan/biwa-rain/video.mp4)|なぜ|[題](watershed-japan/biwa-rain/title.md)・[概要](watershed-japan/biwa-rain/description.txt)||
 
 ## 完成、予定の時刻を過ぎた (0 本)

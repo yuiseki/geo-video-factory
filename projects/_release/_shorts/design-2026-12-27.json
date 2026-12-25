@@ -139,14 +139,14 @@
   },
   {
     "order": 7,
-    "slug": "national-routes-in-order/route58-sea",
-    "title": "沖縄へ行く国道58号は、なぜ7割が海の上？",
+    "slug": "shinkansen-detours/ibaraki-pass",
+    "title": "東北新幹線は茨城県を10キロも走るのに、なぜ駅が1つも無い？",
     "time": "16:00",
     "at": "2026-12-27T16:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "道は、地図の線のふしぎな形の話が強い",
-      "theme": "海の上の国道",
+      "probe": "新幹線が通り過ぎる県の話が強い",
+      "theme": "駅の無い県",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -154,9 +154,10 @@
       "answer": "理由",
       "number_in_title": true,
       "principles": [
-        "なぜ"
+        "なぜ",
+        "新幹線"
       ],
-      "terrain": "なし"
+      "terrain": "緑と茶"
     },
     "related_long": null
   },
@@ -164,8 +165,8 @@
     "order": 8,
     "slug": "tokyo-tower-reach/shinjuku-shadow",
     "title": "新宿に高層ビルが建つと、なぜ中野区のテレビが映りにくくなった？",
-    "time": "17:00",
-    "at": "2026-12-27T17:00",
+    "time": "18:00",
+    "at": "2026-12-27T18:00",
     "features": {
       "batch": "20261224-probes",
       "probe": "昭和の暮らしの困りごとの話が強い",
@@ -185,14 +186,14 @@
   },
   {
     "order": 9,
-    "slug": "shinkansen-detours/ibaraki-pass",
-    "title": "東北新幹線は茨城県を10キロも走るのに、なぜ駅が1つも無い？",
-    "time": "18:00",
-    "at": "2026-12-27T18:00",
+    "slug": "national-routes-in-order/route58-sea",
+    "title": "沖縄へ行く国道58号は、なぜ7割が海の上？",
+    "time": "19:00",
+    "at": "2026-12-27T19:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "新幹線が通り過ぎる県の話が強い",
-      "theme": "駅の無い県",
+      "probe": "道は、地図の線のふしぎな形の話が強い",
+      "theme": "海の上の国道",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -200,10 +201,9 @@
       "answer": "理由",
       "number_in_title": true,
       "principles": [
-        "なぜ",
-        "新幹線"
+        "なぜ"
       ],
-      "terrain": "緑と茶"
+      "terrain": "なし"
     },
     "related_long": null
   },
