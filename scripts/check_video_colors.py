@@ -33,7 +33,7 @@ def classify(rgb):
         return "paper"
     if 32 - 1e-9 <= h * 360 <= 52 + 1e-9 and s >= .35 and v >= 102:
         return "mustard"
-    # AGENTS.md gives examples, not bounds, for blue-black backgrounds.
+    # docs/channels/geo-video-factory/README.md gives examples, not bounds, for blue-black backgrounds.
     if 195 <= h * 360 < 240 and s >= .15 and v <= 110:
         return "navy"
 

@@ -132,7 +132,7 @@
 
 - 2026-12-20 (お嬢様): 層 1 (その土地の当事者) と層 3 (見えないものを見たい人) の両方を狙う。どちらか 1 つに絞らない。
 - 層 2 と層 4 は、外していない。層 1 か層 3 に届く企画が、あわせて層 2 や層 4 にも届くのはよい。
-- Selection では、企画がどの層に届くかと、その層の人数の手がかりを、`status.md` の理由か `backlog.md` の行に書く (`AGENTS.md` の Selection)。
+- Selection では、企画がどの層に届くかと、その層の人数の手がかりを、`status.md` の理由か `backlog.md` の行に書く (`docs/channels/geo-video-factory/README.md` の Selection)。
 
 ## まだ決めていないこと
 

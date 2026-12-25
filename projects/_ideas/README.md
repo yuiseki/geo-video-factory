@@ -82,6 +82,7 @@ Selection で採った企画は、`<slug>/status.md` を作る。役割を終え
 ```
 # <企画の問い>
 
+- チャンネルとシリーズ: geo-video-factory、なし
 - 段階: Exploration
 - 判断: Pending (Pending、Go、Hold、Reject、Revise のどれか)
 - 理由: 

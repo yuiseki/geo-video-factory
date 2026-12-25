@@ -1,6 +1,6 @@
 # 公開物の置き場 (_release)
 
-ファネルの Release と Learning の置き場。1 本の動画を YouTube に出すのに要るものを、公開日のフォルダに 1 つずつそろえる。投稿そのものは公開担当のエージェントが行い、ここに置いたものだけを使う。決まりの元は `AGENTS.md` の「投稿の頻度」と Release、Learning の段。概要欄とチャプターの細かい条件は `.agents/skills/geo-video-production/references/publishing.md`。
+ファネルの Release と Learning の置き場。1 本の動画を YouTube に出すのに要るものを、公開日のフォルダに 1 つずつそろえる。投稿そのものは公開担当のエージェントが行い、ここに置いたものだけを使う。決まりの元は `docs/channels/geo-video-factory/README.md` の「投稿の頻度」と、`AGENTS.md` の Release、Learning の段。概要欄とチャプターの細かい条件は `.agents/skills/geo-video-production/references/publishing.md`。
 
 ## 枠
 
