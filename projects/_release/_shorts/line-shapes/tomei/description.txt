@@ -1,0 +1,15 @@
+東名高速道路の下り線は、大井松田ICと御殿場ICの間で、左ルートと右ルートに分かれます。左ルートは元の下り線の2車線、右ルートは元の上り線の2車線です。
+
+1969年に開通したときは、片側2車線でした。車がふえて渋滞が続いたので、片側3車線に広げることになりました。山の中は曲線、橋、トンネルが多く、両側へ広げる工事は難しいと考えられました。そこで、3車線の上り線を新しく造り、元の上り線を下り線に転用しました。工事は1991年12月に終わりました。
+
+山と道路の断面の絵は、模式図です。
+
+出典・素材
+髙橋真弓「ルート選択のある『東名高速道路（大井松田IC〜御殿場IC）』」、建設コンサルタンツ協会誌294号（2022年） https://www.jcca.or.jp/kaishi/294/294_toku6.pdf
+道の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+線路の形　国土数値情報（鉄道、国土交通省）を加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html
+土地の高さ　国土地理院 地理院タイル
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

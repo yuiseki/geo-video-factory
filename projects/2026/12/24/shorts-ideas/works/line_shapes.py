@@ -9,6 +9,14 @@ C_WARD = f"{C_RAIL} ／ 国勢調査の境界"
 C_JCCA = "建設コンサルタンツ協会「丸ノ内線」講演録"
 C_YAMA = "小野田滋「山手線環状運転100年」"
 C_NORI = "乗りものニュース"
+C_ROAD = f"道：{OSM} ／ {C_GSI}"
+C_CITY = f"道：{OSM} ／ 国勢調査の境界"
+C_TOMEI = "建設コンサルタンツ協会誌294号"
+C_HAKONE = "箱根ナビ"
+C_SHUTO = "道路行政セミナー（2012年）"
+C_NAGANO = "長野県のブログ"
+C_TOCHIGI = "栃木県 日光土木事務所"
+S_ROAD = f"道の形　{S_OSM}"
 S_RAIL = "線路の形　国土数値情報（鉄道、国土交通省）を加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html"
 
 WORKS = {
@@ -147,10 +155,255 @@ WORKS = {
 土地の高さ　{S_GSI}
 {S_PREF}""",
     ),
+    "tomei": dict(
+        title="東名高速の下り線は、なぜ右ルートと左ルートに分かれる？",
+        sub="神奈川県と静岡県 ｜ 東名高速道路",
+        head="なぜ2つに分かれる？",
+        lines=[
+            ("東名高速の下り線には、なぜ、右と左の、2つのルートがある？", "東名高速の下り線|なぜ右と左がある？", C_ROAD),
+            ("昔の上り線を、下り線に変えて、使っているからです。", "昔の上り線を|下り線に変えた", f"{C_TOMEI} ／ {C_ROAD}"),
+            ("分かれるのは、神奈川県の大井松田と、静岡県の御殿場の間です。", "大井松田と|御殿場の間", C_ROAD),
+            ("車がふえても、山の中の橋とトンネルは、広げるのが大変でした。", "山の橋とトンネルは|広げるのが大変", f"{C_TOMEI} ／ 模式図"),
+            ("上り線を別に造って、古い上り線を、下りに回しました。", "1991年に完成|上り線を別に造った", f"{C_TOMEI} ／ {C_ROAD}"),
+            ("では、昔の東海道線は、なぜ、御殿場を回っていたのでしょう？", "昔の東海道線は|なぜ御殿場回り？", C_MAP),
+        ],
+        basis=["9. 東名高速"] * 5 + ["12. 御殿場線 (gotemba が答える)"],
+        note="左右のどちらが早いかは言わない。gotemba より先に出す。",
+        description=f"""東名高速道路の下り線は、大井松田ICと御殿場ICの間で、左ルートと右ルートに分かれます。左ルートは元の下り線の2車線、右ルートは元の上り線の2車線です。
+
+1969年に開通したときは、片側2車線でした。車がふえて渋滞が続いたので、片側3車線に広げることになりました。山の中は曲線、橋、トンネルが多く、両側へ広げる工事は難しいと考えられました。そこで、3車線の上り線を新しく造り、元の上り線を下り線に転用しました。工事は1991年12月に終わりました。
+
+山と道路の断面の絵は、模式図です。
+
+出典・素材
+髙橋真弓「ルート選択のある『東名高速道路（大井松田IC〜御殿場IC）』」、建設コンサルタンツ協会誌294号（2022年） https://www.jcca.or.jp/kaishi/294/294_toku6.pdf
+{S_ROAD}
+{S_RAIL}
+土地の高さ　{S_GSI}
+{S_PREF}""",
+    ),
+    "oedo": dict(
+        title="都営大江戸線は、輪の形なのになぜぐるぐる回らない？",
+        sub="東京都 ｜ 都営地下鉄 大江戸線",
+        head="なぜ回らない？",
+        lines=[
+            ("東京の大江戸線は、輪の形なのに、なぜ、ぐるぐる回らないのでしょうか？", "大江戸線は輪なのに|なぜ回らない？", C_WARD),
+            ("新宿で輪をつなぐと、お金がかかりすぎるため、とされています。", "新宿で輪をつなぐと|お金がかかりすぎる", f"{C_NORI} ／ {C_WARD}"),
+            ("線路は、数字の6の形です。電車は、都庁前駅で折り返します。", "線路は数字の「6」|都庁前で折り返し", f"{C_NORI} ／ {C_WARD}"),
+            ("大江戸線の新宿駅は、地下7階。つなぐには、もっと深く掘ります。", "新宿駅は地下7階|つなぐならもっと深く", f"{C_NORI} ／ 模式図"),
+            ("都庁前から、ぐるりと回って、また都庁前まで、29キロです。", "ぐるりと回って|約29km", f"{C_RAIL}から計測"),
+            ("では、首都高速は、なぜ、都心をぐるりと囲む輪なのでしょう？", "首都高は|なぜ輪の形？", C_CITY),
+        ],
+        basis=["10. 大江戸線"] * 5 + ["7. 首都高 (shutoko が答える)"],
+        note="回らない理由は、都市交通史の研究者の記事が根拠。都の文書は見つかっていないので「とされています」を外さない。shutoko より先に出す。",
+        description=f"""都営大江戸線は、都庁前駅からひと回りして都庁前駅へ戻る輪と、光が丘駅へのびる線でできています。電車は、光が丘駅から都庁前駅を通って都心をひと回りし、また都庁前駅に着いて折り返します。
+
+輪の線路をつないで回り続ける案も、検討されました。新宿のまわりは道が狭く、もう1段深いトンネルが要るので、費用と技術の面から見送られたとされています。この理由は、都市交通史の研究者の記事によります。東京都の当時の文書では、確かめられていません。
+
+地下の駅の絵は、模式図です。
+
+出典・素材
+枝久保達也「都営大江戸線が環状運転にならなかったワケ」、乗りものニュース（2018年） https://trafficnews.jp/post/81685
+{S_RAIL}
+{S_ROAD}
+{S_PREF}""",
+    ),
+    "tatsuno": dict(
+        title="中央本線は、なぜ岡谷から塩尻まで16キロも遠回りしていた？",
+        sub="長野県 ｜ 中央本線",
+        head="なぜ遠回り？",
+        lines=[
+            ("長野県の中央本線は、なぜ、16キロも遠回りしていたのでしょうか？", "長野県の中央本線|なぜ16kmも遠回り？", C_MAP),
+            ("間に峠の山があり、昔は、長いトンネルが無かったからです。", "間に塩尻峠の山|長いトンネルが無い", f"国会会議録 ／ {C_MAP}"),
+            ("南の辰野を回る、元の線路は、およそ28キロあります。", "辰野を回る線路|約28km", f"{C_RAIL}から計測"),
+            ("山を抜けるトンネルができて、12キロに縮みました。", "トンネルの線路|約12km", f"国会会議録 ／ {C_RAIL}から計測"),
+            ("1926年の近道の案は、国会で否決されました。", "1926年の近道の案|衆議院で否決", "帝国議会会議録（1926年3月3日、衆議院）"),
+            ("では、電車で6.4キロ、歩けば2キロの線路は、何線でしょう？", "電車で6.4km|歩けば2kmの線は？", C_MAP),
+        ],
+        basis=["4. 中央本線"] * 5 + ["13. 飯田線 (iida が答える)"],
+        note="伊藤大八が曲げた、とは言わない。最初に辰野を選んだ理由は諸説。iida より先に出す。",
+        description=f"""中央本線の岡谷駅と塩尻駅の間は、1983年まで、南の辰野駅を回る線路だけでした。辰野回りは約27.8km、1983年に開業した塩嶺トンネルの線路は約11.7kmです。
+
+最初に辰野を回った理由には、いくつかの説があります。地元の政治家、伊藤大八が線路を曲げたとも伝わり、「大八まわり」とも呼ばれます。確かめられる当時の資料は、見つけられませんでした。
+
+1926年には、下諏訪と塩尻を結ぶ近道の案が国会に出ましたが、衆議院で否決されました。辰野を回る線路には、いまも列車が走っています。
+
+出典・素材
+塩嶺トンネルの長さと短縮　第91回国会 参議院（1980年3月29日） https://kokkai.ndl.go.jp/txt/109115268X00119800329/208
+近道の案の否決　第51回帝国議会 衆議院（1926年3月3日） https://teikokugikai-i.ndl.go.jp/txt/005111976X00319260303/71
+{S_RAIL}
+土地の高さ　{S_GSI}
+{S_PREF}""",
+    ),
+    "hakone": dict(
+        title="箱根登山電車は、なぜ途中で3回も向きを変える？",
+        sub="神奈川県箱根町 ｜ 箱根登山電車",
+        head="なぜ3回も？",
+        lines=[
+            ("箱根登山電車は、なぜ、途中で3回も、向きを変えるのでしょうか？", "箱根登山電車は|なぜ3回向きを変える？", C_MAP),
+            ("急な山の斜面を、ジグザグに登るためです。", "急な山の斜面を|ジグザグに登る", "箱根町観光協会 ／ 模式図"),
+            ("はじめは、歯車で、もっと急な坂を登る計画でした。", "はじめの計画は|歯車で登る鉄道", f"{C_HAKONE} ／ 模式図"),
+            ("折り返しを3か所入れて、坂を、およそ3分の2にゆるめました。", "折り返しを3か所|坂を約3分の2に", f"{C_HAKONE} ／ 模式図"),
+            ("それでも、ふつうの車輪で登る鉄道では、日本一の急な坂です。", "ふつうの車輪では|日本一の急な坂", "箱根町観光協会 ／ 模式図"),
+            ("では、日光のいろは坂は、なぜ、上りと下りが別の道でしょう？", "日光のいろは坂は|なぜ別々の道？", C_ROAD),
+        ],
+        basis=["11. 箱根登山電車"] * 5 + ["14. いろは坂 (iroha が答える)"],
+        note="日本一は「歯車やケーブルを使わない鉄道」の中の話。駅伝の話はしない。iroha より先に出す。",
+        description=f"""箱根登山電車は、箱根湯本駅と強羅駅の間の8.9kmで、出山信号場、大平台駅、上大平台信号場の3か所で向きを変えます。山の斜面を、ジグザグに登るためです。これをスイッチバックといいます。
+
+はじめの計画は、歯車を使って、1000メートル進む間に125メートル登る鉄道でした。欧米の鉄道を調べたあと、折り返しを入れて、1000メートル進む間に80メートル登る坂にゆるめました。開業は1919年です。80パーミルは、歯車やケーブルを使わない鉄道では、日本でいちばん急な坂です。
+
+坂の絵は、傾きを大きくした模式図です。
+
+出典・素材
+箱根町観光協会「箱根サステナブルツーリズム」 https://hakone.or.jp/sustainable-tourism/8367
+箱根ナビ「箱根登山電車の歴史」 https://www.hakonenavi.jp/hakone-tozan/history/
+建設コンサルタンツ協会誌234号（2007年） https://www.jcca.or.jp/kaishi/234/234_toku8_nakamura.pdf
+{S_RAIL}
+{S_ROAD}
+土地の高さ　{S_GSI}
+{S_PREF}""",
+    ),
+    "gotemba": dict(
+        title="昔の東海道本線は、なぜ熱海でなく御殿場を回っていた？",
+        sub="神奈川県と静岡県 ｜ 御殿場線",
+        head="なぜ御殿場回り？",
+        lines=[
+            ("昔の東海道線は、なぜ、熱海でなく、御殿場を回っていた？", "昔の東海道線は|なぜ御殿場回り？", C_MAP),
+            ("熱海の先の山を抜ける、長いトンネルが、まだ無かったからです。", "熱海の先は山|長いトンネルが無い", f"御殿場線物語 ／ {C_MAP}"),
+            ("1889年に開通した線路は、箱根の山の北を回りました。", "1889年に開通|箱根の山の北を回る", f"御殿場線物語 ／ {C_MAP}"),
+            ("1934年、たんなトンネルが開通して、12キロ縮みました。", "1934年 丹那トンネル|約12km短く", f"御殿場線物語 ／ {C_RAIL}から計測"),
+            ("元の本線は、その日から、御殿場線という名前になりました。", "元の東海道本線は|「御殿場線」に", f"御殿場線物語 ／ {C_MAP}"),
+            ("では、福井県の敦賀には、なぜ、1周する線路があるのでしょう？", "敦賀にはなぜ|1周する線路？", C_MAP),
+        ],
+        basis=["12. 御殿場線"] * 5 + ["15. 敦賀のループ (tsuruga が答える)"],
+        note="工事の事故の話はしない。tomei の後、tsuruga の前に出す。",
+        description=f"""1889年に開通した東海道線は、国府津駅から御殿場駅を通って沼津駅へ向かっていました。箱根の山を北へ回る道すじです。それでも急な坂が続き、列車を後ろから押す機関車が要りました。
+
+1934年12月1日に、熱海駅と函南駅の間の丹那トンネル（長さ約7.8km）が開通し、東海道本線は熱海を通る線路に変わりました。国府津駅と沼津駅の間は、御殿場回りが約60.6km、熱海回りが約48.6kmです。元の線路は御殿場線になりました。
+
+出典・素材
+ごてんばせんネット「御殿場線物語」 https://www.gotembasen.net/%E5%BE%A1%E6%AE%BF%E5%A0%B4%E7%B7%9A%E7%89%A9%E8%AA%9E
+{S_RAIL}
+土地の高さ　{S_GSI}
+{S_PREF}""",
+    ),
+    "shutoko": dict(
+        title="首都高は、なぜ都心をぐるりと囲む輪になっている？",
+        sub="東京都 ｜ 首都高速 都心環状線",
+        head="なぜ輪の形？",
+        lines=[
+            ("東京の首都高速は、なぜ、都心を囲む輪になっているのでしょうか？", "東京の首都高は|なぜ輪の形？", C_CITY),
+            ("外へのびる8本の道と、都心を囲む輪を、組み合わせる計画でした。", "1本の輪と|外へのびる8本", f"{C_SHUTO} ／ {C_CITY}"),
+            ("都心の交差点が、車であふれると予想されていたからです。", "都心の交差点は|車であふれる予想", f"{C_SHUTO} ／ 模式図"),
+            ("最初の開通の5年後、1967年に、輪がつながりました。", "1962年に最初の道|1967年に輪が完成", f"{C_SHUTO} ／ {C_CITY}"),
+            ("川や道路の上を使ったので、輪は、きれいな丸ではありません。", "川や道路の上を通り|丸くない輪に", f"GAZOO ／ {C_CITY}"),
+            ("では、日本でいちばん長い道路トンネルは、なぜ東京にある？", "最長の道路トンネル|なぜ東京に？", C_CITY),
+        ],
+        basis=["7. 首都高"] * 5 + ["longest-road-tunnels/longest-in-tokyo が答える"],
+        note="8 本を輪でつなぐために輪にした、と書いた当時の文書は見つかっていない。「計画でした」と、形だけを言う。画面の外への道は、いまの 1〜7 号線。oedo の後に出す。",
+        description=f"""首都高速道路は、都心を囲む1本の環状線と、外へのびる8本の放射線、合わせて約71kmとして計画されました。都心の車がふえ続け、1965年にはほとんどの主な交差点があふれると予想されていました。そこで、信号の無い立体の道路が計画されました。
+
+最初の開通は1962年12月20日の京橋と芝浦の間、都心環状線がつながったのは1967年7月4日です。土地を買う手間と時間をへらすため、川や大きな道路の上を多く使いました。
+
+動画の外へのびる道は、いまの1号線から7号線の形です。計画のときの8本と、同じではありません。
+
+出典・素材
+首都高速道路「首都高速道路の50年」、道路行政セミナー2012年12月号 https://www.hido.or.jp/14gyousei_backnumber/2012data/1212/1212shutoko_50th.pdf
+清水草一「首都高速道路誕生秘話（後編）」、GAZOO https://gazoo.com/feature/gazoo-museum/car-history/17/01/13_2
+{S_ROAD}
+{S_PREF}""",
+    ),
+    "iida": dict(
+        title="長野県の飯田線は、歩けば2キロの所をなぜ6.4キロも走る？",
+        sub="長野県飯田市 ｜ 飯田線",
+        head="なぜ3倍も走る？",
+        lines=[
+            ("飯田線は、歩けば2キロの所を、なぜ、6.4キロも走る？", "歩けば2kmの所を|なぜ6.4kmも走る？", C_MAP),
+            ("昔の飯田の町が、お金や土地を出して、線路を呼んだと伝わります。", "昔の飯田の町が|線路を呼んだ", f"{C_NAGANO} ／ {C_MAP}"),
+            ("はじめは、天竜川にそって、まっすぐ通す予定だったそうです。", "はじめの予定は|川ぞいをまっすぐ", f"{C_NAGANO} ／ {C_MAP}"),
+            ("それでは町の中心から外れるので、大きく回る形になりました。", "町の中心を通って|大きく回る形に", f"{C_NAGANO} ／ {C_MAP}"),
+            ("県の職員が走ってみると、電車より5分早く、先の駅に着きました。", "人が走ったら|電車より5分早い", f"{C_NAGANO}（2015年） ／ {C_MAP}"),
+            ("では、まっすぐの3.2倍も遠回りする、岩手県の線路は？", "3.2倍遠回りする|岩手県の線路は？", C_MAP),
+        ],
+        basis=["13. 飯田線"] * 5 + ["1. 大船渡線 (ofunato が答える)"],
+        note="町が呼んだ話は、県の職員のブログの「そうです」が根拠。「伝わります」「だったそうです」を外さない。走るのをすすめない。tatsuno の後に出す。",
+        description=f"""飯田線の下山村駅と伊那上郷駅の間は、線路では約6.4km、歩く道では約2kmです。まっすぐ結ぶと約1.8kmです。
+
+長野県の職員のブログによると、大正時代に線路を造った伊那電気鉄道は、はじめ天竜川にそってまっすぐ通す予定でした。町の中心から外れることを心配した当時の飯田町が、資金や敷地を出して強く要望し、いまの形になったと伝わります。はじめの予定の線は、2つの駅をまっすぐ結んだ模式図です。
+
+同じブログで、職員が下山村駅から伊那上郷駅まで走り、同じ電車より約5分早く着きました。走るときは、車と信号に気をつけてください。
+
+出典・素材
+長野県 南信州地域振興局「人と電車のマッチレース 下山村駅」（2015年） https://blog.nagano-ken.jp/shimoina/nature/7334.html/3
+{S_RAIL}
+土地の高さ　{S_GSI}
+{S_PREF}""",
+    ),
+    "iroha": dict(
+        title="日光のいろは坂は、なぜ上りと下りで別の道になっている？",
+        sub="栃木県日光市 ｜ いろは坂",
+        head="なぜ別の道？",
+        lines=[
+            ("日光のいろは坂は、なぜ、上りと下りが、別の道なのでしょうか？", "日光のいろは坂は|なぜ上りと下りが別？", C_ROAD),
+            ("車がふえて、1965年に、2本目の坂を造ったからです。", "車がふえて|1965年に2本目", f"{C_TOCHIGI} ／ {C_ROAD}"),
+            ("昔は1本の道を、1時間ずつ、上りと下りで、分けました。", "昔は1時間ごとに|上りと下りを交代", f"{C_TOCHIGI} ／ 模式図"),
+            ("カーブは、上りに20、下りに28。合わせて48です。", "上り20＋下り28|カーブは48", f"{C_TOCHIGI} ／ {C_ROAD}"),
+            ("いろは48文字に合わせて、古い坂のカーブを、2つ削ったそうです。", "いろは48文字に|数を合わせた", C_TOCHIGI),
+            ("では、国道なのに、2車線が取れない道は、何キロある？", "2車線が取れない|国道は何キロ？", "模式図"),
+        ],
+        basis=["14. いろは坂"] * 5 + ["narrow-national-routes/narrow-km が答える"],
+        note="カーブを 2 つ削った話は、県のページも「そうである」。「そうです」を外さない。hakone の後に出す。",
+        description=f"""栃木県日光市のいろは坂は、上り専用の第二いろは坂と、下り専用の第一いろは坂の、2本の道です。
+
+大正時代に車が通れる幅に広げたあと、車がふえると、坂の両端に信号を置き、1時間ずつ上り専用と下り専用に切りかえていました。1954年に全面的に直して有料道路になり、1965年に2本目の第二いろは坂が開通しました。
+
+カーブは、第二いろは坂に20、第一いろは坂に28あります。栃木県のページは、第一いろは坂に30あったカーブを2つ削り、いろは48文字に合わせたそうだ、と書いています。
+
+出典・素材
+栃木県 日光土木事務所「神々に通じる道『いろは坂』」 https://www.pref.tochigi.lg.jp/h53/system/desaki/desaki/1182157078006.html
+日光市観光協会「いろは坂」 https://www.nikko-kankou.org/spot/9
+{S_ROAD}
+土地の高さ　{S_GSI}
+{S_PREF}""",
+    ),
+    "tsuruga": dict(
+        title="福井県の敦賀には、なぜぐるりと1周する線路がある？",
+        sub="福井県敦賀市 ｜ 北陸本線",
+        head="なぜ1周する？",
+        lines=[
+            ("福井県の敦賀には、なぜ、ぐるりと1周する線路があるのでしょうか？", "福井県の敦賀には|なぜ1周する線路？", C_MAP),
+            ("遠回りして、山へ登る坂を、ゆるくするためです。", "遠回りして|坂をゆるくする", "日本テレビ「目がテン！」 ／ 模式図"),
+            ("1周するのは、大阪や米原へ向かう、上りの線路だけです。", "1周するのは|上りの線路だけ", C_MAP),
+            ("山を下る線路は6.4キロ。登る線路は、9.5キロあります。", "下る線路は6.4km|登る線路は9.5km", f"{C_RAIL}から計測"),
+            ("トンネルに入って、輪を描き、さっき通った線路の上をこえます。", "トンネルで輪を描き|前の線路をこえる", f"日本テレビ「目がテン！」 ／ {C_MAP}"),
+            ("では、上越線で1周するのは、東京行きと新潟行きの、どちら？", "上越線で1周するのは|どちら行き？", "模式図"),
+        ],
+        basis=["15. 敦賀のループ"] * 5 + ["joetsu-loop/snow-tunnel が答える"],
+        note="開通の年は資料で割れている (1957 年と 1963 年) ので言わない。坂の数字も言わない。gotemba の後に出す。",
+        description=f"""北陸本線の敦賀駅と新疋田駅の間には、上りの線路だけがぐるりと1周する、鳩原（はつはら）ループ線があります。大阪や米原へ向かう列車が、山へ登る坂をゆるくするための遠回りです。敦賀へ下る列車は、近いほうの線路を通ります。
+
+2つの駅の間は、上りの線路が約9.5km、下りの線路が約6.4kmです。輪の部分は約4.8kmです。
+
+坂の絵は、傾きを大きくした模式図です。
+
+出典・素材
+日本テレビ「所さんの目がテン！」第1637回「鉄道カーブの科学」（2022年） https://www.ntv.co.jp/megaten/oa/20220807.html
+{S_RAIL}
+土地の高さ　{S_GSI}
+{S_PREF}""",
+    ),
 }
 
 relief("ofunato-wide", 141.12, 38.83, 141.48, 39.09, high=900)
 relief("hakodate-eight", 140.38, 41.78, 141.02, 42.24, high=1100)
+relief("tomei", 138.84, 35.16, 139.30, 35.50, high=1500)
+relief("tatsuno", 137.80, 35.90, 138.24, 36.22, high=1900)
+relief("hakone-train", 138.98, 35.19, 139.16, 35.30, high=1200)
+relief("gotemba", 138.60, 34.95, 139.42, 35.55, high=1800)
+relief("iida", 137.70, 35.42, 137.96, 35.61, high=1300)
+relief("iroha", 139.46, 36.70, 139.57, 36.78, high=1900)
+relief("tsuruga", 135.95, 35.54, 136.24, 35.72, high=800)
 OFUNATO = fit(141.222, 38.912, 141.362, 39.001, (90, 350, 900, 850))
 TOKYO = fit(139.688, 35.668, 139.782, 35.738, (90, 200, 900, 960))
 WARDS = "千代田区 中央区 港区 新宿区 文京区 台東区 墨田区 江東区 品川区 目黒区 渋谷区 中野区 豊島区 北区 荒川区 板橋区 練馬区 杉並区 世田谷区 大田区".split()
@@ -596,4 +849,590 @@ def hakodate(j, u):
     pin(a, m["north-old"][-1], "森", -40, 20, 110, WHITE, 1, 24)
     pin(a, m["north-old"][0], "大沼", -45, 0, 110, WHITE, 1, 24)
     pin(a, m["south-old"][0], "七飯", 45, -10, 110, WHITE, 1, 24)
+    return a
+
+
+# ---- 1 月 1〜3 日の 9 本。線は _ideas/line-shapes/trial/04_january.py
+
+
+@lru_cache(None)
+def shape(name):
+    return json.loads((HERE / f"out/data/line-shapes-{name}.json").read_text())
+
+
+def frame_of(*paths, area=(110, 260, 870, 990)):
+    p = np.vstack([np.asarray(x, float) for x in paths])
+    return fit(*p.min(0), *p.max(0), area)
+
+
+def dim(a, q=0.5):
+    return np.round(a * (1 - q) + blank() * q).astype(np.uint8)
+
+
+def top(a, msg, size=150, color=WHITE, q=1.0):
+    put(a, 490, 120, msg, size, color, q)
+
+
+def slope(a, x0, y0, x1, y1, color, w=24):
+    line(a, [(x0, y0), (x1, y1)], color, w)
+
+
+def coach(a, p, q, s=1.0, color=CORAL):
+    """線の上の点 p から q の向きに、傾けて置く電車。"""
+    d = np.subtract(q, p) / max(1e-6, np.hypot(*np.subtract(q, p)))
+    n = np.array([d[1], -d[0]]) if d[0] >= 0 else np.array([-d[1], d[0]])
+    at_ = lambda x, y: np.asarray(p) + d * x * s + n * y * s  # noqa: E731
+    poly(a, [at_(-85, 14), at_(85, 14), at_(85, 92), at_(-85, 92)], color)
+    for k in range(4):
+        poly(a, [at_(-70 + 38 * k, 48), at_(-44 + 38 * k, 48), at_(-44 + 38 * k, 76), at_(-70 + 38 * k, 76)], BG)
+
+
+def beside(p, w):
+    """線を進む向きの右へ w px ずらす。細かい曲がりは、なめらかにしてから測る。"""
+    q = cut(p, 0, 1)
+    t = np.linspace(0, 1, 160)
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]
+    q = np.stack([np.interp(t * s[-1], s, q[:, i]) for i in (0, 1)], 1)
+    d = np.gradient(np.stack([np.convolve(np.pad(q[:, i], 6, "edge"), np.ones(13) / 13, "valid") for i in (0, 1)], 1), axis=0)
+    d /= np.hypot(*d.T)[:, None]
+    return q + np.stack([-d[:, 1], d[:, 0]], 1) * w
+
+
+def tomei(j, u):
+    g = shape("tomei")
+    cam = drift(frame_of(g["left"], g["up"], area=(100, 330, 890, 850)), u, 0.04)
+    if j == 5:
+        return gotemba_map(u, ask_=True)
+    if j == 3:
+        a = blank()
+        poly(a, [(0, 1080), (0, 620), (240, 380), (470, 560), (700, 330), (1080, 640), (1080, 1080)], GREEN)
+        box(a, 0, 800, 1080, 1080, mix(GREEN, BG, 0.45))
+        for x in (270, 690):
+            q = seg(u, 0.15, 0.35)
+            dot(a, x, 800, 120, GREY)
+            dot(a, x, 800, 92, BG)
+            box(a, x - 130, 800, x + 130, 930, mix(GREEN, BG, 0.45))
+            arrow(a, (x - 125, 700), (x - 125 - 80 * q, 700), CORAL, 14, q)
+            arrow(a, (x + 125, 700), (x + 125 + 80 * q, 700), CORAL, 14, q)
+        box(a, 0, 800, 1080, 830, GREY)
+        for i in range(6):
+            car(a, (i * 190 + 260 * u) % 1180 - 50, 806, 0.8, (CORAL, MINT, WHITE)[i % 3])
+        top(a, "広げにくい", 170, CORAL, seg(u, 0.3, 0.45))
+        note(a, SKETCH, 60, 1030)
+        return a
+    a = ground("tomei", cam)
+    m = {k: xy(cam, v) for k, v in g.items()}
+    m["left"], m["right"] = beside(m["left"], -17), beside(m["right"], 17)
+    if j == 0:
+        line(a, m["left"], CORAL, 18)
+        line(a, m["right"], MINT, 18)
+        top(a, "なぜ2つ？", 190)
+        run(a, m["left"], u, WHITE)
+        run(a, m["right"], u, WHITE)
+        put(a, 60, 895, "左ルート", 100, CORAL, 1, "l")
+        put(a, 930, 895, "右ルート", 100, MINT, 1, "r")
+    elif j == 1:
+        line(a, m["left"], GREY, 14)
+        line(a, m["right"], MINT, 26)
+        back = m["right"][::-1]
+        q = seg(u, 0.4, 0.5)
+        put(a, 490, 130, "昔は上り線", 170, WHITE, 1 - q)
+        put(a, 490, 130, "下り線に", 170, MINT, q)
+        run(a, back if u < 0.45 else m["right"], (u / 0.45) if u < 0.45 else (u - 0.45) / 0.55, WHITE, w=16)
+    elif j == 2:
+        line(a, m["left"], CORAL, 18)
+        line(a, m["right"], MINT, 18)
+        top(a, "約20km", 180, WHITE, seg(u, 0.3, 0.45))
+        run(a, m["left"], u, WHITE)
+    else:
+        line(a, m["left"], GREY, 14)
+        line(a, m["right"], MINT, 16, seg(u, 0.6, 0.85))
+        line(a, m["up"], CORAL, 26, seg(u, 0.1, 0.5))
+        top(a, "新しい上り線", 145, CORAL, seg(u, 0.15, 0.3))
+        put(a, 490, 895, "古い上り線は下りに", 100, MINT, seg(u, 0.62, 0.74))
+        if u > 0.5:
+            run(a, m["up"], (u - 0.5) / 0.5, WHITE)
+    note(a, "2つのルートの間は広げて描いた", 60, 1040)
+    pin(a, m["left"][0], "大井松田", -20, 100, 96, WHITE, 1, 24)
+    pin(a, m["left"][-1], "御殿場", 10, 100, 96, WHITE, 1, 24)
+    return a
+
+
+def oedo_map(u, area=(120, 250, 860, 990)):
+    g = shape("oedo")
+    cam = drift(frame_of(g["ring"]["path"], g["tail"]["path"], area=area), u, 0.04)
+    a = city_map(cam, None)
+    return a, cam, xy(cam, g["ring"]["path"]), xy(cam, g["tail"]["path"])
+
+
+def oedo(j, u):
+    if j == 5:
+        return shutoko(0, u)
+    if j == 3:
+        a = blank()
+        box(a, 0, 230, 1080, 1080, BROWN)
+        box(a, 0, 230, 1080, 246, GREEN)
+        for i, x in enumerate((90, 640, 800)):
+            building(a, x, 230, 110, (150, 190, 120)[i], GREY)
+        for i in range(7):
+            y = 260 + 88 * i
+            q = seg(u, 0.05 + 0.05 * i, 0.12 + 0.05 * i)
+            box(a, 330, y, 620, y + 76, mix(BROWN, MINT if i == 6 else GREY, q))
+        put(a, 475, 826, "7階", 84, WHITE, seg(u, 0.4, 0.5))
+        q = seg(u, 0.55, 0.7)
+        box(a, 330, 900, 620, 985, CORAL, q)
+        put(a, 475, 942, "？", 90, WHITE, q)
+        put(a, 650, 942, "深く", 110, CORAL, q, "l")
+        put(a, 650, 826, "新宿駅", 84, WHITE, seg(u, 0.4, 0.5), "l")
+        f = (u * 1.5) % 1
+        arrow(a, (270, 300), (270, 330 + 600 * f), WHITE, 14)
+        note(a, SKETCH, 60, 1040)
+        return a
+    a, cam, ring_, tail = oedo_map(u)
+    o = ring_[0]
+    line(a, ring_, CORAL, 26)
+    line(a, tail, MINT if j == 2 else CORAL, 26)
+    if j == 0:
+        top(a, "なぜ回らない？", 128)
+        run(a, ring_, u, WHITE, w=16)
+    elif j == 1:
+        c = xy(cam, shape("oedo")["ring"]["stations"]["新宿"])
+        top(a, "新宿でつなぐ？", 130, WHITE)
+        pulse(a, (c + o) / 2, u, WHITE, 74)
+        cross(a, *(c + o) / 2, 44, WHITE, seg(u, 0.4, 0.55), 16)
+    elif j == 2:
+        top(a, "「6」の形", 170, WHITE, seg(u, 0.05, 0.2))
+        way = np.vstack([tail[::-1], ring_])
+        run(a, way, min(1, u / 0.85), WHITE, w=16)
+        if u > 0.85:
+            pulse(a, o, u, WHITE, 60)
+    else:
+        number(a, u, 29, "km", 120, 180, WHITE, pre="約")
+        run(a, ring_, u, WHITE, w=16)
+    pin(a, o, "都庁前", -36, 60, 96, WHITE, 1, 26)
+    pin(a, tail[-1], "光が丘", 40, -10, 96, WHITE, 1, 24)
+    return a
+
+
+def tatsuno(j, u):
+    if j == 5:
+        return iida_map(u)
+    g = shape("tatsuno")
+    old, new = g["old"], g["new"]
+    if j == 4:
+        a = blank()
+        top(a, "1926年", 200)
+        poly(a, [(120, 880), (490, 330), (860, 880)], GREY)
+        for i in range(5):
+            box(a, 200 + 130 * i, 640, 260 + 130 * i, 880, HIGH)
+        box(a, 80, 880, 900, 940, GREY)
+        box(a, 430, 330, 550, 640, HIGH)
+        poly(a, [(410, 340), (490, 230), (570, 340)], mix(GREY, WHITE, 0.3))
+        c = np.array([-120 + 700 * min(1, u / 0.38), 560 + 40 * math.sin(u * 9)])
+        if u < 0.4:
+            box(a, c[0] - 130, c[1] - 80, c[0] + 130, c[1] + 80, WHITE)
+            put(a, *c, "近道の案", 60, MINT)
+        q = seg(u, 0.4, 0.52)
+        put(a, 490, 720 + 14 * math.sin(u * 10), "否決", 300, CORAL, q)
+        note(a, "国会の絵は模式図", 60, 1020)
+        return a
+    cam = drift(frame_of(old["path"], new["path"], area=(150, 350, 830, 940)), u, 0.04)
+    a = ground("tatsuno", cam)
+    o, n = xy(cam, old["path"]), xy(cam, new["path"])
+    if j == 0:
+        line(a, [o[0], o[-1]], MINT, 14, 1, DASH)
+        line(a, o, CORAL, 24)
+        run(a, o, u, WHITE)
+        top(a, "＋16km？", 185)
+    elif j == 1:
+        line(a, o, CORAL, 22)
+        c = (o[0] + o[-1]) / 2
+        mountain(a, c[0], c[1] + 90, 300, 220, mix(GREEN, WHITE, 0.2))
+        top(a, "間に山がある", 145, WHITE, seg(u, 0.1, 0.25))
+        q = (u * 2) % 1
+        line(a, [o[0], o[0] + (c - o[0]) * 0.55 * q], WHITE, 14, halo=False)
+        cross(a, c[0], c[1], 60, CORAL, seg(u, 0.35, 0.5), 20)
+    elif j == 2:
+        line(a, o, CORAL, 26, 0.15 + 0.85 * seg(u, 0, 0.6))
+        top(a, "約28km", 190, CORAL)
+        d = xy(cam, old["stations"]["辰野"])
+        pin(a, d, "辰野", 0, 100, 120, WHITE, seg(u, 0.25, 0.4), 26)
+        if u > 0.6:
+            run(a, o, (u - 0.6) / 0.4, WHITE)
+    else:
+        line(a, o, GREY, 14)
+        line(a, n, MINT, 30, seg(u, 0.05, 0.4))
+        top(a, "約12km", 190, MINT, seg(u, 0.15, 0.3))
+        put(a, 900, 1010, "1983年", 120, WHITE, seg(u, 0.3, 0.45))
+        if u > 0.4:
+            run(a, n, (u - 0.4) / 0.6, WHITE)
+    pin(a, o[0], "岡谷", 0, 100 if j == 1 else 90, 110, WHITE, 1, 26)
+    pin(a, o[-1], "塩尻", 45, -20, 110, WHITE, 1, 26)
+    return a
+
+
+ZIG = np.array([(110, 930), (830, 800), (170, 660), (830, 520), (170, 370)], float)
+
+
+def hakone(j, u):
+    if j == 5:
+        return iroha(0, u)
+    if j == 0:
+        g = shape("hakone")["path"]
+        cam = drift(frame_of(g["path"], area=(150, 330, 860, 900)), u, 0.04)
+        a = ground("hakone-train", cam)
+        m = xy(cam, g["path"])
+        line(a, m, CORAL, 20)
+        run(a, m, u, WHITE)
+        top(a, "3回も？", 200)
+        for i, p in enumerate(turns(g["path"])):
+            c = xy(cam, p)
+            pulse(a, c, u + 0.1 * i, WHITE, 40)
+            put(a, c[0] + (0, 75, -75)[i], c[1] + (-85, -20, -20)[i], str(i + 1), 110, WHITE)
+        pin(a, m[0], "箱根湯本", 0, 100, 96, WHITE, 1, 24)
+        pin(a, m[-1], "強羅", -30, -50, 100, WHITE, 1, 24)
+        return a
+    a = blank()
+    poly(a, [(0, 1080), (0, 990), (980, 250), (1080, 250), (1080, 1080)], mix(GREEN, BG, 0.35))
+    if j in (1, 3):
+        line(a, ZIG, GREY, 22)
+        k = min(3.999, u * 4)
+        i = int(k)
+        p = ZIG[i] + (ZIG[i + 1] - ZIG[i]) * (k - i)
+        coach(a, p, p + (ZIG[i + 1] - ZIG[i]), 1.0)
+        for n in range(3):
+            q = seg(u, 0.25 * (n + 1) - 0.04, 0.25 * (n + 1) + 0.04)
+            put(a, ZIG[n + 1][0] + (75, -80, 75)[n], ZIG[n + 1][1] - 10, str(n + 1), 130, WHITE, q)
+        top(a, "ジグザグ" if j == 1 else "坂は約3分の2", 190 if j == 1 else 140, WHITE if j == 1 else MINT)
+    elif j == 2:
+        p, q = np.array([90, 960.0]), np.array([930, 326.0])
+        slope(a, *p, *q, GREY, 26)
+        d = (q - p) / np.hypot(*(q - p))
+        for i in range(24):
+            c = p + d * (20 + 43 * i)
+            dot(a, *(c + np.array([d[1], -d[0]]) * 18), 10, WHITE, 0)
+        c = p + (q - p) * (0.15 + 0.6 * u)
+        coach(a, c, c + d, 1.3)
+        k = c + np.array([d[1], -d[0]]) * 30
+        ring(a, *k, 40, MINT, 14)
+        for t in range(8):
+            w = t * math.pi / 4 + u * 12
+            dot(a, k[0] + 48 * math.cos(w), k[1] + 48 * math.sin(w), 9, MINT, 0)
+        top(a, "歯車で登る案", 145, MINT)
+    else:
+        p, q = np.array([60, 900.0]), np.array([960, 560.0])
+        slope(a, *p, *q, GREY, 26)
+        c = p + (q - p) * (0.12 + 0.7 * u)
+        coach(a, c, q + (q - p), 1.6)
+        top(a, "日本一の急坂", 145, CORAL, seg(u, 0.1, 0.25))
+        put(a, 490, 300, "歯車なしの鉄道で", 92, WHITE, seg(u, 0.3, 0.45))
+    note(a, "坂の傾きは大きく描いた", 60, 1036)
+    return a
+
+
+@lru_cache(None)
+def _turns(key):
+    p = np.array(shape("hakone")["path"]["path"])
+    k = np.array([math.cos(math.radians(35.24)), 1.0])
+    found = []
+    for i in range(6, len(p) - 6):
+        v, w = (p[i] - p[i - 3]) * k, (p[i + 3] - p[i]) * k
+        c = (v @ w) / max(1e-12, np.hypot(*v) * np.hypot(*w))
+        found.append((c, i))
+    out = []
+    for c, i in sorted(found):
+        if all(np.hypot(*((p[i] - p[o]) * k)) > 0.003 for o in out):
+            out.append(i)
+        if len(out) == 3:
+            break
+    return tuple(sorted(out))
+
+
+def turns(path):
+    return np.array(path)[list(_turns(0))]
+
+
+def gotemba_map(u, ask_=False, j=0):
+    g, e = shape("gotemba"), shape("gotemba-east")
+    old = np.array(g["old"]["path"])
+    new = np.vstack([e["new"]["path"], g["new"]["path"]])
+    cam = drift(frame_of(old, new, area=(120, 300, 860, 960)), u, 0.04)
+    a = ground("gotemba", cam)
+    o, n = xy(cam, old), xy(cam, new)
+    f = xy(cam, (138.7274, 35.3606))
+    if ask_ or j == 0:
+        line(a, n, GREY, 12, 1, DASH, False)
+        line(a, o, CORAL, 24)
+        run(a, o, u, WHITE)
+        top(a, "なぜ御殿場回り？", 112)
+    elif j == 1:
+        line(a, o, CORAL, 18)
+        k = len(e["new"]["path"])
+        line(a, n[:k], GREY, 18)
+        t = n[k - 1]
+        cross(a, t[0] - 60, t[1], 60, CORAL, seg(u, 0.35, 0.5), 20)
+        q = (u * 2) % 1
+        run(a, n[:k], q, WHITE)
+        top(a, "山を抜けられない", 112, WHITE, seg(u, 0.1, 0.25))
+    elif j == 2:
+        line(a, o, CORAL, 28, 0.1 + 0.9 * seg(u, 0.05, 0.6))
+        top(a, "1889年", 190, CORAL)
+        h = xy(cam, (139.02, 35.225))
+        mountain(a, h[0], h[1] + 60, 210, 150, mix(GREEN, WHITE, 0.25))
+        put(a, h[0], h[1] + 110, "箱根の山", 84, WHITE)
+        if u > 0.6:
+            run(a, o, (u - 0.6) / 0.4, WHITE)
+    elif j == 3:
+        line(a, o, GREY, 16)
+        line(a, n, MINT, 28, seg(u, 0.05, 0.5))
+        top(a, "約12km短く", 150, MINT, seg(u, 0.4, 0.55))
+        if u > 0.5:
+            run(a, n, (u - 0.5) / 0.5, WHITE)
+    else:
+        line(a, n, GREY, 16)
+        line(a, o, CORAL, 28)
+        top(a, "御殿場線", 200, CORAL, seg(u, 0.2, 0.35))
+        run(a, o, u, WHITE)
+    st = g["old"]["stations"]
+    pin(a, o[0], "国府津", 0, 100, 90, WHITE, 1, 22)
+    pin(a, o[-1], "沼津", -10, 100, 90, WHITE, 1, 22)
+    pin(a, xy(cam, st["御殿場"]), "御殿場", 34, -30, 90, WHITE, 1, 22)
+    if j in (0, 1, 3) and not ask_:
+        pin(a, xy(cam, g["new"]["stations"]["熱海"]), "熱海", 34, 30, 90, WHITE, 1, 22)
+    if f[0] > 60:
+        put(a, f[0], f[1], "富士山", 84, WHITE)
+    return a
+
+
+def gotemba(j, u):
+    return tsuruga(0, u) if j == 5 else gotemba_map(u, j=j)
+
+
+def shutoko(j, u):
+    g = shape("shutoko")
+    ring_ = np.array(g["ring"])
+    wide = j in (1, 5)
+    cam = drift(fit(139.655, 35.598, 139.865, 35.765, (90, 230, 900, 1010)) if wide else frame_of(ring_, area=(170, 270, 820, 990)), u, 0.04)
+    if j == 2:
+        a = blank()
+        for k in (300, 700):
+            box(a, k - 75, 0, k + 75, 1080, LAND)
+            box(a, 0, k + 60, 1080, k + 210, LAND)
+        rng = np.random.default_rng(4)
+        for i in range(34):
+            v = rng.random() < 0.5
+            k = (300, 700)[int(rng.random() < 0.5)]
+            t = rng.uniform(0, 1080)
+            q = seg(u, i / 42, i / 42 + 0.06)
+            x, y = (k + rng.choice((-36, 36)), t) if v else (t, k + 135 + rng.choice((-34, 38)))
+            if q > 0:
+                car(a, x, y + 40, 0.52 * q, (CORAL, MINT, WHITE, HIGH)[i % 4])
+        box(a, 0, 40, 1080, 200, BG)
+        top(a, "交差点が満員", 145, CORAL, seg(u, 0.3, 0.45))
+        note(a, SKETCH, 60, 1036)
+        return a
+    a = land(cam) if wide else city_map(cam, None)
+    m = xy(cam, ring_)
+    if wide:
+        c = m.mean(0)
+        for n, ways in g["out"].items():
+            for w in ways:
+                p = xy(cam, w)
+                near = np.hypot(*(p - c).T).min()
+                if near < 620 * (seg(u, 0.05, 0.6) if j == 1 else 1):
+                    line(a, p, MINT if j == 1 else GREY, 16, halo=False)
+        line(a, m, CORAL, 26)
+        if j == 1:
+            top(a, "輪1本と8本", 165, WHITE)
+        else:
+            top(a, "最長はどこ？", 150, WHITE)
+            for i in range(3):
+                put(a, (230, 760, 300)[i], (420, 520, 820)[i], "？", 180, MINT, 0.5 + 0.5 * math.sin(u * 12 + i * 2) ** 2)
+        run(a, m, u, WHITE)
+        return a
+    line(a, m, CORAL, 30, seg(u, 0.15, 0.8) * 0.96 + 0.04 if j == 3 else 1)
+    if j == 0:
+        top(a, "なぜ輪？", 200)
+        put(a, *m.mean(0), "都心", 150, WHITE)
+        run(a, m, u, WHITE, w=16)
+    elif j == 3:
+        q = seg(u, 0.55, 0.65)
+        top(a, "1962年", 180, WHITE, 1 - q)
+        top(a, "1967年", 180, CORAL, q)
+    else:
+        top(a, "丸くない輪", 170, WHITE)
+        c, r0 = (m.min(0) + m.max(0)) / 2, (m.max(0) - m.min(0)).max() / 2
+        t = np.linspace(0, 2 * math.pi, 120)
+        line(a, np.stack([c[0] + r0 * np.cos(t), c[1] + r0 * np.sin(t)], 1), GREY, 10, seg(u, 0.1, 0.5), DASH, False)
+        run(a, m, u, WHITE, w=16)
+    return a
+
+
+def iida_map(u, j=0):
+    g = shape("iida")
+    loop = g["loop"]
+    cam = drift(frame_of(loop["path"], area=(150, 330, 850, 930)), u, 0.04)
+    a = ground("iida", cam)
+    p, w = xy(cam, loop["path"]), xy(cam, g["whole"]["path"])
+    line(a, w, HIGH, 14)
+    st = {k: xy(cam, v) for k, v in loop["stations"].items()}
+    a0, a1 = p[0], p[-1]
+    if j == 0:
+        line(a, [a0, a1], MINT, 16, 1, DASH)
+        line(a, p, CORAL, 26)
+        run(a, p, u, WHITE)
+        top(a, "なぜ6.4km？", 145)
+    elif j in (1, 3):
+        line(a, p, CORAL, 26 if j == 3 else 18, 1 if j == 1 else 0.08 + 0.92 * seg(u, 0.1, 0.7))
+        c = st["飯田"]
+        pulse(a, c, u, WHITE, 60)
+        for i in range(7):
+            house(a, c[0] - 130 + 44 * i, c[1] + (0, 26, 6, 34, 10, 28, 4)[i] + 75, 0.42)
+        top(a, "町が線路を呼ぶ" if j == 1 else "町の中心へ", 130 if j == 1 else 170, WHITE, seg(u, 0.1, 0.25))
+        if j == 1:
+            run(a, p, u, WHITE)
+    elif j == 2:
+        line(a, [a0, a1], MINT, 28, seg(u, 0.05, 0.4))
+        top(a, "まっすぐの予定", 130, MINT, seg(u, 0.15, 0.3))
+        run(a, [a0, a1], u, WHITE)
+        note(a, "予定の線は模式図", 60, 1036)
+    else:
+        line(a, p, CORAL, 22)
+        line(a, [a0, a1], MINT, 14, 1, DASH)
+        run(a, p, u * 0.8, WHITE, w=16)
+        c = a0 + (a1 - a0) * min(1, u / 0.75)
+        person(a, c[0], c[1], 0.8, MINT)
+        top(a, "人の勝ち", 180, MINT, seg(u, 0.72, 0.82))
+        note(a, "走った道は模式図", 60, 1036)
+    pin(a, a0, "下山村", 0, 95, 92, WHITE, 1, 24)
+    pin(a, a1, "伊那上郷", 0, -70, 92, WHITE, 1, 24)
+    return a
+
+
+def iida(j, u):
+    return ofunato_question(u) if j == 5 else iida_map(u, j)
+
+
+def ofunato_question(u):
+    p, _ = data("ofunato")
+    cam = drift(OFUNATO, u, 0.04)
+    a = ground("ofunato-wide", cam)
+    m = xy(cam, p)
+    line(a, [m[0], m[-1]], MINT, 16, 1, DASH)
+    line(a, m, CORAL, 22)
+    run(a, m, u, WHITE)
+    put(a, 490, 150, "何線？", 230, WHITE)
+    return a
+
+
+def iroha(j, u):
+    if j == 5:
+        a = blank()
+        poly(a, [(330, 1080), (450, 330), (530, 330), (650, 1080)], GREY)
+        poly(a, [(0, 1080), (0, 560), (450, 330), (330, 1080)], GREEN)
+        poly(a, [(1080, 1080), (1080, 560), (530, 330), (650, 1080)], GREEN)
+        car(a, 490, 620 + 260 * u, 0.9 + 1.0 * u, CORAL)
+        put(a, 490, 170, "何キロ？", 220, WHITE)
+        note(a, SKETCH, 60, 1036)
+        return a
+    if j == 2:
+        a = blank()
+        poly(a, [(0, 1080), (0, 960), (980, 300), (1080, 300), (1080, 1080)], mix(GREEN, BG, 0.35))
+        p, q = np.array([90, 930.0]), np.array([930, 362.0])
+        slope(a, *p, *q, GREY, 60)
+        up = int(u * 3) % 2 == 0
+        f = (u * 3) % 1
+        for k in range(3):
+            t = 0.05 + 0.6 * f + 0.15 * k
+            c = p + (q - p) * (t if up else 1 - t)
+            car(a, c[0], c[1] + 10, 0.9, CORAL if up else MINT)
+        top(a, "上り専用" if up else "下り専用", 180, CORAL if up else MINT)
+        put(a, 700, 960, "1時間で交代", 84, WHITE)
+        note(a, SKETCH, 60, 1036)
+        return a
+    if j == 4:
+        a = blank()
+        kana = "いろはにほへとちりぬるをわかよたれそつねならむうゐのおくやまけふこえてあさきゆめみしゑひもせすん"
+        for i, c in enumerate(kana):
+            put(a, 100 + 111 * (i % 8), 290 + 122 * (i // 8), c, 92, (CORAL if i < 20 else MINT) if u * 52 > i else GREY)
+        top(a, "48文字", 170, WHITE)
+        return a
+    g = shape("iroha")
+    cam = drift(frame_of(g["down"], g["up"], area=(120, 330, 870, 930)), u, 0.04)
+    a = ground("iroha", cam)
+    d, p, on = (xy(cam, g[k]) for k in ("down", "up", "on"))
+    line(a, on, CORAL if j == 0 else HIGH, 10)
+    if j == 1:
+        line(a, d, HIGH, 11)
+        line(a, p, CORAL, 15, seg(u, 0.1, 0.6))
+        top(a, "1965年", 190, CORAL, seg(u, 0.15, 0.3))
+        if u > 0.6:
+            run(a, p, (u - 0.6) / 0.4, WHITE)
+    else:
+        line(a, d, MINT, 13)
+        line(a, p, CORAL, 13)
+        run(a, p, u, WHITE)
+        run(a, d, u, WHITE)
+        if j == 0:
+            top(a, "なぜ別の道？", 145)
+        else:
+            top(a, "20＋28＝48", 155, WHITE, seg(u, 0.5, 0.62))
+    put(a, 60, 980, "上り" + ("20" if j == 3 else ""), 120, CORAL, 1, "l")
+    put(a, 930, 980, "下り" + ("28" if j == 3 else ""), 120, MINT if j != 1 else HIGH, 1, "r")
+    return a
+
+
+def tsuruga(j, u):
+    if j == 5:
+        a = blank()
+        t = np.linspace(0, 2 * math.pi, 120)
+        c = np.stack([490 + 210 * np.sin(t), 640 + 210 * np.cos(t)], 1)
+        way = np.vstack([[(60, 850)], c, [(930, 850)]])
+        line(a, way, CORAL, 28)
+        run(a, way, u, WHITE)
+        put(a, 490, 140, "どちら行き？", 150, WHITE)
+        put(a, 60, 925, "東京", 96, WHITE, 1, "l")
+        put(a, 930, 925, "新潟", 96, WHITE, 1, "r")
+        note(a, SKETCH, 60, 1046)
+        return a
+    if j == 1:
+        a = blank()
+        top(a, "坂をゆるく", 175, MINT, seg(u, 0.1, 0.25))
+        for y, x1, col, name in ((560, 430, CORAL, "近い道"), (980, 900, MINT, "遠回り")):
+            poly(a, [(90, y), (x1, y), (x1, y - 230)], mix(col, BG, 0.6))
+            line(a, [(90, y), (x1, y - 230)], col, 22)
+            f = 0.15 + 0.6 * u
+            c = np.array([90 + (x1 - 90) * f, y - 230 * f])
+            coach(a, c, c + (x1 - 90, -230), 0.8, WHITE)
+            put(a, x1 + 30 if x1 < 600 else 560, y - 110 if x1 < 600 else y - 45, name, 100, col if x1 < 600 else WHITE, 1, "l")
+        note(a, "坂の傾きは大きく描いた", 60, 1046)
+        return a
+    g = shape("tsuruga")
+    whole = j == 3
+    cam = drift(frame_of(g["up"], g["down"], area=(200, 290, 780, 950)) if whole else frame_of(g["loop"], area=(150, 290, 860, 960)), u, 0.04)
+    a = ground("tsuruga", cam)
+    p, d = xy(cam, g["up"]), xy(cam, g["down"])
+    line(a, d, MINT if whole else HIGH, 22 if whole else 14)
+    line(a, p, CORAL, 24)
+    if j == 0:
+        top(a, "なぜ1周？", 190)
+        run(a, p, u, WHITE)
+    elif j == 2:
+        top(a, "上りだけ1周", 160, CORAL, seg(u, 0.1, 0.25))
+        run(a, p, u, WHITE)
+    elif j == 3:
+        put(a, 60, 120, "6.4km", 125, MINT, 1, "l")
+        put(a, 930, 120, "9.5km", 125, CORAL, seg(u, 0.3, 0.45), "r")
+        run(a, d, u, WHITE)
+        run(a, p, u * 6.4 / 9.5, WHITE)
+    else:
+        top(a, "ぐるりと1周", 160, WHITE)
+        q = xy(cam, g["loop"])
+        line(a, q, WHITE, 30, seg(u, 0.05, 0.85))
+    if whole:
+        pin(a, p[0], "敦賀", -36, 20, 110, WHITE, 1, 24)
+        pin(a, p[-1], "新疋田", 30, 40, 100, WHITE, 1, 24)
+    else:
+        put(a, 930, 300, "敦賀駅へ", 90, WHITE, 1, "r")
+        put(a, 60, 960, "大阪や米原へ", 90, WHITE, 1, "l")
     return a

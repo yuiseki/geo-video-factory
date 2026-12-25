@@ -1,19 +1,19 @@
 # ショート動画のストックの台帳
 
-2026-12-25 21:11 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 20:03 の記録による。
+2026-12-25 21:31 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 20:03 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|235|
+|完成、公開日なし (いつでも出せる)|244|
 |完成、1 月の建物 3D の比較用|8|
 |完成、公開日あり|60|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
-|問い、数字は確認済み (次に作れる)|15|
+|問い、数字は確認済み (次に作れる)|12|
 |問い、計算し直しが要る|34|
 
 ほかに、公開済み 63 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (235 本)
+## 完成、公開日なし (244 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -116,6 +116,15 @@
 |[「東洋一」と呼ばれた団地は、日本にいくつある？](largest-in-the-orient-danchi/called-toyo-ichi/video.mp4)|数量|[題](largest-in-the-orient-danchi/called-toyo-ichi/title.md)・[概要](largest-in-the-orient-danchi/called-toyo-ichi/description.txt)|香里は「こうり」と読む。台詞の読みを確かめた|
 |[昭和の「日本一大きい団地」は、10年で何回入れかわった？](largest-in-the-orient-danchi/number-one-race/video.mp4)|数量|[題](largest-in-the-orient-danchi/number-one-race/title.md)・[概要](largest-in-the-orient-danchi/number-one-race/description.txt)|1962年より前は、香里、常盤平、高根台が数え方で入れかわるので、草加松原から数えた|
 |[東京の高島平団地は、なぜ日本一の大きさになった？](largest-in-the-orient-danchi/takashimadaira/video.mp4)|なぜ|[題](largest-in-the-orient-danchi/takashimadaira/title.md)・[概要](largest-in-the-orient-danchi/takashimadaira/description.txt)|日本一は戸数で比べた時|
+|[昔の東海道本線は、なぜ熱海でなく御殿場を回っていた？](line-shapes/gotemba/video.mp4)|なぜ|[題](line-shapes/gotemba/title.md)・[概要](line-shapes/gotemba/description.txt)|工事の事故の話はしない。tomei の後、tsuruga の前に出す。|
+|[箱根登山電車は、なぜ途中で3回も向きを変える？](line-shapes/hakone/video.mp4)|なぜ|[題](line-shapes/hakone/title.md)・[概要](line-shapes/hakone/description.txt)|日本一は「歯車やケーブルを使わない鉄道」の中の話。駅伝の話はしない。iroha より先に出す。|
+|[長野県の飯田線は、歩けば2キロの所をなぜ6.4キロも走る？](line-shapes/iida/video.mp4)|なぜ|[題](line-shapes/iida/title.md)・[概要](line-shapes/iida/description.txt)|町が呼んだ話は、県の職員のブログの「そうです」が根拠。「伝わります」「だったそうです」を外さない。走るのをすすめない。tatsuno の後に出す。|
+|[日光のいろは坂は、なぜ上りと下りで別の道になっている？](line-shapes/iroha/video.mp4)|なぜ|[題](line-shapes/iroha/title.md)・[概要](line-shapes/iroha/description.txt)|カーブを 2 つ削った話は、県のページも「そうである」。「そうです」を外さない。hakone の後に出す。|
+|[都営大江戸線は、輪の形なのになぜぐるぐる回らない？](line-shapes/oedo/video.mp4)|なぜ|[題](line-shapes/oedo/title.md)・[概要](line-shapes/oedo/description.txt)|回らない理由は、都市交通史の研究者の記事が根拠。都の文書は見つかっていないので「とされています」を外さない。shutoko より先に出す。|
+|[首都高は、なぜ都心をぐるりと囲む輪になっている？](line-shapes/shutoko/video.mp4)|なぜ|[題](line-shapes/shutoko/title.md)・[概要](line-shapes/shutoko/description.txt)|8 本を輪でつなぐために輪にした、と書いた当時の文書は見つかっていない。「計画でした」と、形だけを言う。画面の外への道は、いまの 1〜7 号線。oedo の後に出す。|
+|[中央本線は、なぜ岡谷から塩尻まで16キロも遠回りしていた？](line-shapes/tatsuno/video.mp4)|なぜ|[題](line-shapes/tatsuno/title.md)・[概要](line-shapes/tatsuno/description.txt)|伊藤大八が曲げた、とは言わない。最初に辰野を選んだ理由は諸説。iida より先に出す。|
+|[東名高速の下り線は、なぜ右ルートと左ルートに分かれる？](line-shapes/tomei/video.mp4)|なぜ|[題](line-shapes/tomei/title.md)・[概要](line-shapes/tomei/description.txt)|左右のどちらが早いかは言わない。gotemba より先に出す。|
+|[福井県の敦賀には、なぜぐるりと1周する線路がある？](line-shapes/tsuruga/video.mp4)|なぜ|[題](line-shapes/tsuruga/title.md)・[概要](line-shapes/tsuruga/description.txt)|開通の年は資料で割れている (1957 年と 1963 年) ので言わない。坂の数字も言わない。gotemba の後に出す。|
 |[群馬県庁は、まわりの建物の何倍高い？](lonely-towers/gunma-kencho/video.mp4)|数量|[題](lonely-towers/gunma-kencho/title.md)・[概要](lonely-towers/gunma-kencho/description.txt)|建物データの 164.3 m は、公表の高さ (153.8 m) より大きい。公表の高さで割ると 12.4 倍と 17.1 倍。まわりと同じ物差しにするため、データの値どうしで比べた。1.4 km 先のタワーマンションは建物データより新しく、入っていないとみられる|
 |[日本一長い路線バスは、端から端まで何時間かかる？](longest-bus-route/longest-bus-hours/video.mp4)|数量|[題](longest-bus-route/longest-bus-hours/title.md)・[概要](longest-bus-route/longest-bus-hours/description.txt)|2026年11月9日から2027年3月末まで谷瀬の吊り橋のあたりで迂回。6時間32分は迂回の期間中に見た時刻表の値で、画と帯に「2026年12月の時刻表」と入れてある。公開の前に、時刻と所要時間を奈良交通のページで確かめる。|
 |[北海道の新十津川町は、なぜ奈良県の村と同じ名前？](longest-bus-route/shintotsukawa-name/video.mp4)|なぜ|[題](longest-bus-route/shintotsukawa-name/title.md)・[概要](longest-bus-route/shintotsukawa-name/description.txt)|水害で亡くなった人がいる。固定コメントや題で、被害の大きさを面白がる言い方をしない。|
@@ -343,7 +352,7 @@
 |[今の東京23区と江戸の町人地、混んでいたのはどっち？](tokyo-flat-or-tall/edo-density/video.mp4)|—|[題](tokyo-flat-or-tall/edo-density/title.md)・[概要](tokyo-flat-or-tall/edo-density/description.txt)||
 |[高層ビルが並ぶ東京23区、平均すると何階建て？](tokyo-flat-or-tall/low-tokyo/video.mp4)|数量|[題](tokyo-flat-or-tall/low-tokyo/title.md)・[概要](tokyo-flat-or-tall/low-tokyo/description.txt)||
 
-## 問い、数字は確認済み (15 件)
+## 問い、数字は確認済み (12 件)
 
 次に作る候補です。題は仮です。
 
@@ -361,9 +370,6 @@
 |t2-09|駅と線路|半径 1 km に 6.7 万人が住むのに、1 日 647 人しか使わない駅は、どこ？|大阪の南海の汐見橋駅 (乗降客数は 2022 年度、人口は 2020 年)|—|stage2/t2.md|
 |t4-02|県と市|人が 1 人も住んでいない土地がいちばん少ない県は、東京でも大阪でもなく千葉県。何 % ？|千葉県 (約 14%)。2 位の茨城県 (約 15%) と差が小さい。「東京都の 4 分の 1 は、人が 1 人も住んでいない」(約 26%) のほうが確か|数量|stage2/t4.md|
 |t3-05|道と県境|海が無い 8 つの県のうち、海までいちばん近い県はどこ？|滋賀県。敦賀湾まで約 5 km (測り方で 4.7〜5.7)。いちばん遠いのは群馬県で約 58 km|—|stage2/t3.md|
-|ls-03|道すじの形|北海道の函館本線は、なぜ8の字になっている？|坂のゆるい線路を 1945 年と 1966 年に足した。状態: 確認済み (年と坂は公的な資料で)|なぜ|_ideas/line-shapes|
-|ls-04|道すじの形|中央本線は、なぜ辰野まで16キロも遠回りしていた？|27.7 km が 1983 年の塩嶺トンネルで 11.7 km に。伊藤大八の話は言い伝え|なぜ|_ideas/line-shapes|
-|ls-07|道すじの形、東京|首都高は、なぜ都心をぐるりと囲む輪になった？|1959 年の計画は輪 1 本と放射 8 本、71 km。状態: 確認済み (輪にした理由はまだ)|なぜ|_ideas/line-shapes|
 
 ## 問い、計算し直しが要る (34 件)
 
