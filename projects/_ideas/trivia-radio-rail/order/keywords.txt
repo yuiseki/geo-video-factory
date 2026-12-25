@@ -1,0 +1,78 @@
+# 話の名前: キーワード。声の中に出てくるか、聴いた人がすぐ思い浮かべる言葉だけを書く。「駅」「鉄道」のように、ほとんどの話に付く言葉は書かない。
+# * はショートで伸びて、冒頭に入れると決めた話。
+*shinkansen-detours/straightest: 新幹線 東北 まっすぐ 線路の形 関東平野 茨城と栃木
+*shinkansen-detours/hokuriku-detour: 新幹線 遠回り 線路の形 山 まっすぐ 北陸
+*shinkansen-detours/kanmon: 新幹線 遠回り 線路の形 海 トンネル となりの駅 九州
+*farthest-from-station/tokyo-no-station: 駅が無い 島 海 歩いて行けない 東京 数
+*rails/akabane-two: 東京 線路の形 崖 坂 路線が2本 山手線
+shinkansen-detours/ibaraki-pass: 新幹線 東北 駅が無い となりの駅 茨城と栃木
+shinkansen-detours/turn-north: 新幹線 遠回り 線路の形 山 トンネル 名古屋 京都
+shinkansen-detours/longest-gap: 新幹線 トンネル となりの駅 海 北海道 青森
+rail-shinkansen-names-01: 新幹線 名前の由来 言葉の読み 名古屋 言い換え
+rail-longest-04: 新幹線 トンネル 水 名前の由来 言葉の読み 山
+rail-buildings-02: 温泉 色 信号 発車の合図 東北 岩手 駅の建物 時刻
+rail-tohoku-02: 東北 岩手 名前の由来 外国 愛称 作家
+rail-station-names-02: 東北 名前の由来 言葉の読み 崖 寺と信仰 難しい駅名
+rail-station-names-04: 東北 名前の由来 言葉の読み 寺と信仰 難しい駅名
+line-sanyo-sanin-03: 鳥取 米子 名前の由来 人の名前 駅の場所の決め方
+line-sanyo-sanin-02: 鳥取 駅の場所の決め方 海 山 温泉
+rail-numbers-04: 鳥取 米子 番号 愛称 言葉の読み 作家 ホーム
+rail-numbers-06: 名古屋 番号 ホーム 数 案内の札
+rail-highest-lowest-03: 名古屋 海 ホーム 案内の札 日本一 高さ
+rail-kyushu-09: 海 日本一 年に数日 祭り 寺と信仰 時刻
+rail-gauge-01: 踏切 線路の幅 名古屋 近鉄 三重 数
+rail-cats-animals-03: 踏切 鹿 動物 近鉄 三重 音
+rail-cats-animals-08: 鹿 動物 レール 鉄
+rail-cats-animals-01: 踏切 動物 レール カメ 線路の下 水
+line-parts-06: 動物 持ち込み きまり 虫 時刻表
+rail-oldest-02: 動物 持ち込み きまり 明治 きっぷ 開業のころ 横浜
+rail-tickets-06: きっぷ 明治 開業のころ 外国 イギリス 大きさ
+line-words-03: 明治 開業のころ 時刻表 時刻 言葉の読み 横浜
+rail-clocks-02: 時刻表 時刻 数 文字 言葉の読み
+line-electric-01: 京都 路面電車 明治 走る人 少年
+rail-trams-02: 京都 路面電車 明治 水 琵琶湖疏水 運休
+line-incline-01: 京都 琵琶湖疏水 水 坂 ケーブルカー 船
+rail-chubu-02: 坂 ケーブルカー 富山 山 レール 車輪
+line-kurobe-03: 富山 山 レール 雪 橋 運休
+rail-snow-01: 雪 青森 明治 木と草 風
+rail-trams-04: 雪 路面電車 木と草 北海道 数
+rail-trams-05: 路面電車 木と草 九州 線路の下 火山 水
+rail-bells-07: 九州 音 発車の合図 曲 人の名前 城
+rail-bells-05: 音 ホーム 鳥 目の不自由な人 発車の合図
+rail-colours-03: 色 鳥 山手線 東京 名前の由来
+rail-colours-01: 色 東京 地下鉄 外国 銀座線
+rail-subway-06: 東京 地下鉄 銀座線 郵便 開業のころ 荷物
+rail-subway-01: 大阪 地下鉄 荷物 動物 牛 車両の搬入
+rail-subway-11: 大阪 東京 地下鉄 車両の搬入 穴
+rail-monorail-05: 坂 ぶら下がる 海 横浜 トンネル 愛称
+rail-sea-01: 海 横浜 歩いて行けない ホーム 改札 橋
+rail-remote-02: 歩いて行けない 山 動物 ダム 静岡 駅が無い
+line-iida-05: 歩いて行けない 橋 山 飯田線 長野 天竜川
+line-iida-03: 飯田線 長野 遠回り 線路の形 走る人 坂
+line-kintetsu-01: 駅の建物 三重 近鉄 高さ 塔
+line-sanyo-sanin-09: 鳥取 米子 レール イギリス 明治 古い物の使い直し ホーム
+line-sanyo-sanin-10: 橋 明治 古い物の使い直し 引っ越し ホーム
+line-hakone-06: 橋 明治 古い物の使い直し イギリス 引っ越し 天竜川 静岡 坂
+line-tokaido-05: 橋 明治 古い物の使い直し イギリス 岐阜 道路になった
+# ここから下は、2026-12-25 の裏取りで集めた話 (projects/_ideas/railway-road-second-source/ledger の id)。
+sound-joint-01: 音 トンネル レール 青森 北海道 海
+sound-joint-03: 音 冬の夜 風
+sound-crossing-01: 踏切 音 開業のころ 鐘
+sound-crossing-03: 踏切 音 鐘 曲
+sound-signal-01: 音 鳥 信号 目の不自由な人 道路
+habit-inside-line-02: 目の不自由な人 ホーム 大阪 点字ブロック
+habit-inside-line-03: 点字ブロック 目の不自由な人 色 東京
+sound-bell-01: 発車の合図 曲 東京 音 山手線
+sound-bell-02: 発車の合図 曲 東京 音 鐘 寺と信仰
+sound-bell-03: 発車の合図 曲 音 京都 大阪
+smell-station-01: 九州 ホーム 駅弁 声
+smell-station-02: 食べ物 そば 長野 明治 開業のころ
+smell-station-03: 食べ物 そば ホーム 城
+road-minamidaito-02: 信号 色 島 年に数日 海
+trend-hands-01: 信号 声 目の不自由な人 運転士
+habit-women-seat-01: 電車の中 つり革 形
+habit-women-seat-03: 電車の中 色 新幹線 布 東京
+habit-women-seat-04: 電車の中 つり革 形 東京 大阪
+trend-ballast-01: 線路の石 線路の下 音
+trend-ballast-03: 線路の石 雪 新幹線 運休
+trend-old-rails-04: レール 新幹線 荷物

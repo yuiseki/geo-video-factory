@@ -6,7 +6,7 @@ stories = load((Path(__file__).parent / "stories.txt").read_text())
 
 
 def test_stories():
-    assert set(ORDER) == set(stories)
+    assert {s for g in ORDER.values() for s in g} == set(stories)
     for slug, (title, rows) in stories.items():
         lines = [r for r in rows if isinstance(r, str)]
         assert title and len(lines) >= 10, slug
@@ -21,7 +21,7 @@ def test_misread_words():
     """VOICEVOX が読み違えた語は、必ず読みを指定する。"""
     for _, rows in stories.values():
         for line in (r for r in rows if isinstance(r, str)):
-            for word in ("黄色", "小倉", "回送列車", "西和賀町"):  # おうしょく、おぐら、かい・そう、に・しわが
+            for word in ("黄色", "小倉", "回送列車", "西和賀町", "作り手"):  # おうしょく、おぐら、かい・そう、に・しわが、つくりしゅ
                 assert word not in spoken(line), line
 
 

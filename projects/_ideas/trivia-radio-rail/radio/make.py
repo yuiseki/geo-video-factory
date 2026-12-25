@@ -1,7 +1,7 @@
 """雑学の話を、ラジオのように聴ける音声にする。1 話 1 ファイルなので、並べ替えは ORDER を変えるだけ。
 
 VOICEVOX の四国めたん「ノーマル」(ID 2) を使う。「ゆっくり」という声は無いので、話す速さと間の長さで作る。
-使い方: python3 make.py kana (読みを見る) / python3 make.py (ふつうの速さで out/ に書き出す) / python3 make.py slow
+使い方: python3 make.py kana (読みを見る) / python3 make.py (ふつうの速さで out/ に書き出す) / python3 make.py slow。組を選ぶなら python3 make.py normal sounds
 """
 
 import hashlib
@@ -21,7 +21,7 @@ API = os.getenv("VOICEVOX_URL", "http://localhost:50021")
 RATE, SPEAKER = 24000, 2
 SPEEDS = {"normal": (1.0, 1.0), "slow": (0.85, 1.4)}  # 話す速さ、間の倍率
 GAP = 0.35  # セリフの間 (秒)
-ORDER = ["kanmon", "hottoyuda", "nagoya9"]
+ORDER = {"first": ["kanmon", "hottoyuda", "nagoya9"], "sounds": ["crossing", "shinjuku", "birds"]}  # 続けて聴く組
 
 
 def load(text):
@@ -99,11 +99,13 @@ if __name__ == "__main__":
                     print(query(r)["kana"])
         sys.exit()
     (HERE / "out").mkdir(exist_ok=True)
-    for name in sys.argv[1:] or ["normal"]:
-        speed, stretch = SPEEDS[name]
-        made = {s: story(stories[s][1], speed, stretch) for s in ORDER}
-        for i, s in enumerate(ORDER, 1):
-            mp3(HERE / f"out/{i}-{s}-{name}.mp3", made[s])
+    name = (sys.argv[1:] or ["normal"])[0]
+    speed, stretch = SPEEDS[name]
+    for group in sys.argv[2:] or ORDER:
+        order = ORDER[group]
+        made = {s: story(stories[s][1], speed, stretch) for s in order}
+        for i, s in enumerate(order, 1):
+            mp3(HERE / f"out/{group}-{i}-{s}-{name}.mp3", made[s])
             print(name, s, f"{len(made[s]) / RATE:.1f} 秒", flush=True)
-        joined = [x for s in ORDER for x in (made[s], chime())][:-1]
-        mp3(HERE / f"out/all-{name}.mp3", np.concatenate(joined))
+        joined = [x for s in order for x in (made[s], chime())][:-1]
+        mp3(HERE / f"out/{group}-all-{name}.mp3", np.concatenate(joined))

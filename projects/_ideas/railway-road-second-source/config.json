@@ -1,0 +1,27 @@
+{
+  "fields": [
+    "subject",
+    "q",
+    "text",
+    "url",
+    "source",
+    "quotes",
+    "kind",
+    "radio"
+  ],
+  "group_fields": {},
+  "kinds": [
+    "一次",
+    "二次"
+  ],
+  "text_chars": [
+    60,
+    400
+  ],
+  "forbid": "—|遊郭|心中|自殺|脱線事故|空襲",
+  "review": "日本一|世界一|日本初|世界初|唯一|最古|最初|初めて",
+  "similar": 0.55,
+  "known": [
+    "known.txt"
+  ]
+}
