@@ -7,7 +7,7 @@ def test_stories():
 
     assert len(stories) == 29 and "reach-moon" in HELD
     assert all(r[2] == "-" for _, rows in every.values() for r in rows)  # 日時は schedule.tsv だけに書く
-    assert not set(schedule) & set(stock)
+    assert set(schedule) & set(stock) <= set(ideas)  # 在庫から出す回にも、題材と仮説を書く
     for title, rows in every.values():
         assert title.endswith("？") and len(title) <= 40
         assert len(rows) == 6 and all(len(r) == 3 for r in rows), title
@@ -50,7 +50,7 @@ def test_schedule():
                 assert r["time"] > LONG_AT[day], r["title"]
     assert sum(count.values()) == len(schedule)  # 予定の表の回は、どれかの計画書に 1 回ずつ載る
     assert count.pop(22) == 1 and max(count.values()) <= 10
-    assert [len(items(d)) for d in (NIGHT, "2026-12-24", "2026-12-25", NEXT)] == [2, 10, 10, 10]
+    assert [len(items(d)) for d in (NIGHT, "2026-12-24", "2026-12-25", NEXT, "2026-12-27")] == [2, 10, 10, 10, 10]
 
 
 def test_ideas():
@@ -179,7 +179,7 @@ def test_terrain():
         assert bool(used) == (k in TERRAIN), (k, used)
         if TERRAIN.get(k) == "緑と茶":
             assert used <= set(r.TINTED), (k, used)
-    assert set(TERRAIN) <= set(TAGS | LATER) and len(all_) == len(TAGS)
+    assert set(TERRAIN) <= set(TAGS | LATER) | {s.split("/")[1] for s in ideas} and len(all_) == len(TAGS)
 
 
 def test_quantity():

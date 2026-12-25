@@ -1,0 +1,233 @@
+[
+  {
+    "order": 1,
+    "slug": "longest-road-tunnels/just-under-5000",
+    "title": "静岡と山梨の間のトンネルは、なぜ4999メートル？",
+    "time": "10:00",
+    "at": "2026-12-27T10:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道路の決まりごとの話が強い",
+      "theme": "道路のトンネル",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "department-store-towns/village-department-store",
+    "title": "長野県の人口8400人の村に、なぜデパートがある？",
+    "time": "11:00",
+    "at": "2026-12-27T11:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "毎日の買い物の、意外な場所の話が強い",
+      "theme": "デパート",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 3,
+    "slug": "shinkansen-station-offset/gifu-hashima",
+    "title": "岐阜羽島駅は、なぜ岐阜駅から12キロも離れている？",
+    "time": "12:00",
+    "at": "2026-12-27T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線は、駅が街から離れた理由の話でも強い",
+      "theme": "新幹線の駅の場所",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "vanished-ballparks/korakuen-five",
+    "title": "1950年の後楽園球場は、いくつの球団のホームだった？",
+    "time": "13:00",
+    "at": "2026-12-27T13:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "昭和のプロ野球の話が強い",
+      "theme": "昔の野球場",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": true,
+      "principles": [
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "vanished-monorails/himeji-station-in-building",
+    "title": "姫路のモノレールは、なぜビルの中に駅があった？",
+    "time": "14:00",
+    "at": "2026-12-27T14:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "鉄道は、線の形でなく変わった駅の話でも強い",
+      "theme": "変わった駅",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "nearest-empty-land-tokyo/tanzawa-coral",
+    "title": "神奈川県の丹沢の山から、なぜサンゴの化石が出る？",
+    "time": "15:00",
+    "at": "2026-12-27T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "山と海の成り立ちの話が強い",
+      "theme": "山の成り立ち",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "national-routes-in-order/route58-sea",
+    "title": "沖縄へ行く国道58号は、なぜ7割が海の上？",
+    "time": "16:00",
+    "at": "2026-12-27T16:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道は、地図の線のふしぎな形の話が強い",
+      "theme": "海の上の国道",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "tokyo-tower-reach/shinjuku-shadow",
+    "title": "新宿に高層ビルが建つと、なぜ中野区のテレビが映りにくくなった？",
+    "time": "17:00",
+    "at": "2026-12-27T17:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "昭和の暮らしの困りごとの話が強い",
+      "theme": "テレビの電波",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "shinkansen-detours/ibaraki-pass",
+    "title": "東北新幹線は茨城県を10キロも走るのに、なぜ駅が1つも無い？",
+    "time": "18:00",
+    "at": "2026-12-27T18:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線が通り過ぎる県の話が強い",
+      "theme": "駅の無い県",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 10,
+    "slug": "watershed-japan/biwa-rain",
+    "title": "琵琶湖の北の山の雨は、なぜ5キロ先の日本海へ行かない？",
+    "time": "20:00",
+    "at": "2026-12-27T20:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "山と川の、見えない境目の話が強い",
+      "theme": "雨の分かれ目",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  }
+]

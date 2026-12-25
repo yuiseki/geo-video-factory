@@ -37,7 +37,7 @@ later = load("stories-26.txt")  # 昔の道、鉄道、街の成り立ちの 8 �
 stock = load("stories-stock.txt")  # 新幹線の在庫 4 本
 every = stories | later | stock
 schedule = read_schedule()
-ideas = {s: r for s, r in schedule.items() if s not in every}  # ../shorts-ideas で作った回。題材と仮説は予定の表に書く
+ideas = {s: r for s, r in schedule.items() if s not in stories | later}  # ../shorts-ideas と stories-stock.txt の回。題材と仮説は予定の表に書く
 
 if __name__ == "__main__":
     for slug, (_, rows) in every.items():

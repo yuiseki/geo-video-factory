@@ -19,11 +19,11 @@ from voices import ideas, schedule
 
 base = Path("../../../../_release/_shorts")
 NIGHT, NEXT, TRIAL = "2026-12-22-midnight", "2026-12-26", "2027-01-building3d"
-DAYS = (NIGHT, "2026-12-23", "2026-12-24", "2026-12-25", NEXT, TRIAL)
+DAYS = (NIGHT, "2026-12-23", "2026-12-24", "2026-12-25", NEXT, "2026-12-27", TRIAL)
 DRAWN = "新しく描いた"
 FORMS = (("なぜ", "なぜ"), ("もしも", "もしも"), ("", "数量"))
 ALL = TAGS | LATER | {s.split("/")[1]: (r["題材"], next(f for w, f in FORMS if w in r["題"]), DRAWN, None) for s, r in ideas.items()}
-LONG_AT = {"2026-12-23": "19:00", "2026-12-24": "19:00", "2026-12-25": "17:00"}
+LONG_AT = {"2026-12-23": "19:00", "2026-12-24": "19:00", "2026-12-25": "17:00", "2026-12-27": "19:00"}
 
 
 def plan_of(at):
