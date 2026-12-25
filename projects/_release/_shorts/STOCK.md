@@ -1,17 +1,17 @@
 # ショート動画のストックの台帳
 
-2026-12-25 15:17 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 15:03 の記録による。
+2026-12-25 19:03 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 18:04 の記録による。
 
 |段階|本数|
 |---|---|
 |完成、公開日なし (いつでも出せる)|270|
 |完成、1 月の建物 3D の比較用|8|
-|完成、公開日あり|24|
-|完成、予定の時刻を過ぎて公開の記録が無い|0|
-|問い、数字は確認済み (次に作れる)|13|
+|完成、公開日あり|21|
+|完成、予定の時刻を過ぎて公開の記録が無い|1|
+|問い、数字は確認済み (次に作れる)|20|
 |問い、計算し直しが要る|34|
 
-ほかに、公開済み 59 本、出さないと決めた 1 本。
+ほかに、公開済み 61 本、出さないと決めた 1 本。
 
 ## 完成、公開日なし (270 本)
 
@@ -290,15 +290,12 @@
 |[700人以上が住むのに、なぜ子どもが1人もいない1キロ四方がある？](youngest-town/no-children-1km/video.mp4)|なぜ|[題](youngest-town/no-children-1km/title.md)・[概要](youngest-town/no-children-1km/description.txt)|仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。|
 |[日本でいちばん若い1キロ四方に住む人は、平均何歳？](youngest-town/youngest-1km/video.mp4)|数量|[題](youngest-town/youngest-1km/title.md)・[概要](youngest-town/youngest-1km/description.txt)|仮説 F|
 
-## 完成、公開日あり (24 本)
+## 完成、公開日あり (21 本)
 
 計画書で日時が決まっている動画です。
 
 |予定|タイトル|型|テキスト|覚え|
 |---|---|---|---|---|
-|12-25 16:00|[徳島県と佐賀県には、なぜ民放のテレビ局が1つしか無い？](tv-stations-by-prefecture/zero-or-180/video.mp4)|なぜ|[題](tv-stations-by-prefecture/zero-or-180/title.md)・[概要](tv-stations-by-prefecture/zero-or-180/description.txt)|180 件がまとまらなかった中身は、公的な資料に無い。個々の会社の話にしない|
-|12-25 18:00|[今夜7時、地球に日付はいくつある？](christmas-timezone/three-dates/video.mp4)|数量|[題](christmas-timezone/three-dates/title.md)・[概要](christmas-timezone/three-dates/description.txt)||
-|12-25 19:00|[屋根のあるアーケード商店街は、なぜ西日本に多い？](arcade-shopping-streets/arcade-west/video.mp4)|なぜ|[題](arcade-shopping-streets/arcade-west/title.md)・[概要](arcade-shopping-streets/arcade-west/description.txt)|理由は研究者の説で、確定していない。2021年の一覧は個人のサイト。|
 |12-25 20:00|[地球のクリスマスは、なぜ24時間で終わらない？](christmas-timezone/hours-49/video.mp4)|なぜ|[題](christmas-timezone/hours-49/title.md)・[概要](christmas-timezone/hours-49/description.txt)||
 |12-26 10:00|[東京の高島平団地は、なぜ日本一の大きさになった？](largest-in-the-orient-danchi/takashimadaira/video.mp4)|なぜ|[題](largest-in-the-orient-danchi/takashimadaira/title.md)・[概要](largest-in-the-orient-danchi/takashimadaira/description.txt)|日本一は戸数で比べた時|
 |12-26 11:00|[米原と京都の間には、なぜ68キロも新幹線の駅がない？](shinkansen-detours/tokaido-gap/video.mp4)|なぜ、新幹線|[題](shinkansen-detours/tokaido-gap/title.md)・[概要](shinkansen-detours/tokaido-gap/description.txt)||
@@ -321,11 +318,13 @@
 |12-27 19:00|[沖縄へ行く国道58号は、なぜ7割が海の上？](national-routes-in-order/route58-sea/video.mp4)|なぜ|[題](national-routes-in-order/route58-sea/title.md)・[概要](national-routes-in-order/route58-sea/description.txt)||
 |12-27 20:00|[琵琶湖の北の山の雨は、なぜ5キロ先の日本海へ行かない？](watershed-japan/biwa-rain/video.mp4)|なぜ|[題](watershed-japan/biwa-rain/title.md)・[概要](watershed-japan/biwa-rain/description.txt)||
 
-## 完成、予定の時刻を過ぎた (0 本)
+## 完成、予定の時刻を過ぎた (1 本)
 
 公開したばかりで記録がまだの物か、出していない物です。次の記録のあとに作り直すと分かります。
 
-ありません。
+|予定|タイトル|型|テキスト|覚え|
+|---|---|---|---|---|
+|12-25 19:00|[屋根のあるアーケード商店街は、なぜ西日本に多い？](arcade-shopping-streets/arcade-west/video.mp4)|なぜ|[題](arcade-shopping-streets/arcade-west/title.md)・[概要](arcade-shopping-streets/arcade-west/description.txt)|理由は研究者の説で、確定していない。2021年の一覧は個人のサイト。|
 
 ## 完成、1 月の建物 3D の比較用 (8 本)
 
@@ -342,13 +341,13 @@
 |[今の東京23区と江戸の町人地、混んでいたのはどっち？](tokyo-flat-or-tall/edo-density/video.mp4)|—|[題](tokyo-flat-or-tall/edo-density/title.md)・[概要](tokyo-flat-or-tall/edo-density/description.txt)||
 |[高層ビルが並ぶ東京23区、平均すると何階建て？](tokyo-flat-or-tall/low-tokyo/video.mp4)|数量|[題](tokyo-flat-or-tall/low-tokyo/title.md)・[概要](tokyo-flat-or-tall/low-tokyo/description.txt)||
 
-## 問い、数字は確認済み (13 件)
+## 問い、数字は確認済み (20 件)
 
 次に作る候補です。題は仮です。
 
 |番号|題材|問い|答え|型|根拠|
 |---|---|---|---|---|---|
-|n-03|新幹線|九州新幹線は、福岡県を出て佐賀県に入り、なぜまた福岡県に戻る？|佐賀県の中は 11.7 km (新鳥栖駅)。理由は未確認。状態: 確認済み (理由はまだ)|なぜ、新幹線|prep26.py stock|
+|n-03|新幹線|九州新幹線は、福岡県を出て佐賀県に入り、なぜまた福岡県に戻る？|博多と久留米は直線で結んでも約 12 km が佐賀県。福岡県の中だけなら約 34 km|なぜ、新幹線|_ideas/line-shapes|
 |n-04|新幹線|北海道新幹線は、青森県の中を何キロ走る？|陸の上で 57.9 km。海の下を青森県に入れると 80.9 km。北海道の中は 67 km。数え方を画面に書く|数量、新幹線|prep26.py stock|
 |n-05|新幹線|東海道新幹線は、岐阜県の中を何キロ走る？|31 km。駅は岐阜羽島の 1 つ|数量、新幹線|prep26.py stock|
 |n-06|道|舗装された道が月に届く長さになったのは、何年？|1976 年度。アポロ 11 号の月着陸の 7 年後|数量|公開済みの長編から (roads-to-the-moon)|
@@ -361,6 +360,13 @@
 |t2-09|駅と線路|半径 1 km に 6.7 万人が住むのに、1 日 647 人しか使わない駅は、どこ？|大阪の南海の汐見橋駅 (乗降客数は 2022 年度、人口は 2020 年)|—|stage2/t2.md|
 |t4-02|県と市|人が 1 人も住んでいない土地がいちばん少ない県は、東京でも大阪でもなく千葉県。何 % ？|千葉県 (約 14%)。2 位の茨城県 (約 15%) と差が小さい。「東京都の 4 分の 1 は、人が 1 人も住んでいない」(約 26%) のほうが確か|数量|stage2/t4.md|
 |t3-05|道と県境|海が無い 8 つの県のうち、海までいちばん近い県はどこ？|滋賀県。敦賀湾まで約 5 km (測り方で 4.7〜5.7)。いちばん遠いのは群馬県で約 58 km|—|stage2/t3.md|
+|ls-01|道すじの形|岩手県の大船渡線は、なぜ四角く遠回りしている？|直線 8.1 km を 26.1 km。1926 年の国会で鉄道省が「四角の三辺」と認め、客と荷物が多いからと説明|なぜ|_ideas/line-shapes|
+|ls-03|道すじの形|北海道の函館本線は、なぜ8の字になっている？|坂のゆるい線路を 1945 年と 1966 年に足した。状態: 確認済み (年と坂は公的な資料で)|なぜ|_ideas/line-shapes|
+|ls-04|道すじの形|中央本線は、なぜ辰野まで16キロも遠回りしていた？|27.7 km が 1983 年の塩嶺トンネルで 11.7 km に。伊藤大八の話は言い伝え|なぜ|_ideas/line-shapes|
+|ls-05|道すじの形、東京|丸ノ内線は、なぜ池袋から新宿まで4倍も遠回りする？|直線 4.3 km を 16.7 km。2 つの駅から都心へ運ぶ線だから|なぜ|_ideas/line-shapes|
+|ls-06|道すじの形、東京|山手線は、なぜ縦に長い？|南北 13.7 km、東西 7.3 km。南北の幹線を結ぶ線路が始まりで、輪は 1925 年|なぜ|_ideas/line-shapes|
+|ls-07|道すじの形、東京|首都高は、なぜ都心をぐるりと囲む輪になった？|1959 年の計画は輪 1 本と放射 8 本、71 km。状態: 確認済み (輪にした理由はまだ)|なぜ|_ideas/line-shapes|
+|ls-08|道すじの形、東京|中央線は、東中野から立川まで、なぜ一直線？|約 24 km。反対運動と定規の話は裏づけが無く、理由は推定|なぜ|_ideas/line-shapes|
 
 ## 問い、計算し直しが要る (34 件)
 
