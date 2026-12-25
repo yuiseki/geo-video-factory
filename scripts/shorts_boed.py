@@ -16,10 +16,12 @@ from datetime import datetime
 
 import numpy as np
 import shorts_rank as r
-from scipy.special import ndtr, ndtri
+
+sys.path.insert(0, str(r.ROOT / "packages/pipeline"))
+from audience import next_step as core  # noqa: E402
+from audience.next_step import EDGES, Design, at_least_one  # noqa: E402, F401
 
 HERE = r.THEMES.parent
-EDGES = np.log10([2000, 5000, 10000])
 EARLY = 20  # 48 時間の値がまだ無い回は、公開から 20 時間以上の最後の値で代える
 
 
@@ -54,67 +56,14 @@ def matrix(rows, names):
 
 
 def fit(x, y, draws=6000, burn=1000, seed=1):
-    """ギブスサンプリング。返り値は、要素の力 (draws, k) と、ばらつき (draws,)。"""
-    rng = np.random.default_rng(seed)
-    n, k = x.shape
-    low = y < EDGES[0]
-    z, sigma, tau = y.copy(), 0.4, 0.35
-    center = np.r_[3.0, np.zeros(k - 1)]
-    betas, sigmas = [], []
-    for step in range(draws + burn):
-        prior = np.r_[1 / 0.5**2, np.full(k - 1, 1 / tau**2)]
-        cov = np.linalg.inv(np.diag(prior) + x.T @ x / sigma**2)
-        beta = rng.multivariate_normal(cov @ (prior * center + x.T @ z / sigma**2), cov)
-        mean = x @ beta
-        z[low] = mean[low] + sigma * ndtri(np.clip(rng.random(low.sum()) * ndtr((EDGES[0] - mean[low]) / sigma), 1e-12, 1))
-        sigma = math.sqrt((3 * 0.4**2 + ((z - mean) ** 2).sum()) / rng.chisquare(3 + n))
-        tau = math.sqrt((4 * 0.35**2 + (beta[1:] ** 2).sum()) / rng.chisquare(4 + k - 1))
-        if step >= burn:
-            betas.append(beta)
-            sigmas.append(sigma)
-    return np.array(betas), np.array(sigmas)
+    """返り値は、要素の力 (draws, k) と、ばらつき (draws,)。計算は packages/pipeline/audience/next_step.py。"""
+    f = core.fit_groups(x, y, core.one_format_prior(x.shape[1] - 1), np.zeros(len(y), int), EDGES[0], draws, burn, seed)
+    return f.beta, f.sigma[:, 0]
 
 
 def ranks(x, beta, sigma):
     """(標本, 回, 4 つのランク) の確率。"""
-    c = ndtr((EDGES[None, None] - (beta @ x.T)[..., None]) / sigma[:, None, None])
-    c = np.concatenate([np.zeros((*c.shape[:2], 1)), c, np.ones((*c.shape[:2], 1))], 2)
-    return np.clip(np.diff(c, axis=2), 1e-12, 1)
-
-
-def entropy(p):
-    return -(p * np.log2(p)).sum(-1)
-
-
-class Design:
-    """結果をまだ見ていない回を足していくとき、次の 1 本で学べる量を出す。
-
-    足した回の結果を worlds 通り作り、それぞれの事後 (標本の重み) で相互情報量を計算して平均する。
-    """
-
-    def __init__(self, p, worlds=300, seed=2):
-        self.p, self.h = p, entropy(p)
-        rng = np.random.default_rng(seed)
-        self.rng, self.truth = rng, rng.integers(len(p), size=worlds)
-        self.logw = np.zeros((worlds, len(p)))
-        self.bits = 0.0
-
-    def gains(self):
-        w = np.exp(self.logw - self.logw.max(1, keepdims=True))
-        w /= w.sum(1, keepdims=True)
-        mix = np.einsum("wm,mir->wir", w, self.p, optimize=True)
-        return (entropy(np.clip(mix, 1e-12, 1)) - w @ self.h).mean(0)
-
-    def add(self, i, gain=None):
-        self.bits += self.gains()[i] if gain is None else gain
-        u = self.rng.random(len(self.truth))
-        y = (np.cumsum(self.p[self.truth, i], 1) < u[:, None]).sum(1).clip(0, 3)
-        self.logw += np.log(self.p[:, i, :][:, y]).T
-
-
-def at_least_one(p, items):
-    """その日の回のうち、1 本以上が SR になる確率。回どうしの相関も入る。"""
-    return float(1 - np.prod(1 - p[:, items, 3], axis=1).mean())
+    return core.rank_probability(beta @ x.T, sigma[:, None])
 
 
 def valid(days, rules):

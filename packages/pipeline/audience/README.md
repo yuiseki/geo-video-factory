@@ -330,6 +330,62 @@ p(\theta_j) & \text{どちらにも無い (事前分布)}
 - $\bar S_c$: 候補 $c$ の点の平均。報告では $10^6$ 倍 (百万分率) で出す。
 - 候補は $\hat P(c)$ の大きい順に並べ、同じなら $\bar S_c$ の大きい順に並べる。
 
+## 10b. 次の行動: ベイズ最適実験計画
+
+`decide.py` は、空いている枠に入れる企画と、作業の順番を計算で決める。計算の部品は `next_step.py` にあり、`scripts/shorts_boed.py` と共有する。10 節の Thompson sampling とは別の計算で、置き換えてはいない。
+
+### 再生のモデル
+
+動画 $v$ の公開 48 時間後の再生を $n_v$、形式を $\phi(v)$、要素 (`features.tsv` と `long-features.tsv` の値) の有無を $x_{v,k} \in \{0,1\}$ とする。
+
+```math
+z_v = \begin{cases} \log_{10} n_v & \text{Short} \\ \log_{10}(n_v + 1) & \text{長編} \end{cases}
+```
+
+```math
+z_v = \alpha_{\phi(v)} + \delta\, \ell_v e_v + \sum_k x_{v,k}\,(\beta_k + \ell_v \gamma_k) + \varepsilon_v,
+\qquad \varepsilon_v \sim \mathcal{N}(0, \sigma_{\phi(v)}^2)
+```
+
+- $\ell_v$: 長編なら 1。$e_v$: チャンネルの最初の Short より後の公開なら 1。これから出す長編はすべて 1。
+- $\beta_k$: 要素の力。Shorts と長編で共有する。$\gamma_k$: 長編だけのずれ。Shorts の結果は $\beta_k$ を通して長編に伝わる。
+- $\delta$: 最初の Short より後に、長編の届き方が変わった分。原因は表さない。
+- 事前分布: $\alpha_{\mathrm S} \sim \mathcal N(3, 0.5^2)$、$\alpha_{\mathrm L} \sim \mathcal N(1.5, 0.7^2)$、$\delta \sim \mathcal N(0, 0.7^2)$、$\beta_k \sim \mathcal N(0, \tau_\beta^2)$、$\gamma_k \sim \mathcal N(0, \tau_\gamma^2)$。
+- $\sigma^2$ は自由度 3、尺度 $0.4^2$、$\tau^2$ は自由度 4、尺度 $0.35^2$ の逆カイ二乗分布。
+- Shorts の 2,000 回未満と長編の 10 回未満は、その値より低かったことだけを使う (左側打ち切り)。
+- 再生は 48 時間に最も近い値。公開 20 時間以降の値が無い動画と、100 回未満の Short は使わない。古い長編は観測の開始が遅く、48 時間よりずっと後の値を使っている。
+- ギブスサンプリングで $\theta = (\alpha, \delta, \beta, \gamma, \sigma)$ の標本を 4,000 個引く。
+
+### 行動の価値
+
+```math
+r_a(\theta) = u_{\phi(a)}\, \mathbb E[\min(n_a, C_{\phi(a)}) \mid \theta], \qquad
+Q(a) = \underbrace{\mathbb E[r_a(\theta)]}_{\text{前進}} +
+\underbrace{\mathbb E_{y_a}\big[F(\mathbb E[r \mid y_a])\big] - F(\mathbb E[r])}_{\text{学び}}
+```
+
+- $u_\phi$: 1 再生あたりの目標への寄与。9 節の $S$ に、形式ごとの登録率、長編の平均視聴時間、Shorts からの流入率を入れた値。
+- $C$: まれな大当たりだけで順番が決まらないようにする上限。Shorts 100,000 回、長編 10,000 回。
+- $y_a$: 結果の段。Shorts は 2,000、5,000、10,000 回、長編は 10、100、1,000、10,000 回で区切る。
+- $F(m)$: 期限までの残りの枠を、期待値 $m$ の高い順に埋めたときの価値。長編は 1 日 1 本で企画は使い切り、Shorts は 1 日 10 本で同じ型は 1 日 3 本まで。残りの日数は、結果を待つ 2 日を引いて数える。
+- 学びは情報の期待価値である。後の選択を変えない情報の価値は 0 になり、残りの枠が減るほど小さくなる。探索の重みを人が決める必要が無い。
+- 学びを計算するときは、その枠より前に公開する動画の結果はもう分かっているとする。結果はまだ無いので、128 通りの結果を正規近似で作って平均する (`after_pending`)。標本は 800 個に間引く。
+
+### 決め方
+
+1. 枠を日付の順に見て、$Q$ が最大の企画を入れる。1 本決めるたびに計算し直す。
+2. 扱いが「仮」の枠だけを替える。「制作中」と「完成」は動かさない。前の案の $Q$ が最大の 9 割以上なら、前の案を残す。
+3. 扱いが「候補」と「聞く: 理由」の企画を使い、「待つ: 理由」は使わない。「聞く」の企画が選ばれたときと、条件に合う企画が無いときだけ、「お嬢様に聞くこと」に出す。
+4. 作業は、公開日の 2 日前を締め切りとして早い順に並べる。
+
+設定は `<置き場>/policy.json` で変えられる (`horizon`、`per_day`、`safe_per_day`、`lead_days`、`same_theme_per_day`、`quotas`)。
+
+### 限界
+
+- 企画の出来、題、サムネイル、季節、制作の手間は入っていない。要素が同じ企画は同じ点になり、一覧の先にある企画が選ばれる。
+- 長編の観測は少ない。報告の「1 日ずつ隠した試験」で、要素なしの予測に勝っているかを毎回確かめる。ただし $\delta$ は観測を見た後に足したので、長編の試験の値は甘めに出る。
+- 将来の選択は 1 段先までしか考えない。
+
 ## 11. このモデルが置いている仮定
 
 - タグは独立の証拠ではない。タグを 2 つ持つ動画は、2 つのタグのまとめの両方に入る。ただし、1 回の抽選では候補ごとに 1 つのタグしか使わないので、同じ動画を 1 回の点で二度数えることはない。
@@ -398,6 +454,14 @@ cd packages/pipeline
 D=../../tmp/.cache/badm
 systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% -- python3 -m audience.badm --data "$D" --out "$D/report-$(date +%Y%m%d).md" --analysis-out "$D/analysis.json" --seed 0
 ```
+
+4. 次の行動を決める。`--write` を付けると `projects/_release/long-plan.tsv` の「仮」の枠を書き換える。
+
+```
+python3 -m audience.decide --data "$D" --release ../../projects/_release --out "$D/next-action.md" --write
+```
+
+新しい動画と企画の要素は、結果を見る前に `long-features.tsv` か `_shorts/features.tsv` に書く。長編の制作を始めたら `long-plan.tsv` の扱いを「制作中」にする。
 
 `--seed` を渡すと抽選を再現できる。`--draws` で抽選の回数 $K$ を変えられる。
 
