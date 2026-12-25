@@ -96,6 +96,14 @@ class CompletionRateTests(unittest.TestCase):
                         _read_snapshots(Path(tmp))
 
 
+    def test_a_completion_rate_only_record_is_not_an_observation(self) -> None:
+        # Stored data must not satisfy a mandatory point: the next
+        # snapshot still owes the views reading (2026-12-24).
+        snaps = [Snapshot(T0, {}, {"S": {"completion_rate": 0.49}}),
+                 Snapshot(T0 + timedelta(hours=1), {}, {"S": {"views": 1200}})]
+        self.assertEqual(observe.observed_times(snaps), {"S": [T0 + timedelta(hours=1)]})
+
+
 class LatestStateTests(unittest.TestCase):
     def test_each_value_comes_from_the_newest_record_that_has_it(self) -> None:
         snaps = [
@@ -140,8 +148,11 @@ class LatestStateTests(unittest.TestCase):
         self.assertAlmostEqual(badm.watch_hours_fast(badm.Data(videos, [snap])), 13.5)
 
     def test_observed_times_list_the_reads_of_each_video(self) -> None:
-        snaps = [Snapshot(T0, {}, {"A": {"views": 1}}), Snapshot(T0 + timedelta(hours=1), {}, {"A": {}, "B": {}})]
-        self.assertEqual(observe.observed_times(snaps), {"A": [T0, T0 + timedelta(hours=1)], "B": [T0 + timedelta(hours=1)]})
+        # Only a record carrying views counts as a read; an entry
+        # without the mandatory core field does not (2026-12-24).
+        snaps = [Snapshot(T0, {}, {"A": {"views": 1}}),
+                 Snapshot(T0 + timedelta(hours=1), {}, {"A": {}, "B": {"views": 2}})]
+        self.assertEqual(observe.observed_times(snaps), {"A": [T0], "B": [T0 + timedelta(hours=1)]})
 
     def test_public_subscribers_win_only_when_they_were_read_later(self) -> None:
         studio = [Snapshot(T0 + timedelta(hours=1), {"subscribers": 20}, {})]

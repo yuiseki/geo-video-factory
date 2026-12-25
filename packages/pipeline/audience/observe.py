@@ -114,11 +114,18 @@ def public_interval_minutes(age_hours: float) -> int:
 
 
 def observed_times(snapshots) -> dict[str, list[datetime]]:
-    """Video id to the taken_at of every Studio record that read it."""
+    """Video id to the taken_at of every Studio record that read it.
+
+    An entry counts only when it carries views, the mandatory core
+    field. A partial record holding only completion_rate is stored
+    data, not a mandatory-point observation, so it never suppresses
+    the next reading of views and the other mandatory fields.
+    """
     seen: dict[str, list[datetime]] = {}
     for snap in snapshots:
-        for vid in snap.videos:
-            seen.setdefault(vid, []).append(snap.taken_at)
+        for vid, vals in snap.videos.items():
+            if isinstance(vals, dict) and "views" in vals:
+                seen.setdefault(vid, []).append(snap.taken_at)
     return seen
 
 
