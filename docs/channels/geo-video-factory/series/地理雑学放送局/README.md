@@ -31,15 +31,15 @@
 
 ## 段階ごとの通過条件
 
-- Exploration: 使う話を全部、原文で確かめてある。公開済みの回と、同じ話が重ならない。
+- Exploration: 使う話を全部、原文で確かめてある。このシリーズの公開済みの回と、同じ話が重ならない。ショートで使った題材は使い回してよい (お嬢様、2026-12-25)。ただし、使い回す話も原文で確かめる。
 - Prototyping: 冒頭と最初の数話を声にして、次の 3 つを試す。画面を見ずに聴く、途中から聴く、話の切れ目をまたいで聴く。
 - Review: 通しで聴いて、急な音量差、画面が頼りの語り、同じ言い回しの繰り返しが無い。
 
 ## 材料
 
 - 鉄道、道路、地名: `projects/_ideas/sleep-rail-road-names/`
-- 鉄道の回の候補 (46 話): `projects/_ideas/trivia-radio-rail/`
-- 道路の回の候補 (51 話): `projects/_ideas/trivia-radio-road/`
+- 鉄道の回の候補 (50 話): `projects/_ideas/trivia-radio-rail/`
+- 道路の回の候補 (50 話): `projects/_ideas/trivia-radio-road/`
 - 日本の地理: `projects/_ideas/sleep-geo-trivia-100/`
 
 フォルダの名前は前の呼び方のまま残す。最初の回の候補は、鉄道と道路。Shorts で題材の手がかりがあるため。比べ方は [長編に時間を使う理由を探す](../../../../plans/long-form-choice.md) にある。
