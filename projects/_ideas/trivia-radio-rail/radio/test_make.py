@@ -1,0 +1,22 @@
+from pathlib import Path
+
+from make import ORDER, load, spoken
+
+stories = load((Path(__file__).parent / "stories.txt").read_text())
+
+
+def test_stories():
+    assert set(ORDER) == set(stories)
+    for slug, (title, rows) in stories.items():
+        lines = [r for r in rows if isinstance(r, str)]
+        assert title and len(lines) >= 10, slug
+        assert isinstance(rows[0], str) and isinstance(rows[-1], str)  # 前後の間は make.py が付ける
+        for line in lines:
+            assert not set("{|}") & set(spoken(line)), line
+            for word in ("この地図", "画面", "ご覧", "こちらの図", "前の話", "次の話"):  # 画面と前後の話に頼らない
+                assert word not in line, line
+
+
+def test_spoken():
+    assert spoken("{小倉|コクラ}に着く") == "コクラに着く"
+    assert load("# 覚え\na 題\n一行\n(0.5)\n") == {"a": ("題", ["一行", 0.5])}
