@@ -1,0 +1,10 @@
+博多駅から沖縄のモノレールの那覇空港駅へは約861km、東京駅へは約887km。直線距離を丸める前に差を求めると、那覇空港駅が約27km近くなります。
+
+駅の位置は代表点。直線距離は測地線の長さ。実際の交通経路の長さや所要時間は比較していません。
+
+出典・素材
+国土交通省「国土数値情報（鉄道）2025年」加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

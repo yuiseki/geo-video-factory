@@ -1,0 +1,10 @@
+東京湾に面する横浜と、日本海側の鳥取。横浜駅と鳥取駅の直線距離は約490kmですが、鳥取駅は横浜駅より約3km北にあるだけです。
+
+駅の位置は代表点。直線距離は測地線の長さ。東西差は最初の駅の緯度で、南北差は同じ経度にそろえて換算。北が上です。
+
+出典・素材
+国土交通省「国土数値情報（鉄道）2025年」加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts

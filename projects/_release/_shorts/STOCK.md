@@ -1,10 +1,10 @@
 # ショート動画のストックの台帳
 
-2026-12-26 05:18 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 20:03 の記録による。
+2026-12-26 05:32 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 20:03 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|224|
+|完成、公開日なし (いつでも出せる)|244|
 |完成、1 月の建物 3D の比較用|8|
 |完成、公開日あり|90|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
@@ -13,7 +13,7 @@
 
 ほかに、公開済み 63 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (224 本)
+## 完成、公開日なし (244 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -146,6 +146,26 @@
 |[東京か大阪から夜行列車で朝に着ける県庁の街は、いくつある？](night-train-network/night-cities/video.mp4)|数量|[題](night-train-network/night-cities/title.md)・[概要](night-train-network/night-cities/description.txt)|昔の時刻は個人の転記。公開の前に、元の時刻表と照合するのが望ましい。last-train-reach の Shorts と近い時期に出さない。|
 |[新幹線が1つの駅にとまると、何分おそくなる？](planned-shinkansen-stations/one-stop/video.mp4)|数量、新幹線|[題](planned-shinkansen-stations/one-stop/title.md)・[概要](planned-shinkansen-stations/one-stop/description.txt)|3〜4 分は、地図動画の制作側の計算。概要欄に条件あり。|
 |[新幹線の駅を町に1つ造るには、いくらかかる？](planned-shinkansen-stations/station-price/video.mp4)|数量、新幹線|[題](planned-shinkansen-stations/station-price/title.md)・[概要](planned-shinkansen-stations/station-price/description.txt)||
+|[千葉駅から安房鴨川駅、東西のずれは何キロ？](rail-atlas/boso/video.mp4)|数量|[題](rail-atlas/boso/title.md)・[概要](rail-atlas/boso/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+|[中央線で新宿から甲府へ、南北には何キロ移動する？](rail-atlas/chuo/video.mp4)|数量|[題](rail-atlas/chuo/title.md)・[概要](rail-atlas/chuo/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+|[横浜駅と鳥取駅、南北には何キロ離れている？](rail-atlas/coast/video.mp4)|数量|[題](rail-atlas/coast/title.md)・[概要](rail-atlas/coast/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
+|[江ノ電の線路をまっすぐ伸ばすと、鎌倉を何キロ通り過ぎる？](rail-atlas/enoden/video.mp4)|数量|[題](rail-atlas/enoden/title.md)・[概要](rail-atlas/enoden/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+|[函館駅から青森と札幌、直線で何キロ違う？](rail-atlas/ferry/video.mp4)|数量|[題](rail-atlas/ferry/title.md)・[概要](rail-atlas/ferry/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
+|[函館から小樽回りで札幌へ、線路は直線の何倍？](rail-atlas/hakodate/video.mp4)|数量|[題](rail-atlas/hakodate/title.md)・[概要](rail-atlas/hakodate/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+|[北海道新幹線、新青森と新函館北斗は東西に何キロずれる？](rail-atlas/hokkaido/video.mp4)|数量、新幹線|[題](rail-atlas/hokkaido/title.md)・[概要](rail-atlas/hokkaido/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+|[東京駅から新潟駅と名古屋駅、距離の差は何キロ？](rail-atlas/inland/video.mp4)|数量|[題](rail-atlas/inland/title.md)・[概要](rail-atlas/inland/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
+|[新大阪駅と三重県の津駅は、直線で何キロ離れている？](rail-atlas/ise/video.mp4)|数量|[題](rail-atlas/ise/title.md)・[概要](rail-atlas/ise/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
+|[博多駅から那覇空港駅と東京駅、直線距離は何キロ違う？](rail-atlas/island/video.mp4)|数量|[題](rail-atlas/island/title.md)・[概要](rail-atlas/island/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
+|[上越新幹線、高崎のほぼ真北にある新潟まで何キロ？](rail-atlas/joetsu/video.mp4)|数量、新幹線|[題](rail-atlas/joetsu/title.md)・[概要](rail-atlas/joetsu/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+|[九州新幹線、博多と鹿児島中央は東西に何キロ離れている？](rail-atlas/kyushu/video.mp4)|数量、新幹線|[題](rail-atlas/kyushu/title.md)・[概要](rail-atlas/kyushu/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+|[銀座線を渋谷から浅草までまっすぐにしたら、何キロ縮む？](rail-atlas/metro/video.mp4)|数量|[題](rail-atlas/metro/title.md)・[概要](rail-atlas/metro/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+|[東京駅から札幌と博多、直線距離は何キロ違う？](rail-atlas/north/video.mp4)|数量|[題](rail-atlas/north/title.md)・[概要](rail-atlas/north/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
+|[山陽新幹線は、新大阪から博多まで南へ何キロ下る？](rail-atlas/sanyo/video.mp4)|数量、新幹線|[題](rail-atlas/sanyo/title.md)・[概要](rail-atlas/sanyo/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+|[高松駅から岡山駅と高知駅、直線では何倍違う？](rail-atlas/seto/video.mp4)|数量|[題](rail-atlas/seto/title.md)・[概要](rail-atlas/seto/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
+|[香川から高知まで、土讃線は直線の何倍の長さ？](rail-atlas/shikoku/video.mp4)|数量|[題](rail-atlas/shikoku/title.md)・[概要](rail-atlas/shikoku/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+|[青森駅と函館駅、東西の差は何メートル？](rail-atlas/strait/video.mp4)|数量|[題](rail-atlas/strait/title.md)・[概要](rail-atlas/strait/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
+|[秋田駅と盛岡駅、南北に何キロずれている？](rail-atlas/tohoku/video.mp4)|数量|[題](rail-atlas/tohoku/title.md)・[概要](rail-atlas/tohoku/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
+|[新横浜駅と大宮駅、東西のずれは何メートル？](rail-atlas/twin/video.mp4)|数量|[題](rail-atlas/twin/title.md)・[概要](rail-atlas/twin/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
 |[東海道新幹線は静岡空港の下を通るのに、なぜ駅が無い？](rails/airport-station/video.mp4)|なぜ、新幹線|[題](rails/airport-station/title.md)・[概要](rails/airport-station/description.txt)||
 |[昔の遊園地は、なぜ私鉄の駅のそばに多かった？](railway-amusement-parks/parks-by-rail/video.mp4)|なぜ|[題](railway-amusement-parks/parks-by-rail/title.md)・[概要](railway-amusement-parks/parks-by-rail/description.txt)|36は全国の総数ではない。駅から歩けることが数える条件に入っている。1935年の37社は、会社が届け出た仕事の名で、開いていた証明ではない。|
 |[国の鉄道の連絡船が走った航路は16、JRの船が残るのはいくつ？](railway-ferries/jr-ferry/video.mp4)|数量|[題](railway-ferries/jr-ferry/title.md)・[概要](railway-ferries/jr-ferry/description.txt)|公開の前に、JR の船が宮島だけであることを確かめ直す。|
