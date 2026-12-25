@@ -1,19 +1,19 @@
 # ショート動画のストックの台帳
 
-2026-12-25 19:21 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 19:04 の記録による。
+2026-12-25 19:40 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 19:04 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|270|
+|完成、公開日なし (いつでも出せる)|272|
 |完成、1 月の建物 3D の比較用|8|
 |完成、公開日あり|21|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
-|問い、数字は確認済み (次に作れる)|19|
+|問い、数字は確認済み (次に作れる)|17|
 |問い、計算し直しが要る|34|
 
 ほかに、公開済み 62 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (270 本)
+## 完成、公開日なし (272 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -132,6 +132,8 @@
 |[奈良県は、なぜ11年半も日本地図から消えていた？](landlocked-nara/nara-disappeared/video.mp4)|なぜ|[題](landlocked-nara/nara-disappeared/title.md)・[概要](landlocked-nara/nara-disappeared/description.txt)||
 |[「東洋一」と呼ばれた団地は、日本にいくつある？](largest-in-the-orient-danchi/called-toyo-ichi/video.mp4)|数量|[題](largest-in-the-orient-danchi/called-toyo-ichi/title.md)・[概要](largest-in-the-orient-danchi/called-toyo-ichi/description.txt)|香里は「こうり」と読む。台詞の読みを確かめた|
 |[昭和の「日本一大きい団地」は、10年で何回入れかわった？](largest-in-the-orient-danchi/number-one-race/video.mp4)|数量|[題](largest-in-the-orient-danchi/number-one-race/title.md)・[概要](largest-in-the-orient-danchi/number-one-race/description.txt)|1962年より前は、香里、常盤平、高根台が数え方で入れかわるので、草加松原から数えた|
+|[丸ノ内線は、なぜ池袋から新宿まで3.9倍も遠回りする？](line-shapes/marunouchi/video.mp4)|なぜ|[題](line-shapes/marunouchi/title.md)・[概要](line-shapes/marunouchi/description.txt)|大船渡線の回の後に出す。最後の問いは山手線の回が答える。|
+|[岩手県の大船渡線は、なぜまっすぐの3.2倍も遠回りする？](line-shapes/ofunato/video.mp4)|なぜ|[題](line-shapes/ofunato/title.md)・[概要](line-shapes/ofunato/description.txt)|丸ノ内線の回より先に出す。政治家が曲げた、とは言わない。|
 |[群馬県庁は、まわりの建物の何倍高い？](lonely-towers/gunma-kencho/video.mp4)|数量|[題](lonely-towers/gunma-kencho/title.md)・[概要](lonely-towers/gunma-kencho/description.txt)|建物データの 164.3 m は、公表の高さ (153.8 m) より大きい。公表の高さで割ると 12.4 倍と 17.1 倍。まわりと同じ物差しにするため、データの値どうしで比べた。1.4 km 先のタワーマンションは建物データより新しく、入っていないとみられる|
 |[日本一長い路線バスは、端から端まで何時間かかる？](longest-bus-route/longest-bus-hours/video.mp4)|数量|[題](longest-bus-route/longest-bus-hours/title.md)・[概要](longest-bus-route/longest-bus-hours/description.txt)|2026年11月9日から2027年3月末まで谷瀬の吊り橋のあたりで迂回。6時間32分は迂回の期間中に見た時刻表の値で、画と帯に「2026年12月の時刻表」と入れてある。公開の前に、時刻と所要時間を奈良交通のページで確かめる。|
 |[北海道の新十津川町は、なぜ奈良県の村と同じ名前？](longest-bus-route/shintotsukawa-name/video.mp4)|なぜ|[題](longest-bus-route/shintotsukawa-name/title.md)・[概要](longest-bus-route/shintotsukawa-name/description.txt)|水害で亡くなった人がいる。固定コメントや題で、被害の大きさを面白がる言い方をしない。|
@@ -339,7 +341,7 @@
 |[今の東京23区と江戸の町人地、混んでいたのはどっち？](tokyo-flat-or-tall/edo-density/video.mp4)|—|[題](tokyo-flat-or-tall/edo-density/title.md)・[概要](tokyo-flat-or-tall/edo-density/description.txt)||
 |[高層ビルが並ぶ東京23区、平均すると何階建て？](tokyo-flat-or-tall/low-tokyo/video.mp4)|数量|[題](tokyo-flat-or-tall/low-tokyo/title.md)・[概要](tokyo-flat-or-tall/low-tokyo/description.txt)||
 
-## 問い、数字は確認済み (19 件)
+## 問い、数字は確認済み (17 件)
 
 次に作る候補です。題は仮です。
 
@@ -358,10 +360,8 @@
 |t2-09|駅と線路|半径 1 km に 6.7 万人が住むのに、1 日 647 人しか使わない駅は、どこ？|大阪の南海の汐見橋駅 (乗降客数は 2022 年度、人口は 2020 年)|—|stage2/t2.md|
 |t4-02|県と市|人が 1 人も住んでいない土地がいちばん少ない県は、東京でも大阪でもなく千葉県。何 % ？|千葉県 (約 14%)。2 位の茨城県 (約 15%) と差が小さい。「東京都の 4 分の 1 は、人が 1 人も住んでいない」(約 26%) のほうが確か|数量|stage2/t4.md|
 |t3-05|道と県境|海が無い 8 つの県のうち、海までいちばん近い県はどこ？|滋賀県。敦賀湾まで約 5 km (測り方で 4.7〜5.7)。いちばん遠いのは群馬県で約 58 km|—|stage2/t3.md|
-|ls-01|道すじの形|岩手県の大船渡線は、なぜまっすぐの3.2倍も遠回りする？|直線 8.1 km を 26.1 km。1926 年の国会で鉄道省が「四角の三辺」と認め、客と荷物が多いからと説明|なぜ|_ideas/line-shapes|
 |ls-03|道すじの形|北海道の函館本線は、なぜ8の字になっている？|坂のゆるい線路を 1945 年と 1966 年に足した。状態: 確認済み (年と坂は公的な資料で)|なぜ|_ideas/line-shapes|
 |ls-04|道すじの形|中央本線は、なぜ辰野まで16キロも遠回りしていた？|27.7 km が 1983 年の塩嶺トンネルで 11.7 km に。伊藤大八の話は言い伝え|なぜ|_ideas/line-shapes|
-|ls-05|道すじの形、東京|丸ノ内線は、なぜ池袋から新宿まで3.9倍も遠回りする？|直線 4.3 km を 16.7 km。2 つの駅から都心へ運ぶ線だから|なぜ|_ideas/line-shapes|
 |ls-06|道すじの形、東京|山手線は、なぜ縦に長い？|南北 13.7 km、東西 7.3 km。南北の幹線を結ぶ線路が始まりで、輪は 1925 年|なぜ|_ideas/line-shapes|
 |ls-07|道すじの形、東京|首都高は、なぜ都心をぐるりと囲む輪になった？|1959 年の計画は輪 1 本と放射 8 本、71 km。状態: 確認済み (輪にした理由はまだ)|なぜ|_ideas/line-shapes|
 
