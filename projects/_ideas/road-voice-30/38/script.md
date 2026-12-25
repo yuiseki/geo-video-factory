@@ -8,4 +8,4 @@
 
 [出典](https://visit-shizuoka.com/feature/detail_54.html)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

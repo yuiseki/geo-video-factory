@@ -8,4 +8,4 @@
 
 [出典](https://www.pref.nara.lg.jp/n094/34692.html)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

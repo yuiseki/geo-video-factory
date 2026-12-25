@@ -9,4 +9,4 @@
 
 [出典](https://www.amanohashidate.jp/spot/kaisenkyou/)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

@@ -8,4 +8,4 @@
 
 [出典](https://www.keihan.co.jp/navi/kyoto_tsu/tsu201612.html)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

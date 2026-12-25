@@ -8,4 +8,4 @@
 
 [出典](https://www.city.osaka.lg.jp/kensetsu/page/0000011242.html)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

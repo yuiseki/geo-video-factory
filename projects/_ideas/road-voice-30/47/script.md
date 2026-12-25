@@ -8,4 +8,4 @@
 
 [出典](https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/doro/anzenshisetsu/yasashii/gairoju/rekishi.html)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

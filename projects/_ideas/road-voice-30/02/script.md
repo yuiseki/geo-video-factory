@@ -9,4 +9,4 @@
 
 [出典](https://www.mlit.go.jp/road/soudan/soudan_04a_02.html)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

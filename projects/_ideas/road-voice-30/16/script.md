@@ -9,4 +9,4 @@
 
 [出典](https://www.hrr.mlit.go.jp/yukimirai-hakusan/presentation/pre_03_07.pdf)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

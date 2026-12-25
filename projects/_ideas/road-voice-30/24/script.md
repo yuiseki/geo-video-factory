@@ -7,4 +7,4 @@
 
 [出典](https://www.town.chiyoda.gunma.jp/kankyo/doboku/doboku002.html)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

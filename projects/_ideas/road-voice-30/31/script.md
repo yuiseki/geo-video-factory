@@ -9,4 +9,4 @@
 
 [出典](https://www.city.ota.gunma.jp/page/4230.html)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

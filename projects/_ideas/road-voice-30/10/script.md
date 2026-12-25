@@ -8,4 +8,4 @@
 
 [出典](https://www.police.pref.okinawa.jp/docs/2015030700279/)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

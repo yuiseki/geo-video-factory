@@ -9,4 +9,4 @@
 
 [出典](https://san-tatsu.jp/articles/88192/)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

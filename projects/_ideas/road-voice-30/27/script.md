@@ -7,4 +7,4 @@
 
 [出典](https://nakatsuyaba.com/pages/114)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

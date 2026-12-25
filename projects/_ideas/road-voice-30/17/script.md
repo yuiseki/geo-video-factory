@@ -8,4 +8,4 @@
 
 [出典](https://jafmate.jp/essay/road_trivia_20240303.html)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

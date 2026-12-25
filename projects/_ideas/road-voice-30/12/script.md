@@ -8,4 +8,4 @@
 
 [出典](https://trafficnews.jp/post/106557)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

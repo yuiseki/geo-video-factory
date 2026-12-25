@@ -9,4 +9,4 @@
 
 [出典](https://kotobank.jp/word/%E5%B3%A0-104436)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

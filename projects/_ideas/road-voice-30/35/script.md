@@ -8,4 +8,4 @@
 
 [出典](https://japan-heritage.bunka.go.jp/ja/stories/story103/)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

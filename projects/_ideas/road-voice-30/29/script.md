@@ -9,4 +9,4 @@
 
 [出典](https://jametro.or.jp/assets/pdf/description/bulleit/2024/aCbKznUOzjLP.pdf)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

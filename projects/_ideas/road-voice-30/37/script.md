@@ -9,4 +9,4 @@
 
 [出典](http://hirota.jp/nakasendo/nakasendo_11.html)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

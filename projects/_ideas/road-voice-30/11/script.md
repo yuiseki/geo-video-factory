@@ -9,4 +9,4 @@
 
 [出典](https://tenki.jp/suppl/romisan/2015/01/12/651.html)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）

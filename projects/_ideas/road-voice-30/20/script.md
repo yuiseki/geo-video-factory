@@ -8,4 +8,4 @@
 
 [出典](https://nsi-ta.jp/assets/pdf/newsletter/bulletin_22.pdf#page=5)
 
-声　VOICEVOX：雀松朱司
+声　VOICEVOX：四国めたん（ノーマル）
