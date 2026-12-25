@@ -79,13 +79,39 @@ def main():
     whole = sum(km(a, b) for a, b in zip(p, p[1:]))
     print("tokaido-sanyo", len(p), f"{whole:.1f} km")
     (OUT / "line-shapes-tokaido-sanyo.json").write_text(json.dumps(dict(path=p[::4] + [p[-1]], km=whole)))
+    # 九州新幹線の博多から久留米まで。県ごとの長さは 02_saga.py で測る
+    s = {n: at("九州新幹線", n) for n in ("博多", "新鳥栖", "久留米")}
+    p = route(graph(rail, ["九州新幹線"]), list(s.values()))
+    whole, straight = sum(km(a, b) for a, b in zip(p, p[1:])), km(p[0], p[-1])
+    print("kyushu", len(p), f"線路 {whole:.1f} km、直線 {straight:.1f} km")
+    (OUT / "line-shapes-kyushu.json").write_text(json.dumps(dict(path=p, stations=s, km=whole, straight=straight), ensure_ascii=False))
     jr = "東日本旅客鉄道"
     g = graph(rail, ["山手線", "東北線", "東海道線"], jr)
     ring = [("山手線", "品川"), ("山手線", "渋谷"), ("山手線", "新宿"), ("山手線", "池袋"), ("山手線", "田端"), ("東北線", "上野"), ("東北線", "東京"), ("東海道線", "品川")]
     p = route(g, [at(a, b, jr) for a, b in ring])
     whole = sum(km(a, b) for a, b in zip(p, p[1:]))
-    print("yamanote", len(p), f"{whole:.1f} km")
-    (OUT / "line-shapes-yamanote.json").write_text(json.dumps(dict(path=p, km=whole)))
+    # 輪の上の駅。同じ駅が線ごとに分かれているので、名前でまとめる
+    on = {}
+    for f in stations:
+        q, c = f["properties"], f["geometry"]["coordinates"]
+        c = c[len(c) // 2]
+        if q["N02_004"] == jr and q["N02_003"] in ("山手線", "東北線", "東海道線") and min(math.hypot(v[0] - c[0], v[1] - c[1]) for v in p) < 0.0006:
+            on[q["N02_005"]] = c
+    print("yamanote", len(p), f"{whole:.1f} km", len(on), "駅")
+    (OUT / "line-shapes-yamanote.json").write_text(json.dumps(dict(path=p, km=whole, stations=on), ensure_ascii=False))
+    # 山手線の始まり。先にあった南と北の線路と、1885 年に 2 つを結んだ品川から赤羽まで
+    g2 = graph(rail, ["山手線", "赤羽線", "東北線", "東海道線"], jr)
+    parts = {
+        "south": [("東海道線", "新橋"), ("東海道線", "品川"), ("東海道線", "横浜")],
+        "north": [("東北線", "上野"), ("東北線", "赤羽"), ("東北線", "大宮")],
+        "link": [("山手線", "品川"), ("山手線", "渋谷"), ("山手線", "新宿"), ("山手線", "池袋"), ("赤羽線", "板橋"), ("赤羽線", "赤羽")],
+        "last": [("東北線", "東京"), ("東北線", "上野")],
+    }
+    (OUT / "line-shapes-yamanote-1885.json").write_text(json.dumps({k: route(g2, [at(a, b, jr) for a, b in v]) for k, v in parts.items()}))
+    g3 = graph(rail, ["東北新幹線"])
+    p = route(g3, [at("東北新幹線", n) for n in ("東京", "大宮", "仙台", "盛岡", "新青森")])
+    print("tohoku", f"{sum(km(a, b) for a, b in zip(p, p[1:])):.1f} km")
+    (OUT / "line-shapes-tohoku.json").write_text(json.dumps(dict(path=p[::4] + [p[-1]])))
 
 
 if __name__ == "__main__":

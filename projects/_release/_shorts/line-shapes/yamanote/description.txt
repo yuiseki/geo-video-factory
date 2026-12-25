@@ -1,0 +1,14 @@
+山手線は1周34.5kmで、南北に約13.7km、東西に約7.3kmの、縦に長い形をしています。
+
+始まりは1885年の日本鉄道品川線です。南の東海道の鉄道と、上野から北へ向かう鉄道を、品川と赤羽の間で結びました。東側はすでに街になっていて土地を買うのが難しく、線路は西の丘陵を通りました。1903年に池袋と田端の間、1925年11月1日に東京と上野の間がつながり、輪になりました。はじめから輪を目指して造った線ではありません。
+
+縦に長くなった理由をそのまま書いた資料は見つかっていません。南北の鉄道を結ぶ線が始まりだったから、というのは、これらの資料から読んだ考えです。昔の線路の図は、いまの線路の形を使った模式図です。
+
+出典・素材
+小野田滋「山手線環状運転100年」東京都立図書館の講演資料 https://www.library.metro.tokyo.lg.jp/guide/event/uploads/yamanotesen_kanzyounten_100nen.pdf
+朝日新聞「山手線、丸くなって100年」（2025年11月1日） https://www.asahi.com/articles/ASTBK0QL3TBKUTIL02XM.html
+線路の形　国土数値情報（鉄道、国土交通省）を加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:雀松朱司
+#地理 #Shorts
