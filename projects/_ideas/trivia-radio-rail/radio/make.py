@@ -1,7 +1,7 @@
 """雑学の話を、ラジオのように聴ける音声にする。1 話 1 ファイルなので、並べ替えは ORDER を変えるだけ。
 
 VOICEVOX の四国めたん「ノーマル」(ID 2) を使う。「ゆっくり」という声は無いので、話す速さと間の長さで作る。
-使い方: python3 make.py kana (読みを見る) / python3 make.py (out/ に書き出す)
+使い方: python3 make.py kana (読みを見る) / python3 make.py (ふつうの速さで out/ に書き出す) / python3 make.py slow
 """
 
 import hashlib
@@ -99,7 +99,8 @@ if __name__ == "__main__":
                     print(query(r)["kana"])
         sys.exit()
     (HERE / "out").mkdir(exist_ok=True)
-    for name, (speed, stretch) in SPEEDS.items():
+    for name in sys.argv[1:] or ["normal"]:
+        speed, stretch = SPEEDS[name]
         made = {s: story(stories[s][1], speed, stretch) for s in ORDER}
         for i, s in enumerate(ORDER, 1):
             mp3(HERE / f"out/{i}-{s}-{name}.mp3", made[s])

@@ -17,6 +17,14 @@ def test_stories():
                 assert word not in line, line
 
 
+def test_misread_words():
+    """VOICEVOX が読み違えた語は、必ず読みを指定する。"""
+    for _, rows in stories.values():
+        for line in (r for r in rows if isinstance(r, str)):
+            for word in ("黄色", "小倉", "回送列車", "西和賀町"):  # おうしょく、おぐら、かい・そう、に・しわが
+                assert word not in spoken(line), line
+
+
 def test_spoken():
     assert spoken("{小倉|コクラ}に着く") == "コクラに着く"
     assert load("# 覚え\na 題\n一行\n(0.5)\n") == {"a": ("題", ["一行", 0.5])}
