@@ -86,6 +86,11 @@ def read_plan(path: Path) -> list[Slot]:
     return [Slot(date.fromisoformat(r["日"]), r["企画"], r["扱い"]) for r in _rows(path)]
 
 
+def untagged(data: Data, *features: dict) -> list[str]:
+    """Published videos without tags. Their results are already paid for, but the model cannot learn from them."""
+    return sorted(v for v in data.videos if not any(v in f for f in features))
+
+
 def settled(data: Data, vid: str) -> float | None:
     """Views nearest 48 hours after publication, or the last reading of a video 20 hours old or more."""
     start = _parse_time(data.videos[vid]["published_at"])
@@ -289,6 +294,8 @@ def main(argv: list[str] | None = None) -> int:
             count[d][0] += 1
             count[d][1] += s in safe
     work = work_queue(chosen, {d: tuple(n) for d, n in count.items()}, rules["per_day"], rules["safe_per_day"], rules["lead_days"])
+    missing = [f"{v}「{data.videos[v].get('title', '')}」" for v in untagged(data, shorts, longs)]
+    work = [Work(args.today, f"公開済みの動画に要素を付ける: {v}") for v in missing] + work
     themes_next = values.ideas("short", last + timedelta(days=1))
     needs_owner = {s: how.split(":", 1)[1].strip() for s, (_, how) in longs.items() if how.startswith("聞く:")}
     ask = questions([s.slug for s in chosen if s.state == OPEN], needs_owner, [s.day for s in chosen if not s.slug])

@@ -78,3 +78,8 @@ def test_an_unknown_tag_or_a_missing_idea_stops_the_run(tmp_path):
         d.read_features(tmp_path / "f.tsv")
     with pytest.raises(ValueError, match="要素"):
         d.tag_rows([["鉄道", "鉃道"]], ["鉄道"])
+
+
+def test_a_published_video_without_tags_is_found():
+    videos = {v: dict(id=v, format="short") for v in ("a", "b", "c")}
+    assert d.untagged(Data(videos, [], [], []), {"a": ([], "")}, {"c": ([], "")}) == ["b"]

@@ -461,7 +461,7 @@ systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400
 python3 -m audience.decide --data "$D" --release ../../projects/_release --out "$D/next-action.md" --write
 ```
 
-新しい動画と企画の要素は、結果を見る前に `long-features.tsv` か `_shorts/features.tsv` に書く。長編の制作を始めたら `long-plan.tsv` の扱いを「制作中」にする。
+新しい動画と企画の要素は、結果を見る前に `long-features.tsv` か `_shorts/features.tsv` に書く。公開済みなのに要素の無い動画は、結果が出ていても学習に使われない。`audience.decide` はその動画を「作業の順番」の先頭に出す。長編の制作を始めたら `long-plan.tsv` の扱いを「制作中」にする。
 
 `--seed` を渡すと抽選を再現できる。`--draws` で抽選の回数 $K$ を変えられる。
 
