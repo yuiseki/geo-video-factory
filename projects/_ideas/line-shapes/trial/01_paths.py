@@ -73,6 +73,12 @@ def main():
         whole, straight = sum(km(a, b) for a, b in zip(p, p[1:])), km(p[0], p[-1])
         print(name, len(p), f"線路 {whole:.1f} km、直線 {straight:.1f} km、{whole / straight:.2f} 倍")
         (OUT / f"line-shapes-{name}.json").write_text(json.dumps(dict(path=p, stations=s, km=whole, straight=straight), ensure_ascii=False))
+    # 新幹線の夜行の回 (night-train-network/night-shinkansen) の、最初の場面の地図
+    g = graph(rail, ["東海道新幹線", "山陽新幹線"])
+    p = route(g, [at("東海道新幹線", "東京"), at("東海道新幹線", "名古屋"), at("東海道新幹線", "新大阪"), at("山陽新幹線", "岡山"), at("山陽新幹線", "博多")])
+    whole = sum(km(a, b) for a, b in zip(p, p[1:]))
+    print("tokaido-sanyo", len(p), f"{whole:.1f} km")
+    (OUT / "line-shapes-tokaido-sanyo.json").write_text(json.dumps(dict(path=p[::4] + [p[-1]], km=whole)))
     jr = "東日本旅客鉄道"
     g = graph(rail, ["山手線", "東北線", "東海道線"], jr)
     ring = [("山手線", "品川"), ("山手線", "渋谷"), ("山手線", "新宿"), ("山手線", "池袋"), ("山手線", "田端"), ("東北線", "上野"), ("東北線", "東京"), ("東海道線", "品川")]

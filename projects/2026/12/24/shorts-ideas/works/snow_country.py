@@ -34,7 +34,7 @@ WORKS = {
         sub="静岡県 ｜ 国が決めた豪雪地帯",
         head="静岡に豪雪地帯？",
         lines=[
-            ("暖かい静岡県に、なぜ、国が決めた豪雪地帯があるのでしょう？", "暖かい静岡県に|なぜ豪雪地帯？", SKETCH),
+            ("暖かい静岡県に、なぜ、国が決めた豪雪地帯があるのでしょう？", "暖かい静岡県に|なぜ豪雪地帯？", C_PREF),
             ("静岡県の北の端が、とても高い、南アルプスだからかもしれません。", "北の端は|南アルプスの高い山", f"山の形は模式図 ／ {C_GSI}"),
             ("場所は、静岡市の旧井川村と、浜松市の旧みさくぼちょうです。", "旧井川村と|旧水窪町の2か所", C_AREA),
             ("旧井川村の土地の半分は、標高1700メートルより、高い所です。", "旧井川村の半分は|標高1700mより上", C_GSI),
@@ -147,19 +147,15 @@ def sapporo_snow(j, u):
 def shizuoka_snow(j, u):
     a = blank()
     if j == 0:
-        dot(a, 830, 250, 120, CORAL, 0)
+        cam = drift(look("静岡県", area=(60, 330, 940, 1000)), u, 0.1)
+        a = land(cam, {"静岡県": GREEN})
         for i in range(12):
             t = math.radians(30 * i + 60 * u)
-            line(a, [(830 + 150 * math.cos(t), 250 + 150 * math.sin(t)), (830 + 200 * math.cos(t), 250 + 200 * math.sin(t))], CORAL, 16, halo=False)
-        poly(a, [(0, 1080), (0, 700), (400, 640), (1080, 760), (1080, 1080)], mix(GREEN, BG, 0.35))
-        for r in range(4):  # 茶畑の畝
-            y = 770 + 90 * r
-            for x in range(-60, 1100, 120):
-                dot(a, x + 40 * (r % 2) + 10 * math.sin(u * 8 + r), y, 62, GREEN, 0)
-            box(a, 0, y, 1080, y + 60, GREEN)
-        put(a, 50, 160, "静岡県", 190, WHITE, 1, "l")
-        put(a, 50, 420, "豪雪？", 200, ICE, seg(u, 0.2, 0.35), "l")
-        note(a)
+            line(a, [(600 + 98 * math.cos(t), 930 + 98 * math.sin(t)), (600 + 128 * math.cos(t), 930 + 128 * math.sin(t))], CORAL, 12, halo=False)
+        dot(a, 600, 930, 78, CORAL, 0)
+        flakes(a, u, 60)
+        put(a, 50, 130, "静岡県", 190, WHITE, 1, "l")
+        put(a, 50, 330, "豪雪？", 180, ICE, 1, "l")
         return a
     if j == 1:
         x = [0, 120, 260, 360, 470, 560, 680, 800, 940, 1080]

@@ -40,7 +40,7 @@ WORKS = {
         sub="東京から博多 ｜ 1970年代の計画",
         head="なぜ夜行は無かった？",
         lines=[
-            ("国鉄は、なぜ、新幹線の夜行列車を、走らせなかったのでしょうか？", "新幹線の夜行列車|なぜ走らなかった？", "模式図"),
+            ("国鉄は、なぜ、新幹線の夜行列車を、走らせなかったのでしょうか？", "新幹線の夜行列車|なぜ走らなかった？", "線路：国土数値情報（鉄道） ／ 国勢調査の境界"),
             ("夜の騒音と振動、それに、夜に線路を直す時間が、理由でした。", "夜の騒音と|線路を直す時間", "国会会議録（1977年4月26日 衆議院）"),
             ("ただ、国鉄は、いつかは、やらなければいけない、と話していました。", "国鉄の人の話|いつかはやる", K74),
             ("東京から博多までの6時間半は、夜行を選ぶ長さだ、と考えたのです。", "東京から博多まで|6時間半", K74),
@@ -57,7 +57,9 @@ WORKS = {
 国会会議録検索システム https://kokkai.ndl.go.jp/txt/107204209X01019740315/35
 同 https://kokkai.ndl.go.jp/txt/108003830X01619770426/102
 2026年の列車　マイナビニュース https://news.mynavi.jp/article/20260622-4615857
-同　鉄道コム https://www.tetsudo.com/news/4305/""",
+同　鉄道コム https://www.tetsudo.com/news/4305/
+線路の形　国土数値情報（鉄道、国土交通省）を加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html
+{S_PREF}""",
     ),
 }
 NOW = ("東京", "横浜", "静岡", "岡山", "高松")
@@ -222,21 +224,24 @@ def worker(a, x, y, s, f, c=CORAL):
     dot(a, *e, 15 * s, GREY, 0)
 
 
+@lru_cache(1)
+def tokaido_sanyo():
+    """東京から博多までの線路。projects/_ideas/line-shapes/trial/01_paths.py で取り出す。"""
+    return np.array(json.loads((HERE / "out/data/line-shapes-tokaido-sanyo.json").read_text())["path"])
+
+
 def night_shinkansen(j, u):
     if j == 0:
-        a = blank()
-        sky(a, u, 0, 780)
-        moon(a, 180, 200, 1.5)
-        box(a, 0, 880, 1080, 1080, LAND)
-        track(a, 880)
-        q = seg(u, 0, 0.4)
-        loco(a, 560 + 360 * q, 875, 1.35, ICE, 2, HIGH if u < 0.45 else BG)
-        for i in range(3):
-            f = (u * 1.3 + i * 0.33) % 1
-            if u > 0.4:
-                put(a, 720 + 50 * i, 660 - 190 * f, "z", 90 + 14 * i, WHITE)
-        put(a, 620, 190, "夜の新幹線", 116, WHITE)
-        put(a, 490, 380, "なぜ無かった？", 128, CORAL)
+        cam = drift(fit(129.6, 32.6, 140.6, 37.0, (50, 380, 930, 960)), u, 0.05)
+        a = land(cam)
+        p = xy(cam, tokaido_sanyo())
+        line(a, p, ICE, 20)
+        pin(a, p[0], "東京", 0, 95, 110, WHITE, 1, 24)
+        pin(a, p[-1], "博多", 0, -85, 110, WHITE, 1, 24)
+        moon(a, 850, 940, 0.9)
+        run(a, p, u * 0.95, WHITE)
+        put(a, 490, 110, "夜の新幹線", 150, WHITE)
+        put(a, 490, 270, "なぜ無かった？", 128, CORAL)
         return a
     if j == 1:
         a = blank()
