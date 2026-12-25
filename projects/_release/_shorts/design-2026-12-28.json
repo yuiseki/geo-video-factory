@@ -1,0 +1,233 @@
+[
+  {
+    "order": 1,
+    "slug": "company-towns/why-toyota-city",
+    "title": "トヨタの工場は、なぜ愛知県の豊田市にできた？",
+    "time": "10:00",
+    "at": "2026-12-28T10:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "だれもが知る会社の、街の始まりの話が強い",
+      "theme": "会社の街",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "line-shapes/ofunato",
+    "title": "岩手県の大船渡線は、なぜまっすぐの3.2倍も遠回りする？",
+    "time": "11:00",
+    "at": "2026-12-28T11:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "遠回りの理由は、新幹線でない線でも強い",
+      "theme": "在来線の遠回り",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 3,
+    "slug": "coastline-walk/nagasaki-coast",
+    "title": "小さな長崎県の海岸線は、なぜ北海道より長い？",
+    "time": "12:00",
+    "at": "2026-12-28T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "小さな県が北海道に勝つ、地図の逆転の話が強い",
+      "theme": "海岸線の長さ",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "tokaido-post-town-stations/posts-no-station",
+    "title": "東海道五十三次の宿場町、近くに駅が無いのはいくつ？",
+    "time": "13:00",
+    "at": "2026-12-28T13:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "東海道と、駅が無い場所を組み合わせた話が強い",
+      "theme": "東海道の宿場と駅",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "vanished-airports/oita-straight-river",
+    "title": "大分市の裏川は、なぜ1キロあまりもまっすぐ流れている？",
+    "time": "14:00",
+    "at": "2026-12-28T14:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "形の話は、交通でない川でも強い",
+      "theme": "川の形",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "longest-straight-rails/oyama",
+    "title": "栃木県の小山駅から出る2つの線は、なぜ片方だけ曲がっている？",
+    "time": "15:00",
+    "at": "2026-12-28T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "同じ駅から出る線の、形の違いの話が強い",
+      "theme": "2つの線路の形",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "snow-country/shizuoka-snow",
+    "title": "暖かい静岡県に、なぜ雪の多い「豪雪地帯」がある？",
+    "time": "16:00",
+    "at": "2026-12-28T16:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "暖かい県の雪という、思い込みと逆の話が強い",
+      "theme": "雪の降る県",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "line-shapes/marunouchi",
+    "title": "丸ノ内線は、なぜ池袋から新宿まで3.9倍も遠回りする？",
+    "time": "17:00",
+    "at": "2026-12-28T17:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "遠回りの理由は、東京の地下鉄でも強い",
+      "theme": "地下鉄の形",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "sea-level-land-bridges/continent-first",
+    "title": "もしも海面が下がったら、日本で最初に大陸とつながるのはどこ？",
+    "time": "18:00",
+    "at": "2026-12-28T18:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "海面が下がるもしもは、佐渡島の次の回でも強い",
+      "theme": "海面と大陸",
+      "form": "もしも",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "はい・いいえ",
+      "number_in_title": false,
+      "principles": [
+        "もしも"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 10,
+    "slug": "night-train-network/night-shinkansen",
+    "title": "国鉄は、なぜ新幹線の夜行列車を走らせなかった？",
+    "time": "20:00",
+    "at": "2026-12-28T20:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "帰省の時期に、新幹線の夜行の話が強い",
+      "theme": "夜行の新幹線",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  }
+]

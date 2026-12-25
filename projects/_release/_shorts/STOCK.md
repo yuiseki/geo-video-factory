@@ -1,19 +1,19 @@
 # ショート動画のストックの台帳
 
-2026-12-25 19:40 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 19:04 の記録による。
+2026-12-25 19:52 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-25 19:04 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|272|
+|完成、公開日なし (いつでも出せる)|262|
 |完成、1 月の建物 3D の比較用|8|
-|完成、公開日あり|21|
+|完成、公開日あり|31|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
 |問い、数字は確認済み (次に作れる)|17|
 |問い、計算し直しが要る|34|
 
 ほかに、公開済み 62 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (272 本)
+## 完成、公開日なし (262 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -51,10 +51,8 @@
 |[古い街の京都市で、1945年までに建った建物は100棟のうち何棟？](city-growth-timelapse/kyoto-prewar-share/video.mp4)|数量|[題](city-growth-timelapse/kyoto-prewar-share/title.md)・[概要](city-growth-timelapse/kyoto-prewar-share/description.txt)|仮説 D|
 |[日本の海岸線を全部歩くと、何日かかる？](coastline-walk/coast-days/video.mp4)|数量|[題](coastline-walk/coast-days/title.md)・[概要](coastline-walk/coast-days/description.txt)|国の数字は令和6年3月末。新しい版が出ていないかを見る。|
 |[日本の島の数は、なぜ6852から2倍に増えた？](coastline-walk/island-count/video.mp4)|なぜ|[題](coastline-walk/island-count/title.md)・[概要](coastline-walk/island-count/description.txt)||
-|[小さな長崎県の海岸線は、なぜ北海道より長い？](coastline-walk/nagasaki-coast/video.mp4)|なぜ|[題](coastline-walk/nagasaki-coast/title.md)・[概要](coastline-walk/nagasaki-coast/description.txt)|使った地図には北方四島の海岸線が入っていない。国の統計で北方領土を含めると、北海道が1位になる。概要欄に書いてある。|
 |[トヨタの工場が来た福岡県宮若市、住む人は何人変わった？](company-towns/factory-day-night/video.mp4)|数量|[題](company-towns/factory-day-night/title.md)・[概要](company-towns/factory-day-night/description.txt)|住む人が増えなかった理由は、市の資料で確かめていないので言っていない|
 |[トヨタの街、豊田市の会社の税は、なぜ2年で15分の1になった？](company-towns/toyota-tax/video.mp4)|なぜ|[題](company-towns/toyota-tax/title.md)・[概要](company-towns/toyota-tax/description.txt)|法人の市民税だけの話。市の税の全部が15分の1になったのではない|
-|[トヨタの工場は、なぜ愛知県の豊田市にできた？](company-towns/why-toyota-city/video.mp4)|なぜ|[題](company-towns/why-toyota-city/title.md)・[概要](company-towns/why-toyota-city/description.txt)|5行目の答えはダイハツ町 (概要欄に書いた)|
 |[もしも本州を横切る運河を掘るなら、いちばん低い峠は何メートル？](cross-honshu-canal/lowest-pass-canal/video.mp4)|もしも、数量|[題](cross-honshu-canal/lowest-pass-canal/title.md)・[概要](cross-honshu-canal/lowest-pass-canal/description.txt)|watershed-japan の企画も石生を扱うので、続けて公開しない。|
 |[もしも名古屋から日本海へ運河があったら、船は何キロ近くなった？](cross-honshu-canal/nagoya-tsuruga-canal/video.mp4)|もしも、数量|[題](cross-honshu-canal/nagoya-tsuruga-canal/title.md)・[概要](cross-honshu-canal/nagoya-tsuruga-canal/description.txt)||
 |[山梨県の清里高原を開いたのは、なぜ奥多摩湖の村の人？](dam-submerged-homes/kiyosato-okutama/video.mp4)|なぜ|[題](dam-submerged-homes/kiyosato-okutama/title.md)・[概要](dam-submerged-homes/kiyosato-okutama/description.txt)|tokyo-water-homes の次に出すと、問いがつながる。|
@@ -132,8 +130,6 @@
 |[奈良県は、なぜ11年半も日本地図から消えていた？](landlocked-nara/nara-disappeared/video.mp4)|なぜ|[題](landlocked-nara/nara-disappeared/title.md)・[概要](landlocked-nara/nara-disappeared/description.txt)||
 |[「東洋一」と呼ばれた団地は、日本にいくつある？](largest-in-the-orient-danchi/called-toyo-ichi/video.mp4)|数量|[題](largest-in-the-orient-danchi/called-toyo-ichi/title.md)・[概要](largest-in-the-orient-danchi/called-toyo-ichi/description.txt)|香里は「こうり」と読む。台詞の読みを確かめた|
 |[昭和の「日本一大きい団地」は、10年で何回入れかわった？](largest-in-the-orient-danchi/number-one-race/video.mp4)|数量|[題](largest-in-the-orient-danchi/number-one-race/title.md)・[概要](largest-in-the-orient-danchi/number-one-race/description.txt)|1962年より前は、香里、常盤平、高根台が数え方で入れかわるので、草加松原から数えた|
-|[丸ノ内線は、なぜ池袋から新宿まで3.9倍も遠回りする？](line-shapes/marunouchi/video.mp4)|なぜ|[題](line-shapes/marunouchi/title.md)・[概要](line-shapes/marunouchi/description.txt)|大船渡線の回の後に出す。最後の問いは山手線の回が答える。|
-|[岩手県の大船渡線は、なぜまっすぐの3.2倍も遠回りする？](line-shapes/ofunato/video.mp4)|なぜ|[題](line-shapes/ofunato/title.md)・[概要](line-shapes/ofunato/description.txt)|丸ノ内線の回より先に出す。政治家が曲げた、とは言わない。|
 |[群馬県庁は、まわりの建物の何倍高い？](lonely-towers/gunma-kencho/video.mp4)|数量|[題](lonely-towers/gunma-kencho/title.md)・[概要](lonely-towers/gunma-kencho/description.txt)|建物データの 164.3 m は、公表の高さ (153.8 m) より大きい。公表の高さで割ると 12.4 倍と 17.1 倍。まわりと同じ物差しにするため、データの値どうしで比べた。1.4 km 先のタワーマンションは建物データより新しく、入っていないとみられる|
 |[日本一長い路線バスは、端から端まで何時間かかる？](longest-bus-route/longest-bus-hours/video.mp4)|数量|[題](longest-bus-route/longest-bus-hours/title.md)・[概要](longest-bus-route/longest-bus-hours/description.txt)|2026年11月9日から2027年3月末まで谷瀬の吊り橋のあたりで迂回。6時間32分は迂回の期間中に見た時刻表の値で、画と帯に「2026年12月の時刻表」と入れてある。公開の前に、時刻と所要時間を奈良交通のページで確かめる。|
 |[北海道の新十津川町は、なぜ奈良県の村と同じ名前？](longest-bus-route/shintotsukawa-name/video.mp4)|なぜ|[題](longest-bus-route/shintotsukawa-name/title.md)・[概要](longest-bus-route/shintotsukawa-name/description.txt)|水害で亡くなった人がいる。固定コメントや題で、被害の大きさを面白がる言い方をしない。|
@@ -143,7 +139,6 @@
 |[福島と山形を結ぶトンネルは、なぜどんどん低い所へ移った？](longest-road-tunnels/lower-each-time/video.mp4)|なぜ|[題](longest-road-tunnels/lower-each-time/title.md)・[概要](longest-road-tunnels/lower-each-time/description.txt)||
 |[東京の中央線は、なぜ立川までまっすぐ？](longest-straight-rails/chuo/video.mp4)|なぜ|[題](longest-straight-rails/chuo/title.md)・[概要](longest-straight-rails/chuo/description.txt)|理由は推定。「考えられています」を外さない。|
 |[日本でいちばん長いまっすぐな線路は、何キロ続く？](longest-straight-rails/muroran/video.mp4)|数量|[題](longest-straight-rails/muroran/title.md)・[概要](longest-straight-rails/muroran/description.txt)||
-|[栃木県の小山駅から出る2つの線は、なぜ片方だけ曲がっている？](longest-straight-rails/oyama/video.mp4)|なぜ|[題](longest-straight-rails/oyama/title.md)・[概要](longest-straight-rails/oyama/description.txt)|小山は「おやま」。|
 |[国が造っている途中の国道は、ふつう何年目？](longest-unfinished-road/median-twenty/video.mp4)|数量|[題](longest-unfinished-road/median-twenty/title.md)・[概要](longest-unfinished-road/median-twenty/description.txt)|年度が替わると何年目かが1つ増える。|
 |[まだ全部つながっていない国道、いちばん長いのは何年目？](longest-unfinished-road/sixty-two-years/video.mp4)|数量|[題](longest-unfinished-road/sixty-two-years/title.md)・[概要](longest-unfinished-road/sixty-two-years/description.txt)|年度が替わると何年目かが1つ増える。西広島バイパスの工事の進みと、ほかの古い事業が見つかっていないかを、公開の前に確かめる。|
 |[長野県に完成したトンネルは、なぜ車が通れない？](longest-unfinished-road/tunnel-waiting/video.mp4)|なぜ|[題](longest-unfinished-road/tunnel-waiting/title.md)・[概要](longest-unfinished-road/tunnel-waiting/description.txt)|稲荷山トンネルがまだ通れないことを、公開の直前に必ず確かめる。開通していたら出さない。|
@@ -177,7 +172,6 @@
 |[来るはずの鉄道が走っていないニュータウンはいくつある？](newtowns-without-rail/newtowns-promised/video.mp4)|数量|[題](newtowns-without-rail/newtowns-promised/title.md)・[概要](newtowns-without-rail/newtowns-promised/description.txt)|数は下限。市原市の国分寺台と藤沢市の湘南ライフタウンの資料が見つかれば増える。洛西の地下鉄の扱いを、公開のときに確かめる|
 |[愛知の桃花台ニュータウンの鉄道は、なぜ15年で終わった？](newtowns-without-rail/tokadai-15-years/video.mp4)|なぜ|[題](newtowns-without-rail/tokadai-15-years/title.md)・[概要](newtowns-without-rail/tokadai-15-years/description.txt)||
 |[東京か大阪から夜行列車で朝に着ける県庁の街は、いくつある？](night-train-network/night-cities/video.mp4)|数量|[題](night-train-network/night-cities/title.md)・[概要](night-train-network/night-cities/description.txt)|昔の時刻は個人の転記。公開の前に、元の時刻表と照合するのが望ましい。last-train-reach の Shorts と近い時期に出さない。|
-|[国鉄は、なぜ新幹線の夜行列車を走らせなかった？](night-train-network/night-shinkansen/video.mp4)|なぜ、新幹線|[題](night-train-network/night-shinkansen/title.md)・[概要](night-train-network/night-shinkansen/description.txt)|年末年始に近いと話題に合う (2026 年末にも夜通し走る新幹線の予定)。年が明けたら 4 行目の後の動きを確かめる。|
 |[東海道には、なぜ富士山が左に見える場所がある？](old-roads/left-fuji/video.mp4)|なぜ|[題](old-roads/left-fuji/title.md)・[概要](old-roads/left-fuji/description.txt)||
 |[江戸時代の東海道の相模川には、なぜ橋が無かった？](old-roads/sagami-bridge/video.mp4)|なぜ|[題](old-roads/sagami-bridge/title.md)・[概要](old-roads/sagami-bridge/description.txt)||
 |[新幹線が1つの駅にとまると、何分おそくなる？](planned-shinkansen-stations/one-stop/video.mp4)|数量、新幹線|[題](planned-shinkansen-stations/one-stop/title.md)・[概要](planned-shinkansen-stations/one-stop/description.txt)|3〜4 分は、地図動画の制作側の計算。概要欄に条件あり。|
@@ -207,7 +201,6 @@
 |[同じ名前なのに遠く離れた駅、全国にいくつある？](same-name-far-stations/far-twins/video.mp4)|数量|[題](same-name-far-stations/far-twins/title.md)・[概要](same-name-far-stations/far-twins/description.txt)|数は 2025 年末の時点。公開のときに、2026 年の開業と廃止で変わっていないかを見る|
 |[漢字は同じ「柏原」駅、読み方はいくつある？](same-name-far-stations/kashiwa-hara/video.mp4)|数量|[題](same-name-far-stations/kashiwa-hara/title.md)・[概要](same-name-far-stations/kashiwa-hara/description.txt)|3 駅の読みは、公開の前に各社の駅の案内でもう一度見る。『汽車の窓から』の引用は自動の読み取りなので、国立国会図書館の画像 (コマ 187) で確かめる|
 |[札幌の白石駅は、なぜ宮城の白石駅と同じ名前？](same-name-far-stations/two-shiroishi/video.mp4)|なぜ|[題](same-name-far-stations/two-shiroishi/title.md)・[概要](same-name-far-stations/two-shiroishi/description.txt)||
-|[もしも海面が下がったら、日本で最初に大陸とつながるのはどこ？](sea-level-land-bridges/continent-first/video.mp4)|もしも|[題](sea-level-land-bridges/continent-first/title.md)・[概要](sea-level-land-bridges/continent-first/description.txt)|もしもの計算。対馬海峡と津軽海峡のどちらが先に閉じるかは言わない。|
 |[新幹線の駅から1キロ以内に住む人、いちばん少ない駅は何人？](shinkansen-detours/fewest-people/video.mp4)|数量、新幹線|[題](shinkansen-detours/fewest-people/title.md)・[概要](shinkansen-detours/fewest-people/description.txt)|人数は 2020 年国勢調査から計算した目安|
 |[新幹線で、となりの駅までいちばん遠い区間は、何キロ？](shinkansen-detours/longest-gap/video.mp4)|数量、新幹線|[題](shinkansen-detours/longest-gap/title.md)・[概要](shinkansen-detours/longest-gap/description.txt)||
 |[東海道新幹線の3分の1は静岡県。なのに、なぜ「のぞみ」は止まらない？](shinkansen-detours/shizuoka-third/video.mp4)|なぜ、新幹線|[題](shinkansen-detours/shizuoka-third/title.md)・[概要](shinkansen-detours/shizuoka-third/description.txt)|「のぞみ」が止まらない理由は「といわれています」と話す|
@@ -225,7 +218,6 @@
 |[坂で有名な函館市、急な坂の道は何パーセント？](slope-towns/hakodate-flat/video.mp4)|数量|[題](slope-towns/hakodate-flat/title.md)・[概要](slope-towns/hakodate-flat/description.txt)||
 |[坂の町の長崎市、急な坂の多さは日本で何位？](slope-towns/slope-rank/video.mp4)|数量|[題](slope-towns/slope-rank/title.md)・[概要](slope-towns/slope-rank/description.txt)|2位の伊東市、3位の小樽市、4位の長崎市は、誤差の範囲で並ぶ。階段の長さは48市区での比べで、OpenStreetMapの書き込みによる。|
 |[札幌に1年に降る雪は、合わせて何メートル？](snow-country/sapporo-snow/video.mp4)|数量|[題](snow-country/sapporo-snow/title.md)・[概要](snow-country/sapporo-snow/description.txt)|最後の問いの答えは97センチ。ロシア、北欧、中国東北部の街とは比べていないので、世界一とは言わない。|
-|[暖かい静岡県に、なぜ雪の多い「豪雪地帯」がある？](snow-country/shizuoka-snow/video.mp4)|なぜ|[題](snow-country/shizuoka-snow/title.md)・[概要](snow-country/shizuoka-snow/description.txt)|最後の問いの答えは7人に1人。旧井川村の標高の真ん中の値は、この作品のために地理院の標高タイルで測った。|
 |[東京の建物を全部積み上げたら、どこまで届く？](stack-tokyo-buildings/tower-to-the-moon/video.mp4)|—|[題](stack-tokyo-buildings/tower-to-the-moon/title.md)・[概要](stack-tokyo-buildings/tower-to-the-moon/description.txt)|12 月 20 日に作った初期の 1 本。声は四国めたんで、題と台詞は「月まで届く？」と問う|
 |[日本でいちばんまっすぐな道は、なぜ北海道にある？](straightest-road/route12/video.mp4)|なぜ|[題](straightest-road/route12/title.md)・[概要](straightest-road/route12/description.txt)||
 |[広島の平和大通りの正面から朝日が昇るのは、何月何日？](street-sunrise-day/heiwa-odori/video.mp4)|数量|[題](street-sunrise-day/heiwa-odori/title.md)・[概要](street-sunrise-day/heiwa-odori/description.txt)|2月14日の前に公開すると合う。7時12分は2027年の値なので、ほかの年に出すなら直す。並木で隠れる場所がある。車道に立って見ることを勧めない|
@@ -236,7 +228,6 @@
 |[もしも瀬戸大橋が無かったら、高松から岡山まで車で何時間？](takamatsu-matsuyama/if-no-seto-bridge/video.mp4)|もしも、数量|[題](takamatsu-matsuyama/if-no-seto-bridge/title.md)・[概要](takamatsu-matsuyama/if-no-seto-bridge/description.txt)|仮説 G|
 |[四国で人口1位は松山市なのに、なぜ高等裁判所は高松市にある？](takamatsu-matsuyama/takamatsu-high-court/video.mp4)|なぜ|[題](takamatsu-matsuyama/takamatsu-high-court/title.md)・[概要](takamatsu-matsuyama/takamatsu-high-court/description.txt)|仮説 H。裁判所の答弁は、親の点検で会議録を開き直せていない。公開の前に会議録の原文を見る。|
 |[もしも東海道線が鈴鹿峠を越えていたら、何キロ短くなった？](tokaido-post-town-stations/if-suzuka-line/video.mp4)|もしも、数量|[題](tokaido-post-town-stations/if-suzuka-line/title.md)・[概要](tokaido-post-town-stations/if-suzuka-line/description.txt)|『日本鉄道史』の引用は自動の読み取りなので、公開の前に国立国会図書館の画像 308 で確かめる。鈴鹿の長さとトンネルの計算は、2026-12-24 の事実の確認で流し直して合った|
-|[東海道五十三次の宿場町、近くに駅が無いのはいくつ？](tokaido-post-town-stations/posts-no-station/video.mp4)|数量|[題](tokaido-post-town-stations/posts-no-station/title.md)・[概要](tokaido-post-town-stations/posts-no-station/description.txt)||
 |[もしも東京のビルが31メートルまでなら、床はどれだけ減る？](tokyo-31m-what-if/tokyo-31m/video.mp4)|もしも|[題](tokyo-31m-what-if/tokyo-31m/title.md)・[概要](tokyo-31m-what-if/tokyo-31m/description.txt)||
 |[昔の東京のビルは、なぜ高さ31メートルでそろっていた？](tokyo-31m-what-if/why-31m/video.mp4)|なぜ|[題](tokyo-31m-what-if/why-31m/title.md)・[概要](tokyo-31m-what-if/why-31m/description.txt)||
 |[乗り降りする人は８倍。駅前のコンビニも８倍？](tokyo-konbini/yutenji-excerpt/video.mp4)|—|[題](tokyo-konbini/yutenji-excerpt/title.md)・[概要](tokyo-konbini/yutenji-excerpt/description.txt)|12 月 21 日の計画の 12 番で、公開の記録が無い|
@@ -264,7 +255,6 @@
 |[「台」の付く町は、何割が周りより高い所にある？](valley-place-names/dai-names/video.mp4)|数量|[題](valley-place-names/dai-names/title.md)・[概要](valley-place-names/dai-names/description.txt)|最後の問いの答えは、およそ5割。|
 |[「谷」の付く町は、なぜ「台」の付く町より標高が高い？](valley-place-names/tani-names/video.mp4)|なぜ|[題](valley-place-names/tani-names/title.md)・[概要](valley-place-names/tani-names/description.txt)||
 |[石垣島の昔の空港は、なぜ短い滑走路でもジェット機が飛べた？](vanished-airports/ishigaki-short-runway/video.mp4)|なぜ|[題](vanished-airports/ishigaki-short-runway/title.md)・[概要](vanished-airports/ishigaki-short-runway/description.txt)||
-|[大分市の裏川は、なぜ1キロあまりもまっすぐ流れている？](vanished-airports/oita-straight-river/video.mp4)|なぜ|[題](vanished-airports/oita-straight-river/title.md)・[概要](vanished-airports/oita-straight-river/description.txt)|仮説 A3。裏川の付け替えの年と工事の資料は見つかっていない。動画では、掘った年と、掘った理由を言っていない。|
 |[甲子園球場の北に、なぜもう1つプロ野球の球場があった？](vanished-ballparks/koshien-twin/video.mp4)|なぜ|[題](vanished-ballparks/koshien-twin/title.md)・[概要](vanished-ballparks/koshien-twin/description.txt)|「真ん中だから選んだ」という資料は無い。位置は事実として言い、選んだ理由とは言わない。阪急の狙いも言わない。屋上の印は2009年の記事なので、公開の前に確かめる。|
 |[東京湾と大阪湾の海水浴場28か所、陸の中になったのはいくつ？](vanished-beaches/bays-beaches/video.mp4)|数量|[題](vanished-beaches/bays-beaches/title.md)・[概要](vanished-beaches/bays-beaches/description.txt)|「名簿に載る28か所」を外さない。湾にあった全部の海水浴場ではない。木更津の1か所は確かめられず、画では灰色。夏の前に出すのもよい。|
 |[千葉市の稲毛海水浴場の跡は、なぜ海から2.4キロも離れている？](vanished-beaches/inage-beach/video.mp4)|なぜ|[題](vanished-beaches/inage-beach/title.md)・[概要](vanished-beaches/inage-beach/description.txt)|仮説 C3。「広い海まで」を外さない。近くには約430mの所に水路がある。いなげの浜では泳げるので「稲毛では泳げない」と言わない。|
@@ -292,7 +282,7 @@
 |[700人以上が住むのに、なぜ子どもが1人もいない1キロ四方がある？](youngest-town/no-children-1km/video.mp4)|なぜ|[題](youngest-town/no-children-1km/title.md)・[概要](youngest-town/no-children-1km/description.txt)|仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。|
 |[日本でいちばん若い1キロ四方に住む人は、平均何歳？](youngest-town/youngest-1km/video.mp4)|数量|[題](youngest-town/youngest-1km/title.md)・[概要](youngest-town/youngest-1km/description.txt)|仮説 F|
 
-## 完成、公開日あり (21 本)
+## 完成、公開日あり (31 本)
 
 計画書で日時が決まっている動画です。
 
@@ -319,6 +309,16 @@
 |12-27 18:00|[新宿に高層ビルが建つと、なぜ中野区のテレビが映りにくくなった？](tokyo-tower-reach/shinjuku-shadow/video.mp4)|なぜ|[題](tokyo-tower-reach/shinjuku-shadow/title.md)・[概要](tokyo-tower-reach/shinjuku-shadow/description.txt)|スカイツリーを建てた理由は、新宿のビルだけではない。答えの回を作るときも、そう言わない|
 |12-27 19:00|[沖縄へ行く国道58号は、なぜ7割が海の上？](national-routes-in-order/route58-sea/video.mp4)|なぜ|[題](national-routes-in-order/route58-sea/title.md)・[概要](national-routes-in-order/route58-sea/description.txt)||
 |12-27 20:00|[琵琶湖の北の山の雨は、なぜ5キロ先の日本海へ行かない？](watershed-japan/biwa-rain/video.mp4)|なぜ|[題](watershed-japan/biwa-rain/title.md)・[概要](watershed-japan/biwa-rain/description.txt)||
+|12-28 10:00|[トヨタの工場は、なぜ愛知県の豊田市にできた？](company-towns/why-toyota-city/video.mp4)|なぜ|[題](company-towns/why-toyota-city/title.md)・[概要](company-towns/why-toyota-city/description.txt)|5行目の答えはダイハツ町 (概要欄に書いた)|
+|12-28 11:00|[岩手県の大船渡線は、なぜまっすぐの3.2倍も遠回りする？](line-shapes/ofunato/video.mp4)|なぜ|[題](line-shapes/ofunato/title.md)・[概要](line-shapes/ofunato/description.txt)|丸ノ内線の回より先に出す。政治家が曲げた、とは言わない。|
+|12-28 12:00|[小さな長崎県の海岸線は、なぜ北海道より長い？](coastline-walk/nagasaki-coast/video.mp4)|なぜ|[題](coastline-walk/nagasaki-coast/title.md)・[概要](coastline-walk/nagasaki-coast/description.txt)|使った地図には北方四島の海岸線が入っていない。国の統計で北方領土を含めると、北海道が1位になる。概要欄に書いてある。|
+|12-28 13:00|[東海道五十三次の宿場町、近くに駅が無いのはいくつ？](tokaido-post-town-stations/posts-no-station/video.mp4)|数量|[題](tokaido-post-town-stations/posts-no-station/title.md)・[概要](tokaido-post-town-stations/posts-no-station/description.txt)||
+|12-28 14:00|[大分市の裏川は、なぜ1キロあまりもまっすぐ流れている？](vanished-airports/oita-straight-river/video.mp4)|なぜ|[題](vanished-airports/oita-straight-river/title.md)・[概要](vanished-airports/oita-straight-river/description.txt)|仮説 A3。裏川の付け替えの年と工事の資料は見つかっていない。動画では、掘った年と、掘った理由を言っていない。|
+|12-28 15:00|[栃木県の小山駅から出る2つの線は、なぜ片方だけ曲がっている？](longest-straight-rails/oyama/video.mp4)|なぜ|[題](longest-straight-rails/oyama/title.md)・[概要](longest-straight-rails/oyama/description.txt)|小山は「おやま」。|
+|12-28 16:00|[暖かい静岡県に、なぜ雪の多い「豪雪地帯」がある？](snow-country/shizuoka-snow/video.mp4)|なぜ|[題](snow-country/shizuoka-snow/title.md)・[概要](snow-country/shizuoka-snow/description.txt)|最後の問いの答えは7人に1人。旧井川村の標高の真ん中の値は、この作品のために地理院の標高タイルで測った。|
+|12-28 17:00|[丸ノ内線は、なぜ池袋から新宿まで3.9倍も遠回りする？](line-shapes/marunouchi/video.mp4)|なぜ|[題](line-shapes/marunouchi/title.md)・[概要](line-shapes/marunouchi/description.txt)|大船渡線の回の後に出す。最後の問いは山手線の回が答える。|
+|12-28 18:00|[もしも海面が下がったら、日本で最初に大陸とつながるのはどこ？](sea-level-land-bridges/continent-first/video.mp4)|もしも|[題](sea-level-land-bridges/continent-first/title.md)・[概要](sea-level-land-bridges/continent-first/description.txt)|もしもの計算。対馬海峡と津軽海峡のどちらが先に閉じるかは言わない。|
+|12-28 20:00|[国鉄は、なぜ新幹線の夜行列車を走らせなかった？](night-train-network/night-shinkansen/video.mp4)|なぜ、新幹線|[題](night-train-network/night-shinkansen/title.md)・[概要](night-train-network/night-shinkansen/description.txt)|年末年始に近いと話題に合う (2026 年末にも夜通し走る新幹線の予定)。年が明けたら 4 行目の後の動きを確かめる。|
 
 ## 完成、予定の時刻を過ぎた (0 本)
 
