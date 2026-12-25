@@ -8,6 +8,7 @@ C_DIET = "帝国議会会議録（1926年2月19日、衆議院）"
 C_WARD = f"{C_RAIL} ／ 国勢調査の境界"
 C_JCCA = "建設コンサルタンツ協会「丸ノ内線」講演録"
 C_YAMA = "小野田滋「山手線環状運転100年」"
+C_NORI = "乗りものニュース"
 S_RAIL = "線路の形　国土数値情報（鉄道、国土交通省）を加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html"
 
 WORKS = {
@@ -117,9 +118,39 @@ WORKS = {
 {S_RAIL}
 {S_PREF}""",
     ),
+    "hakodate": dict(
+        title="北海道の函館本線は、なぜ「8の字」になっている？",
+        sub="北海道 ｜ 函館本線",
+        head="なぜ8の字？",
+        lines=[
+            ("北海道の函館本線は、なぜ、8の字になっているのでしょうか？", "北海道の函館本線|なぜ8の字？", C_MAP),
+            ("急な坂をさけるため、あとから線路を、2回足したからです。", "急な坂をさけて|線路を2回足した", f"七飯町歴史館 ／ {C_NORI}"),
+            ("1945年、北に、海ぞいの線路ができました。", "1945年 北の輪|海ぞいの線路", f"JR北海道 ／ {C_NORI}"),
+            ("1966年、南にも、坂のゆるい線路ができました。", "1966年 南の輪|坂のゆるい線路", f"七飯町歴史館 ／ {C_NORI}"),
+            ("海ぞいの線路は35キロ。元の線路より、13キロも長いのです。", "海ぞいは約35km|元の線は約22km", f"{C_RAIL}から計測"),
+            ("では、日本でいちばん長いまっすぐな線路は、何キロ続くでしょう？", "まっすぐな線路|最長は何キロ？", "模式図"),
+        ],
+        basis=["3. 函館本線", "3. 函館本線 (七飯町歴史館「勾配がきつい難所」、乗りものニュース「西回りは急勾配だったため」)", "3. 函館本線 (JR 北海道の営業エリア、大沼と森の間は昭和 20 年 6 月 1 日)",
+               "3. 函館本線 (七飯町歴史館「昭和41年に」「藤城線が開通し」)", "3. 函館本線 (海ぞい 35.0 km、元の線 22.2 km)", "longest-straight-rails/muroran が答える"],
+        note="勾配の数字は公的な資料で確かめていないので言わない。南の輪は、線路を 2 本に増やす工事でもあった。最後の問いは muroran が答える。",
+        description=f"""北海道の函館本線は、七飯駅から大沼駅を通って森駅までの間に、線路が2本ずつあり、地図では8の字に見えます。元の線路は、大沼公園駅を通る西側の線です。
+
+北の輪は、1945年6月1日に開業した、海ぞいの砂原駅を通る線路でできました。南の輪は、1966年に開業した藤城線と呼ばれる線路でできました。どちらも、元の線路の急な坂をさける道すじです。藤城線は、線路を2本に増やすための工事でもありました。
+
+大沼駅と森駅の間は、海ぞいの線路が約35.0km、元の線路が約22.2kmです。動画の砂原駅は、正しくは渡島砂原駅です。
+
+出典・素材
+開業の日　JR北海道「営業エリア」 https://jrhokkaido.co.jp/corporate/company/com_02.html
+南の坂と藤城線　七飯町歴史館「ピチャリ」第145号 http://www2.town.nanae.hokkaido.jp/rekisikan/pichari/backnumber/R2/dayori145.pdf
+2つの輪の理由　乗りものニュース https://trafficnews.jp/post/124880
+{S_RAIL}
+土地の高さ　{S_GSI}
+{S_PREF}""",
+    ),
 }
 
 relief("ofunato-wide", 141.12, 38.83, 141.48, 39.09, high=900)
+relief("hakodate-eight", 140.38, 41.78, 141.02, 42.24, high=1100)
 OFUNATO = fit(141.222, 38.912, 141.362, 39.001, (90, 350, 900, 850))
 TOKYO = fit(139.688, 35.668, 139.782, 35.738, (90, 200, 900, 960))
 WARDS = "千代田区 中央区 港区 新宿区 文京区 台東区 墨田区 江東区 品川区 目黒区 渋谷区 中野区 豊島区 北区 荒川区 板橋区 練馬区 杉並区 世田谷区 大田区".split()
@@ -504,4 +535,65 @@ def yamanote(j, u):
             dot(a, *xy(cam, s), 22 if on else 14, MINT if on else GREY)
         put(a, 490, 130, "町の外は？", 180, WHITE)
         ask(a, (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 300, WHITE, 1, u)
+    return a
+
+
+EIGHT = fit(140.565, 41.886, 140.80, 42.137, (110, 230, 880, 1010))
+
+
+def hakodate(j, u):
+    if j == 5:
+        a = blank()
+        box(a, 0, 640, 1080, 1080, LAND)
+        for i in range(-1, 14):
+            x = i * 90 - (u * 360) % 90
+            box(a, x, 690, x + 44, 760, BROWN)
+        box(a, 0, 680, 1080, 700, GREY)
+        box(a, 0, 744, 1080, 764, GREY)
+        x = 120 + 420 * u
+        box(a, x, 540, x + 420, 676, CORAL)
+        for i in range(6):
+            box(a, x + 26 + 64 * i, 572, x + 66 + 64 * i, 616, BG)
+        put(a, 490, 210, "何キロ？", 220, WHITE)
+        arrow(a, (490, 900), (490 - 400 * seg(u, 0.1, 0.6), 900), WHITE, 16)
+        arrow(a, (490, 900), (490 + 400 * seg(u, 0.1, 0.6), 900), WHITE, 16)
+        note(a, x=60, y=1030)
+        return a
+    g = raw("hakodate")
+    cam = drift(EIGHT, u, 0.04)
+    a = ground("hakodate-eight", cam)
+    m = {k: xy(cam, v) for k, v in g.items()}
+    new = {1: ("north-new", "south-new"), 2: ("north-new",), 3: ("south-new",)}.get(j, ())
+    for k in m:
+        done = k == "north-new" and j == 3
+        if j == 4 and k not in ("north-old", "north-new"):
+            line(a, m[k], GREY, 12)
+        elif k not in new and not (j == 2 and k == "south-new"):
+            line(a, m[k], CORAL if j in (0, 4) and k != "north-old" or done or j == 0 else WHITE, 20)
+    if j == 0:
+        way = np.vstack([m["south-old"], m["north-new"], m["north-old"][::-1], m["south-new"][::-1]])
+        run(a, way, u, WHITE)
+        put(a, 490, 130, "なぜ8の字？", 150, WHITE)
+    elif j == 1:
+        line(a, m["north-new"], CORAL, 26, seg(u, 0.1, 0.45))
+        line(a, m["south-new"], CORAL, 26, seg(u, 0.5, 0.8))
+        put(a, 490, 130, "線路を2回足す", 130, CORAL, seg(u, 0.2, 0.35))
+    elif j == 2:
+        line(a, m["north-new"], CORAL, 28, seg(u, 0.05, 0.55))
+        put(a, 490, 130, "1945年", 180, CORAL, seg(u, 0.1, 0.25))
+        if u > 0.55:
+            run(a, m["north-new"], (u - 0.55) / 0.45, WHITE)
+    elif j == 3:
+        line(a, m["south-new"], MINT, 30, seg(u, 0.05, 0.5))
+        put(a, 490, 130, "1966年", 180, MINT, seg(u, 0.1, 0.25))
+        if u > 0.5:
+            run(a, m["south-new"], (u - 0.5) / 0.5, WHITE)
+    else:
+        run(a, m["north-new"], u, WHITE)
+        run(a, m["north-old"], min(1, u * 35 / 22.2), CORAL)
+        put(a, 60, 120, "約22km", 108, WHITE, 1, "l")
+        put(a, 940, 120, "約35km", 108, CORAL, seg(u, 0.2, 0.35), "r")
+    pin(a, m["north-old"][-1], "森", -40, 20, 110, WHITE, 1, 24)
+    pin(a, m["north-old"][0], "大沼", -45, 0, 110, WHITE, 1, 24)
+    pin(a, m["south-old"][0], "七飯", 45, -10, 110, WHITE, 1, 24)
     return a

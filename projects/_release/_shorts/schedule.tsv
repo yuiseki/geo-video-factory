@@ -30,43 +30,63 @@
 2026-12-25T18:00	christmas-timezone/three-dates		
 2026-12-25T19:00	arcade-shopping-streets/arcade-west	商店街	東日本と西日本の違いの話が強い
 2026-12-25T20:00	christmas-timezone/hours-49		
-2026-12-26T10:00	largest-in-the-orient-danchi/takashimadaira	昭和の団地	昭和の「日本一」の話が強い
+2026-12-26T10:00	grid-off-north/asahikawa	碁盤の目の向き	街の地図の形の話は、数を問う題でも強い
 2026-12-26T11:00	shinkansen-detours/tokaido-gap		
-2026-12-26T12:00	vanished-racecourses/matsue-loop	街に残る昔の形	いまの街に残る、昔の物の形が強い
-2026-12-26T13:00	planned-shinkansen-stations/twelve-refused	新幹線の駅と街	新幹線は、線路の形でなく駅の話でも強い
-2026-12-26T14:00	vanished-ferries/seto-ferry	橋とフェリー	橋や船の、交通の移り変わりの話が強い
-2026-12-26T15:00	borders/sapporo-grid		
-2026-12-26T16:00	giant-statues/statues-1980s	巨大な像	遠くから見える、大きな物の話が強い
-2026-12-26T17:00	shinkansen-detours/tokyo-nagoya		
-2026-12-26T18:00	resort-condo-towns/yuzawa-atami	バブルの街	バブルの頃にできた街の、いまの話が強い
-2026-12-26T20:00	vanished-lakes/second-largest-lake	消えた湖	日本地図から消えた、大きな湖の話が強い
-2026-12-27T10:00	longest-road-tunnels/just-under-5000	道路のトンネル	道路の決まりごとの話が強い
+2026-12-26T12:00	castle-moats-today/hiroshima-tram	お城の堀と電車	お城と鉄道を組み合わせた話が強い
+2026-12-26T13:00	sleep-geo-trivia-100/denki-50-60	東と西の電気	東と西の境目は、名古屋の次の回でも強い
+2026-12-26T14:00	straightest-road/route12		
+2026-12-26T15:00	city-centre-moved/niigata-station-bridge	川の向こうの駅	駅の場所を、川で説明する話が強い
+2026-12-26T16:00	vanished-racecourses/matsue-loop	街に残る昔の形	いまの街に残る、昔の物の形が強い
+2026-12-26T17:00	if-all-planned-shinkansen/shikoku-end	計画だけの新幹線	新幹線は、できなかった線のもしもでも強い
+2026-12-26T18:00	abandoned-expressways/meishin-curve	高速道路の道すじ	道すじの話は、鉄道でなく高速道路でも強い
+2026-12-26T20:00	night-train-network/night-shinkansen	夜行の新幹線	帰省の時期に、新幹線の夜行の話が強い
+2026-12-27T10:00	castle-view/lost-mountains	お城からの眺め	だれもが知るお城の、いまの眺めの話が強い
 2026-12-27T11:00	department-store-towns/village-department-store	デパート	毎日の買い物の、意外な場所の話が強い
-2026-12-27T12:00	shinkansen-station-offset/gifu-hashima	新幹線の駅の場所	新幹線は、駅が街から離れた理由の話でも強い
-2026-12-27T13:00	vanished-ballparks/korakuen-five	昔の野球場	昭和のプロ野球の話が強い
-2026-12-27T14:00	vanished-monorails/himeji-station-in-building	変わった駅	鉄道は、線の形でなく変わった駅の話でも強い
-2026-12-27T15:00	nearest-empty-land-tokyo/tanzawa-coral	山の成り立ち	山と海の成り立ちの話が強い
-2026-12-27T16:00	shinkansen-detours/ibaraki-pass	駅の無い県	新幹線が通り過ぎる県の話が強い
-2026-12-27T18:00	tokyo-tower-reach/shinjuku-shadow	テレビの電波	昭和の暮らしの困りごとの話が強い
+2026-12-27T12:00	shinkansen-detours/tokyo-nagoya		
+2026-12-27T13:00	railway-amusement-parks/yatsu-square	遊園地の角	街に残る昔の形は、海辺の遊園地の跡でも強い
+2026-12-27T14:00	shinkansen-station-offset/gifu-hashima	新幹線の駅の場所	新幹線は、駅が街から離れた理由の話でも強い
+2026-12-27T15:00	longest-straight-rails/chuo	まっすぐな線路	東京の線でも、まっすぐな理由の話が強い
+2026-12-27T16:00	roadless-prefecture-borders/ishikawa-gifu-winter	道の無い県境	となりの県へ行けないという話が強い
+2026-12-27T18:00	if-all-planned-shinkansen/naruto-bridge	橋の下の新幹線	新幹線と海を組み合わせた話が強い
 2026-12-27T19:00	national-routes-in-order/route58-sea	海の上の国道	道は、地図の線のふしぎな形の話が強い
-2026-12-27T20:00	watershed-japan/biwa-rain	雨の分かれ目	山と川の、見えない境目の話が強い
+2026-12-27T20:00	meiji-big-cities/kawasaki-post-town	明治の街の大きさ	いまの大都市の、昔の小ささの話が強い
 2026-12-28T10:00	company-towns/why-toyota-city	会社の街	だれもが知る会社の、街の始まりの話が強い
 2026-12-28T11:00	line-shapes/ofunato	在来線の遠回り	遠回りの理由は、新幹線でない線でも強い
-2026-12-28T12:00	coastline-walk/nagasaki-coast	海岸線の長さ	小さな県が北海道に勝つ、地図の逆転の話が強い
-2026-12-28T13:00	tokaido-post-town-stations/posts-no-station	東海道の宿場と駅	東海道と、駅が無い場所を組み合わせた話が強い
-2026-12-28T14:00	vanished-airports/oita-straight-river	川の形	形の話は、交通でない川でも強い
-2026-12-28T15:00	longest-straight-rails/oyama	2つの線路の形	同じ駅から出る線の、形の違いの話が強い
-2026-12-28T16:00	snow-country/shizuoka-snow	雪の降る県	暖かい県の雪という、思い込みと逆の話が強い
+2026-12-28T12:00	farthest-from-station/ogasawara		
+2026-12-28T13:00	watershed-japan/biwa-rain	雨の分かれ目	山と川の、見えない境目の話が強い
+2026-12-28T14:00	shinkansen-detours/total-594		
+2026-12-28T15:00	vanished-monorails/himeji-station-in-building	変わった駅	鉄道は、線の形でなく変わった駅の話でも強い
+2026-12-28T16:00	vanished-racecourses/shinobazu-shore	池の形	形の話は、交通でない池でも強い
 2026-12-28T17:00	line-shapes/marunouchi	地下鉄の形	遠回りの理由は、東京の地下鉄でも強い
-2026-12-28T18:00	sea-level-land-bridges/continent-first	海面と大陸	海面が下がるもしもは、佐渡島の次の回でも強い
-2026-12-28T20:00	night-train-network/night-shinkansen	夜行の新幹線	帰省の時期に、新幹線の夜行の話が強い
-2026-12-29T10:00	coastline-walk/island-count	島の数	だれもが習った数が変わった話が強い
-2026-12-29T11:00	line-shapes/yamanote	山手線の形	遠回りの次は、輪の形でも強い
-2026-12-29T12:00	sleep-geo-trivia-100/denki-50-60	東と西の電気	東と西の境目は、名古屋の次の回でも強い
-2026-12-29T13:00	castle-moats-today/hikone-garbage	お城の堀	だれもが知るお城の、昔の形の話が強い
-2026-12-29T14:00	japan-sea-side-share/niigata-first	昔の人口の順位	いまと逆の順位の話が強い
+2026-12-28T18:00	tokaido-post-town-stations/posts-no-station	東海道の宿場と駅	東海道と、駅が無い場所を組み合わせた話が強い
+2026-12-28T20:00	edo-coastline-population/edo-sea-people	昔の海岸線	海のもしもは、東京でも強い
+2026-12-29T10:00	borders/sapporo-grid		
+2026-12-29T11:00	vanished-ferries/seto-ferry	橋とフェリー	橋や船の、交通の移り変わりの話が強い
+2026-12-29T12:00	line-shapes/yamanote	山手線の形	遠回りの次は、輪の形でも強い
+2026-12-29T13:00	sleep-geo-trivia-100/donbei	東と西の味	東と西の境目は、食べ物でも強い
+2026-12-29T14:00	planned-shinkansen-stations/twelve-refused	新幹線の駅と街	新幹線は、線路の形でなく駅の話でも強い
 2026-12-29T15:00	line-shapes/kyushu	新幹線と県境	新幹線の道すじと県境を組み合わせた話が強い
-2026-12-29T16:00	roadless-prefecture-borders/ishikawa-gifu-winter	道の無い県境	となりの県へ行けないという話が強い
+2026-12-29T16:00	vanished-airports/oita-straight-river	川の形	形の話は、交通でない川でも強い
 2026-12-29T18:00	joetsu-loop/snow-tunnel		
-2026-12-29T19:00	vanished-racecourses/shinobazu-shore	池の形	形の話は、交通でない池でも強い
-2026-12-29T20:00	muroto-missing-railway/muroto-gap	つながらない鉄道	線路の切れ目の話は、道すじの形と同じく強い
+2026-12-29T19:00	shinkansen-detours/tohoku-borders	新幹線の県境の数	新幹線と県境は、数を問う題でも強い
+2026-12-29T20:00	yamanote-stations-in-fields/yamanote-outside	山手線の駅の昔	山手線は、線の形でなく駅の昔の話でも強い
+2026-12-30T10:00	demoted-main-lines/yanai	本線の座	近道をやめて遠回りに戻る話が強い
+2026-12-30T11:00	rivers-new-mouths/tone-river-mouth	川の流れの引っ越し	川の道すじが動いた話が強い
+2026-12-30T12:00	fuji-visible-population/fuji-farthest	富士山の見える限界	富士山は、東京を離れると強い
+2026-12-30T13:00	line-shapes/hakodate	8の字の線路	地図で目立つ線路の形の話が強い
+2026-12-30T14:00	urban-voids/itami-green	街の空き地	地図で目立つ、街の中の空きの話が強い
+2026-12-30T15:00	former-rail-yards/misato-platforms	離れたホーム	駅のふしぎな造りの話が強い
+2026-12-30T16:00	shinkansen-detours/ibaraki-pass	駅の無い県	新幹線が通り過ぎる県の話が強い
+2026-12-30T18:00	yamaguchi-no-big-city/shimonoseki-strait	大都市の無い県	あるはずの大都市が無いという話が強い
+2026-12-30T19:00	longest-straight-rails/muroran	線路の日本一	まっすぐな線路は、数を問う題でも強い
+2026-12-30T20:00	longest-road-tunnels/just-under-5000	道路のトンネル	道路の決まりごとの話が強い
+2026-12-31T10:00	old-roads/left-fuji		
+2026-12-31T11:00	highest-towns/besshi-town	山の上の町	山の上にあった大きな町の話が強い
+2026-12-31T12:00	capital-not-largest/mie-name	県の名前	県の名前の由来の話が強い
+2026-12-31T13:00	resort-condo-towns/yuzawa-atami	バブルの街	バブルの頃にできた街の、いまの話が強い
+2026-12-31T14:00	joetsu-loop/new-line		
+2026-12-31T15:00	coastline-walk/nagasaki-coast	海岸線の長さ	小さな県が北海道に勝つ、地図の逆転の話が強い
+2026-12-31T16:00	longest-straight-rails/oyama	2つの線路の形	同じ駅から出る線の、形の違いの話が強い
+2026-12-31T18:00	shinkansen-detours/longest-gap		
+2026-12-31T19:00	toll-roads-now-free/yakiyama-toll	有料に戻った道	ふつうと逆の道路の決まりの話が強い
+2026-12-31T20:00	sea-level-land-bridges/continent-first	海面と大陸	海面が下がるもしもは、佐渡島の次の回でも強い

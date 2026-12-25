@@ -1,0 +1,29 @@
+{
+  "days": ["2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"],
+  "per_day": 10,
+  "safe_per_day": 3,
+  "stay": 0.004,
+  "keep_bits": 0.004,
+  "safe": ["shinkansen-detours/tokaido-gap", "shinkansen-detours/tokyo-nagoya", "shinkansen-detours/total-594", "line-shapes/ofunato", "line-shapes/marunouchi", "line-shapes/kyushu", "line-shapes/yamanote", "line-shapes/hakodate", "longest-straight-rails/oyama", "longest-straight-rails/chuo", "longest-straight-rails/muroran", "demoted-main-lines/yanai", "joetsu-loop/snow-tunnel", "joetsu-loop/new-line", "abandoned-expressways/meishin-curve", "straightest-road/route12", "old-roads/left-fuji", "national-routes-in-order/route58-sea"],
+  "safe_start": {
+    "2026-12-26": ["shinkansen-detours/tokaido-gap", "abandoned-expressways/meishin-curve", "longest-straight-rails/muroran"],
+    "2026-12-27": ["shinkansen-detours/tokyo-nagoya", "line-shapes/ofunato", "longest-straight-rails/oyama"],
+    "2026-12-28": ["line-shapes/marunouchi", "demoted-main-lines/yanai", "national-routes-in-order/route58-sea"],
+    "2026-12-29": ["line-shapes/yamanote", "line-shapes/kyushu", "joetsu-loop/snow-tunnel"],
+    "2026-12-30": ["joetsu-loop/new-line", "line-shapes/hakodate", "old-roads/left-fuji"],
+    "2026-12-31": ["shinkansen-detours/total-594", "longest-straight-rails/chuo", "straightest-road/route12"]
+  },
+  "before": [
+    ["line-shapes/ofunato", "line-shapes/marunouchi"], ["line-shapes/marunouchi", "line-shapes/yamanote"],
+    ["line-shapes/yamanote", "yamanote-stations-in-fields/yamanote-outside"], ["line-shapes/kyushu", "shinkansen-detours/tohoku-borders"],
+    ["joetsu-loop/snow-tunnel", "joetsu-loop/new-line"], ["shinkansen-detours/tokaido-gap", "shinkansen-detours/tokyo-nagoya"],
+    ["coastline-walk/nagasaki-coast", "coastline-walk/island-count"], ["castle-moats-today/hikone-garbage", "castle-moats-today/hiroshima-tram"],
+    ["sleep-geo-trivia-100/denki-50-60", "sleep-geo-trivia-100/donbei"], ["if-all-planned-shinkansen/shikoku-end", "if-all-planned-shinkansen/naruto-bridge"]
+  ],
+  "needs": [["line-shapes/yamanote", "yamanote-stations-in-fields/yamanote-outside"]],
+  "window": {
+    "line-shapes/hakodate": ["2026-12-28", "2026-12-31"],
+    "joetsu-loop/snow-tunnel": ["2026-12-29", "2026-12-29"],
+    "shinkansen-detours/tokyo-nagoya": ["2026-12-26", "2026-12-27"]
+  }
+}

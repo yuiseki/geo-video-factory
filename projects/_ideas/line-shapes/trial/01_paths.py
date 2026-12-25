@@ -108,6 +108,24 @@ def main():
         "last": [("東北線", "東京"), ("東北線", "上野")],
     }
     (OUT / "line-shapes-yamanote-1885.json").write_text(json.dumps({k: route(g2, [at(a, b, jr) for a, b in v]) for k, v in parts.items()}))
+    # 函館本線の 8 の字。七飯から大沼までと、大沼から森まで、線路が 2 本ずつある
+    hokkaido = "北海道旅客鉄道"
+    g4 = graph(rail, ["函館線"], hokkaido)
+    parts = {
+        "south-old": ["七飯", "新函館北斗", "仁山", "大沼"],
+        "south-new": ["七飯", "大沼"],
+        "north-old": ["大沼", "大沼公園", "駒ヶ岳", "森"],
+        "north-new": ["大沼", "鹿部", "渡島砂原", "森"],
+        "before": ["函館", "七飯"],
+        "after": ["森", "八雲"],
+    }
+    stops = {k: [at("函館線", n, hokkaido) for n in v] for k, v in parts.items()}
+    # 藤城線 (駅は無い)。仁山を通る線と長さがほぼ同じなので、途中の点を通す
+    stops["south-new"].insert(1, (140.6766, 41.9287))
+    lines = {k: route(g4, v) for k, v in stops.items()}
+    for k, p in lines.items():
+        print("hakodate", k, f"{sum(km(a, b) for a, b in zip(p, p[1:])):.1f} km")
+    (OUT / "line-shapes-hakodate.json").write_text(json.dumps(lines))
     g3 = graph(rail, ["東北新幹線"])
     p = route(g3, [at("東北新幹線", n) for n in ("東京", "大宮", "仙台", "盛岡", "新青森")])
     print("tohoku", f"{sum(km(a, b) for a, b in zip(p, p[1:])):.1f} km")

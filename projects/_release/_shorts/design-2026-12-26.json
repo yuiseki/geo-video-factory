@@ -1,22 +1,22 @@
 [
   {
     "order": 1,
-    "slug": "largest-in-the-orient-danchi/takashimadaira",
-    "title": "東京の高島平団地は、なぜ日本一の大きさになった？",
+    "slug": "grid-off-north/asahikawa",
+    "title": "旭川市の碁盤の目は、川を1本わたると何度向きが変わる？",
     "time": "10:00",
     "at": "2026-12-26T10:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "昭和の「日本一」の話が強い",
-      "theme": "昭和の団地",
-      "form": "なぜ",
+      "probe": "街の地図の形の話は、数を問う題でも強い",
+      "theme": "碁盤の目の向き",
+      "form": "数量",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": false,
+      "answer": "数",
+      "number_in_title": true,
       "principles": [
-        "なぜ"
+        "数量の問い"
       ],
       "terrain": "なし"
     },
@@ -47,10 +47,101 @@
   },
   {
     "order": 3,
-    "slug": "vanished-racecourses/matsue-loop",
-    "title": "島根県松江市の住宅地の道は、なぜ細長い輪になっている？",
+    "slug": "castle-moats-today/hiroshima-tram",
+    "title": "広島の路面電車は、なぜお城の堀の跡を走っている？",
     "time": "12:00",
     "at": "2026-12-26T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "お城と鉄道を組み合わせた話が強い",
+      "theme": "お城の堀と電車",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "sleep-geo-trivia-100/denki-50-60",
+    "title": "コンセントの電気は、なぜ東日本と西日本で違う？",
+    "time": "13:00",
+    "at": "2026-12-26T13:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "東と西の境目は、名古屋の次の回でも強い",
+      "theme": "東と西の電気",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "straightest-road/route12",
+    "title": "日本でいちばんまっすぐな道は、なぜ北海道にある？",
+    "time": "14:00",
+    "at": "2026-12-26T14:00",
+    "features": {
+      "batch": "20261222-25-questions",
+      "theme": "道",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "city-centre-moved/niigata-station-bridge",
+    "title": "新潟駅は、なぜ街の中心から見て信濃川の向こう側にできた？",
+    "time": "15:00",
+    "at": "2026-12-26T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "駅の場所を、川で説明する話が強い",
+      "theme": "川の向こうの駅",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "vanished-racecourses/matsue-loop",
+    "title": "島根県松江市の住宅地の道は、なぜ細長い輪になっている？",
+    "time": "16:00",
+    "at": "2026-12-26T16:00",
     "features": {
       "batch": "20261224-probes",
       "probe": "いまの街に残る、昔の物の形が強い",
@@ -69,136 +160,46 @@
     "related_long": null
   },
   {
-    "order": 4,
-    "slug": "planned-shinkansen-stations/twelve-refused",
-    "title": "国鉄が断っていた新幹線の12の駅、そのあといくつできた？",
-    "time": "13:00",
-    "at": "2026-12-26T13:00",
-    "features": {
-      "batch": "20261224-probes",
-      "probe": "新幹線は、線路の形でなく駅の話でも強い",
-      "theme": "新幹線の駅と街",
-      "form": "数量",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "数",
-      "number_in_title": true,
-      "principles": [
-        "数量の問い",
-        "新幹線"
-      ],
-      "terrain": "なし"
-    },
-    "related_long": null
-  },
-  {
-    "order": 5,
-    "slug": "vanished-ferries/seto-ferry",
-    "title": "瀬戸大橋が開いて8年、横のフェリーにはなぜトラックが8割も残った？",
-    "time": "14:00",
-    "at": "2026-12-26T14:00",
-    "features": {
-      "batch": "20261224-probes",
-      "probe": "橋や船の、交通の移り変わりの話が強い",
-      "theme": "橋とフェリー",
-      "form": "なぜ",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": true,
-      "principles": [
-        "なぜ"
-      ],
-      "terrain": "なし"
-    },
-    "related_long": null
-  },
-  {
-    "order": 6,
-    "slug": "borders/sapporo-grid",
-    "title": "札幌の碁盤の目は、なぜ真北から10度傾いている？",
-    "time": "15:00",
-    "at": "2026-12-26T15:00",
-    "features": {
-      "batch": "20261226-themes",
-      "theme": "境目と街の成り立ち",
-      "form": "なぜ",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": true,
-      "principles": [
-        "なぜ"
-      ],
-      "terrain": "なし"
-    },
-    "related_long": null
-  },
-  {
-    "order": 7,
-    "slug": "giant-statues/statues-1980s",
-    "title": "日本の巨大な大仏と観音は、なぜ1980年代に次々と建った？",
-    "time": "16:00",
-    "at": "2026-12-26T16:00",
-    "features": {
-      "batch": "20261224-probes",
-      "probe": "遠くから見える、大きな物の話が強い",
-      "theme": "巨大な像",
-      "form": "なぜ",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": true,
-      "principles": [
-        "なぜ"
-      ],
-      "terrain": "なし"
-    },
-    "related_long": null
-  },
-  {
     "order": 8,
-    "slug": "shinkansen-detours/tokyo-nagoya",
-    "title": "東京から名古屋まで、新幹線はまっすぐより何キロ長く走る？",
+    "slug": "if-all-planned-shinkansen/shikoku-end",
+    "title": "もしも四国新幹線ができていたら、終点は何県だった？",
     "time": "17:00",
     "at": "2026-12-26T17:00",
     "features": {
-      "batch": "20261222-25-questions",
-      "theme": "新幹線",
-      "form": "数量",
+      "batch": "20261224-probes",
+      "probe": "新幹線は、できなかった線のもしもでも強い",
+      "theme": "計画だけの新幹線",
+      "form": "もしも",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "数",
       "number_in_title": false,
       "principles": [
+        "もしも",
         "数量の問い",
         "新幹線"
       ],
-      "terrain": "緑と茶"
+      "terrain": "なし"
     },
     "related_long": null
   },
   {
     "order": 9,
-    "slug": "resort-condo-towns/yuzawa-atami",
-    "title": "新潟県の湯沢町は、なぜ熱海よりリゾートマンションの部屋が多かった？",
+    "slug": "abandoned-expressways/meishin-curve",
+    "title": "名神高速道路は、なぜ関ケ原で14年後に道を変えた？",
     "time": "18:00",
     "at": "2026-12-26T18:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "バブルの頃にできた街の、いまの話が強い",
-      "theme": "バブルの街",
+      "probe": "道すじの話は、鉄道でなく高速道路でも強い",
+      "theme": "高速道路の道すじ",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": false,
+      "number_in_title": true,
       "principles": [
         "なぜ"
       ],
@@ -208,22 +209,23 @@
   },
   {
     "order": 10,
-    "slug": "vanished-lakes/second-largest-lake",
-    "title": "日本で2番目に大きい湖は、なぜ霞ヶ浦になった？",
+    "slug": "night-train-network/night-shinkansen",
+    "title": "国鉄は、なぜ新幹線の夜行列車を走らせなかった？",
     "time": "20:00",
     "at": "2026-12-26T20:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "日本地図から消えた、大きな湖の話が強い",
-      "theme": "消えた湖",
+      "probe": "帰省の時期に、新幹線の夜行の話が強い",
+      "theme": "夜行の新幹線",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true,
+      "number_in_title": false,
       "principles": [
-        "なぜ"
+        "なぜ",
+        "新幹線"
       ],
       "terrain": "なし"
     },

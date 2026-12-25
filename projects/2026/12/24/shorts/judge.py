@@ -85,7 +85,7 @@ TERRAIN = dict.fromkeys(("sekigahara", "loop-line", "straightest", "hokuriku-det
     ("new-line", "okinawa-city", "kanmon", "longest-gap", "route12", "shortest-gap", "tokaido-gap", "tokyo-nagoya",
      "snow-tunnel", "turn-north",
      "sagami-bridge", "left-fuji", "hamana-lake", "pond-line", "akabane-two", "airport-station",
-     "gifu-hashima", "ibaraki-pass", "ofunato"),
+     "gifu-hashima", "ibaraki-pass", "ofunato", "hakodate"),
     "緑と茶")
 
 # 題材の似た 2 本の組。左が数量の問い、右が「なぜ」か「もしも」
