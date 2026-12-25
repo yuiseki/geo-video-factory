@@ -164,6 +164,14 @@ def safe_days(p, names, rules, was, tries=40000, seed=3):
     return {d: keep[k * n : k * n + n] for k, d in enumerate(days)}
 
 
+def start(p, names, rules, was):
+    """枠を埋める前の並び。fixed_until までの日は、予定の表のまま動かさない。"""
+    fixed = {d: [s for s in names if was.get(s) == d] for d in rules["days"] if d <= rules.get("fixed_until", "")}
+    done = {s for v in fixed.values() for s in v}
+    later = rules | {"days": [d for d in rules["days"] if d not in fixed], "safe": [s for s in rules["safe"] if s not in done]}
+    return fixed | safe_days(p, names, later, was)
+
+
 def learn_days(p, names, rules, was, days):
     """学ぶ枠。その日までに学べる量がいちばん増える回を 1 本ずつ足す。いまの予定の日に置く回には、作り直しの手間の分を足す。"""
     design, log = Design(p), {}
@@ -175,7 +183,7 @@ def learn_days(p, names, rules, was, days):
         while len(days[d]) < rules["per_day"]:
             gain = design.gains()
             used = {s for v in days.values() for s in v}
-            order = sorted((s for s in names if s not in used and s not in rules["safe"]),
+            order = sorted((s for s in names if s not in used and s not in rules["safe"] and s not in rules.get("skip", ())),
                            key=lambda s: -(gain[names.index(s)] + rules["keep_bits"] * (was.get(s) == d)))
             pick = next(s for s in order if valid(days | {d: days[d] + [s]}, rules))
             design.add(names.index(pick), gain[names.index(pick)])
@@ -223,7 +231,7 @@ def main(what):
         was = {row["動画"]: row["予定"][:10] for row in csv.DictReader(f, delimiter="\t")}
     stock = [s for s in t if "/" in s]
     p = ranks(matrix([t[s] for s in stock], names), beta, sigma)
-    days, log, bits = learn_days(p, stock, rules, was, safe_days(p, stock, rules, was))
+    days, log, bits = learn_days(p, stock, rules, was, start(p, stock, rules, was))
     alone = Design(p).gains()
     print(f"{sum(map(len, days.values()))} 本で学べる量の合計 {bits:.2f} ビット")
     for d, items in days.items():

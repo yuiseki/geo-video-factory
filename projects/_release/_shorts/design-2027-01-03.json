@@ -1,0 +1,233 @@
+[
+  {
+    "order": 1,
+    "slug": "old-roads/sagami-bridge",
+    "title": "江戸時代の東海道の相模川には、なぜ橋が無かった？",
+    "time": "10:00",
+    "at": "2027-01-03T10:00",
+    "features": {
+      "batch": "20261226-themes",
+      "theme": "昔の道と線路",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "snow-country/sapporo-snow",
+    "title": "札幌に1年に降る雪は、合わせて何メートル？",
+    "time": "11:00",
+    "at": "2027-01-03T11:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "冬の話は、大都市の雪の数でも強い",
+      "theme": "雪の量",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": true,
+      "principles": [
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 3,
+    "slug": "line-shapes/iida",
+    "title": "長野県の飯田線は、歩けば2キロの所をなぜ6.4キロも走る？",
+    "time": "12:00",
+    "at": "2027-01-03T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "歩く道より長い線路の話が強い",
+      "theme": "電車より近い歩き道",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "landlocked-nara/nara-disappeared",
+    "title": "奈良県は、なぜ11年半も日本地図から消えていた？",
+    "time": "13:00",
+    "at": "2027-01-03T13:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "地図から消えた県の話が強い",
+      "theme": "消えた県",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "cross-honshu-canal/nagoya-tsuruga-canal",
+    "title": "もしも名古屋から日本海へ運河があったら、船は何キロ近くなった？",
+    "time": "14:00",
+    "at": "2027-01-03T14:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "造られなかった水の道のもしもが強い",
+      "theme": "本州を横切る運河",
+      "form": "もしも",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "もしも",
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "shinkansen-detours/shizuoka-third",
+    "title": "東海道新幹線の3分の1は静岡県。なのに、なぜ「のぞみ」は止まらない？",
+    "time": "15:00",
+    "at": "2027-01-03T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線が通り過ぎる話は、静岡県でも強い",
+      "theme": "のぞみの通過",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "line-shapes/iroha",
+    "title": "日光のいろは坂は、なぜ上りと下りで別の道になっている？",
+    "time": "16:00",
+    "at": "2027-01-03T16:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "だれもが知る坂道の形の話が強い",
+      "theme": "上りと下りの坂",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "line-shapes/tsuruga",
+    "title": "福井県の敦賀には、なぜぐるりと1周する線路がある？",
+    "time": "18:00",
+    "at": "2027-01-03T18:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "片方の向きだけが1周する線路の話が強い",
+      "theme": "上りだけの輪",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "bridged-islands/awaji-island",
+    "title": "明石海峡大橋が開いたのに、なぜ淡路島の一部は17年も「離島」のままだった？",
+    "time": "19:00",
+    "at": "2027-01-03T19:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "島の決まりごとの話が強い",
+      "theme": "橋の架かった島",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 10,
+    "slug": "japan-sea-side-share/niigata-first",
+    "title": "明治21年、日本でいちばん人が多かった県は、なぜ新潟県？",
+    "time": "20:00",
+    "at": "2027-01-03T20:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "いまと逆の、昔の順位の話が強い",
+      "theme": "昔の人口1位",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  }
+]

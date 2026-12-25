@@ -50,7 +50,7 @@ def test_schedule():
                 assert r["time"] > LONG_AT[day], r["title"]
     assert sum(count.values()) == len(schedule)  # 予定の表の回は、どれかの計画書に 1 回ずつ載る
     assert count.pop(22) == 1 and max(count.values()) <= 10
-    assert [len(items(d)) for d in (NIGHT, "2026-12-24", "2026-12-25", NEXT, "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31")] == [2] + [10] * 8
+    assert [len(items(d)) for d in (NIGHT, "2026-12-24", "2026-12-25", NEXT, "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03")] == [2] + [10] * 11
 
 
 def test_ideas():

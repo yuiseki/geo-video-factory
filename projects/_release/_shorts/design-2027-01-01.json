@@ -1,0 +1,232 @@
+[
+  {
+    "order": 1,
+    "slug": "enclaves-of-japan/ogaki-three",
+    "title": "岐阜県の大垣市は、なぜ3つに分かれている？",
+    "time": "10:00",
+    "at": "2027-01-01T10:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "地図で目立つ、分かれた市の形の話が強い",
+      "theme": "市の飛び地",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "line-shapes/tomei",
+    "title": "東名高速の下り線は、なぜ右ルートと左ルートに分かれる？",
+    "time": "11:00",
+    "at": "2027-01-01T11:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの話は、高速道路でも強い",
+      "theme": "高速道路の2つのルート",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 3,
+    "slug": "hakodate-neck/goryokaku-inland",
+    "title": "函館の五稜郭は、なぜ海から離れた所に造られた？",
+    "time": "12:00",
+    "at": "2027-01-01T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "だれもが知るお城の、場所の理由の話が強い",
+      "theme": "お城の場所",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "rails/pond-line",
+    "title": "山陽新幹線のそばには、なぜ東海道新幹線の10倍のため池がある？",
+    "time": "13:00",
+    "at": "2027-01-01T13:00",
+    "features": {
+      "batch": "20261226-themes",
+      "theme": "今の新幹線と鉄道",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "line-shapes/oedo",
+    "title": "都営大江戸線は、輪の形なのになぜぐるぐる回らない？",
+    "time": "14:00",
+    "at": "2027-01-01T14:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "東京の線でも、輪の形の話が強い",
+      "theme": "輪の形の地下鉄",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "surviving-tram-cities/hiroshima-tram",
+    "title": "広島の路面電車は、なぜ消えずに残った？",
+    "time": "15:00",
+    "at": "2027-01-01T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "街に残った電車の話が強い",
+      "theme": "残った路面電車",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "castle-view/roads-from-keep",
+    "title": "松本城の天守から、なぜ城下町の地面はほとんど見えない？",
+    "time": "16:00",
+    "at": "2027-01-01T16:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "お城からの眺めは、城下町の話でも強い",
+      "theme": "天守から見える地面",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "narrowest-towns/yui-92m",
+    "title": "静岡県の由比では、なぜ高速道路と国道と鉄道が並んで走る？",
+    "time": "18:00",
+    "at": "2027-01-01T18:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道路と線路が並ぶ所の話が強い",
+      "theme": "海と山の間",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "line-shapes/tatsuno",
+    "title": "中央本線は、なぜ岡谷から塩尻まで16キロも遠回りしていた？",
+    "time": "19:00",
+    "at": "2027-01-01T19:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "まっすぐ行けない理由の話が強い",
+      "theme": "遠回りの本線",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 10,
+    "slug": "shinkansen-detours/shortest-gap",
+    "title": "東京と上野は4キロもないのに、なぜ両方に新幹線の駅がある？",
+    "time": "20:00",
+    "at": "2027-01-01T20:00",
+    "features": {
+      "batch": "20261222-25-questions",
+      "theme": "新幹線",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  }
+]

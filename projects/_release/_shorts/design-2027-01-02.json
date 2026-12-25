@@ -1,0 +1,233 @@
+[
+  {
+    "order": 1,
+    "slug": "line-shapes/hakone",
+    "title": "箱根登山電車は、なぜ途中で3回も向きを変える？",
+    "time": "10:00",
+    "at": "2027-01-02T10:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "向きを変えて登る線路の話が強い",
+      "theme": "ジグザグの線路",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "former-prefectural-capitals/forty-five-towns",
+    "title": "昔は県庁があったのに、いまは無い街は全国にいくつ？",
+    "time": "11:00",
+    "at": "2027-01-02T11:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "自分の街の昔を知る話が強い",
+      "theme": "消えた県庁",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 3,
+    "slug": "hakodate-neck/hakodate-neck",
+    "title": "函館の夜景は、なぜ真ん中がくびれている？",
+    "time": "12:00",
+    "at": "2027-01-02T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "だれもが知る夜景の、形の話が強い",
+      "theme": "夜景の形",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "takamatsu-matsuyama/if-no-seto-bridge",
+    "title": "もしも瀬戸大橋が無かったら、高松から岡山まで車で何時間？",
+    "time": "13:00",
+    "at": "2027-01-02T13:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道路のもしもの話が強い",
+      "theme": "橋の無い四国",
+      "form": "もしも",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "もしも",
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "fuji-visible-population/fuji-share",
+    "title": "富士山が見える場所に、日本人の何割が住んでいる？",
+    "time": "14:00",
+    "at": "2027-01-02T14:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "富士山は、日本全体の数を問う題でも強い",
+      "theme": "富士山の見える人",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "line-shapes/gotemba",
+    "title": "昔の東海道本線は、なぜ熱海でなく御殿場を回っていた？",
+    "time": "15:00",
+    "at": "2027-01-02T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "昔の東海道本線の道すじの話が強い",
+      "theme": "昔の本線の道すじ",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "buildings-across-prefectures/takanohara",
+    "title": "イオンモール高の原は、なぜ京都府と奈良県の境にある？",
+    "time": "16:00",
+    "at": "2027-01-02T16:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "県境は、買い物の場所の話でも強い",
+      "theme": "県境の建物",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "railways-never-opened/takamori-tunnel-water",
+    "title": "熊本県の高森町では、なぜ鉄道のトンネルが水源になった？",
+    "time": "18:00",
+    "at": "2027-01-02T18:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "走らなかった鉄道の、いまの使い道の話が強い",
+      "theme": "列車の来ないトンネル",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "vanished-lakes/big-lakes-gone",
+    "title": "江戸時代の終わりにあった大きな湖、いくつ消えた？",
+    "time": "19:00",
+    "at": "2027-01-02T19:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "地図から消えた水の話が強い",
+      "theme": "消えた湖",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 10,
+    "slug": "line-shapes/shutoko",
+    "title": "首都高は、なぜ都心をぐるりと囲む輪になっている？",
+    "time": "20:00",
+    "at": "2027-01-02T20:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "東京の道路でも、輪の形の話が強い",
+      "theme": "首都高の形",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  }
+]

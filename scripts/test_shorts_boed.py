@@ -37,3 +37,16 @@ def test_rules():
     assert not b.valid({"1": ["b/1"], "2": ["a/1"]}, rules)
     assert not b.valid({"1": ["c/1"]}, rules)
     assert not b.valid({"1": ["a/1", "a/2"]}, rules)
+
+
+def test_decided_days_stay_and_later_days_are_chosen():
+    rng = np.random.default_rng(1)
+    names = ["a/1", "b/1", "c/1", "d/1", "e/1", "f/1", "g/1"]
+    p = rng.dirichlet(np.ones(4), (400, len(names)))
+    rules = dict(days=["1", "2"], fixed_until="1", per_day=3, safe_per_day=1, stay=0, keep_bits=0, safe=["a/1", "d/1"], skip=["g/1"],
+                 safe_start={"2": ["d/1"]}, before=[], needs=[], window={"d/1": ["2", "2"]})
+    was = {"a/1": "1", "b/1": "1", "c/1": "1"}
+    days, log, _ = b.learn_days(p, names, rules, was, b.start(p, names, rules, was))
+    assert days["1"] == ["a/1", "b/1", "c/1"]  # 決まった日は、本数も中身も変えない
+    assert days["2"][0] == "d/1" and set(days["2"]) == {"d/1", "e/1", "f/1"}  # 出さない回は選ばない
+    assert set(log) == set(names) - {"g/1"}
