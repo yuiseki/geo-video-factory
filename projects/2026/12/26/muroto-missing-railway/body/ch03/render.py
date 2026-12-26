@@ -21,6 +21,10 @@ def grid(t, s):
     """1 マス 1 億円。153 マスのうち、その年に付いた分だけを塗る。"""
     im = C.blank()
     d = C.draw(im)
+    if t < at('1967年') - 0.15:
+        C.text(d, (960, 330), '真ん中まで届かなかった理由', 96, C.WHITE, 'black', 'mm')
+        C.text(d, (960, 580), 'お金の付き方', 200, C.RAIL, 'black', 'mm', R(t, 'お金の'))
+        return im
     n = int(153 * C.ease((t - at('1967年') + 0.2) / 2.5))
     b = C.ease((t - at('その年に')) / 1.2)
     for i in range(n):

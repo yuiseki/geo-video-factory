@@ -57,6 +57,10 @@ def law(t, s):
 def rescue(t, s):
     im = C.blank()
     d = C.draw(im)
+    if t < at('県や市町村') - 0.15:
+        C.text(d, (960, 400), '工事は止まった。でも', 110, C.WHITE, 'black', 'mm')
+        C.text(d, (960, 620), '続きの道がある', 170, C.RAIL, 'black', 'mm', R(t, '続きの道'))
+        return im
     a = R(t, '県や市町村')
     for i, n in enumerate(('県', '市', '町', '村')):
         x = 270 + 190 * i

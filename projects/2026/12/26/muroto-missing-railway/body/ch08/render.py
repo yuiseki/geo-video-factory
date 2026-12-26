@@ -63,7 +63,7 @@ def found(t, s):
     C.rails(im, 'japan', c, C.WHITE, 0.25, 2)
     for i in range(k + 1):
         m = pair(im, c, KEY[i][0], C.GAP)
-    u = t - at(KEY[k][1])
+    u = t - at(KEY[k][1]) if k else s  # 1 組目は、場面の始まりから見せる
     x0, y0, r = lens(im, KEY[k][0], u)
     w = math.atan2(m[1] - y0, m[0] - x0)
     n = math.hypot(m[0] - x0, m[1] - y0)
@@ -79,6 +79,10 @@ def found(t, s):
 def kihara(t, s):
     im = C.blank()
     d = C.draw(im)
+    if t < at('昔、木原線') - 0.15:
+        C.text(d, (960, 420), 'いすみ鉄道', 200, C.RAIL, 'black', 'mm')
+        C.text(d, (960, 660), '昔の名前は？', 130, C.WHITE, 'black', 'mm', C.ramp(s, 0.5))
+        return im
     f = C.ease((t - at('木更津の木')) / 1.2)
     a = R(t, '昔、木原線')
     C.text(d, (480, 320), '木更津', 150, C.WHITE, 'black', 'mm', R(t, '木更津の木'))

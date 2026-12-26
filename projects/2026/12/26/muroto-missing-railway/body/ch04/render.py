@@ -64,9 +64,13 @@ def people(t, s):
     q.put(im, C.GAP)
     d = C.draw(im)
     if t < at('西側の、奈半利') - 0.1:
+        if t < at('2000年') - 0.15:
+            C.text(d, (960, 400), '沿線に住む人は', 130, C.WHITE, 'black', 'mm')
+            C.text(d, (960, 610), 'どれだけいた？', 170, C.GAP, 'black', 'mm', R(t, 'どれだけ'))
+            return im
         C.text(d, (960, 420), '1km以内に住む人を', 110, C.WHITE, 'black', 'mm', R(t, '1キロ以内'))
         C.text(d, (960, 580), '数えてみた', 130, C.WHITE, 'black', 'mm', R(t, '1キロ以内'))
-        C.text(d, (960, 800), '2000年の国勢調査', 72, C.SOFT, 'black', 'mm', R(t, '2000年'))
+        C.text(d, (960, 800), '2000年の国勢調査', 72, C.SOFT, 'black', 'mm')
         return im
     C.text(d, (140, 280), '奈半利〜後免（線路1kmにつき）', 60, C.WHITE, 'black', 'ls')
     C.num(d, 960, 490, '約1350', '人', 180, C.RAIL, R(t, 'およそ1350'))
