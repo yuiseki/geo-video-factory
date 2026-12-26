@@ -10,7 +10,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np, pandas as pd, shapely
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[6]; C = ROOT / "tmp/.cache/loop-railways"; O = Path(__file__).resolve().parent / "out"; O.mkdir(exist_ok=True)
-BG, LAND, FG, RAIL, CH, GR = "#16161D", "#3A3A44", "#F2F2F2", "#FFB000", "#5BC8FF", "#8E8E9A"
+BG, LAND, FG, RAIL, CH, GR = "#16161D", "#3A3A44", "#F2F2F2", "#F0604A", "#5BC8FF", "#8E8E9A"
 plt.rcParams.update({"font.family": "Noto Sans CJK JP", "text.color": FG, "figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG})
 SRC = "出典: 国土数値情報 鉄道データ 2025 年 (国土交通省)"
 R = {r["name"]: r for r in json.load(open(C / "loops.json"))}
