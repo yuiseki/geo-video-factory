@@ -1,6 +1,6 @@
 """works/ の企画ごとのファイルから、音声、動画、題、概要欄を作る。
 
-  python3 engine.py kana  企画...   全行の読みと、5 秒の枠に入らない行
+  python3 engine.py kana  企画...   全行の読みと、長すぎる行
   python3 engine.py check 企画...   形、字の大きさと重なり、止まっている画
   python3 engine.py look  企画...   場面の一覧を out/look-<企画>.jpg に作る
   python3 engine.py voice 企画...   音声
@@ -26,8 +26,7 @@ from design import BG, ICE, MINT, WHITE, label
 os.chdir(Path(__file__).parent)
 BASE = kit.REPO / "projects/_release/_shorts"
 OUT = Path("out").resolve()
-FPS, LINE = 30, 150
-TOTAL = 6 * LINE
+FPS = narrator.FPS
 
 
 def module(idea):
@@ -37,6 +36,12 @@ def module(idea):
 
 def load(ideas):
     return {f"{i}/{n}": (module(i), w) for i in ideas for n, w in module(i).WORKS.items()}
+
+
+def frames(slug):
+    """場面ごとのコマ数。音声を作る前と、2026-12-26 より前の回は 5 秒ずつ。"""
+    idea, name = slug.split("/")
+    return narrator.frames(OUT / slug, len(module(idea).WORKS[name]["lines"]))
 
 
 # ---- 枠
@@ -63,10 +68,13 @@ def picture(slug, j, u):
 
 
 def frame(slug, n):
-    j, f = divmod(n, LINE)
+    long, j, f = frames(slug), 0, n
+    while f >= long[j]:
+        f -= long[j]
+        j += 1
     im = card(slug, j).copy()
-    im.paste(Image.fromarray(picture(slug, j, f / (LINE - 1))), (0, 296))
-    ImageDraw.Draw(im).rectangle((0, 1376, 1080 * (n + 1) / TOTAL, 1383), MINT)
+    im.paste(Image.fromarray(picture(slug, j, f / (long[j] - 1))), (0, 296))
+    ImageDraw.Draw(im).rectangle((0, 1376, 1080 * (n + 1) / sum(long), 1383), MINT)
     return im
 
 
@@ -82,8 +90,8 @@ def form(slug, w):
         bad.append(f"題は「？」で終わる 40 字まで: {t} ({len(t)})")
     if not re.search("なぜ|もしも|何|いくつ|いくら|新幹線", t):
         bad.append(f"題が「なぜ」「もしも」「数量の問い」「新幹線」のどれでもない: {t}")
-    if len(w["lines"]) != 6 or len(w["basis"]) != 6:
-        bad.append("lines と basis は 6 行ずつ")
+    if not 4 <= len(w["lines"]) <= 9 or len(w["basis"]) != len(w["lines"]):
+        bad.append("lines は 4〜9 行、basis は lines と同じ行数")
     for i, (say, cap, credit) in enumerate(w["lines"]):
         if cap.count("|") != 1 or max(map(width, cap.split("|"))) > 11.3:
             bad.append(f"{i} 字幕は 2 行、1 行 11 字まで: {cap}")
@@ -108,7 +116,8 @@ def scan(job):
     slug, j = job
     bad, seen, prev, still = [], set(), None, 0
     big = 0
-    for k, u in enumerate(np.linspace(0, 1, 21)):
+    steps = max(9, round(frames(slug)[j] / FPS * 4) + 1)  # 0.25 秒ごと
+    for k, u in enumerate(np.linspace(0, 1, steps)):
         kit.LOG.clear()
         a = picture(slug, j, float(u))
         for i, p in enumerate(kit.LOG):
@@ -133,7 +142,7 @@ def scan(job):
 
 
 def check(works, ex):
-    jobs = [(s, j) for s in works for j in range(6)]
+    jobs = [(s, j) for s, (_, w) in works.items() for j in range(len(w["lines"]))]
     got = {s: form(s, w) for s, (_, w) in works.items()}
     for (s, _), b in zip(jobs, ex.map(scan, jobs)):
         got[s] += b
@@ -143,17 +152,18 @@ def check(works, ex):
 
 
 def thumbs(slug):
-    row = Image.new("RGB", (12 * 210, 373))
-    for j in range(6):
-        for k, f in enumerate((30, 145)):
-            row.paste(frame(slug, j * LINE + f).resize((210, 373), Image.Resampling.LANCZOS), (210 * (2 * j + k), 0))
+    long = frames(slug)
+    row = Image.new("RGB", (2 * len(long) * 210, 373))
+    for j, m in enumerate(long):
+        for k, f in enumerate((30, m - 5)):
+            row.paste(frame(slug, sum(long[:j]) + f).resize((210, 373), Image.Resampling.LANCZOS), (210 * (2 * j + k), 0))
     return row
 
 
 def look(works, ex):
     for idea in dict.fromkeys(s.split("/")[0] for s in works):
         rows = list(ex.map(thumbs, [s for s in works if s.startswith(idea + "/")]))
-        sheet = Image.new("RGB", (rows[0].width, 373 * len(rows)))
+        sheet = Image.new("RGB", (max(r.width for r in rows), 373 * len(rows)))
         for i, im in enumerate(rows):
             sheet.paste(im, (0, 373 * i))
         sheet.save(OUT / f"look-{idea}.jpg", quality=90)
@@ -162,7 +172,7 @@ def look(works, ex):
 
 # ---- 音声 (声と速さは ../shorts/narrator.py)
 def kana(works):
-    narrator.readings([(s.split("/")[1], i, x[0]) for s, (_, w) in works.items() for i, x in enumerate(w["lines"])])
+    narrator.readings([(s.split("/")[1], i, x[0]) for s, (_, w) in works.items() for i, x in enumerate(w["lines"])], narrator.LONGEST)
 
 
 def voice(slug):
@@ -171,15 +181,13 @@ def voice(slug):
     says = [x[0] for x in module(slug.split("/")[0]).WORKS[slug.split("/")[1]]["lines"]]
     if (p / "mix.mp3").exists() and narrator.used(p)[1] == says:
         return f"{slug} 音声はそのまま ({narrator.used(p)[0]})"
-    try:
-        clips = narrator.speak_all(says)
-    except ValueError as e:
-        raise ValueError(f"{slug} {e}") from None
-    raw = narrator.mix(clips).astype("<i2").tobytes()
+    clips = [narrator.speak(s) for s in says]
+    long = narrator.timeline(clips)
+    raw = narrator.mix(clips, long).astype("<i2").tobytes()
     cmd = f"ffmpeg -y -v error -f s16le -ar {narrator.RATE} -ac 1 -i pipe:0 -af loudnorm=I=-16:TP=-1.5:LRA=7 -ar 48000 -c:a libmp3lame -b:a 192k"
     subprocess.run([*cmd.split(), str(p / "mix.mp3")], input=raw, check=True)
-    narrator.record(p, says)
-    return f"{slug} 音声 ({narrator.NAME})"
+    narrator.record(p, says, long)
+    return f"{slug} 音声 ({narrator.NAME}、{sum(long) / FPS:.1f} 秒)"
 
 
 # ---- 書き出し
@@ -199,15 +207,16 @@ def render(slug):
     cmd = (f"ffmpeg -loglevel error -y -f rawvideo -s 1080x1920 -pix_fmt rgb24 -r {FPS} -i - -i {p}/mix.mp3 -vf format=yuv420p"
            f" -c:v h264_nvenc -gpu 1 -preset p4 -cq 18 -b:v 0 -c:a copy -movflags +faststart {p}/video.mp4")
     with subprocess.Popen(cmd.split(), stdin=subprocess.PIPE) as proc:
-        for n in range(TOTAL):
+        total = sum(frames(slug))
+        for n in range(total):
             proc.stdin.write(frame(slug, n).tobytes())
         proc.stdin.close()
         assert proc.wait() == 0
     probe = json.loads(subprocess.check_output(
         ["ffprobe", "-v", "error", "-of", "json", "-show_streams", p / "video.mp4"]))["streams"]
     v, a = probe
-    assert (v["codec_name"], v["width"], v["height"], v["nb_frames"], v["r_frame_rate"]) == ("h264", 1080, 1920, "900", "30/1")
-    assert (a["codec_name"], a["sample_rate"]) == ("mp3", "48000") and all(abs(float(s["duration"]) - 30) < 0.03 for s in probe)
+    assert (v["codec_name"], v["width"], v["height"], v["nb_frames"], v["r_frame_rate"]) == ("h264", 1080, 1920, str(total), "30/1")
+    assert (a["codec_name"], a["sample_rate"]) == ("mp3", "48000") and all(abs(float(s["duration"]) - total / FPS) < 0.03 for s in probe)
     target = BASE / slug
     target.mkdir(parents=True, exist_ok=True)
     tmp = target / ".video.tmp"

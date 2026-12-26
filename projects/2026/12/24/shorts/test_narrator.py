@@ -62,6 +62,23 @@ def test_long_lines_are_refused_not_hurried(engine):
     assert all(c[2]["speedScale"] == 1.0 for c in engine if c[0] == "synthesis")
 
 
+def test_scenes_follow_the_voice():
+    sec = lambda s: np.full(round(s * narrator.RATE), 9000, "<i2")  # noqa: E731
+    clips = [sec(1.0), sec(3.0), sec(7.5)]
+    frames = narrator.timeline(clips)
+    assert frames == [60, 101, 236]  # 短い台詞は 2 秒、ほかは声 + 0.35 秒
+    out = narrator.mix(clips, frames)
+    assert len(out) == sum(frames) * narrator.RATE // 30
+    assert abs(out[int(2.5 * narrator.RATE)]) > 1000  # 2 つ目の声は 2 秒から始まる
+    assert len(narrator.mix(clips[:2])) == 10 * narrator.RATE  # 枠が固定の回は 5 秒ずつ
+
+
+def test_frames_of_old_works_are_five_seconds(tmp_path):
+    assert narrator.frames(tmp_path, 6) == [150] * 6
+    narrator.record(tmp_path, ["あ", "い"], [70, 90])
+    assert narrator.frames(tmp_path, 2) == [70, 90]
+
+
 def test_record_keeps_the_voice_that_was_used(tmp_path):
     assert narrator.used(tmp_path) == ("雀松朱司", None)  # 記録の無い、昔の音声
     (tmp_path / "says.json").write_text(json.dumps(["昔"]))

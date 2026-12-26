@@ -1,6 +1,6 @@
 # 企画の在庫から作る Shorts
 
-`projects/_ideas/` の調査済みの企画から、1 本 30 秒の Shorts を作る。作った時は公開日を決めずに在庫へ入れる。公開日は projects/_release/_shorts/schedule.tsv に書く (手順は [../shorts/README.md](../shorts/README.md) の「予定を変える手順」)。台本と場面は企画ごとに `works/<企画>.py`、部品は `kit.py`、書き出しと検査は `engine.py`、書き方は [BRIEF.md](BRIEF.md)。
+`projects/_ideas/` の調査済みの企画から、縦型の Shorts を作る。長さは決めず、場面の長さは声に合わせる (2026-12-26 より前の回は 5 秒 × 6 場面)。作った時は公開日を決めずに在庫へ入れる。公開日は projects/_release/_shorts/schedule.tsv に書く (手順は [../shorts/README.md](../shorts/README.md) の「予定を変える手順」)。台本と場面は企画ごとに `works/<企画>.py`、部品は `kit.py`、書き出しと検査は `engine.py`、書き方は [BRIEF.md](BRIEF.md)。
 
 ## 再生成
 
@@ -13,4 +13,4 @@
 
 書き出し (render) は GPU の動画の書き出しを使う。同時に開けるのは 8 本までなので、JOBS の合計を 6 までにする。超えると `incompatible client key` で止まる。済んだ作品は、台本と部品が同じなら飛ばす。
 
-2026-12-26 より前に作った回は雀松朱司の声のまま残す。`voice` は、台詞を変えた回だけを四国めたんで作り直す。概要欄の声の行は、音声と一緒に残した記録 (out の voice.txt) から書く。
+2026-12-26 より前に作った回は雀松朱司の声のまま残す。`voice` は、台詞を変えた回だけを四国めたんで作り直す。概要欄の声の行は、音声と一緒に残した記録 (out の voice.txt と、場面の長さの frames.json) から書く。

@@ -17,7 +17,7 @@ def work(tmp_path, monkeypatch):
     made = []
     monkeypatch.setattr(engine, "OUT", tmp_path)
     monkeypatch.setattr(engine, "module", lambda idea: M)
-    monkeypatch.setattr(narrator, "speak_all", lambda says: made.append(says) or [np.full(24000, 9000, "<i2")] * 6)
+    monkeypatch.setattr(narrator, "speak", lambda say: made.append(say) or np.full(72000, 9000, "<i2"))
     p = tmp_path / "a/b"
     p.mkdir(parents=True)
     return p, made
@@ -37,7 +37,8 @@ def test_changed_script_gets_the_channel_voice(work):
     (p / "mix.mp3").write_bytes(b"old")
     (p / "says.json").write_text(json.dumps(["前の台詞"] * 6))
     engine.voice("a/b")
-    assert made == [SAYS] and (p / "mix.mp3").stat().st_size > 1000
+    assert made == SAYS and (p / "mix.mp3").stat().st_size > 1000
     assert narrator.used(p) == ("四国めたん", SAYS)
     engine.voice("a/b")
-    assert len(made) == 1
+    assert len(made) == 6
+    assert engine.frames("a/b") == [101] * 6
