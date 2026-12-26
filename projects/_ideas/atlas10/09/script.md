@@ -9,5 +9,6 @@
 それまでは、地図に老人ホームと、文字で書いていたんです。
 
 [出典](https://www.gsi.go.jp/common/000271061.pdf#page=6)
+[国土地理院 地図記号](https://www.gsi.go.jp/KIDS/map-sign-tizukigou-2022-roujinhoume.htm)
 
 声　VOICEVOX：四国めたん（ノーマル）

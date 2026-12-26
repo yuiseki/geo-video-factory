@@ -11,5 +11,6 @@
 [出典](https://www.nl.emb-japan.go.jp/files/100297702.pdf#page=1)
 
 [外務省の首都欄](https://www.mofa.go.jp/mofaj/area/netherlands/data.html)
+[大使館の所在（JAL）](https://jal.co.jp/jp/ja/tabi/info/toshi/eur/nl/hag.html)
 
 声　VOICEVOX：四国めたん（ノーマル）

@@ -6,5 +6,6 @@
 道を仕上げるまで、三十年余りかかったそうです。
 
 [出典](https://nakatsuyaba.com/pages/114)
+[中津市](https://www.city-nakatsu.jp/doc/2013080200107/)
 
 声　VOICEVOX：四国めたん（ノーマル）

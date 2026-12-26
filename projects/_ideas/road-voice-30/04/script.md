@@ -7,5 +7,6 @@
 買い物客が行き交う屋根の下にも、青い国道の標識が立っています。
 
 [出典](https://jafmate.jp/essay/road_trivia_20240803.html)
+[長崎市の観光サイト](https://brand.nagasaki-visit.or.jp/nagasaki-wonder100/post/297)
 
 声　VOICEVOX：四国めたん（ノーマル）

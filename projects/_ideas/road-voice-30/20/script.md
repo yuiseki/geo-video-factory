@@ -7,5 +7,6 @@
 やがて車の通りが増え、昭和四十五年の十一月を最後に、橋は開かなくなりました。
 
 [出典](https://nsi-ta.jp/assets/pdf/newsletter/bulletin_22.pdf#page=5)
+[中央区](https://www.city.chuo.lg.jp/miryoku/imamukashi/kachidokibashi.html)
 
 声　VOICEVOX：四国めたん（ノーマル）

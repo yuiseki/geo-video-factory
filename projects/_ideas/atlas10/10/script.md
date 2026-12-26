@@ -11,5 +11,6 @@
 [出典](https://www.mofa.go.jp/mofaj/gaiko/oda/seisaku/kanmin/chusho_h24/pdfs/a12.pdf#page=18)
 
 [旧地名の表記](https://www.mofa.go.jp/mofaj/files/100350317.pdf#page=13)
+[国土交通省](https://www.mlit.go.jp/kokudokeikaku/international/spw/general/myanmar/index.html)
 
 声　VOICEVOX：四国めたん（ノーマル）

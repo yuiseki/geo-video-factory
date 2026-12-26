@@ -8,5 +8,6 @@
 それが、銀座の柳だったそうです。
 
 [出典](https://san-tatsu.jp/articles/88192/)
+[このまちアーカイブス](https://smtrc.jp/town-archives/city/ginza/p06.html)
 
 声　VOICEVOX：四国めたん（ノーマル）

@@ -8,5 +8,7 @@
 歩いて渡る人は、階段かエレベーターで下ります。
 
 [出典](https://jametro.or.jp/assets/pdf/description/bulleit/2024/aCbKznUOzjLP.pdf)
+[土木学会](https://committees.jsce.or.jp/heritage/taxonomy/term/62?page=8)
+[ConCom](https://concom.jp/contents/heritage/vol23.html)
 
 声　VOICEVOX：四国めたん（ノーマル）

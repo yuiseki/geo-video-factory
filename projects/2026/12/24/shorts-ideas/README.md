@@ -9,6 +9,6 @@
 3. `python3 ledger.py`: 一覧 `projects/_release/_shorts/ideas-index.tsv` と覚え
 4. リポジトリの直下で `python3 scripts/shorts_stock.py`: 台帳を作り直す
 
-`../shorts/` の部品と、`tmp/.cache/gsi` の標高タイルを使う。声は VOICEVOX の雀松朱司、絵の書き出しは GPU 1。
+`../shorts/` の部品と、`tmp/.cache/gsi` の標高タイルを使う。いまのコードの声は VOICEVOX の雀松朱司 (2026-12-26 より後に作る回は、[チャンネルの決まり](../../../../../docs/channels/geo-video-factory/README.md#声)で四国めたんのノーマルにする)、絵の書き出しは GPU 1。
 
 書き出し (render) は GPU の動画の書き出しを使う。同時に開けるのは 8 本までなので、JOBS の合計を 6 までにする。超えると `incompatible client key` で止まる。済んだ作品は、台本と部品が同じなら飛ばす。
