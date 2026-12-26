@@ -10,7 +10,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[6]
 C = ROOT / "tmp/.cache/muroto-missing-railway"
 N = ROOT / "tmp/.cache/lost-rail-cities/n02/N02-25_GML/UTF-8"
 sec = json.load(open(N / "N02-25_RailroadSection.geojson"))["features"]

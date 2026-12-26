@@ -1,4 +1,4 @@
-"""つながらなかった鉄道。根拠は projects/_ideas/muroto-missing-railway/research/findings.md。"""
+"""つながらなかった鉄道。根拠は projects/2026/12/26/muroto-missing-railway/research/findings.md。"""
 
 from kit import *
 

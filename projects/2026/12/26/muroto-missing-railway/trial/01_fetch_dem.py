@@ -3,7 +3,7 @@
 再現の手順 (リポジトリの根で):
   C=tmp/.cache/muroto-missing-railway
   osmium extract -b 133.3,33.15,134.95,34.35 -s complete_ways <japan-260831.osm.pbf> -o $C/osm/east.pbf
-  python3 projects/_ideas/muroto-missing-railway/trial/01_fetch_dem.py
+  python3 projects/2026/12/26/muroto-missing-railway/trial/01_fetch_dem.py
   osmium tags-filter $C/osm/east.pbf w/railway w/highway=motorway,trunk,primary,secondary,tertiary,unclassified,residential,*_link -o $C/osm/net.pbf
   osmium export $C/osm/net.pbf --geometry-types=linestring -f geojsonseq -x print_record_separator=false -o $C/osm/net.geojsonl
   python3 .../trial/02_national_gaps.py、03_rail_road.py、04_route_model.py、
@@ -19,7 +19,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[6]
 OUT = ROOT / "tmp/.cache/muroto-missing-railway/dem"
 Z = 13
 W, S, E, N = 133.60, 33.22, 134.42, 33.68

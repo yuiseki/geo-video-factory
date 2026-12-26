@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from shapely import wkb
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[6]
 C = ROOT / "tmp/.cache/muroto-missing-railway"
 OUT = Path(__file__).parent / "out"
 plt.rcParams["font.family"] = "Noto Sans CJK JP"

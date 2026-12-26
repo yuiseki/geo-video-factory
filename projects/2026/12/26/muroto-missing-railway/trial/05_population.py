@@ -15,7 +15,7 @@ import numpy as np
 from shapely import contains_xy
 from shapely.geometry import shape
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[6]
 C = ROOT / "tmp/.cache/muroto-missing-railway"
 
 

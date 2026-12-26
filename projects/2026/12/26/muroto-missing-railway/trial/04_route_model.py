@@ -15,7 +15,7 @@ import numpy as np
 from numba import njit
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[6]
 C = ROOT / "tmp/.cache/muroto-missing-railway"
 Z, X0, X1, Y0, Y1 = 13, 7136, 7154, 3281, 3293
 R = 12
