@@ -11,7 +11,7 @@
 
 ここが最新。上の「確かめた成果物」「未解決の課題」のうち、長さ、題とサムネイル、出典の行は古い。
 
-- 公開物: projects/_release/2027-01/2027-01-10-farthest-from-station/ に video.mp4、description.txt、titles.md (3 案)、thumbnails/v5.1/ (3 枚と preview.png)、ab-result.md (空)
+- 公開物: projects/_release/2026-12/2026-12-28-farthest-from-station/ に video.mp4、description.txt、titles.md (3 案)、thumbnails/v5.1/ (3 枚と preview.png)、ab-result.md (空)
 - video.mp4: 652.9 秒 (10 分 52 秒)、1920x1080、30 fps、-14.5 LUFS、ピーク -2.0 dBTP、最後まで復号できる。scripts/place_release.py で置き、章の時刻は各部分の実際の長さから作った
 - 推す組み合わせ: 題 1 と 2-observation.jpg。サムネイルは scripts/v5_dec26_29.py で描き直せる
 - 出典の確認 (research/source-check.md) で直した所: 3 章「国鉄から」を「国鉄やJRから」へ、4 章の「那覇駅が焼けて」を「大きな被害」へ、沖縄市に「もともと駅が無かった」を「県営鉄道の駅は無く、来ていたのは馬車軌道」へ、冒頭の「南鳥島にいるのは9人」を「国勢調査で数えられたのは9人」へ

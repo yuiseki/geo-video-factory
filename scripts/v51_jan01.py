@@ -5,7 +5,7 @@ import thumbnail_v51 as v51
 from PIL import Image, ImageDraw, ImageFilter
 from v5_jan01 import NOSAPPU, minute_mask, sun
 
-SLUG = "2026-12-31-first-sunrise"
+SLUG = "first-sunrise"
 LINE = "#e0301e"  # 日の出の線と、日の出を迎えた区画。見出しの色ではない
 APPROACH = 6 * 60 + 36  # 日の出の線がまだ本土のどこにも届いていない時刻
 APPARENT_LIFT = 35 / 16  # 地平線での浮き上がり (約 35 分角) を、太陽の半径 (約 16 分角) で割った値
@@ -92,4 +92,4 @@ def render(root):
 
 
 if __name__ == "__main__":
-    render(v51.ROOT / "projects/_release/2026-12")
+    render(v51.ROOT / "projects/_release/_held")

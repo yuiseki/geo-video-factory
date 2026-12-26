@@ -21,7 +21,7 @@ from thumbnail_v5 import (
 
 EPISODE = ROOT / "projects/2026/12/15/hakone-ekiden-terrain"
 FLYOVER = EPISODE / "flyover/assets"
-SLUG = "2027-01-02-hakone-ekiden-terrain"
+SLUG = "hakone-ekiden-terrain"
 UP, DOWN = "#ff5a45", "#57c3e6"  # 本編と同じ、登りは朱、下りは青
 
 
@@ -110,4 +110,4 @@ def render(root):
 
 
 if __name__ == "__main__":
-    render(ROOT / "projects/_release/2027-01")
+    render(ROOT / "projects/_release/_held")

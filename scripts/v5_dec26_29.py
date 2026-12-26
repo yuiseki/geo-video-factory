@@ -15,10 +15,10 @@ EPISODES = ROOT / "projects/2026/12/23"
 GLOW = "#ff6452"
 RAIL = (226, 52, 36)
 SLUGS = {
-    "farthest": "2027-01/2027-01-10-farthest-from-station",
+    "farthest": "2026-12/2026-12-28-farthest-from-station",
     "shinkansen": "2026-12/2026-12-27-shinkansen-detours",
-    "straightest": "2027-01/2027-01-13-straightest-road",
-    "joetsu": "2026-12/2026-12-29-joetsu-loop",
+    "straightest": "2026-12/2026-12-29-straightest-road",
+    "joetsu": "2026-12/2026-12-31-joetsu-loop",
 }
 
 

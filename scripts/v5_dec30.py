@@ -158,10 +158,10 @@ def mystery():
 
 def render(root):
     save_set(
-        root / "2026-12-30-joya-no-kane/thumbnails/v5",
+        root / "joya-no-kane/thumbnails/v5",
         (archive(), observation(), mystery()),
     )
 
 
 if __name__ == "__main__":
-    render(ROOT / "projects/_release/2026-12")
+    render(ROOT / "projects/_release/_held")

@@ -1,5 +1,5 @@
 # 箱根駅伝の 5 区は、なぜあんなに特別なのか？ 217 km の高低差を地形で測ると何が見えるか
-- 段階: Release (公開枠 `projects/_release/2027-01/2027-01-02-hakone-ekiden-terrain/` に公開物をそろえた。通しは 11 分 48 秒。題、サムネイル、冒頭、本編のどれも、お嬢様の確認はまだで、公開担当には渡していない)
+- 段階: Release (公開枠 `projects/_release/_held/hakone-ekiden-terrain/` に公開物をそろえた。通しは 11 分 48 秒。題、サムネイル、冒頭、本編のどれも、お嬢様の確認はまだで、公開担当には渡していない)
 - 判断: Go
 - 理由: 往路の登りの 69% が 5 区に集まること、区間 1 位と 10 位の差が 10 区間で 5 区だけ飛び抜けること (公式の結果から第 93〜102 回の平均 184.6 秒)、同じ山を下る 6 区では差が開かないことが、地形と記録の両方から言えた。
 - 確かめた成果物: titles.md (7 案)、thumbs.md と packaging/thumbs.py (6 案)、opening/ (冒頭 22.6 秒)、script.md (9 章)、body/ (common.py、narration.py、ch01〜ch09/render.py、render_chapters.sh、join.sh、README.md)、body/candidates/full.mp4 (708.17 秒、1920x1080 30 fps、H.264 と MP3 48 kHz stereo、-14.5 LUFS、True Peak -2.0 dBFS)、materials/credits.json

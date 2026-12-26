@@ -12,7 +12,7 @@ import thumbnail_v51 as v51
 import v5_dec30 as v5
 from PIL import Image, ImageColor, ImageDraw, ImageEnhance, ImageFilter
 
-SLUG = "2026-12-30-joya-no-kane"
+SLUG = "joya-no-kane"
 
 
 def land(view):
@@ -187,4 +187,4 @@ def render(root):
 
 
 if __name__ == "__main__":
-    render(v51.ROOT / "projects/_release/2026-12")
+    render(v51.ROOT / "projects/_release/_held")

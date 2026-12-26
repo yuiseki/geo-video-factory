@@ -34,7 +34,7 @@
 
 ここが最新。上の「確かめた成果物」「未解決の課題」のうち、長さ、題とサムネイル、出典の行は古い。
 
-- 公開物: projects/_release/2026-12/2026-12-29-joetsu-loop/ に video.mp4、description.txt、titles.md (3 案)、thumbnails/v5.1/ (3 枚と preview.png)、ab-result.md (空)
+- 公開物: projects/_release/2026-12/2026-12-31-joetsu-loop/ に video.mp4、description.txt、titles.md (3 案)、thumbnails/v5.1/ (3 枚と preview.png)、ab-result.md (空)
 - video.mp4: 663.0 秒 (11 分 3 秒)、1920x1080、30 fps、-14.5 LUFS、ピーク -2.0 dBTP、最後まで復号できる。scripts/place_release.py で置き、章の時刻は各部分の実際の長さから作った
 - 推す組み合わせ: 題 1 と 2-observation.jpg。サムネイルは scripts/v5_dec26_29.py で描き直せる
 - 出典の確認 (research/source-check.md) で直した所: 3 章の最高点を 665 m と 600 m から 676 m と 618 m (計算) へ、「1961年に国鉄が比べた」を「1961年に始まる複線化で」へ、4 章の「世界でも9番目」に「鉄道のトンネルでは」

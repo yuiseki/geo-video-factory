@@ -12,7 +12,7 @@ from v51_dec26_29 import SEA, green, plate
 
 INK, RED = v51.INK, v51.RED
 LINE = (226, 32, 20)
-SLUG = "2027-01/2027-01-03-loop-railways"
+SLUG = "2026-12/2026-12-30-loop-railways"
 COMMON = v51.ROOT / "projects/2026/12/26/loop-railways/body/common.py"
 
 

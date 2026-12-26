@@ -20,7 +20,7 @@
 
 ## 公開用 v5 の 3 案 (2026-12-23)
 
-上の 6 案は残し、公開枠の `thumbnails/v5/` に 3 枚と `preview.png` を作った。題との組み合わせと比べ方は `projects/_release/2027-01/2027-01-02-hakone-ekiden-terrain/titles.md`。
+上の 6 案は残し、公開枠の `thumbnails/v5/` に 3 枚と `preview.png` を作った。題との組み合わせと比べ方は `projects/_release/_held/hakone-ekiden-terrain/titles.md`。
 
 - A `1-archive.jpg`「五区だけが なぜ壁に」
   - 狙い: 新しい冒頭の一声 (往路の登りが 5 区に集まる) を、数字を出さずに断面の形で見せる。
