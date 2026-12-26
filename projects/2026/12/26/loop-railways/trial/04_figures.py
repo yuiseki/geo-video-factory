@@ -9,7 +9,7 @@ from pathlib import Path
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np, pandas as pd, shapely
 from PIL import Image
-ROOT = Path(__file__).resolve().parents[4]; C = ROOT / "tmp/.cache/loop-railways"; O = Path(__file__).resolve().parent / "out"; O.mkdir(exist_ok=True)
+ROOT = Path(__file__).resolve().parents[6]; C = ROOT / "tmp/.cache/loop-railways"; O = Path(__file__).resolve().parent / "out"; O.mkdir(exist_ok=True)
 BG, LAND, FG, RAIL, CH, GR = "#16161D", "#3A3A44", "#F2F2F2", "#FFB000", "#5BC8FF", "#8E8E9A"
 plt.rcParams.update({"font.family": "Noto Sans CJK JP", "text.color": FG, "figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG})
 SRC = "出典: 国土数値情報 鉄道データ 2025 年 (国土交通省)"
@@ -48,7 +48,7 @@ ax.plot([.8, 5.8], [.75, .75], color=FG, lw=4); ax.text(6.1, .75, "5 km", va="ce
 
 # 全国の地図
 fig, ax = plt.subplots(figsize=(14, 14)); fig.subplots_adjust(0, .03, 1, .93); draw_land(ax)
-L = [("札幌市電", "札幌市電\n2015 年に輪になる", 137.6, 43.6), ("富山 環状線", "富山 環状線\n2009 年に輪が復活", 136.2, 39.2), ("ユーカリが丘線", "ユーカリが丘線\n1983 年", 143.6, 37.2), ("山手線", "山手線\n1925 年", 143.6, 36.1), ("ディズニーリゾートライン", "ディズニーリゾートライン\n2001 年", 143.6, 35.0), ("名城線", "名城線\n2004 年", 138.6, 32.8), ("大阪環状線", "大阪環状線\n1964 年", 136.2, 31.9), ("ポートライナー", "ポートライナー\n1981 年", 133.8, 36.9), ("広島電鉄 循環線", "広島電鉄 循環線\n2026 年 3 月", 130.7, 36.2), ("松山 環状線", "松山 環状線\n(年は確認中)", 134.0, 31.6)]
+L = [("札幌市電", "札幌市電\n2015 年に輪になる", 137.6, 43.6), ("富山 環状線", "富山 環状線\n2009 年に輪が復活", 136.2, 39.2), ("ユーカリが丘線", "ユーカリが丘線\n1983 年", 143.6, 37.2), ("山手線", "山手線\n1925 年", 143.6, 36.1), ("ディズニーリゾートライン", "ディズニーリゾートライン\n2001 年", 143.6, 35.0), ("名城線", "名城線\n2004 年", 138.6, 32.8), ("大阪環状線", "大阪環状線\n1964 年", 136.2, 31.9), ("ポートライナー", "ポートライナー\n1981 年", 133.8, 36.9), ("広島電鉄 循環線", "広島電鉄 循環線\n2026 年 3 月", 130.7, 36.2), ("松山 環状線", "松山 環状線\n1969 年", 134.0, 31.6)]
 for n, t, x, y in L:
     c = R[n]["center"]; ax.annotate(t, c, (x, y), fontsize=17, ha="center", va="center", arrowprops=dict(arrowstyle="-", color="#CCCCD2", lw=1), bbox=dict(fc=BG, ec="none", alpha=.85, pad=3)); ax.plot(*c, "o", ms=13, mfc="none", mec=RAIL, mew=4)
 ax.set_xlim(128.6, 146.4); ax.set_ylim(30.6, 45.8); ax.set_aspect(1 / math.cos(math.radians(38))); ax.axis("off"); fig.text(.5, .955, "乗り換えずに 1 周できる鉄道の場所と、1 周できるようになった年", ha="center", fontsize=25)

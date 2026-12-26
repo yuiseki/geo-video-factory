@@ -14,7 +14,7 @@ from pyproj import Geod, Transformer
 from shapely.geometry import LineString, Polygon, box, mapping
 from shapely.ops import transform, unary_union
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[6]
 N02 = ROOT / "tmp/.cache/lost-rail-cities/n02/N02-25_GML/UTF-8"
 C = ROOT / "tmp/.cache/loop-railways"
 G = Geod(ellps="GRS80")
