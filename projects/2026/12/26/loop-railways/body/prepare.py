@@ -3,7 +3,7 @@
   CENSUS_DIR=<250 m メッシュの T001142.parquet があるフォルダ> python3 body/prepare.py            全部
   python3 body/prepare.py photos     名前を並べると、その部分だけ (relief、photos、data)
 
-読む物: tmp/.cache/loop-railways/ (trial/01〜03 の結果)、国土数値情報 N02 (鉄道) と N05 (鉄道時系列)、
+読む物: tmp/.cache/loop-railways/ (trial/01〜03 の結果)、国土数値情報 N02 (鉄道)、
         地理院タイル (標高 dem_png、空中写真 seamlessphoto)。OSM の公開サーバーは呼ばない。
 タイルの取得と陰影は、straightest-road の prepare.py の関数をそのまま使う。
 """
@@ -16,7 +16,6 @@ import shapely
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').exists())
 SRC, OUT = ROOT / 'tmp/.cache/loop-railways', ROOT / 'tmp/.cache/loop-railways-render'
-N05 = ROOT / 'tmp/.cache/seeds-triage/2026-12-23-stage2/work-t2/dl/n05/UTF-8/N05-23_RailroadSection2.geojson'
 
 
 def load(name, path):
@@ -93,19 +92,23 @@ def data():
         if k in out['loops']:
             got = {n: q for n, q in got.items() if n in out['loops'][k]['names']}
         out['stations'][k] = got
-    # 名城線の、年ごとの開業区間: その年の線路から、前の年までの線路を引いた残り
-    t = gpd.read_file(N05)
-    t = t[(t.N05_003 == '名古屋市') & t.N05_002.isin(['2号線名城線', '4号線名城線', '2号線名港線'])]
-    ring = shapely.LineString(out['loops']['名城線']['ring'])
-    done = None
-    for y in (1965, 1967, 1971, 1974, 2000, 2003, 2004):
-        now = shapely.union_all([g for g, a, b in zip(t.geometry, t.N05_005b, t.N05_005e) if int(a) <= y <= int(b)])
-        near = shapely.union_all([p for p in shapely.get_parts(shapely.intersection(now, shapely.buffer(ring, 0.0009)))])
-        new = near if done is None else shapely.difference(near, shapely.buffer(done, 0.0004))
-        done = near if done is None else shapely.union(done, near)
-        parts = [R(p, 0.00002) for p in shapely.get_parts(shapely.line_merge(shapely.union_all(shapely.get_parts(new)))) if p.geom_type == 'LineString' and p.length > 0.0008]
-        out['meijo'].append([y, parts, round(M.G.geometry_length(shapely.MultiLineString(parts)) / 1000, 1)])
-        print('名城線', y, len(parts), out['meijo'][-1][2], 'km')
+    # 名城線の、年ごとの開業区間。N02 の輪を駅で切る。年は国土交通省の「地下鉄の開業の一覧」と名古屋市の資料。
+    # 国土数値情報の鉄道時系列データ (N05) は、非商用の条件なので使わない。
+    r = out['loops']['名城線']['ring']
+    r = r[:-1] if r[0] == r[-1] else r
+    S = out['stations']['名城線']
+    at = lambda n: min(range(len(r)), key=lambda i: M.gd(tuple(r[i]), tuple(S[n])))
+
+    def cut(a, b):
+        i, j = at(a), at(b)
+        ways = [[r[(i + k) % len(r)] for k in range((j - i) % len(r) + 1)], [r[(j + k) % len(r)] for k in range((i - j) % len(r) + 1)]]
+        return min(ways, key=lambda q: M.G.line_length(*zip(*q)))
+
+    for y, pairs in ((1965, [('名古屋城', '栄')]), (1967, [('栄', '金山')]), (1971, [('大曽根', '名古屋城')]), (1974, [('金山', '新瑞橋')]),
+                     (2000, [('大曽根', '砂田橋')]), (2003, [('砂田橋', '名古屋大学')]), (2004, [('名古屋大学', '新瑞橋')])):
+        parts = [[list(v) for v in cut(*q)] for q in pairs]
+        out['meijo'].append([y, parts, round(sum(M.G.line_length(*zip(*q)) for q in parts) / 1000, 1)])
+        print('名城線', y, out['meijo'][-1][2], 'km')
     # 輪の外側 2 km の帯、大江戸線の道順 (光が丘 → 都庁前 → 六本木まわり → 都庁前)、地方の輪
     import networkx as nx
     from pyproj import Transformer

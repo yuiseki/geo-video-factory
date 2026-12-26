@@ -117,6 +117,6 @@ def ask(t, s):
     return im
 
 
-N = f'{C.CITY}  |  開業年: 国土数値情報 鉄道時系列データ'
+N = f'{C.CITY}  |  開業年: 国土交通省、名古屋市の資料'
 C.chapter(4, '輪として計画された地下鉄は、何年でできた？', [(0, plan, f'{C.CITY}  |  計画: 名古屋市営交通百年史'), (at('最初の区間'), grow, N), (at('計画が決まって'), years, f'{C.CITY}  |  名古屋市営交通百年史'),
           (at('名城線という'), castle, f'{C.CITY}  |  {C.CREDIT_PHOTO}'), (at('では、輪の中と'), ask, C.CITY)], v)

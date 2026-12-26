@@ -199,5 +199,5 @@ def end(t, s):
 
 C.run(HERE, 'opening', None, [
     (0, born, C.PHOTO), (t_q, how_many, C.MAPC), (t_all, search, C.MAPC), (t_yam, yamanote, C.CITY), (t_min, smallest, f'{C.CREDIT_RAIL}  |  同じ縮尺'),
-    (t_not, not_loop, C.CITY), (t_sap, sapporo, C.PHOTO), (t_nag, nagoya, f'{C.CITY}  |  開業年: 国土数値情報 鉄道時系列データ'), (t_two, two, C.CREDIT_RAIL),
+    (t_not, not_loop, C.CITY), (t_sap, sapporo, C.PHOTO), (t_nag, nagoya, f'{C.CITY}  |  開業年: 国土交通省、名古屋市の資料'), (t_two, two, C.CREDIT_RAIL),
     (t_73, big, f'{C.CITY}  |  計画の線は経由地を結んだ概略'), (t_why, why, C.MAPC), (t_end, end, f'{C.CREDIT_RAIL}  |  同じ縮尺')], v, big=True)
