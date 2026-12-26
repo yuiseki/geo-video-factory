@@ -152,7 +152,7 @@ def where(t, s):
 def field(t, s):
     """空中写真の畑の中を、道が北から南へ伸びる。"""
     c = C.zoom(PH, 1 + 0.04 * C.clamp(s / 4))
-    im = C.shot('tokachi14', c)
+    im = C.shot('tokachi14e', c)
     f = C.clamp((s - 0.1) / 1.6)
     C.road(im, c, 'tok30', C.RIVAL, 9, 30.74 * C.ease(f))
     C.shade(im, (1150, 250, W, 900), 0.8)
@@ -187,7 +187,7 @@ def compare(t, s):
 def odd(t, s):
     """空中写真へ寄る。食い違いの場所に輪を出すが、形が分かるほどは寄らない。"""
     c = C.move(PH, C.cam(43.1652, 143.2798, PH[2] * 3.2, 600, 560), s / 4.2)
-    im = C.shot('tokachi14', c)
+    im = C.shot('tokachi14e', c)
     C.road(im, c, 'tok30', C.RIVAL, 7, a=0.9)
     x, y = C.pt(c, (43.1652, 143.2798))
     C.Pen().ring(x, y, 70 + 10 * math.sin(s * 6), 8).put(im, C.WHITE)

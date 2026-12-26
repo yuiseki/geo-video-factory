@@ -43,7 +43,7 @@ def on_chord(name, lat):
 
 
 def photo(c):
-    return C.over(C.over(C.shot('tokachi14', c), 'crank16', c, C.clamp((c[2] - 26000) / 12000)), 'grid16', c, C.clamp((c[2] - 26000) / 12000))
+    return C.over(C.over(C.shot('tokachi14e', c), 'crank16', c, C.clamp((c[2] - 26000) / 12000)), 'grid16', c, C.clamp((c[2] - 26000) / 12000))
 
 
 def square(lat=43.180):
@@ -172,7 +172,7 @@ def township(t, s):
 def wind(t, s):
     """防風林。およそ 2 km ごとに、区画の線の上に残された。"""
     c = C.cam(43.21, 143.30, 19000 * (1 + 0.1 * C.clamp(s / 6)), 1150, 560)
-    im = C.shot('tokachi14', c)
+    im = C.shot('tokachi14e', c)
     C.shade(im, (0, 150, 760, 700), 0.85)
     # 2 km の物差し
     p0 = C.pt(c, (43.1993, 143.262))

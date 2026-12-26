@@ -163,7 +163,7 @@ def fine(t, s):
 def stay(t, s):
     """空中写真の上で、東5線が 27 km 伸びる。"""
     c = C.zoom(PH, 1 + 0.03 * C.clamp(s / 6))
-    im = C.shot('tokachi14', c)
+    im = C.shot('tokachi14e', c)
     f = C.clamp((s - 0.2) / 3.0)
     C.road(im, c, 'h5', C.FINE, 9, 27.1 * C.ease(f))
     C.shade(im, (0, 150, 760, 960), 0.8)

@@ -81,7 +81,7 @@ def band(t, s):
     p0 = C.chord_pts('tok30', 31)[20]
     c0 = C.cam(p0[0], p0[1], 60000, 1180, 560)
     c = C.zoom(c0, 1 + 0.25 * C.clamp(s / 6))
-    im = C.shot('tokachi14', c)
+    im = C.shot('tokachi14e', c)
     C.band(im, c, 'tok30', 20 * C.ease((s - 0.4) / 1.0), 0.3)
     C.road(im, c, 'tok30', C.RIVAL, 4, halo=2)
     C.shade(im, (0, 150, 760, 960), 0.8)
@@ -115,7 +115,7 @@ def dive(t, s):
     c1 = C.cam(43.1655, 143.2799, 150000, W / 2, 560)
     c = C.move(c0, c1, (t - t_but - 0.6) / (t_cross - t_but - 1.0))
     q = C.clamp((c[2] - 45000) / 40000)
-    im = C.over(C.over(C.shot('tokachi14', c), 'crank16', c, C.clamp((c[2] - 26000) / 12000)), 'crank18', c, q)
+    im = C.over(C.over(C.shot('tokachi14e', c), 'crank16', c, C.clamp((c[2] - 26000) / 12000)), 'crank18', c, q)
     C.road(im, c, 'tok30', C.RIVAL, 5, a=0.9 * (1 - q), halo=2)
     d = C.draw(im)
     C.text(d, (110, 300), '空中写真で確かめる', 72, C.WHITE, 'black', 'ls', 1 - C.ramp(t, t_bridge - 0.2), 7)
@@ -129,7 +129,7 @@ CLOSE = C.cam(43.1655, 143.2799, 150000, W / 2, 560)
 def crank(t, s):
     """北から来た道と、南から来た道。交差点で約 50 m 食い違う。"""
     c = C.zoom(CLOSE, 1 + 0.06 * C.clamp(s / 14))
-    im = C.over(C.over(C.shot('tokachi14', c), 'crank16', c), 'crank18', c)   # 細かい写真の外は、粗い写真で埋める
+    im = C.over(C.over(C.shot('tokachi14e', c), 'crank16', c), 'crank18', c)   # 細かい写真の外は、粗い写真で埋める
     f = C.clamp((s - 0.2) / 1.6)
     np_, sp = [C.pt(c, p) for p in NORTH], [C.pt(c, p) for p in SOUTH]
     C.stroke(im, C.cut(np_, C.ease(f)), C.RIVAL, 9)
@@ -160,7 +160,7 @@ def miss(t, s):
     """引いて、幅 40 m の帯を重ねる。2 本とも帯の中にある。"""
     c = C.move(CLOSE, C.cam(43.1655, 143.2799, 60000, W / 2, 560), s / 1.6)
     q = C.clamp((c[2] - 45000) / 40000)
-    im = C.over(C.over(C.shot('tokachi14', c), 'crank16', c), 'crank18', c, q)
+    im = C.over(C.over(C.shot('tokachi14e', c), 'crank16', c), 'crank18', c, q)
     g = C.ease((s - 1.0) / 1.0)
     C.band(im, c, 'tok30', 20, 0.32 * g)
     C.stroke(im, [C.pt(c, p) for p in [(43.17062, 143.28103)] + NORTH[1:]], C.RIVAL, 6, 1, 2)

@@ -22,6 +22,8 @@ import pyarrow.parquet as pq
 from PIL import Image
 from pyproj import Geod
 
+import tone
+
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').exists())
 SRC = ROOT / 'tmp/.cache/straightest-road'
 OUT = ROOT / 'tmp/.cache/straightest-road-render'
@@ -304,5 +306,8 @@ if __name__ == '__main__':
         panels()
     if on('roads'):
         roads()
+    if on('photos') or on('tokachi14') or on('even'):   # 撮影の年が違う写真のつぎはぎを、色を抜いてそろえる
+        l = LAYERS['tokachi14']
+        save('tokachi14e', tone.even(np.array(Image.open(OUT / l['file']).convert('RGB'))), l['west'], l['north'], l['k'], q=92)
     (OUT / 'layers.json').write_text(json.dumps(LAYERS, indent=1), encoding='utf-8')
     print('done')

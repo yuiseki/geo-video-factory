@@ -36,8 +36,9 @@ $P/body/join.sh                                # つなぎ直す
 
 ## 下絵と測った線を作り直す
 
-- `python3 body/prepare.py` (母艦で 1 回。`relief` `kanto` `data` `photos` `tokachi14` `roads` で一部だけ)。出力は `tmp/.cache/straightest-road-render/` の陰影の PNG、空中写真の JPEG、`data.json`、`layers.json`。
+- `python3 body/prepare.py` (母艦で 1 回。`relief` `kanto` `data` `photos` `tokachi14` `even` `roads` で一部だけ)。出力は `tmp/.cache/straightest-road-render/` の陰影の PNG、空中写真の JPEG、`data.json`、`layers.json`。
 - 読む物: `tmp/.cache/straightest-road/` にある trial の出力 (`segments.parquet`、`straight_runs_tol20.parquet`、`refined_w*_g60.csv`) と、地理院タイル (標高、seamlessphoto)。地理院タイルは `tmp/.cache/straightest-road/tiles/` に取り置く。OSM の公開サーバーは呼ばない。
+- 十勝の広い空中写真 (`tokachi14`) は撮影の年と季節が混ざり、色が四角くまだらになる。`body/tone.py` で色を抜いて明るさをそろえた `tokachi14e` を使う。色のまま使うのは、1 回の撮影に収まる近くの写真だけ。
 - 測り方そのものは `trial/` の脚本と `research/findings.md`。
 
 ## 何章もまとめて描くとき
