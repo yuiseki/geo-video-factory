@@ -1,4 +1,4 @@
-"""山手線の輪の大きさと、大きな輪の 1 位から 3 位まで
+"""山手線の輪の大きさと、大きな輪の 1 位から 4 位まで
 
   python3 body/ch01/render.py            body/ch01/candidates/ch01.mp4 を書き出す
   python3 body/ch01/render.py --stills   場面ごとの静止画の一覧
@@ -13,7 +13,8 @@ v = C.chapter_voice(1)
 D = C.DATA()
 at = v.at
 R = lambda t, s, lead=0.15: C.ramp(t, at(s) - lead)
-BIG3 = (('山手線', '34.5'), ('名城線', '26.4'), ('大阪環状線', '21.7'))
+BIG4 = (('山手線', '34.5'), ('大江戸線の輪', '約28'), ('名城線', '26.4'), ('大阪環状線', '21.7'))
+MID = ('大江戸線の輪', '名城線')  # 広さを比べる場面で薄くする輪
 SAME = f'{C.CREDIT_RAIL}  |  {C.CREDIT_CALC}  |  同じ縮尺'
 
 def yamanote(t, s):
@@ -42,27 +43,27 @@ def ranking(t, s):
     im = C.blank()
     d = C.draw(im)
     u = lambda k: (t - at(k)) / 4
-    for i, (n, km, k) in enumerate((('1位 山手線', 34.5, '乗り換えずに'), ('2位 名城線（名古屋の地下鉄）', 26.4, '2番目に'), ('3位 大阪環状線', 21.7, '3番目は'))):
+    for i, (n, km, k) in enumerate((('1位 山手線', 34.5, '乗り換えずに'), ('2位 大江戸線の輪（東京の地下鉄）', 28, '2番目に'), ('3位 名城線（名古屋の地下鉄）', 26.4, '3番目は'), ('4位 大阪環状線', 21.7, '4番目は'))):
         if u(k) > 0:
-            C.bars(d, [(n, km, C.LOOP, 0)], u(k), 120, 300 + i * 215, 1180, 34.5, 100, 0, size=140)
+            C.bars(d, [(n, km, C.LOOP, 0)], u(k), 120, 285 + i * 170, 1180, 34.5, 76, 0, nd=0 if km == 28 else 1, size=110)
     return im
 
 
-def three(t, s):
-    """3 つの輪を、同じ縮尺で並べる。"""
+def four(t, s):
+    """4 つの輪を、同じ縮尺で並べる。"""
     im = C.blank()
-    X = (330, 900, 1500)
+    X = (260, 710, 1200, 1640)
     half = t > at('大阪環状線の輪の広さ') - 0.2
-    for i, ((n, _), x) in enumerate(zip(BIG3, X)):
-        C.glyph(im, n, x, 465, 43, C.LOOP, 11, C.ease((s - 0.4 * i) / 1.5), a=0.35 if half and n == '名城線' else 1, fill=0.34 if half else 0.14)
+    for i, ((n, _), x) in enumerate(zip(BIG4, X)):
+        C.glyph(im, n, x, 465, 43, C.LOOP, 11, C.ease((s - 0.4 * i) / 1.5), a=0.35 if half and n in MID else 1, fill=0.34 if half else 0.14)
     d = C.draw(im)
-    for (n, _), x in zip(BIG3, X):
-        C.text(d, (x, 465), n, 60, C.WHITE, 'black', 'mm', C.ramp(s, 0.6) * (0.25 if half and n == '名城線' else 1), 6)
+    for (n, _), x in zip(BIG4, X):
+        C.text(d, (x, 465), n.replace('の輪', ''), 60, C.WHITE, 'black', 'mm', C.ramp(s, 0.6) * (0.25 if half and n in MID else 1), 6)
     if half:
         a = C.ramp(t, at('大阪環状線の輪の広さ'))
-        C.num(d, 330, 880, '約63', 'km²', 110, C.WHITE, a, 'm')
-        C.num(d, 1500, 880, '約30', 'km²', 110, C.WHITE, a, 'm')
-        C.text(d, (900, 880), 'およそ半分', 84, C.LOOP, 'black', 'ms', R(t, 'およそ半分'))
+        C.num(d, 260, 880, '約63', 'km²', 110, C.WHITE, a, 'm')
+        C.num(d, 1640, 880, '約30', 'km²', 110, C.WHITE, a, 'm')
+        C.text(d, (950, 880), 'およそ半分', 84, C.LOOP, 'black', 'ms', R(t, 'およそ半分'))
     return im
 
 
@@ -76,4 +77,4 @@ def rest(t, s):
 
 
 C.chapter(1, '山手線は、日本でいちばん長い輪？', [(0, yamanote, f'{C.CITY}  |  {C.CREDIT_POP}'), (at('乗り換えずに1周'), ranking, SAME.replace('  |  同じ縮尺', '')),
-          (at('3つの輪を'), three, SAME), (at('では、残りの'), rest, C.MAPC)], v)
+          (at('4つの輪を'), four, SAME), (at('では、残りの'), rest, C.MAPC)], v)

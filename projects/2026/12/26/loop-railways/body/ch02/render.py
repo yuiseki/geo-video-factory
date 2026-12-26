@@ -1,4 +1,4 @@
-"""残りの 7 本の輪。空中写真の上に輪を描き、最後に 10 本を同じ縮尺で並べる
+"""残りの 7 本の輪。空中写真の上に輪を描き、最後に 11 本を同じ縮尺で並べる
 
   python3 body/ch02/render.py            body/ch02/candidates/ch02.mp4 を書き出す
   python3 body/ch02/render.py --stills   場面ごとの静止画の一覧
@@ -13,7 +13,7 @@ import common as C  # noqa: E402
 v = C.chapter_voice(2)
 at = v.at
 R = lambda t, s, lead=0.15: C.ramp(t, at(s) - lead)
-BIG3 = (('山手線', '34.5'), ('名城線', '26.4'), ('大阪環状線', '21.7'))
+BIG4 = ('山手線', '大江戸線の輪', '名城線', '大阪環状線')
 SAME = f'{C.CREDIT_RAIL}  |  {C.CREDIT_CALC}  |  同じ縮尺'
 
 ROW = (  # 輪、下絵、語りの始まり、町、名前、値、単位
@@ -77,30 +77,30 @@ def pea(t, s):
     return im
 
 
-POS = {'山手線': (210, 440), '名城線': (580, 420), '大阪環状線': (940, 420), '札幌市電': (1230, 330), '広島電鉄 循環線': (1480, 330), '松山 環状線': (1720, 330),
+POS = {'山手線': (160, 440), '大江戸線の輪': (450, 420), '名城線': (760, 420), '大阪環状線': (1030, 420), '札幌市電': (1290, 330), '広島電鉄 循環線': (1520, 330), '松山 環状線': (1750, 330),
        'ディズニーリゾートライン': (1190, 640), '富山 環状線': (1380, 640), 'ポートライナー': (1550, 640), 'ユーカリが丘線': (1730, 640)}
-SHORT = {'札幌市電': '札幌', '広島電鉄 循環線': '広島', '松山 環状線': '松山', 'ディズニーリゾートライン': '舞浜', '富山 環状線': '富山', 'ポートライナー': '神戸', 'ユーカリが丘線': '佐倉', '大阪環状線': '大阪', '名城線': '名城線', '山手線': '山手線'}
+SHORT = {'札幌市電': '札幌', '広島電鉄 循環線': '広島', '松山 環状線': '松山', 'ディズニーリゾートライン': '舞浜', '富山 環状線': '富山', 'ポートライナー': '神戸', 'ユーカリが丘線': '佐倉', '大阪環状線': '大阪', '大江戸線の輪': '大江戸', '名城線': '名城線', '山手線': '山手線'}
 
 
 def ten(t, s):
     im = C.blank()
-    late = t > at('10本のうち4本') - 0.1
+    late = t > at('11本のうち4本') - 0.1
     for i, n in enumerate(C.ALL):
-        k = 34
+        k = 32
         tail = C.tail(n) if n in TAILS and late else ()
         C.glyph(im, n, *POS[n], k, C.LOOP, 8, C.ease((s - 0.12 * i) / 0.6), a=1 if not late or n in TAILS else 0.3, extra=tail)
     d = C.draw(im)
     for i, n in enumerate(C.ALL):
         x, y = POS[n]
         a = C.ramp(s, 0.12 * i + 0.2) * (1 if not late or n in TAILS else 0.3)
-        if n in ('山手線', '名城線', '大阪環状線'):
+        if n in BIG4:
             C.text(d, (x, y), SHORT[n], 56, C.WHITE, 'black', 'mm', a, 6)
         else:
             C.text(d, (x, y + (138 if y < 500 else 125)), SHORT[n], 56, C.WHITE, 'black', 'mm', a)
     if not late:
-        C.num(d, 560, 890, '10', '本', 230, C.LOOP, R(t, '10本ありました', 0.3), 'm')
+        C.num(d, 560, 890, '11', '本', 230, C.LOOP, R(t, '11本ありました', 0.3), 'm')
     elif t < at('出発した駅へ') - 0.2:
-        C.text(d, (560, 860), '4本は、しっぽ付き', 92, C.WHITE, 'black', 'ms', R(t, '短いしっぽ'))
+        C.text(d, (560, 860), '4本は、短いしっぽ付き', 84, C.WHITE, 'black', 'ms', R(t, '短いしっぽ'))
     else:
         C.text(d, (560, 780), '出発した駅へ', 80, C.WHITE, 'black', 'ms')
         C.text(d, (560, 890), 'そのまま戻る電車', 80, C.LOOP, 'black', 'ms')
@@ -109,7 +109,7 @@ def ten(t, s):
 
 def first(t, s):
     im = C.blank()
-    for (n, _), x in zip(BIG3, (400, 960, 1520)):
+    for n, x in zip(BIG4, (270, 710, 1200, 1640)):
         C.glyph(im, n, x, 440, 40, C.LOOP, 10, 0.93, fill=0)
     d = C.draw(im)
     C.text(d, (960, 870), '初めから輪だった？', 130, C.WHITE, 'black', 'ms', R(t, '初めから'))
@@ -117,4 +117,4 @@ def first(t, s):
 
 
 C.chapter(2, '残りの輪は、どこにある？', [(0, small, SAME)] + [(at(r[2]), one(*r), C.PHOTO + '  |  ' + C.CREDIT_CALC) for r in ROW] + [
-          (at('山手線の輪と同じ'), pea, SAME), (at('数えると'), ten, SAME + '  |  2026年12月に確認'), (at('では、10本の'), first, SAME)], v)
+          (at('山手線の輪と同じ'), pea, SAME), (at('数えると'), ten, SAME + '  |  2026年12月に確認'), (at('では、11本の'), first, SAME)], v)

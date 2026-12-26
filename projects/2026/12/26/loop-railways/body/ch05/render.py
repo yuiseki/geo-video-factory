@@ -118,10 +118,10 @@ def compare(t, s):
 def ask(t, s):
     c = C.fit_ring('大江戸線の輪', C.LEFT)
     im = C.rails(C.shot('tokyo', c), 'tokyo', c, a=0.2)
-    C.stroke(im, C.on(c, C.ring_pts('大江戸線の輪')), C.OTHER, 15)
+    C.stroke(im, C.on(c, C.ring_pts('大江戸線の輪')), C.LOOP, 15)
     d = C.side(im)
-    C.text(d, (1190, 520), '輪に見えるのに', 92, C.WHITE, 'black', 'ls', stroke=8)
-    C.text(d, (1190, 660), '数えない線', 116, C.OTHER, 'black', 'ls', stroke=8)
+    C.text(d, (1190, 520), '1周する電車は', 92, C.WHITE, 'black', 'ls', stroke=8)
+    C.text(d, (1190, 680), '1日2本', 150, C.LOOP, 'black', 'ls', R(t, '1日に2本'), 8)
     return im
 
 

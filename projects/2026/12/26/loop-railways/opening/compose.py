@@ -3,7 +3,7 @@
   python3 opening/compose.py            書き出す
   python3 opening/compose.py --stills   場面ごとの静止画の一覧を opening/candidates/stills/ に描く
 
-題の問いは上に出したまま動かさない。本数 (10 本) と、輪にならなかった街の名前は見せない (本編の 2 章と 8 章で見せる)。
+題の問いは上に出したまま動かさない。本数 (11 本) と、輪にならなかった街の名前は見せない (本編の 2 章と 8 章で見せる)。
 """
 import math
 import sys
