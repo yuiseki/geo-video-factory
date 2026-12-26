@@ -8,12 +8,12 @@
 
 このディレクトリで、ホストの資源制限を掛けて実行する。必要な物は ../../23/shorts/README.md と同じ。
 
-1. `python3 kana.py`: 全行の読みと、早口になる行を調べる。
-2. `bash synth.sh`: 音声を作る。1 本だけなら `python3 voices.py 本編/作品`。
+1. `python3 kana.py`: 全行の読みと、5 秒の枠に入らない行を調べる。
+2. `bash synth.sh`: 音声を作る。1 本だけなら `python3 voices.py 本編/作品`。声は narrator.py が決め、四国めたんのノーマル、速さ 1.0 ([チャンネルの決まり](../../../../../docs/channels/geo-video-factory/README.md#声))。4.88 秒以上の行があると、早口にせずに止まるので、台詞を縮める。ここの 41 本は雀松朱司の声で完成していて、作り直さない。
 3. `python3 preview.py 作品...`: 場面の一覧を out/ に作る。
 4. `python3 render.py [作品]` と `python3 verify.py [作品]`: 書き出しと検査。
 5. `python3 plan.py [日]`: schedule.tsv と notes-*.md から、日ごとの計画書、札の JSON、観測表、全場面の一覧を作る。計画書は手で直さない。`2027-01-building3d` は ../../23/shorts の 8 本 (公開日は未定)。記入済みの観測表は変えない。
-6. `python3 -m pytest test_stories.py`: 台本の形、公開の時刻、判定と、計画書、札、台帳、読み方が予定の表と食い違っていないことを検査する。
+6. `python3 -m pytest test_narrator.py test_stories.py`: 声と速さの決まり、台本の形、公開の時刻、判定と、計画書、札、台帳、読み方が予定の表と食い違っていないことを検査する。
 7. `python3 judge.py`: 公開 48 時間後の判定。
 
 ## 公開日を決めていない在庫

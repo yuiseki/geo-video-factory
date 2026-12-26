@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 from PIL import Image, ImageDraw
+import narrator
 from design import BG, ICE, MINT, WHITE, label
 from voices import every as stories, stock
 
@@ -84,7 +85,7 @@ def render(slug):
     (target / "title.md").write_text(stories[slug][0] + "\n")
     (target / "description.txt").write_text(
         module(slug).META[name(slug)]["description"].strip()
-        + "\n声　VOICEVOX:雀松朱司\n#地理 #Shorts\n"
+        + f"\n{narrator.credit(p)}\n#地理 #Shorts\n"
     )
     print(slug, flush=True)
 

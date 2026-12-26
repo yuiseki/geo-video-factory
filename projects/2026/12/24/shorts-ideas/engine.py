@@ -1,6 +1,6 @@
 """works/ の企画ごとのファイルから、音声、動画、題、概要欄を作る。
 
-  python3 engine.py kana  企画...   全行の読みと、早口になる行
+  python3 engine.py kana  企画...   全行の読みと、5 秒の枠に入らない行
   python3 engine.py check 企画...   形、字の大きさと重なり、止まっている画
   python3 engine.py look  企画...   場面の一覧を out/look-<企画>.jpg に作る
   python3 engine.py voice 企画...   音声
@@ -10,7 +10,6 @@
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from functools import lru_cache
 import importlib
-from io import BytesIO
 import hashlib
 import json
 import os
@@ -21,15 +20,14 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 import kit
+import narrator
 from design import BG, ICE, MINT, WHITE, label
 
 os.chdir(Path(__file__).parent)
 BASE = kit.REPO / "projects/_release/_shorts"
 OUT = Path("out").resolve()
-API = os.getenv("VOICEVOX_URL", "http://localhost:50021")
 FPS, LINE = 30, 150
 TOTAL = 6 * LINE
-RATE = 24000
 
 
 def module(idea):
@@ -162,56 +160,26 @@ def look(works, ex):
         print(OUT / f"look-{idea}.jpg")
 
 
-# ---- 音声
-def query(text):
-    import requests
-
-    got = requests.post(API + "/audio_query", params=dict(speaker=52, text=text), timeout=90).json()
-    n = sum((m["consonant_length"] or 0) + m["vowel_length"]
-            for p in got["accent_phrases"] for m in p["moras"] + ([p["pause_mora"]] if p["pause_mora"] else []))
-    return got, n / 1.06 + 0.16
-
-
+# ---- 音声 (声と速さは ../shorts/narrator.py)
 def kana(works):
-    rows = [(s, i, x[0]) for s, (_, w) in works.items() for i, x in enumerate(w["lines"])]
-    with ThreadPoolExecutor(4) as ex:
-        for (s, i, say), (q, sec) in zip(rows, ex.map(query, [x[2] for x in rows])):
-            print(f"{s.split('/')[1]} {i} {sec:.1f}{' 早口 (5.3 秒までに縮める)' if sec > 5.3 else ''}\n    {say}\n    {q['kana']}")
+    narrator.readings([(s.split("/")[1], i, x[0]) for s, (_, w) in works.items() for i, x in enumerate(w["lines"])])
 
 
 def voice(slug):
-    import requests
-    from scipy.io import wavfile
-
     p = OUT / slug
     p.mkdir(parents=True, exist_ok=True)
     says = [x[0] for x in module(slug.split("/")[0]).WORKS[slug.split("/")[1]]["lines"]]
-    stamp = json.dumps(says, ensure_ascii=False)
-    if (p / "mix.mp3").exists() and (p / "says.json").exists() and (p / "says.json").read_text() == stamp:
-        return f"{slug} 音声はそのまま"
-    mix = np.zeros(30 * RATE)
-    for i, say in enumerate(says):
-        q, _ = query(say)
-        q.update(speedScale=1.06, prePhonemeLength=0.08, postPhonemeLength=0.08)
-        for _ in range(4):
-            got = requests.post(API + "/synthesis", params=dict(speaker=52), json=q, timeout=120)
-            got.raise_for_status()
-            sr, y = wavfile.read(BytesIO(got.content))
-            assert sr == RATE
-            if len(y) < 4.88 * sr:
-                break
-            q["speedScale"] *= len(y) / (4.8 * sr)
-        assert len(y) < 4.88 * sr, (slug, i, "台詞が長い")
-        mix[i * sr * 5 : i * sr * 5 + len(y)] = y / 32768
-    x = np.arange(RATE * 2) / RATE
-    for i, key in enumerate([0, 7, 5, 9, 7, 12]):
-        s = i * RATE * 5
-        mix[s : s + len(x)] += 0.022 * np.sin(2 * np.pi * 220 * 2 ** (key / 12) * x) * np.exp(-3 * x) * np.minimum(1, x * 80)
-    raw = (mix * 29000 / max(abs(mix))).astype("<i2").tobytes()
-    cmd = f"ffmpeg -y -v error -f s16le -ar {RATE} -ac 1 -i pipe:0 -af loudnorm=I=-16:TP=-1.5:LRA=7 -ar 48000 -c:a libmp3lame -b:a 192k"
+    if (p / "mix.mp3").exists() and narrator.used(p)[1] == says:
+        return f"{slug} 音声はそのまま ({narrator.used(p)[0]})"
+    try:
+        clips = narrator.speak_all(says)
+    except ValueError as e:
+        raise ValueError(f"{slug} {e}") from None
+    raw = narrator.mix(clips).astype("<i2").tobytes()
+    cmd = f"ffmpeg -y -v error -f s16le -ar {narrator.RATE} -ac 1 -i pipe:0 -af loudnorm=I=-16:TP=-1.5:LRA=7 -ar 48000 -c:a libmp3lame -b:a 192k"
     subprocess.run([*cmd.split(), str(p / "mix.mp3")], input=raw, check=True)
-    (p / "says.json").write_text(stamp)
-    return f"{slug} 音声"
+    narrator.record(p, says)
+    return f"{slug} 音声 ({narrator.NAME})"
 
 
 # ---- 書き出し
@@ -227,8 +195,7 @@ def render(slug):
     if (BASE / slug / "video.mp4").exists() and (p / "made.txt").exists() and (p / "made.txt").read_text() == stamp:
         return f"{slug} 書き出し済み"
     w = module(slug.split("/")[0]).WORKS[slug.split("/")[1]]
-    says = json.dumps([x[0] for x in w["lines"]], ensure_ascii=False)
-    assert (p / "says.json").read_text() == says, (slug, "台詞を変えたので、先に voice")
+    assert narrator.used(p)[1] == [x[0] for x in w["lines"]], (slug, "台詞を変えたので、先に voice")
     cmd = (f"ffmpeg -loglevel error -y -f rawvideo -s 1080x1920 -pix_fmt rgb24 -r {FPS} -i - -i {p}/mix.mp3 -vf format=yuv420p"
            f" -c:v h264_nvenc -gpu 1 -preset p4 -cq 18 -b:v 0 -c:a copy -movflags +faststart {p}/video.mp4")
     with subprocess.Popen(cmd.split(), stdin=subprocess.PIPE) as proc:
@@ -247,7 +214,7 @@ def render(slug):
     tmp.write_bytes((p / "video.mp4").read_bytes())
     tmp.replace(target / "video.mp4")
     (target / "title.md").write_text(w["title"] + "\n")
-    (target / "description.txt").write_text(w["description"].strip() + "\n声　VOICEVOX:雀松朱司\n#地理 #Shorts\n")
+    (target / "description.txt").write_text(w["description"].strip() + f"\n{narrator.credit(p)}\n#地理 #Shorts\n")
     (p / "made.txt").write_text(stamp)
     return f"{slug} 書き出しと検査 OK"
 

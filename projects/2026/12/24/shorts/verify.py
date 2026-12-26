@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 import cv2
 import numpy as np
+import narrator
 from render import base, name, stories, module
 
 LIMIT = 40  # 全角の題の上限
@@ -17,7 +18,7 @@ def check(s):
     assert (p / "title.md").read_text().strip() == stories[s][0]
     assert len(stories[s][0]) <= LIMIT
     text = (p / "description.txt").read_text()
-    assert "VOICEVOX:雀松朱司" in text
+    assert narrator.credit(Path("out") / s) in text
     assert len(module(s).META[name(s)]["credits"]) == 6
     v, a = json.loads(
         subprocess.check_output(
