@@ -94,7 +94,7 @@ most-isolated-cities	街	候補
 muroto-missing-railway	道すじ,鉄道,昭和	候補
 narrow-national-routes	道路,数	候補
 narrowest-towns	街,形	候補
-national-routes-in-order	道すじ,道路,もしも	候補
+national-routes-in-order	道すじ,道路,もしも	予定
 nearest-empty-land-tokyo	東京,数	候補
 never-open-crossings	鉄道,道路	候補
 newtown-same-age	街,昭和	候補
