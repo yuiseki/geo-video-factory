@@ -22,9 +22,12 @@ def test_titles_differ():
 
 
 def test_scenes_exist():
+    """場面の関数と、根拠のフォルダがある。企画は、制作に入ると _ideas/ から 年/月/日/ へ移る。"""
+    projects = Path(__file__).resolve().parents[4]
     for s, (m, _) in WORKS.items():
         assert callable(getattr(m, s.split("/")[1].replace("-", "_"), None)), s
-        assert (Path(__file__).resolve().parents[4] / "_ideas" / s.split("/")[0]).is_dir(), s
+        idea = s.split("/")[0]
+        assert (projects / "_ideas" / idea).is_dir() or list(projects.glob(f"2*/*/*/{idea}")), s
 
 
 def test_descriptions_have_no_unfilled_names():

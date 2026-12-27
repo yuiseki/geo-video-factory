@@ -66,8 +66,11 @@ def ranks(x, beta, sigma):
     return core.rank_probability(beta @ x.T, sigma[:, None])
 
 
+MIXED = {"line-shapes", "why-shapes", "rail-atlas", "trivia-january"}  # 題材がちがう回を集めた企画。1 日に何本でもよい
+
+
 def valid(days, rules):
-    """順番の決まり (前の回は、後の回と同じ日かそれより前)、日付の決まり、同じ企画は 1 日 1 本。"""
+    """順番の決まり (前の回は、後の回と同じ日かそれより前)、日付の決まり、同じ企画は 1 日 1 本 (MIXED は除く)。"""
     day = {s: d for d, items in days.items() for s in items}
     if any(a in day and b in day and day[a] > day[b] for a, b in rules["before"]):
         return False
@@ -75,8 +78,8 @@ def valid(days, rules):
         return False
     if any(s in day and not lo <= day[s] <= hi for s, (lo, hi) in rules["window"].items()):
         return False
-    return all(len({s.split("/")[0] for s in items}) + (sum(s.startswith("line-shapes/") for s in items) or 1) - 1 == len(items)
-               for items in days.values())
+    single = [[i for s in items if (i := s.split("/")[0]) not in MIXED] for items in days.values()]
+    return all(len(set(x)) == len(x) for x in single)
 
 
 def safe_days(p, names, rules, was, tries=40000, seed=3):
