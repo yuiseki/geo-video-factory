@@ -51,6 +51,10 @@ def total(t, s):
     im = C.blank()
     d = C.draw(im)
     a, b = at('合わせておよそ'), at('およそ9万9')
+    if t < a - 0.1:
+        C.text(d, (960, 420), '国道 459本の長さは', 130, C.WHITE, 'black', 'mm')
+        C.text(d, (960, 640), '合わせて何km？', 180, C.RUN, 'black', 'mm', C.ramp(s, 0.6))
+        return im
     C.bars(d, [('国道を走る', 6.7, C.RUN, a / 4), ('次の国道へ移動する', 9.9, C.MOVE, b / 4)], t / 4, 120, 330, 1150, 9.9, 130, 290, '万km', 1, 1, 130)
     C.text(d, (120, 860), '移動のほうが、長い', 100, C.MOVE, 'black', 'ls', R(t, '国道へ行く距離'))
     return im
