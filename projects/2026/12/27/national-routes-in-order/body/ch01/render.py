@@ -74,7 +74,7 @@ def order(t, s):
     im = C.japan(a=0.22)
     t1 = at('次の追加では')
     if t < t1 - 0.1:
-        n = C.sweep(im, C.JP, 391, 449, s / (t1 - at('そして、追加') - 0.8))
+        n = C.sweep(im, C.JP, 391, 449, s / (t1 - at('そして、272号') - 0.8))
         d = C.side(im, 0.5)
         C.words(d, t, v, [(300, '北から順に', 116, C.WHITE, '北にある道'), (850, '沖縄で終わる', 100, C.WHITE, '沖縄で終わります')])
     else:
@@ -107,5 +107,5 @@ def ask(t, s):
 
 
 C.chapter(1, '国道の番号は、なぜ沖縄から北海道へ飛ぶ？', [
-    (0, jumps, C.CALC), (at('3回とも'), three, C.CALC), (at('理由は'), reason, C.RULE), (at('そして、追加'), order, f'{C.MAPS}  |  {C.RULE}'),
+    (0, jumps, C.CALC), (at('3回とも'), three, C.CALC), (at('理由は'), reason, C.RULE), (at('そして、272号'), order, f'{C.MAPS}  |  {C.RULE}'),
     (at('だから、番号順'), back, C.CALC), (at('では、507号'), ask, C.MAPS)], v)
