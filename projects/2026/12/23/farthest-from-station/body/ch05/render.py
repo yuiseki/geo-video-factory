@@ -22,7 +22,7 @@ MM, AY, KM_, BD = C.city('武蔵村山市'), C.city('綾瀬市'), C.city('神栖
 NONE, NBB = C.polys('none')
 PLAN = np.array([(140.205, 36.072), (139.993, 36.02), (139.795, 36.108), (139.677, 36.066), (139.522, 36.066), (139.403, 35.957), (139.318, 35.856)])
 STOPS = ['土浦', '水海道', '境', '久喜', '鴻巣', '坂戸', '飯能']
-t_three, t_names = v.at('実は、首都圏にも'), v.at('東京都の武蔵村山市')
+t_three, t_names = v.at('実は、首都圏にも'), v.at('人口の多い3つは')
 t_ay, t_km, t_mm, t_sep, t_bd = v.at('綾瀬市には東海道'), v.at('神栖市にあるのは'), v.at('ただし、武蔵村山市'), v.at('駅が無いことと'), v.at('一方、茨城県の')
 t_plan, t_dohan, t_war, t_schema, t_two = v.at('坂東市には、鉄道の計画'), v.at('土浦から埼玉県'), v.at('戦時中に工事'), v.at('画面の線は'), v.at('消えた鉄道と、来なかった')
 
@@ -59,7 +59,7 @@ def far(t, s):
 
 
 def three(t, s):
-    """首都圏の駅の無い市は 3 つ。名前を呼ぶ順に、形が白く浮かぶ。"""
+    """首都圏の駅の無い市は 9 つ。人口の多い 3 つは、名前を呼ぶ順に、形が白く浮かぶ。"""
     ks = [('東京都の武蔵村山市', MM, '武蔵村山市', 'l'), ('神奈川県の綾瀬市', AY, '綾瀬市', 'l'), ('茨城県の神栖市', KM_, '神栖市', 'u')]
     on = [c for k, c, n, sd in ks if t >= v.at(k)] if t >= t_names else []
     im, d = cmap(KANTO, on)
@@ -69,7 +69,8 @@ def three(t, s):
     C.pin(d, *KANTO.pt(TOKYO), '東京駅', side='r', col=C.RAIL, size=56, dot=9)
     label(d, (90, 190), '首都圏の', 60)
     label(d, (90, 270), '駅の無い市', 60)
-    big(d, (80, 360), f'{len(on)} / 3' if t >= t_names else '3つ', 220, a=C.ramp(s, 1.4, 0.2))
+    big(d, (80, 360), '9つ', 220, a=C.ramp(s, 1.4, 0.2))
+    label(d, (90, 660), '人口の多い3つ', 60, a=C.ramp(t, t_names))
     return im
 
 
