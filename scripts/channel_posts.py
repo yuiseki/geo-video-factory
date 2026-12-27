@@ -70,7 +70,7 @@ def frame(video, t, y=105):
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "f.png"
         subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", video, "-frames:v", "1", f], check=True, stdin=subprocess.DEVNULL)
-        return Image.open(f).convert("RGB").crop((0, y, 1920, y + 810)).resize((SIDE, 456), Image.Resampling.LANCZOS)
+        return Image.open(f).convert("RGB").crop((0, y, 1920, 915)).resize((SIDE, (915 - y) * SIDE // 1920), Image.Resampling.LANCZOS)
 
 
 def fit(s, width, size):
