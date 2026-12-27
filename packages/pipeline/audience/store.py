@@ -90,13 +90,24 @@ def _read_snapshots(directory: Path, source: str | None = None) -> list[Snapshot
                 "likes",
                 "comments",
                 "impressions",
+                "suggested_impressions",
+                "browse_impressions",
+                "search_impressions",
                 "from_shorts",
                 "avg_view_s",
                 "watch_hours",
             ):
                 if k in values and (type(values[k]) not in (int, float) or not np.isfinite(values[k]) or values[k] < 0):
                     raise ValueError(f"{path}: {vid} invalid {k}")
-            for k in ("ctr", "stayed_rate", "completion_rate"):
+            for k in (
+                "ctr",
+                "suggested_ctr",
+                "browse_ctr",
+                "search_ctr",
+                "intro_retention",
+                "stayed_rate",
+                "completion_rate",
+            ):
                 if k in values:
                     _rate(values, k)
         out.append(

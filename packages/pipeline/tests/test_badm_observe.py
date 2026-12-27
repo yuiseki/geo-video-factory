@@ -104,6 +104,27 @@ class CompletionRateTests(unittest.TestCase):
         self.assertEqual(observe.observed_times(snaps), {"S": [T0 + timedelta(hours=1)]})
 
 
+class LongKpiTests(unittest.TestCase):
+    def _read(self, tmp, values):
+        from audience.store import _read_snapshots
+        (Path(tmp) / "a.json").write_text(json.dumps({"taken_at": T0.isoformat(), "videos": {"L": values}}))
+        return _read_snapshots(Path(tmp))[0].videos["L"]
+
+    def test_rates_are_fractions(self) -> None:
+        for key in ("intro_retention", "suggested_ctr", "browse_ctr", "search_ctr"):
+            with self.subTest(key), tempfile.TemporaryDirectory() as tmp:
+                self.assertEqual(self._read(tmp, {key: 0.03})[key], 0.03)
+                with self.assertRaisesRegex(ValueError, key):
+                    self._read(tmp, {key: 3})
+
+    def test_impressions_by_source_are_counts(self) -> None:
+        for key in ("suggested_impressions", "browse_impressions", "search_impressions"):
+            with self.subTest(key), tempfile.TemporaryDirectory() as tmp:
+                self.assertEqual(self._read(tmp, {key: 0})[key], 0)
+                with self.assertRaisesRegex(ValueError, key):
+                    self._read(tmp, {key: -1})
+
+
 class LatestStateTests(unittest.TestCase):
     def test_each_value_comes_from_the_newest_record_that_has_it(self) -> None:
         snaps = [
