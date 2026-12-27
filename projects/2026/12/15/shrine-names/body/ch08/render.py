@@ -88,8 +88,8 @@ def hikawa(t):
         C.number(d, (72, 760), "95", "%", 240, C.HIKAWA, C.ramp(t, ch.at(2, "95")), stroke=6)
     else:
         a = C.ramp(t, ch.at(3))
-        C.text(d, (72, 180), "国土交通省", 64, C.SOFT, a=a, stroke=5)
-        C.text(d, (72, 264), "関東地方整備局の資料", 64, C.SOFT, a=a, stroke=5)
+        C.text(d, (72, 180), "国の資料に載っている", 64, C.SOFT, a=a, stroke=5)
+        C.text(d, (72, 264), "7 つの都道県の合計", 64, C.SOFT, a=a, stroke=5)
         C.number(d, (72, 520), "221", "/ 229 社", 180, C.HIKAWA, C.ramp(t, ch.at(3, "合わせて")), stroke=6)
         C.number(d, (72, 780), "97", "%", 240, C.HIKAWA, C.ramp(t, ch.at(3, "97")), stroke=6)
     return im
