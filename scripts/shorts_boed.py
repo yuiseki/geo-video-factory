@@ -66,7 +66,7 @@ def ranks(x, beta, sigma):
     return core.rank_probability(beta @ x.T, sigma[:, None])
 
 
-MIXED = {"line-shapes", "why-shapes", "rail-atlas", "trivia-january"}  # 題材がちがう回を集めた企画。1 日に何本でもよい
+MIXED = {"line-shapes", "why-shapes", "why-routes", "rail-atlas", "trivia-january"}  # 題材がちがう回を集めた企画。1 日に何本でもよい
 
 
 def valid(days, rules):

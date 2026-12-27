@@ -37,7 +37,7 @@ def test_rules():
     assert not b.valid({"1": ["b/1"], "2": ["a/1"]}, rules)
     assert not b.valid({"1": ["c/1"]}, rules)
     assert not b.valid({"1": ["a/1", "a/2"]}, rules)
-    for idea in ("line-shapes", "why-shapes", "rail-atlas", "trivia-january"):  # 題材がちがう回を集めた企画は、1 日に何本でもよい
+    for idea in ("line-shapes", "why-shapes", "why-routes", "rail-atlas", "trivia-january"):  # 題材がちがう回を集めた企画は、1 日に何本でもよい
         assert b.valid({"1": [f"{idea}/1", f"{idea}/2", "a/1"]}, rules)
         assert not b.valid({"1": [f"{idea}/1", f"{idea}/2", "a/1", "a/2"]}, rules)
 

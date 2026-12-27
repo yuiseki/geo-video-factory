@@ -1,10 +1,10 @@
 # ショート動画のストックの台帳
 
-2026-12-27 21:48 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-27 20:03 の記録による。
+2026-12-28 07:43 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-27 20:03 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|250|
+|完成、公開日なし (いつでも出せる)|254|
 |完成、1 月の建物 3D の比較用|8|
 |完成、公開日あり|70|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
@@ -13,7 +13,7 @@
 
 ほかに、公開済み 83 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (250 本)
+## 完成、公開日なし (254 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -258,6 +258,10 @@
 |[東京の高尾山のケーブルカーは、なぜ5年以上も止まった？](wartime-removed-railways/takao-cable/video.mp4)|なぜ|[題](wartime-removed-railways/takao-cable/title.md)・[概要](wartime-removed-railways/takao-cable/description.txt)||
 |[新千歳空港のすぐ北で、雨はなぜ2つの海に分かれる？](watershed-japan/chitose-rain/video.mp4)|なぜ|[題](watershed-japan/chitose-rain/title.md)・[概要](watershed-japan/chitose-rain/description.txt)|線は新千歳空港の民間の滑走路の北、約2kmを通り、となりの千歳基地の滑走路の北の端を横切る。「空港の中」とは言わない。|
 |[海の無い長野県に降った雨は、いくつの海へ流れる？](watershed-japan/nagano-rain/video.mp4)|数量|[題](watershed-japan/nagano-rain/title.md)・[概要](watershed-japan/nagano-rain/description.txt)||
+|[名古屋へ向かうリニア中央新幹線は、なぜ南アルプスを貫く？](why-routes/alps/video.mp4)|なぜ、新幹線|[題](why-routes/alps/title.md)・[概要](why-routes/alps/description.txt)||
+|[北陸新幹線は、なぜ長野から富山へまっすぐ走らない？](why-routes/iiyama/video.mp4)|なぜ、新幹線|[題](why-routes/iiyama/title.md)・[概要](why-routes/iiyama/description.txt)||
+|[東海道新幹線は、なぜ大阪駅を通らず、新大阪駅を通る？](why-routes/osaka/video.mp4)|なぜ、新幹線|[題](why-routes/osaka/title.md)・[概要](why-routes/osaka/description.txt)||
+|[青函トンネルは、なぜ大間のある東側を通らなかった？](why-routes/seikan/video.mp4)|なぜ|[題](why-routes/seikan/title.md)・[概要](why-routes/seikan/description.txt)||
 |[中央自動車道は、なぜ諏訪まで北へ大きく遠回りする？](why-shapes/chuo/video.mp4)|なぜ|[題](why-shapes/chuo/title.md)・[概要](why-shapes/chuo/description.txt)||
 |[北海道の遠軽駅は、山でもないのに、なぜ列車が向きを変える？](why-shapes/engaru/video.mp4)|なぜ|[題](why-shapes/engaru/title.md)・[概要](why-shapes/engaru/description.txt)||
 |[近鉄の伊勢中川駅の北には、なぜ三角の線路がある？](why-shapes/nakagawa/video.mp4)|なぜ|[題](why-shapes/nakagawa/title.md)・[概要](why-shapes/nakagawa/description.txt)||
