@@ -38,7 +38,7 @@ def twice(t, s):
     """当時の日本最長 4.7 km と、清水トンネル 9.7 km。"""
     im = C.blank()
     d = C.draw(im)
-    for i, (name, km, col, t0) in enumerate((('笹子トンネル（当時の日本最長）', 4.7, C.MUTED, L[2] + 0.3), ('清水トンネル', 9.7, C.OLD, L[3] + 0.1))):
+    for i, (name, km, col, t0) in enumerate((('笹子トンネル（当時の鉄道で日本最長）', 4.7, C.MUTED, L[2] + 0.3), ('清水トンネル', 9.7, C.OLD, L[3] + 0.1))):
         y = 280 + 230 * i
         g = C.seg(t, t0, t0 + 1.0)
         C.text(d, (200, y - 48), name, C.MIN, anchor='lm')
