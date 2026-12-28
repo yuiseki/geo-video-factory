@@ -284,7 +284,7 @@ def main(argv: list[str] | None = None) -> int:
         return {s: i.value for s, i in log[day].items()}
 
     chosen = fill(slots, list(ideas), value, rules["quotas"])
-    safe = set(json.loads((args.release / "_shorts/boed-rules.json").read_text(encoding="utf-8"))["safe"])
+    safe = {s for s, (tags, *_) in shorts.items() if "道すじ" in tags}
     count: dict[date, list[int]] = defaultdict(lambda: [0, 0])
     last = max(d for d, _ in schedule)
     for i in range((last - args.today).days + 8):  # the days already planned and one week after them

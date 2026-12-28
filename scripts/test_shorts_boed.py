@@ -37,19 +37,52 @@ def test_rules():
     assert not b.valid({"1": ["b/1"], "2": ["a/1"]}, rules)
     assert not b.valid({"1": ["c/1"]}, rules)
     assert not b.valid({"1": ["a/1", "a/2"]}, rules)
-    for idea in ("line-shapes", "why-shapes", "why-routes", "rail-atlas", "trivia-january"):  # 題材がちがう回を集めた企画は、1 日に何本でもよい
+    for idea in ("line-shapes", "why-shapes", "why-routes", "trivia-january"):  # 題材がちがう回を集めた企画は、1 日に何本でもよい
         assert b.valid({"1": [f"{idea}/1", f"{idea}/2", "a/1"]}, rules)
         assert not b.valid({"1": [f"{idea}/1", f"{idea}/2", "a/1", "a/2"]}, rules)
 
 
-def test_decided_days_stay_and_later_days_are_chosen():
-    rng = np.random.default_rng(1)
-    names = ["a/1", "b/1", "c/1", "d/1", "e/1", "f/1", "g/1"]
-    p = rng.dirichlet(np.ones(4), (400, len(names)))
-    rules = dict(days=["1", "2"], fixed_until="1", per_day=3, safe_per_day=1, stay=0, keep_bits=0, safe=["a/1", "d/1"], skip=["g/1"],
-                 safe_start={"2": ["d/1"]}, before=[], needs=[], window={"d/1": ["2", "2"]})
-    was = {"a/1": "1", "b/1": "1", "c/1": "1"}
-    days, log, _ = b.learn_days(p, names, rules, was, b.start(p, names, rules, was))
-    assert days["1"] == ["a/1", "b/1", "c/1"]  # 決まった日は、本数も中身も変えない
-    assert days["2"][0] == "d/1" and set(days["2"]) == {"d/1", "e/1", "f/1"}  # 出さない回は選ばない
-    assert set(log) == set(names) - {"g/1"}
+def world(names, sr, n=400, seed=1):
+    """SR の確率が sr の回を並べた、にせの予想。"""
+    p = np.random.default_rng(seed).dirichlet(np.ones(3), (n, len(names)))
+    sr = np.array(sr)[None, :, None]
+    return np.concatenate([p * (1 - sr), np.broadcast_to(sr, (n, len(names), 1))], 2)
+
+
+RULES = dict(per_day=2, sr_floor=0.5, rare=dict(tags=["道すじ", "新幹線"], per_day=1), skip=["skip/1"], before=[], needs=[], window={})
+
+
+def roll(names, sr, days=("1", "2"), fixed=None, tags=None, **rules):
+    return b.roll(world(names, sr), names, tags or {s: [] for s in names}, RULES | rules, list(days), fixed or {})
+
+
+def test_decided_days_stay_and_skipped_videos_are_never_chosen():
+    names = ["a/1", "b/1", "c/1", "d/1", "skip/1"]
+    days = roll(names, [0.1] * 5, fixed={"1": ["a/1", "b/1"]}).days
+    assert days["1"] == ["a/1", "b/1"] and set(days["2"]) == {"c/1", "d/1"}
+
+
+def test_every_day_reaches_the_sr_floor_when_the_stock_allows():
+    names = [f"{c}/1" for c in "abcdefgh"]
+    got = roll(names, [0.7, 0.7] + [0.01] * 6)
+    assert all(got.sr[d] >= 0.5 for d in ("1", "2"))
+    assert not {"a/1", "b/1"} <= set(got.days["1"])  # 強い回を 1 日で使い切らない
+
+
+def test_rare_strong_videos_are_spread_out():
+    names = [f"{c}/1" for c in "abcd"]
+    tags = {s: ["道すじ", "新幹線"] if s in ("a/1", "b/1") else [] for s in names}
+    got = roll(names, [0.6, 0.6, 0.1, 0.1], tags=tags, sr_floor=0.99)
+    assert [sum(s in ("a/1", "b/1") for s in got.days[d]) for d in ("1", "2")] == [1, 1]
+
+
+def test_an_answer_never_comes_before_its_question_and_deadlines_hold():
+    names = [f"{c}/1" for c in "abcdef"]
+    got = roll(names, [0.1] * 6, before=[["a/1", "b/1"]], window={"f/1": ["1", "1"]})
+    day = {s: d for d, v in got.days.items() for s in v}
+    assert day["f/1"] == "1"
+    assert "b/1" not in day or ("a/1" in day and day["a/1"] <= day["b/1"])
+
+
+def test_learning_early_scores_higher_than_the_same_videos_late():
+    assert b.early([1.0, 0.1]) > b.early([0.1, 1.0])  # 合計が同じでも、早く学べる並びの点が高い

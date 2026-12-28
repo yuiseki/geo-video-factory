@@ -1,20 +1,44 @@
 [
   {
     "order": 1,
-    "slug": "demoted-main-lines/yanai",
-    "title": "山口県の山陽本線は、なぜ近道をやめて遠回りに戻った？",
+    "slug": "why-routes/iiyama",
+    "title": "北陸新幹線は、なぜ長野から富山へまっすぐ走らない？",
     "time": "10:00",
     "at": "2026-12-30T10:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "近道をやめて遠回りに戻る話が強い",
-      "theme": "本線の座",
+      "probe": "通らなかった別の案との比べは、道すじのなぜを強くする",
+      "theme": "北陸新幹線の選ばれなかった案",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
       "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "enclaves-of-japan/ogaki-three",
+    "title": "岐阜県の大垣市は、なぜ3つに分かれている？",
+    "time": "11:00",
+    "at": "2026-12-30T11:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "地図で目立つ、分かれた市の形の話が強い",
+      "theme": "市の飛び地",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
       "principles": [
         "なぜ"
       ],
@@ -23,38 +47,15 @@
     "related_long": null
   },
   {
-    "order": 2,
-    "slug": "rivers-new-mouths/tone-river-mouth",
-    "title": "利根川の河口は、江戸時代の工事で何キロ動いた？",
-    "time": "11:00",
-    "at": "2026-12-30T11:00",
-    "features": {
-      "batch": "20261224-probes",
-      "probe": "川の道すじが動いた話が強い",
-      "theme": "川の流れの引っ越し",
-      "form": "数量",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "数",
-      "number_in_title": false,
-      "principles": [
-        "数量の問い"
-      ],
-      "terrain": "なし"
-    },
-    "related_long": null
-  },
-  {
     "order": 3,
-    "slug": "fuji-visible-population/fuji-farthest",
-    "title": "富士山が見えるいちばん遠い場所は、何キロ先？",
+    "slug": "rail-atlas/enoden",
+    "title": "江ノ電の線路をまっすぐ伸ばすと、鎌倉を何キロ通り過ぎる？",
     "time": "12:00",
     "at": "2026-12-30T12:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "富士山は、東京を離れると強い",
-      "theme": "富士山の見える限界",
+      "probe": "道すじの話は、線路を伸ばして数を問う題でも強い",
+      "theme": "まっすぐに伸ばした線路",
       "form": "数量",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -70,37 +71,14 @@
   },
   {
     "order": 4,
-    "slug": "line-shapes/hakodate",
-    "title": "北海道の函館本線は、なぜ「8の字」になっている？",
+    "slug": "trivia-january/yuda",
+    "title": "岩手の駅の温泉に、なぜ信号機がある？",
     "time": "13:00",
     "at": "2026-12-30T13:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "地図で目立つ線路の形の話が強い",
-      "theme": "8の字の線路",
-      "form": "なぜ",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": true,
-      "principles": [
-        "なぜ"
-      ],
-      "terrain": "緑と茶"
-    },
-    "related_long": null
-  },
-  {
-    "order": 5,
-    "slug": "urban-voids/itami-green",
-    "title": "大阪の伊丹空港のとなりには、なぜ大きな緑地がある？",
-    "time": "14:00",
-    "at": "2026-12-30T14:00",
-    "features": {
-      "batch": "20261224-probes",
-      "probe": "地図で目立つ、街の中の空きの話が強い",
-      "theme": "街の空き地",
+      "probe": "駅のふしぎな設備の話は、地方の駅でも強い",
+      "theme": "駅の温泉",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -115,23 +93,46 @@
     "related_long": null
   },
   {
-    "order": 6,
-    "slug": "former-rail-yards/misato-platforms",
-    "title": "埼玉の新三郷駅は、なぜ上りと下りのホームが300mも離れていた？",
-    "time": "15:00",
-    "at": "2026-12-30T15:00",
+    "order": 5,
+    "slug": "old-roads/left-fuji",
+    "title": "東海道には、なぜ富士山が左に見える場所がある？",
+    "time": "14:00",
+    "at": "2026-12-30T14:00",
     "features": {
-      "batch": "20261224-probes",
-      "probe": "駅のふしぎな造りの話が強い",
-      "theme": "離れたホーム",
+      "batch": "20261226-themes",
+      "theme": "昔の道と線路",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true,
+      "number_in_title": false,
       "principles": [
         "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "takamatsu-matsuyama/if-no-seto-bridge",
+    "title": "もしも瀬戸大橋が無かったら、高松から岡山まで車で何時間？",
+    "time": "15:00",
+    "at": "2026-12-30T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道路のもしもの話が強い",
+      "theme": "橋の無い四国",
+      "form": "もしも",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "もしも",
+        "数量の問い"
       ],
       "terrain": "なし"
     },
@@ -163,60 +164,14 @@
   },
   {
     "order": 8,
-    "slug": "yamaguchi-no-big-city/shimonoseki-strait",
-    "title": "本州の西の玄関なのに、山口県にはなぜ大都市が無い？",
+    "slug": "line-shapes/tatsuno",
+    "title": "中央本線は、なぜ岡谷から塩尻まで16キロも遠回りしていた？",
     "time": "18:00",
     "at": "2026-12-30T18:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "あるはずの大都市が無いという話が強い",
-      "theme": "大都市の無い県",
-      "form": "なぜ",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": false,
-      "principles": [
-        "なぜ"
-      ],
-      "terrain": "なし"
-    },
-    "related_long": null
-  },
-  {
-    "order": 9,
-    "slug": "longest-straight-rails/muroran",
-    "title": "日本でいちばん長いまっすぐな線路は、何キロ続く？",
-    "time": "19:00",
-    "at": "2026-12-30T19:00",
-    "features": {
-      "batch": "20261224-probes",
-      "probe": "まっすぐな線路は、数を問う題でも強い",
-      "theme": "線路の日本一",
-      "form": "数量",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "数",
-      "number_in_title": false,
-      "principles": [
-        "数量の問い"
-      ],
-      "terrain": "なし"
-    },
-    "related_long": null
-  },
-  {
-    "order": 10,
-    "slug": "longest-road-tunnels/just-under-5000",
-    "title": "静岡と山梨の間のトンネルは、なぜ4999メートル？",
-    "time": "20:00",
-    "at": "2026-12-30T20:00",
-    "features": {
-      "batch": "20261224-probes",
-      "probe": "道路の決まりごとの話が強い",
-      "theme": "道路のトンネル",
+      "probe": "まっすぐ行けない理由の話が強い",
+      "theme": "遠回りの本線",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -225,6 +180,52 @@
       "number_in_title": true,
       "principles": [
         "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "narrowest-towns/yui-92m",
+    "title": "静岡県の由比では、なぜ高速道路と国道と鉄道が並んで走る？",
+    "time": "19:00",
+    "at": "2026-12-30T19:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道路と線路が並ぶ所の話が強い",
+      "theme": "海と山の間",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 10,
+    "slug": "trivia-january/ginza",
+    "title": "赤坂見附から銀座へ、地下鉄の線路は何メートル違う？",
+    "time": "20:00",
+    "at": "2026-12-30T20:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "東京の道すじは、同じ駅の間の2つの線を比べる題でも強い",
+      "theme": "地下鉄の2本の道すじ",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い"
       ],
       "terrain": "なし"
     },

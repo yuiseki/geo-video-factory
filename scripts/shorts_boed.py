@@ -1,4 +1,6 @@
-"""ショートの公開日程を、ベイズ最適実験計画で組む。
+"""ショートの公開日程を、制約付きのベイズ最適実験計画で組む。
+
+決めるのは次の 1 日だけ。その先は下書きで、毎晩、新しい結果を足して計算し直す (projects/_release/_shorts/boed.md)。
 
 使い方: python3 scripts/shorts_boed.py [fit|plan]
 要素は projects/_release/_shorts/features.tsv、決まり (日ごとの本数、順番) は boed-rules.json。
@@ -12,7 +14,8 @@ import glob
 import json
 import math
 import sys
-from datetime import datetime
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta
 
 import numpy as np
 import shorts_rank as r
@@ -22,6 +25,7 @@ from audience import next_step as core  # noqa: E402
 from audience.next_step import EDGES, Design, at_least_one  # noqa: E402, F401
 
 HERE = r.THEMES.parent
+WEIGHTS = (0, 0.05, 0.1, 0.2, 0.4, 1, 3)  # SR の確率 1.0 を、何ビットの学びと同じに数えるか
 EARLY = 20  # 48 時間の値がまだ無い回は、公開から 20 時間以上の最後の値で代える
 
 
@@ -66,7 +70,7 @@ def ranks(x, beta, sigma):
     return core.rank_probability(beta @ x.T, sigma[:, None])
 
 
-MIXED = {"line-shapes", "why-shapes", "why-routes", "rail-atlas", "trivia-january"}  # 題材がちがう回を集めた企画。1 日に何本でもよい
+MIXED = {"line-shapes", "why-shapes", "why-routes", "trivia-january"}  # 題材がちがう回を集めた企画。1 日に何本でもよい。rail-atlas は作りが似ているので入れない
 
 
 def valid(days, rules):
@@ -82,66 +86,67 @@ def valid(days, rules):
     return all(len(set(x)) == len(x) for x in single)
 
 
-def safe_days(p, names, rules, was, tries=40000, seed=3):
-    """登録者を増やす枠。いちばん弱い日の「SR が 1 本以上」の確率を高くする。いまの予定から動かす回は少なくする。"""
-    rng = np.random.default_rng(seed)
-    days, pool = list(rules["days"]), [s for s in names if s in rules["safe"]]
-    n = rules["safe_per_day"]
-    at = {s: names.index(s) for s in pool}
-
-    def score(plan):
-        if not valid({d: plan[k * n : k * n + n] for k, d in enumerate(days)}, rules):
-            return -9.0
-        each = [at_least_one(sub, [at[s] for s in plan[k * n : k * n + n]]) for k in range(len(days))]
-        stay = sum(was.get(s) == d for k, d in enumerate(days) for s in plan[k * n : k * n + n])
-        return min(each) + 0.3 * float(np.mean(each)) + rules["stay"] * stay
-
-    sub = p[:: max(1, len(p) // 400)]
-    plan = [s for d in days for s in rules["safe_start"][d]] + [s for s in pool if not any(s in v for v in rules["safe_start"].values())]
-    best = now = score(plan)
-    assert now > -9, "最初の並びが決まりに合わない"
-    keep = list(plan)
-    for step in range(tries):
-        i, j = rng.integers(len(plan), size=2)
-        if i // n == j // n and max(i, j) < n * len(days):
-            continue
-        plan[i], plan[j] = plan[j], plan[i]
-        new = score(plan)
-        if new >= now or rng.random() < math.exp((new - now) / (0.02 * (1 - step / tries) + 1e-4)):
-            now = new
-            if now > best:
-                best, keep = now, list(plan)
-        else:
-            plan[i], plan[j] = plan[j], plan[i]
-    return {d: keep[k * n : k * n + n] for k, d in enumerate(days)}
+@dataclass
+class Rolled:
+    days: dict  # 日 -> 回
+    sr: dict  # 日 -> SR が 1 本以上出る確率
+    bits: dict  # 日 -> その日までの結果を知った上で、さらに学べる量
+    gain: dict  # 回 -> 選んだ時に学べる量
 
 
-def start(p, names, rules, was):
-    """枠を埋める前の並び。fixed_until までの日は、予定の表のまま動かさない。"""
-    fixed = {d: [s for s in names if was.get(s) == d] for d in rules["days"] if d <= rules.get("fixed_until", "")}
-    done = {s for v in fixed.values() for s in v}
-    later = rules | {"days": [d for d in rules["days"] if d not in fixed], "safe": [s for s in rules["safe"] if s not in done]}
-    return fixed | safe_days(p, names, later, was)
+def early(bits):
+    """早さを加点した学べる量。その日までに学べた量を、毎日足し合わせる。早く学ぶほど、残りの日数ぶん多く数える。"""
+    return float(np.cumsum(bits).sum())
 
 
-def learn_days(p, names, rules, was, days):
-    """学ぶ枠。その日までに学べる量がいちばん増える回を 1 本ずつ足す。いまの予定の日に置く回には、作り直しの手間の分を足す。"""
-    design, log = Design(p), {}
-    for d in rules["days"]:
-        for s in days[d]:
-            g = design.gains()[names.index(s)]
-            design.add(names.index(s), g)
-            log[s] = g
-        while len(days[d]) < rules["per_day"]:
-            gain = design.gains()
-            used = {s for v in days.values() for s in v}
-            order = sorted((s for s in names if s not in used and s not in rules["safe"] and s not in rules.get("skip", ())),
-                           key=lambda s: -(gain[names.index(s)] + rules["keep_bits"] * (was.get(s) == d)))
-            pick = next(s for s in order if valid(days | {d: days[d] + [s]}, rules))
-            design.add(names.index(pick), gain[names.index(pick)])
-            log[pick] = gain[names.index(pick)]
-            days[d].append(pick)
-    return days, log, design.bits
+def allowed(s, d, days, left, tags, rules):
+    """回 s を日 d に足してよいか。答えの回は、問いの回がまだ在庫に残っている間は出さない。"""
+    if any(b == s and a in left for a, b in rules["before"]) or any(b == s and all(a not in v for v in days.values()) for a, b in rules["needs"]):
+        return False
+    rare = set(rules["rare"]["tags"])
+    if rare <= set(tags[s]) and sum(rare <= set(tags[x]) for x in days[d]) >= rules["rare"]["per_day"]:
+        return False
+    return valid(days | {d: days[d] + [s]}, rules)
+
+
+def roll(p, names, tags, rules, days, fixed, waiting=(), seed=2):
+    """早い日から順に、その日の 10 本を選ぶ。fixed は決まった日の並び、waiting は公開済みで結果を待っている回。
+
+    1 本ずつ、学べる量 + weight × SR が出る確率の増え方、がいちばん大きい回を足す。weight は、sr_floor に届く最小の値を使う。
+    早い日ほど選べる回が多いので、よく学べる回が先に来る。
+    """
+    at, design = {s: i for i, s in enumerate(names)}, Design(p, worlds=200, seed=seed)
+    for s in waiting:
+        design.add(at[s], 0)
+    out = Rolled({}, {}, {}, {})
+    left = {s for s in names if "/" in s and s not in rules.get("skip", ()) and all(s not in v for v in fixed.values())}
+    for d in days:
+        start = design.logw.copy(), design.rng.bit_generator.state
+        for weight in [0] if d in fixed else WEIGHTS:
+            design.logw, design.rng.bit_generator.state = start[0].copy(), start[1]
+            items, gain, rest, none = [], {}, set(left), np.ones(len(p))
+            due = [s for s in left if rules["window"].get(s, ["", ""])[1] == d]  # 締め切りの日の回
+            todo = list(fixed.get(d, due))
+            while todo or (d not in fixed and len(items) < rules["per_day"]):
+                g = design.gains()
+                if todo:
+                    s = todo.pop(0)
+                else:
+                    more = none.mean() - (none[:, None] * (1 - p[:, :, 3])).mean(0)
+                    trial = out.days | {d: items}
+                    ok = (s for s in sorted(rest, key=lambda s: -(g[at[s]] + weight * more[at[s]])) if allowed(s, d, trial, rest, tags, rules))
+                    s = next(ok)
+                items.append(s)
+                rest.discard(s)
+                gain[s] = float(g[at[s]])
+                none = none * (1 - p[:, at[s], 3])
+                design.add(at[s], 0)
+            if 1 - none.mean() >= rules["sr_floor"]:
+                break
+        out.days[d], out.sr[d], out.bits[d] = items, float(1 - none.mean()), sum(gain.values())
+        out.gain |= gain
+        left = rest
+    return out
 
 
 def data():
@@ -180,17 +185,24 @@ def main(what):
         return
     rules = json.loads((HERE / "boed-rules.json").read_text())
     with (HERE / "schedule.tsv").open() as f:
-        was = {row["動画"]: row["予定"][:10] for row in csv.DictReader(f, delimiter="\t")}
-    stock = [s for s in t if "/" in s]
-    p = ranks(matrix([t[s] for s in stock], names), beta, sigma)
-    days, log, bits = learn_days(p, stock, rules, was, start(p, stock, rules, was))
-    alone = Design(p).gains()
-    print(f"{sum(map(len, days.values()))} 本で学べる量の合計 {bits:.2f} ビット")
-    for d, items in days.items():
-        at = [stock.index(s) for s in items]
-        print(f"\n{d} SR が 1 本以上 {at_least_one(p, at):.0%}、SR の見込み {p[:, at, 3].mean(0).sum():.1f} 本、学べる量 {sum(log[s] for s in items):.2f}")
-        for s, i in zip(items, at):
-            print(f"  {'増やす' if s in rules['safe'] else '学ぶ  '} SR {p[:, i, 3].mean():.0%} 学べる量 {log[s]:.3f} (単独 {alone[i]:.3f}) {'' if was.get(s) == d else '← ' + was.get(s, '新')} {s}")
+        plan = list(csv.DictReader(f, delimiter="\t"))
+    today = datetime.now().date()
+    fixed = {}
+    for row in plan:
+        if row["予定"][:10] >= today.isoformat() and row["動画"] in t:  # 公開が済んだ回は、動画の id に替わっている
+            fixed.setdefault(row["予定"][:10], []).append(row["動画"])
+    gone = {row["動画"] for row in plan} - {s for v in fixed.values() for s in v}
+    items = [s for s in t if s not in ids and s not in gone]  # id だけの回は、公開済みで結果待ち
+    last = max(fixed, default=today.isoformat())
+    days = sorted(fixed) + [(date.fromisoformat(last) + timedelta(days=k + 1)).isoformat() for k in range(rules["draft_days"])]
+    p = ranks(matrix([t[s] for s in items], names), beta, sigma)
+    got = roll(p, items, t, rules, days, fixed, [s for s in items if "/" not in s])
+    at = {s: i for i, s in enumerate(items)}
+    print(f"{len(ids)} 本の結果から。早さを加点した学べる量 {early(list(got.bits.values())):.2f}")
+    for d, day in got.days.items():
+        print(f"\n{d} {'決定' if d in fixed else '下書き'} SR が 1 本以上 {got.sr[d]:.0%}、学べる量 {got.bits[d]:.2f}")
+        for s in day:
+            print(f"  SR {p[:, at[s], 3].mean():.0%} 学べる量 {got.gain[s]:.3f} {s} ({'、'.join(t[s])})")
 
 
 if __name__ == "__main__":

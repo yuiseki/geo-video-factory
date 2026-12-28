@@ -50,7 +50,7 @@ def test_schedule():
                 assert r["time"] > LONG_AT[day], r["title"]
     assert sum(count.values()) == len(schedule)  # 予定の表の回は、どれかの計画書に 1 回ずつ載る
     assert count.pop(22) == 1 and max(count.values()) <= 10
-    assert [len(items(d)) for d in (NIGHT, "2026-12-24", "2026-12-25", NEXT, "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03")] == [2] + [10] * 11
+    assert [len(items(d)) for d in (NIGHT, "2026-12-24", "2026-12-25", NEXT, "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30")] == [2] + [10] * 7
 
 
 def test_ideas():
@@ -168,7 +168,10 @@ def test_terrain():
           "sagami-bridge": h.sagami, "left-fuji": h.left_fuji, "hamana-lake": h.hamana, "pond-line": h.pond_line,
           "akabane-two": h.akabane, "airport-station": h.airport, "border-stone": h.border, "sapporo-grid": h.sapporo}
     import inspect
+    from pathlib import Path
 
+    # まだ日を決めていない回の題材と仮説は、probes.tsv に置いてある
+    probes = [x.split("\t")[0] for x in Path("../../../../_release/_shorts/probes.tsv").read_text().splitlines()[1:]]
     for k, f in fn.items():
         src = inspect.getsource(f) + (inspect.getsource(s.strait_map) if k == "kanmon" else "")
         used = {n for n in re.findall(r'shot\("([^"]+)"', src) if isinstance(r.SPEC[n][5], int)}
@@ -179,7 +182,7 @@ def test_terrain():
         assert bool(used) == (k in TERRAIN), (k, used)
         if TERRAIN.get(k) == "緑と茶":
             assert used <= set(r.TINTED), (k, used)
-    assert set(TERRAIN) <= set(TAGS | LATER) | {s.split("/")[1] for s in ideas} and len(all_) == len(TAGS)
+    assert set(TERRAIN) <= set(TAGS | LATER) | {s.split("/")[1] for s in [*ideas, *probes]} and len(all_) == len(TAGS)
 
 
 def test_quantity():

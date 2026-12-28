@@ -22,7 +22,7 @@
 
 ## 予定を変える手順
 
-1. projects/_release/_shorts/schedule.tsv の行を足す、消す、時刻を直す。../shorts-ideas で作った回には、題材と仮説も書く。1 日 10 本まで。
+1. projects/_release/_shorts/schedule.tsv の行を足す、消す、時刻を直す。../shorts-ideas で作った回には、題材と仮説も書く (前に決めた物は probes.tsv にある)。1 日 10 本まで。決めるのは次の 1 日だけで、選び方は [実験計画](../../../../_release/_shorts/boed.md) の「毎晩の手順」。新しい日は plan.py の DAYS と、長編のある日は LONG_AT に足す。
 2. その日の `notes-*.md` の説明を直す。比べる本数が変わったら reading.md も直す。
 3. `python3 plan.py [日]` を流し、リポジトリの直下で `python3 scripts/shorts_stock.py` を流す。
 4. `python3 -m pytest test_stories.py` が通ることを確かめる。
