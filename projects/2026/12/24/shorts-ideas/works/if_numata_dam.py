@@ -1,6 +1,7 @@
 """造られなかった群馬県の沼田ダム。根拠は projects/_ideas/if-numata-dam/research/findings.md。"""
 
 from kit import *
+from moving import numata_water
 
 C_PLAN = "産業計画会議 第8次勧告（1959年）"
 C_CALC = f"{C_PLAN}と地理院タイルの標高から計算"
@@ -14,7 +15,7 @@ WORKS = {
         sub="群馬県沼田市 ｜ 造られなかったダム",
         head="駅は何メートル下？",
         lines=[
-            ("もしも、群馬の沼田ダムができていたら、沼田駅は水の何メートルした？", "沼田ダムがあったら|沼田駅は何m下？", "模式図"),
+            ("もしも、群馬の沼田ダムができていたら、沼田駅は水の何メートルした？", "沼田ダムがあったら|沼田駅は何m下？", C_CALC),
             ("およそ42メートルです。いまの地図に、計画の湖を重ねました。", "水面から駅まで|およそ42メートル", C_CALC),
             ("湖の広さは、長野県の諏訪湖の、2倍近くになる計算です。", "湖の広さは|諏訪湖の2倍近く", C_CALC + " ／ 国土地理院"),
             ("でも、台地の上の市役所は、水面より39メートルも上です。", "市役所は台地の上|水より39m高い", C_CALC),
@@ -99,6 +100,8 @@ def dam(a, u, color=GREY, ghost=False):
 
 
 def numata_station_underwater(j, u):
+    if j in (0, 1):  # 数字と地図の形が一緒に動く冒頭 (moving.py)
+        return numata_water(j, u)
     if j in (0, 1, 3):
         a, X, Y = section(u, seg(u, 0, 0.5) if j == 0 else 1)
         top = Y(375)

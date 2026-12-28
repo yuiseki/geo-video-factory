@@ -1,17 +1,17 @@
 # ショート動画のストックの台帳
 
-2026-12-28 07:43 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-27 20:03 の記録による。
+2026-12-28 15:12 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-28 15:03 の記録による。
 
 |段階|本数|
 |---|---|
 |完成、公開日なし (いつでも出せる)|254|
 |完成、1 月の建物 3D の比較用|8|
-|完成、公開日あり|70|
+|完成、公開日あり|64|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
 |問い、数字は確認済み (次に作れる)|12|
 |問い、計算し直しが要る|34|
 
-ほかに、公開済み 83 本、出さないと決めた 1 本。
+ほかに、公開済み 89 本、出さないと決めた 1 本。
 
 ## 完成、公開日なし (254 本)
 
@@ -274,18 +274,12 @@
 |[700人以上が住むのに、なぜ子どもが1人もいない1キロ四方がある？](youngest-town/no-children-1km/video.mp4)|なぜ|[題](youngest-town/no-children-1km/title.md)・[概要](youngest-town/no-children-1km/description.txt)|仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。|
 |[日本でいちばん若い1キロ四方に住む人は、平均何歳？](youngest-town/youngest-1km/video.mp4)|数量|[題](youngest-town/youngest-1km/title.md)・[概要](youngest-town/youngest-1km/description.txt)|仮説 F|
 
-## 完成、公開日あり (70 本)
+## 完成、公開日あり (64 本)
 
 計画書で日時が決まっている動画です。
 
 |予定|タイトル|型|テキスト|覚え|
 |---|---|---|---|---|
-|12-28 10:00|[トヨタの工場は、なぜ愛知県の豊田市にできた？](company-towns/why-toyota-city/video.mp4)|なぜ|[題](company-towns/why-toyota-city/title.md)・[概要](company-towns/why-toyota-city/description.txt)|5行目の答えはダイハツ町 (概要欄に書いた)|
-|12-28 11:00|[岩手県の大船渡線は、なぜまっすぐの3.2倍も遠回りする？](line-shapes/ofunato/video.mp4)|なぜ|[題](line-shapes/ofunato/title.md)・[概要](line-shapes/ofunato/description.txt)|丸ノ内線の回より先に出す。政治家が曲げた、とは言わない。|
-|12-28 12:00|[日本でいちばん駅から遠い町は、駅まで何キロ？](farthest-from-station/ogasawara/video.mp4)|数量|[題](farthest-from-station/ogasawara/title.md)・[概要](farthest-from-station/ogasawara/description.txt)||
-|12-28 13:00|[琵琶湖の北の山の雨は、なぜ5キロ先の日本海へ行かない？](watershed-japan/biwa-rain/video.mp4)|なぜ|[題](watershed-japan/biwa-rain/title.md)・[概要](watershed-japan/biwa-rain/description.txt)||
-|12-28 14:00|[もしも全国の新幹線がまっすぐだったら、何キロ短くなる？](shinkansen-detours/total-594/video.mp4)|もしも、数量、新幹線|[題](shinkansen-detours/total-594/title.md)・[概要](shinkansen-detours/total-594/description.txt)||
-|12-28 15:00|[姫路のモノレールは、なぜビルの中に駅があった？](vanished-monorails/himeji-station-in-building/video.mp4)|なぜ|[題](vanished-monorails/himeji-station-in-building/title.md)・[概要](vanished-monorails/himeji-station-in-building/description.txt)|仮説 B2。大臣に断られた話は、姫路市の読み物だけが根拠。「伝わる」を外さない。|
 |12-28 16:00|[上野の不忍池の岸は、なぜ丸い？](vanished-racecourses/shinobazu-shore/video.mp4)|なぜ|[題](vanished-racecourses/shinobazu-shore/title.md)・[概要](vanished-racecourses/shinobazu-shore/description.txt)|仮説 D2。1884年の線が、そのままいまの岸だとは言わない。岸はその後も手が入っている。|
 |12-28 17:00|[丸ノ内線は、なぜ池袋から新宿まで3.9倍も遠回りする？](line-shapes/marunouchi/video.mp4)|なぜ|[題](line-shapes/marunouchi/title.md)・[概要](line-shapes/marunouchi/description.txt)|大船渡線の回の後に出す。最後の問いは山手線の回が答える。|
 |12-28 18:00|[東海道五十三次の宿場町、近くに駅が無いのはいくつ？](tokaido-post-town-stations/posts-no-station/video.mp4)|数量|[題](tokaido-post-town-stations/posts-no-station/title.md)・[概要](tokaido-post-town-stations/posts-no-station/description.txt)||

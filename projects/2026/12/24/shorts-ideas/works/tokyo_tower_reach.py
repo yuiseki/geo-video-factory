@@ -1,6 +1,7 @@
 """東京タワーの電波の 3 本。根拠は projects/_ideas/tokyo-tower-reach/research/findings.md と、その見通しの計算。"""
 
 from kit import *
+from moving import tower_height
 
 SRC = REPO / "tmp/.cache/tokyo-tower-reach/mesh_reach.parquet"
 PROF = IDEAS / "tokyo-tower-reach/trial/out/profiles.json"
@@ -42,7 +43,7 @@ WORKS = {
         sub="東京タワー ｜ 建物を入れずに計算",
         head="もしも低かったら",
         lines=[
-            ("もしも東京タワーが173メートルなら、見通せる人は、何人減る？", "もしも173mなら|何人減る？", "絵は模式図"),
+            ("もしも東京タワーが173メートルなら、見通せる人は、何人減る？", "もしも173mなら|何人減る？", f"{CALC} ／ {POP}"),
             ("いまの人口で、380万人ほど、横浜市ひとつ分が減ります。", "およそ380万人|減ってしまう", f"{CALC} ／ {POP}"),
             ("たとえば、北の栃木県の宇都宮市は、ほぼ見通せなくなります。", "宇都宮市は|88％から1％へ", f"{CALC} ／ {POP}"),
             ("地球が丸いので、塔が低いと、遠い町は、かげに入るからです。", "地球が丸いから|遠くの町は隠れる", "絵は模式図"),
@@ -238,6 +239,8 @@ def tower_reach(j, u):
 
 
 def half_tower(j, u):
+    if j in (0, 1):  # 数字と地図の形が一緒に動く冒頭 (moving.py)
+        return tower_height(j, u, tower)
     if j == 0:
         a = blank()
         box(a, 0, 900, 1080, 1080, "#2c3a36")

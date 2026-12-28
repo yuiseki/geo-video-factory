@@ -7,5 +7,5 @@
 標高　国土地理院 地理院タイル（標高タイル）を加工
 徳山ダム　水資源機構
 諏訪湖の広さ　国土地理院 湖沼調査 ／ 形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
-声　VOICEVOX:雀松朱司
+声　VOICEVOX:四国めたん
 #地理 #Shorts

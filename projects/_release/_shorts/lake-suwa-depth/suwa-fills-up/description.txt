@@ -6,7 +6,8 @@
 湖の深さと広さ　国土地理院「調査実施湖沼一覧」 https://www.gsi.go.jp/kankyochiri/koshouchousa-list.html
 埋まるまでの年数　地質調査所月報 46巻10号（1995年） https://www.gsj.jp/data/bull-gsj/46-10_06.pdf
 たまる速さ　金井ほか（1997年） https://www.gsj.jp/data/bull-gsj/48-05_03.pdf
+標高　国土地理院 地理院タイル（標高タイル）を加工
 川の数　アーバンクボタ 36号 https://www.kubota.co.jp/urban/data/36.pdf
 湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
-声　VOICEVOX:雀松朱司
+声　VOICEVOX:四国めたん
 #地理 #Shorts

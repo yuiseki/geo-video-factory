@@ -2,6 +2,7 @@
 点は PLATEAU の京都市の建物 (建築年のある 415,456 棟)。out/data/city-growth-timelapse-kyoto.npz に取り出してある。"""
 
 from kit import *
+from moving import kyoto_year
 
 PLA = "国土交通省 PLATEAU 京都市（2025年）を加工"
 LAW = "衆議院の答弁書（1950年）"
@@ -169,6 +170,8 @@ def kyoto_empty_years(j, u):
 
 
 def kyoto_prewar_share(j, u):
+    if j in (0, 1):  # 数字と地図の形が一緒に動く冒頭 (moving.py)
+        return kyoto_year(j, u)
     a = blank()
     if j == 0:
         cam = drift(KYOTO, u, 0.06)

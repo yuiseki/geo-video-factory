@@ -1,6 +1,7 @@
 """高速道路の入口からの遠さ。根拠は projects/_ideas/farthest-from-expressway/research/findings.md。"""
 
 from kit import *
+from moving import gates_km
 
 C_CALC = f"{OSM}・国土数値情報から計算"
 C_MAP = f"{OSM}・国土数値情報から計算 ／ 県の形：国勢調査"
@@ -41,7 +42,7 @@ WORKS = {
         sub="全国の人口 ｜ 高速道路の入口",
         head="半分は何キロ以内？",
         lines=[
-            ("日本の人口の半分は、高速道路の入口から、何キロ以内に住んでいる？", "人口の半分は|入口から何キロ？", SKETCH),
+            ("日本の人口の半分は、高速道路の入口から、何キロ以内に住んでいる？", "人口の半分は|入口から何キロ？", C_POPA),
             ("答えは、およそ6キロ。高速自動車国道の入口までで、測りました。", "答えは約6キロ|道のりで測った", C_POP),
             ("都市高速や、無料の区間も入れると、およそ3.5キロに縮みます。", "都市高速も入れて|約3.5キロ", C_POP),
             ("20キロまで広げると、人口の9割以上が、その中に入ります。", "20キロ以内に|人口の9割以上", C_POPA),
@@ -154,6 +155,8 @@ def farthest_town(j, u):
 
 
 def half_of_people(j, u):
+    if j in (0, 1):  # 数字と地図の形が一緒に動く冒頭 (moving.py)
+        return gates_km(j, u)
     if j == 0:
         a = blank()
         ground_line(a)
