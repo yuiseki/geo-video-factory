@@ -50,17 +50,21 @@
   ],
   "needs": [["line-shapes/yamanote", "yamanote-stations-in-fields/yamanote-outside"]],
   "window": {
-    "shinkansen-detours/ibaraki-pass": ["2026-12-30", "2026-12-31"],
+    "shinkansen-detours/ibaraki-pass": ["2026-12-29", "2026-12-31"],
     "joetsu-loop/new-line": ["2026-12-31", "2027-01-31"],
-    "shinkansen-detours/longest-gap": ["2026-12-30", "2026-12-31"],
-    "urban-voids/itami-green": ["2026-12-30", "2027-01-02"],
-    "enclaves-of-japan/ogaki-three": ["2026-12-30", "2027-01-02"],
-    "hakodate-neck/hakodate-neck": ["2026-12-30", "2027-01-02"],
+    "shinkansen-detours/longest-gap": ["2026-12-29", "2026-12-31"],
+    "urban-voids/itami-green": ["2026-12-29", "2027-01-02"],
+    "enclaves-of-japan/ogaki-three": ["2026-12-29", "2027-01-02"],
+    "hakodate-neck/hakodate-neck": ["2026-12-29", "2027-01-02"],
     "lake-suwa-depth/suwa-fills-up": ["2027-01-04", "2027-01-31"],
     "if-numata-dam/numata-station-underwater": ["2027-01-04", "2027-01-31"],
     "farthest-from-expressway/half-of-people": ["2027-01-04", "2027-01-31"],
     "tokyo-tower-reach/half-tower": ["2027-01-04", "2027-01-31"],
     "broken-mergers-map/how-many-cities": ["2027-01-04", "2027-01-31"],
-    "city-growth-timelapse/kyoto-prewar-share": ["2027-01-04", "2027-01-31"]
+    "city-growth-timelapse/kyoto-prewar-share": ["2027-01-04", "2027-01-31"],
+    "borders/sapporo-grid": ["2026-12-29", "2027-01-02"],
+    "vanished-airports/oita-straight-river": ["2026-12-29", "2027-01-02"],
+    "planned-shinkansen-stations/twelve-refused": ["2026-12-29", "2026-12-31"],
+    "shinkansen-detours/tohoku-borders": ["2026-12-29", "2026-12-31"]
   }
 }
