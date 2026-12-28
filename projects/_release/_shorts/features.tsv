@@ -236,3 +236,6 @@ route-reasons/nakayama	道すじ,新幹線,鉄道
 route-reasons/sasebo	道すじ,新幹線,鉄道
 route-reasons/shinyoko	駅,新幹線,鉄道,道すじ
 route-reasons/fukushima	駅,新幹線,鉄道
+route-curves/tokuyama	道すじ,新幹線,鉄道,駅
+route-curves/omagari	駅,新幹線,鉄道
+route-curves/omiya	道すじ,新幹線,鉄道,東京

@@ -1,19 +1,19 @@
 # ショート動画のストックの台帳
 
-2026-12-28 18:00 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-28 17:27 の記録による。
+2026-12-28 18:44 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-28 18:04 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|298|
+|完成、公開日なし (いつでも出せる)|301|
 |完成、1 月の建物 3D の比較用|8|
 |完成、公開日あり|21|
-|完成、予定の時刻を過ぎて公開の記録が無い|1|
+|完成、予定の時刻を過ぎて公開の記録が無い|0|
 |問い、数字は確認済み (次に作れる)|12|
 |問い、計算し直しが要る|34|
 
-ほかに、公開済み 91 本、出さないと決めた 1 本。
+ほかに、公開済み 92 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (298 本)
+## 完成、公開日なし (301 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -216,6 +216,9 @@
 |[昭和の国道4号には、ドライブインがいくつあった？](roadside-drive-ins/route4-drive-ins/video.mp4)|数量|[題](roadside-drive-ins/route4-drive-ins/title.md)・[概要](roadside-drive-ins/route4-drive-ins/description.txt)|いまの店の数と並べて「減った割合」を言わない。お酒の話は当時の調べとして言い、面白がらない|
 |[道の駅は、なぜ横浜市にも大阪市にも名古屋市にも無い？](roadside-stations/no-roadside-station/video.mp4)|なぜ|[題](roadside-stations/no-roadside-station/title.md)・[概要](roadside-stations/no-roadside-station/description.txt)|仮説 F1。横浜市、大阪市、名古屋市に無い理由は、市の資料で確かめられていない。理由は推測として言う。公開の前に、国の新しい登録で3市と14市の数を確かめる|
 |[全国に1,234か所ある道の駅、東京都にはいくつある？](roadside-stations/tokyo-one/video.mp4)|数量|[題](roadside-stations/tokyo-one/title.md)・[概要](roadside-stations/tokyo-one/description.txt)|公開の前に、国の新しい登録で東京都の数を確かめる|
+|[秋田新幹線「こまち」は、なぜ大曲駅で進む向きを変える？](route-curves/omagari/video.mp4)|なぜ、新幹線|[題](route-curves/omagari/title.md)・[概要](route-curves/omagari/description.txt)|座席が後ろ向きなのは秋田へ向かう列車。近道を造らなかった理由は言わない|
+|[東北新幹線は、東京から大宮まで、なぜゆっくり走る？](route-curves/omiya/video.mp4)|なぜ、新幹線|[題](route-curves/omiya/title.md)・[概要](route-curves/omiya/description.txt)|約12kmは資料の値で、色の区間は目安。約束の相手の都県は言わない|
+|[山陽新幹線は、徳山駅の前後でなぜ急なカーブを曲がる？](route-curves/tokuyama/video.mp4)|なぜ、新幹線|[題](route-curves/tokuyama/title.md)・[概要](route-curves/tokuyama/description.txt)|理由の資料は乗りものニュース1本。はじめの計画の線は模式図。速度の数字は言わない|
 |[山形新幹線は、福島駅でなぜ東北新幹線の線路を横切る？](route-reasons/fukushima/video.mp4)|なぜ、新幹線|[題](route-reasons/fukushima/title.md)・[概要](route-reasons/fukushima/description.txt)|2027年3月13日より前に出す。開業のときに線を1本にした理由は言わない|
 |[上越新幹線は、なぜ山のトンネルの中で急カーブを曲がる？](route-reasons/nakayama/video.mp4)|なぜ、新幹線|[題](route-reasons/nakayama/title.md)・[概要](route-reasons/nakayama/description.txt)|元のまっすぐな案の位置は描いていない。160kmは2014年の記事の値|
 |[西九州新幹線は、なぜ佐世保を通らない？](route-reasons/sasebo/video.mp4)|なぜ、新幹線|[題](route-reasons/sasebo/title.md)・[概要](route-reasons/sasebo/description.txt)|早岐を回る線は在来線の形を借りた模式図。嬉野温泉を通すためだった、とは言わない|
@@ -346,13 +349,11 @@
 |12-30 19:00|[静岡県の由比では、なぜ高速道路と国道と鉄道が並んで走る？](narrowest-towns/yui-92m/video.mp4)|なぜ|[題](narrowest-towns/yui-92m/title.md)・[概要](narrowest-towns/yui-92m/description.txt)|全国でいちばん狭い所ではない。地すべりや災害には触れていない|
 |12-30 20:00|[赤坂見附から銀座へ、地下鉄の線路は何メートル違う？](trivia-january/ginza/video.mp4)|数量|[題](trivia-january/ginza/title.md)・[概要](trivia-january/ginza/description.txt)|同名駅でも代表点は路線ごとに異なる。地図上の概算。|
 
-## 完成、予定の時刻を過ぎた (1 本)
+## 完成、予定の時刻を過ぎた (0 本)
 
 公開したばかりで記録がまだの物か、出していない物です。次の記録のあとに作り直すと分かります。
 
-|予定|タイトル|型|テキスト|覚え|
-|---|---|---|---|---|
-|12-28 18:00|[東海道五十三次の宿場町、近くに駅が無いのはいくつ？](tokaido-post-town-stations/posts-no-station/video.mp4)|数量|[題](tokaido-post-town-stations/posts-no-station/title.md)・[概要](tokaido-post-town-stations/posts-no-station/description.txt)||
+ありません。
 
 ## 完成、1 月の建物 3D の比較用 (8 本)
 
