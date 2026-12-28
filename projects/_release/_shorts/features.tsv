@@ -239,3 +239,6 @@ route-reasons/fukushima	駅,新幹線,鉄道
 route-curves/tokuyama	道すじ,新幹線,鉄道,駅
 route-curves/omagari	駅,新幹線,鉄道
 route-curves/omiya	道すじ,新幹線,鉄道,東京
+tokaido-ways/utsunoya	道すじ,道路,昔
+tokaido-ways/ukishima	道すじ,道路,昔,水
+tokaido-ways/hime	道すじ,道路,昔,水
