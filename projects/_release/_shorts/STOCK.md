@@ -1,6 +1,6 @@
 # ショート動画のストックの台帳
 
-2026-12-28 18:48 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-28 18:04 の記録による。
+2026-12-28 19:05 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-28 18:04 の記録による。
 
 |段階|本数|
 |---|---|
@@ -249,7 +249,7 @@
 |[路面電車が走る街、いちばん多い時はいくつあった？](surviving-tram-cities/tram-117/video.mp4)|数量|[題](surviving-tram-cities/tram-117/title.md)・[概要](surviving-tram-cities/tram-117/description.txt)|23 都市、約 221 km は 2025 年 8 月の数。公開のときに新しい数が出ていれば直す|
 |[四国で人口1位は松山市なのに、なぜ高等裁判所は高松市にある？](takamatsu-matsuyama/takamatsu-high-court/video.mp4)|なぜ|[題](takamatsu-matsuyama/takamatsu-high-court/title.md)・[概要](takamatsu-matsuyama/takamatsu-high-court/description.txt)|仮説 H。裁判所の答弁は、親の点検で会議録を開き直せていない。公開の前に会議録の原文を見る。|
 |[もしも東海道線が鈴鹿峠を越えていたら、何キロ短くなった？](tokaido-post-town-stations/if-suzuka-line/video.mp4)|もしも、数量|[題](tokaido-post-town-stations/if-suzuka-line/title.md)・[概要](tokaido-post-town-stations/if-suzuka-line/description.txt)|『日本鉄道史』の引用は自動の読み取りなので、公開の前に国立国会図書館の画像 308 で確かめる。鈴鹿の長さとトンネルの計算は、2026-12-24 の事実の確認で流し直して合った|
-|[東海道には、浜名湖の北を回る「姫街道」という別の道が、なぜあった？](tokaido-ways/hime/video.mp4)|なぜ|[題](tokaido-ways/hime/title.md)・[概要](tokaido-ways/hime/description.txt)|「女性が関所を避けた」とは言わない。1707年の地震は「後」と言うだけで、被害には触れない|
+|[1707年の大地震の後、大名行列はなぜ浜名湖の北の道へ押し寄せた？](tokaido-ways/hime/video.mp4)|なぜ|[題](tokaido-ways/hime/title.md)・[概要](tokaido-ways/hime/description.txt)|「女性が関所を避けた」とは言わない|
 |[東海道は、沼津から吉原にかけて、なぜ海ぞいの砂丘の上を通る？](tokaido-ways/ukishima/video.mp4)|なぜ|[題](tokaido-ways/ukishima/title.md)・[概要](tokaido-ways/ukishima/description.txt)|理由を書いた資料は百科事典1件。三島から沼津の区間は含めない|
 |[静岡県の宇津ノ谷峠には、なぜ時代の違う道とトンネルが何本も並ぶ？](tokaido-ways/utsunoya/video.mp4)|なぜ|[題](tokaido-ways/utsunoya/title.md)・[概要](tokaido-ways/utsunoya/description.txt)|1930年開通のトンネルは呼び名が資料で違うので年で示す。蔦の細道の年代は言わない|
 |[もしも東京のビルが31メートルまでなら、床はどれだけ減る？](tokyo-31m-what-if/tokyo-31m/video.mp4)|もしも|[題](tokyo-31m-what-if/tokyo-31m/title.md)・[概要](tokyo-31m-what-if/tokyo-31m/description.txt)||
