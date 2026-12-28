@@ -1,13 +1,14 @@
 [
   {
     "order": 1,
-    "slug": "borders/sapporo-grid",
-    "title": "札幌の碁盤の目は、なぜ真北から10度傾いている？",
+    "slug": "enclaves-of-japan/ogaki-three",
+    "title": "岐阜県の大垣市は、なぜ3つに分かれている？",
     "time": "10:00",
     "at": "2026-12-29T10:00",
     "features": {
-      "batch": "20261226-themes",
-      "theme": "境目と街の成り立ち",
+      "batch": "20261224-probes",
+      "probe": "地図で目立つ、分かれた市の形の話が強い",
+      "theme": "市の飛び地",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
@@ -23,20 +24,20 @@
   },
   {
     "order": 2,
-    "slug": "vanished-ferries/seto-ferry",
-    "title": "瀬戸大橋が開いて8年、横のフェリーにはなぜトラックが8割も残った？",
+    "slug": "trivia-january/yuda",
+    "title": "岩手の駅の温泉に、なぜ信号機がある？",
     "time": "11:00",
     "at": "2026-12-29T11:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "橋や船の、交通の移り変わりの話が強い",
-      "theme": "橋とフェリー",
+      "probe": "駅のふしぎな設備の話は、地方の駅でも強い",
+      "theme": "駅の温泉",
       "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
       "answer": "理由",
-      "number_in_title": true,
+      "number_in_title": false,
       "principles": [
         "なぜ"
       ],
@@ -46,10 +47,125 @@
   },
   {
     "order": 3,
-    "slug": "line-shapes/yamanote",
-    "title": "山手線は、なぜ丸くなく、縦に長い？",
+    "slug": "route-reasons/shinyoko",
+    "title": "東海道新幹線は、なぜ横浜駅を通らず、新横浜を通る？",
     "time": "12:00",
     "at": "2026-12-29T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじの理由は、新しく調べた回でも強い",
+      "theme": "新幹線と横浜",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "narrowest-towns/yui-92m",
+    "title": "静岡県の由比では、なぜ高速道路と国道と鉄道が並んで走る？",
+    "time": "13:00",
+    "at": "2026-12-29T13:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道路と線路が並ぶ所の話が強い",
+      "theme": "海と山の間",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "rail-atlas/metro",
+    "title": "銀座線を渋谷から浅草までまっすぐにしたら、何キロ縮む？",
+    "time": "14:00",
+    "at": "2026-12-29T14:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの話は、東京の地下鉄を伸ばして比べる形でも強い",
+      "theme": "まっすぐに伸ばした地下鉄",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "old-roads/left-fuji",
+    "title": "東海道には、なぜ富士山が左に見える場所がある？",
+    "time": "15:00",
+    "at": "2026-12-29T15:00",
+    "features": {
+      "batch": "20261226-themes",
+      "theme": "昔の道と線路",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "sea-level-land-bridges/continent-first",
+    "title": "もしも海面が下がったら、日本で最初に大陸とつながるのはどこ？",
+    "time": "16:00",
+    "at": "2026-12-29T16:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "海面が下がるもしもは、佐渡島の次の回でも強い",
+      "theme": "海面と大陸",
+      "form": "もしも",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "はい・いいえ",
+      "number_in_title": false,
+      "principles": [
+        "もしも"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "line-shapes/yamanote",
+    "title": "山手線は、なぜ丸くなく、縦に長い？",
+    "time": "18:00",
+    "at": "2026-12-29T18:00",
     "features": {
       "batch": "20261224-probes",
       "probe": "遠回りの次は、輪の形でも強い",
@@ -68,140 +184,23 @@
     "related_long": null
   },
   {
-    "order": 4,
-    "slug": "sleep-geo-trivia-100/donbei",
-    "title": "どん兵衛のつゆは、なぜ東日本と西日本で味が違う？",
-    "time": "13:00",
-    "at": "2026-12-29T13:00",
-    "features": {
-      "batch": "20261224-probes",
-      "probe": "東と西の境目は、食べ物でも強い",
-      "theme": "東と西の味",
-      "form": "なぜ",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": false,
-      "principles": [
-        "なぜ"
-      ],
-      "terrain": "なし"
-    },
-    "related_long": null
-  },
-  {
-    "order": 5,
-    "slug": "planned-shinkansen-stations/twelve-refused",
-    "title": "国鉄が断っていた新幹線の12の駅、そのあといくつできた？",
-    "time": "14:00",
-    "at": "2026-12-29T14:00",
-    "features": {
-      "batch": "20261224-probes",
-      "probe": "新幹線は、線路の形でなく駅の話でも強い",
-      "theme": "新幹線の駅と街",
-      "form": "数量",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "数",
-      "number_in_title": true,
-      "principles": [
-        "数量の問い",
-        "新幹線"
-      ],
-      "terrain": "なし"
-    },
-    "related_long": null
-  },
-  {
-    "order": 6,
-    "slug": "line-shapes/kyushu",
-    "title": "九州新幹線は、福岡県を出て佐賀県に入り、なぜまた福岡県に戻る？",
-    "time": "15:00",
-    "at": "2026-12-29T15:00",
-    "features": {
-      "batch": "20261224-probes",
-      "probe": "新幹線の道すじと県境を組み合わせた話が強い",
-      "theme": "新幹線と県境",
-      "form": "なぜ",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": false,
-      "principles": [
-        "なぜ",
-        "新幹線"
-      ],
-      "terrain": "なし"
-    },
-    "related_long": null
-  },
-  {
-    "order": 7,
-    "slug": "vanished-airports/oita-straight-river",
-    "title": "大分市の裏川は、なぜ1キロあまりもまっすぐ流れている？",
-    "time": "16:00",
-    "at": "2026-12-29T16:00",
-    "features": {
-      "batch": "20261224-probes",
-      "probe": "形の話は、交通でない川でも強い",
-      "theme": "川の形",
-      "form": "なぜ",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": true,
-      "principles": [
-        "なぜ"
-      ],
-      "terrain": "なし"
-    },
-    "related_long": null
-  },
-  {
-    "order": 8,
-    "slug": "joetsu-loop/snow-tunnel",
-    "title": "小説『雪国』の長いトンネルの手前で、線路はなぜ1周する？",
-    "time": "18:00",
-    "at": "2026-12-29T18:00",
-    "features": {
-      "batch": "20261222-25-questions",
-      "theme": "在来線",
-      "form": "なぜ",
-      "source": "新しく描いた",
-      "opening_building3d": false,
-      "body_building3d": false,
-      "answer": "理由",
-      "number_in_title": true,
-      "principles": [
-        "なぜ"
-      ],
-      "terrain": "緑と茶"
-    },
-    "related_long": null
-  },
-  {
     "order": 9,
-    "slug": "shinkansen-detours/tohoku-borders",
-    "title": "東京から新青森まで、東北新幹線は県境を何回越える？",
+    "slug": "tokaido-ways/hime",
+    "title": "1707年の大地震の後、大名行列はなぜ浜名湖の北の道へ押し寄せた？",
     "time": "19:00",
     "at": "2026-12-29T19:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "新幹線と県境は、数を問う題でも強い",
-      "theme": "新幹線の県境の数",
-      "form": "数量",
+      "probe": "昔の災害が道すじを動かした話は、富士山の噴火の次の回でも強い",
+      "theme": "昔の災害と道すじ",
+      "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "数",
-      "number_in_title": false,
+      "answer": "理由",
+      "number_in_title": true,
       "principles": [
-        "数量の問い",
-        "新幹線"
+        "なぜ"
       ],
       "terrain": "なし"
     },
@@ -209,24 +208,25 @@
   },
   {
     "order": 10,
-    "slug": "yamanote-stations-in-fields/yamanote-outside",
-    "title": "山手線の駅、明治のはじめに町の外だった場所はいくつ？",
+    "slug": "shinkansen-detours/ibaraki-pass",
+    "title": "東北新幹線は茨城県を10キロも走るのに、なぜ駅が1つも無い？",
     "time": "20:00",
     "at": "2026-12-29T20:00",
     "features": {
       "batch": "20261224-probes",
-      "probe": "山手線は、線の形でなく駅の昔の話でも強い",
-      "theme": "山手線の駅の昔",
-      "form": "数量",
+      "probe": "新幹線が通り過ぎる県の話が強い",
+      "theme": "駅の無い県",
+      "form": "なぜ",
       "source": "新しく描いた",
       "opening_building3d": false,
       "body_building3d": false,
-      "answer": "数",
-      "number_in_title": false,
+      "answer": "理由",
+      "number_in_title": true,
       "principles": [
-        "数量の問い"
+        "なぜ",
+        "新幹線"
       ],
-      "terrain": "なし"
+      "terrain": "緑と茶"
     },
     "related_long": null
   }
