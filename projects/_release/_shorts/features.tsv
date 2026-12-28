@@ -232,3 +232,7 @@ why-routes/iiyama	道すじ,新幹線,鉄道
 why-routes/seikan	道すじ,鉄道
 why-routes/osaka	駅,新幹線,鉄道
 why-routes/alps	道すじ,新幹線,鉄道
+route-reasons/nakayama	道すじ,新幹線,鉄道
+route-reasons/sasebo	道すじ,新幹線,鉄道
+route-reasons/shinyoko	駅,新幹線,鉄道,道すじ
+route-reasons/fukushima	駅,新幹線,鉄道
