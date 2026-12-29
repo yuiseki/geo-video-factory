@@ -1,0 +1,17 @@
+江戸時代の北陸街道には、富山県の黒部川で、海ぞいの平野から山のきわまで回る道がありました。
+
+黒部川の下流は、流れがたびたび変わり、街道の難所でした。1662年（寛文2年）、加賀藩は、岩盤が迫って川幅が狭くなる愛本（黒部市）に橋を架けました。急流で橋の脚を立てられないため、両岸から木を伸ばして支える「刎橋」という形で、長さは60m余りありました。海側をまっすぐ行く下街道もあり、山側より近いため、使われ続けました。
+
+三日市（黒部市）から泊（朝日町）まで、山側は約22km、海側は約15kmです。どちらも線の形から測った概算で、道の位置は目安です。川の位置は、いまの黒部川です。流れが変わる様子と橋の図は、模式図です。
+
+出典・素材
+国土交通省「黒部川扇状地地区」（平成29年度） https://nlftp.mlit.go.jp/kokjo/inspect/landclassification/water/w_underground/data/H29_toyama/H29_1_toyama.pdf
+Niikawa Promotion Organization（2025年） https://www.kurobe-unazukionseneki.jp/2025/06/23/3052/
+朝日新聞（2024年3月30日） https://www.asahi.com/articles/ASS3Y7FXKS3WPISC007.html
+「北陸街道、黒部の風景と技術者の情念」（2021年） https://st294447.static.jp/essey/21hokuriku-kurobegawa.pdf
+江戸時代の街道の線　江戸主要街道データセット（ROIS-DS人文学オープンデータ共同利用センター）を加工、CC BY 4.0 doi:10.20676/00000452
+宿場の位置　江戸宿場データセット（ROIS-DS人文学オープンデータ共同利用センター）、CC BY 4.0 doi:10.20676/00000477
+川の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+標高　国土地理院 地理院タイル（標高タイル）を加工
+声　VOICEVOX:四国めたん
+#地理 #Shorts

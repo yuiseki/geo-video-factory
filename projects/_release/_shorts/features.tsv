@@ -257,3 +257,15 @@ shin-tohoku/aomori	駅,新幹線,鉄道
 shin-north/seikan	道すじ,鉄道,水
 shin-north/chikushi	道すじ,新幹線,鉄道,水
 shin-north/sapporo	道すじ,新幹線,鉄道,街
+old-sanyo/kobe	道すじ,道路,昔
+old-sanyo/bingo	道すじ,道路,昔,水
+old-sanyo/okayama	道すじ,道路,昔,城
+old-west/hiroshima	道すじ,道路,昔,水
+old-west/saga	道すじ,道路,昔,城
+old-west/shiota	道すじ,道路,昔,水
+old-hokuriku/kurobe	道すじ,道路,昔,水
+old-hokuriku/oyashirazu	道すじ,道路,昔,水
+old-hokuriku/misaka	道すじ,道路,昔,富士山
+old-nakasen/omiya-plateau	道すじ,道路,昔
+old-nakasen/kiso-second-road	道すじ,道路,昔
+old-nakasen/kumano-fork	道すじ,道路,昔

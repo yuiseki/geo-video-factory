@@ -1,19 +1,19 @@
 # ショート動画のストックの台帳
 
-2026-12-29 09:57 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-28 20:03 の記録による。
+2026-12-29 11:31 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-29 11:03 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|329|
+|完成、公開日なし (いつでも出せる)|341|
 |完成、1 月の建物 3D の比較用|8|
-|完成、公開日あり|10|
+|完成、公開日あり|8|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
 |問い、数字は確認済み (次に作れる)|12|
 |問い、計算し直しが要る|34|
 
-ほかに、公開済み 93 本、出さないと決めた 1 本。
+ほかに、公開済み 95 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (329 本)
+## 完成、公開日なし (341 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -177,7 +177,19 @@
 |[来るはずの鉄道が走っていないニュータウンはいくつある？](newtowns-without-rail/newtowns-promised/video.mp4)|数量|[題](newtowns-without-rail/newtowns-promised/title.md)・[概要](newtowns-without-rail/newtowns-promised/description.txt)|数は下限。市原市の国分寺台と藤沢市の湘南ライフタウンの資料が見つかれば増える。洛西の地下鉄の扱いを、公開のときに確かめる|
 |[愛知の桃花台ニュータウンの鉄道は、なぜ15年で終わった？](newtowns-without-rail/tokadai-15-years/video.mp4)|なぜ|[題](newtowns-without-rail/tokadai-15-years/title.md)・[概要](newtowns-without-rail/tokadai-15-years/description.txt)||
 |[東京か大阪から夜行列車で朝に着ける県庁の街は、いくつある？](night-train-network/night-cities/video.mp4)|数量|[題](night-train-network/night-cities/title.md)・[概要](night-train-network/night-cities/description.txt)|昔の時刻は個人の転記。公開の前に、元の時刻表と照合するのが望ましい。last-train-reach の Shorts と近い時期に出さない。|
+|[北陸街道は、なぜ黒部川で山のほうへ大回りする？](old-hokuriku/kurobe/video.mp4)|なぜ|[題](old-hokuriku/kurobe/title.md)・[概要](old-hokuriku/kurobe/description.txt)|海側の道 (下街道) も使われ続けたので、「みんなが山へ回った」とは言わない。長さは線の形から測った概算。流れが変わる絵は模式図で、昔の川の跡ではない。橋を架けるまで架けなかった理由 (軍事など) には触れない。|
+|[東京と甲府を結ぶ昔の国道は、なぜ富士山のふもとへ回った？](old-hokuriku/misaka/video.mp4)|なぜ|[題](old-hokuriku/misaka/title.md)・[概要](old-hokuriku/misaka/description.txt)|江戸時代の甲州街道は笹子峠を越えていたので、「甲州街道が富士山へ回った」とは言わない。国道が御坂峠回りになった年は資料で違うので言わない。縮んだ距離は資料で 30 km と約 40 km に分かれるので、台詞では時間だけ。昔の国道の線は地名を結んだ目安。|
+|[新潟県の親不知で、北陸街道は、なぜ波打ち際を通った？](old-hokuriku/oyashirazu/video.mp4)|なぜ|[題](old-hokuriku/oyashirazu/title.md)・[概要](old-hokuriku/oyashirazu/description.txt)|遭難の話と、名前の由来の伝説には触れない。約 15 km は呼び名の範囲なので、「15 km ずっと波打ち際」とは言わない。古代に山の道が使われたという推定があるので、時代を江戸時代に限り、「ほかに道は無かった」とは言わない。|
+|[古代の都は、なぜ木曽谷に2本目の道を開いた？](old-nakasen/kiso-second-road/video.mp4)|なぜ|[題](old-nakasen/kiso-second-road/title.md)・[概要](old-nakasen/kiso-second-road/description.txt)|江戸時代の中山道とは別の道。画面の 2 本は模式の線。「都が東山道を木曽へ移した」「木曽の道は楽だった」とは言わない (土木史研究は、木曽の道もまた険しかったと書く)。越後の情勢という別の理由は概要欄に書く。続日本紀の記事を和銅 7 年とする資料もある。|
+|[熊野古道の伊勢路は、なぜ花の窟で2本に分かれる？](old-nakasen/kumano-fork/video.mp4)|なぜ|[題](old-nakasen/kumano-fork/title.md)・[概要](old-nakasen/kumano-fork/description.txt)|本宮道は江戸主要街道データセットに無いので、ルートマップの地名を結んだ模式の線。川の増水を避けたという説は、資料が無いので言わない。約 22 km と約 49 km は、いま歩く人向けの地図の値。|
+|[埼玉の中山道は、なぜ細かく曲がっている？](old-nakasen/omiya-plateau/video.mp4)|なぜ|[題](old-nakasen/omiya-plateau/title.md)・[概要](old-nakasen/omiya-plateau/description.txt)|理由を書いた資料は、1 人の研究者の説明 1 つだけなので、2 行目で「日本第四紀学会の本によると」と言う。本は浦和から桶川を約 30 km と書くが、線で測ると約 18 km なので、距離は言わない。題の似た「大宮」の新幹線の回 (route-curves) とは、公開日を離す。|
 |[江戸時代の東海道の相模川には、なぜ橋が無かった？](old-roads/sagami-bridge/video.mp4)|なぜ|[題](old-roads/sagami-bridge/title.md)・[概要](old-roads/sagami-bridge/description.txt)||
+|[福山と尾道の山陽道は、なぜ内陸から海ぞいへ移った？](old-sanyo/bingo/video.mp4)|なぜ|[題](old-sanyo/bingo/title.md)・[概要](old-sanyo/bingo/description.txt)|移った時期は資料で幅がある (鎌倉時代以降、江戸時代の再整備)。台詞では、いつ移ったかを言わない。古代の道が尾道の港町を通ったとは言わない。|
+|[神戸の西国街道は、なぜ六甲山の裏へ付け替えられた？](old-sanyo/kobe/video.mp4)|なぜ|[題](old-sanyo/kobe/title.md)・[概要](old-sanyo/kobe/description.txt)|「一度も使われなかった」とは言わない (備前藩の隊が通った記録がある)。神戸事件には台詞で触れない。明治の政府が造った別の道の線は、データが無いので描かない。|
+|[江戸時代の山陽道は、なぜ岡山で南へ折れる？](old-sanyo/okayama/video.mp4)|なぜ|[題](old-sanyo/okayama/title.md)・[概要](old-sanyo/okayama/description.txt)|理由をはっきり書く資料は、町内会と観光サイトだけ。付け替えた人は、父の直家と子の秀家で資料が分かれるので「宇喜多氏」と言う。『岡山市史』で確かめれば強くなる。|
+|[古代の山陽道は、なぜ広島の中心を避けて北へ回った？](old-west/hiroshima/video.mp4)|なぜ|[題](old-west/hiroshima/title.md)・[概要](old-west/hiroshima/description.txt)|理由を書いた資料は広島城の 1 件だけなので「考えられています」を外さない。城下に道を通した人と時期は諸説あり、言わない。古代の道は資料の地名を結んだ模式の線。|
+|[長崎街道は、なぜ佐賀の町で18回も曲がる？](old-west/saga/video.mp4)|なぜ|[題](old-west/saga/title.md)・[概要](old-west/saga/description.txt)|理由は徴古館の説明で、ほかの資料では裏付けていない。「敵を防ぐため」とも「敵を防ぐためではない」とも言わない。18 は徴古館の数え方で、地図の線の直角に近い曲がりは 20 か所なので、画面で角に番号を振らない。|
+|[佐賀県の長崎街道は、なぜ塩田から武雄へ道を移した？](old-west/shiota/video.mp4)|なぜ|[題](old-west/shiota/title.md)・[概要](old-west/shiota/description.txt)|切り替えの年は資料で違うので「1705年とされます」を外さない。塩田の道も脇道として残ったので「捨てた」と言わない。六角川の近くは近年も水害があったので、大雨の時期と水害の直後には出さない。|
 |[新幹線が1つの駅にとまると、何分おそくなる？](planned-shinkansen-stations/one-stop/video.mp4)|数量、新幹線|[題](planned-shinkansen-stations/one-stop/title.md)・[概要](planned-shinkansen-stations/one-stop/description.txt)|3〜4 分は、地図動画の制作側の計算。概要欄に条件あり。|
 |[新幹線の駅を町に1つ造るには、いくらかかる？](planned-shinkansen-stations/station-price/video.mp4)|数量、新幹線|[題](planned-shinkansen-stations/station-price/title.md)・[概要](planned-shinkansen-stations/station-price/description.txt)||
 |[国鉄が断っていた新幹線の12の駅、そのあといくつできた？](planned-shinkansen-stations/twelve-refused/video.mp4)|数量、新幹線|[題](planned-shinkansen-stations/twelve-refused/title.md)・[概要](planned-shinkansen-stations/twelve-refused/description.txt)|12 の駅のうち、名前が会議録で確かめられたのは 11。語りは「少なくとも」。|
@@ -349,14 +361,12 @@
 |[700人以上が住むのに、なぜ子どもが1人もいない1キロ四方がある？](youngest-town/no-children-1km/video.mp4)|なぜ|[題](youngest-town/no-children-1km/title.md)・[概要](youngest-town/no-children-1km/description.txt)|仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。|
 |[日本でいちばん若い1キロ四方に住む人は、平均何歳？](youngest-town/youngest-1km/video.mp4)|数量|[題](youngest-town/youngest-1km/title.md)・[概要](youngest-town/youngest-1km/description.txt)|仮説 F|
 
-## 完成、公開日あり (10 本)
+## 完成、公開日あり (8 本)
 
 計画書で日時が決まっている動画です。
 
 |予定|タイトル|型|テキスト|覚え|
 |---|---|---|---|---|
-|12-29 10:00|[岐阜県の大垣市は、なぜ3つに分かれている？](enclaves-of-japan/ogaki-three/video.mp4)|なぜ|[題](enclaves-of-japan/ogaki-three/title.md)・[概要](enclaves-of-japan/ogaki-three/description.txt)|長編 (enclaves-of-japan) が 2027-01-06 公開の予定。間の町が合併に加わらなかった理由は調べていないので言っていない|
-|12-29 11:00|[岩手の駅の温泉に、なぜ信号機がある？](trivia-january/yuda/video.mp4)|なぜ|[題](trivia-january/yuda/title.md)・[概要](trivia-january/yuda/description.txt)|点灯時刻は体験記の例。乗車案内には使わない。|
 |12-29 12:00|[東海道新幹線は、なぜ横浜駅を通らず、新横浜を通る？](route-reasons/shinyoko/video.mp4)|なぜ、新幹線|[題](route-reasons/shinyoko/title.md)・[概要](route-reasons/shinyoko/description.txt)|「横浜駅を避けた」とは言わない。約83kmと約77kmは線の形から測った値|
 |12-29 13:00|[静岡県の由比では、なぜ高速道路と国道と鉄道が並んで走る？](narrowest-towns/yui-92m/video.mp4)|なぜ|[題](narrowest-towns/yui-92m/title.md)・[概要](narrowest-towns/yui-92m/description.txt)|全国でいちばん狭い所ではない。地すべりや災害には触れていない|
 |12-29 14:00|[銀座線を渋谷から浅草までまっすぐにしたら、何キロ縮む？](rail-atlas/metro/video.mp4)|数量|[題](rail-atlas/metro/title.md)・[概要](rail-atlas/metro/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
