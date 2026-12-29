@@ -1,19 +1,19 @@
 # ショート動画のストックの台帳
 
-2026-12-29 11:31 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-29 11:03 の記録による。
+2026-12-29 16:27 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-29 16:03 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|341|
+|完成、公開日なし (いつでも出せる)|356|
 |完成、1 月の建物 3D の比較用|8|
-|完成、公開日あり|8|
+|完成、公開日あり|3|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
 |問い、数字は確認済み (次に作れる)|12|
 |問い、計算し直しが要る|34|
 
-ほかに、公開済み 95 本、出さないと決めた 1 本。
+ほかに、公開済み 100 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (341 本)
+## 完成、公開日なし (356 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -212,6 +212,21 @@
 |[青森駅から真北へ海を渡ると、北海道の何駅の近く？](rail-atlas/strait/video.mp4)|数量|[題](rail-atlas/strait/title.md)・[概要](rail-atlas/strait/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
 |[盛岡駅のほぼ真西にある、県庁所在地の駅は何県？](rail-atlas/tohoku/video.mp4)|数量|[題](rail-atlas/tohoku/title.md)・[概要](rail-atlas/tohoku/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
 |[新横浜駅と大宮駅、東西のずれは何メートル？](rail-atlas/twin/video.mp4)|数量|[題](rail-atlas/twin/title.md)・[概要](rail-atlas/twin/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
+|[中央線は、なぜ江戸城の堀にそって曲がる？](rail-chuo/chuo-moat/video.mp4)|なぜ|[題](rail-chuo/chuo-moat/title.md)・[概要](rail-chuo/chuo-moat/description.txt)|答えの行が「とされます」(地形の説明とトンネル約 290 m は東洋経済の記事 1 つ)。字幕は言い切り。堀は太く描いた。中央線の立川までまっすぐの回と日を離す|
+|[常磐線は、なぜ日暮里で大きく曲がって遠回りする？](rail-chuo/joban-nippori/video.mp4)|なぜ|[題](rail-chuo/joban-nippori/title.md)・[概要](rail-chuo/joban-nippori/description.txt)|上野へまっすぐ造らなかった理由は記事 1 つで「とされます」。昔の線は今の線の形を借りた目安|
+|[総武線は、なぜ28年も両国で止まっていた？](rail-chuo/sobu-ryogoku/video.mp4)|なぜ|[題](rail-chuo/sobu-ryogoku/title.md)・[概要](rail-chuo/sobu-ryogoku/description.txt)|答えの行が「とされます」(橋と土地は記事 1 つ)。関東大震災は街の造り直しのきっかけとして 1 回だけ言う。28 年は 1904 年と 1932 年の引き算|
+|[JR神戸線は、なぜ芦屋で川の下をくぐる？](rail-kansai/ashiya-river/video.mp4)|なぜ|[題](rail-kansai/ashiya-river/title.md)・[概要](rail-kansai/ashiya-river/description.txt)|「機関車が登れなかった」は資料 1 つで「とされます」。いまは芦屋川のトンネルは無く、川が線路の上を渡る形 (概要欄に記載)。大雨や水害の直後は出さない|
+|[京阪電車は、なぜカーブだらけ？](rail-kansai/keihan-curves/video.mp4)|なぜ|[題](rail-kansai/keihan-curves/title.md)・[概要](rail-kansai/keihan-curves/description.txt)|「およそ4周分」「およそ2周分」は線から測った数で、測る間隔で 3.6〜4.3 周と 1.8〜2.0 周に動く。線は 1933 年までに一部を直したあとの形。社史の原文は未入手|
+|[大阪の私鉄は、なぜ街の中心の手前で止まった？](rail-kansai/osaka-terminals/video.mp4)|なぜ|[題](rail-kansai/osaka-terminals/title.md)・[概要](rail-kansai/osaka-terminals/description.txt)|理由を資料がはっきり書くのは京阪の天満橋だけ。「環状線の内側に入れなかった」は誤りなので言わない。高麗橋、計画の線、街の中心の輪は目安|
+|[半蔵門線は、なぜ皇居の北側をぐるっと回る？](rail-metro/hanzomon-north/video.mp4)|なぜ|[題](rail-metro/hanzomon-north/title.md)・[概要](rail-metro/hanzomon-north/description.txt)|「皇居の下を断られた」「皇居を避けた」は言わない。「どちらも10キロ足らず」は線から測った数。営団の建設史は文字に直した写しと照合しただけで、紙面は未確認。40.2 秒|
+|[日比谷線は、なぜ急なカーブだらけ？](rail-metro/hibiya-curves/video.mp4)|なぜ|[題](rail-metro/hibiya-curves/title.md)・[概要](rail-metro/hibiya-curves/description.txt)|理由は「道路に沿う工事」(東京メトロへの取材) を主にし、用地買収は別の記事の説明として分けた。直角の 6 か所の印は担当が線の上に付けた。事故と結びつけない|
+|[ゆりかもめは、なぜレインボーブリッジの手前で海の上を1周する？](rail-metro/yurikamome-loop/video.mp4)|なぜ|[題](rail-metro/yurikamome-loop/title.md)・[概要](rail-metro/yurikamome-loop/description.txt)|高さは「約50メートル」「30メートルほど」に丸めた。坂と橋の図は模式図。輪の直径約 270 m は線から測り、記事の数と一致|
+|[京成の電車は、なぜ上野公園の地下で何度も曲がる？](rail-private/keisei-ueno/video.mp4)|なぜ|[題](rail-private/keisei-ueno/title.md)・[概要](rail-private/keisei-ueno/description.txt)|いまの敷地の形では線が動物園に約 190 m、寛永寺に約 40 m 重なるので「できるだけ避けて」に弱めた。桜の根は条件としてだけ言う|
+|[西武新宿駅は、なぜ新宿駅から離れている？](rail-private/seibu-shinjuku/video.mp4)|なぜ|[題](rail-private/seibu-shinjuku/title.md)・[概要](rail-private/seibu-shinjuku/description.txt)|乗り入れをやめた年は言わない (資料で 1965 年頃と 1965 年)。乗り入れの線は模式図|
+|[相鉄の新宿行きは、なぜ横浜駅を通らない？](rail-private/sotetsu-yokohama/video.mp4)|なぜ|[題](rail-private/sotetsu-yokohama/title.md)・[概要](rail-private/sotetsu-yokohama/description.txt)|「負担が軽くなった」は資料 1 つで「とされます」。新しい線は資料で 2.1 km と 2.7 km なので「2キロあまり」|
+|[上野と東京の間の線路は、なぜなかなかつながらなかった？](rail-yamanote/ueno-tokyo/video.mp4)|なぜ|[題](rail-yamanote/ueno-tokyo/title.md)・[概要](rail-yamanote/ueno-tokyo/description.txt)|「急ぐ必要が薄れた」(談話 1 つ) と「反対運動」は言わない。地図の線はどの年も今の線路の形。山手線の縦長の回、明治の町の外の回と題材が近いので日を離す|
+|[今の横浜駅は、なぜ昔の横浜の街から離れている？](rail-yamanote/yokohama/video.mp4)|なぜ|[題](rail-yamanote/yokohama/title.md)・[概要](rail-yamanote/yokohama/description.txt)|関東大震災はきっかけとして 1 回だけ言う。資料 2 つは同じ館の研究員が関わり、元が近いおそれ。2 代目の駅へ寄る線と「昔の街」の印は目安。40.9 秒|
+|[横須賀線は、なぜ品川から武蔵小杉へ遠回りする？](rail-yamanote/yokosuka-kosugi/video.mp4)|なぜ|[題](rail-yamanote/yokosuka-kosugi/title.md)・[概要](rail-yamanote/yokosuka-kosugi/description.txt)|「約3キロ長い」は線から測った数。「武蔵小杉の客のため」とは言わない|
 |[東海道新幹線は静岡空港の下を通るのに、なぜ駅が無い？](rails/airport-station/video.mp4)|なぜ、新幹線|[題](rails/airport-station/title.md)・[概要](rails/airport-station/description.txt)||
 |[山陽新幹線のそばには、なぜ東海道新幹線の10倍のため池がある？](rails/pond-line/video.mp4)|なぜ、新幹線|[題](rails/pond-line/title.md)・[概要](rails/pond-line/description.txt)||
 |[昔の遊園地は、なぜ私鉄の駅のそばに多かった？](railway-amusement-parks/parks-by-rail/video.mp4)|なぜ|[題](railway-amusement-parks/parks-by-rail/title.md)・[概要](railway-amusement-parks/parks-by-rail/description.txt)|36は全国の総数ではない。駅から歩けることが数える条件に入っている。1935年の37社は、会社が届け出た仕事の名で、開いていた証明ではない。|
@@ -361,17 +376,12 @@
 |[700人以上が住むのに、なぜ子どもが1人もいない1キロ四方がある？](youngest-town/no-children-1km/video.mp4)|なぜ|[題](youngest-town/no-children-1km/title.md)・[概要](youngest-town/no-children-1km/description.txt)|仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。|
 |[日本でいちばん若い1キロ四方に住む人は、平均何歳？](youngest-town/youngest-1km/video.mp4)|数量|[題](youngest-town/youngest-1km/title.md)・[概要](youngest-town/youngest-1km/description.txt)|仮説 F|
 
-## 完成、公開日あり (8 本)
+## 完成、公開日あり (3 本)
 
 計画書で日時が決まっている動画です。
 
 |予定|タイトル|型|テキスト|覚え|
 |---|---|---|---|---|
-|12-29 12:00|[東海道新幹線は、なぜ横浜駅を通らず、新横浜を通る？](route-reasons/shinyoko/video.mp4)|なぜ、新幹線|[題](route-reasons/shinyoko/title.md)・[概要](route-reasons/shinyoko/description.txt)|「横浜駅を避けた」とは言わない。約83kmと約77kmは線の形から測った値|
-|12-29 13:00|[静岡県の由比では、なぜ高速道路と国道と鉄道が並んで走る？](narrowest-towns/yui-92m/video.mp4)|なぜ|[題](narrowest-towns/yui-92m/title.md)・[概要](narrowest-towns/yui-92m/description.txt)|全国でいちばん狭い所ではない。地すべりや災害には触れていない|
-|12-29 14:00|[銀座線を渋谷から浅草までまっすぐにしたら、何キロ縮む？](rail-atlas/metro/video.mp4)|数量|[題](rail-atlas/metro/title.md)・[概要](rail-atlas/metro/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
-|12-29 15:00|[東海道には、なぜ富士山が左に見える場所がある？](old-roads/left-fuji/video.mp4)|なぜ|[題](old-roads/left-fuji/title.md)・[概要](old-roads/left-fuji/description.txt)||
-|12-29 16:00|[もしも海面が下がったら、日本で最初に大陸とつながるのはどこ？](sea-level-land-bridges/continent-first/video.mp4)|もしも|[題](sea-level-land-bridges/continent-first/title.md)・[概要](sea-level-land-bridges/continent-first/description.txt)|もしもの計算。対馬海峡と津軽海峡のどちらが先に閉じるかは言わない。|
 |12-29 18:00|[山手線は、なぜ丸くなく、縦に長い？](line-shapes/yamanote/video.mp4)|なぜ|[題](line-shapes/yamanote/title.md)・[概要](line-shapes/yamanote/description.txt)|丸ノ内線の回の最後の問いに答える。縦長の理由として直接書いた資料は無いので「ようです」を外さない。最後の問いは yamanote-outside が答える。|
 |12-29 19:00|[1707年の大地震の後、大名行列はなぜ浜名湖の北の道へ押し寄せた？](tokaido-ways/hime/video.mp4)|なぜ|[題](tokaido-ways/hime/title.md)・[概要](tokaido-ways/hime/description.txt)|「女性が関所を避けた」とは言わない|
 |12-29 20:00|[東北新幹線は茨城県を10キロも走るのに、なぜ駅が1つも無い？](shinkansen-detours/ibaraki-pass/video.mp4)|なぜ、新幹線|[題](shinkansen-detours/ibaraki-pass/title.md)・[概要](shinkansen-detours/ibaraki-pass/description.txt)|「38年前から」と話すので、2026 年のうちに出すか、台詞を直す|

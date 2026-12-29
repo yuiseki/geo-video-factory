@@ -1,0 +1,15 @@
+常磐線は、上野駅を出ると日暮里駅まで北へ進み、そこから大きく曲がって南千住駅へ向かいます。
+
+はじめの線路は田端駅につながっていて、上野へ行く列車は田端駅で向きを変えていました。日本鉄道は、この手間を無くすため、1905年に日暮里へ曲がる線路を足しました。乗りものニュースの記事によると、上野と南千住のあたりをまっすぐ結ぶには、市内に高架の線路が必要で、その計画がまだ定まっていなかったとされます。田端へまっすぐ進む線路は、貨物列車の道として残りました。
+
+上野駅から南千住駅までは、国土数値情報の線路の形から測ると、常磐線が約5.4km、日比谷線が約3.1kmです。測った値で、営業キロとは違います。昔の線路は新しい線路の形を借りて描いたので、位置は目安です。高架の図は模式図です。
+
+出典・素材
+東洋経済オンライン（2023年） https://toyokeizai.net/articles/-/668720?page=3
+乗りものニュース（2026年） https://topics.smt.docomo.ne.jp/article/trafficnews/trend/trafficnews-727144?page=2
+nippon.com（2024年） https://nippon.com/ja/japan-topics/c13314
+線路の形　国土数値情報（鉄道、国土交通省）を加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html
+貨物の線の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+土地の高さ　国土地理院 地理院タイル
+声　VOICEVOX:四国めたん
+#地理 #Shorts
