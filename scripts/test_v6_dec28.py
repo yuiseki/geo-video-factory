@@ -1,4 +1,4 @@
-"""12月28日の v6 の 3 枚を描き直して検査する。"""
+"""12月28日の v6 の 4 枚を描き直して検査する。"""
 
 import unittest
 from pathlib import Path
@@ -17,7 +17,7 @@ class Dec28(unittest.TestCase):
             v6.render(Path(folder))
             out = Path(folder) / v6.SLUGS["farthest"] / "thumbnails/v6"
             files = sorted(out.glob("*.jpg"))
-            self.assertEqual([f.stem for f in files], ["1-island", "2-hole", "3-far"])
+            self.assertEqual([f.stem for f in files], ["1-island", "2-hole", "3-far", "4-big-city"])
             for f in files:
                 self.assertLess(f.stat().st_size, 2_000_000)
                 with Image.open(f) as im:

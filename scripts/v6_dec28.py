@@ -130,11 +130,30 @@ def far():
     return im
 
 
+def big_city():
+    """14 万人が暮らす市が赤く、線路は島の南の端で止まっている。市と島の名前は書かない。"""
+    (C,) = load("farthest-from-station", "common")
+    cam = C.Cam(26.290, 127.790, 3000, 1500, 640)
+    im = C.base(cam, (104, 190, 104), (8, 62, 132))
+    d = C.draw(im)
+    C.shape(d, cam, C.city("沖縄市")["rings"], fill=(255, 32, 20), line=(255, 255, 255), w=12)
+    im = C.rails(im, cam, (255, 255, 255), 1.0, 16)
+    d = C.draw(im)
+    for lon, lat in C.Z()["st"][:, :2]:
+        x, y = cam.pt((lon, lat))
+        if 0 < x < C.W and 0 < y < C.H:
+            d.ellipse((x - 14, y - 14, x + 14, y + 14), fill=(120, 214, 255, 255), outline=(16, 20, 26, 255), width=4)
+    im = im.convert("RGB").resize((1280, 720), Image.Resampling.LANCZOS)
+    words(im, ("14万人の市", "white", 190), ("駅ゼロ？", v51.YELLOW, 200), width=860)
+    stamp(im, centre=(100, 625), size=125, color=(243, 63, 47))
+    return im
+
+
 def render(root):
     out = root / SLUGS["farthest"] / "thumbnails/v6"
     out.mkdir(parents=True, exist_ok=True)
-    sheet = Image.new("RGB", (1152, 216))
-    for i, (name, im) in enumerate((("1-island", here_too()), ("2-hole", hole()), ("3-far", far()))):
+    sheet = Image.new("RGB", (1536, 216))
+    for i, (name, im) in enumerate((("1-island", here_too()), ("2-hole", hole()), ("3-far", far()), ("4-big-city", big_city()))):
         im.save(out / f"{name}.jpg", quality=94, subsampling=0)
         sheet.paste(im.resize((384, 216), Image.Resampling.LANCZOS), (384 * i, 0))
     sheet.save(out / "preview.png")
