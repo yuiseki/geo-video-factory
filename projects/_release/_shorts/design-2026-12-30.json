@@ -1,0 +1,236 @@
+[
+  {
+    "order": 1,
+    "slug": "old-sanyo/okayama",
+    "title": "江戸時代の山陽道は、なぜ岡山で南へ折れる？",
+    "time": "10:00",
+    "at": "2026-12-30T10:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "昔の道の道すじは、東海道でない道でも強い",
+      "theme": "山陽道と城下町",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "rail-private/seibu-shinjuku",
+    "title": "西武新宿駅は、なぜ新宿駅から離れている？",
+    "time": "11:00",
+    "at": "2026-12-30T11:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの理由は、東京の私鉄の駅でも強い",
+      "theme": "私鉄の駅の場所",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 3,
+    "slug": "shin-kansai/hamamatsu",
+    "title": "東海道新幹線は、なぜ浜松駅の前後でS字に曲がる？",
+    "time": "12:00",
+    "at": "2026-12-30T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじの理由は、曲がり方を問う題でも強い",
+      "theme": "新幹線のS字",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "trivia-january/undersea",
+    "title": "本州から九州へ、海の下を歩くトンネルは何メートル？",
+    "time": "13:00",
+    "at": "2026-12-30T13:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "海をくぐる道の、数を問う話が強い",
+      "theme": "海の下の歩道",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "shin-north/sapporo",
+    "title": "北海道新幹線は、なぜ平らな札幌の街でも地下を走る？",
+    "time": "14:00",
+    "at": "2026-12-30T14:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじの理由は、まだ開業していない線でも強い",
+      "theme": "新幹線と地下",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "old-hokuriku/misaka",
+    "title": "東京と甲府を結ぶ昔の国道は、なぜ富士山のふもとへ回った？",
+    "time": "15:00",
+    "at": "2026-12-30T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "昔の道の道すじは、明治の国道でも強い",
+      "theme": "昔の国道と峠",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "rail-kansai/keihan-curves",
+    "title": "京阪電車は、なぜカーブだらけ？",
+    "time": "16:00",
+    "at": "2026-12-30T16:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの理由は、関西の私鉄でも強い",
+      "theme": "私鉄のカーブ",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "route-curves/tokuyama",
+    "title": "山陽新幹線は、徳山駅の前後でなぜ急なカーブを曲がる？",
+    "time": "18:00",
+    "at": "2026-12-30T18:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじの理由は、山陽新幹線でも強い",
+      "theme": "新幹線の急カーブ",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "shinkansen-detours/longest-gap",
+    "title": "新幹線で、となりの駅までいちばん遠い区間は、何キロ？",
+    "time": "19:00",
+    "at": "2026-12-30T19:00",
+    "features": {
+      "batch": "20261222-25-questions",
+      "theme": "新幹線",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い",
+        "新幹線"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 10,
+    "slug": "line-shapes/kyushu",
+    "title": "九州新幹線は、福岡県を出て佐賀県に入り、なぜまた福岡県に戻る？",
+    "time": "20:00",
+    "at": "2026-12-30T20:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじと県境を組み合わせた話が強い",
+      "theme": "新幹線と県境",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  }
+]

@@ -1,19 +1,19 @@
 # ショート動画のストックの台帳
 
-2026-12-29 16:27 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-29 16:03 の記録による。
+2026-12-29 20:16 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-29 20:04 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|356|
+|完成、公開日なし (いつでも出せる)|346|
 |完成、1 月の建物 3D の比較用|8|
-|完成、公開日あり|3|
+|完成、公開日あり|10|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
 |問い、数字は確認済み (次に作れる)|12|
 |問い、計算し直しが要る|34|
 
-ほかに、公開済み 100 本、出さないと決めた 1 本。
+ほかに、公開済み 103 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (356 本)
+## 完成、公開日なし (346 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -129,7 +129,6 @@
 |[箱根登山電車は、なぜ途中で3回も向きを変える？](line-shapes/hakone/video.mp4)|なぜ|[題](line-shapes/hakone/title.md)・[概要](line-shapes/hakone/description.txt)|日本一は「歯車やケーブルを使わない鉄道」の中の話。駅伝の話はしない。iroha より先に出す。|
 |[長野県の飯田線は、歩けば2キロの所をなぜ6.4キロも走る？](line-shapes/iida/video.mp4)|なぜ|[題](line-shapes/iida/title.md)・[概要](line-shapes/iida/description.txt)|町が呼んだ話は、県の職員のブログの「そうです」が根拠。「伝わります」「だったそうです」を外さない。走るのをすすめない。tatsuno の後に出す。|
 |[日光のいろは坂は、なぜ上りと下りで別の道になっている？](line-shapes/iroha/video.mp4)|なぜ|[題](line-shapes/iroha/title.md)・[概要](line-shapes/iroha/description.txt)|カーブを 2 つ削った話は、県のページも「そうである」。「そうです」を外さない。hakone の後に出す。|
-|[九州新幹線は、福岡県を出て佐賀県に入り、なぜまた福岡県に戻る？](line-shapes/kyushu/video.mp4)|なぜ、新幹線|[題](line-shapes/kyushu/title.md)・[概要](line-shapes/kyushu/description.txt)|佐賀県を通る理由を、国鉄や国が書いた文書は見ていない。西九州新幹線の話はしない。最後の問いは tohoku-borders が答える。|
 |[都営大江戸線は、輪の形なのになぜぐるぐる回らない？](line-shapes/oedo/video.mp4)|なぜ|[題](line-shapes/oedo/title.md)・[概要](line-shapes/oedo/description.txt)|回らない理由は、都市交通史の研究者の記事が根拠。都の文書は見つかっていないので「とされています」を外さない。shutoko より先に出す。|
 |[首都高は、なぜ都心をぐるりと囲む輪になっている？](line-shapes/shutoko/video.mp4)|なぜ|[題](line-shapes/shutoko/title.md)・[概要](line-shapes/shutoko/description.txt)|8 本を輪でつなぐために輪にした、と書いた当時の文書は見つかっていない。「計画でした」と、形だけを言う。画面の外への道は、いまの 1〜7 号線。oedo の後に出す。|
 |[中央本線は、なぜ岡谷から塩尻まで16キロも遠回りしていた？](line-shapes/tatsuno/video.mp4)|なぜ|[題](line-shapes/tatsuno/title.md)・[概要](line-shapes/tatsuno/description.txt)|伊藤大八が曲げた、とは言わない。最初に辰野を選んだ理由は諸説。iida より先に出す。|
@@ -178,7 +177,6 @@
 |[愛知の桃花台ニュータウンの鉄道は、なぜ15年で終わった？](newtowns-without-rail/tokadai-15-years/video.mp4)|なぜ|[題](newtowns-without-rail/tokadai-15-years/title.md)・[概要](newtowns-without-rail/tokadai-15-years/description.txt)||
 |[東京か大阪から夜行列車で朝に着ける県庁の街は、いくつある？](night-train-network/night-cities/video.mp4)|数量|[題](night-train-network/night-cities/title.md)・[概要](night-train-network/night-cities/description.txt)|昔の時刻は個人の転記。公開の前に、元の時刻表と照合するのが望ましい。last-train-reach の Shorts と近い時期に出さない。|
 |[北陸街道は、なぜ黒部川で山のほうへ大回りする？](old-hokuriku/kurobe/video.mp4)|なぜ|[題](old-hokuriku/kurobe/title.md)・[概要](old-hokuriku/kurobe/description.txt)|海側の道 (下街道) も使われ続けたので、「みんなが山へ回った」とは言わない。長さは線の形から測った概算。流れが変わる絵は模式図で、昔の川の跡ではない。橋を架けるまで架けなかった理由 (軍事など) には触れない。|
-|[東京と甲府を結ぶ昔の国道は、なぜ富士山のふもとへ回った？](old-hokuriku/misaka/video.mp4)|なぜ|[題](old-hokuriku/misaka/title.md)・[概要](old-hokuriku/misaka/description.txt)|江戸時代の甲州街道は笹子峠を越えていたので、「甲州街道が富士山へ回った」とは言わない。国道が御坂峠回りになった年は資料で違うので言わない。縮んだ距離は資料で 30 km と約 40 km に分かれるので、台詞では時間だけ。昔の国道の線は地名を結んだ目安。|
 |[新潟県の親不知で、北陸街道は、なぜ波打ち際を通った？](old-hokuriku/oyashirazu/video.mp4)|なぜ|[題](old-hokuriku/oyashirazu/title.md)・[概要](old-hokuriku/oyashirazu/description.txt)|遭難の話と、名前の由来の伝説には触れない。約 15 km は呼び名の範囲なので、「15 km ずっと波打ち際」とは言わない。古代に山の道が使われたという推定があるので、時代を江戸時代に限り、「ほかに道は無かった」とは言わない。|
 |[古代の都は、なぜ木曽谷に2本目の道を開いた？](old-nakasen/kiso-second-road/video.mp4)|なぜ|[題](old-nakasen/kiso-second-road/title.md)・[概要](old-nakasen/kiso-second-road/description.txt)|江戸時代の中山道とは別の道。画面の 2 本は模式の線。「都が東山道を木曽へ移した」「木曽の道は楽だった」とは言わない (土木史研究は、木曽の道もまた険しかったと書く)。越後の情勢という別の理由は概要欄に書く。続日本紀の記事を和銅 7 年とする資料もある。|
 |[熊野古道の伊勢路は、なぜ花の窟で2本に分かれる？](old-nakasen/kumano-fork/video.mp4)|なぜ|[題](old-nakasen/kumano-fork/title.md)・[概要](old-nakasen/kumano-fork/description.txt)|本宮道は江戸主要街道データセットに無いので、ルートマップの地名を結んだ模式の線。川の増水を避けたという説は、資料が無いので言わない。約 22 km と約 49 km は、いま歩く人向けの地図の値。|
@@ -186,7 +184,6 @@
 |[江戸時代の東海道の相模川には、なぜ橋が無かった？](old-roads/sagami-bridge/video.mp4)|なぜ|[題](old-roads/sagami-bridge/title.md)・[概要](old-roads/sagami-bridge/description.txt)||
 |[福山と尾道の山陽道は、なぜ内陸から海ぞいへ移った？](old-sanyo/bingo/video.mp4)|なぜ|[題](old-sanyo/bingo/title.md)・[概要](old-sanyo/bingo/description.txt)|移った時期は資料で幅がある (鎌倉時代以降、江戸時代の再整備)。台詞では、いつ移ったかを言わない。古代の道が尾道の港町を通ったとは言わない。|
 |[神戸の西国街道は、なぜ六甲山の裏へ付け替えられた？](old-sanyo/kobe/video.mp4)|なぜ|[題](old-sanyo/kobe/title.md)・[概要](old-sanyo/kobe/description.txt)|「一度も使われなかった」とは言わない (備前藩の隊が通った記録がある)。神戸事件には台詞で触れない。明治の政府が造った別の道の線は、データが無いので描かない。|
-|[江戸時代の山陽道は、なぜ岡山で南へ折れる？](old-sanyo/okayama/video.mp4)|なぜ|[題](old-sanyo/okayama/title.md)・[概要](old-sanyo/okayama/description.txt)|理由をはっきり書く資料は、町内会と観光サイトだけ。付け替えた人は、父の直家と子の秀家で資料が分かれるので「宇喜多氏」と言う。『岡山市史』で確かめれば強くなる。|
 |[古代の山陽道は、なぜ広島の中心を避けて北へ回った？](old-west/hiroshima/video.mp4)|なぜ|[題](old-west/hiroshima/title.md)・[概要](old-west/hiroshima/description.txt)|理由を書いた資料は広島城の 1 件だけなので「考えられています」を外さない。城下に道を通した人と時期は諸説あり、言わない。古代の道は資料の地名を結んだ模式の線。|
 |[長崎街道は、なぜ佐賀の町で18回も曲がる？](old-west/saga/video.mp4)|なぜ|[題](old-west/saga/title.md)・[概要](old-west/saga/description.txt)|理由は徴古館の説明で、ほかの資料では裏付けていない。「敵を防ぐため」とも「敵を防ぐためではない」とも言わない。18 は徴古館の数え方で、地図の線の直角に近い曲がりは 20 か所なので、画面で角に番号を振らない。|
 |[佐賀県の長崎街道は、なぜ塩田から武雄へ道を移した？](old-west/shiota/video.mp4)|なぜ|[題](old-west/shiota/title.md)・[概要](old-west/shiota/description.txt)|切り替えの年は資料で違うので「1705年とされます」を外さない。塩田の道も脇道として残ったので「捨てた」と言わない。六角川の近くは近年も水害があったので、大雨の時期と水害の直後には出さない。|
@@ -216,13 +213,11 @@
 |[常磐線は、なぜ日暮里で大きく曲がって遠回りする？](rail-chuo/joban-nippori/video.mp4)|なぜ|[題](rail-chuo/joban-nippori/title.md)・[概要](rail-chuo/joban-nippori/description.txt)|上野へまっすぐ造らなかった理由は記事 1 つで「とされます」。昔の線は今の線の形を借りた目安|
 |[総武線は、なぜ28年も両国で止まっていた？](rail-chuo/sobu-ryogoku/video.mp4)|なぜ|[題](rail-chuo/sobu-ryogoku/title.md)・[概要](rail-chuo/sobu-ryogoku/description.txt)|答えの行が「とされます」(橋と土地は記事 1 つ)。関東大震災は街の造り直しのきっかけとして 1 回だけ言う。28 年は 1904 年と 1932 年の引き算|
 |[JR神戸線は、なぜ芦屋で川の下をくぐる？](rail-kansai/ashiya-river/video.mp4)|なぜ|[題](rail-kansai/ashiya-river/title.md)・[概要](rail-kansai/ashiya-river/description.txt)|「機関車が登れなかった」は資料 1 つで「とされます」。いまは芦屋川のトンネルは無く、川が線路の上を渡る形 (概要欄に記載)。大雨や水害の直後は出さない|
-|[京阪電車は、なぜカーブだらけ？](rail-kansai/keihan-curves/video.mp4)|なぜ|[題](rail-kansai/keihan-curves/title.md)・[概要](rail-kansai/keihan-curves/description.txt)|「およそ4周分」「およそ2周分」は線から測った数で、測る間隔で 3.6〜4.3 周と 1.8〜2.0 周に動く。線は 1933 年までに一部を直したあとの形。社史の原文は未入手|
 |[大阪の私鉄は、なぜ街の中心の手前で止まった？](rail-kansai/osaka-terminals/video.mp4)|なぜ|[題](rail-kansai/osaka-terminals/title.md)・[概要](rail-kansai/osaka-terminals/description.txt)|理由を資料がはっきり書くのは京阪の天満橋だけ。「環状線の内側に入れなかった」は誤りなので言わない。高麗橋、計画の線、街の中心の輪は目安|
 |[半蔵門線は、なぜ皇居の北側をぐるっと回る？](rail-metro/hanzomon-north/video.mp4)|なぜ|[題](rail-metro/hanzomon-north/title.md)・[概要](rail-metro/hanzomon-north/description.txt)|「皇居の下を断られた」「皇居を避けた」は言わない。「どちらも10キロ足らず」は線から測った数。営団の建設史は文字に直した写しと照合しただけで、紙面は未確認。40.2 秒|
 |[日比谷線は、なぜ急なカーブだらけ？](rail-metro/hibiya-curves/video.mp4)|なぜ|[題](rail-metro/hibiya-curves/title.md)・[概要](rail-metro/hibiya-curves/description.txt)|理由は「道路に沿う工事」(東京メトロへの取材) を主にし、用地買収は別の記事の説明として分けた。直角の 6 か所の印は担当が線の上に付けた。事故と結びつけない|
 |[ゆりかもめは、なぜレインボーブリッジの手前で海の上を1周する？](rail-metro/yurikamome-loop/video.mp4)|なぜ|[題](rail-metro/yurikamome-loop/title.md)・[概要](rail-metro/yurikamome-loop/description.txt)|高さは「約50メートル」「30メートルほど」に丸めた。坂と橋の図は模式図。輪の直径約 270 m は線から測り、記事の数と一致|
 |[京成の電車は、なぜ上野公園の地下で何度も曲がる？](rail-private/keisei-ueno/video.mp4)|なぜ|[題](rail-private/keisei-ueno/title.md)・[概要](rail-private/keisei-ueno/description.txt)|いまの敷地の形では線が動物園に約 190 m、寛永寺に約 40 m 重なるので「できるだけ避けて」に弱めた。桜の根は条件としてだけ言う|
-|[西武新宿駅は、なぜ新宿駅から離れている？](rail-private/seibu-shinjuku/video.mp4)|なぜ|[題](rail-private/seibu-shinjuku/title.md)・[概要](rail-private/seibu-shinjuku/description.txt)|乗り入れをやめた年は言わない (資料で 1965 年頃と 1965 年)。乗り入れの線は模式図|
 |[相鉄の新宿行きは、なぜ横浜駅を通らない？](rail-private/sotetsu-yokohama/video.mp4)|なぜ|[題](rail-private/sotetsu-yokohama/title.md)・[概要](rail-private/sotetsu-yokohama/description.txt)|「負担が軽くなった」は資料 1 つで「とされます」。新しい線は資料で 2.1 km と 2.7 km なので「2キロあまり」|
 |[上野と東京の間の線路は、なぜなかなかつながらなかった？](rail-yamanote/ueno-tokyo/video.mp4)|なぜ|[題](rail-yamanote/ueno-tokyo/title.md)・[概要](rail-yamanote/ueno-tokyo/description.txt)|「急ぐ必要が薄れた」(談話 1 つ) と「反対運動」は言わない。地図の線はどの年も今の線路の形。山手線の縦長の回、明治の町の外の回と題材が近いので日を離す|
 |[今の横浜駅は、なぜ昔の横浜の街から離れている？](rail-yamanote/yokohama/video.mp4)|なぜ|[題](rail-yamanote/yokohama/title.md)・[概要](rail-yamanote/yokohama/description.txt)|関東大震災はきっかけとして 1 回だけ言う。資料 2 つは同じ館の研究員が関わり、元が近いおそれ。2 代目の駅へ寄る線と「昔の街」の印は目安。40.9 秒|
@@ -250,18 +245,15 @@
 |[全国に1,234か所ある道の駅、東京都にはいくつある？](roadside-stations/tokyo-one/video.mp4)|数量|[題](roadside-stations/tokyo-one/title.md)・[概要](roadside-stations/tokyo-one/description.txt)|公開の前に、国の新しい登録で東京都の数を確かめる|
 |[秋田新幹線「こまち」は、なぜ大曲駅で進む向きを変える？](route-curves/omagari/video.mp4)|なぜ、新幹線|[題](route-curves/omagari/title.md)・[概要](route-curves/omagari/description.txt)|座席が後ろ向きなのは秋田へ向かう列車。近道を造らなかった理由は言わない|
 |[東北新幹線は、東京から大宮まで、なぜゆっくり走る？](route-curves/omiya/video.mp4)|なぜ、新幹線|[題](route-curves/omiya/title.md)・[概要](route-curves/omiya/description.txt)|約12kmは資料の値で、色の区間は目安。約束の相手の都県は言わない|
-|[山陽新幹線は、徳山駅の前後でなぜ急なカーブを曲がる？](route-curves/tokuyama/video.mp4)|なぜ、新幹線|[題](route-curves/tokuyama/title.md)・[概要](route-curves/tokuyama/description.txt)|理由の資料は乗りものニュース1本。はじめの計画の線は模式図。速度の数字は言わない|
 |[山形新幹線は、福島駅でなぜ東北新幹線の線路を横切る？](route-reasons/fukushima/video.mp4)|なぜ、新幹線|[題](route-reasons/fukushima/title.md)・[概要](route-reasons/fukushima/description.txt)|2027年3月13日より前に出す。開業のときに線を1本にした理由は言わない|
 |[上越新幹線は、なぜ山のトンネルの中で急カーブを曲がる？](route-reasons/nakayama/video.mp4)|なぜ、新幹線|[題](route-reasons/nakayama/title.md)・[概要](route-reasons/nakayama/description.txt)|元のまっすぐな案の位置は描いていない。160kmは2014年の記事の値|
 |[西九州新幹線は、なぜ佐世保を通らない？](route-reasons/sasebo/video.mp4)|なぜ、新幹線|[題](route-reasons/sasebo/title.md)・[概要](route-reasons/sasebo/description.txt)|早岐を回る線は在来線の形を借りた模式図。嬉野温泉を通すためだった、とは言わない|
 |[同じ名前なのに遠く離れた駅、全国にいくつある？](same-name-far-stations/far-twins/video.mp4)|数量|[題](same-name-far-stations/far-twins/title.md)・[概要](same-name-far-stations/far-twins/description.txt)|数は 2025 年末の時点。公開のときに、2026 年の開業と廃止で変わっていないかを見る|
 |[漢字は同じ「柏原」駅、読み方はいくつある？](same-name-far-stations/kashiwa-hara/video.mp4)|数量|[題](same-name-far-stations/kashiwa-hara/title.md)・[概要](same-name-far-stations/kashiwa-hara/description.txt)|3 駅の読みは、公開の前に各社の駅の案内でもう一度見る。『汽車の窓から』の引用は自動の読み取りなので、国立国会図書館の画像 (コマ 187) で確かめる|
 |[札幌の白石駅は、なぜ宮城の白石駅と同じ名前？](same-name-far-stations/two-shiroishi/video.mp4)|なぜ|[題](same-name-far-stations/two-shiroishi/title.md)・[概要](same-name-far-stations/two-shiroishi/description.txt)||
-|[東海道新幹線は、なぜ浜松駅の前後でS字に曲がる？](shin-kansai/hamamatsu/video.mp4)|なぜ、新幹線|[題](shin-kansai/hamamatsu/title.md)・[概要](shin-kansai/hamamatsu/description.txt)|誰が駅に寄せるよう押したか (市の要求、地元の陳情) は、資料で重みが違うので台詞では言わない。南の端の案の位置は資料に無く、模式図でだけ見せる。地図の点線は、曲がる前と後の線路を結んだ直線で、案の線ではない。|
 |[北陸新幹線は、なぜ敦賀の手前で道すじを変えた？](shin-kansai/nakaikemi/video.mp4)|なぜ、新幹線|[題](shin-kansai/nakaikemi/title.md)・[概要](shin-kansai/nakaikemi/description.txt)|「湿地を完全によけた」「影響が無くなった」とは言わない。はじめの線の位置は資料に無いので、地図には描かず、模式図でだけ見せる。地図の湿地は OpenStreetMap の面で、条約の登録範囲と同じかは確かめていない目安。|
 |[東海道新幹線は、なぜ山崎で阪急電車とぴったり並ぶ？](shin-kansai/yamazaki/video.mp4)|なぜ、新幹線|[題](shin-kansai/yamazaki/title.md)・[概要](shin-kansai/yamazaki/description.txt)|約 3.8 km は阪急の記事の値で、線から測ると、間が 40 m より狭い所が約 4 km。地図では、重なって見えないので、阪急の線を少し山側へずらしている。国道の線は描いていない。借りた時期は記事で食い違うので、年は言わない。|
 |[九州新幹線は、なぜ博多を出てすぐ急な坂を登る？](shin-north/chikushi/video.mp4)|なぜ、新幹線|[題](shin-north/chikushi/title.md)・[概要](shin-north/chikushi/description.txt)|line-shapes/kyushu (なぜ佐賀県に入ってまた福岡県に戻る？) と同じ場所だが、中身は坂と水だけで、県境の話はしない。水が減らなかったとは言わない (日経BPに、川の流量が減った所があると書いてある)。五ケ山ダムは資料の4つに入っていないので描かない。|
-|[北海道新幹線は、なぜ平らな札幌の街でも地下を走る？](shin-north/sapporo/video.mp4)|なぜ、新幹線|[題](shin-north/sapporo/title.md)・[概要](shin-north/sapporo/description.txt)|影響の中身 (騒音、雪など) は資料に無いので言わない。開業の時期と工事の進み具合には触れない。線路のデータは無いので、並走する計画だった函館線の形を借りた目安の線。|
 |[青函トンネルは、なぜ津軽海峡のいちばん狭い所を通らない？](shin-north/seikan/video.mp4)|なぜ|[題](shin-north/seikan/title.md)・[概要](shin-north/seikan/description.txt)|why-routes/seikan (青函トンネルは、なぜ大間のある東側を通らなかった？) と、問いも答えもほぼ同じ。両方を出すなら間を空ける。41 km と約 36 km は 1964 年に比べた値で、できたトンネルの 53.85 km ではない。船の事故の話はしない。|
 |[山陽新幹線は、なぜ炭鉱の跡が残る筑豊を横切る？](shin-sanyo/chikuho/video.mp4)|なぜ、新幹線|[題](shin-sanyo/chikuho/title.md)・[概要](shin-sanyo/chikuho/description.txt)|炭田の範囲は資料に無いので、地図に塗らない。「まっすぐ」と言い切らず「ほぼ直線」と言う。危険が続いているような言い方はしない。直線の道が最適とされたと直接書いているのは、応用地質の 1 本だけ。|
 |[山陽新幹線は、広島の手前で、なぜ南へ大きく回る？](shin-sanyo/hiroshima/video.mp4)|なぜ、新幹線|[題](shin-sanyo/hiroshima/title.md)・[概要](shin-sanyo/hiroshima/description.txt)|理由の資料は 2 つとも国鉄の技術者か元国鉄の人が書いた物で、共通の筆者がいる。在来線の急な坂を避けるためだけ、とは言わない。南へ回った理由が書いてあるのは、西条盆地から広島までの区間。|
@@ -273,7 +265,6 @@
 |[東海道新幹線は、なぜ沼津の先で海から離れて山すそを通る？](shin-tokai/numazu/video.mp4)|なぜ、新幹線|[題](shin-tokai/numazu/title.md)・[概要](shin-tokai/numazu/description.txt)|「軟らかい地盤を完全に避けた」とは言わない。軟らかい地盤の色は、2 つの線路の間を塗った目安で、地質図ではない。|
 |[東海道新幹線は、なぜ品川の先で曲がりくねる？](shin-tokai/shinagawa/video.mp4)|なぜ、新幹線|[題](shin-tokai/shinagawa/title.md)・[概要](shin-tokai/shinagawa/description.txt)|話は品川から多摩川まで。武蔵小杉のカーブの理由とカーブの半径は、資料が足りないので言わない。|
 |[新幹線の駅から1キロ以内に住む人、いちばん少ない駅は何人？](shinkansen-detours/fewest-people/video.mp4)|数量、新幹線|[題](shinkansen-detours/fewest-people/title.md)・[概要](shinkansen-detours/fewest-people/description.txt)|人数は 2020 年国勢調査から計算した目安|
-|[新幹線で、となりの駅までいちばん遠い区間は、何キロ？](shinkansen-detours/longest-gap/video.mp4)|数量、新幹線|[題](shinkansen-detours/longest-gap/title.md)・[概要](shinkansen-detours/longest-gap/description.txt)||
 |[東海道新幹線の3分の1は静岡県。なのに、なぜ「のぞみ」は止まらない？](shinkansen-detours/shizuoka-third/video.mp4)|なぜ、新幹線|[題](shinkansen-detours/shizuoka-third/title.md)・[概要](shinkansen-detours/shizuoka-third/description.txt)|「のぞみ」が止まらない理由は「といわれています」と話す|
 |[東京と上野は4キロもないのに、なぜ両方に新幹線の駅がある？](shinkansen-detours/shortest-gap/video.mp4)|なぜ、新幹線|[題](shinkansen-detours/shortest-gap/title.md)・[概要](shinkansen-detours/shortest-gap/description.txt)||
 |[東京から新青森まで、東北新幹線は県境を何回越える？](shinkansen-detours/tohoku-borders/video.mp4)|数量、新幹線|[題](shinkansen-detours/tohoku-borders/title.md)・[概要](shinkansen-detours/tohoku-borders/description.txt)|15 回は測り方で変わる。概要欄に断りあり|
@@ -318,7 +309,6 @@
 |[北海道の道路には、なぜ下向きの矢印が浮かんでいる？](trivia-january/snow/video.mp4)|なぜ|[題](trivia-january/snow/title.md)・[概要](trivia-january/snow/description.txt)|矢羽根の寸法は北海道開発局の設計上の標準。|
 |[青森の国道339号、車が通れない階段は何段ある？](trivia-january/stairs/video.mp4)|数量|[題](trivia-january/stairs/title.md)・[概要](trivia-january/stairs/description.txt)|段数を省いた模式図。冬季の通行可否には触れない。|
 |[横浜の海芝浦駅、なぜ電車を降りても改札を出られない？](trivia-january/umi/video.mp4)|なぜ|[題](trivia-january/umi/title.md)・[概要](trivia-january/umi/description.txt)|一般客が出られないのは改札の外。海芝公園には入れる。|
-|[本州から九州へ、海の下を歩くトンネルは何メートル？](trivia-january/undersea/video.mp4)|数量|[題](trivia-january/undersea/title.md)・[概要](trivia-january/undersea/description.txt)|無料は歩行者。780mは人道の長さ。|
 |[津波から逃げるためのタワーは、全国にいくつある？](tsunami-vertical-evacuation/evac-towers/video.mp4)|数量|[題](tsunami-vertical-evacuation/evac-towers/title.md)・[概要](tsunami-vertical-evacuation/evac-towers/description.txt)||
 |[「稲むらの火」の本当の話で、火はなぜ津波のあとに燃えた？](tsunami-vertical-evacuation/inamura-fire/video.mp4)|なぜ|[題](tsunami-vertical-evacuation/inamura-fire/title.md)・[概要](tsunami-vertical-evacuation/inamura-fire/description.txt)||
 |[静岡県の袋井市には、なぜ江戸時代に人が造った山がある？](tsunami-vertical-evacuation/inochiyama/video.mp4)|なぜ|[題](tsunami-vertical-evacuation/inochiyama/title.md)・[概要](tsunami-vertical-evacuation/inochiyama/description.txt)||
@@ -376,15 +366,22 @@
 |[700人以上が住むのに、なぜ子どもが1人もいない1キロ四方がある？](youngest-town/no-children-1km/video.mp4)|なぜ|[題](youngest-town/no-children-1km/title.md)・[概要](youngest-town/no-children-1km/description.txt)|仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。|
 |[日本でいちばん若い1キロ四方に住む人は、平均何歳？](youngest-town/youngest-1km/video.mp4)|数量|[題](youngest-town/youngest-1km/title.md)・[概要](youngest-town/youngest-1km/description.txt)|仮説 F|
 
-## 完成、公開日あり (3 本)
+## 完成、公開日あり (10 本)
 
 計画書で日時が決まっている動画です。
 
 |予定|タイトル|型|テキスト|覚え|
 |---|---|---|---|---|
-|12-29 18:00|[山手線は、なぜ丸くなく、縦に長い？](line-shapes/yamanote/video.mp4)|なぜ|[題](line-shapes/yamanote/title.md)・[概要](line-shapes/yamanote/description.txt)|丸ノ内線の回の最後の問いに答える。縦長の理由として直接書いた資料は無いので「ようです」を外さない。最後の問いは yamanote-outside が答える。|
-|12-29 19:00|[1707年の大地震の後、大名行列はなぜ浜名湖の北の道へ押し寄せた？](tokaido-ways/hime/video.mp4)|なぜ|[題](tokaido-ways/hime/title.md)・[概要](tokaido-ways/hime/description.txt)|「女性が関所を避けた」とは言わない|
-|12-29 20:00|[東北新幹線は茨城県を10キロも走るのに、なぜ駅が1つも無い？](shinkansen-detours/ibaraki-pass/video.mp4)|なぜ、新幹線|[題](shinkansen-detours/ibaraki-pass/title.md)・[概要](shinkansen-detours/ibaraki-pass/description.txt)|「38年前から」と話すので、2026 年のうちに出すか、台詞を直す|
+|12-30 10:00|[江戸時代の山陽道は、なぜ岡山で南へ折れる？](old-sanyo/okayama/video.mp4)|なぜ|[題](old-sanyo/okayama/title.md)・[概要](old-sanyo/okayama/description.txt)|理由をはっきり書く資料は、町内会と観光サイトだけ。付け替えた人は、父の直家と子の秀家で資料が分かれるので「宇喜多氏」と言う。『岡山市史』で確かめれば強くなる。|
+|12-30 11:00|[西武新宿駅は、なぜ新宿駅から離れている？](rail-private/seibu-shinjuku/video.mp4)|なぜ|[題](rail-private/seibu-shinjuku/title.md)・[概要](rail-private/seibu-shinjuku/description.txt)|乗り入れをやめた年は言わない (資料で 1965 年頃と 1965 年)。乗り入れの線は模式図|
+|12-30 12:00|[東海道新幹線は、なぜ浜松駅の前後でS字に曲がる？](shin-kansai/hamamatsu/video.mp4)|なぜ、新幹線|[題](shin-kansai/hamamatsu/title.md)・[概要](shin-kansai/hamamatsu/description.txt)|誰が駅に寄せるよう押したか (市の要求、地元の陳情) は、資料で重みが違うので台詞では言わない。南の端の案の位置は資料に無く、模式図でだけ見せる。地図の点線は、曲がる前と後の線路を結んだ直線で、案の線ではない。|
+|12-30 13:00|[本州から九州へ、海の下を歩くトンネルは何メートル？](trivia-january/undersea/video.mp4)|数量|[題](trivia-january/undersea/title.md)・[概要](trivia-january/undersea/description.txt)|無料は歩行者。780mは人道の長さ。|
+|12-30 14:00|[北海道新幹線は、なぜ平らな札幌の街でも地下を走る？](shin-north/sapporo/video.mp4)|なぜ、新幹線|[題](shin-north/sapporo/title.md)・[概要](shin-north/sapporo/description.txt)|影響の中身 (騒音、雪など) は資料に無いので言わない。開業の時期と工事の進み具合には触れない。線路のデータは無いので、並走する計画だった函館線の形を借りた目安の線。|
+|12-30 15:00|[東京と甲府を結ぶ昔の国道は、なぜ富士山のふもとへ回った？](old-hokuriku/misaka/video.mp4)|なぜ|[題](old-hokuriku/misaka/title.md)・[概要](old-hokuriku/misaka/description.txt)|江戸時代の甲州街道は笹子峠を越えていたので、「甲州街道が富士山へ回った」とは言わない。国道が御坂峠回りになった年は資料で違うので言わない。縮んだ距離は資料で 30 km と約 40 km に分かれるので、台詞では時間だけ。昔の国道の線は地名を結んだ目安。|
+|12-30 16:00|[京阪電車は、なぜカーブだらけ？](rail-kansai/keihan-curves/video.mp4)|なぜ|[題](rail-kansai/keihan-curves/title.md)・[概要](rail-kansai/keihan-curves/description.txt)|「およそ4周分」「およそ2周分」は線から測った数で、測る間隔で 3.6〜4.3 周と 1.8〜2.0 周に動く。線は 1933 年までに一部を直したあとの形。社史の原文は未入手|
+|12-30 18:00|[山陽新幹線は、徳山駅の前後でなぜ急なカーブを曲がる？](route-curves/tokuyama/video.mp4)|なぜ、新幹線|[題](route-curves/tokuyama/title.md)・[概要](route-curves/tokuyama/description.txt)|理由の資料は乗りものニュース1本。はじめの計画の線は模式図。速度の数字は言わない|
+|12-30 19:00|[新幹線で、となりの駅までいちばん遠い区間は、何キロ？](shinkansen-detours/longest-gap/video.mp4)|数量、新幹線|[題](shinkansen-detours/longest-gap/title.md)・[概要](shinkansen-detours/longest-gap/description.txt)||
+|12-30 20:00|[九州新幹線は、福岡県を出て佐賀県に入り、なぜまた福岡県に戻る？](line-shapes/kyushu/video.mp4)|なぜ、新幹線|[題](line-shapes/kyushu/title.md)・[概要](line-shapes/kyushu/description.txt)|佐賀県を通る理由を、国鉄や国が書いた文書は見ていない。西九州新幹線の話はしない。最後の問いは tohoku-borders が答える。|
 
 ## 完成、予定の時刻を過ぎた (0 本)
 
