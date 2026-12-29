@@ -1,10 +1,10 @@
 # ショート動画のストックの台帳
 
-2026-12-28 20:17 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-28 20:03 の記録による。
+2026-12-29 09:57 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-28 20:03 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|314|
+|完成、公開日なし (いつでも出せる)|329|
 |完成、1 月の建物 3D の比較用|8|
 |完成、公開日あり|10|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
@@ -13,7 +13,7 @@
 
 ほかに、公開済み 93 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (314 本)
+## 完成、公開日なし (329 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -230,6 +230,21 @@
 |[同じ名前なのに遠く離れた駅、全国にいくつある？](same-name-far-stations/far-twins/video.mp4)|数量|[題](same-name-far-stations/far-twins/title.md)・[概要](same-name-far-stations/far-twins/description.txt)|数は 2025 年末の時点。公開のときに、2026 年の開業と廃止で変わっていないかを見る|
 |[漢字は同じ「柏原」駅、読み方はいくつある？](same-name-far-stations/kashiwa-hara/video.mp4)|数量|[題](same-name-far-stations/kashiwa-hara/title.md)・[概要](same-name-far-stations/kashiwa-hara/description.txt)|3 駅の読みは、公開の前に各社の駅の案内でもう一度見る。『汽車の窓から』の引用は自動の読み取りなので、国立国会図書館の画像 (コマ 187) で確かめる|
 |[札幌の白石駅は、なぜ宮城の白石駅と同じ名前？](same-name-far-stations/two-shiroishi/video.mp4)|なぜ|[題](same-name-far-stations/two-shiroishi/title.md)・[概要](same-name-far-stations/two-shiroishi/description.txt)||
+|[東海道新幹線は、なぜ浜松駅の前後でS字に曲がる？](shin-kansai/hamamatsu/video.mp4)|なぜ、新幹線|[題](shin-kansai/hamamatsu/title.md)・[概要](shin-kansai/hamamatsu/description.txt)|誰が駅に寄せるよう押したか (市の要求、地元の陳情) は、資料で重みが違うので台詞では言わない。南の端の案の位置は資料に無く、模式図でだけ見せる。地図の点線は、曲がる前と後の線路を結んだ直線で、案の線ではない。|
+|[北陸新幹線は、なぜ敦賀の手前で道すじを変えた？](shin-kansai/nakaikemi/video.mp4)|なぜ、新幹線|[題](shin-kansai/nakaikemi/title.md)・[概要](shin-kansai/nakaikemi/description.txt)|「湿地を完全によけた」「影響が無くなった」とは言わない。はじめの線の位置は資料に無いので、地図には描かず、模式図でだけ見せる。地図の湿地は OpenStreetMap の面で、条約の登録範囲と同じかは確かめていない目安。|
+|[東海道新幹線は、なぜ山崎で阪急電車とぴったり並ぶ？](shin-kansai/yamazaki/video.mp4)|なぜ、新幹線|[題](shin-kansai/yamazaki/title.md)・[概要](shin-kansai/yamazaki/description.txt)|約 3.8 km は阪急の記事の値で、線から測ると、間が 40 m より狭い所が約 4 km。地図では、重なって見えないので、阪急の線を少し山側へずらしている。国道の線は描いていない。借りた時期は記事で食い違うので、年は言わない。|
+|[九州新幹線は、なぜ博多を出てすぐ急な坂を登る？](shin-north/chikushi/video.mp4)|なぜ、新幹線|[題](shin-north/chikushi/title.md)・[概要](shin-north/chikushi/description.txt)|line-shapes/kyushu (なぜ佐賀県に入ってまた福岡県に戻る？) と同じ場所だが、中身は坂と水だけで、県境の話はしない。水が減らなかったとは言わない (日経BPに、川の流量が減った所があると書いてある)。五ケ山ダムは資料の4つに入っていないので描かない。|
+|[北海道新幹線は、なぜ平らな札幌の街でも地下を走る？](shin-north/sapporo/video.mp4)|なぜ、新幹線|[題](shin-north/sapporo/title.md)・[概要](shin-north/sapporo/description.txt)|影響の中身 (騒音、雪など) は資料に無いので言わない。開業の時期と工事の進み具合には触れない。線路のデータは無いので、並走する計画だった函館線の形を借りた目安の線。|
+|[青函トンネルは、なぜ津軽海峡のいちばん狭い所を通らない？](shin-north/seikan/video.mp4)|なぜ|[題](shin-north/seikan/title.md)・[概要](shin-north/seikan/description.txt)|why-routes/seikan (青函トンネルは、なぜ大間のある東側を通らなかった？) と、問いも答えもほぼ同じ。両方を出すなら間を空ける。41 km と約 36 km は 1964 年に比べた値で、できたトンネルの 53.85 km ではない。船の事故の話はしない。|
+|[山陽新幹線は、なぜ炭鉱の跡が残る筑豊を横切る？](shin-sanyo/chikuho/video.mp4)|なぜ、新幹線|[題](shin-sanyo/chikuho/title.md)・[概要](shin-sanyo/chikuho/description.txt)|炭田の範囲は資料に無いので、地図に塗らない。「まっすぐ」と言い切らず「ほぼ直線」と言う。危険が続いているような言い方はしない。直線の道が最適とされたと直接書いているのは、応用地質の 1 本だけ。|
+|[山陽新幹線は、広島の手前で、なぜ南へ大きく回る？](shin-sanyo/hiroshima/video.mp4)|なぜ、新幹線|[題](shin-sanyo/hiroshima/title.md)・[概要](shin-sanyo/hiroshima/description.txt)|理由の資料は 2 つとも国鉄の技術者か元国鉄の人が書いた物で、共通の筆者がいる。在来線の急な坂を避けるためだけ、とは言わない。南へ回った理由が書いてあるのは、西条盆地から広島までの区間。|
+|[山陽新幹線の海底トンネルは、なぜ在来線のトンネルと別の場所を通る？](shin-sanyo/kanmon/video.mp4)|なぜ、新幹線|[題](shin-sanyo/kanmon/title.md)・[概要](shin-sanyo/kanmon/description.txt)|地質だけが理由とは言わない。在来線のトンネルとの干渉を避けたという説は、筆者の想像と断ってあるので使わない。3 つの資料は、どれも国鉄か元国鉄の人が書いた物。|
+|[東北新幹線は、なぜ青森駅に入らない？](shin-tohoku/aomori/video.mp4)|なぜ、新幹線|[題](shin-tohoku/aomori/title.md)・[概要](shin-tohoku/aomori/description.txt)|「市民が追い出した」「土地が安いから」とは言わない。「技術的に不可能」は当時の国鉄の見方で、県の資料は「不可能に近い」。約 3.5 km は 2 つの駅の間の直線。|
+|[埼玉の新幹線は、なぜ地下でなく高架を走り、隣に埼京線がある？](shin-tohoku/saikyo/video.mp4)|なぜ、新幹線|[題](shin-tohoku/saikyo/title.md)・[概要](shin-tohoku/saikyo/description.txt)|速度の話はしない (route-curves/omiya と重なる)。「見返りだけで埼京線ができた」とは言わない。トンネルの計画の位置は目安。約 18 km は赤羽から大宮まで線の形から測った値で、東京都の区間を含む。|
+|[東北新幹線は、なぜ上野公園の下を通らない？](shin-tohoku/ueno/video.mp4)|なぜ、新幹線|[題](shin-tohoku/ueno/title.md)・[概要](shin-tohoku/ueno/description.txt)|理由を 1 つに決めつけない (国鉄は駅の新設、鉄道コムは都知事の反発と東京駅のホーム不足も挙げる)。1971 年の計画の線は模式図。深さと勾配は、使える資料が無いので言わない。|
+|[東海道新幹線は、なぜ浜名湖を南の端の近くで渡る？](shin-tokai/hamanako/video.mp4)|なぜ、新幹線|[題](shin-tokai/hamanako/title.md)・[概要](shin-tokai/hamanako/description.txt)|「ウナギのせい」と 1 つに絞らない。1 km 北の橋と補償金の話は東洋経済の記事だけなので、記事の名前を言う。いちばん南を渡るのは東海道線なので、新幹線を「いちばん南」と言わない。最初の計画の線は模式図で、地図には描かない。|
+|[東海道新幹線は、なぜ沼津の先で海から離れて山すそを通る？](shin-tokai/numazu/video.mp4)|なぜ、新幹線|[題](shin-tokai/numazu/title.md)・[概要](shin-tokai/numazu/description.txt)|「軟らかい地盤を完全に避けた」とは言わない。軟らかい地盤の色は、2 つの線路の間を塗った目安で、地質図ではない。|
+|[東海道新幹線は、なぜ品川の先で曲がりくねる？](shin-tokai/shinagawa/video.mp4)|なぜ、新幹線|[題](shin-tokai/shinagawa/title.md)・[概要](shin-tokai/shinagawa/description.txt)|話は品川から多摩川まで。武蔵小杉のカーブの理由とカーブの半径は、資料が足りないので言わない。|
 |[新幹線の駅から1キロ以内に住む人、いちばん少ない駅は何人？](shinkansen-detours/fewest-people/video.mp4)|数量、新幹線|[題](shinkansen-detours/fewest-people/title.md)・[概要](shinkansen-detours/fewest-people/description.txt)|人数は 2020 年国勢調査から計算した目安|
 |[新幹線で、となりの駅までいちばん遠い区間は、何キロ？](shinkansen-detours/longest-gap/video.mp4)|数量、新幹線|[題](shinkansen-detours/longest-gap/title.md)・[概要](shinkansen-detours/longest-gap/description.txt)||
 |[東海道新幹線の3分の1は静岡県。なのに、なぜ「のぞみ」は止まらない？](shinkansen-detours/shizuoka-third/video.mp4)|なぜ、新幹線|[題](shinkansen-detours/shizuoka-third/title.md)・[概要](shinkansen-detours/shizuoka-third/description.txt)|「のぞみ」が止まらない理由は「といわれています」と話す|

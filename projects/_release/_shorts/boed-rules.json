@@ -17,7 +17,8 @@
     "highest-drivable-road/fuji-by-car",
     "street-sunrise-day/shijo-dori",
     "unbuilt-subways/sendai-hiroshima",
-    "snow-country/sapporo-snow"
+    "snow-country/sapporo-snow",
+    "why-routes/seikan"
   ],
   "before": [
     ["old-roads/left-fuji", "old-roads/sagami-bridge"],

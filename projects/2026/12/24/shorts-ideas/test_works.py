@@ -36,3 +36,15 @@ def test_descriptions_have_no_unfilled_names():
     base = Path(__file__).resolve().parents[4] / "_release/_shorts"
     bad = [str(p.relative_to(base)) for p in base.glob("*/*/description.txt") if re.search(r"\{[A-Za-z_]+\}", p.read_text())]
     assert not bad
+
+
+def test_scratch_names_differ_between_processes(monkeypatch):
+    """並列の処理が同じ下絵を同時に作っても、書きかけのファイルの名前がぶつからない。"""
+    import os
+    import kit
+
+    f = Path("x/base.png")
+    monkeypatch.setattr(os, "getpid", lambda: 1)
+    a = kit.scratch(f)
+    monkeypatch.setattr(os, "getpid", lambda: 2)
+    assert a != kit.scratch(f) and a.parent == f.parent and a.suffix == ".png"

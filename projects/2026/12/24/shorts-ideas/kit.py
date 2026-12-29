@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 import json  # noqa: F401
 import math
+import os
 import pickle
 import sys
 import cv2
@@ -26,6 +27,11 @@ from railways import (  # noqa: E402,F401
 
 IDEAS = REPO / "projects/_ideas"
 CACHE = REPO / "tmp/.cache/shorts-kit"
+
+
+def scratch(f):
+    """書きかけを置くファイルの名前。プロセスごとに違う (並列の処理が同じ下絵を同時に作るため)。"""
+    return f.with_suffix(f".{os.getpid()}.png")
 GREEN, BROWN, WATER = "#508968", "#9d8673", "#3f6f86"
 DASH = (24, 18)
 SKETCH = "模式図"
@@ -247,7 +253,7 @@ def ground(name, cam):
             a, _ = r.relief(*r.SPEC[key], 1)
         finally:
             r.dem = real
-        tmp = f.with_suffix(f".{Path(sys.argv[0]).stem}{id(a)}.png")
+        tmp = scratch(f)
         Image.fromarray(a).save(tmp)
         tmp.replace(f)
     return r.shot(key, cam)
