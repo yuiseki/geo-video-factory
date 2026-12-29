@@ -2,7 +2,7 @@
   "draft_days": 4,
   "per_day": 10,
   "sr_floor": 0.85,
-  "rare": {"tags": ["道すじ", "新幹線"], "per_day": 1},
+  "rare": {"tags": ["道すじ", "新幹線"], "per_day": 4},
   "skip": [
     "if-all-planned-shinkansen/naruto-bridge",
     "national-routes-in-order/route58-sea",
