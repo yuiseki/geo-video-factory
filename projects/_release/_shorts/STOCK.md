@@ -1,10 +1,10 @@
 # ショート動画のストックの台帳
 
-2026-12-29 20:16 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-29 20:04 の記録による。
+2026-12-30 07:14 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-30 06:20 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|346|
+|完成、公開日なし (いつでも出せる)|348|
 |完成、1 月の建物 3D の比較用|8|
 |完成、公開日あり|10|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
@@ -13,7 +13,7 @@
 
 ほかに、公開済み 103 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (346 本)
+## 完成、公開日なし (348 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -86,6 +86,8 @@
 |[東京の海の埋立地のうち、ごみで造った土地は何割ある？](garbage-land-tokyo-bay/tokyo-garbage-share/video.mp4)|数量|[題](garbage-land-tokyo-bay/tokyo-garbage-share/title.md)・[概要](garbage-land-tokyo-bay/tokyo-garbage-share/description.txt)|色分けの地図は出していない (元の図の利用の決まりが未確認)。50年は2026年11月の都の試算。|
 |[もしも夢の島に空港ができていたら、東京駅から何キロだった？](garbage-land-tokyo-bay/yumenoshima-airport/video.mp4)|もしも、数量|[題](garbage-land-tokyo-bay/yumenoshima-airport/title.md)・[概要](garbage-land-tokyo-bay/yumenoshima-airport/description.txt)|距離と広さは新聞の記事の値 (江東区史などを引く)。論文には 174 万 m2 (羽田の約 3.3 倍) もあるので、台詞は「3倍をこえる」。174 は埋立の分だけの値と見られるが未確認。当時の新聞は見ていない。|
 |[ごみで埋めた東京の夢の島は、なぜ「夢の島」という名前？](garbage-land-tokyo-bay/yumenoshima-name/video.mp4)|なぜ|[題](garbage-land-tokyo-bay/yumenoshima-name/title.md)・[概要](garbage-land-tokyo-bay/yumenoshima-name/description.txt)||
+|[四国の鉄道は、なぜ岡山の1本の線路に集まる？](geoai-routes/okayama/video.mp4)|なぜ|[題](geoai-routes/okayama/title.md)・[概要](geoai-routes/okayama/description.txt)|「日本でいちばん」とは言わない (在来線だけで数えると関門が 1 位)。駅の数は、300 m までの乗り換えをつなぎ、同じ乗換駅をまとめ、路面電車の停留場を含む。線路の本数は 2026 年 8 月の OSM の形。|
+|[九州新幹線は、なぜ海ぞいをやめて、山の中を通る？](geoai-routes/yatsushiro/video.mp4)|なぜ、新幹線|[題](geoai-routes/yatsushiro/title.md)・[概要](geoai-routes/yatsushiro/description.txt)|理由の出典は、路線選びを主導した本人の記事 1 つ。海ぞいの案の線は、在来線の形を借りた模式図。約 43 km は線の形から測った値で、営業キロではない。|
 |[大船観音は、なぜ23年間も未完成のままだった？](giant-statues/ofuna-kannon/video.mp4)|なぜ|[題](giant-statues/ofuna-kannon/title.md)・[概要](giant-statues/ofuna-kannon/description.txt)|『戦争で止まった』とする観光の紹介もある。寺の説明を採った|
 |[日本の巨大な大仏と観音は、なぜ1980年代に次々と建った？](giant-statues/statues-1980s/video.mp4)|なぜ|[題](giant-statues/statues-1980s/title.md)・[概要](giant-statues/statues-1980s/description.txt)|26 体のうち 10 体は年や高さが二次資料だけ。『日本に 26 体しか無い』とは言わない|
 |[日本の碁盤の目の街は、何割が真北を向いている？](grid-off-north/north-share/video.mp4)|数量|[題](grid-off-north/north-share/title.md)・[概要](grid-off-north/north-share/description.txt)|『街』は 1km 四方のます目で数えた。北は地図の上の真北で、方位磁針の北とは違う|

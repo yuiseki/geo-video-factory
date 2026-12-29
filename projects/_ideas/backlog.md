@@ -605,6 +605,8 @@ YouTube の検索 (2026-12-15) で、当たった先行が無いことを先に�
 
 ## GeoAI の分析から選んだ 3 問 (2026-12-30)
 
+九州新幹線と岡山は、ショートを作った ([geoai-routes](geoai-routes/README.md))。宇都宮はまだ作っていない。
+
 数字は GeoAI-master-skills の深掘り (`projects/_video/deep-b2-b1-a3-2026-12/report.md`) から。線は国土数値情報 鉄道 N02-25。線データの GeoJSON も同じ所にある。
 
 - **九州新幹線は、なぜ海沿いをやめて、山の中を通る？** (新八代〜新水俣)
