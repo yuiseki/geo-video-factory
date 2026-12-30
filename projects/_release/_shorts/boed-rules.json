@@ -4,6 +4,7 @@
   "sr_floor": 0.85,
   "rare": {"tags": ["道すじ", "新幹線"], "per_day": 4},
   "skip": [
+    "rail-chuo/sobu-ryogoku",
     "if-all-planned-shinkansen/naruto-bridge",
     "national-routes-in-order/route58-sea",
     "meiji-big-cities/kawasaki-post-town",

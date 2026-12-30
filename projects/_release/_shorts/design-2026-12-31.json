@@ -1,0 +1,237 @@
+[
+  {
+    "order": 1,
+    "slug": "shin-sanyo/hiroshima",
+    "title": "山陽新幹線は、広島の手前で、なぜ南へ大きく回る？",
+    "time": "10:00",
+    "at": "2026-12-31T10:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじの理由は、トンネルの掘り方の話でも強い",
+      "theme": "広島の手前の遠回り",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "buildings-across-prefectures/takanohara",
+    "title": "イオンモール高の原は、なぜ京都府と奈良県の境にある？",
+    "time": "11:00",
+    "at": "2026-12-31T11:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "県境は、買い物の場所の話でも強い",
+      "theme": "県境の建物",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 3,
+    "slug": "shinkansen-detours/tohoku-borders",
+    "title": "東京から新青森まで、東北新幹線は県境を何回越える？",
+    "time": "12:00",
+    "at": "2026-12-31T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線と県境は、数を問う題でも強い",
+      "theme": "新幹線の県境の数",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "rail-chuo/chuo-moat",
+    "title": "中央線は、なぜ江戸城の堀にそって曲がる？",
+    "time": "13:00",
+    "at": "2026-12-31T13:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの理由は、東京の通勤の線でも、お堀の話でも強い",
+      "theme": "中央線とお堀",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "shin-kansai/nakaikemi",
+    "title": "北陸新幹線は、なぜ敦賀の手前で道すじを変えた？",
+    "time": "14:00",
+    "at": "2026-12-31T14:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじの理由は、道すじを変えた話でも強い",
+      "theme": "新幹線と湿地",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "old-west/saga",
+    "title": "長崎街道は、なぜ佐賀の町で18回も曲がる？",
+    "time": "15:00",
+    "at": "2026-12-31T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "昔の道の道すじは、九州の城下町でも強い",
+      "theme": "城下町の曲がり角",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "takamatsu-matsuyama/if-no-seto-bridge",
+    "title": "もしも瀬戸大橋が無かったら、高松から岡山まで車で何時間？",
+    "time": "16:00",
+    "at": "2026-12-31T16:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道路のもしもの話が強い",
+      "theme": "橋の無い四国",
+      "form": "もしも",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "もしも",
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "joetsu-loop/snow-tunnel",
+    "title": "小説『雪国』の長いトンネルの手前で、線路はなぜ1周する？",
+    "time": "18:00",
+    "at": "2026-12-31T18:00",
+    "features": {
+      "batch": "20261222-25-questions",
+      "theme": "在来線",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "rail-atlas/hokkaido",
+    "title": "北海道新幹線、新青森と新函館北斗は東西に何キロずれる？",
+    "time": "19:00",
+    "at": "2026-12-31T19:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじは、地図の思いこみを問う題でも強い",
+      "theme": "新幹線の東西のずれ",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 10,
+    "slug": "planned-shinkansen-stations/twelve-refused",
+    "title": "国鉄が断っていた新幹線の12の駅、そのあといくつできた？",
+    "time": "20:00",
+    "at": "2026-12-31T20:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線は、線路の形でなく駅の話でも強い",
+      "theme": "新幹線の駅と街",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": true,
+      "principles": [
+        "数量の問い",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  }
+]

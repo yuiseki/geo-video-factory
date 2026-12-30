@@ -65,7 +65,7 @@ Dj7ETeqAy54	季節,数
 nXZvnK8TDgY	道すじ,新幹線,鉄道,もしも,数
 QhgJtaIwhLg	道すじ,鉄道
 9ICWi5uNR6E	道すじ,鉄道,東京
-line-shapes/kyushu	道すじ,新幹線,鉄道,境目
+FpZsKoPEcDM	道すじ,新幹線,鉄道,境目
 D3j0KHMbMFA	道すじ,鉄道,東京
 line-shapes/hakodate	道すじ,鉄道
 longest-straight-rails/oyama	道すじ,鉄道
@@ -101,7 +101,7 @@ japan-sea-side-share/niigata-first	昔,逆転
 Wpr0fPBmSoQ	形,水,昔,東京
 muroto-missing-railway/muroto-gap	鉄道,昭和
 shinkansen-detours/tohoku-borders	新幹線,鉄道,境目,数
-shinkansen-detours/longest-gap	新幹線,鉄道,駅,数
+ZPtlOZWNG1g	新幹線,鉄道,駅,数
 REM1VjC65JE	水,もしも,東京,昔
 rivers-new-mouths/tone-river-mouth	水,昔,数
 rivers-new-mouths/tokachi-river-closed	水
@@ -177,7 +177,7 @@ snow-country/sapporo-snow	季節,数
 GJ8MVRXxAI0	道路,鉄道
 trivia-january/osaka	道すじ,鉄道,数
 trivia-january/kuwana	鉄道,数
-trivia-january/undersea	道路,境目,水,数
+iU_qivYOZ10	道路,境目,水,数
 trivia-january/kyoto	道すじ,鉄道,新幹線,数
 trivia-january/bridge	水,道路
 mL-_iTjn41w	駅,暮らし,鉄道
@@ -236,7 +236,7 @@ route-reasons/nakayama	道すじ,新幹線,鉄道
 route-reasons/sasebo	道すじ,新幹線,鉄道
 jiczgW7t5ac	駅,新幹線,鉄道,道すじ
 route-reasons/fukushima	駅,新幹線,鉄道
-route-curves/tokuyama	道すじ,新幹線,鉄道,駅
+QZoEGFWAFgQ	道すじ,新幹線,鉄道,駅
 route-curves/omagari	駅,新幹線,鉄道
 route-curves/omiya	道すじ,新幹線,鉄道,東京
 tokaido-ways/utsunoya	道すじ,道路,昔
@@ -245,7 +245,7 @@ Wq_gtjOfdXI	道すじ,道路,昔,水
 shin-tokai/numazu	道すじ,新幹線,鉄道
 shin-tokai/hamanako	道すじ,新幹線,鉄道,水
 shin-tokai/shinagawa	道すじ,新幹線,鉄道,東京
-shin-kansai/hamamatsu	道すじ,新幹線,鉄道,駅
+AK_xHuyQDxU	道すじ,新幹線,鉄道,駅
 shin-kansai/yamazaki	道すじ,新幹線,鉄道
 shin-kansai/nakaikemi	道すじ,新幹線,鉄道,水
 shin-sanyo/hiroshima	道すじ,新幹線,鉄道
@@ -256,16 +256,16 @@ shin-tohoku/saikyo	道すじ,新幹線,鉄道
 shin-tohoku/aomori	駅,新幹線,鉄道
 shin-north/seikan	道すじ,鉄道,水
 shin-north/chikushi	道すじ,新幹線,鉄道,水
-shin-north/sapporo	道すじ,新幹線,鉄道,街
+FCDBpRCHU90	道すじ,新幹線,鉄道,街
 old-sanyo/kobe	道すじ,道路,昔
 old-sanyo/bingo	道すじ,道路,昔,水
-old-sanyo/okayama	道すじ,道路,昔,城
+mS7qav4ME3I	道すじ,道路,昔,城
 old-west/hiroshima	道すじ,道路,昔,水
 old-west/saga	道すじ,道路,昔,城
 old-west/shiota	道すじ,道路,昔,水
 old-hokuriku/kurobe	道すじ,道路,昔,水
 old-hokuriku/oyashirazu	道すじ,道路,昔,水
-old-hokuriku/misaka	道すじ,道路,昔,富士山
+LXOA_YeBnHY	道すじ,道路,昔,富士山
 old-nakasen/omiya-plateau	道すじ,道路,昔
 old-nakasen/kiso-second-road	道すじ,道路,昔
 old-nakasen/kumano-fork	道すじ,道路,昔
@@ -275,10 +275,10 @@ rail-yamanote/yokosuka-kosugi	道すじ,鉄道,東京
 rail-metro/hibiya-curves	道すじ,鉄道,東京
 rail-metro/hanzomon-north	道すじ,鉄道,東京
 rail-metro/yurikamome-loop	道すじ,鉄道,東京,水
-rail-kansai/keihan-curves	道すじ,鉄道,昔
+DJZONyAnJPw	道すじ,鉄道,昔
 rail-kansai/osaka-terminals	道すじ,鉄道,駅
 rail-kansai/ashiya-river	道すじ,鉄道,水
-rail-private/seibu-shinjuku	道すじ,鉄道,駅,東京
+HycJsPK_fI4	道すじ,鉄道,駅,東京
 rail-private/keisei-ueno	道すじ,鉄道,東京
 rail-private/sotetsu-yokohama	道すじ,鉄道,駅
 rail-chuo/chuo-moat	道すじ,鉄道,東京,水
