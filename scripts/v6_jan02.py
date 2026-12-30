@@ -12,7 +12,7 @@ from PIL import Image, ImageFilter
 from thumbnail_v5 import stamp
 from v6_dec28 import DEEP, sea, words
 
-SLUG = "2027-01/2027-01-02-muroto-missing-railway"
+SLUG = "2027-01/2027-01-05-muroto-missing-railway"
 BODY = v51.ROOT / "projects/2026/12/26/muroto-missing-railway/body"
 LINE = (255, 255, 255)
 GAP = (255, 40, 24)

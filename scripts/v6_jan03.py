@@ -12,7 +12,7 @@ from PIL import Image, ImageFilter
 from thumbnail_v5 import stamp
 from v6_dec28 import sea, words
 
-SLUG = "2027-01/2027-01-03-shinkansen-towns-growth"
+SLUG = "2027-01/2027-01-06-shinkansen-towns-growth"
 BODY = v51.ROOT / "projects/2026/12/26/shinkansen-towns-growth/body"
 DARK = (16, 20, 26)
 UP, DOWN = (70, 200, 255), (255, 60, 40)
