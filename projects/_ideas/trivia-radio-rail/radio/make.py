@@ -21,7 +21,7 @@ API = os.getenv("VOICEVOX_URL", "http://localhost:50021")
 RATE, SPEAKER = 24000, 2
 SPEEDS = {"normal": (1.0, 1.0), "slow": (0.85, 1.4)}  # 話す速さ、間の倍率
 GAP = 0.35  # セリフの間 (秒)
-ORDER = {"first": ["kanmon", "hottoyuda", "nagoya9"], "sounds": ["crossing", "shinjuku", "birds"]}  # 続けて聴く組
+ORDER = {"opening": ["maibara", "hokuriku", "marunouchi", "kanmon"], "first": ["kanmon", "hottoyuda", "nagoya9"], "sounds": ["crossing", "shinjuku", "birds"]}  # 続けて聴く組
 
 
 def load(text):
