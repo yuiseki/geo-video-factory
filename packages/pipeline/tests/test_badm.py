@@ -537,7 +537,26 @@ class ReportTests(unittest.TestCase):
         self.assertIn("目標までのペース", text)
         self.assertIn("公開の順番", text)
         self.assertIn("企画の候補", text)
+        self.assertIn("高評価とコメント", text)
         self.assertNotIn("|", text)
+
+    def test_viewer_reactions_are_counted_per_thousand_views(self) -> None:
+        from audience.report import reactions
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        data = _write_data(Path(tmp.name), [
+            {"id": "S1", "format": "short", "published_at": "2026-12-12T18:00:00+09:00", "title": "米原"},
+            {"id": "S2", "format": "short", "published_at": "2026-12-13T18:00:00+09:00", "title": "大宮"},
+            {"id": "S3", "format": "short", "published_at": "2026-12-13T18:00:00+09:00", "title": "反応が欠測"},
+            {"id": "L1", "format": "long", "published_at": "2026-12-13T18:00:00+09:00", "title": "長尺"},
+        ], {"S1": {"views": 3000, "likes": 9, "comments": 6}, "S2": {"views": 1000, "likes": 1, "comments": 0},
+            "S3": {"views": 5000}, "L1": {"views": 200, "likes": 0, "comments": 0}})
+        text = "\n".join(reactions(data))
+        self.assertIn("ショート 2 本: 高評価 10 件 (1,000 再生あたり 2.5 件)、コメント 6 件 (1 本に付いた)", text)
+        self.assertIn("長尺 1 本: 高評価 0 件 (1,000 再生あたり 0.0 件)、コメント 0 件 (0 本に付いた)", text)
+        self.assertIn("米原 (ショート): コメント 6 件、高評価 9 件、再生 3000 回", text)
+        self.assertNotIn("大宮 (", text)
+        self.assertNotIn("欠測 (", text)
 
     def test_missing_data_dir_is_a_usage_error(self) -> None:
         self.assertEqual(badm.main(["--data", "/nonexistent/badm"]), 2)

@@ -38,6 +38,35 @@ METRIC_NAMES = {
 STATUS_NAMES = {"delivered": "100回以上", "undelivered": "100回未満", "pending": "判定待ち (公開から 1 時間未満)"}
 
 
+def reactions(data: Data, top: int = 5) -> list[str]:
+    """Likes and comments per format, and the videos people wrote the most about.
+
+    Counts are the larger of Studio and the public page. For reference only: nothing is decided by it.
+    """
+    lines = ["## 高評価とコメント (公開後累積、参考値)", ""]
+    known = []
+    for fmt, name in (("short", "ショート"), ("long", "長尺")):
+        rows = [
+            (data.videos[vid].get("title", vid), name, v)
+            for vid, v in data.latest.videos.items()
+            if data.videos.get(vid, {}).get("format") == fmt and v.get("views") and "likes" in v and "comments" in v
+        ]
+        if not rows:
+            continue
+        known += rows
+        views, likes, comments = (sum(v[k] for _, _, v in rows) for k in ("views", "likes", "comments"))
+        lines.append(
+            f"- {name} {len(rows)} 本: 高評価 {likes:.0f} 件 (1,000 再生あたり {1000 * likes / views:.1f} 件)、"
+            f"コメント {comments:.0f} 件 ({sum(v['comments'] > 0 for _, _, v in rows)} 本に付いた)"
+        )
+    for title, name, v in sorted(known, key=lambda r: -r[2]["comments"])[:top]:
+        if v["comments"]:
+            lines.append(
+                f"- {title} ({name}): コメント {v['comments']} 件、高評価 {v['likes']} 件、再生 {v['views']} 回"
+            )
+    return lines + [""]
+
+
 def report(data: Data, seed: int | None = None, draws: int = 2000) -> str:
     post = posteriors(data)
     ch = data.latest.channel
@@ -85,6 +114,7 @@ def report(data: Data, seed: int | None = None, draws: int = 2000) -> str:
         )
     lines.append("")
 
+    lines += reactions(data)
     lines += overview(data)
     lines += ["## Studio 最新の Shorts 実測値（公開後累積）", ""]
     if data.snapshots:
