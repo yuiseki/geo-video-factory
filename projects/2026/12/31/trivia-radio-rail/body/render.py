@@ -247,6 +247,10 @@ def shade():
     return Image.fromarray((a * 255).astype(np.uint8))
 
 
+def credit(slug):
+    return "地形：地理院タイル ／ 線路：国土数値情報 ／ 川と湖：© OpenStreetMap contributors"
+
+
 def frame(slug, hidden=False):
     """字幕の無い画面。hidden なら、答えになる場所の名前と印を隠す。"""
     i = make.ALL.index(slug)
@@ -268,7 +272,7 @@ def frame(slug, hidden=False):
             size -= 1
         d.text((72, y + 22), SCENES[slug][0], SOFT, font(size))
     if SCENES[slug][2] and not hidden:
-        d.text((W - 24, SUB - 16), "地形：地理院タイル ／ 線路：国土数値情報 ／ 川と湖：© OpenStreetMap contributors", SOFT, font(22), anchor="rs", stroke_width=3, stroke_fill=BG)
+        d.text((W - 24, SUB - 16), credit(slug), SOFT, font(22), anchor="rs", stroke_width=3, stroke_fill=BG)
     for j in range(50):  # 何話目かを示す点
         x = 72 + j * (W - 144) / 49
         r = 9 if j == i else 5
@@ -280,7 +284,7 @@ def subtitle(im, line):
     im, msg = im.copy(), shown(line)
     d = ImageDraw.Draw(im)
     size = 58
-    while len(rows := wrap(msg, font(size), W - 200)) > 2:
+    while len(rows := wrap(msg, font(size), W - 200)) > 2 or len(rows) == 2 and len(rows[1]) < 5:  # 2 行目に「た。」だけを残さない
         size -= 2
     for k, row in enumerate(rows):
         d.text((W / 2, (SUB + 1024) / 2 + (k - (len(rows) - 1) / 2) * size * 1.42), row, WHITE, font(size), anchor="mm")

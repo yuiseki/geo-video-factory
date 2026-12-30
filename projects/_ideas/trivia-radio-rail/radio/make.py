@@ -16,18 +16,12 @@ import numpy as np
 import requests
 from scipy.io import wavfile
 
-HERE = Path(__file__).parent
+HERE = Path(os.getenv("RADIO_DIR", Path(__file__).parent))  # 話の置き場。道路の回は ../../trivia-radio-road/radio
 API = os.getenv("VOICEVOX_URL", "http://localhost:50021")
 RATE, SPEAKER = 24000, 2
 SPEEDS = {"normal": (1.0, 1.0), "slow": (0.85, 1.4)}  # 話す速さ、間の倍率
 GAP = 0.35  # セリフの間 (秒)
-ALL = """
-maibara hokuriku marunouchi kanmon ibaraki hottoyuda omagari nozoki aomori seikan
-iwami goto nagoya9 yatomi ujiyamada shika-fumikiri kame shika-iron oshimizu nakayama
-crossing birds shinjuku seibu chuo keisei joban hibiya yurikamome umishibaura
-yokohama shinyoko sotetsu kosugi shinagawa omiya nozomi numazu hamamatsu hamanako
-omori shiteguri incline sosui sakibashiri keihan yamazaki shinosaka ashiya inu
-""".split()  # 本編の並び。となり合う話は、場所か言葉でつながる
+ALL = [r.split("\t")[0] for r in (HERE / "sources.tsv").read_text().splitlines()[1:]]  # 本編の並びは sources.tsv の順。となり合う話は、場所か言葉でつながる
 ORDER = {"opening": ALL[:4], "all": ALL}  # 続けて聴く組
 
 
