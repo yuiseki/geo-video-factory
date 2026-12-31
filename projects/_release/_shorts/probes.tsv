@@ -1,6 +1,5 @@
 動画	題材	仮説
 bridged-islands/awaji-island	橋の架かった島	島の決まりごとの話が強い
-capital-not-largest/mie-name	県の名前	県の名前の由来の話が強い
 castle-view/roads-from-keep	天守から見える地面	お城からの眺めは、城下町の話でも強い
 coastline-walk/nagasaki-coast	海岸線の長さ	小さな県が北海道に勝つ、地図の逆転の話が強い
 cross-honshu-canal/nagoya-tsuruga-canal	本州を横切る運河	造られなかった水の道のもしもが強い
@@ -25,7 +24,6 @@ line-shapes/tomei	高速道路の2つのルート	道すじの話は、高速道
 line-shapes/tsuruga	上りだけの輪	片方の向きだけが1周する線路の話が強い
 longest-road-tunnels/just-under-5000	道路のトンネル	道路の決まりごとの話が強い
 longest-straight-rails/muroran	線路の日本一	まっすぐな線路は、数を問う題でも強い
-longest-straight-rails/oyama	2つの線路の形	同じ駅から出る線の、形の違いの話が強い
 railways-never-opened/takamori-tunnel-water	列車の来ないトンネル	走らなかった鉄道の、いまの使い道の話が強い
 resort-condo-towns/yuzawa-atami	バブルの街	バブルの頃にできた街の、いまの話が強い
 rivers-new-mouths/tone-river-mouth	川の流れの引っ越し	川の道すじが動いた話が強い
@@ -38,10 +36,7 @@ urban-voids/itami-green	街の空き地	地図で目立つ、街の中の空き�
 vanished-lakes/big-lakes-gone	消えた湖	地図から消えた水の話が強い
 yamaguchi-no-big-city/shimonoseki-strait	大都市の無い県	あるはずの大都市が無いという話が強い
 why-routes/iiyama	北陸新幹線の選ばれなかった案	通らなかった別の案との比べは、道すじのなぜを強くする
-rail-atlas/enoden	まっすぐに伸ばした線路	道すじの話は、線路を伸ばして数を問う題でも強い
 line-shapes/tatsuno	遠回りの本線	まっすぐ行けない理由の話が強い
 trivia-january/ginza	地下鉄の2本の道すじ	東京の道すじは、同じ駅の間の2つの線を比べる題でも強い
 vanished-ferries/seto-ferry	橋とフェリー	橋や船の、交通の移り変わりの話が強い
-sleep-geo-trivia-100/donbei	東と西の味	東と西の境目は、食べ物でも強い
-vanished-airports/oita-straight-river	川の形	形の話は、交通でない川でも強い
 yamanote-stations-in-fields/yamanote-outside	山手線の駅の昔	山手線は、線の形でなく駅の昔の話でも強い

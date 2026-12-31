@@ -1,19 +1,19 @@
 # ショート動画のストックの台帳
 
-2026-12-31 19:00 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-31 18:04 の記録による。
+2026-12-31 20:16 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-31 20:03 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|338|
+|完成、公開日なし (いつでも出せる)|328|
 |完成、1 月の建物 3D の比較用|8|
-|完成、公開日あり|1|
-|完成、予定の時刻を過ぎて公開の記録が無い|1|
+|完成、公開日あり|10|
+|完成、予定の時刻を過ぎて公開の記録が無い|0|
 |問い、数字は確認済み (次に作れる)|12|
 |問い、計算し直しが要る|34|
 
-ほかに、公開済み 121 本、出さないと決めた 1 本。
+ほかに、公開済み 123 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (338 本)
+## 完成、公開日なし (328 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -28,14 +28,12 @@
 |[海を埋めて造った日本の人工島には、何人が住んでいる？](artificial-islands/island-people/video.mp4)|数量|[題](artificial-islands/island-people/title.md)・[概要](artificial-islands/island-people/description.txt)||
 |[神戸の海に人工島を造るため、高倉山は何メートル削る計画だった？](artificial-islands/kobe-mountain/video.mp4)|数量|[題](artificial-islands/kobe-mountain/title.md)・[概要](artificial-islands/kobe-mountain/description.txt)|140mは計画の数字。土の行き先を島と1対1で結ばない。|
 |[北九州市の真ん中に、なぜ国境の石がある？](borders/border-stone/video.mp4)|なぜ|[題](borders/border-stone/title.md)・[概要](borders/border-stone/description.txt)||
-|[札幌の碁盤の目は、なぜ真北から10度傾いている？](borders/sapporo-grid/video.mp4)|なぜ|[題](borders/sapporo-grid/title.md)・[概要](borders/sapporo-grid/description.txt)||
 |[明石海峡大橋が開いたのに、なぜ淡路島の一部は17年も「離島」のままだった？](bridged-islands/awaji-island/video.mp4)|なぜ|[題](bridged-islands/awaji-island/title.md)・[概要](bridged-islands/awaji-island/description.txt)|与島などの指定は2026年4月の一覧の値。公開の前に、新しい一覧があれば見る。|
 |[淡路島のように橋で本土とつながった島は、日本にいくつある？](bridged-islands/bridged-count/video.mp4)|数量|[題](bridged-islands/bridged-count/title.md)・[概要](bridged-islands/bridged-count/description.txt)||
 |[もしも実現しなかった合併が全部まとまっていたら、市町村はいくつ？](broken-mergers-map/how-many-cities/video.mp4)|もしも、数量|[題](broken-mergers-map/how-many-cities/title.md)・[概要](broken-mergers-map/how-many-cities/description.txt)|1,718 は、東京 23 区と北方領土の村を入れない市町村の数。|
 |[もしも実現しなかった合併が全部まとまっていたら、日本一広い市は？](broken-mergers-map/widest-city/video.mp4)|もしも|[題](broken-mergers-map/widest-city/title.md)・[概要](broken-mergers-map/widest-city/description.txt)|仮説 G3。面積は 2000 年の国勢調査の表の値。国土地理院の公表値とは少しずれる。|
 |[地図で県境をまたぐ建物133棟、本当にまたぐのは何棟？](buildings-across-prefectures/border-buildings/video.mp4)|数量|[題](buildings-across-prefectures/border-buildings/title.md)・[概要](buildings-across-prefectures/border-buildings/description.txt)||
 |[福島県の県庁は、なぜ郡山市へ移らなかった？](capital-not-largest/fukushima-vote/video.mp4)|なぜ|[題](capital-not-largest/fukushima-vote/title.md)・[概要](capital-not-largest/fukushima-vote/description.txt)|仮説 H。人口の順位は2025年国勢調査。|
-|[県庁は津市にあるのに、なぜ「津県」ではなく三重県？](capital-not-largest/mie-name/video.mp4)|なぜ|[題](capital-not-largest/mie-name/title.md)・[概要](capital-not-largest/mie-name/description.txt)|仮説 H|
 |[県庁のある街の駅が、県で1番ではない県はいくつある？](capital-station-not-busiest/capital-not-top/video.mp4)|数量|[題](capital-station-not-busiest/capital-not-top/title.md)・[概要](capital-station-not-busiest/capital-not-top/description.txt)|2024 年度の値。公開のときに新しい年度のデータが出ていれば、県の数を見直す。茨城は数え方で入れ替わる|
 |[千葉駅は、千葉県で何番目に客が多い駅？](capital-station-not-busiest/chiba-fifth/video.mp4)|数量|[題](capital-station-not-busiest/chiba-fifth/title.md)・[概要](capital-station-not-busiest/chiba-fifth/description.txt)|2024 年度の値。公開のときに新しい年度のデータが出ていれば、順位を見直す|
 |[愛媛の松山には、なぜ松山駅と松山市駅がある？](capital-station-not-busiest/two-matsuyama/video.mp4)|なぜ|[題](capital-station-not-busiest/two-matsuyama/title.md)・[概要](capital-station-not-busiest/two-matsuyama/description.txt)||
@@ -143,7 +141,6 @@
 |[日本でいちばん長い道路トンネルは、なぜ山でなく東京にある？](longest-road-tunnels/longest-in-tokyo/video.mp4)|なぜ|[題](longest-road-tunnels/longest-in-tokyo/title.md)・[概要](longest-road-tunnels/longest-in-tokyo/description.txt)|東京外環の工事中の区間が開通すると、順位が変わるかもしれない。公開の前に確かめる。|
 |[福島と山形を結ぶトンネルは、なぜどんどん低い所へ移った？](longest-road-tunnels/lower-each-time/video.mp4)|なぜ|[題](longest-road-tunnels/lower-each-time/title.md)・[概要](longest-road-tunnels/lower-each-time/description.txt)||
 |[日本でいちばん長いまっすぐな線路は、何キロ続く？](longest-straight-rails/muroran/video.mp4)|数量|[題](longest-straight-rails/muroran/title.md)・[概要](longest-straight-rails/muroran/description.txt)||
-|[栃木県の小山駅から出る2つの線は、なぜ片方だけ曲がっている？](longest-straight-rails/oyama/video.mp4)|なぜ|[題](longest-straight-rails/oyama/title.md)・[概要](longest-straight-rails/oyama/description.txt)|小山は「おやま」。|
 |[国が造っている途中の国道は、ふつう何年目？](longest-unfinished-road/median-twenty/video.mp4)|数量|[題](longest-unfinished-road/median-twenty/title.md)・[概要](longest-unfinished-road/median-twenty/description.txt)|年度が替わると何年目かが1つ増える。|
 |[まだ全部つながっていない国道、いちばん長いのは何年目？](longest-unfinished-road/sixty-two-years/video.mp4)|数量|[題](longest-unfinished-road/sixty-two-years/title.md)・[概要](longest-unfinished-road/sixty-two-years/description.txt)|年度が替わると何年目かが1つ増える。西広島バイパスの工事の進みと、ほかの古い事業が見つかっていないかを、公開の前に確かめる。|
 |[長野県に完成したトンネルは、なぜ車が通れない？](longest-unfinished-road/tunnel-waiting/video.mp4)|なぜ|[題](longest-unfinished-road/tunnel-waiting/title.md)・[概要](longest-unfinished-road/tunnel-waiting/description.txt)|稲荷山トンネルがまだ通れないことを、公開の直前に必ず確かめる。開通していたら出さない。|
@@ -191,7 +188,6 @@
 |[千葉駅から安房鴨川駅、東西のずれは何キロ？](rail-atlas/boso/video.mp4)|数量|[題](rail-atlas/boso/title.md)・[概要](rail-atlas/boso/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
 |[中央線で新宿から甲府へ、南北には何キロ移動する？](rail-atlas/chuo/video.mp4)|数量|[題](rail-atlas/chuo/title.md)・[概要](rail-atlas/chuo/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
 |[横浜駅と鳥取駅、南北には何キロ離れている？](rail-atlas/coast/video.mp4)|数量|[題](rail-atlas/coast/title.md)・[概要](rail-atlas/coast/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
-|[江ノ電の線路をまっすぐ伸ばすと、鎌倉を何キロ通り過ぎる？](rail-atlas/enoden/video.mp4)|数量|[題](rail-atlas/enoden/title.md)・[概要](rail-atlas/enoden/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
 |[函館駅から青森と札幌、直線で何キロ違う？](rail-atlas/ferry/video.mp4)|数量|[題](rail-atlas/ferry/title.md)・[概要](rail-atlas/ferry/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
 |[函館から小樽回りで札幌へ、線路は直線の何倍？](rail-atlas/hakodate/video.mp4)|数量|[題](rail-atlas/hakodate/title.md)・[概要](rail-atlas/hakodate/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
 |[東京駅から新潟駅と名古屋駅、距離の差は何キロ？](rail-atlas/inland/video.mp4)|数量|[題](rail-atlas/inland/title.md)・[概要](rail-atlas/inland/description.txt)|駅の位置は代表点。直線距離は測地線の長さ。|
@@ -220,7 +216,6 @@
 |[横須賀線は、なぜ品川から武蔵小杉へ遠回りする？](rail-yamanote/yokosuka-kosugi/video.mp4)|なぜ|[題](rail-yamanote/yokosuka-kosugi/title.md)・[概要](rail-yamanote/yokosuka-kosugi/description.txt)|「約3キロ長い」は線から測った数。「武蔵小杉の客のため」とは言わない|
 |[東海道新幹線は静岡空港の下を通るのに、なぜ駅が無い？](rails/airport-station/video.mp4)|なぜ、新幹線|[題](rails/airport-station/title.md)・[概要](rails/airport-station/description.txt)||
 |[山陽新幹線のそばには、なぜ東海道新幹線の10倍のため池がある？](rails/pond-line/video.mp4)|なぜ、新幹線|[題](rails/pond-line/title.md)・[概要](rails/pond-line/description.txt)||
-|[昔の遊園地は、なぜ私鉄の駅のそばに多かった？](railway-amusement-parks/parks-by-rail/video.mp4)|なぜ|[題](railway-amusement-parks/parks-by-rail/title.md)・[概要](railway-amusement-parks/parks-by-rail/description.txt)|36は全国の総数ではない。駅から歩けることが数える条件に入っている。1935年の37社は、会社が届け出た仕事の名で、開いていた証明ではない。|
 |[国の鉄道の連絡船が走った航路は16、JRの船が残るのはいくつ？](railway-ferries/jr-ferry/video.mp4)|数量|[題](railway-ferries/jr-ferry/title.md)・[概要](railway-ferries/jr-ferry/description.txt)|公開の前に、JR の船が宮島だけであることを確かめ直す。|
 |[関門海峡の連絡船は、青函連絡船の何倍の人を運んだ？](railway-ferries/kanmon-ferry/video.mp4)|数量|[題](railway-ferries/kanmon-ferry/title.md)・[概要](railway-ferries/kanmon-ferry/description.txt)||
 |[線路の土台まで造ったのに、列車が走らなかった鉄道は全部で何キロ？](railways-never-opened/never-ran-total/video.mp4)|数量|[題](railways-never-opened/never-ran-total/title.md)・[概要](railways-never-opened/never-ran-total/description.txt)|長さの約3割（5本、57.6キロ）は二次資料だけ。「約200キロ」には必ず「調べられた範囲で」を付ける。|
@@ -247,13 +242,11 @@
 |[同じ名前なのに遠く離れた駅、全国にいくつある？](same-name-far-stations/far-twins/video.mp4)|数量|[題](same-name-far-stations/far-twins/title.md)・[概要](same-name-far-stations/far-twins/description.txt)|数は 2025 年末の時点。公開のときに、2026 年の開業と廃止で変わっていないかを見る|
 |[漢字は同じ「柏原」駅、読み方はいくつある？](same-name-far-stations/kashiwa-hara/video.mp4)|数量|[題](same-name-far-stations/kashiwa-hara/title.md)・[概要](same-name-far-stations/kashiwa-hara/description.txt)|3 駅の読みは、公開の前に各社の駅の案内でもう一度見る。『汽車の窓から』の引用は自動の読み取りなので、国立国会図書館の画像 (コマ 187) で確かめる|
 |[札幌の白石駅は、なぜ宮城の白石駅と同じ名前？](same-name-far-stations/two-shiroishi/video.mp4)|なぜ|[題](same-name-far-stations/two-shiroishi/title.md)・[概要](same-name-far-stations/two-shiroishi/description.txt)||
-|[東海道新幹線は、なぜ山崎で阪急電車とぴったり並ぶ？](shin-kansai/yamazaki/video.mp4)|なぜ、新幹線|[題](shin-kansai/yamazaki/title.md)・[概要](shin-kansai/yamazaki/description.txt)|約 3.8 km は阪急の記事の値で、線から測ると、間が 40 m より狭い所が約 4 km。地図では、重なって見えないので、阪急の線を少し山側へずらしている。国道の線は描いていない。借りた時期は記事で食い違うので、年は言わない。|
 |[九州新幹線は、なぜ博多を出てすぐ急な坂を登る？](shin-north/chikushi/video.mp4)|なぜ、新幹線|[題](shin-north/chikushi/title.md)・[概要](shin-north/chikushi/description.txt)|line-shapes/kyushu (なぜ佐賀県に入ってまた福岡県に戻る？) と同じ場所だが、中身は坂と水だけで、県境の話はしない。水が減らなかったとは言わない (日経BPに、川の流量が減った所があると書いてある)。五ケ山ダムは資料の4つに入っていないので描かない。|
 |[青函トンネルは、なぜ津軽海峡のいちばん狭い所を通らない？](shin-north/seikan/video.mp4)|なぜ|[題](shin-north/seikan/title.md)・[概要](shin-north/seikan/description.txt)|why-routes/seikan (青函トンネルは、なぜ大間のある東側を通らなかった？) と、問いも答えもほぼ同じ。両方を出すなら間を空ける。41 km と約 36 km は 1964 年に比べた値で、できたトンネルの 53.85 km ではない。船の事故の話はしない。|
 |[山陽新幹線は、なぜ炭鉱の跡が残る筑豊を横切る？](shin-sanyo/chikuho/video.mp4)|なぜ、新幹線|[題](shin-sanyo/chikuho/title.md)・[概要](shin-sanyo/chikuho/description.txt)|炭田の範囲は資料に無いので、地図に塗らない。「まっすぐ」と言い切らず「ほぼ直線」と言う。危険が続いているような言い方はしない。直線の道が最適とされたと直接書いているのは、応用地質の 1 本だけ。|
 |[山陽新幹線の海底トンネルは、なぜ在来線のトンネルと別の場所を通る？](shin-sanyo/kanmon/video.mp4)|なぜ、新幹線|[題](shin-sanyo/kanmon/title.md)・[概要](shin-sanyo/kanmon/description.txt)|地質だけが理由とは言わない。在来線のトンネルとの干渉を避けたという説は、筆者の想像と断ってあるので使わない。3 つの資料は、どれも国鉄か元国鉄の人が書いた物。|
 |[東北新幹線は、なぜ青森駅に入らない？](shin-tohoku/aomori/video.mp4)|なぜ、新幹線|[題](shin-tohoku/aomori/title.md)・[概要](shin-tohoku/aomori/description.txt)|「市民が追い出した」「土地が安いから」とは言わない。「技術的に不可能」は当時の国鉄の見方で、県の資料は「不可能に近い」。約 3.5 km は 2 つの駅の間の直線。|
-|[埼玉の新幹線は、なぜ地下でなく高架を走り、隣に埼京線がある？](shin-tohoku/saikyo/video.mp4)|なぜ、新幹線|[題](shin-tohoku/saikyo/title.md)・[概要](shin-tohoku/saikyo/description.txt)|速度の話はしない (route-curves/omiya と重なる)。「見返りだけで埼京線ができた」とは言わない。トンネルの計画の位置は目安。約 18 km は赤羽から大宮まで線の形から測った値で、東京都の区間を含む。|
 |[東北新幹線は、なぜ上野公園の下を通らない？](shin-tohoku/ueno/video.mp4)|なぜ、新幹線|[題](shin-tohoku/ueno/title.md)・[概要](shin-tohoku/ueno/description.txt)|理由を 1 つに決めつけない (国鉄は駅の新設、鉄道コムは都知事の反発と東京駅のホーム不足も挙げる)。1971 年の計画の線は模式図。深さと勾配は、使える資料が無いので言わない。|
 |[東海道新幹線は、なぜ浜名湖を南の端の近くで渡る？](shin-tokai/hamanako/video.mp4)|なぜ、新幹線|[題](shin-tokai/hamanako/title.md)・[概要](shin-tokai/hamanako/description.txt)|「ウナギのせい」と 1 つに絞らない。1 km 北の橋と補償金の話は東洋経済の記事だけなので、記事の名前を言う。いちばん南を渡るのは東海道線なので、新幹線を「いちばん南」と言わない。最初の計画の線は模式図で、地図には描かない。|
 |[東海道新幹線は、なぜ沼津の先で海から離れて山すそを通る？](shin-tokai/numazu/video.mp4)|なぜ、新幹線|[題](shin-tokai/numazu/title.md)・[概要](shin-tokai/numazu/description.txt)|「軟らかい地盤を完全に避けた」とは言わない。軟らかい地盤の色は、2 つの線路の間を塗った目安で、地質図ではない。|
@@ -265,7 +258,6 @@
 |[新幹線の「新」が付く21の駅、街の中心にあるのはいくつ？](shinkansen-station-offset/shin-stations/video.mp4)|数量、新幹線|[題](shinkansen-station-offset/shin-stations/title.md)・[概要](shinkansen-station-offset/shin-stations/description.txt)||
 |[新幹線の駅ができた90の街、人口が増えたのはいくつ？](shinkansen-towns-growth/ninety-towns/video.mp4)|数量、新幹線|[題](shinkansen-towns-growth/ninety-towns/title.md)・[概要](shinkansen-towns-growth/ninety-towns/description.txt)|仮説 E3。uub.jp の表の利用の決まりを、公開の前に確かめる。「新幹線に力が無い」とは言わない。|
 |[新幹線の駅がある福島県の西郷村、人口は何倍になった？](shinkansen-towns-growth/nishigo-village/video.mp4)|数量、新幹線|[題](shinkansen-towns-growth/nishigo-village/title.md)・[概要](shinkansen-towns-growth/nishigo-village/description.txt)|uub.jp の表の利用の決まりを、公開の前に確かめる。人が移ったとは言わない。|
-|[どん兵衛のつゆは、なぜ東日本と西日本で味が違う？](sleep-geo-trivia-100/donbei/video.mp4)|なぜ|[題](sleep-geo-trivia-100/donbei/title.md)・[概要](sleep-geo-trivia-100/donbei/description.txt)||
 |[東京スカイツリーの高さは、なぜ634メートル？](sleep-geo-trivia-100/skytree-634/video.mp4)|なぜ|[題](sleep-geo-trivia-100/skytree-634/title.md)・[概要](sleep-geo-trivia-100/skytree-634/description.txt)||
 |[夏至の東京で、太陽は何度の高さまで昇る？](sleep-geo-trivia-100/summer-sun/video.mp4)|数量|[題](sleep-geo-trivia-100/summer-sun/title.md)・[概要](sleep-geo-trivia-100/summer-sun/description.txt)||
 |[坂で有名な函館市、急な坂の道は何パーセント？](slope-towns/hakodate-flat/video.mp4)|数量|[題](slope-towns/hakodate-flat/title.md)・[概要](slope-towns/hakodate-flat/description.txt)||
@@ -318,7 +310,6 @@
 |[「台」の付く町は、何割が周りより高い所にある？](valley-place-names/dai-names/video.mp4)|数量|[題](valley-place-names/dai-names/title.md)・[概要](valley-place-names/dai-names/description.txt)|最後の問いの答えは、およそ5割。|
 |[「谷」の付く町は、なぜ「台」の付く町より標高が高い？](valley-place-names/tani-names/video.mp4)|なぜ|[題](valley-place-names/tani-names/title.md)・[概要](valley-place-names/tani-names/description.txt)||
 |[石垣島の昔の空港は、なぜ短い滑走路でもジェット機が飛べた？](vanished-airports/ishigaki-short-runway/video.mp4)|なぜ|[題](vanished-airports/ishigaki-short-runway/title.md)・[概要](vanished-airports/ishigaki-short-runway/description.txt)||
-|[大分市の裏川は、なぜ1キロあまりもまっすぐ流れている？](vanished-airports/oita-straight-river/video.mp4)|なぜ|[題](vanished-airports/oita-straight-river/title.md)・[概要](vanished-airports/oita-straight-river/description.txt)|仮説 A3。裏川の付け替えの年と工事の資料は見つかっていない。動画では、掘った年と、掘った理由を言っていない。|
 |[1950年の後楽園球場は、いくつの球団のホームだった？](vanished-ballparks/korakuen-five/video.mp4)|数量|[題](vanished-ballparks/korakuen-five/title.md)・[概要](vanished-ballparks/korakuen-five/description.txt)|「どこでも都心から離れた」とは言わない。関西は 1952 年 11.8、2026 年 8.3 キロ。|
 |[甲子園球場の北に、なぜもう1つプロ野球の球場があった？](vanished-ballparks/koshien-twin/video.mp4)|なぜ|[題](vanished-ballparks/koshien-twin/title.md)・[概要](vanished-ballparks/koshien-twin/description.txt)|「真ん中だから選んだ」という資料は無い。位置は事実として言い、選んだ理由とは言わない。阪急の狙いも言わない。屋上の印は2009年の記事なので、公開の前に確かめる。|
 |[東京湾と大阪湾の海水浴場28か所、陸の中になったのはいくつ？](vanished-beaches/bays-beaches/video.mp4)|数量|[題](vanished-beaches/bays-beaches/title.md)・[概要](vanished-beaches/bays-beaches/description.txt)|「名簿に載る28か所」を外さない。湾にあった全部の海水浴場ではない。木更津の1か所は確かめられず、画では灰色。夏の前に出すのもよい。|
@@ -349,7 +340,6 @@
 |[近鉄の伊勢中川駅の北には、なぜ三角の線路がある？](why-shapes/nakagawa/video.mp4)|なぜ|[題](why-shapes/nakagawa/title.md)・[概要](why-shapes/nakagawa/description.txt)|engaru の最後の問いに答える。台風と洪水の話はしない。|
 |[島根県の木次線は、なぜ1キロあまり先の隣の駅まで6キロも走る？](why-shapes/sakane/video.mp4)|なぜ|[題](why-shapes/sakane/title.md)・[概要](why-shapes/sakane/description.txt)|shinkobe の最後の問いに答える。この区間は存廃の協議中 (2026-12)。出す前に、列車が走っていることを確かめる。|
 |[新神戸駅は、なぜ三ノ宮ではなく、トンネルとトンネルの間にある？](why-shapes/shinkobe/video.mp4)|なぜ|[題](why-shapes/shinkobe/title.md)・[概要](why-shapes/shinkobe/description.txt)|usui の最後の問いに答える。断層や地震の話はしない。|
-|[北陸新幹線は、なぜ高崎から軽井沢まで北へ大きく回る？](why-shapes/usui/video.mp4)|なぜ、新幹線|[題](why-shapes/usui/title.md)・[概要](why-shapes/usui/description.txt)|「それまでの最急の 2 倍」とは言わない (12‰は資料によって扱いがちがう)。軽井沢に駅を置いた政治の話はしない。|
 |[日本銀行の西日本で2番目の支店は、なぜ下関にできた？](yamaguchi-no-big-city/boj-shimonoseki/video.mp4)|なぜ|[題](yamaguchi-no-big-city/boj-shimonoseki/title.md)・[概要](yamaguchi-no-big-city/boj-shimonoseki/description.txt)|仮説 D|
 |[本州の西の玄関なのに、山口県にはなぜ大都市が無い？](yamaguchi-no-big-city/shimonoseki-strait/video.mp4)|なぜ|[題](yamaguchi-no-big-city/shimonoseki-strait/title.md)・[概要](yamaguchi-no-big-city/shimonoseki-strait/description.txt)|仮説 E|
 |[池袋駅は、なぜ目白駅の代わりにできた？](yamanote-stations-in-fields/ikebukuro-late/video.mp4)|なぜ|[題](yamanote-stations-in-fields/ikebukuro-late/title.md)・[概要](yamanote-stations-in-fields/ikebukuro-late/description.txt)|池袋に変わった理由は、豊島区の企画展の発表文だけで確かめた。図録か区史の本文を見られれば、言い方を強められる|
@@ -358,21 +348,28 @@
 |[700人以上が住むのに、なぜ子どもが1人もいない1キロ四方がある？](youngest-town/no-children-1km/video.mp4)|なぜ|[題](youngest-town/no-children-1km/title.md)・[概要](youngest-town/no-children-1km/description.txt)|仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。|
 |[日本でいちばん若い1キロ四方に住む人は、平均何歳？](youngest-town/youngest-1km/video.mp4)|数量|[題](youngest-town/youngest-1km/title.md)・[概要](youngest-town/youngest-1km/description.txt)|仮説 F|
 
-## 完成、公開日あり (1 本)
+## 完成、公開日あり (10 本)
 
 計画書で日時が決まっている動画です。
 
 |予定|タイトル|型|テキスト|覚え|
 |---|---|---|---|---|
-|12-31 20:00|[国鉄が断っていた新幹線の12の駅、そのあといくつできた？](planned-shinkansen-stations/twelve-refused/video.mp4)|数量、新幹線|[題](planned-shinkansen-stations/twelve-refused/title.md)・[概要](planned-shinkansen-stations/twelve-refused/description.txt)|12 の駅のうち、名前が会議録で確かめられたのは 11。語りは「少なくとも」。|
+|01-01 10:00|[札幌の碁盤の目は、なぜ真北から10度傾いている？](borders/sapporo-grid/video.mp4)|なぜ|[題](borders/sapporo-grid/title.md)・[概要](borders/sapporo-grid/description.txt)||
+|01-01 11:00|[北陸新幹線は、なぜ高崎から軽井沢まで北へ大きく回る？](why-shapes/usui/video.mp4)|なぜ、新幹線|[題](why-shapes/usui/title.md)・[概要](why-shapes/usui/description.txt)|「それまでの最急の 2 倍」とは言わない (12‰は資料によって扱いがちがう)。軽井沢に駅を置いた政治の話はしない。|
+|01-01 12:00|[どん兵衛のつゆは、なぜ東日本と西日本で味が違う？](sleep-geo-trivia-100/donbei/video.mp4)|なぜ|[題](sleep-geo-trivia-100/donbei/title.md)・[概要](sleep-geo-trivia-100/donbei/description.txt)||
+|01-01 13:00|[栃木県の小山駅から出る2つの線は、なぜ片方だけ曲がっている？](longest-straight-rails/oyama/video.mp4)|なぜ|[題](longest-straight-rails/oyama/title.md)・[概要](longest-straight-rails/oyama/description.txt)|小山は「おやま」。|
+|01-01 14:00|[県庁は津市にあるのに、なぜ「津県」ではなく三重県？](capital-not-largest/mie-name/video.mp4)|なぜ|[題](capital-not-largest/mie-name/title.md)・[概要](capital-not-largest/mie-name/description.txt)|仮説 H|
+|01-01 15:00|[東海道新幹線は、なぜ山崎で阪急電車とぴったり並ぶ？](shin-kansai/yamazaki/video.mp4)|なぜ、新幹線|[題](shin-kansai/yamazaki/title.md)・[概要](shin-kansai/yamazaki/description.txt)|約 3.8 km は阪急の記事の値で、線から測ると、間が 40 m より狭い所が約 4 km。地図では、重なって見えないので、阪急の線を少し山側へずらしている。国道の線は描いていない。借りた時期は記事で食い違うので、年は言わない。|
+|01-01 16:00|[大分市の裏川は、なぜ1キロあまりもまっすぐ流れている？](vanished-airports/oita-straight-river/video.mp4)|なぜ|[題](vanished-airports/oita-straight-river/title.md)・[概要](vanished-airports/oita-straight-river/description.txt)|仮説 A3。裏川の付け替えの年と工事の資料は見つかっていない。動画では、掘った年と、掘った理由を言っていない。|
+|01-01 18:00|[江ノ電の線路をまっすぐ伸ばすと、鎌倉を何キロ通り過ぎる？](rail-atlas/enoden/video.mp4)|数量|[題](rail-atlas/enoden/title.md)・[概要](rail-atlas/enoden/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+|01-01 19:00|[埼玉の新幹線は、なぜ地下でなく高架を走り、隣に埼京線がある？](shin-tohoku/saikyo/video.mp4)|なぜ、新幹線|[題](shin-tohoku/saikyo/title.md)・[概要](shin-tohoku/saikyo/description.txt)|速度の話はしない (route-curves/omiya と重なる)。「見返りだけで埼京線ができた」とは言わない。トンネルの計画の位置は目安。約 18 km は赤羽から大宮まで線の形から測った値で、東京都の区間を含む。|
+|01-01 20:00|[昔の遊園地は、なぜ私鉄の駅のそばに多かった？](railway-amusement-parks/parks-by-rail/video.mp4)|なぜ|[題](railway-amusement-parks/parks-by-rail/title.md)・[概要](railway-amusement-parks/parks-by-rail/description.txt)|36は全国の総数ではない。駅から歩けることが数える条件に入っている。1935年の37社は、会社が届け出た仕事の名で、開いていた証明ではない。|
 
-## 完成、予定の時刻を過ぎた (1 本)
+## 完成、予定の時刻を過ぎた (0 本)
 
 公開したばかりで記録がまだの物か、出していない物です。次の記録のあとに作り直すと分かります。
 
-|予定|タイトル|型|テキスト|覚え|
-|---|---|---|---|---|
-|12-31 19:00|[北海道新幹線、新青森と新函館北斗は東西に何キロずれる？](rail-atlas/hokkaido/video.mp4)|数量、新幹線|[題](rail-atlas/hokkaido/title.md)・[概要](rail-atlas/hokkaido/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
+ありません。
 
 ## 完成、1 月の建物 3D の比較用 (8 本)
 

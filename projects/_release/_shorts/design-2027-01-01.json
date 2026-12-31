@@ -1,0 +1,234 @@
+[
+  {
+    "order": 1,
+    "slug": "borders/sapporo-grid",
+    "title": "札幌の碁盤の目は、なぜ真北から10度傾いている？",
+    "time": "10:00",
+    "at": "2027-01-01T10:00",
+    "features": {
+      "batch": "20261226-themes",
+      "theme": "境目と街の成り立ち",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "why-shapes/usui",
+    "title": "北陸新幹線は、なぜ高崎から軽井沢まで北へ大きく回る？",
+    "time": "11:00",
+    "at": "2027-01-01T11:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじの理由は、坂をゆるめるために回る話でも強い",
+      "theme": "新幹線と峠",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 3,
+    "slug": "sleep-geo-trivia-100/donbei",
+    "title": "どん兵衛のつゆは、なぜ東日本と西日本で味が違う？",
+    "time": "12:00",
+    "at": "2027-01-01T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "東と西の境目は、食べ物でも強い",
+      "theme": "東と西の味",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "longest-straight-rails/oyama",
+    "title": "栃木県の小山駅から出る2つの線は、なぜ片方だけ曲がっている？",
+    "time": "13:00",
+    "at": "2027-01-01T13:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "同じ駅から出る線の、形の違いの話が強い",
+      "theme": "2つの線路の形",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "capital-not-largest/mie-name",
+    "title": "県庁は津市にあるのに、なぜ「津県」ではなく三重県？",
+    "time": "14:00",
+    "at": "2027-01-01T14:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "県の名前の由来の話が強い",
+      "theme": "県の名前",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "shin-kansai/yamazaki",
+    "title": "東海道新幹線は、なぜ山崎で阪急電車とぴったり並ぶ？",
+    "time": "15:00",
+    "at": "2027-01-01T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじの理由は、私鉄と並ぶ話でも強い",
+      "theme": "新幹線と私鉄が並ぶ所",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "vanished-airports/oita-straight-river",
+    "title": "大分市の裏川は、なぜ1キロあまりもまっすぐ流れている？",
+    "time": "16:00",
+    "at": "2027-01-01T16:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "形の話は、交通でない川でも強い",
+      "theme": "川の形",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "rail-atlas/enoden",
+    "title": "江ノ電の線路をまっすぐ伸ばすと、鎌倉を何キロ通り過ぎる？",
+    "time": "18:00",
+    "at": "2027-01-01T18:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの話は、線路を伸ばして数を問う題でも強い",
+      "theme": "まっすぐに伸ばした線路",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "shin-tohoku/saikyo",
+    "title": "埼玉の新幹線は、なぜ地下でなく高架を走り、隣に埼京線がある？",
+    "time": "19:00",
+    "at": "2027-01-01T19:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじの理由は、住む人の反対と通勤の線の話でも強い",
+      "theme": "新幹線と通勤の線",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 10,
+    "slug": "railway-amusement-parks/parks-by-rail",
+    "title": "昔の遊園地は、なぜ私鉄の駅のそばに多かった？",
+    "time": "20:00",
+    "at": "2027-01-01T20:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "なくなった遊園地は、私鉄の商売の話でも強い",
+      "theme": "駅と遊園地",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  }
+]
