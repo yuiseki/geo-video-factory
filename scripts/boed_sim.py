@@ -1,6 +1,6 @@
 """ショートの並べ方を、合成した視聴者の上で何度も試し、壊れ方を探す試験台。
 
-使い方: python3 scripts/boed_sim.py [--runs 40] [--jobs 8] [--scenarios 基準,疲れ] [--policies 今の方法,トンプソン]
+使い方: python3 scripts/boed_sim.py [--runs 40] [--jobs 8] [--scenarios 基準,疲れ] [--policies 前の方法,トンプソン]
 結果は tmp/.cache/boed-sim/ に置く。見方は projects/_release/_shorts/boed-sim.md。
 
 1 回の試行 = 1 つの世界で 30 日。毎晩、見えている値だけで信念を更新し、翌日の 10 本を在庫から選ぶ。
@@ -25,16 +25,10 @@ from scipy.special import ndtr, ndtri  # noqa: E402
 
 OUT = b.r.ROOT / "tmp/.cache/boed-sim"
 DAYS, PER_DAY, NEW_PER_DAY, PAST_PER_DAY = 30, 10, 10, 10
-LOW, CAP = core.EDGES[0], 50_000
-RULES = dict(per_day=PER_DAY, sr_floor=0.85, rare=dict(tags=["道すじ", "新幹線"], per_day=4), skip=[], before=[], needs=[], window={})
+LOW, CAP = core.EDGES[0], b.CAP
+RULES = dict(per_day=PER_DAY, sr_floor=0.85, rare=dict(tags=["道すじ", "新幹線"], per_day=4), caps=[dict(tags=["道すじ"], per_day=6)], skip=[], before=[], needs=[], window={})
 
-# 2026-12-31 に公開ページの 83 本で測った、48 時間の値までの足りない分 (log10、中央値)。強い回ほど後から伸びる。
-AGES = [20, 24, 28, 32, 37, 48]
-SHORT_OF = {"SR": [0.24, 0.18, 0.16, 0.08, 0.04, 0], "中": [0.09, 0.04, 0.03, 0.02, 0.01, 0], "N": [0.04, 0.04, 0.02, 0.01, 0.0, 0]}
-
-
-def deficit(age, z):
-    return float(np.interp(age, AGES, SHORT_OF["SR" if z >= 4 else "中" if z >= LOW else "N"]))
+deficit, patch = b.deficit, b.patch
 
 
 @dataclass(frozen=True)
@@ -217,10 +211,10 @@ POLICIES = {
     "トンプソン、10本とも同じ標本": Policy("ts_one"),
     "トンプソン": Policy("ts"),
     "学びだけの実験計画": Policy("eig"),
-    "今の方法": Policy("now"),
-    "今の方法、途中の値を使わない": Policy("now", "使わない"),
-    "今の方法、途中の値を補う": Policy("now", "補う"),
-    "今の方法、忘れる": Policy("now", "補う", 14),
+    "前の方法": Policy("now"),
+    "前の方法、途中の値を使わない": Policy("now", "使わない"),
+    "前の方法、途中の値を補う": Policy("now", "補う"),
+    "前の方法、忘れる": Policy("now", "補う", 14),
     "トンプソン、補う": Policy("ts", "補う"),
     "トンプソン、忘れる": Policy("ts", "補う", 14),
     "トンプソン、7日で忘れる": Policy("ts", "補う", 7),
@@ -228,13 +222,9 @@ POLICIES = {
     "トンプソン8本と学び2本": Policy("ts_eig", "補う", 14),
     "再生と学びの和、0.3": Policy("mix", "補う", 14, 0.3),
     "再生と学びの和、1": Policy("mix", "補う", 14, 1.0),
+    "本番のトンプソン": Policy("live", "補う", 28),
     "正解を知っている": Policy("oracle"),
 }
-
-
-def patch(value, age):
-    """途中の値に、同じ強さの回がふつう後から伸びる分を足す。強さは、足した後の値で決める。"""
-    return max(value + deficit(age, z) for z in (value, value + deficit(age, 4)))
 
 
 def evidence(world, night, last, pol):
@@ -282,14 +272,14 @@ def choose(world, day, pol, beta, sigma, waiting, rng):
     if pol.choose == "oracle":
         order = reward(world.mean(day), np.array(world.sigma)) * ~world.stop
         return take(world, lambda *_: order, day)
-    if pol.choose in ("now", "eig"):
+    if pol.choose in ("now", "eig", "live"):
         stock = world.stock(day)
         items = stock + waiting
         names = [world.name[i] for i in stock] + [f"wait{i}" for i in waiting]
         tags = {m: world.tags[i] for m, i in zip(names, items)}
         p = b.ranks(world.x[items], beta, sigma)
-        rules = RULES if pol.choose == "now" else RULES | {"sr_floor": 0}
-        got = b.roll(p, names, tags, rules, ["d"], {}, names[len(stock) :], seed=int(rng.integers(1 << 31)), worlds=64)
+        rules = RULES | {"sr_floor": 0} if pol.choose == "eig" else RULES
+        got = b.roll(p, names, tags, rules, ["d"], {}, names[len(stock) :], seed=int(rng.integers(1 << 31)), worlds=64, views=reward(beta @ world.x[items].T, sigma[:, None]) if pol.choose == "live" else None)
         at = dict(zip(names, items))
         return [at[s] for s in got.days["d"]]
     if pol.choose == "bucb":
@@ -383,7 +373,7 @@ def run(scenario, policy, seeds, days=DAYS, steps=400, burn=60):
 
 
 def summary(rows, best, base, now=None):
-    """rows、best (正解を知っている)、base (でたらめ)、now (今の方法) は、同じ世界の並び。"""
+    """rows、best (正解を知っている)、base (でたらめ)、now (前の方法) は、同じ世界の並び。"""
     v, top, low = (np.array([r["views"] for r in x]) for x in (rows, best, base))
     share = v / top
     more = share - np.array([r["views"] for r in now]) / top if now else np.zeros(len(v))
@@ -436,8 +426,8 @@ def main():
     table = {}
     for s in scenarios:
         full = {p: [w for c in seeds for w in got[s, p, c[0]]] for p in policies}
-        table[s] = {p: summary(full[p], full["正解を知っている"], full["でたらめ"], full.get("今の方法")) for p in policies}
-        print(f"\n{s}\n  正解比 (±標準誤差) 今の方法との差 悪い1割 でたらめ未満 SRの日 約束 続いて0本 残る誤差(10日目→最後) 同じ型 方法")
+        table[s] = {p: summary(full[p], full["正解を知っている"], full["でたらめ"], full.get("前の方法")) for p in policies}
+        print(f"\n{s}\n  正解比 (±標準誤差) 前の方法との差 悪い1割 でたらめ未満 SRの日 約束 続いて0本 残る誤差(10日目→最後) 同じ型 方法")
         for p, t in sorted(table[s].items(), key=lambda x: -x[1]["share"]):
             print(f"  {t['share']:.3f} ±{t['se']:.3f}  {t['more']:+.3f} ±{t['more_se']:.3f}  {t['bad']:.2f}  {t['below_random']:4.0%}  {t['sr_days']:4.0%} {t['promise']:4.0%}  {t['dry']:4.1f}日  {t['lost_early']:.3f}→{t['lost']:.3f}  {t['same']:.1f}  {p}")
     OUT.mkdir(parents=True, exist_ok=True)

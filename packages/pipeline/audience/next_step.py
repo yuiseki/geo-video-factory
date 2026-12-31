@@ -58,26 +58,30 @@ def one_format_prior(tags: int) -> Prior:
     return Prior(np.r_[3.0, np.zeros(tags)], np.r_[0.5, np.full(tags, np.nan)], np.r_[-1, np.zeros(tags)].astype(int))
 
 
-def fit_groups(x, y, prior: Prior, noise, low, draws=6000, burn=1000, seed=1) -> Fit:
-    """Gibbs sampler for y = x beta + noise. Values below `low` only say that they were below it."""
+def fit_groups(x, y, prior: Prior, noise, low, draws=6000, burn=1000, seed=1, trust=None) -> Fit:
+    """Gibbs sampler for y = x beta + noise. Values below `low` only say that they were below it.
+
+    trust: how much each row counts (1 by default). A row with 0.5 has twice the noise variance.
+    """
     rng = np.random.default_rng(seed)
     n, k = x.shape
     low = np.broadcast_to(np.asarray(low, float), (n,))
     noise = np.asarray(noise, int)
     censored = y < low
+    root = np.sqrt(np.ones(n) if trust is None else np.asarray(trust, float))
     z = y.astype(float).copy()
     sigma, tau = np.full(noise.max() + 1, 0.4), np.full(max(prior.group.max(), 0) + 1, 0.35)
     betas, sigmas = [], []
     for step in range(draws + burn):
         sd = np.where(prior.group < 0, prior.fixed_sd, tau[prior.group])
-        weight = 1 / sigma[noise] ** 2
+        weight = (root / sigma[noise]) ** 2
         half = np.linalg.inv(np.linalg.cholesky(np.diag(1 / sd**2) + (x.T * weight) @ x))  # half.T @ half = covariance
         beta = half.T @ (half @ (prior.center / sd**2 + x.T @ (z * weight)) + rng.standard_normal(k))
-        mean, s = x @ beta, sigma[noise]
+        mean, s = x @ beta, sigma[noise] / root
         top = ndtr((low - mean) / s)[censored]
         z[censored] = mean[censored] + s[censored] * ndtri(np.clip(rng.random(censored.sum()) * top, 1e-12, 1))
         for g in range(len(sigma)):
-            r = (z - mean)[noise == g]
+            r = ((z - mean) * root)[noise == g]
             sigma[g] = math.sqrt((3 * 0.4**2 + (r**2).sum()) / rng.chisquare(3 + len(r)))
         for g in range(len(tau)):
             b = beta[prior.group == g]

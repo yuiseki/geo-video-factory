@@ -86,3 +86,42 @@ def test_an_answer_never_comes_before_its_question_and_deadlines_hold():
 
 def test_learning_early_scores_higher_than_the_same_videos_late():
     assert b.early([1.0, 0.1]) > b.early([0.1, 1.0])  # 合計が同じでも、早く学べる並びの点が高い
+
+
+def test_thompson_takes_the_strong_videos_and_keeps_the_rules():
+    names = [f"{c}/1" for c in "abcdef"]
+    tags = {s: ["道すじ", "新幹線"] if s in ("a/1", "b/1") else [] for s in names}
+    views = np.tile([9.0, 8, 7, 6, 5, 4], (400, 1))
+    got = b.roll(world(names, [0.1] * 6), names, tags, {k: v for k, v in RULES.items() if k != "sr_floor"}, ["1", "2"], {}, views=views)
+    assert got.days == {"1": ["a/1", "c/1"], "2": ["b/1", "d/1"]}  # 当たりの型は 1 日 1 本の決まり
+
+
+def test_thompson_tries_an_uncertain_video_as_often_as_it_may_be_the_best():
+    names = ["a/1", "b/1"]
+    views = np.c_[np.full(1000, 1.0), np.where(np.arange(1000) % 4 == 0, 2.0, 0.0)]  # b が上なのは 4 回に 1 回
+    rules = RULES | {"per_day": 1}
+    p = world(names, [0.1] * 2)
+    first = [b.roll(p, names, {s: [] for s in names}, rules, ["1"], {}, seed=i, worlds=5, views=views).days["1"][0] for i in range(400)]
+    assert 0.18 < first.count("b/1") / 400 < 0.32
+
+
+def test_old_results_count_less():
+    today = b.date(2026, 12, 31)
+    assert np.allclose(b.trust(["2026-12-31", "2026-12-03"], today, 28), [1, 0.5])
+    x = np.ones((80, 1))
+    y = np.r_[np.full(40, 3.5), np.full(40, 4.5)] + np.random.default_rng(0).normal(0, 0.1, 80)
+    even, late = b.fit(x, y, 800, 200)[0].mean(), b.fit(x, y, 800, 200, trust=np.r_[np.full(40, 0.1), np.ones(40)])[0].mean()
+    assert late > even + 0.2
+
+
+def test_an_early_count_is_raised_by_what_such_videos_still_gain():
+    assert b.patch(4.5, 48) == 4.5
+    assert abs(b.patch(3.9, 20) - 4.14) < 1e-9  # 20 時間で約 8,000 回なら、SR になる見込み
+    assert b.patch(3.0, 20) < 3.1
+
+
+def test_a_day_is_never_filled_with_one_kind():
+    names = [f"{c}/1" for c in "abcd"]
+    tags = {s: ["道すじ"] if s != "d/1" else [] for s in names}
+    got = roll(names, [0.6, 0.6, 0.6, 0.1], days=("1",), tags=tags, per_day=3, caps=[dict(tags=["道すじ"], per_day=2)])
+    assert "d/1" in got.days["1"]

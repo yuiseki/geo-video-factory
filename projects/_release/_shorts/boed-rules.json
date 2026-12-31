@@ -1,8 +1,9 @@
 {
   "draft_days": 4,
   "per_day": 10,
-  "sr_floor": 0.85,
+  "forget_days": 28,
   "rare": {"tags": ["道すじ", "新幹線"], "per_day": 4},
+  "caps": [{"tags": ["道すじ"], "per_day": 6}],
   "skip": [
     "rail-chuo/sobu-ryogoku",
     "if-all-planned-shinkansen/naruto-bridge",
