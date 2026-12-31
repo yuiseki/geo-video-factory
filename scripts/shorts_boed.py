@@ -109,13 +109,13 @@ def allowed(s, d, days, left, tags, rules):
     return valid(days | {d: days[d] + [s]}, rules)
 
 
-def roll(p, names, tags, rules, days, fixed, waiting=(), seed=2):
+def roll(p, names, tags, rules, days, fixed, waiting=(), seed=2, worlds=200):
     """早い日から順に、その日の 10 本を選ぶ。fixed は決まった日の並び、waiting は公開済みで結果を待っている回。
 
     1 本ずつ、学べる量 + weight × SR が出る確率の増え方、がいちばん大きい回を足す。weight は、sr_floor に届く最小の値を使う。
     早い日ほど選べる回が多いので、よく学べる回が先に来る。
     """
-    at, design = {s: i for i, s in enumerate(names)}, Design(p, worlds=200, seed=seed)
+    at, design = {s: i for i, s in enumerate(names)}, Design(p, worlds=worlds, seed=seed)
     for s in waiting:
         design.add(at[s], 0)
     out = Rolled({}, {}, {}, {})
