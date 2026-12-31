@@ -107,14 +107,6 @@ def bold_lines(slug):
     return [([c for x in specs for c in line(x)], color, width) for specs, color, width in ((SCENES[slug][4], *other), (SCENES[slug][1], R.LINE, 8))]
 
 
-def joined(cs):
-    """端でつながる線を 1 本にまとめてから、点を減らす。1 km より短い枝は落とす。"""
-    from shapely import MultiLineString
-    from shapely.ops import linemerge
-
-    return [F.thin(np.array(g.coords)) for g in linemerge(MultiLineString(cs)).geoms if g.length > 0.01]
-
-
 @lru_cache(1)
 def network():
     """広い地図に描く道。(高速道路など, 1〜2 桁の国道)。"""
@@ -129,7 +121,7 @@ def network():
                 fast.append(c[:, :2])
             elif any(r.isdigit() and int(r) < 100 for r in ref):
                 slow.append(c[:, :2])
-        f.write_bytes(pickle.dumps((joined(fast), joined(slow))))
+        f.write_bytes(pickle.dumps((F.joined(fast), F.joined(slow))))
     return pickle.loads(f.read_bytes())
 
 

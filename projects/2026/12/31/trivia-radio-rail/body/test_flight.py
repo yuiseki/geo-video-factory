@@ -33,3 +33,9 @@ def test_landing_projection_is_the_story_map():
     c = F.node("maibara")
     p = [s[1:] for s in R.spots("maibara")]
     assert np.allclose(F.earth_to_screen(c, 1.0, p), R.xy(R.camera("maibara"), p), atol=0.01)
+
+
+def test_every_letter_of_the_opening_title_is_drawn():
+    a = np.zeros((F.H, F.W, 3), np.uint8)
+    o = F.title_layer()
+    assert np.allclose(F.title(a, 1.0), o[..., :3] * o[..., 3:] / 255, atol=0.5)

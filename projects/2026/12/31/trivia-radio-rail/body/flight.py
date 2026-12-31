@@ -86,13 +86,14 @@ def grounds(slug):
 
 # ---- 図法
 
-def screen_to_earth(c, flat):
+def screen_to_earth(c, flat, grid=None):
     """画面の各点の経度と緯度、球の縁からの距離 (px、外は負)。flat は 1 で話の地図の図法、0 で球。"""
-    x, y = np.meshgrid(np.arange(W, dtype=np.float32) - c.cx, c.cy - np.arange(H, dtype=np.float32))
+    x, y = (np.arange(W), np.arange(H)) if grid is None else grid
+    x, y = np.meshgrid(x.astype(np.float32) - c.cx, c.cy - y.astype(np.float32))
     k = math.cos(math.radians(c.lat))
     lon1, lat1 = c.lon + x / (c.s * k), c.lat + y / c.s
     if flat >= 1:
-        return lon1, lat1, np.full((H, W), 1e6, np.float32)
+        return lon1, lat1, np.full(x.shape, 1e6, np.float32)
     r = math.degrees(c.s)
     u, v = x / r, y / r
     d = u * u + v * v
@@ -127,45 +128,58 @@ def stars():
     return (np.maximum(a, cv2.GaussianBlur(a, (0, 0), 0.9) * 2.2))[..., None]
 
 
-def covers(t, lon, lat):
-    """絵 t が、縁のぼかしを除いても画面の全部を覆うか。"""
-    h, w = t.img.shape[:2]
-    x, y = t.cx + (lon[::40, ::40] - t.x0) * t.kx, t.cy - (lat[::40, ::40] - t.y0) * t.s
-    return min(x.min(), y.min(), w - 1 - x.max(), h - 1 - y.max()) > 130
+STEP = 8
+COARSE = np.arange(-1, W // STEP + 1) * STEP + (STEP - 1) / 2, np.arange(-1, H // STEP + 1) * STEP + (STEP - 1) / 2
+
+
+def full(a):
+    """粗い格子で計算した、なめらかな値を、画面の全部の点へ引き伸ばす。"""
+    h, w = a.shape
+    return cv2.resize(a.astype(np.float32), (w * STEP, h * STEP), interpolation=cv2.INTER_LINEAR)[STEP:-STEP, STEP:-STEP]
+
+
+def relief(lon, lat, s, slugs, up):
+    """陰影のついた日本の地形。lon と lat は粗い格子 (up が画面へ引き伸ばす) か、画面の全部の点。"""
+    a = np.empty((H, W, 3), np.uint8)
+    a[:] = np.round(np.array(R.BG) * 1.15)
+    todo = []
+    for tex in [nation(), *(t for q in slugs for t in grounds(q) if t.s < s * 2.2)]:
+        h, w = tex.img.shape[:2]
+        mx, my = tex.cx + (lon - tex.x0) * tex.kx, tex.cy - (lat - tex.y0) * tex.s
+        fade = float(np.clip(2.2 - tex.s / s, 0, 1)) if tex.s > 110.5 else 1.0  # 細かい絵は、寄るにつれて現れる
+        m = np.clip(np.minimum(np.minimum(mx, w - 1 - mx), np.minimum(my, h - 1 - my)) / 90, 0, 1) * fade
+        if m.max() <= 0:
+            continue
+        todo = [] if m.min() >= 1 else todo  # 細かい絵が画面を覆うなら、下に隠れる粗い絵は描かない
+        todo.append((tex, mx, my, m))
+    for tex, mx, my, m in todo:
+        b = cv2.remap(tex.img, up(mx), up(my), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        m = up(m)
+        a = cv2.blendLinear(b, a, m, 1 - m)
+    return a
 
 
 def ground(c, flat, slugs=()):
     """線の無い地面。slugs は、寄る先か離れる元の話。"""
-    lon, lat, edge = screen_to_earth(c, flat)
     near = float(smooth(math.log(c.s), math.log(12), math.log(36)))
-    out = np.zeros((H, W, 3), np.float32)
-    if near < 1:
-        t = marble()
-        mx, my = ((lon + 180) % 360) / 360 * 4096 + 1.5, (90 - lat) / 180 * 2048 - 0.5
-        out = cv2.remap(t, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) * 1.12
+    if near >= 1:  # 球の縁は画面の外
+        lon, lat, _ = screen_to_earth(c, flat, COARSE)
+        return relief(lon, lat, c.s, slugs, full)
+    lon, lat, edge = screen_to_earth(c, flat)
+    mx, my = ((lon + 180) % 360) / 360 * 4096 + 1.5, (90 - lat) / 180 * 2048 - 0.5
+    out = cv2.remap(marble(), mx.astype(np.float32), my.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) * 1.12
     if near > 0:
-        a = np.empty((H, W, 3), np.float32)
-        a[:] = np.array(R.BG) * 1.15
-        texs = [nation(), *(t for s in slugs for t in grounds(s) if t.s < c.s * 2.2)]
-        full = [i for i, t in enumerate(texs) if t.s < c.s * 1.2 and covers(t, lon, lat)]
-        for tex in texs[max(full, default=0):]:  # 細かい絵が画面を覆うなら、下に隠れる粗い絵は描かない
-            h, w = tex.img.shape[:2]
-            mx, my = (tex.cx + (lon - tex.x0) * tex.kx).astype(np.float32), (tex.cy - (lat - tex.y0) * tex.s).astype(np.float32)
-            inside = np.clip(np.minimum(np.minimum(mx, w - 1 - mx), np.minimum(my, h - 1 - my)) / 90, 0, 1)
-            if inside.max() <= 0:
-                continue
-            fade = float(np.clip(2.2 - tex.s / c.s, 0, 1)) if tex.s > 110.5 else 1.0  # 細かい絵は、寄るにつれて現れる
-            b = cv2.remap(tex.img, mx, my, cv2.INTER_AREA if tex.s > c.s else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-            m = (inside * fade)[..., None]
-            a += (b - a) * m
-        out += (a - out) * near
-    if flat < 1 and edge.min() < 0:
+        out = cv2.addWeighted(out, 1 - near, relief(lon, lat, c.s, slugs, lambda v: v.astype(np.float32)).astype(np.float32), near, 0)
+    if near < 1:
         r = math.degrees(c.s)
-        z = np.sqrt(np.clip(1 - (1 - edge / r) ** 2, 0, 1))
-        out *= (0.45 + 0.55 * z ** 0.6)[..., None]
-        glow = np.exp(-np.abs(edge) / np.where(edge < 0, 26, 60))[..., None] * np.array([70, 130, 190.0], np.float32) * (1 - near)
-        disc = np.clip(edge + 0.5, 0, 1)[..., None]
-        out = out * disc + stars() * (1 - disc) + glow
+        e = screen_to_earth(c, flat, COARSE)[2]
+        z = np.sqrt(np.clip(1 - (1 - e / r) ** 2, 0, 1))
+        disc = np.clip(edge + 0.5, 0, 1).astype(np.float32)
+        out = cv2.multiply(out, cv2.merge([full(1 - (0.55 - 0.55 * z**0.6) * (1 - near)) * disc] * 3))
+        if edge.min() < 0:
+            out += stars() * (1 - disc[..., None])
+        glow = np.exp(-np.abs(edge) / np.where(edge < 0, 26, 60)).astype(np.float32) * (1 - near)
+        out += cv2.merge([glow * 70, glow * 130, glow * 190])
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
@@ -178,8 +192,16 @@ def network():
     for name, owner, c in R.rails():
         size[name] = size.get(name, 0) + np.hypot(np.diff(c[:, 0]) * 0.81, np.diff(c[:, 1])).sum() * 111
         by.setdefault(name, []).append(c)
-    pick = lambda ok: [thin(c) for n, cs in by.items() if ok(n) for c in cs]  # noqa: E731
-    return pick(lambda n: n.endswith("新幹線")), pick(lambda n: not n.endswith("新幹線") and size[n] > 85)
+    pick = lambda ok: [c[:, :2] for n, cs in by.items() if ok(n) for c in cs]  # noqa: E731
+    return [joined(pick(ok)) for ok in (lambda n: n.endswith("新幹線"), lambda n: not n.endswith("新幹線") and size[n] > 85)]
+
+
+def joined(cs):
+    """端でつながる線を 1 本にまとめてから、点を減らす。1 km より短い枝は落とす。"""
+    from shapely import MultiLineString
+    from shapely.ops import linemerge
+
+    return [thin(np.array(g.coords)) for g in linemerge(MultiLineString(cs)).geoms if g.length > 0.01]
 
 
 def thin(c, tol=0.004):
@@ -262,22 +284,17 @@ def path(a, b, t):
 
 @lru_cache(4)
 def overlay(slug, hidden):
-    """左の題などの重ね絵 (RGBA)。"""
-    im = Image.new("RGBA", (W, H), (*R.BG, 0))
-    return np.asarray(R.panel(im, slug, hidden, moving=True)).astype(np.float32)
-
-
-@lru_cache(1)
-def dim():
-    return (np.asarray(R.shade()).astype(np.float32) / 255)[..., None]
+    """話の画面の暗い帯と、左の題。(下の絵に掛ける値, 足す値)。"""
+    o = np.asarray(R.panel(Image.new("RGBA", (W, H), (*R.BG, 0)), slug, hidden, moving=True)).astype(np.float32)
+    m, dark = o[..., 3:] / 255, (np.asarray(R.shade()).astype(np.float32) / 255)[..., None]
+    return np.repeat((1 - dark) * (1 - m), 3, axis=2), np.array(R.BG, np.float32) * dark * (1 - m) + o[..., :3] * m
 
 
 def cover(a, slug, hidden, alpha=1.0):
     """話の画面の暗い帯と題を、alpha の濃さで重ねる。"""
-    a = a.astype(np.float32)
-    a += (np.array(R.BG, np.float32) - a) * dim() * alpha
-    o = overlay(slug, hidden)
-    return a + (o[..., :3] - a) * o[..., 3:] / 255 * alpha
+    keep_, add = overlay(slug, hidden)
+    b = cv2.add(cv2.multiply(a, keep_, dtype=cv2.CV_32F), add)
+    return b if alpha >= 1 else cv2.addWeighted(b, alpha, a.astype(np.float32), 1 - alpha, 0)
 
 
 def fly(prev, slug, t, was_hidden, hidden, first, last):
@@ -296,7 +313,7 @@ def fly(prev, slug, t, was_hidden, hidden, first, last):
     im = cover(im, slug, hidden, 1.0 if prev else float(smooth(t, 0, 0.35)))
     for still, al in ((first, 1 - smooth(t, 0, 0.1)), (last, smooth(t, 0.9, 1))):
         if still is not None and al > 0:
-            im += (still - im) * float(al)
+            im = cv2.addWeighted(still, float(al), im, 1 - float(al), 0)
     return np.clip(im, 0, 255).astype(np.uint8)
 
 
@@ -320,8 +337,11 @@ def title_layer():
 def title(a, alpha):
     if alpha <= 0:
         return a
-    o = title_layer()
-    return a.astype(np.float32) + (o[..., :3] - a) * o[..., 3:] / 255 * alpha
+    a = a.astype(np.float32)
+    for y0, y1, x0, x1 in ((62, 500, 0, 760), (0, 62, 0, W)):  # 字のある所だけ
+        o, b = title_layer()[y0:y1, x0:x1], a[y0:y1, x0:x1]
+        b += (o[..., :3] - b) * o[..., 3:] / 255 * alpha
+    return a
 
 
 def caption(a, line):
