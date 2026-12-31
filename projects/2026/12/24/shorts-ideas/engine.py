@@ -1,5 +1,6 @@
 """works/ の企画ごとのファイルから、音声、動画、題、概要欄を作る。
 
+  (企画の代わりに 企画/作品 と書くと、その 1 本だけ)
   python3 engine.py kana  企画...   全行の読みと、長すぎる行
   python3 engine.py check 企画...   形、字の大きさと重なり、止まっている画
   python3 engine.py look  企画...   場面の一覧を out/look-<企画>.jpg に作る
@@ -27,6 +28,7 @@ os.chdir(Path(__file__).parent)
 BASE = kit.REPO / "projects/_release/_shorts"
 OUT = Path("out").resolve()
 FPS = narrator.FPS
+LONGEST = 30  # 1 本の長さの上限 (秒)。2026-12-31 から
 
 
 def module(idea):
@@ -35,7 +37,9 @@ def module(idea):
 
 
 def load(ideas):
-    return {f"{i}/{n}": (module(i), w) for i in ideas for n, w in module(i).WORKS.items()}
+    """企画の名前なら全作品、「企画/作品」ならその作品だけ。"""
+    split = [(i.partition("/")[0], i.partition("/")[2]) for i in ideas]
+    return {f"{i}/{n}": (module(i), w) for i, one in split for n, w in module(i).WORKS.items() if one in ("", n)}
 
 
 def frames(slug):
@@ -62,7 +66,8 @@ def card(slug, j):
 
 def picture(slug, j, u):
     idea, name = slug.split("/")
-    a = getattr(module(idea), name.replace("-", "_"))(j, u)
+    scenes = module(idea).WORKS[name].get("scenes")  # 台詞を減らした回は、使う場面の番号
+    a = getattr(module(idea), name.replace("-", "_"))(scenes[j] if scenes else j, u)
     assert a.shape == (1080, 1080, 3) and a.dtype == np.uint8, slug
     return a
 
@@ -90,6 +95,8 @@ def form(slug, w):
         bad.append(f"題は「？」で終わる 40 字まで: {t} ({len(t)})")
     if not re.search("なぜ|もしも|何|いくつ|いくら|新幹線", t):
         bad.append(f"題が「なぜ」「もしも」「数量の問い」「新幹線」のどれでもない: {t}")
+    if len(w.get("scenes", w["lines"])) != len(w["lines"]):
+        bad.append("scenes は lines と同じ数")
     if not 4 <= len(w["lines"]) <= 9 or len(w["basis"]) != len(w["lines"]):
         bad.append("lines は 4〜9 行、basis は lines と同じ行数")
     for i, (say, cap, credit) in enumerate(w["lines"]):
@@ -183,6 +190,8 @@ def voice(slug):
         return f"{slug} 音声はそのまま ({narrator.used(p)[0]})"
     clips = [narrator.speak(s) for s in says]
     long = narrator.timeline(clips)
+    if sum(long) > LONGEST * FPS:
+        raise ValueError(f"{slug} 声が {sum(long) / FPS:.1f} 秒。{LONGEST} 秒以内に台詞を減らす (早口にはしない)")
     raw = narrator.mix(clips, long).astype("<i2").tobytes()
     cmd = f"ffmpeg -y -v error -f s16le -ar {narrator.RATE} -ac 1 -i pipe:0 -af loudnorm=I=-16:TP=-1.5:LRA=7 -ar 48000 -c:a libmp3lame -b:a 192k"
     subprocess.run([*cmd.split(), str(p / "mix.mp3")], input=raw, check=True)
