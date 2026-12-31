@@ -10,4 +10,4 @@ def test_every_story_has_a_source_and_a_chapter():
 
 def test_description_fits_youtube():
     d = P.description()
-    assert len(d) <= 5000 and "<" not in d and ">" not in d and "線路" not in d
+    assert len(d) <= 5000 and "<" not in d and ">" not in d and "線路のなぜ" not in d and "国土数値情報" not in d
