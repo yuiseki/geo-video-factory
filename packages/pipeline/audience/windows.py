@@ -10,6 +10,7 @@ HOURS = (1, 6, 24, 48)
 TOLERANCE = 15
 INITIAL = 100
 EXPANDED = 3000
+PRIOR_VIDEOS = 3  # how many videos the channel-wide views count for next to the matching ones
 
 
 def observations(data, snaps):
@@ -191,7 +192,12 @@ def analyze(data, source="studio"):
 
 
 def reach_draws(data, draws, rng):
-    """Shared Bayesian bootstrap of 48h Studio views. Shrink with three global video equivalents."""
+    """Shared Bayesian bootstrap of 48h Studio views, shrunk with the weight of PRIOR_VIDEOS global videos.
+
+    The weights follow a Dirichlet distribution with parameters match + PRIOR_VIDEOS / n, so both the mean
+    and the spread are those of (matching videos + PRIOR_VIDEOS) observations. A gamma variable of that shape
+    is the sum of a global and a matching part, which every candidate shares: same tags, same world.
+    """
     from audience.badm import DEFAULT_SHORT_VIEWS
 
     rows = [r for r in observations(data, data.snapshots) if r["windows"].get("48")]
@@ -199,7 +205,8 @@ def reach_draws(data, draws, rng):
     if not rows:
         return out
     views = np.array([r["windows"]["48"]["values"]["views"] for r in rows])
-    w = rng.exponential(size=(draws, len(rows)))
+    everyone = rng.gamma(PRIOR_VIDEOS / len(rows), size=(draws, len(rows)))
+    matching = rng.exponential(size=(draws, len(rows)))
     for j, c in enumerate(data.candidates):
         if c["format"] != "short":
             continue
@@ -210,7 +217,7 @@ def reach_draws(data, draws, rng):
                 for r in rows
             ]
         )
-        weights = w * (match + 3 / len(rows))
+        weights = everyone + match * matching
         out[:, j] = (weights * views).sum(axis=1) / weights.sum(axis=1)
     return out
 

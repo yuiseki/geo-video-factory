@@ -88,6 +88,19 @@ def fit_groups(x, y, prior: Prior, noise, low, draws=6000, burn=1000, seed=1) ->
     return Fit(np.array(betas), np.array(sigmas))
 
 
+def effective_draws(chain: np.ndarray) -> float:
+    """How many independent draws a chain is worth for its mean (Geyer's initial positive sequence)."""
+    x = np.asarray(chain, float) - np.mean(chain)
+    n = len(x)
+    f = np.fft.rfft(x, 2 * n)
+    cov = np.fft.irfft(f * f.conj(), 2 * n)[:n]
+    if cov[0] <= 0:
+        return float(n)  # a constant has no error
+    pairs = (cov[0 : n - n % 2 : 2] + cov[1::2]) / cov[0]
+    end = int(np.argmax(pairs <= 0)) if (pairs <= 0).any() else len(pairs)
+    return float(min(n / max(2 * pairs[:end].sum() - 1, 1e-9), n))
+
+
 def rank_probability(mean: np.ndarray, sigma: np.ndarray, edges=EDGES) -> np.ndarray:
     """(draws, actions, ranks): how likely each rank is, given each draw's mean and noise."""
     c = ndtr((np.asarray(edges)[None, None] - mean[..., None]) / sigma[..., None])

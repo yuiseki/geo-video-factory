@@ -37,6 +37,14 @@ def sample():
     )
 
 
+def many(n):
+    """48 時間の値がそろった n 本。全部に known の要素があり、再生数だけが違う。"""
+    start = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    videos = {f"v{i}": dict(format="short", published_at=start.isoformat(), tags=["known"]) for i in range(n)}
+    shot = Snapshot(start + timedelta(hours=48), {}, {f"v{i}": dict(views=100 * (i + 1)) for i in range(n)})
+    return Data(videos, [shot])
+
+
 class Windows(TestCase):
     def test_no_synthetic_denominators(self):
         self.assertEqual(_short_counts(dict(views=900, stayed_rate=0.5, likes=2)), {})
@@ -81,6 +89,18 @@ class Windows(TestCase):
         x = reach_draws(d, 500, np.random.default_rng(1))
         np.testing.assert_equal(x[:, 0], x[:, 2])
         self.assertGreater(x[:, 0].mean(), x[:, 1].mean())
+
+    def test_reach_of_an_untried_tag_is_as_wide_as_three_videos(self):
+        import numpy as np
+
+        d = many(40)
+        d.candidates = [dict(format="short", tags=[t]) for t in ("known", "new", "newer")]
+        x = reach_draws(d, 20000, np.random.default_rng(1))
+        views = np.array([d.snapshots[-1].videos[v]["views"] for v in d.videos])
+        # ディリクレ分布 (重みの合計 3) で平均を取ったときの標準偏差
+        self.assertAlmostEqual(x[:, 1].std() / (views.std() / 2), 1, delta=0.05)
+        self.assertGreater(x[:, 1].std(), 2 * x[:, 0].std())
+        np.testing.assert_equal(x[:, 1], x[:, 2])  # 観測の無い題材どうしは同じ世界
 
     def test_source_and_order_sensitivity(self):
         d = sample()

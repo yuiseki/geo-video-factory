@@ -26,11 +26,12 @@ from audience.store import JST, Data, _parse_time, load
 from audience.thompson import _goal_score, _goal_weights
 
 RESULT_HOURS, EARLY_HOURS = 48, 20
-THIN = 800  # draws used for the value of information; the full set gives the averages
+THIN = 2000  # draws used for the value of information. Too few of them make useless results look useful
 VIEW_CAP = {"short": 100_000, "long": 10_000}  # far above the best so far; the tail must not decide
 CENSORED = 0.5  # a rank teaches about half of what the exact number would
 LONG_LOW, SHORT_LOW = 10, 2000  # below these a result only says that it was low
 DONE, OPEN = "完成", "仮"
+NEAR = 0.85  # ideas worth at least this share of the best may change places with another random seed
 KEEP = 0.9  # an earlier choice stays while it is worth at least this share of the best
 DEFAULTS = dict(horizon="2027-02-01", per_day=10, safe_per_day=3, lead_days=2, same_theme_per_day=3, quotas=[])
 
@@ -84,6 +85,20 @@ def tag_rows(rows: list[list[str]], names: list[str]) -> np.ndarray:
 
 def read_plan(path: Path) -> list[Slot]:
     return [Slot(date.fromisoformat(r["日"]), r["企画"], r["扱い"]) for r in _rows(path)]
+
+
+def planned(plan: list[Slot], longs: dict) -> list[tuple[date, list[str], str]]:
+    """Long videos that are certain to come. Their results teach something, so each of them needs tags."""
+    sure = [s for s in plan if s.state != OPEN]
+    if missing := [s.slug for s in sure if s.slug not in longs]:
+        raise ValueError(f"long-features.tsv に要素の無い企画: {', '.join(missing)}")
+    return [(s.day, longs[s.slug][0], "long") for s in sure]
+
+
+def candidates(plan: list[Slot], longs: dict, today: date) -> dict[str, list[str]]:
+    """Ideas for the open slots. A video that was published or is certain to come is not made twice."""
+    used = {s.slug for s in plan if s.day <= today or s.state != OPEN}
+    return {s: tags for s, (tags, how) in longs.items() if (how == "候補" or how.startswith("聞く:")) and s not in used}
 
 
 def untagged(data: Data, *features: dict) -> list[str]:
@@ -268,12 +283,12 @@ def main(argv: list[str] | None = None) -> int:
     shorts, longs = read_features(args.release / "_shorts/features.tsv"), read_features(args.release / "long-features.tsv")
     model = Model(data, shorts, longs, seed=args.seed)
 
-    slots = [s for s in read_plan(args.release / "long-plan.tsv") if s.day > args.today]
-    fixed = {s.slug for s in slots if s.state != OPEN}
-    ideas = {s: t for s, (t, how) in longs.items() if (how == "候補" or how.startswith("聞く:")) and s not in fixed}
+    plan = read_plan(args.release / "long-plan.tsv")
+    slots = [s for s in plan if s.day > args.today]
+    ideas = candidates(plan, longs, args.today)
     schedule = [(datetime.fromisoformat(r["予定"]).date(), r["動画"]) for r in _rows(args.release / "_shorts/schedule.tsv")]
     pending = [(d, shorts[s][0], "short") for d, s in schedule if d > args.today and s in shorts]
-    pending += [(s.day, longs[s.slug][0], "long") for s in slots if s.state != OPEN]
+    pending += planned(slots, longs)
     themes = sorted({tuple(sorted(v[0])) for k, v in shorts.items() if "/" in k})
     values = Values(model, pending, ideas, [list(t) for t in themes], rules)
 

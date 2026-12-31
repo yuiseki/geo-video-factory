@@ -75,3 +75,27 @@ def test_future_fills_every_slot_with_the_best_and_respects_the_daily_limit():
     assert d.top_slots(m, slots=2) == pytest.approx([5.0])
     assert d.top_slots(m, slots=9) == pytest.approx([6.0])  # 在庫より多くは埋まらない
     assert d.daily_mix(m, per_day=5, limit=3, days=2) == pytest.approx([2 * (3 * 3 + 2 * 2)])
+
+
+def test_correlated_draws_count_for_fewer_independent_ones():
+    rng, rho, x = np.random.default_rng(3), 0.8, [0.0]
+    for e in rng.normal(size=20000):
+        x.append(rho * x[-1] + e)
+    assert d.effective_draws(np.array(x)) == pytest.approx(20001 * (1 - rho) / (1 + rho), rel=0.2)
+    assert d.effective_draws(rng.normal(size=4000)) > 3000
+    assert d.effective_draws(np.ones(10)) == 10
+
+
+def test_useless_results_look_less_useful_with_more_draws():
+    def gain(n):
+        rng = np.random.default_rng(4)
+        got = []
+        for _ in range(40):
+            reward = rng.normal(0, 1, (n, 10))
+            p = rng.dirichlet(np.ones(4), (n, 5))  # 良し悪しと無関係な結果
+            got.append(d.information_value(reward, p, lambda m: m.max(-1)).mean())
+        return np.mean(got)
+
+    few, many = gain(200), gain(3200)
+    assert few > 0  # 本当の学びは 0
+    assert many < few / 2

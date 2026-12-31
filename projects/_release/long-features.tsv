@@ -20,7 +20,7 @@ first-sunrise	季節	予定
 shrine-names	昔	予定
 hakone-ekiden-terrain	道路,季節	予定
 bGL6aA6LQsA	駅,鉄道	公開
-straightest-road	道すじ,道路	予定
+NSyFosw0I24	道すじ,道路	公開
 hakodate-neck	形,街	候補
 slope-towns	街,道路	候補
 lowland-population	水,数	待つ: 浸水や災害の話題に触れるため、お嬢様に確かめてから
@@ -85,7 +85,7 @@ longest-bus-route	道路,数	候補
 longest-road-tunnels	道路,昔	候補
 longest-straight-rails	道すじ,鉄道	候補
 longest-unfinished-road	道路,昭和	候補
-loop-railways	道すじ,鉄道,形	候補
+M05TQ_u3Vho	道すじ,鉄道,形	公開
 lost-rail-cities	鉄道,街,昭和	候補
 malls-far-from-stations	街,駅	候補
 meiji-big-cities	街,昔	候補
@@ -94,6 +94,8 @@ most-isolated-cities	街	候補
 muroto-missing-railway	道すじ,鉄道,昭和	候補
 narrow-national-routes	道路,数	候補
 narrowest-towns	街,形	候補
+trivia-radio-rail	道すじ,鉄道,新幹線	予定
+trivia-radio-road	道すじ,道路,昔	予定
 national-routes-in-order	道すじ,道路,もしも	予定
 nearest-empty-land-tokyo	東京,数	候補
 never-open-crossings	鉄道,道路	候補

@@ -83,3 +83,24 @@ def test_an_unknown_tag_or_a_missing_idea_stops_the_run(tmp_path):
 def test_a_published_video_without_tags_is_found():
     videos = {v: dict(id=v, format="short") for v in ("a", "b", "c")}
     assert d.untagged(Data(videos, [], [], []), {"a": ([], "")}, {"c": ([], "")}) == ["b"]
+
+
+def test_a_planned_video_without_tags_stops_the_run_with_its_name():
+    plan = slots(("known", "完成"), ("radio", "完成"), ("open", "仮"), ("other", "制作中"))
+    with pytest.raises(ValueError, match="radio, other"):
+        d.planned(plan, {"known": (["鉄道"], "")})
+    assert d.planned(plan[:1], {"known": (["鉄道"], "")}) == [(DAY, ["鉄道"], "long")]
+
+
+def test_a_published_video_is_not_proposed_again():
+    plan = slots(("out", "完成"), ("moved", "仮"), ("sure", "固定"), ("open", "仮"))
+    longs = {s: (["鉄道"], "候補") for s in ("out", "moved", "sure", "open", "new")} | {"wait": (["鉄道"], "待つ: 結果")}
+    assert list(d.candidates(plan, longs, DAY)) == ["moved", "open", "new"]
+
+
+def test_close_ideas_are_reported_as_close():
+    from audience.decision_report import near
+
+    ideas = [d.Idea(s, v, v, 0.0) for s, v in (("a", 1.0), ("b", 0.9), ("c", 0.5))]
+    assert "上位 2 件" in near(ideas)
+    assert near([ideas[0], ideas[2]]) == ""

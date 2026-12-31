@@ -6,10 +6,18 @@ from datetime import date, timedelta
 
 import numpy as np
 
+from audience import next_step
 from audience.badm import current_hours
+from audience.decide import NEAR
 from audience.thompson import GOAL_HOURS, GOAL_SUBSCRIBERS
 
 PPM = 1e6
+
+
+def near(ideas) -> str:
+    """The ideas, best first, that the random draws alone may put in first place."""
+    n = sum(i.value >= NEAR * ideas[0].value for i in ideas)
+    return f" (上位 {n} 件は僅差で、乱数の種を変えると入れ替わることがある)" if n > 1 else ""
 
 
 def render(data, model, values, before, chosen, log, themes, work, ask, rules, today: date) -> str:
@@ -27,7 +35,7 @@ def render(data, model, values, before, chosen, log, themes, work, ask, rules, t
             was += f" ({log[new.day][old.slug].value * PPM:.1f} 点)"
         out.append(
             f"- {new.day} {new.slug}: {got.value * PPM:.1f} 点 (前進 {got.earn * PPM:.1f}、学び {got.learn * PPM:.1f})。"
-            f"次点は {second.slug} {second.value * PPM:.1f} 点{was}"
+            f"次点は {second.slug} {second.value * PPM:.1f} 点{was}{near(ideas)}"
         )
     slugs = list(values.longs)
     reward = model.unit["long"] * model.views(values.x["long"], "long", beta)
@@ -37,6 +45,10 @@ def render(data, model, values, before, chosen, log, themes, work, ask, rules, t
         ours, base, n = model.held_out(fmt)
         word = "要素の情報は役に立っている" if ours > base else "要素では当てられていない。順番は仮説として扱う"
         out.append(f"- {name} {n} 本を 1 日ずつ隠した試験: 要素あり {ours:.2f}、要素なし {base:.2f} ビット。{word}")
+    for fmt, name in (("short", "Shorts"), ("long", "長編")):
+        chains = model.views(values.x[fmt], fmt, beta).T
+        worst = min(next_step.effective_draws(c) for c in chains)
+        out.append(f"- {name}の再生の見込みに使った標本 {len(beta):,} 個は、独立な標本 {worst:,.0f} 個ぶん以上")
     best = int(reward.mean(0).argmax())
     out.append(
         f"- 長編で最良になる確率は、1 位の {slugs[int(top.argmax())]} でも {top.max():.0%}。"
@@ -51,6 +63,8 @@ def render(data, model, values, before, chosen, log, themes, work, ask, rules, t
     out += ["", "## 次に作る Shorts の型", ""]
     p = model.ranks(values.x["short"], "short", beta)[:, :, -1].mean(0)
     chance = {",".join(t): q for t, q in zip(values.themes, p)}
+    if note := near(sorted(themes.values(), key=lambda i: -i.value)):
+        out += [f"上位の順番は確かではない{note}", ""]
     for i in sorted(themes.values(), key=lambda i: -i.value)[:8]:
         out.append(
             f"- {i.slug}: {i.value * PPM:.1f} 点 (前進 {i.earn * PPM:.1f}、学び {i.learn * PPM:.1f})、1 万回を超える確率 {chance[i.slug]:.0%}"
