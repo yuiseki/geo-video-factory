@@ -1,17 +1,17 @@
 # ショート動画のストックの台帳
 
-2026-12-30 20:16 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-30 20:03 の記録による。
+2026-12-31 19:00 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、12-31 18:04 の記録による。
 
 |段階|本数|
 |---|---|
 |完成、公開日なし (いつでも出せる)|338|
 |完成、1 月の建物 3D の比較用|8|
-|完成、公開日あり|10|
-|完成、予定の時刻を過ぎて公開の記録が無い|0|
+|完成、公開日あり|1|
+|完成、予定の時刻を過ぎて公開の記録が無い|1|
 |問い、数字は確認済み (次に作れる)|12|
 |問い、計算し直しが要る|34|
 
-ほかに、公開済み 113 本、出さないと決めた 1 本。
+ほかに、公開済み 121 本、出さないと決めた 1 本。
 
 ## 完成、公開日なし (338 本)
 
@@ -358,28 +358,21 @@
 |[700人以上が住むのに、なぜ子どもが1人もいない1キロ四方がある？](youngest-town/no-children-1km/video.mp4)|なぜ|[題](youngest-town/no-children-1km/title.md)・[概要](youngest-town/no-children-1km/description.txt)|仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。|
 |[日本でいちばん若い1キロ四方に住む人は、平均何歳？](youngest-town/youngest-1km/video.mp4)|数量|[題](youngest-town/youngest-1km/title.md)・[概要](youngest-town/youngest-1km/description.txt)|仮説 F|
 
-## 完成、公開日あり (10 本)
+## 完成、公開日あり (1 本)
 
 計画書で日時が決まっている動画です。
 
 |予定|タイトル|型|テキスト|覚え|
 |---|---|---|---|---|
-|12-31 10:00|[山陽新幹線は、広島の手前で、なぜ南へ大きく回る？](shin-sanyo/hiroshima/video.mp4)|なぜ、新幹線|[題](shin-sanyo/hiroshima/title.md)・[概要](shin-sanyo/hiroshima/description.txt)|理由の資料は 2 つとも国鉄の技術者か元国鉄の人が書いた物で、共通の筆者がいる。在来線の急な坂を避けるためだけ、とは言わない。南へ回った理由が書いてあるのは、西条盆地から広島までの区間。|
-|12-31 11:00|[イオンモール高の原は、なぜ京都府と奈良県の境にある？](buildings-across-prefectures/takanohara/video.mp4)|なぜ|[題](buildings-across-prefectures/takanohara/title.md)・[概要](buildings-across-prefectures/takanohara/description.txt)||
-|12-31 12:00|[東京から新青森まで、東北新幹線は県境を何回越える？](shinkansen-detours/tohoku-borders/video.mp4)|数量、新幹線|[題](shinkansen-detours/tohoku-borders/title.md)・[概要](shinkansen-detours/tohoku-borders/description.txt)|15 回は測り方で変わる。概要欄に断りあり|
-|12-31 13:00|[中央線は、なぜ江戸城の堀にそって曲がる？](rail-chuo/chuo-moat/video.mp4)|なぜ|[題](rail-chuo/chuo-moat/title.md)・[概要](rail-chuo/chuo-moat/description.txt)|答えの行が「とされます」(地形の説明とトンネル約 290 m は東洋経済の記事 1 つ)。字幕は言い切り。堀は太く描いた。中央線の立川までまっすぐの回と日を離す|
-|12-31 14:00|[北陸新幹線は、なぜ敦賀の手前で道すじを変えた？](shin-kansai/nakaikemi/video.mp4)|なぜ、新幹線|[題](shin-kansai/nakaikemi/title.md)・[概要](shin-kansai/nakaikemi/description.txt)|「湿地を完全によけた」「影響が無くなった」とは言わない。はじめの線の位置は資料に無いので、地図には描かず、模式図でだけ見せる。地図の湿地は OpenStreetMap の面で、条約の登録範囲と同じかは確かめていない目安。|
-|12-31 15:00|[長崎街道は、なぜ佐賀の町で18回も曲がる？](old-west/saga/video.mp4)|なぜ|[題](old-west/saga/title.md)・[概要](old-west/saga/description.txt)|理由は徴古館の説明で、ほかの資料では裏付けていない。「敵を防ぐため」とも「敵を防ぐためではない」とも言わない。18 は徴古館の数え方で、地図の線の直角に近い曲がりは 20 か所なので、画面で角に番号を振らない。|
-|12-31 16:00|[もしも瀬戸大橋が無かったら、高松から岡山まで車で何時間？](takamatsu-matsuyama/if-no-seto-bridge/video.mp4)|もしも、数量|[題](takamatsu-matsuyama/if-no-seto-bridge/title.md)・[概要](takamatsu-matsuyama/if-no-seto-bridge/description.txt)|仮説 G|
-|12-31 18:00|[小説『雪国』の長いトンネルの手前で、線路はなぜ1周する？](joetsu-loop/snow-tunnel/video.mp4)|なぜ|[題](joetsu-loop/snow-tunnel/title.md)・[概要](joetsu-loop/snow-tunnel/description.txt)||
-|12-31 19:00|[北海道新幹線、新青森と新函館北斗は東西に何キロずれる？](rail-atlas/hokkaido/video.mp4)|数量、新幹線|[題](rail-atlas/hokkaido/title.md)・[概要](rail-atlas/hokkaido/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
 |12-31 20:00|[国鉄が断っていた新幹線の12の駅、そのあといくつできた？](planned-shinkansen-stations/twelve-refused/video.mp4)|数量、新幹線|[題](planned-shinkansen-stations/twelve-refused/title.md)・[概要](planned-shinkansen-stations/twelve-refused/description.txt)|12 の駅のうち、名前が会議録で確かめられたのは 11。語りは「少なくとも」。|
 
-## 完成、予定の時刻を過ぎた (0 本)
+## 完成、予定の時刻を過ぎた (1 本)
 
 公開したばかりで記録がまだの物か、出していない物です。次の記録のあとに作り直すと分かります。
 
-ありません。
+|予定|タイトル|型|テキスト|覚え|
+|---|---|---|---|---|
+|12-31 19:00|[北海道新幹線、新青森と新函館北斗は東西に何キロずれる？](rail-atlas/hokkaido/video.mp4)|数量、新幹線|[題](rail-atlas/hokkaido/title.md)・[概要](rail-atlas/hokkaido/description.txt)|線路は地図上の概算。営業キロ、乗車距離とは異なる。|
 
 ## 完成、1 月の建物 3D の比較用 (8 本)
 
