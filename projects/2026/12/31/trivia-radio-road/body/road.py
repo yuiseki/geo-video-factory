@@ -20,6 +20,7 @@ REPO = HERE.parents[5]
 RADIO = REPO / "projects/_ideas/trivia-radio-road/radio"
 os.environ["RADIO_DIR"] = str(RADIO)
 sys.path[:0] = [str(HERE), str(REPO / "projects/2026/12/31/trivia-radio-rail/body")]
+import flight as F  # noqa: E402
 import render as R  # noqa: E402
 from road_scenes import HIDE, SCENES, TITLES  # noqa: E402
 
@@ -90,18 +91,46 @@ def base(slug):
     if not SCENES[slug][2]:
         return drawing(slug)
     cam = R.camera(slug)
-    a = R.terrain(cam)
-    for poly in R.waters()[slug]:
-        cv2.fillPoly(a, [np.round(R.xy(cam, r) * 16).astype(np.int32) for r in poly], R.WATER, cv2.LINE_AA, 4)
+    a = R.fill_water(R.terrain(cam), R.waters()[slug], lambda r: R.xy(cam, r))
     w, s, e, n = R.box(slug)
     px = lambda got: [np.round(R.xy(cam, c) * 16).astype(np.int32) for c in got]
     near = [c for _, c in roads() if c[:, 0].max() > w and c[:, 0].min() < e and c[:, 1].max() > s and c[:, 1].min() < n]
     cv2.polylines(a, px(near), False, (150, 156, 154), 2, cv2.LINE_AA, 4)
-    for specs, color, width in ((SCENES[slug][4], *(((140, 146, 144), 3) if slug == "matsue" else (PALE, 6))), (SCENES[slug][1], R.LINE, 8)):
-        q = px([c for x in specs for c in line(x)])
-        cv2.polylines(a, q, False, R.BG, width + 7, cv2.LINE_AA, 4)
-        cv2.polylines(a, q, False, color, width, cv2.LINE_AA, 4)
+    R.strokes(a, bold_lines(slug), lambda c: R.xy(cam, c))
     return Image.fromarray(a)
+
+
+@lru_cache(8)
+def bold_lines(slug):
+    """比べる線と、目立たせる線。(座標の列, 色, 太さ)。"""
+    other = ((140, 146, 144), 3) if slug == "matsue" else (PALE, 6)
+    return [([c for x in specs for c in line(x)], color, width) for specs, color, width in ((SCENES[slug][4], *other), (SCENES[slug][1], R.LINE, 8))]
+
+
+def joined(cs):
+    """端でつながる線を 1 本にまとめてから、点を減らす。1 km より短い枝は落とす。"""
+    from shapely import MultiLineString
+    from shapely.ops import linemerge
+
+    return [F.thin(np.array(g.coords)) for g in linemerge(MultiLineString(cs)).geoms if g.length > 0.01]
+
+
+@lru_cache(1)
+def network():
+    """広い地図に描く道。(高速道路など, 1〜2 桁の国道)。"""
+    f = BIG.with_name("network.pkl")
+    if not f.exists():
+        fast, slow = [], []
+        for row in open(BIG):
+            g = json.loads(row)
+            ref = (g["properties"].get("ref") or "").split(";")
+            c = np.array(g["geometry"]["coordinates"])
+            if g["properties"].get("highway") == "motorway":
+                fast.append(c[:, :2])
+            elif any(r.isdigit() and int(r) < 100 for r in ref):
+                slow.append(c[:, :2])
+        f.write_bytes(pickle.dumps((joined(fast), joined(slow))))
+    return pickle.loads(f.read_bytes())
 
 
 def ground():
@@ -182,7 +211,8 @@ def credit(slug):
 
 R.SCENES, R.TITLES, R.HIDE, R.RADIO, R.OUT = SCENES, TITLES, HIDE, RADIO, OUT
 R.STORIES = make.load((RADIO / "stories.txt").read_text())
-R.credit, R.blank = credit, ground
+R.credit, R.blank, R.bold_lines = credit, ground, bold_lines
+F.network, F.TITLE, F.SOURCE, F.FAST = network, ("道のなぜ", "50選"), "道と湖：© OpenStreetMap contributors", (2, 2)
 
 if __name__ == "__main__":
     what, *slugs = sys.argv[1:]

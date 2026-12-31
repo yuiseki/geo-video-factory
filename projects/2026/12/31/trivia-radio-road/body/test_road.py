@@ -7,7 +7,7 @@ R, make = road.R, road.make
 
 def test_every_story_has_a_scene_and_a_title():
     assert set(road.SCENES) == set(make.ALL) and len(make.ALL) == 50
-    assert {s: t.replace("|", "") for s, t in road.TITLES.items()} == {s: v[0] for s, v in R.STORIES.items()}
+    assert {s: t.replace("|", "") for s, t in road.TITLES.items()} == {s: R.STORIES[s][0] for s in make.ALL}
 
 
 def test_every_line_exists_and_crosses_the_screen():

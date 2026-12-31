@@ -3,7 +3,7 @@
 python3 render.py water         湖と川の形を集める (1 度だけ。画面の範囲を変えたらやり直す)
 python3 render.py maps [話…]    地図の下絵 (out/maps)。地形は地理院タイル、線は国土数値情報
 python3 render.py sheet         全 50 話の見本 (out/sheet.jpg)
-python3 render.py video         字幕の画面を作り、声と合わせて out/video.mp4 にする
+python3 render.py video         初めの地球、話の画面、話と話の間の移動 (flight.py) を区間ごとに書き出し、声と合わせて out/video.mp4 にする
 """
 
 import json
@@ -25,12 +25,13 @@ RADIO = REPO / "projects/_ideas/trivia-radio-rail/radio"
 N02 = REPO / "tmp/.cache/lost-rail-cities/n02/N02-25_GML/UTF-8"
 sys.path[:0] = [str(HERE), str(RADIO), str(REPO / "projects/2026/12/23/shinkansen-detours/trial")]
 import make  # noqa: E402
-from scenes import ONLY_BETWEEN, SCENES, TITLES  # noqa: E402
+from scenes import ONLY_BETWEEN, PLAN, SCENES, TITLES  # noqa: E402
 
 OUT = HERE / "out"
 W, H = 1920, 1080
 LEFT, SUB = 640, 820  # 左の題の幅、字幕の帯の上端
 WATER = (25, 25, 33)  # 海と同じ色
+WIDE = "wide"
 BG, WHITE, SOFT, LINE, MINT = (22, 22, 29), (255, 254, 250), (178, 184, 186), (255, 96, 80), (101, 242, 204)
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-{}.ttc"
 STORIES = make.load((RADIO / "stories.txt").read_text())
@@ -65,6 +66,7 @@ def box(slug):
 def water():
     """話ごとに、画面で 3 px より広い湖と川の輪を、OpenStreetMap の水面から集めて out/water.pkl に置く。"""
     boxes = {s: (box(s), camera(s)[2]) for s in SCENES if SCENES[s][2]}
+    boxes[WIDE] = (120, 20, 155, 50), 200  # 飛んでいるあいだの広い地図には、大きな湖だけ
     got = {s: [] for s in boxes}
     for row in open(REPO / "tmp/.cache/across-river-leftovers/osm/water.geojsonseq"):
         if len(row) < 700:
@@ -116,12 +118,13 @@ def xy(cam, p):
     return np.stack([(W + LEFT) / 2 + (p[:, 0] - x0) * k * s, SUB / 2 - (p[:, 1] - y0) * s], 1)
 
 
-def terrain(cam):
+def terrain(cam, w=W, h=H, cx=(W + LEFT) / 2, cy=SUB / 2):
+    """地形の絵。cam の中心を (cx, cy) に置いた、w x h の大きさ。"""
     import terrain as t
 
     x0, y0, s, k = cam
-    lon = x0 + (np.arange(W) - (W + LEFT) / 2) / (k * s)
-    lat = y0 - (np.arange(H) - SUB / 2) / s
+    lon = x0 + (np.arange(w) - cx) / (k * s)
+    lat = y0 - (np.arange(h) - cy) / s
     z = int(np.clip(round(math.log2(360 * k * s / 256)), 5, 14))
     d = t.Dem(z)
     pad = 3 / (k * s)
@@ -176,25 +179,44 @@ def between(slug):
     return np.array(nx.shortest_path(g, *ends, weight="w"))
 
 
+def fill_water(a, polys, to_px):
+    for poly in polys:
+        cv2.fillPoly(a, [np.round(to_px(r) * 16).astype(np.int32) for r in poly], WATER, cv2.LINE_AA, 4)
+    return a
+
+
+def bold_lines(slug):
+    """目立たせる線を、下に描く順に。(座標の列, 色, 太さ)。"""
+    if slug in PLAN:
+        return [([np.array([s[1:] for s in spots(slug)])], LINE, 8)]
+    if slug in ONLY_BETWEEN:
+        return [([between(slug)], LINE, 8)]
+    return [([c for n, o, c in rails() if any(lights(x, n, o, c) for x in SCENES[slug][1])], LINE, 8)]
+
+
+def seen(q):
+    return q[:, 0].max() > 0 and q[:, 0].min() < W and q[:, 1].max() > 0 and q[:, 1].min() < H
+
+
+def strokes(a, groups, to_px, alpha=1.0):
+    """線を縁取りつきで描く。alpha が 1 より小さければ、下の絵に透かす。"""
+    b = a if alpha >= 1 else a.copy()
+    for cs, color, width in groups:
+        q = [np.round(p * 16).astype(np.int32) for c in cs if len(p := to_px(c)) > 1 and seen(p)]
+        cv2.polylines(b, q, False, BG, width + 7, cv2.LINE_AA, 4)
+        cv2.polylines(b, q, False, color, width, cv2.LINE_AA, 4)
+    if alpha < 1:
+        cv2.addWeighted(b, alpha, a, 1 - alpha, 0, a)
+
+
 def base(slug):
     if not SCENES[slug][2]:
         return Image.fromarray(blank())
     cam = camera(slug)
-    a = terrain(cam)
-    lit = SCENES[slug][1]
-    for poly in waters()[slug]:
-        cv2.fillPoly(a, [np.round(xy(cam, r) * 16).astype(np.int32) for r in poly], WATER, cv2.LINE_AA, 4)
-    thin, bold = [], []
-    for name, owner, c in rails():
-        q = xy(cam, c)
-        if q[:, 0].max() < 0 or q[:, 0].min() > W or q[:, 1].max() < 0 or q[:, 1].min() > H:
-            continue
-        (bold if any(lights(x, name, owner, c) for x in lit) else thin).append(np.round(q * 16).astype(np.int32))
-    if slug in ONLY_BETWEEN:
-        thin, bold = thin + bold, [np.round(xy(cam, between(slug)) * 16).astype(np.int32)]
+    a = fill_water(terrain(cam), waters()[slug], lambda r: xy(cam, r))
+    thin = [np.round(q * 16).astype(np.int32) for _, _, c in rails() if seen(q := xy(cam, c))]
     cv2.polylines(a, thin, False, (150, 156, 154), 2, cv2.LINE_AA, 4)
-    cv2.polylines(a, bold, False, BG, 15, cv2.LINE_AA, 4)
-    cv2.polylines(a, bold, False, LINE, 8, cv2.LINE_AA, 4)
+    strokes(a, bold_lines(slug), lambda c: xy(cam, c))
     return Image.fromarray(a)
 
 
@@ -252,12 +274,22 @@ def credit(slug):
 
 
 def frame(slug, hidden=False):
-    """字幕の無い画面。hidden なら、答えになる場所の名前と印を隠す。"""
-    i = make.ALL.index(slug)
-    im = Image.open(OUT / f"maps/{slug}.png").convert("RGB") if not hidden else Image.fromarray(blank())
+    """字幕の無い画面。hidden なら、日本の全体を見せて、答えになる場所の名前と印を隠す。"""
+    if hidden:
+        import flight
+
+        im = Image.fromarray(flight.japan())
+    else:
+        im = Image.open(OUT / f"maps/{slug}.png").convert("RGB")
     im.paste(Image.new("RGB", (W, H), BG), mask=shade())
     if not hidden:
         pins(im, slug)
+    return panel(im, slug, hidden)
+
+
+def panel(im, slug, hidden=False, moving=False):
+    """左の番号と題、出典、何話目かの点。移動中は地図が映るので、絵の話でも出典を出す。"""
+    i = make.ALL.index(slug)
     d = ImageDraw.Draw(im)
     d.text((70, 60), f"{i + 1}", MINT, font(150, "Black"))
     d.text((80 + d.textlength(f"{i + 1}", font=font(150, "Black")), 150), "/ 50", SOFT, font(56))
@@ -271,7 +303,7 @@ def frame(slug, hidden=False):
         while font(size).getlength(SCENES[slug][0]) > LEFT - 100:
             size -= 1
         d.text((72, y + 22), SCENES[slug][0], SOFT, font(size))
-    if SCENES[slug][2] and not hidden:
+    if SCENES[slug][2] or hidden or moving:
         d.text((W - 24, SUB - 16), credit(slug), SOFT, font(22), anchor="rs", stroke_width=3, stroke_fill=BG)
     for j in range(50):  # 何話目かを示す点
         x = 72 + j * (W - 144) / 49
@@ -291,48 +323,30 @@ def subtitle(im, line):
     return im
 
 
-HIDE = {"ibaraki": "答えは、茨城県です。"}  # この台詞までは、場所を見せない
+HIDE = {"ibaraki": "答えは、茨城県です。", "shikoku": "終点は、九州の、大分県です。"}  # この台詞までは、場所を見せない
 
 
 def timeline():
     """(話, 台詞か None, 秒)。make.py が声をつないだ長さと同じになる。"""
     speed, stretch = make.SPEEDS["normal"]
     out = []
-    for n, slug in enumerate(make.ALL):
+    for n, slug in enumerate(make.PLAY):
         for row in STORIES[slug][1]:
             if isinstance(row, float):
                 out[-1][2] += row * stretch
                 continue
             wav = make.voice(row, speedScale=speed, pauseLengthScale=stretch**0.5, prePhonemeLength=0.05, postPhonemeLength=0.1, outputSamplingRate=make.RATE, outputStereo=False)
             out.append([slug, row, len(wav) / make.RATE + make.GAP * stretch])
-        if n < len(make.ALL) - 1:
+        if n < len(make.PLAY) - 1:
             out[-1][2] += 0.4  # 区切りの音の始めまでは、最後の字幕を残す
-            out.append([make.ALL[n + 1], None, len(make.chime()) / make.RATE - 0.4])
+            out.append([make.PLAY[n + 1], None, len(make.chime()) / make.RATE - 0.4])
     return out
 
 
 def video():
-    d = OUT / "frames"
-    d.mkdir(parents=True, exist_ok=True)
-    rows, items, last = timeline(), [], None
-    for i, (slug, line, sec) in enumerate(rows):
-        if slug != last:
-            hidden, last = slug in HIDE, slug
-            plain = frame(slug, hidden)
-        if hidden and line == HIDE[slug]:
-            hidden, plain = False, frame(slug)
-        f = d / f"{i:04d}.jpg"
-        (plain if line is None else subtitle(plain, line)).save(f, quality=93)
-        items.append((f, sec))
-    total, at, lst = sum(s for _, s in items), 0, []
-    for f, sec in items:  # コマの切れ目に丸めて、ずれを溜めない
-        a, at = round(at * 30), at + sec
-        lst.append(f"file '{f}'\nduration {(round(at * 30) - a) / 30:.6f}")
-    (OUT / "list.txt").write_text("\n".join(lst) + f"\nfile '{items[-1][0]}'\n")
-    print(f"{len(items)} 枚、{total:.2f} 秒", flush=True)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(OUT / "list.txt"), "-i", str(RADIO / "out/all-all-normal.mp3"),
-                    "-vf", "fps=30,format=yuv420p", "-c:v", "h264_nvenc", "-preset", "p5", "-cq", "21", "-g", "60", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(OUT / "video.mp4")], check=True, stdin=subprocess.DEVNULL)
+    import flight
+
+    flight.build()
 
 
 def sheet():

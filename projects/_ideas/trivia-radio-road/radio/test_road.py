@@ -15,7 +15,7 @@ LINES = [(s, r) for s, (_, rows) in STORIES.items() for r in rows if isinstance(
 def test_fifty_stories_and_a_source_for_each():
     rows = [r.split("\t") for r in (HERE / "sources.tsv").read_text().splitlines()[1:]]
     order = [r[0] for r in rows]
-    assert len(order) == len(set(order)) == 50 and set(order) == set(STORIES)
+    assert len(order) == len(set(order)) == 50 and ["intro", *order] == list(STORIES)
     assert all(r[1] for r in rows)
 
 
@@ -27,6 +27,12 @@ def test_each_story_stands_alone():
         assert not re.search("この地図|画面|ご覧|こちらの図|前の話|次の話", r), r
     long = [r for _, r in LINES if len(r) > 14]
     assert len(long) == len(set(long))
+
+
+def test_tokaido_hits_come_first_and_only_the_intro_and_the_last_name_the_channel():
+    order = list(STORIES)
+    assert order[1:3] == ["ashigara", "eruption"]
+    assert {s for s, r in LINES if "地理雑学放送局" in r} == {"intro", order[-1]}
 
 
 def test_misread_words():

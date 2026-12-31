@@ -22,7 +22,8 @@ RATE, SPEAKER = 24000, 2
 SPEEDS = {"normal": (1.0, 1.0), "slow": (0.85, 1.4)}  # 話す速さ、間の倍率
 GAP = 0.35  # セリフの間 (秒)
 ALL = [r.split("\t")[0] for r in (HERE / "sources.tsv").read_text().splitlines()[1:]]  # 本編の並びは sources.tsv の順。となり合う話は、場所か言葉でつながる
-ORDER = {"opening": ALL[:4], "all": ALL}  # 続けて聴く組
+INTRO = "intro"  # 50 話の前に置く、回の紹介。sources.tsv には入れない
+CHIME = 4.0  # 話の区切りの秒。2 音のあとは、次の場所へ飛ぶあいだの静けさ
 
 
 def load(text):
@@ -32,6 +33,10 @@ def load(text):
         slug, title = head.split(" ", 1)
         out[slug] = title, [float(r[1:-1]) if re.fullmatch(r"\([\d.]+\)", r) else r for r in rows]
     return out
+
+
+PLAY = [s for s in [INTRO] if f"\n{INTRO} " in (HERE / "stories.txt").read_text()] + ALL  # 声の並び
+ORDER = {"opening": PLAY[:5], "all": PLAY}  # 続けて聴く組
 
 
 def spoken(line):
@@ -80,7 +85,7 @@ def chime():
     """話の区切りの、小さく柔らかい 2 音。"""
     t = np.arange(round(1.6 * RATE)) / RATE
     tone = lambda f, at: np.where(t >= at, np.sin(2 * np.pi * f * (t - at)) * np.exp(-3.5 * (t - at)), 0) * np.clip((t - at) / 0.02, 0, 1)  # noqa: E731
-    return np.concatenate([silence(0.7), 0.05 * (tone(523.25, 0) + tone(783.99, 0.25)), silence(0.4)])
+    return np.concatenate([silence(0.7), 0.05 * (tone(523.25, 0) + tone(783.99, 0.25)), silence(CHIME - 2.3)])
 
 
 def mp3(path, wav):
@@ -105,7 +110,7 @@ if __name__ == "__main__":
     for group in sys.argv[2:] or ORDER:
         order = ORDER[group]
         made = {s: story(stories[s][1], speed, stretch) for s in order}
-        for i, s in enumerate(order, 1):
+        for i, s in enumerate(order, 1 - (order[0] == INTRO)):
             mp3(HERE / f"out/{group}-{i}-{s}-{name}.mp3", made[s])
             print(name, s, f"{len(made[s]) / RATE:.1f} 秒", flush=True)
         joined = [x for s in order for x in (made[s], chime())][:-1]

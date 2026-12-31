@@ -1,51 +1,51 @@
 話	根拠の場所
+kanmon	research/selected.md の 5
+tohoku	projects/_release/_shorts/shinkansen-detours/straightest/description.txt
 maibara	projects/_ideas/planned-shinkansen-stations/research/findings.md
 hokuriku	projects/2026/12/23/shinkansen-detours/research/findings.md
-marunouchi	projects/_ideas/line-shapes/README.md の 5
-kanmon	research/selected.md の 5
+sekigahara	projects/_release/_shorts/shinkansen-detours/turn-north/description.txt
+gifuhashima	projects/_release/_shorts/shinkansen-station-offset/gifu-hashima/description.txt
+shikoku	projects/_release/_shorts/if-all-planned-shinkansen/shikoku-end/description.txt、naruto-bridge
 ibaraki	research/selected.md の 1
-hottoyuda	research/selected.md の 2
-omagari	projects/2026/12/24/shorts-ideas/works/route_curves.py の omagari
-nozoki	research/selected.md の 20
-aomori	projects/2026/12/24/shorts-ideas/works/shin_tohoku.py の aomori
-seikan	projects/2026/12/24/shorts-ideas/works/why_routes.py の seikan
-iwami	research/selected.md の 18
-goto	research/selected.md の 22
-nagoya9	research/selected.md の 4
-yatomi	research/selected.md の 17
-ujiyamada	research/selected.md の 19
-shika-fumikiri	research/selected.md の 34
-kame	research/selected.md の 33
-shika-iron	research/selected.md の 3
-oshimizu	research/selected.md の 25
-nakayama	projects/2026/12/24/shorts-ideas/works/route_reasons.py の nakayama
-crossing	projects/_ideas/railway-road-second-source/ledger/sound-crossing.jsonl の sound-crossing-03
-birds	research/selected.md の 32
-shinjuku	projects/_ideas/railway-road-second-source/ledger/sound-bell.jsonl の sound-bell-01、02
-seibu	projects/2026/12/24/shorts-ideas/works/rail_private.py の seibu-shinjuku
+stationless	projects/_release/_shorts/farthest-from-station/tokyo-no-station/description.txt
+gotemba	projects/_ideas/line-shapes/README.md の 12、projects/_release/_shorts/tokaido-hakone/gotemba/description.txt
+ofunato	projects/_release/_shorts/line-shapes/ofunato/description.txt
+marunouchi	projects/_ideas/line-shapes/README.md の 5
+akabane	projects/_release/_shorts/rails/akabane-two/description.txt
+chuostraight	projects/_release/_shorts/longest-straight-rails/chuo/description.txt
 chuo	projects/2026/12/24/shorts-ideas/works/rail_chuo.py の chuo-moat
-keisei	projects/2026/12/24/shorts-ideas/works/rail_private.py の keisei-ueno
+yamanote	projects/_release/_shorts/line-shapes/yamanote/description.txt
+seibu	projects/2026/12/24/shorts-ideas/works/rail_private.py の seibu-shinjuku
 joban	projects/2026/12/24/shorts-ideas/works/rail_chuo.py の joban-nippori
+keisei	projects/2026/12/24/shorts-ideas/works/rail_private.py の keisei-ueno
 hibiya	projects/2026/12/24/shorts-ideas/works/rail_metro.py の hibiya-curves
 yurikamome	projects/2026/12/24/shorts-ideas/works/rail_metro.py の yurikamome-loop
-umishibaura	research/selected.md の 15
-yokohama	projects/2026/12/24/shorts-ideas/works/rail_yamanote.py の yokohama
-shinyoko	projects/2026/12/24/shorts-ideas/works/route_reasons.py の shinyoko
-sotetsu	projects/2026/12/24/shorts-ideas/works/rail_private.py の sotetsu-yokohama
 kosugi	projects/2026/12/24/shorts-ideas/works/rail_yamanote.py の yokosuka-kosugi
+yokohama	projects/2026/12/24/shorts-ideas/works/rail_yamanote.py の yokohama
+sotetsu	projects/2026/12/24/shorts-ideas/works/rail_private.py の sotetsu-yokohama
+umishibaura	research/selected.md の 15
+incline	research/selected.md の 37
+keihan	projects/2026/12/24/shorts-ideas/works/rail_kansai.py の keihan-curves
+ashiya	projects/2026/12/24/shorts-ideas/works/rail_kansai.py の ashiya-river
+kyushu	projects/_release/_shorts/line-shapes/kyushu/description.txt
+tokuyama	projects/_release/_shorts/route-curves/tokuyama/description.txt
+shinosaka	projects/2026/12/24/shorts-ideas/works/why_routes.py の osaka
+yamazaki	projects/2026/12/24/shorts-ideas/works/shin_kansai.py の yamazaki
+hamanako	projects/2026/12/24/shorts-ideas/works/shin_tokai.py の hamanako
+hamamatsu	projects/2026/12/24/shorts-ideas/works/shin_kansai.py の hamamatsu
+numazu	projects/2026/12/24/shorts-ideas/works/shin_tokai.py の numazu
+shinyoko	projects/2026/12/24/shorts-ideas/works/route_reasons.py の shinyoko
 shinagawa	projects/2026/12/24/shorts-ideas/works/shin_tokai.py の shinagawa
 omiya	projects/2026/12/24/shorts-ideas/works/route_curves.py の omiya
-nozomi	research/selected.md の 24
-numazu	projects/2026/12/24/shorts-ideas/works/shin_tokai.py の numazu
-hamamatsu	projects/2026/12/24/shorts-ideas/works/shin_kansai.py の hamamatsu
-hamanako	projects/2026/12/24/shorts-ideas/works/shin_tokai.py の hamanako
-omori	research/selected.md の 16
+nakayama	projects/2026/12/24/shorts-ideas/works/route_reasons.py の nakayama
+omagari	projects/2026/12/24/shorts-ideas/works/route_curves.py の omagari
+aomori	projects/2026/12/24/shorts-ideas/works/shin_tohoku.py の aomori
+seikan	projects/2026/12/24/shorts-ideas/works/why_routes.py の seikan
+sapporo	projects/_release/_shorts/shin-north/sapporo/description.txt
+hottoyuda	research/selected.md の 2
+nozoki	research/selected.md の 20
+iwami	research/selected.md の 18
+goto	research/selected.md の 22
+yatomi	research/selected.md の 17
 shiteguri	research/selected.md の 14
-incline	research/selected.md の 37
-sosui	research/selected.md の 11
-sakibashiri	research/selected.md の 10
-keihan	projects/2026/12/24/shorts-ideas/works/rail_kansai.py の keihan-curves
-yamazaki	projects/2026/12/24/shorts-ideas/works/shin_kansai.py の yamazaki
-shinosaka	projects/2026/12/24/shorts-ideas/works/why_routes.py の osaka
-ashiya	projects/2026/12/24/shorts-ideas/works/rail_kansai.py の ashiya-river
-inu	research/selected.md の 9
+omori	research/selected.md の 16

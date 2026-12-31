@@ -31,11 +31,14 @@ def test_wrap_keeps_every_letter():
 
 
 def test_screen_titles_match_the_spoken_ones():
-    assert {s: t.replace("|", "") for s, t in render.TITLES.items()} == {s: v[0] for s, v in render.STORIES.items()}
+    assert {s: t.replace("|", "") for s, t in render.TITLES.items()} == {s: render.STORIES[s][0] for s in make.ALL}
 
 
-def test_first_railway_goes_by_kawasaki_and_stops_at_sakuragicho():
-    p = render.between("inu")
-    assert abs(p - [139.697, 35.531]).sum(axis=1).min() < 0.01  # 川崎
-    assert abs(p - [139.660, 35.576]).sum(axis=1).min() > 0.02  # 武蔵小杉
-    assert p[:, 1].min() > 35.445
+def test_only_the_part_between_the_two_stations_is_lit():
+    p = render.between("tohoku")
+    assert 35.9 < p[:, 1].min() and p[:, 1].max() < 37.41  # 大宮と郡山の外へ出ない
+
+
+def test_hidden_place_is_told_in_the_script():
+    for slug, line in render.HIDE.items():
+        assert line in render.STORIES[slug][1]
