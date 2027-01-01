@@ -2,7 +2,7 @@
   "draft_days": 4,
   "per_day": 10,
   "forget_days": 28,
-  "rare": {"tags": ["道すじ", "新幹線"], "per_day": 4},
+  "rare": {"tags": ["道すじ", "新幹線"], "per_day": 2},
   "caps": [{"tags": ["道すじ"], "per_day": 6}],
   "skip": [
     "rail-chuo/sobu-ryogoku",

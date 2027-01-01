@@ -1,0 +1,234 @@
+[
+  {
+    "order": 1,
+    "slug": "hakodate-neck/hakodate-neck",
+    "title": "函館の夜景は、なぜ真ん中がくびれている？",
+    "time": "10:00",
+    "at": "2027-01-02T10:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "だれもが知る夜景の、形の話が強い",
+      "theme": "夜景の形",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "route-reasons/sasebo",
+    "title": "西九州新幹線は、なぜ佐世保を通らない？",
+    "time": "11:00",
+    "at": "2027-01-02T11:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじの理由は、通らなかった街の話でも強い",
+      "theme": "新幹線と通らない街",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 3,
+    "slug": "shinkansen-detours/shizuoka-third",
+    "title": "東海道新幹線の3分の1は静岡県。なのに、なぜ「のぞみ」は止まらない？",
+    "time": "12:00",
+    "at": "2027-01-02T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線が通り過ぎる話は、静岡県でも強い",
+      "theme": "のぞみの通過",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "line-shapes/tomei",
+    "title": "東名高速の下り線は、なぜ右ルートと左ルートに分かれる？",
+    "time": "13:00",
+    "at": "2027-01-02T13:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの話は、高速道路でも強い",
+      "theme": "高速道路の2つのルート",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "rail-private/sotetsu-yokohama",
+    "title": "相鉄の新宿行きは、なぜ横浜駅を通らない？",
+    "time": "14:00",
+    "at": "2027-01-02T14:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの理由は、大きな駅を通らない私鉄でも強い",
+      "theme": "横浜を通らない電車",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "urban-voids/itami-green",
+    "title": "大阪の伊丹空港のとなりには、なぜ大きな緑地がある？",
+    "time": "15:00",
+    "at": "2027-01-02T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "地図で目立つ、街の中の空きの話が強い",
+      "theme": "街の空き地",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "geoai-routes/okayama",
+    "title": "四国の鉄道は、なぜ岡山の1本の線路に集まる？",
+    "time": "16:00",
+    "at": "2027-01-02T16:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの話は、線路が1本に集まる話でも強い",
+      "theme": "四国の線路の入口",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "why-routes/alps",
+    "title": "名古屋へ向かうリニア中央新幹線は、なぜ南アルプスを貫く？",
+    "time": "18:00",
+    "at": "2027-01-02T18:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの理由は、まだ走っていないリニアでも強い",
+      "theme": "リニアの道すじ",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "capital-station-not-busiest/two-matsuyama",
+    "title": "愛媛の松山には、なぜ松山駅と松山市駅がある？",
+    "time": "19:00",
+    "at": "2027-01-02T19:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "駅の名前の取り合いの話が強い",
+      "theme": "同じ街の2つの駅",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 10,
+    "slug": "joetsu-loop/new-line",
+    "title": "新潟へ向かう上越線は、なぜ山の中を1周しない？",
+    "time": "20:00",
+    "at": "2027-01-02T20:00",
+    "features": {
+      "batch": "20261222-25-questions",
+      "theme": "在来線",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  }
+]

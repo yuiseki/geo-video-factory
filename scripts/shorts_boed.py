@@ -150,6 +150,9 @@ def roll(p, names, tags, rules, days, fixed, waiting=(), seed=2, worlds=200, vie
         design.add(at[s], 0)
     out = Rolled({}, {}, {}, {})
     left = {s for s in names if "/" in s and s not in rules.get("skip", ()) and all(s not in v for v in fixed.values())}
+    for d, items in fixed.items():
+        if not valid({d: items}, rules | {"needs": []}):
+            raise ValueError(f"{d} の決まった並びが、順番、日付、同じ企画は 1 日 1 本、のどれかに反しています: {items}")
     for d in days:
         start = design.logw.copy(), design.rng.bit_generator.state
         for weight in [0] if d in fixed or views is not None else WEIGHTS:

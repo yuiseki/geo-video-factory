@@ -9,7 +9,6 @@ former-rail-yards/misato-platforms	離れたホーム	駅のふしぎな造り�
 fuji-visible-population/fuji-farthest	富士山の見える限界	富士山は、東京を離れると強い
 fuji-visible-population/fuji-share	富士山の見える人	富士山は、日本全体の数を問う題でも強い
 hakodate-neck/goryokaku-inland	お城の場所	だれもが知るお城の、場所の理由の話が強い
-hakodate-neck/hakodate-neck	夜景の形	だれもが知る夜景の、形の話が強い
 highest-towns/besshi-town	山の上の町	山の上にあった大きな町の話が強い
 japan-sea-side-share/niigata-first	昔の人口1位	いまと逆の、昔の順位の話が強い
 landlocked-nara/nara-disappeared	消えた県	地図から消えた県の話が強い
@@ -20,7 +19,6 @@ line-shapes/iida	電車より近い歩き道	歩く道より長い線路の話�
 line-shapes/iroha	上りと下りの坂	だれもが知る坂道の形の話が強い
 line-shapes/oedo	輪の形の地下鉄	東京の線でも、輪の形の話が強い
 line-shapes/shutoko	首都高の形	東京の道路でも、輪の形の話が強い
-line-shapes/tomei	高速道路の2つのルート	道すじの話は、高速道路でも強い
 line-shapes/tsuruga	上りだけの輪	片方の向きだけが1周する線路の話が強い
 longest-road-tunnels/just-under-5000	道路のトンネル	道路の決まりごとの話が強い
 longest-straight-rails/muroran	線路の日本一	まっすぐな線路は、数を問う題でも強い
@@ -28,11 +26,9 @@ railways-never-opened/takamori-tunnel-water	列車の来ないトンネル	走�
 resort-condo-towns/yuzawa-atami	バブルの街	バブルの頃にできた街の、いまの話が強い
 rivers-new-mouths/tone-river-mouth	川の流れの引っ越し	川の道すじが動いた話が強い
 sea-level-land-bridges/continent-first	海面と大陸	海面が下がるもしもは、佐渡島の次の回でも強い
-shinkansen-detours/shizuoka-third	のぞみの通過	新幹線が通り過ぎる話は、静岡県でも強い
 snow-country/sapporo-snow	雪の量	冬の話は、大都市の雪の数でも強い
 surviving-tram-cities/hiroshima-tram	残った路面電車	街に残った電車の話が強い
 toll-roads-now-free/yakiyama-toll	有料に戻った道	ふつうと逆の道路の決まりの話が強い
-urban-voids/itami-green	街の空き地	地図で目立つ、街の中の空きの話が強い
 vanished-lakes/big-lakes-gone	消えた湖	地図から消えた水の話が強い
 yamaguchi-no-big-city/shimonoseki-strait	大都市の無い県	あるはずの大都市が無いという話が強い
 why-routes/iiyama	北陸新幹線の選ばれなかった案	通らなかった別の案との比べは、道すじのなぜを強くする

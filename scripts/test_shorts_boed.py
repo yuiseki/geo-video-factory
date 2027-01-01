@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 import shorts_boed as b
 
 
@@ -125,3 +126,8 @@ def test_a_day_is_never_filled_with_one_kind():
     tags = {s: ["道すじ"] if s != "d/1" else [] for s in names}
     got = roll(names, [0.6, 0.6, 0.6, 0.1], days=("1",), tags=tags, per_day=3, caps=[dict(tags=["道すじ"], per_day=2)])
     assert "d/1" in got.days["1"]
+
+
+def test_a_decided_day_with_two_from_one_project_stops_with_a_reason():
+    with pytest.raises(ValueError, match="同じ企画"):
+        roll(["a/1", "a/2"], [0.1, 0.1], days=("1",), fixed={"1": ["a/1", "a/2"]})
