@@ -1,0 +1,448 @@
+[
+ {
+  "slug": "lonely-three",
+  "title": "東海道・山陽新幹線で、ほかの鉄道が来ない駅はいくつ？",
+  "head": "ひとりぼっちの駅",
+  "sub": "静岡・広島 ｜ 東海道・山陽新幹線",
+  "side": "駅",
+  "answer": "新富士、新尾道、東広島の3つ。3駅とも1988年3月13日に、開業の後から足された駅",
+  "note": "数は国土数値情報 N02-2025 から制作側が数えた (駅の線の端から 1 km 以内に、ほかの鉄道の駅が無い)。新神戸は地下鉄、新岩国は錦川鉄道、岐阜羽島は名鉄の駅が 1 km 以内にある。バスはあるので「乗りかえられない」「孤立」「不便」「失敗」と言わない。新富士駅と富士駅をつなぐバスの計画は動いているので、公開の前に確かめ直す。つながらない理由は確かめられなかったので言わない。",
+  "description": "東海道新幹線と山陽新幹線の35駅のうち、ほかの鉄道の駅が1キロ以内に無いのは、新富士、新尾道、東広島の3つです。国土数値情報の2025年の鉄道データで、駅の位置の直線距離を測って、この動画の制作側が数えました。バスの路線は数えていません。新神戸駅には地下鉄、新岩国駅の近くには錦川鉄道、岐阜羽島駅の近くには名鉄の駅があります。1988年3月13日に増えた5駅は、新富士、掛川、三河安城、新尾道、東広島です。\n\n出典・素材\nhttps://kokkai.ndl.go.jp/txt/111805268X00219900427/89\nhttps://yomiuri.co.jp/national/20260613-GYT1T00297\nhttps://jp.alongwalker.co/z/48409.html\nhttps://tabi-mag.jp/mikawaanjost\nhttps://kakegawa-city.note.jp/n/n4a6d3d88c8d4\nhttp://geo.d51498.com/fukatsuyasuna20060301/topics2015_004.html\n国土数値情報 鉄道データ 2025年（国土交通省、CC BY 4.0） https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html\n声　VOICEVOX:雀松朱司\n#地理 #Shorts",
+  "lines": [
+   {
+    "say": "東海道・山陽新幹線で、ほかの鉄道が来ない駅はいくつ？",
+    "caption": "ほかの鉄道が|来ない駅は？",
+    "picture": "東京から博多までの新幹線の線路と35の駅を地図に出す。ほかの鉄道を薄い色で重ねる",
+    "sources": []
+   },
+   {
+    "say": "答えは3つ。3駅とも、同じ日に生まれました。",
+    "caption": "答えは 3つ|誕生日が同じ",
+    "picture": "ほかの鉄道が 1 km 以内にある駅を順に消し、3 つの駅だけを光らせる",
+    "sources": [
+     {
+      "url": "https://kokkai.ndl.go.jp/txt/111805268X00219900427/89",
+      "file": "diet-1990.txt",
+      "quote": "東海道・山陽新幹線に新富士、掛川、三河安城、新尾道及び東広島、この合計五駅が設置をされまして、昭和六十三年の三月十三日から営業いたしております"
+     },
+     {
+      "url": "http://geo.d51498.com/fukatsuyasuna20060301/topics2015_004.html",
+      "file": "five-fukatsu.md",
+      "quote": "その後開業した駅は新幹線しか停車しない駅という特徴を持つ"
+     },
+     {
+      "url": "https://yomiuri.co.jp/national/20260613-GYT1T00297",
+      "file": "fuji-yomiuri.md",
+      "quote": "最寄りの富士駅とは約１・７キロ離れた"
+     }
+    ]
+   },
+   {
+    "say": "新富士、新尾道、東広島。1988年3月13日です。",
+    "caption": "新富士 新尾道|東広島",
+    "picture": "3 つの駅を順に大きく映し、最寄りの在来線の駅までの直線を引く (富士駅 約1.2 km、尾道駅 約2.7 km、西条駅 約4.8 km)",
+    "sources": [
+     {
+      "url": "https://kokkai.ndl.go.jp/txt/111805268X00219900427/89",
+      "file": "diet-1990.txt",
+      "quote": "新富士、掛川、三河安城、新尾道及び東広島、この合計五駅が設置をされまして、昭和六十三年の三月十三日から営業いたしております"
+     }
+    ]
+   },
+   {
+    "say": "この日に増えた新幹線の駅は5つ。地元がお金を出しました。",
+    "caption": "1日で5駅増|地元が費用を負担",
+    "picture": "地図に 5 つの駅が同時に立つ",
+    "sources": [
+     {
+      "url": "https://kokkai.ndl.go.jp/txt/111805268X00219900427/89",
+      "file": "diet-1990.txt",
+      "quote": "この合計五駅が設置をされまして"
+     },
+     {
+      "url": "https://yomiuri.co.jp/national/20260613-GYT1T00297",
+      "file": "fuji-yomiuri.md",
+      "quote": "地元が建設費用を負担する請願駅として建設された"
+     },
+     {
+      "url": "https://tabi-mag.jp/mikawaanjost",
+      "file": "anjo-tabimag.md",
+      "quote": "工事費を愛知県、安城市など地元が負担して昭和63年3月13日"
+     },
+     {
+      "url": "https://jp.alongwalker.co/z/48409.html",
+      "file": "onomichi-merkmal.md",
+      "quote": "同じ山陽新幹線の東広島駅や、東海道新幹線の新富士駅、三河安城駅も請願駅として開業している"
+     },
+     {
+      "url": "https://kakegawa-city.note.jp/n/n4a6d3d88c8d4",
+      "file": "kakegawa-note.md",
+      "quote": "請願駅には建設費用や資金を地元が負担するという条件があり"
+     }
+    ]
+   },
+   {
+    "say": "三河安城は、在来線の駅も同時に造って、つなぎました。",
+    "caption": "三河安城は|在来線の駅も新設",
+    "picture": "三河安城駅の模式図。新幹線の駅と東海道線の駅が同時に現れる",
+    "sources": [
+     {
+      "url": "https://tabi-mag.jp/mikawaanjost",
+      "file": "anjo-tabimag.md",
+      "quote": "同時に乗り換え用に東海道本線にも駅を築いた"
+     }
+    ]
+   },
+   {
+    "say": "あなたの近くの新幹線の駅には、何本の鉄道が来ますか？",
+    "caption": "近くの駅には|何本来る？",
+    "picture": "3 つの駅を残した全体の地図に戻る",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "slug": "kakegawa-donation",
+  "title": "新幹線の掛川駅のために、市民は1戸いくら出した？",
+  "head": "駅のための寄付",
+  "sub": "静岡県掛川市 ｜ 東海道新幹線",
+  "side": "駅",
+  "answer": "1戸10万円を目安に寄付を募り、企業の分も合わせて30億円が集まった",
+  "note": "「全部の家が 10 万円を払った」と言わない。市は「1戸あたり10万円の寄付を募り」と書く。30 億円は企業の寄付も含む。論文は、募金の目標を 25 億円余りと書く。駅の工事費の総額は別の動画の題なので、台詞に入れない。市長の名前と是非は言わない。",
+  "description": "掛川市によると、新幹線の掛川駅の誘致運動は1977年に正式に始まり、1988年に駅が開業しました。市民から1戸あたり10万円の寄付を募り、企業からの寄付も含めて、合計30億円が集まりました。すべての家が10万円を出したという意味ではありません。71.5キロは、掛川駅ができる前の静岡駅と浜松駅の間の距離です。駅を足す条件は、1984年の国会で国鉄が答えたものです。\n\n出典・素材\nhttps://kakegawa-city.note.jp/n/n4a6d3d88c8d4\nhttps://urano-seminar.com/SR/S2013/S2013-omuro.pdf\nhttps://kokkai.ndl.go.jp/txt/110104889X00619840405/133\n国土数値情報 鉄道データ 2025年（国土交通省、CC BY 4.0） https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html\n声　VOICEVOX:雀松朱司\n#地理 #Shorts",
+  "lines": [
+   {
+    "say": "新幹線の掛川駅のために、市民は1戸いくら出した？",
+    "caption": "掛川駅のために|1戸いくら？",
+    "picture": "静岡県の地図で掛川に寄り、線路だけがあって駅が無い様子を出す",
+    "sources": []
+   },
+   {
+    "say": "1戸10万円。企業の分も合わせ、30億円が集まりました。",
+    "caption": "1戸 10万円|合計 30億円",
+    "picture": "家の絵から硬貨が集まり、30億円の数字が積み上がる",
+    "sources": [
+     {
+      "url": "https://kakegawa-city.note.jp/n/n4a6d3d88c8d4",
+      "file": "kakegawa-note.md",
+      "quote": "市民から1戸あたり10万円の寄付を募り、企業からの寄付も含めて合計30億円もの募金が集まりました"
+     }
+    ]
+   },
+   {
+    "say": "静岡と浜松の間は71.5キロ。新幹線の駅が無かったのです。",
+    "caption": "71.5キロ|駅が1つも無い",
+    "picture": "静岡から浜松まで線を伸ばし、71.5 km の目盛りを付ける。真ん中あたりに掛川",
+    "sources": [
+     {
+      "url": "https://urano-seminar.com/SR/S2013/S2013-omuro.pdf",
+      "file": "kakegawa-omuro.txt",
+      "quote": "当時の静岡――浜松駅間距離が71.5キロと最長間隔で"
+     }
+    ]
+   },
+   {
+    "say": "国鉄が駅を足す条件の1つは、地元の費用の負担でした。",
+    "caption": "駅を足す条件|地元の協力",
+    "picture": "国鉄が挙げた条件を並べ、地元の負担の札を光らせる",
+    "sources": [
+     {
+      "url": "https://kokkai.ndl.go.jp/txt/110104889X00619840405/133",
+      "file": "diet-1984.txt",
+      "quote": "新駅を設置いたします場合に、幾つかの条件を満たす必要がある"
+     },
+     {
+      "url": "https://kokkai.ndl.go.jp/txt/110104889X00619840405/133",
+      "file": "diet-1984.txt",
+      "quote": "地元の御協力が得られる。この御協力が得られるという意味は、工事費の御負担"
+     }
+    ]
+   },
+   {
+    "say": "運動を始めて11年、1988年に新幹線が掛川に止まりました。",
+    "caption": "運動から11年|1988年に開業",
+    "picture": "1977 から 1988 へ年を進め、掛川に駅が立つ",
+    "sources": [
+     {
+      "url": "https://kakegawa-city.note.jp/n/n4a6d3d88c8d4",
+      "file": "kakegawa-note.md",
+      "quote": "昭和52年（1977年）に正式に誘致運動が始まり、10年以上にわたる粘り強い活動の末、昭和63年（1988年）に開業しました"
+     }
+    ]
+   },
+   {
+    "say": "あなたなら、地元の駅に10万円を出しますか？",
+    "caption": "あなたなら|10万円出す？",
+    "picture": "掛川の駅と町の地図を引きで見せる",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "slug": "mihara-castle",
+  "title": "新幹線の三原駅は、何の上に建っている？",
+  "head": "駅の下にある物",
+  "sub": "広島県三原市 ｜ 山陽新幹線",
+  "side": "駅",
+  "answer": "三原城の本丸の跡",
+  "note": "「城をこわして新幹線を通した」と言わない。城の一部をこわしたのは明治の山陽鉄道で、新幹線が通ったのは、すでに削られていた本丸の北の部分。「国内で唯一」は市の職員の言葉なので言い切らない。城がある土地を選んだ理由は確かめられなかった。",
+  "description": "三原駅は、三原城の本丸の跡にあります。1894年に山陽鉄道が広島まで延び、本丸の跡に駅が開業しました。文化庁の資料は、山陽鉄道が本丸の一部などをこわしたと書いています。新幹線が通ったのは、本丸の北の4分の1ほどの、すでに削られていた所です。東西約900メートル、南北約700メートルは、三原市が書いている、かつての城の大きさです。絵の城の形は模式図です。\n\n出典・素材\nhttps://www.toshikaikan.or.jp/shisei/2022/pdf/202205/2022_05_transition.pdf\nhttps://www.city.mihara.hiroshima.jp/kankou/mihara.html\nhttps://online.bunka.go.jp/db/heritages/detail/172995\nhttps://www.city.mihara.hiroshima.jp/uploaded/life/165897_534375_misc.pdf\n国土数値情報 鉄道データ 2025年（国土交通省、CC BY 4.0） https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html\n声　VOICEVOX:雀松朱司\n#地理 #Shorts",
+  "lines": [
+   {
+    "say": "新幹線の三原駅は、何の上に建っている？",
+    "caption": "三原駅の下に|何がある？",
+    "picture": "三原駅の地図。新幹線と在来線の線路、ホームの形を出す",
+    "sources": []
+   },
+   {
+    "say": "お城です。殿様の御殿があった、本丸の跡に駅があります。",
+    "caption": "正体は お城|本丸の跡",
+    "picture": "駅の下から、本丸の四角い形が透けて浮かぶ (模式図)",
+    "sources": [
+     {
+      "url": "https://www.toshikaikan.or.jp/shisei/2022/pdf/202205/2022_05_transition.pdf",
+      "file": "mihara-toshikaikan.txt",
+      "quote": "三原駅は、三原城跡の本丸御殿の上に建てられており"
+     },
+     {
+      "url": "https://www.city.mihara.hiroshima.jp/kankou/mihara.html",
+      "file": "mihara-city.md",
+      "quote": "なんと本丸跡に、JR三原駅があるんです"
+     }
+    ]
+   },
+   {
+    "say": "三原城は、海に浮かんで見えた、東西900メートルの城でした。",
+    "caption": "海に浮かぶ城|東西 約900m",
+    "picture": "海を城の南まで戻し、東西 900 m の目盛りを付ける (模式図)",
+    "sources": [
+     {
+      "url": "https://www.city.mihara.hiroshima.jp/kankou/mihara.html",
+      "file": "mihara-city.md",
+      "quote": "かつては東西約900ｍ、南北約700ｍ"
+     },
+     {
+      "url": "https://www.city.mihara.hiroshima.jp/kankou/mihara.html",
+      "file": "mihara-city.md",
+      "quote": "満潮時には海に浮かんでいるように見えたことから"
+     }
+    ]
+   },
+   {
+    "say": "1894年、山陽鉄道が本丸の一部をこわして、駅を造りました。",
+    "caption": "1894年|鉄道が本丸へ",
+    "picture": "在来線の線路が東から延び、本丸を横切って駅ができる",
+    "sources": [
+     {
+      "url": "https://online.bunka.go.jp/db/heritages/detail/172995",
+      "file": "mihara-bunka.md",
+      "quote": "山陽鉄道が敷設せられて早く本丸の一部その他を破壊し"
+     },
+     {
+      "url": "https://www.city.mihara.hiroshima.jp/uploaded/life/165897_534375_misc.pdf",
+      "file": "mihara-rekishi.txt",
+      "quote": "三原城本丸跡地に三原停車場が開業しました"
+     }
+    ]
+   },
+   {
+    "say": "新幹線も本丸の跡を通り、天主台へは駅の中から行けます。",
+    "caption": "天主台の入口は|駅の中",
+    "picture": "新幹線の高架が加わる。駅のコンコースから天主台へ矢印を引く",
+    "sources": [
+     {
+      "url": "https://online.bunka.go.jp/db/heritages/detail/172995",
+      "file": "mihara-bunka.md",
+      "quote": "昭和４６年、山陽新幹線建設に同意した個所である。この個所は本丸の北４分の１ほどの所である"
+     },
+     {
+      "url": "https://www.city.mihara.hiroshima.jp/kankou/mihara.html",
+      "file": "mihara-city.md",
+      "quote": "天主台へのアクセスは駅のコンコースから"
+     }
+    ]
+   },
+   {
+    "say": "あなたの町の駅は、昔は何があった場所ですか？",
+    "caption": "あなたの駅は|昔は何だった？",
+    "picture": "駅と城の跡を重ねた絵を引きで見せる",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "slug": "shin-yamaguchi-name",
+  "title": "新幹線の新山口駅は、なぜ28年も別の名前だった？",
+  "head": "28年、別の名前",
+  "sub": "山口県山口市 ｜ 山陽新幹線",
+  "side": "駅",
+  "answer": "駅があったのは山口市ではなく小郡町で、名前は小郡駅のままだったから",
+  "note": "1975 年の名前の争いは記事だけの話なので「といわれています」を外さない。2003 年の改称をめぐっては国会に質問主意書が出ている。JR西日本や町の是非を言わない。改称の費用の話は二次資料だけなので入れない。「小郡」は「おごおり」と読む。",
+  "description": "新幹線の新山口駅は、1975年の新幹線の開業から2003年9月まで、小郡（おごおり）駅という名前でした。駅は当時、山口市ではなく小郡町にありました。JR西日本は2003年10月のダイヤ改正で「全国的にわかりやすい駅名」として新山口駅に変え、同じ時に「のぞみ」が止まり始めました。2005年の合併で、駅のある場所は山口市になりました。1975年ごろの駅名の話は、雑誌の記事によるものです。\n\n出典・素材\nhttps://web.archive.org/web/20040614002832/http://www.westjr.co.jp/news/newslist/article/030730b.html\nhttps://news.mynavi.jp/article/20210505-1884112\nhttps://busmagazine.bestcarweb.jp/feature/column/197784\n国土数値情報 鉄道データ 2025年（国土交通省、CC BY 4.0） https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html\n声　VOICEVOX:雀松朱司\n#地理 #Shorts",
+  "lines": [
+   {
+    "say": "新幹線の新山口駅は、なぜ28年も別の名前だった？",
+    "caption": "新山口駅の|昔の名前は？",
+    "picture": "山陽新幹線の地図で新山口駅に寄る。駅名の札を裏返しかける",
+    "sources": []
+   },
+   {
+    "say": "駅があった場所が、山口市ではなく、小郡町だったからです。",
+    "caption": "駅の場所は|山口市ではない",
+    "picture": "2005 年より前の市と町の境を出し、駅が小郡町の側にあるのを見せる",
+    "sources": [
+     {
+      "url": "https://busmagazine.bestcarweb.jp/feature/column/197784",
+      "file": "ogori-bus.md",
+      "quote": "ところが小郡駅があるのは当時の小郡町"
+     },
+     {
+      "url": "https://news.mynavi.jp/article/20210505-1884112",
+      "file": "ogori-mynavi.md",
+      "quote": "1975(昭和50)年の山陽新幹線岡山～博多間開業後も、長きにわたり駅名は小郡駅のままだった"
+     }
+    ]
+   },
+   {
+    "say": "山口市は新山口を望み、小郡町は反発したといわれています。",
+    "caption": "新山口か 小郡か|割れた駅名",
+    "picture": "2 つの駅名の札を左右に並べる",
+    "sources": [
+     {
+      "url": "https://busmagazine.bestcarweb.jp/feature/column/197784",
+      "file": "ogori-bus.md",
+      "quote": "「新山口駅」に改名したいと考えていた"
+     },
+     {
+      "url": "https://busmagazine.bestcarweb.jp/feature/column/197784",
+      "file": "ogori-bus.md",
+      "quote": "所在地が小郡なのに何で山口市に関係する要素を入れる必要があるのかと反発"
+     }
+    ]
+   },
+   {
+    "say": "2003年、のぞみが止まるのに合わせて、名前が変わりました。",
+    "caption": "2003年|のぞみと改名",
+    "picture": "小郡の札が新山口に裏返り、のぞみの印が止まる",
+    "sources": [
+     {
+      "url": "https://web.archive.org/web/20040614002832/http://www.westjr.co.jp/news/newslist/article/030730b.html",
+      "file": "ogori-jrw.md",
+      "quote": "このダイヤ改正にあわせて、「小郡駅」を「新山口駅」に改称し、全国的にわかりやすい駅名といたします"
+     },
+     {
+      "url": "https://web.archive.org/web/20040614002832/http://www.westjr.co.jp/news/newslist/article/030730b.html",
+      "file": "ogori-jrw.md",
+      "quote": "「のぞみ」が、新たに姫路・福山・徳山・新山口（現 小郡）駅に停車"
+     }
+    ]
+   },
+   {
+    "say": "そして2年後の合併で、駅は本当に山口市の駅になりました。",
+    "caption": "2年後に合併|本当に山口市へ",
+    "picture": "市と町の境が消え、駅の場所が山口市の色に変わる",
+    "sources": [
+     {
+      "url": "https://news.mynavi.jp/article/20210505-1884112",
+      "file": "ogori-mynavi.md",
+      "quote": "2005(平成17)年、山口市や小郡町など旧1市4町の合併によって新しい山口市が誕生し、新山口駅も山口市内の駅に"
+     }
+    ]
+   },
+   {
+    "say": "あなたの町の駅は、町と同じ名前ですか？",
+    "caption": "駅の名前は|町と同じ？",
+    "picture": "新山口駅と山口市の地図を引きで見せる",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "slug": "shinagawa-turn",
+  "title": "東京駅から7キロの品川に、なぜ新幹線の駅を造った？",
+  "head": "近すぎる2駅",
+  "sub": "東京都港区 ｜ 東海道新幹線",
+  "side": "駅",
+  "answer": "新幹線の本数を増やすため。品川で折り返す計画だったが、開業の時には東京駅だけで足りた",
+  "note": "本数を増やすためという理由は JR東海の説明。折り返しの限界と、品川の折り返しが使われなかった話は、鉄道の記者の記事による。品川始発は朝の 1 本があるので「品川始発は無い」と言わない。「むだだった」と言わない。公開の前に、品川始発の列車とリニアの工事の書き方を確かめ直す。東京と上野の回とは続けて出さない。",
+  "description": "品川駅は2003年10月1日に開業しました。JR東海は、1時間に最大15本の営業列車を走らせる目標のために、品川駅の新設を位置付けたと説明しています。記事によると、回送列車を含めて1時間に15本という東京駅の折り返しの限界が課題で、品川で折り返す案が生まれました。その後、東京駅の設備の改良で、開業の時には品川で折り返す列車は設定されませんでした。朝の品川始発の列車は別にあります。東京駅から品川駅までは、営業キロで6.8キロです。\n\n出典・素材\nhttps://market.jr-central.co.jp/shop/pages/shinagawa_introduction.aspx\nhttps://www.itmedia.co.jp/business/articles/2310/26/news013.html\nhttps://diamond.jp/articles/-/330303?page=2\nhttps://diamond.jp/articles/-/330303?page=3\n国土数値情報 鉄道データ 2025年（国土交通省、CC BY 4.0） https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html\n声　VOICEVOX:雀松朱司\n#地理 #Shorts",
+  "lines": [
+   {
+    "say": "東京駅から7キロの品川に、なぜ新幹線の駅を造った？",
+    "caption": "東京から7キロ|なぜ駅がある？",
+    "picture": "東京駅と品川駅を地図に出し、6.8 km の線を引く",
+    "sources": [
+     {
+      "url": "https://www.itmedia.co.jp/business/articles/2310/26/news013.html",
+      "file": "shinagawa-itmedia.md",
+      "quote": "東京駅から品川駅まで、営業キロは6.8キロ"
+     }
+    ]
+   },
+   {
+    "say": "新幹線の本数を増やすためです。でも、計画は変わります。",
+    "caption": "本数を増やす駅|でも計画は…",
+    "picture": "列車の本数が増えていく図に、品川駅の印を足す",
+    "sources": [
+     {
+      "url": "https://market.jr-central.co.jp/shop/pages/shinagawa_introduction.aspx",
+      "file": "shinagawa-jrc.md",
+      "quote": "将来的に営業列車の本数を1時間あたり最大15本に増強することを目標に"
+     },
+     {
+      "url": "https://diamond.jp/articles/-/330303?page=3",
+      "file": "shinagawa-diamond.md",
+      "quote": "品川駅の折返し設備を使わずとも、必要な本数を運行できるようになったからだ"
+     }
+    ]
+   },
+   {
+    "say": "東京駅の折り返しは、1時間に15本が限界といわれています。",
+    "caption": "東京駅の限界|1時間に15本",
+    "picture": "東京駅の模式図。列車が入って折り返し、15 本で止まる",
+    "sources": [
+     {
+      "url": "https://diamond.jp/articles/-/330303?page=2",
+      "file": "shinagawa-diamond2.md",
+      "quote": "回送列車4本を含めた毎時15本の折返しが東京駅の折返し能力の限界で"
+     }
+    ]
+   },
+   {
+    "say": "そこで、品川でも折り返す案が生まれました。",
+    "caption": "品川でも|折り返す案",
+    "picture": "品川駅で向きを変える列車を足す",
+    "sources": [
+     {
+      "url": "https://diamond.jp/articles/-/330303?page=2",
+      "file": "shinagawa-diamond2.md",
+      "quote": "これより南側で折り返すことができれば増発が可能になる"
+     }
+    ]
+   },
+   {
+    "say": "ところが東京駅を改良すると、東京駅だけで足りてしまいました。",
+    "caption": "東京駅を改良|東京だけで足りた",
+    "picture": "東京駅の折り返しが速くなり、品川で向きを変える列車が消える",
+    "sources": [
+     {
+      "url": "https://diamond.jp/articles/-/330303?page=3",
+      "file": "shinagawa-diamond.md",
+      "quote": "2003年開業時に品川折返し列車は設定されず"
+     },
+     {
+      "url": "https://diamond.jp/articles/-/330303?page=3",
+      "file": "shinagawa-diamond.md",
+      "quote": "設備改修により東京駅の折返し能力が向上した結果"
+     }
+    ]
+   },
+   {
+    "say": "あなたの町にも、予定と違う使い方の駅がありますか？",
+    "caption": "予定と違う駅|ありますか？",
+    "picture": "東京と品川に、止まる列車が流れる地図に戻る",
+    "sources": []
+   }
+  ]
+ }
+]
