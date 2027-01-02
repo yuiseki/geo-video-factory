@@ -20,7 +20,8 @@
     "street-sunrise-day/shijo-dori",
     "unbuilt-subways/sendai-hiroshima",
     "snow-country/sapporo-snow",
-    "why-routes/seikan"
+    "why-routes/seikan",
+    "tsunami-vertical-evacuation/evac-towers"
   ],
   "before": [
     ["old-roads/left-fuji", "old-roads/sagami-bridge"],
