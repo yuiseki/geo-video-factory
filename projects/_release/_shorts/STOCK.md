@@ -1,10 +1,10 @@
 # ショート動画のストックの台帳
 
-2027-01-02 20:16 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、01-02 20:03 の記録による。
+2027-01-02 20:25 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、01-02 20:03 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|337|
+|完成、公開日なし (いつでも出せる)|340|
 |完成、1 月の建物 3D の比較用|8|
 |完成、公開日あり|10|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
@@ -13,7 +13,7 @@
 
 ほかに、公開済み 143 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (337 本)
+## 完成、公開日なし (340 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -238,6 +238,9 @@
 |[同じ名前なのに遠く離れた駅、全国にいくつある？](same-name-far-stations/far-twins/video.mp4)|数量|[題](same-name-far-stations/far-twins/title.md)・[概要](same-name-far-stations/far-twins/description.txt)|数は 2025 年末の時点。公開のときに、2026 年の開業と廃止で変わっていないかを見る|
 |[漢字は同じ「柏原」駅、読み方はいくつある？](same-name-far-stations/kashiwa-hara/video.mp4)|数量|[題](same-name-far-stations/kashiwa-hara/title.md)・[概要](same-name-far-stations/kashiwa-hara/description.txt)|3 駅の読みは、公開の前に各社の駅の案内でもう一度見る。『汽車の窓から』の引用は自動の読み取りなので、国立国会図書館の画像 (コマ 187) で確かめる|
 |[札幌の白石駅は、なぜ宮城の白石駅と同じ名前？](same-name-far-stations/two-shiroishi/video.mp4)|なぜ|[題](same-name-far-stations/two-shiroishi/title.md)・[概要](same-name-far-stations/two-shiroishi/description.txt)||
+|[昭和50年の日本に3257あった市町村は、いまいくつ？](school-map/how-many-towns/video.mp4)|数量|[題](school-map/how-many-towns/title.md)・[概要](school-map/how-many-towns/description.txt)|公開の前に、総務省の「本日の市町村数」が1,718のままかを見る。合併の良し悪しは言わない|
+|[6852と習った日本の島の数は、なぜ2倍に増えた？](school-map/islands-6852/video.mp4)|なぜ|[題](school-map/islands-6852/title.md)・[概要](school-map/islands-6852/description.txt)|coastline-walk/island-count と同じ話。どちらか1本だけ出す。6852は1987年の発表|
+|[昭和30年に日本で2番目だった湖は、なぜほとんど消えた？](school-map/lake-number-two/video.mp4)|なぜ|[題](school-map/lake-number-two/title.md)・[概要](school-map/lake-number-two/description.txt)|vanished-lakes/second-largest-lake と同じ話。どちらか1本だけ出す。教科書に何と書いてあったかは確かめていないので言わない|
 |[福井駅の新幹線の高架橋を、最初に走った電車は？](shin-east/fukui-first-train/video.mp4)|新幹線|[題](shin-east/fukui-first-train/title.md)・[概要](shin-east/fukui-first-train/description.txt)|「新幹線の線路を走った」と言わない。高架橋の上に、えちぜん鉄道の仮の線路を敷いた。「日本でここだけ」とも言わない。1963年に阪急電車が東海道新幹線の高架橋を走った例がある。「最初」は、お客を乗せた電車のこと。福井駅の高架橋を先に造った理由や、ホームが1つの理由は、記事だけが出典なので台詞で言わない。えちぜん鉄道の前の会社の事故にも触れない。|
 |[新幹線でスキー場へ行けるガーラ湯沢駅は、だれが思いついた？](shin-east/gala-yuzawa/video.mp4)|新幹線|[題](shin-east/gala-yuzawa/title.md)・[概要](shin-east/gala-yuzawa/description.txt)|「冬だけの駅」と言わない。2026年の夏は、東京からの直通列車が日を限って26年ぶりに走った。2027年の夏の運転は、公開の前に確かめ直す。7人のスキーの級は、資料で違う (JR東日本は全員が1級以上、別の記事は5人) ので言わない。運営会社の解散の話、湯沢町のマンションの話はしない。|
 |[本庄早稲田駅は、埼玉県なのになぜ「早稲田」？](shin-east/honjo-waseda/video.mp4)|なぜ|[題](shin-east/honjo-waseda/title.md)・[概要](shin-east/honjo-waseda/description.txt)|駅の建設費の総額には触れない (既にある「新幹線の駅を町に1つ造るには、いくらかかる？」と重なる)。「大学がお金を出したから早稲田の名前になった」とは言わない。JR東日本が挙げた理由は、公募の結果、地元の要望、早稲田山の呼び名。JR東日本の発表の原文は開けず、東洋経済の記事が紹介した内容による。駅のまわりの発展の良し悪しを言わない。|

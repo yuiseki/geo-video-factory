@@ -5,6 +5,8 @@
   "rare": {"tags": ["道すじ", "新幹線"], "per_day": 2},
   "caps": [{"tags": ["道すじ"], "per_day": 6}, {"tags": ["新幹線"], "per_day": 2}],
   "skip": [
+    "vanished-lakes/second-largest-lake",
+    "coastline-walk/island-count",
     "rail-chuo/sobu-ryogoku",
     "if-all-planned-shinkansen/naruto-bridge",
     "national-routes-in-order/route58-sea",
@@ -54,6 +56,9 @@
   ],
   "needs": [["line-shapes/yamanote", "yamanote-stations-in-fields/yamanote-outside"]],
   "window": {
+    "school-map/how-many-towns": ["2027-01-05", "2027-01-10"],
+    "school-map/lake-number-two": ["2027-01-05", "2027-01-10"],
+    "school-map/islands-6852": ["2027-01-05", "2027-01-10"],
     "why-shapes/sakane": ["2027-03-15", "2027-12-31"],
     "ekiden-long/honshu-2069": ["2027-01-18", "2027-12-31"],
     "ekiden-host/kagoshima-lap": ["2027-02-08", "2027-02-19"],
