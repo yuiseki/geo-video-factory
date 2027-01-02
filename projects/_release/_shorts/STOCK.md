@@ -1,19 +1,19 @@
 # ショート動画のストックの台帳
 
-2027-01-02 14:37 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、01-02 14:03 の記録による。
+2027-01-02 19:25 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、01-02 19:03 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|337|
+|完成、公開日なし (いつでも出せる)|347|
 |完成、1 月の建物 3D の比較用|8|
-|完成、公開日あり|5|
+|完成、公開日あり|1|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
 |問い、数字は確認済み (次に作れる)|12|
 |問い、計算し直しが要る|34|
 
-ほかに、公開済み 138 本、出さないと決めた 1 本。
+ほかに、公開済み 142 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (337 本)
+## 完成、公開日なし (347 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -58,6 +58,16 @@
 |[平日の昼、東京駅のまわり1キロ四方には何人いる？](densest-square-kilometre/tokyo-station-noon/video.mp4)|数量|[題](densest-square-kilometre/tokyo-station-noon/title.md)・[概要](densest-square-kilometre/tokyo-station-noon/description.txt)|2019年の推計。帯に年を出している|
 |[デパートのある街は、全国にいくつある？](department-store-towns/department-towns/video.mp4)|数量|[題](department-store-towns/department-towns/title.md)・[概要](department-store-towns/department-towns/description.txt)|2026年12月の数。公開の前に、協会の新しい一覧と閉店の報道を見直す。|
 |[銀座のある東京の中央区、住む人の何割が昔の海の上？](edo-coastline-population/chuo-ward-sea/video.mp4)|数量|[題](edo-coastline-population/chuo-ward-sea/title.md)・[概要](edo-coastline-population/chuo-ward-sea/description.txt)|銀座は 37 % だけが昔の海。銀座を海の代表として見せない。|
+|[群馬の100キロ駅伝は、なぜ踏切をよけて遠回りした？](ekiden-host/avoid-crossing/video.mp4)|なぜ|[題](ekiden-host/avoid-crossing/title.md)・[概要](ekiden-host/avoid-crossing/description.txt)|「要請」は「大会関係者より」とだけあり、鉄道会社からとは書かれていない。電車で選手が止まった出来事があったかは確かめていないので言わない。よけたのはこの踏切だけの話で、「コースに踏切は1つも無い」とは言わない。500メートルと、6区を縮めた事は2023年8月の発表の予定の値。2027年は6区と7区の長さがまた変わった (合計は100キロのまま)。2027年の県のコース図でも、境木島から東へ回る道で、変更の後の道すじと合う。2027年1月1日の大会では、強風で物が飛び、県庁の付近でけが人が出た (上毛新聞)。当日の様子、強風、けがには触れず、県庁前の会場の画も使わない。公開の時期と言い方は、公開の前に決める。|
+|[鹿児島県の中だけを走る駅伝は、全部で何キロ？](ekiden-host/kagoshima-lap/video.mp4)|数量|[題](ekiden-host/kagoshima-lap/title.md)・[概要](ekiden-host/kagoshima-lap/description.txt)|次の大会は2027年2月20日から24日。2027年の距離は観光連盟の頁の検索結果に567.7kmとあったが、頁を保存できず未確認。公開の前に確かめる。2026年は1区間を取りやめた距離 (理由は大雨の被害なので動画では触れない)。『現存する世界最長』は主催の南日本新聞社などの自社調べで、使うなら『主催者の調べでは』を付ける。コースの細かい図は会員限定で見ていないので、画の線は『およその道すじ』と断る。long-lost の九州一周 (739.9km) と題材が近いので続けて出さない。|
+|[世界遺産を2つ結ぶ駅伝、始まった時の世界遺産はいくつ？](ekiden-host/two-heritages/video.mp4)|数量|[題](ekiden-host/two-heritages/title.md)・[概要](ekiden-host/two-heritages/description.txt)|1月24日 (日) の大会の前に出すと合う。2つの世界遺産を結ぶコースは2000年の第5回からで、第1回 (47.0km) は別のコース。『世界遺産だから広島で始まった』とも『世界遺産になったからコースを変えた』とも言わない (理由の資料は無い)。原爆ドームは明るい効果音や軽い言い方で扱わない。『島へ渡らない』は公式のコース紹介の『宮島の対岸を折り返し』から。|
+|[元日の実業団の駅伝は、なぜ群馬県を走る？](ekiden-host/why-gunma/video.mp4)|なぜ|[題](ekiden-host/why-gunma/title.md)・[概要](ekiden-host/why-gunma/description.txt)|理由は群馬県の広報 (2023年12月) の説明で、県の側から見た話。主催者の側の記録は見つかっていない。赤城山の電波、政治家の誘致、冬の天気は、確かな資料が無いので言わない。「売りこんだ」は「積極的に提案」の言い換え。滋賀で1回だけだった理由と、伊勢を離れた理由は言わない。2027年1月1日の大会では、強風で物が飛び、県庁の付近でけが人が出た (上毛新聞)。当日の様子、強風、けがには触れず、県庁前の会場の画も使わない。公開の時期と言い方は、公開の前に決める。|
+|[駅伝の全国大会は、なぜ京都に集まる？](ekiden-host/why-kyoto/video.mp4)|なぜ|[題](ekiden-host/why-kyoto/title.md)・[概要](ekiden-host/why-kyoto/description.txt)|1月17日 (日) の女子の大会の前に出すと合う。京都が選ばれた理由は毎日新聞 (高校駅伝の主催者) の解説が根拠で、当時の議事録は見ていない。理由は宿だけではない (交通の便、競技場の環境も挙がる) ので『理由の1つ』と言う。女子の都道府県対抗は高校駅伝が『起爆剤』になったと同じ新聞が書くが、京都を選んだ直接の理由は確かめていない。『駅伝発祥の地だから』とは言わない。|
+|[青森から下関まで駅伝でつなぐと、全部で何キロ？](ekiden-long/honshu-2069/video.mp4)|数量|[題](ekiden-long/honshu-2069/title.md)・[概要](ekiden-long/honshu-2069/description.txt)|「青森から九州まで」の計画があったとは言わない。確かめられた計画は下関まで。1本のたすきが続けて走ったのではなく、別々の3大会で、3つ目は下関から大阪へ逆向きに走った。2069キロは1961年の3大会の距離 (793.9、651.4、624) を足した計算。福岡発になった1965年は、第8回が1964年12月、第15回が昭和46年という回数からの計算。国立国会図書館の資料は全文検索の抜粋だけを読んだ。公開の前に、館内か送信サービスで『読売駅伝 30年の歩み』と『大阪陸上競技協会・七十年史』のページを確かめ直す。1962年の大会には選手の事故の記録があるので触れない。|
+|[九州を一周する駅伝は、ゴールまで何日かかった？](ekiden-long/kyushu-ten-days/video.mp4)|数量|[題](ekiden-long/kyushu-ten-days/title.md)・[概要](ekiden-long/kyushu-ten-days/description.txt)|1083キロは第1回 (1952年) の数字。距離は年によって1045〜1122キロで変わり、2011年からは8日間、739.9キロに縮んだ。「世界一長い」は言わない (確かめていない)。5倍は、2026年の時点の箱根駅伝217.1キロと比べた計算。第1回は沖縄が参加していない。|
+|[1959年3月、東京と大阪を結ぶ駅伝はいくつあった？](ekiden-long/tokaido-two/video.mp4)|数量|[題](ekiden-long/tokaido-two/title.md)・[概要](ekiden-long/tokaido-two/description.txt)|どちらの新聞社が先に考えたか、競争が理由だったかは確かめていないので言わない。猛反対の話は、山本邦夫『日本陸上競技史』を引き写した個人の記事で読んだもので、本そのものは見ていない。同じコースという記述もこの本の引用による。読売の大会の距離は1959年の数字が見つからず、後の年は651.4キロなので、細かい道すじは違った可能性がある。毎日の大会がいつ終わったかは確かめられなかった。|
+|[日本で最初の駅伝は、なぜ途中で4回も船に乗った？](ekiden/four-ferries/video.mp4)|なぜ|[題](ekiden/four-ferries/title.md)・[概要](ekiden/four-ferries/description.txt)|「4か所とも橋が無かった」と言わない。天竜川には明治から木の橋があり、渡し船だった理由は確かめられていない。理由を言うのは木曽川と浜名湖だけ。鉄道の橋は既にあったので「道の橋」と言う。総距離は資料で割れるので台詞で言わない。|
+|[駅伝の「駅」は、何の駅？](ekiden/what-eki/video.mp4)|数量|[題](ekiden/what-eki/title.md)・[概要](ekiden/what-eki/description.txt)|名前を付けた人は資料で割れる (武田千代三郎、土岐善麿、2人)。「すすめた」までにする。武田の手紙は「宿場宿場を伝わって来る」とも書くので、古代の駅だけが由来とは言い切らない。「駅伝」の字が日本書紀にある、とは言わない (確かめていない)。|
 |[100年前、四国の佐田岬半島は、なぜ房総半島より混んでいた？](emptiest-peninsula/sadamisaki-boso/video.mp4)|なぜ|[題](emptiest-peninsula/sadamisaki-boso/title.md)・[概要](emptiest-peninsula/sadamisaki-boso/description.txt)|仮説 E1。理由は推測。1920 年の値は、国勢調査の原表 (第 33 表) の画像で、使った郡と村の数字を読み直した。|
 |[日本でいちばんすいている半島には、1キロ四方に何人が住む？](emptiest-peninsula/shiretoko-six/video.mp4)|数量|[題](emptiest-peninsula/shiretoko-six/title.md)・[概要](emptiest-peninsula/shiretoko-six/description.txt)||
 |[日本の市町村の飛び地は、全部でいくつある？](enclaves-of-japan/count-337/video.mp4)|数量|[題](enclaves-of-japan/count-337/title.md)・[概要](enclaves-of-japan/count-337/description.txt)|長編 (enclaves-of-japan) が 2027-01-06 公開の予定。政令市は1つと数えた|
@@ -357,16 +367,12 @@
 |[700人以上が住むのに、なぜ子どもが1人もいない1キロ四方がある？](youngest-town/no-children-1km/video.mp4)|なぜ|[題](youngest-town/no-children-1km/title.md)・[概要](youngest-town/no-children-1km/description.txt)|仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。|
 |[日本でいちばん若い1キロ四方に住む人は、平均何歳？](youngest-town/youngest-1km/video.mp4)|数量|[題](youngest-town/youngest-1km/title.md)・[概要](youngest-town/youngest-1km/description.txt)|仮説 F|
 
-## 完成、公開日あり (5 本)
+## 完成、公開日あり (1 本)
 
 計画書で日時が決まっている動画です。
 
 |予定|タイトル|型|テキスト|覚え|
 |---|---|---|---|---|
-|01-02 15:00|[大阪の伊丹空港のとなりには、なぜ大きな緑地がある？](urban-voids/itami-green/video.mp4)|なぜ|[題](urban-voids/itami-green/title.md)・[概要](urban-voids/itami-green/description.txt)||
-|01-02 16:00|[四国の鉄道は、なぜ岡山の1本の線路に集まる？](geoai-routes/okayama/video.mp4)|なぜ|[題](geoai-routes/okayama/title.md)・[概要](geoai-routes/okayama/description.txt)|「日本でいちばん」とは言わない (在来線だけで数えると関門が 1 位)。駅の数は、300 m までの乗り換えをつなぎ、同じ乗換駅をまとめ、路面電車の停留場を含む。線路の本数は 2026 年 8 月の OSM の形。|
-|01-02 18:00|[名古屋へ向かうリニア中央新幹線は、なぜ南アルプスを貫く？](why-routes/alps/video.mp4)|なぜ、新幹線|[題](why-routes/alps/title.md)・[概要](why-routes/alps/description.txt)|距離と建設費は、2009 年から 2011 年ごろに案を比べたときの値。開業の年、静岡県との話、工事費の増えた額には触れない。|
-|01-02 19:00|[愛媛の松山には、なぜ松山駅と松山市駅がある？](capital-station-not-busiest/two-matsuyama/video.mp4)|なぜ|[題](capital-station-not-busiest/two-matsuyama/title.md)・[概要](capital-station-not-busiest/two-matsuyama/description.txt)||
 |01-02 20:00|[新潟へ向かう上越線は、なぜ山の中を1周しない？](joetsu-loop/new-line/video.mp4)|なぜ|[題](joetsu-loop/new-line/title.md)・[概要](joetsu-loop/new-line/description.txt)||
 
 ## 完成、予定の時刻を過ぎた (0 本)

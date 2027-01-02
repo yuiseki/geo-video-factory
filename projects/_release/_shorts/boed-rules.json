@@ -54,6 +54,12 @@
   ],
   "needs": [["line-shapes/yamanote", "yamanote-stations-in-fields/yamanote-outside"]],
   "window": {
+    "ekiden-long/honshu-2069": ["2027-01-18", "2027-12-31"],
+    "ekiden-host/kagoshima-lap": ["2027-02-08", "2027-02-19"],
+    "ekiden-host/why-kyoto": ["2027-01-11", "2027-01-16"],
+    "ekiden-host/two-heritages": ["2027-01-17", "2027-01-23"],
+    "ekiden-host/why-gunma": ["2027-01-20", "2027-12-31"],
+    "ekiden-host/avoid-crossing": ["2027-01-20", "2027-12-31"],
     "route-reasons/fukushima": ["2027-01-11", "2027-03-12"],
     "joetsu-loop/snow-tunnel": ["2026-12-30", "2026-12-31"],
     "shinkansen-detours/ibaraki-pass": ["2026-12-29", "2026-12-31"],

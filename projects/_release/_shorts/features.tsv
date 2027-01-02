@@ -477,3 +477,13 @@ shin-run/tokyo-tracks-gap	新幹線,鉄道,駅,東京
 shin-run/hokuriku-three-switches	新幹線,鉄道,境目,数
 shin-run/seikan-slow-tunnel	新幹線,鉄道,水
 shin-run/nozomi-nagoya-pass	新幹線,鉄道,駅
+ekiden/four-ferries	道路,昔,水
+ekiden/what-eki	道路,昔
+ekiden-host/why-gunma	道路,昭和
+ekiden-host/avoid-crossing	道路,鉄道
+ekiden-host/why-kyoto	街,昭和,季節
+ekiden-host/two-heritages	道路,数,季節
+ekiden-host/kagoshima-lap	道路,数
+ekiden-long/honshu-2069	道路,数,昭和
+ekiden-long/tokaido-two	道路,数,昭和
+ekiden-long/kyushu-ten-days	道路,数,昭和
