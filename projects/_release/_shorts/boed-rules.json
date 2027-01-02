@@ -3,7 +3,7 @@
   "per_day": 10,
   "forget_days": 28,
   "rare": {"tags": ["道すじ", "新幹線"], "per_day": 2},
-  "caps": [{"tags": ["道すじ"], "per_day": 6}],
+  "caps": [{"tags": ["道すじ"], "per_day": 6}, {"tags": ["新幹線"], "per_day": 2}],
   "skip": [
     "rail-chuo/sobu-ryogoku",
     "if-all-planned-shinkansen/naruto-bridge",
@@ -53,7 +53,7 @@
   ],
   "needs": [["line-shapes/yamanote", "yamanote-stations-in-fields/yamanote-outside"]],
   "window": {
-    "route-reasons/fukushima": ["2026-12-29", "2027-03-12"],
+    "route-reasons/fukushima": ["2027-01-11", "2027-03-12"],
     "joetsu-loop/snow-tunnel": ["2026-12-30", "2026-12-31"],
     "shinkansen-detours/ibaraki-pass": ["2026-12-29", "2026-12-31"],
     "joetsu-loop/new-line": ["2026-12-31", "2027-01-31"],
@@ -70,6 +70,24 @@
     "borders/sapporo-grid": ["2026-12-29", "2027-01-02"],
     "vanished-airports/oita-straight-river": ["2026-12-29", "2027-01-02"],
     "planned-shinkansen-stations/twelve-refused": ["2026-12-29", "2026-12-31"],
-    "shinkansen-detours/tohoku-borders": ["2026-12-29", "2026-12-31"]
+    "shinkansen-detours/tohoku-borders": ["2026-12-29", "2026-12-31"],
+    "why-shapes/shinkobe": ["2027-01-03", "2027-01-03"],
+    "planned-shinkansen-stations/station-price": ["2027-01-04", "2027-01-04"],
+    "shinkansen-detours/fewest-people": ["2027-01-05", "2027-01-05"],
+    "shinkansen-station-offset/shin-stations": ["2027-01-06", "2027-01-06"],
+    "route-curves/omagari": ["2027-01-07", "2027-01-07"],
+    "planned-shinkansen-stations/one-stop": ["2027-01-08", "2027-01-08"],
+    "shinkansen-detours/shortest-gap": ["2027-01-09", "2027-01-09"],
+    "shinkansen-station-offset/farthest-station": ["2027-01-10", "2027-01-10"],
+    "shin-tohoku/ueno": ["2027-01-03", "2027-01-03"],
+    "route-reasons/nakayama": ["2027-01-04", "2027-01-04"],
+    "shin-sanyo/chikuho": ["2027-01-05", "2027-01-05"],
+    "shin-tokai/numazu": ["2027-01-06", "2027-01-06"],
+    "shin-north/chikushi": ["2027-01-07", "2027-01-07"],
+    "route-curves/omiya": ["2027-01-08", "2027-01-08"],
+    "why-routes/iiyama": ["2027-01-09", "2027-01-09"],
+    "shin-tokai/hamanako": ["2027-01-10", "2027-01-10"],
+    "why-routes/osaka": ["2027-01-11", "2027-02-28"],
+    "shin-tohoku/aomori": ["2027-01-11", "2027-02-28"]
   }
 }

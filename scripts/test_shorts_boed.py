@@ -1,3 +1,5 @@
+import json
+
 import numpy as np
 import pytest
 import shorts_boed as b
@@ -131,3 +133,12 @@ def test_a_day_is_never_filled_with_one_kind():
 def test_a_decided_day_with_two_from_one_project_stops_with_a_reason():
     with pytest.raises(ValueError, match="同じ企画"):
         roll(["a/1", "a/2"], [0.1, 0.1], days=("1",), fixed={"1": ["a/1", "a/2"]})
+
+
+def test_every_short_with_a_window_has_features_or_is_already_scheduled():
+    """要素の無い回は計算から見えないので、window に書いても黙って落ちる。"""
+    rules = json.loads((b.HERE / "boed-rules.json").read_text())
+    scheduled = (b.HERE / "schedule.tsv").read_text()
+    known = b.tags()
+    missing = [s for s in rules["window"] if s not in known and f"\t{s}\t" not in scheduled]
+    assert missing == []

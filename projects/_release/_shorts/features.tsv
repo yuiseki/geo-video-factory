@@ -286,3 +286,17 @@ rail-chuo/sobu-ryogoku	道すじ,鉄道,東京,水
 rail-chuo/joban-nippori	道すじ,鉄道,東京
 geoai-routes/yatsushiro	道すじ,新幹線,鉄道
 geoai-routes/okayama	道すじ,鉄道
+planned-shinkansen-stations/one-stop	新幹線,鉄道,駅,数
+planned-shinkansen-stations/station-price	新幹線,鉄道,駅,数
+shinkansen-station-offset/farthest-station	新幹線,鉄道,駅,数
+shinkansen-station-offset/shin-stations	新幹線,鉄道,駅,数
+shinkansen-detours/fewest-people	新幹線,鉄道,駅,数
+city-centre-moved/kumamoto-far-station	新幹線,鉄道,駅,街,数
+farthest-capital-by-time/miyazaki-shinkansen	新幹線,鉄道,もしも,数
+if-all-planned-shinkansen/no-station-four	新幹線,鉄道,駅,もしも,数
+lake-suwa-depth/suwa-fills-up	水,もしも,数
+if-numata-dam/numata-station-underwater	水,もしも,鉄道,駅
+farthest-from-expressway/half-of-people	道路,数
+tokyo-tower-reach/half-tower	東京,もしも
+broken-mergers-map/how-many-cities	もしも,街,数
+city-growth-timelapse/kyoto-prewar-share	街,昔,数
