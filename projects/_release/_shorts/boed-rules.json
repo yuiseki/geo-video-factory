@@ -27,7 +27,7 @@
     ["old-roads/left-fuji", "old-roads/sagami-bridge"],
     ["why-shapes/usui", "why-shapes/shinkobe"],
     ["why-shapes/shinkobe", "why-shapes/sakane"],
-    ["why-shapes/sakane", "why-shapes/engaru"],
+    ["why-shapes/shinkobe", "why-shapes/engaru"],
     ["why-shapes/engaru", "why-shapes/nakagawa"],
     ["why-shapes/nakagawa", "why-shapes/chuo"],
     ["line-shapes/ofunato", "line-shapes/marunouchi"],
@@ -54,6 +54,7 @@
   ],
   "needs": [["line-shapes/yamanote", "yamanote-stations-in-fields/yamanote-outside"]],
   "window": {
+    "why-shapes/sakane": ["2027-03-15", "2027-12-31"],
     "ekiden-long/honshu-2069": ["2027-01-18", "2027-12-31"],
     "ekiden-host/kagoshima-lap": ["2027-02-08", "2027-02-19"],
     "ekiden-host/why-kyoto": ["2027-01-11", "2027-01-16"],

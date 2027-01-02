@@ -110,3 +110,13 @@
 2027-01-02T18:00	why-routes/alps	リニアの道すじ	道すじの理由は、まだ走っていないリニアでも強い
 2027-01-02T19:00	capital-station-not-busiest/two-matsuyama	同じ街の2つの駅	駅の名前の取り合いの話が強い
 2027-01-02T20:00	joetsu-loop/new-line		
+2027-01-03T10:00	line-shapes/hakone	箱根の坂の電車	道すじの話は、急な坂を登る私鉄でも強い
+2027-01-03T11:00	ekiden/four-ferries	最初の駅伝と渡し船	昔の道の話は、みんなが見ている行事と同じ日に出すと強い
+2027-01-03T12:00	shin-tohoku/ueno	新幹線と上野公園	新幹線の道すじの理由は、東京の公園をよけた話でも強い
+2027-01-03T13:00	national-routes-in-order/in-order-all	国道を全部走る	もしもの話は、日本全体の国道でも強い
+2027-01-03T14:00	ekiden-long/kyushu-ten-days	九州一周の駅伝	なくなった行事の話は、同じ種類の行事の日に出すと強い
+2027-01-03T15:00	tokaido-post-town-stations/if-suzuka-line	東海道線と鈴鹿峠	もしもの話は、線路の道すじでも強い
+2027-01-03T16:00	rail-kansai/osaka-terminals	大阪の私鉄の終点	道すじの理由は、大阪の私鉄の終点でも強い
+2027-01-03T18:00	why-shapes/shinkobe	トンネルの間の駅	新幹線は、駅の場所の理由でも強い
+2027-01-03T19:00	line-shapes/tatsuno	中央本線の昔の遠回り	道すじの理由は、もう本線でない線路でも強い
+2027-01-03T20:00	never-open-crossings/two-tracks	2本の線路の踏切	毎日の暮らしで困る場所の理由が強い

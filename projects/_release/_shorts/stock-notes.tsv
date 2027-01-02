@@ -178,7 +178,7 @@ surviving-tram-cities/hiroshima-tram		根拠の資料は、広島電鉄の見方
 surviving-tram-cities/nagasaki-bus		2024 年度の人数は、公開のときに新しい年度が出ていれば直す
 takamatsu-matsuyama/takamatsu-high-court		仮説 H。裁判所の答弁は、親の点検で会議録を開き直せていない。公開の前に会議録の原文を見る。
 takamatsu-matsuyama/if-no-seto-bridge		仮説 G
-tokaido-post-town-stations/if-suzuka-line		『日本鉄道史』の引用は自動の読み取りなので、公開の前に国立国会図書館の画像 308 で確かめる。鈴鹿の長さとトンネルの計算は、2026-12-24 の事実の確認で流し直して合った
+tokaido-post-town-stations/if-suzuka-line		『日本鉄道史』の「鈴鹿峠ヲ避クル爲中山道ニ迂囘シ」は、2027-01-02 に国立国会図書館の画像 308 で確かめた。鈴鹿の長さとトンネルの計算は、2026-12-24 の事実の確認で流し直して合った
 tokyo-tower-reach/tower-reach		電波は山を回り込むので、見通せない町でもテレビは映った。『映らない』とは言わない
 tokyo-tower-reach/half-tower		横浜市の人口は、同じ 250 m メッシュの合計で 377.9 万人。減る 378 万人とほぼ同じ
 tokyo-tower-reach/shinjuku-shadow		スカイツリーを建てた理由は、新宿のビルだけではない。答えの回を作るときも、そう言わない
@@ -274,7 +274,7 @@ why-routes/osaka		淀川だけを理由にしない。大阪駅を通る線は�
 why-routes/alps		距離と建設費は、2009 年から 2011 年ごろに案を比べたときの値。開業の年、静岡県との話、工事費の増えた額には触れない。
 why-shapes/usui		「それまでの最急の 2 倍」とは言わない (12‰は資料によって扱いがちがう)。軽井沢に駅を置いた政治の話はしない。
 why-shapes/shinkobe		usui の最後の問いに答える。断層や地震の話はしない。
-why-shapes/sakane		shinkobe の最後の問いに答える。この区間は存廃の協議中 (2026-12)。出す前に、列車が走っていることを確かめる。
+why-shapes/sakane		shinkobe の最後の問いに答える。この区間は存廃の協議中 (2026-12)。出す前に、列車が走っていることを確かめる。 出雲横田と備後落合の間は、2026年12月26日から大雪で運休し、バスとタクシーの代行になった。雪の季節が終わり、列車が走り始めたことを確かめてから出す。
 why-shapes/engaru		sakane の最後の問いに答える。廃止で向きを変えるようになった、とは言わない (1932 年から変えていた)。
 why-shapes/nakagawa		engaru の最後の問いに答える。台風と洪水の話はしない。
 why-shapes/chuo		nakagawa の最後の問いに答える。はじめの計画の線は、富士吉田と飯田を結んだ模式図。法律の改正は 1964 年なので、「法律で 1963 年に」とは言わない。リニアの話はしない。

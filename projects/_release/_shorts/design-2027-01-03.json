@@ -1,0 +1,235 @@
+[
+  {
+    "order": 1,
+    "slug": "line-shapes/hakone",
+    "title": "箱根登山電車は、なぜ途中で3回も向きを変える？",
+    "time": "10:00",
+    "at": "2027-01-03T10:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの話は、急な坂を登る私鉄でも強い",
+      "theme": "箱根の坂の電車",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 2,
+    "slug": "ekiden/four-ferries",
+    "title": "日本で最初の駅伝は、なぜ途中で4回も船に乗った？",
+    "time": "11:00",
+    "at": "2027-01-03T11:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "昔の道の話は、みんなが見ている行事と同じ日に出すと強い",
+      "theme": "最初の駅伝と渡し船",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 3,
+    "slug": "shin-tohoku/ueno",
+    "title": "東北新幹線は、なぜ上野公園の下を通らない？",
+    "time": "12:00",
+    "at": "2027-01-03T12:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線の道すじの理由は、東京の公園をよけた話でも強い",
+      "theme": "新幹線と上野公園",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ",
+        "新幹線"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 4,
+    "slug": "national-routes-in-order/in-order-all",
+    "title": "もしも国道を1号から番号順に全部走ったら、地球を何周する？",
+    "time": "13:00",
+    "at": "2027-01-03T13:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "もしもの話は、日本全体の国道でも強い",
+      "theme": "国道を全部走る",
+      "form": "もしも",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": true,
+      "principles": [
+        "もしも",
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 5,
+    "slug": "ekiden-long/kyushu-ten-days",
+    "title": "九州を一周する駅伝は、ゴールまで何日かかった？",
+    "time": "14:00",
+    "at": "2027-01-03T14:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "なくなった行事の話は、同じ種類の行事の日に出すと強い",
+      "theme": "九州一周の駅伝",
+      "form": "数量",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 6,
+    "slug": "tokaido-post-town-stations/if-suzuka-line",
+    "title": "もしも東海道線が鈴鹿峠を越えていたら、何キロ短くなった？",
+    "time": "15:00",
+    "at": "2027-01-03T15:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "もしもの話は、線路の道すじでも強い",
+      "theme": "東海道線と鈴鹿峠",
+      "form": "もしも",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "数",
+      "number_in_title": false,
+      "principles": [
+        "もしも",
+        "数量の問い"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 7,
+    "slug": "rail-kansai/osaka-terminals",
+    "title": "大阪の私鉄は、なぜ街の中心の手前で止まった？",
+    "time": "16:00",
+    "at": "2027-01-03T16:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの理由は、大阪の私鉄の終点でも強い",
+      "theme": "大阪の私鉄の終点",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 8,
+    "slug": "why-shapes/shinkobe",
+    "title": "新神戸駅は、なぜ三ノ宮ではなく、トンネルとトンネルの間にある？",
+    "time": "18:00",
+    "at": "2027-01-03T18:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "新幹線は、駅の場所の理由でも強い",
+      "theme": "トンネルの間の駅",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": false,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  },
+  {
+    "order": 9,
+    "slug": "line-shapes/tatsuno",
+    "title": "中央本線は、なぜ岡谷から塩尻まで16キロも遠回りしていた？",
+    "time": "19:00",
+    "at": "2027-01-03T19:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "道すじの理由は、もう本線でない線路でも強い",
+      "theme": "中央本線の昔の遠回り",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "緑と茶"
+    },
+    "related_long": null
+  },
+  {
+    "order": 10,
+    "slug": "never-open-crossings/two-tracks",
+    "title": "開かずの踏切は、なぜ線路が2本でもできる？",
+    "time": "20:00",
+    "at": "2027-01-03T20:00",
+    "features": {
+      "batch": "20261224-probes",
+      "probe": "毎日の暮らしで困る場所の理由が強い",
+      "theme": "2本の線路の踏切",
+      "form": "なぜ",
+      "source": "新しく描いた",
+      "opening_building3d": false,
+      "body_building3d": false,
+      "answer": "理由",
+      "number_in_title": true,
+      "principles": [
+        "なぜ"
+      ],
+      "terrain": "なし"
+    },
+    "related_long": null
+  }
+]
