@@ -1,0 +1,11 @@
+青函トンネルでは、北海道新幹線と貨物列車が同じトンネルを走ります。すれ違う時の安全のため、新幹線はトンネルの中では時速160キロ、その前後の貨物列車と一緒に使う区間では時速140キロに抑えています (2026年10月の時点のふだんの速さ)。貨物列車が少ない年末年始、ゴールデンウィーク、お盆には、一部の時間帯だけ、走る時間を分けて、トンネルの中を時速260キロで走ります。レールが3本あるのは、新幹線と在来線でレールの幅が違うためです。レール、トンネル、速度計の図は模式図です。地図の点線は、線路が海の下を通る区間で、トンネルはその前後の陸の下まで続きます。
+
+出典・素材
+https://www.mlit.go.jp/policy/shingikai/content/001879822.pdf
+https://www.jrhokkaido.co.jp/corporate/shinkansen/specificity.html
+https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20261022_KO_seikan260.pdf
+線路の形　国土数値情報（鉄道、国土交通省）を加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:四国めたん
+#地理 #Shorts

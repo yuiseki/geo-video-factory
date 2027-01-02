@@ -1,0 +1,11 @@
+北陸新幹線は、東日本の50ヘルツと西日本の60ヘルツの境目を、縫うように走ります。切り替わるのは、軽井沢と佐久平の間、上越妙高と糸魚川の間、糸魚川と黒部宇奈月温泉の間の3か所です。数は、東京から金沢までを走る時の、ふだんの切り替えの回数です。東海道新幹線は、富士川より東でも、電力会社から受けた50ヘルツの電気を60ヘルツに直して使っています。「東の電気」「西の電気」は、50ヘルツと60ヘルツを短く言い表した言葉です。地図の線は、切り替わる駅と駅の間を2色の縞で塗ったもので、切り替わる地点を正確に示すものではありません。県の色も、およその色分けです。
+
+出典・素材
+https://www.nikkei.com/article/DGXMZO83651200V20C15A2000000/
+https://blog.nagano-ken.jp/josho/shokan/124.html
+https://jr-central.co.jp/news/release/_pdf/000041081.pdf
+線路の形　国土数値情報（鉄道、国土交通省）を加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html
+県と市町村の形　総務省統計局「令和2年国勢調査」境界データ（e-Stat）を加工
+湖の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:四国めたん
+#地理 #Shorts

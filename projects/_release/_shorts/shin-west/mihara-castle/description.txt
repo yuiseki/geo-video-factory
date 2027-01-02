@@ -1,0 +1,11 @@
+三原駅は、三原城の本丸の跡にあります。1894年に山陽鉄道が広島まで延び、本丸の跡に駅が開業しました。文化庁の資料は、山陽鉄道が本丸の一部などをこわしたと書いています。新幹線が通ったのは、本丸の北の4分の1ほどの、すでに削られていた所です。東西約900メートル、南北約700メートルは、三原市が書いている、かつての城の大きさです。絵の城の形と本丸の四角は模式図です。堀と石垣の跡は、OpenStreetMap にある形です。
+
+出典・素材
+https://www.toshikaikan.or.jp/shisei/2022/pdf/202205/2022_05_transition.pdf
+https://www.city.mihara.hiroshima.jp/kankou/mihara.html
+https://online.bunka.go.jp/db/heritages/detail/172995
+https://www.city.mihara.hiroshima.jp/uploaded/life/165897_534375_misc.pdf
+線路の形　国土数値情報（鉄道、国土交通省）を加工、CC BY 4.0 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html
+建物、道、堀、石垣の形　© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+声　VOICEVOX:四国めたん
+#地理 #Shorts

@@ -1,19 +1,19 @@
 # ショート動画のストックの台帳
 
-2027-01-01 20:17 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、01-01 20:03 の記録による。
+2027-01-02 14:37 に `python3 scripts/shorts_stock.py` で作成。公開済みかどうかは、01-02 14:03 の記録による。
 
 |段階|本数|
 |---|---|
-|完成、公開日なし (いつでも出せる)|318|
+|完成、公開日なし (いつでも出せる)|337|
 |完成、1 月の建物 3D の比較用|8|
-|完成、公開日あり|10|
+|完成、公開日あり|5|
 |完成、予定の時刻を過ぎて公開の記録が無い|0|
 |問い、数字は確認済み (次に作れる)|12|
 |問い、計算し直しが要る|34|
 
-ほかに、公開済み 133 本、出さないと決めた 1 本。
+ほかに、公開済み 138 本、出さないと決めた 1 本。
 
-## 完成、公開日なし (318 本)
+## 完成、公開日なし (337 本)
 
 いつでも計画に入れられます。計画書に日時を入れて作り直すと、「公開日あり」へ移ります。
 
@@ -235,8 +235,22 @@
 |[同じ名前なのに遠く離れた駅、全国にいくつある？](same-name-far-stations/far-twins/video.mp4)|数量|[題](same-name-far-stations/far-twins/title.md)・[概要](same-name-far-stations/far-twins/description.txt)|数は 2025 年末の時点。公開のときに、2026 年の開業と廃止で変わっていないかを見る|
 |[漢字は同じ「柏原」駅、読み方はいくつある？](same-name-far-stations/kashiwa-hara/video.mp4)|数量|[題](same-name-far-stations/kashiwa-hara/title.md)・[概要](same-name-far-stations/kashiwa-hara/description.txt)|3 駅の読みは、公開の前に各社の駅の案内でもう一度見る。『汽車の窓から』の引用は自動の読み取りなので、国立国会図書館の画像 (コマ 187) で確かめる|
 |[札幌の白石駅は、なぜ宮城の白石駅と同じ名前？](same-name-far-stations/two-shiroishi/video.mp4)|なぜ|[題](same-name-far-stations/two-shiroishi/title.md)・[概要](same-name-far-stations/two-shiroishi/description.txt)||
+|[福井駅の新幹線の高架橋を、最初に走った電車は？](shin-east/fukui-first-train/video.mp4)|新幹線|[題](shin-east/fukui-first-train/title.md)・[概要](shin-east/fukui-first-train/description.txt)|「新幹線の線路を走った」と言わない。高架橋の上に、えちぜん鉄道の仮の線路を敷いた。「日本でここだけ」とも言わない。1963年に阪急電車が東海道新幹線の高架橋を走った例がある。「最初」は、お客を乗せた電車のこと。福井駅の高架橋を先に造った理由や、ホームが1つの理由は、記事だけが出典なので台詞で言わない。えちぜん鉄道の前の会社の事故にも触れない。|
+|[新幹線でスキー場へ行けるガーラ湯沢駅は、だれが思いついた？](shin-east/gala-yuzawa/video.mp4)|新幹線|[題](shin-east/gala-yuzawa/title.md)・[概要](shin-east/gala-yuzawa/description.txt)|「冬だけの駅」と言わない。2026年の夏は、東京からの直通列車が日を限って26年ぶりに走った。2027年の夏の運転は、公開の前に確かめ直す。7人のスキーの級は、資料で違う (JR東日本は全員が1級以上、別の記事は5人) ので言わない。運営会社の解散の話、湯沢町のマンションの話はしない。|
+|[本庄早稲田駅は、埼玉県なのになぜ「早稲田」？](shin-east/honjo-waseda/video.mp4)|なぜ|[題](shin-east/honjo-waseda/title.md)・[概要](shin-east/honjo-waseda/description.txt)|駅の建設費の総額には触れない (既にある「新幹線の駅を町に1つ造るには、いくらかかる？」と重なる)。「大学がお金を出したから早稲田の名前になった」とは言わない。JR東日本が挙げた理由は、公募の結果、地元の要望、早稲田山の呼び名。JR東日本の発表の原文は開けず、東洋経済の記事が紹介した内容による。駅のまわりの発展の良し悪しを言わない。|
+|[新函館北斗駅の名前には、なぜ2つの市が入っている？](shin-east/shin-hakodate-hokuto/video.mp4)|なぜ|[題](shin-east/shin-hakodate-hokuto/title.md)・[概要](shin-east/shin-hakodate-hokuto/description.txt)|どちらの市の言い分が正しいかは言わない。なぜ函館駅を通らないかという道すじの話はしない。函館駅への乗り入れは函館市が調査をした段階で、決まったようには言わない。はこだてライナーの最速15分は、公開の前に確かめ直す。北海道新聞の記事はウェブアーカイブの保存版。|
+|[新幹線の燕三条駅は、燕市と三条市のどちらにある？](shin-east/tsubame-sanjo/video.mp4)|新幹線|[題](shin-east/tsubame-sanjo/title.md)・[概要](shin-east/tsubame-sanjo/description.txt)|「田中角栄が仲裁して駅とインターの名前を入れ替えた」とは言わない。燕市史は「真相はわからない」とし、インターの開通 (1978年) は駅の開業 (1982年) より先。インターの名前と駅の名前が逆になった理由も言い切らない。2つの市の仲が悪いという言い方もしない。インターの住所は燕市だが、出入り口は三条市にある。|
 |[九州新幹線は、なぜ博多を出てすぐ急な坂を登る？](shin-north/chikushi/video.mp4)|なぜ、新幹線|[題](shin-north/chikushi/title.md)・[概要](shin-north/chikushi/description.txt)|line-shapes/kyushu (なぜ佐賀県に入ってまた福岡県に戻る？) と同じ場所だが、中身は坂と水だけで、県境の話はしない。水が減らなかったとは言わない (日経BPに、川の流量が減った所があると書いてある)。五ケ山ダムは資料の4つに入っていないので描かない。|
 |[青函トンネルは、なぜ津軽海峡のいちばん狭い所を通らない？](shin-north/seikan/video.mp4)|なぜ|[題](shin-north/seikan/title.md)・[概要](shin-north/seikan/description.txt)|why-routes/seikan (青函トンネルは、なぜ大間のある東側を通らなかった？) と、問いも答えもほぼ同じ。両方を出すなら間を空ける。41 km と約 36 km は 1964 年に比べた値で、できたトンネルの 53.85 km ではない。船の事故の話はしない。|
+|[330円で新幹線の車両に乗れる博多南駅は、なぜできた？](shin-plans/hakata-minami/video.mp4)|なぜ、新幹線|[題](shin-plans/hakata-minami/title.md)・[概要](shin-plans/hakata-minami/description.txt)|公開の前に確かめ直す: 運賃 200 円と特急料金 130 円 (計 330 円)、利用者数。利用者数は市のページの「今では」で、何年の値か書いていない。線路の扱いは在来線なので「新幹線に乗れる」でなく「新幹線の車両に乗れる」と言う。「全国でいちばん安い」とは言わない (ガーラ湯沢は 250 円、冬だけ)。「バスで約1時間」は駅ができる前の話。|
+|[東京駅の京葉線ホームは、なぜあんなに遠い？](shin-plans/keiyo-platform/video.mp4)|なぜ|[題](shin-plans/keiyo-platform/title.md)・[概要](shin-plans/keiyo-platform/description.txt)|「成田新幹線のために買った土地」「造りかけのホームを使った」とは言わない。成田新幹線の予定地だった事を、遠い理由とも言わない (よくある説明だが、工事をした側の文書は、通りの地下が空いていた事を理由に挙げている)。都庁跡の地下の権利は 1985 年に設定され、凍結より後 (登記簿を見た人の記事)。よく知られた話なので、ほかの動画と似やすい。成田新幹線が何 km 造られたかの回 (t1-05) と日を離す。|
+|[リニアの途中の4つの駅、なぜ神奈川県だけ地下？](shin-plans/linear-kanagawa/video.mp4)|なぜ|[題](shin-plans/linear-kanagawa/title.md)・[概要](shin-plans/linear-kanagawa/description.txt)|「途中の4つの駅」は品川と名古屋の間 (神奈川、山梨、長野、岐阜)。神奈川県の駅そのものは、深さ約 30m で、法律でいう大深度 (40m より深い所など) ではない。「大深度の駅」と言わない。2行目の理由は、JR東海の評価書の 2 つの方針 (都市部は大深度、それ以外は地上駅が基本) を合わせて読んだもの。開業の年は言わない。駅の名前は仮の名。計画の是非、工事の遅れに触れない。公開の前に工事の様子を確かめ直す。|
+|[都営新宿線は、なぜ新宿駅の下で急な坂を下る？](shin-plans/shinjuku-line-dive/video.mp4)|なぜ|[題](shin-plans/shinjuku-line-dive/title.md)・[概要](shin-plans/shinjuku-line-dive/description.txt)|「地下に新幹線の空間が残っている、確保されている」とは言わない (確かめられていない)。「第一候補」を「決まっていた」と言い換えない。総裁の名前と評価は言わない。大江戸線が深い理由とは別の話で、混ぜない。坂の角度は 1000 分の 32 の急さで、坂の長さが 1000m という意味ではない。公開の前に「トンネルと地下」1978 年 3 月号の原本を見られると強い。|
+|[武雄温泉駅は、なぜ新幹線と特急が同じホームに並ぶ？](shin-plans/takeo-onsen/video.mp4)|なぜ、新幹線|[題](shin-plans/takeo-onsen/title.md)・[概要](shin-plans/takeo-onsen/description.txt)|新鳥栖と武雄温泉の間をどう整備するかの是非、県や国の立場には触れない。2026 年 7 月に、国と佐賀県が 2027 年度から環境アセスメントを行うと合意した。公開の前に確かめ直す。「日本で唯一」と言わない (2004 年の新八代駅も同じ形、新潟駅と新函館北斗駅にも似た形)。フリーゲージトレインが西九州で断念されたのは 2018 年で、2016 年は開業時に使わないと決めた年。|
+|[北陸新幹線は、東京から金沢までに電気が何回切り替わる？](shin-run/hokuriku-three-switches/video.mp4)|数量、新幹線|[題](shin-run/hokuriku-three-switches/title.md)・[概要](shin-run/hokuriku-three-switches/description.txt)|切り替わる所の正確な点は出さず、駅と駅の間を塗る。3 回は、ふだんの運転の時の数 (変電所が止まった時は新潟県の区間にも 60 ヘルツを送る)。コンセントの周波数の境目の回 (themes.tsv の 35Eaw7f06CM) と近い日に並べない。|
+|[1992年の「のぞみ」は、なぜ名古屋と京都を通過した？](shin-run/nozomi-nagoya-pass/video.mp4)|なぜ|[題](shin-run/nozomi-nagoya-pass/title.md)・[概要](shin-run/nozomi-nagoya-pass/description.txt)|理由は記事だけが根拠なので「といわれています」を外さない。中日スポーツは「さまざまな指摘がある」と書き、鉄道コムは「大きく減速しての通過で、所要時間への影響はそれほど大きくはなかった」と書く。会社が名古屋を軽く見た、とは言わない。通過したのは朝の下り 1 本だけで、全部の「のぞみ」ではない。駅を通過した写真は権利を確かめずに使わない。|
+|[北海道新幹線は、なぜ青函トンネルの中でスピードを落とす？](shin-run/seikan-slow-tunnel/video.mp4)|なぜ、新幹線|[題](shin-run/seikan-slow-tunnel/title.md)・[概要](shin-run/seikan-slow-tunnel/description.txt)|公開の前に、速さと高速走行の期間を JR 北海道の発表で確かめ直す (トンネルの前後も 260 キロにする計画があり、令和 10 年度を目指している)。トンネルの前後の同じ線路を使う区間は 140 キロで、減速はトンネルの中だけではない。「貨物がじゃま」とは言わない。|
+|[東京駅で並ぶ2つの新幹線は、なぜ線路がつながっていない？](shin-run/tokyo-tracks-gap/video.mp4)|なぜ、新幹線|[題](shin-run/tokyo-tracks-gap/title.md)・[概要](shin-run/tokyo-tracks-gap/description.txt)|「JR どうしの仲が悪いから」とは言わない。直通をやめる方向は国鉄の時代に決まっている。理由を電気の違い 1 つに絞らない。14・15 番線を図にする時は、線の曲がり方を空中写真か OpenStreetMap で確かめてから描く。|
 |[山陽新幹線は、なぜ炭鉱の跡が残る筑豊を横切る？](shin-sanyo/chikuho/video.mp4)|なぜ、新幹線|[題](shin-sanyo/chikuho/title.md)・[概要](shin-sanyo/chikuho/description.txt)|炭田の範囲は資料に無いので、地図に塗らない。「まっすぐ」と言い切らず「ほぼ直線」と言う。危険が続いているような言い方はしない。直線の道が最適とされたと直接書いているのは、応用地質の 1 本だけ。|
 |[山陽新幹線の海底トンネルは、なぜ在来線のトンネルと別の場所を通る？](shin-sanyo/kanmon/video.mp4)|なぜ、新幹線|[題](shin-sanyo/kanmon/title.md)・[概要](shin-sanyo/kanmon/description.txt)|地質だけが理由とは言わない。在来線のトンネルとの干渉を避けたという説は、筆者の想像と断ってあるので使わない。3 つの資料は、どれも国鉄か元国鉄の人が書いた物。|
 |[東北新幹線は、なぜ青森駅に入らない？](shin-tohoku/aomori/video.mp4)|なぜ、新幹線|[題](shin-tohoku/aomori/title.md)・[概要](shin-tohoku/aomori/description.txt)|「市民が追い出した」「土地が安いから」とは言わない。「技術的に不可能」は当時の国鉄の見方で、県の資料は「不可能に近い」。約 3.5 km は 2 つの駅の間の直線。|
@@ -244,6 +258,11 @@
 |[東海道新幹線は、なぜ浜名湖を南の端の近くで渡る？](shin-tokai/hamanako/video.mp4)|なぜ、新幹線|[題](shin-tokai/hamanako/title.md)・[概要](shin-tokai/hamanako/description.txt)|「ウナギのせい」と 1 つに絞らない。1 km 北の橋と補償金の話は東洋経済の記事だけなので、記事の名前を言う。いちばん南を渡るのは東海道線なので、新幹線を「いちばん南」と言わない。最初の計画の線は模式図で、地図には描かない。|
 |[東海道新幹線は、なぜ沼津の先で海から離れて山すそを通る？](shin-tokai/numazu/video.mp4)|なぜ、新幹線|[題](shin-tokai/numazu/title.md)・[概要](shin-tokai/numazu/description.txt)|「軟らかい地盤を完全に避けた」とは言わない。軟らかい地盤の色は、2 つの線路の間を塗った目安で、地質図ではない。|
 |[東海道新幹線は、なぜ品川の先で曲がりくねる？](shin-tokai/shinagawa/video.mp4)|なぜ、新幹線|[題](shin-tokai/shinagawa/title.md)・[概要](shin-tokai/shinagawa/description.txt)|話は品川から多摩川まで。武蔵小杉のカーブの理由とカーブの半径は、資料が足りないので言わない。|
+|[新幹線の掛川駅のために、市民は1戸いくら出した？](shin-west/kakegawa-donation/video.mp4)|数量、新幹線|[題](shin-west/kakegawa-donation/title.md)・[概要](shin-west/kakegawa-donation/description.txt)|「全部の家が 10 万円を払った」と言わない。市は「1戸あたり10万円の寄付を募り」と書く。30 億円は企業の寄付も含む。論文は、募金の目標を 25 億円余りと書く。駅の工事費の総額は別の動画の題なので、台詞に入れない。市長の名前と是非は言わない。|
+|[東海道・山陽新幹線で、ほかの鉄道が来ない駅はいくつ？](shin-west/lonely-three/video.mp4)|数量、新幹線|[題](shin-west/lonely-three/title.md)・[概要](shin-west/lonely-three/description.txt)|数は国土数値情報 N02-2025 から制作側が数えた (駅の線の端から 1 km 以内に、ほかの鉄道の駅が無い)。新神戸は地下鉄、新岩国は錦川鉄道、岐阜羽島は名鉄の駅が 1 km 以内にある。バスはあるので「乗りかえられない」「孤立」「不便」「失敗」と言わない。新富士駅と富士駅をつなぐバスの計画は動いているので、公開の前に確かめ直す。つながらない理由は確かめられなかったので言わない。|
+|[新幹線の三原駅は、何の上に建っている？](shin-west/mihara-castle/video.mp4)|数量、新幹線|[題](shin-west/mihara-castle/title.md)・[概要](shin-west/mihara-castle/description.txt)|「城をこわして新幹線を通した」と言わない。城の一部をこわしたのは明治の山陽鉄道で、新幹線が通ったのは、すでに削られていた本丸の北の部分。「国内で唯一」は市の職員の言葉なので言い切らない。城がある土地を選んだ理由は確かめられなかった。|
+|[新幹線の新山口駅は、なぜ28年も別の名前だった？](shin-west/shin-yamaguchi-name/video.mp4)|なぜ、新幹線|[題](shin-west/shin-yamaguchi-name/title.md)・[概要](shin-west/shin-yamaguchi-name/description.txt)|1975 年の名前の争いは記事だけの話なので「といわれています」を外さない。2003 年の改称をめぐっては国会に質問主意書が出ている。JR西日本や町の是非を言わない。改称の費用の話は二次資料だけなので入れない。「小郡」は「おごおり」と読む。|
+|[東京駅から7キロの品川に、なぜ新幹線の駅を造った？](shin-west/shinagawa-turn/video.mp4)|なぜ、新幹線|[題](shin-west/shinagawa-turn/title.md)・[概要](shin-west/shinagawa-turn/description.txt)|本数を増やすためという理由は JR東海の説明。折り返しの限界と、品川の折り返しが使われなかった話は、鉄道の記者の記事による。品川始発は朝の 1 本があるので「品川始発は無い」と言わない。「むだだった」と言わない。公開の前に、品川始発の列車とリニアの工事の書き方を確かめ直す。東京と上野の回とは続けて出さない。|
 |[新幹線の駅から1キロ以内に住む人、いちばん少ない駅は何人？](shinkansen-detours/fewest-people/video.mp4)|数量、新幹線|[題](shinkansen-detours/fewest-people/title.md)・[概要](shinkansen-detours/fewest-people/description.txt)|人数は 2020 年国勢調査から計算した目安|
 |[東京と上野は4キロもないのに、なぜ両方に新幹線の駅がある？](shinkansen-detours/shortest-gap/video.mp4)|なぜ、新幹線|[題](shinkansen-detours/shortest-gap/title.md)・[概要](shinkansen-detours/shortest-gap/description.txt)||
 |[街の中心からいちばん遠い新幹線の駅は、何キロ離れている？](shinkansen-station-offset/farthest-station/video.mp4)|数量、新幹線|[題](shinkansen-station-offset/farthest-station/title.md)・[概要](shinkansen-station-offset/farthest-station/description.txt)|1 位は駅名に入る 2 つの町のうち遠いほうで測った答え。概要欄に断りあり。|
@@ -338,17 +357,12 @@
 |[700人以上が住むのに、なぜ子どもが1人もいない1キロ四方がある？](youngest-town/no-children-1km/video.mp4)|なぜ|[題](youngest-town/no-children-1km/title.md)・[概要](youngest-town/no-children-1km/description.txt)|仮説 F。findings.md の朝霞駐屯地 (1,069 人) は使わない。同じマスの東京都の側に子どもが住んでいる。|
 |[日本でいちばん若い1キロ四方に住む人は、平均何歳？](youngest-town/youngest-1km/video.mp4)|数量|[題](youngest-town/youngest-1km/title.md)・[概要](youngest-town/youngest-1km/description.txt)|仮説 F|
 
-## 完成、公開日あり (10 本)
+## 完成、公開日あり (5 本)
 
 計画書で日時が決まっている動画です。
 
 |予定|タイトル|型|テキスト|覚え|
 |---|---|---|---|---|
-|01-02 10:00|[函館の夜景は、なぜ真ん中がくびれている？](hakodate-neck/hakodate-neck/video.mp4)|なぜ|[題](hakodate-neck/hakodate-neck/title.md)・[概要](hakodate-neck/hakodate-neck/description.txt)|917mは、岸壁と埋め立て地を含む、いまの陸の幅。|
-|01-02 11:00|[西九州新幹線は、なぜ佐世保を通らない？](route-reasons/sasebo/video.mp4)|なぜ、新幹線|[題](route-reasons/sasebo/title.md)・[概要](route-reasons/sasebo/description.txt)|早岐を回る線は在来線の形を借りた模式図。嬉野温泉を通すためだった、とは言わない|
-|01-02 12:00|[東海道新幹線の3分の1は静岡県。なのに、なぜ「のぞみ」は止まらない？](shinkansen-detours/shizuoka-third/video.mp4)|なぜ、新幹線|[題](shinkansen-detours/shizuoka-third/title.md)・[概要](shinkansen-detours/shizuoka-third/description.txt)|「のぞみ」が止まらない理由は「といわれています」と話す|
-|01-02 13:00|[東名高速の下り線は、なぜ右ルートと左ルートに分かれる？](line-shapes/tomei/video.mp4)|なぜ|[題](line-shapes/tomei/title.md)・[概要](line-shapes/tomei/description.txt)|左右のどちらが早いかは言わない。gotemba より先に出す。|
-|01-02 14:00|[相鉄の新宿行きは、なぜ横浜駅を通らない？](rail-private/sotetsu-yokohama/video.mp4)|なぜ|[題](rail-private/sotetsu-yokohama/title.md)・[概要](rail-private/sotetsu-yokohama/description.txt)|「負担が軽くなった」は資料 1 つで「とされます」。新しい線は資料で 2.1 km と 2.7 km なので「2キロあまり」|
 |01-02 15:00|[大阪の伊丹空港のとなりには、なぜ大きな緑地がある？](urban-voids/itami-green/video.mp4)|なぜ|[題](urban-voids/itami-green/title.md)・[概要](urban-voids/itami-green/description.txt)||
 |01-02 16:00|[四国の鉄道は、なぜ岡山の1本の線路に集まる？](geoai-routes/okayama/video.mp4)|なぜ|[題](geoai-routes/okayama/title.md)・[概要](geoai-routes/okayama/description.txt)|「日本でいちばん」とは言わない (在来線だけで数えると関門が 1 位)。駅の数は、300 m までの乗り換えをつなぎ、同じ乗換駅をまとめ、路面電車の停留場を含む。線路の本数は 2026 年 8 月の OSM の形。|
 |01-02 18:00|[名古屋へ向かうリニア中央新幹線は、なぜ南アルプスを貫く？](why-routes/alps/video.mp4)|なぜ、新幹線|[題](why-routes/alps/title.md)・[概要](why-routes/alps/description.txt)|距離と建設費は、2009 年から 2011 年ごろに案を比べたときの値。開業の年、静岡県との話、工事費の増えた額には触れない。|
